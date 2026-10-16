@@ -1,0 +1,699 @@
+{
+  "schema": "C6i-settings-1",
+  "provenance": "DATA",
+  "unit_policy": "Authored values; no world-unit or time-unit conversion is inferred.",
+  "coast": {
+    "source": "game/Resource/Common/TerrainModels.fpk::coaststyles.xml",
+    "characters": [
+      "CoastCharacterSpline_01_Water.txt",
+      "CoastCharacterSpline_01_Surf.txt",
+      "CoastCharacterSpline_01_Beach.txt",
+      "CoastCharacterSpline_02_Water.txt",
+      "CoastCharacterSpline_02_Surf.txt",
+      "CoastCharacterSpline_02_Beach.txt",
+      "CoastCharacterSpline_03_Water.txt",
+      "CoastCharacterSpline_03_Surf.txt",
+      "CoastCharacterSpline_03_Beach.txt"
+    ],
+    "styles": [
+      {
+        "type": "Default",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2244,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "Grass",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "GrassHill",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "Plains",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "PlainsHill",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "Snow",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "SnowHill",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "Desert",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "DesertHill",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "Tundra",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "TundraHill",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.2044,
+            "Offset": 1.5,
+            "Character": 2,
+            "TerrainType": 5
+          },
+          "LowBeach": {
+            "Height": 0.19226,
+            "Offset": 1.5,
+            "Character": 1,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19836,
+            "Offset": 0,
+            "Character": 0
+          }
+        }
+      },
+      {
+        "type": "Mountain",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.24,
+            "Offset": 1.5,
+            "Character": 6,
+            "TerrainType": 65535
+          },
+          "LowBeach": {
+            "Height": 0.18,
+            "Offset": 1.5,
+            "Character": 6,
+            "TerrainType": 5
+          },
+          "Waterline": {
+            "Height": 0.19,
+            "Offset": 0,
+            "Character": 6
+          }
+        }
+      },
+      {
+        "type": "DefaultShallows",
+        "parameters": {
+          "SmoothingOffset": {
+            "HighSide": 20,
+            "LowSide": 20
+          },
+          "HighBeach": {
+            "Height": 0.11,
+            "Offset": 1.5,
+            "Character": 65535,
+            "TerrainType": 65535
+          },
+          "LowBeach": {
+            "Height": 0.09,
+            "Offset": 1.5,
+            "Character": 65535,
+            "TerrainType": 65535
+          },
+          "Waterline": {
+            "Height": 0.1,
+            "Offset": 0,
+            "Character": 65535
+          }
+        }
+      }
+    ]
+  },
+  "forest": {
+    "source": "game/Resource/Common/TerrainModels.fpk::forests.xml",
+    "parameters": {
+      "num_tiles": 4,
+      "random_trees_per_tile": 360,
+      "gridded_trees_per_tile": 0,
+      "overlay_alpha": 0.6,
+      "space_between": 1.33
+    }
+  },
+  "fluid_fog": {
+    "source": "game/Resource/Common/EffectData.fpk::fluidfowsettings.xml",
+    "parameters": {
+      "SpawnFrequency": {
+        "raw": "22",
+        "number": 22
+      },
+      "SizeMean": {
+        "raw": "2.5",
+        "number": 2.5
+      },
+      "SizeMin": {
+        "raw": "1.0",
+        "number": 1.0
+      },
+      "SizeMax": {
+        "raw": "4.0",
+        "number": 4.0
+      },
+      "SizeDeviation": {
+        "raw": "1.0",
+        "number": 1.0
+      },
+      "MassMean": {
+        "raw": "1",
+        "number": 1
+      },
+      "MassMin": {
+        "raw": ".25",
+        "number": 0.25
+      },
+      "MassMax": {
+        "raw": "4.0",
+        "number": 4.0
+      },
+      "MassDeviation": {
+        "raw": "1",
+        "number": 1
+      },
+      "MassAndSizeCorrelation": {
+        "raw": ".5f",
+        "number": 0.5
+      },
+      "HeightVariation": {
+        "raw": "50.0f",
+        "number": 50.0
+      },
+      "FluidDensity": {
+        "raw": "45",
+        "number": 45
+      },
+      "Speed": {
+        "raw": "3.5",
+        "number": 3.5
+      },
+      "Drag": {
+        "raw": ".004",
+        "number": 0.004
+      },
+      "MasterSize": {
+        "raw": "0.8",
+        "number": 0.8
+      },
+      "ForceStrength": {
+        "raw": ".000035",
+        "number": 3.5e-05
+      },
+      "MaxRotate": {
+        "raw": ".0025",
+        "number": 0.0025
+      },
+      "FogHeight": {
+        "raw": "11",
+        "number": 11
+      }
+    }
+  },
+  "ice": [
+    {
+      "source": "game/Assets/terrain/Ice/IceSettings.xml",
+      "parameters": {
+        "DumpInput": 0,
+        "FarSampleDist": 2.8,
+        "FarSamples": 48,
+        "NearSampleDist": 0.1,
+        "NearSamples": 16,
+        "CrackCost": 1,
+        "InitialPotential": 40,
+        "CrackMinClip": 0.05,
+        "CrackMaxClip": 0.8,
+        "EdgePullAmount": 0.25,
+        "SmallPolyShrinkAmount": 0.35,
+        "LatticeVertsPerHex": 12.0,
+        "DisplaceFrequency": 0.1,
+        "DisplaceMin": -8,
+        "DisplaceMax": 15,
+        "DisplaceExponent": 1,
+        "SmallPolyDepthMin": 6.1,
+        "SmallPolyDepthMax": 6.6,
+        "SmallPolyHeightMin": 0.1,
+        "SmallPolyHeightMax": 3.6,
+        "LargePolyEdgeHeightMin": 0,
+        "LargePolyEdgeHeightMax": 0,
+        "LargePolyEdgeHeightFreq": 0.5,
+        "SkirtSlopeSmall": 0.0015625,
+        "SkirtSlopeLarge": 0.0078125,
+        "LargePolyHeight": 10,
+        "LargePolyDepth": 8,
+        "BoundaryKillRate": 0.6,
+        "InteriorKillRate": 0.05,
+        "Subsurface_R": 19,
+        "Subsurface_G": 142,
+        "Subsurface_B": 205,
+        "SpecularPower": 150,
+        "TextureRepeat": 0.005,
+        "BumpRepeat": 0.009,
+        "SideTextureRepeat_U": 0.005,
+        "SideBumpRepeat_U": 0.05,
+        "SideTextureRepeat_V": 0.005,
+        "SideBumpRepeat_V": 0.05,
+        "Underwater_R1": 54,
+        "Underwater_G1": 154,
+        "Underwater_B1": 106,
+        "Underwater_R2": 54,
+        "Underwater_G2": 154,
+        "Underwater_B2": 106,
+        "Underwater_ColorRamp": 10,
+        "Underwater_AlphaRamp": 2
+      }
+    },
+    {
+      "source": "game/Assets/terrain/Ice/IceSettings_Low.xml",
+      "parameters": {
+        "DumpInput": 0,
+        "FarSampleDist": 2.8,
+        "FarSamples": 16,
+        "NearSampleDist": 0.1,
+        "NearSamples": 8,
+        "CrackCost": 1,
+        "InitialPotential": 40,
+        "CrackMinClip": 0.05,
+        "CrackMaxClip": 0.8,
+        "EdgePullAmount": 0.25,
+        "SmallPolyShrinkAmount": 0.35,
+        "LatticeVertsPerHex": 8.0,
+        "DisplaceFrequency": 0.1,
+        "DisplaceMin": -8,
+        "DisplaceMax": 15,
+        "DisplaceExponent": 1,
+        "SmallPolyDepthMin": 6.1,
+        "SmallPolyDepthMax": 6.6,
+        "SmallPolyHeightMin": 0.1,
+        "SmallPolyHeightMax": 3.6,
+        "LargePolyEdgeHeightMin": 0,
+        "LargePolyEdgeHeightMax": 0,
+        "LargePolyEdgeHeightFreq": 0.5,
+        "SkirtSlopeSmall": 0.0015625,
+        "SkirtSlopeLarge": 0.0078125,
+        "LargePolyHeight": 10,
+        "LargePolyDepth": 8,
+        "BoundaryKillRate": 0.6,
+        "InteriorKillRate": 0.05,
+        "Subsurface_R": 19,
+        "Subsurface_G": 142,
+        "Subsurface_B": 205,
+        "SpecularPower": 150,
+        "TextureRepeat": 0.005,
+        "BumpRepeat": 0.009,
+        "SideTextureRepeat_U": 0.005,
+        "SideBumpRepeat_U": 0.05,
+        "SideTextureRepeat_V": 0.005,
+        "SideBumpRepeat_V": 0.05,
+        "Underwater_R1": 54,
+        "Underwater_G1": 154,
+        "Underwater_B1": 106,
+        "Underwater_R2": 54,
+        "Underwater_G2": 154,
+        "Underwater_B2": 106,
+        "Underwater_ColorRamp": 10,
+        "Underwater_AlphaRamp": 2
+      }
+    }
+  ],
+  "decals": {
+    "source": "game/Resource/Common/MiscData.fpk::decal_filenames.xml",
+    "groups": [
+      {
+        "group": "Detail_Road",
+        "entries": [
+          {
+            "name": "Detail_Road_01",
+            "priority": 0.6
+          }
+        ]
+      },
+      {
+        "group": "Main_Road",
+        "entries": [
+          {
+            "name": "Main_Road_01",
+            "priority": 0.7
+          }
+        ]
+      },
+      {
+        "group": "Crops",
+        "entries": [
+          {
+            "name": "Crops_01",
+            "priority": 0.5
+          }
+        ]
+      },
+      {
+        "group": "Tree_Shadow",
+        "entries": [
+          {
+            "name": "Tree_Shadow_01",
+            "albedo": "assets/Decals/Trees/Tree_Shadow_2.dds",
+            "heightmap": "assets/Decals/Trees/Tree_Shadow_2.dds"
+          }
+        ]
+      },
+      {
+        "group": "Floodplains",
+        "entries": [
+          {
+            "name": "Floodplains_01",
+            "albedo": "assets/Decals/Floodplains/floodplains_D.dds",
+            "heightmap": "assets/Decals/Floodplains/floodplains_H.dds",
+            "priority": 0.4
+          }
+        ]
+      },
+      {
+        "group": "Floodplains_EndCap1",
+        "entries": [
+          {
+            "name": "Floodplains_01",
+            "albedo": "assets/Decals/Floodplains/floodplains_D_Endcap1.dds",
+            "heightmap": "assets/Decals/Floodplains/floodplains_H_Endcap1.dds",
+            "priority": 0.4
+          }
+        ]
+      },
+      {
+        "group": "Floodplains_EndCap2",
+        "entries": [
+          {
+            "name": "Floodplains_02",
+            "albedo": "assets/Decals/Floodplains/floodplains_D_Endcap2.dds",
+            "heightmap": "assets/Decals/Floodplains/floodplains_H_Endcap2.dds",
+            "priority": 0.4
+          }
+        ]
+      },
+      {
+        "group": "Riverbank",
+        "entries": [
+          {
+            "name": "Riverbank_01",
+            "albedo": "assets/Decals/Riverbanks/riverbank_D.dds",
+            "heightmap": "assets/Decals/grey.dds",
+            "priority": 0.4
+          }
+        ]
+      },
+      {
+        "group": "Riverbank_EndCap1",
+        "entries": [
+          {
+            "name": "Riverbank_01",
+            "albedo": "assets/Decals/Riverbanks/riverbank_D_Endcap1.dds",
+            "heightmap": "assets/Decals/grey.dds",
+            "priority": 0.4
+          }
+        ]
+      },
+      {
+        "group": "Riverbank_EndCap2",
+        "entries": [
+          {
+            "name": "Floodplains_01",
+            "albedo": "assets/Decals/Riverbanks/riverbank_D_Endcap2.dds",
+            "heightmap": "assets/Decals/grey.dds",
+            "priority": 0.4
+          }
+        ]
+      }
+    ]
+  },
+  "distance_fog": {
+    "source": "game/Resource/Common/MiscData.fpk::fogcolor.csv",
+    "rgb8": [
+      146,
+      182,
+      243
+    ],
+    "linear_or_srgb": "UNKNOWN",
+    "distance_start": null,
+    "distance_end": null
+  },
+  "owner_graphics": {
+    "source": "owner/GraphicsSettingsDX11.ini",
+    "requested": {
+      "EnableShadows": 1,
+      "CubeShadowResolution": 1024,
+      "EnableSoftShadows": 1,
+      "ShadowLevel": 3,
+      "TextureQuality": 1,
+      "TerrainDetailLevel": 3,
+      "TerrainTessLevel": 2,
+      "TerrainShadowQuality": 3,
+      "TerrainWaterQuality": 2,
+      "TerrainPageinSpeedStill": 2,
+      "TerrainPageinSpeedMoving": 1,
+      "TerrainUseAdvancedGPU": 0,
+      "NumberContinents": 4,
+      "FadeShadows": 0,
+      "Terrain64Chunks": 4096,
+      "Terrain128Chunks": 512,
+      "Terrain256Chunks": 256,
+      "Terrain512Chunks": 64,
+      "BicubicTerrainTessellation": 1,
+      "BicubicTerrainTessTriSize": 4,
+      "BicubicTerrainTessSubdiv": 2,
+      "AllowCheapDX11ShadowBlur": 1
+    },
+    "live_effective_settings": "UNKNOWN"
+  }
+}

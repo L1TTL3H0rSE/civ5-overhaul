@@ -1,0 +1,3638 @@
+{
+  "schema": "C6i-piece-library-1",
+  "provenance": "DATA",
+  "source": "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+  "catalog_version": 20,
+  "entries": [
+    {
+      "name": "Amer_Grass_1_1.csv",
+      "declared_path": "Amer_Grass_1_1.csv",
+      "assets": [
+        "Amer_Grass_1_1_H.dds",
+        "Amer_Grass_1_1_T1.dds",
+        "Amer_Grass_1_1_H_BLEND.dds",
+        "Amer_Grass_1_1_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_1_2.csv",
+      "declared_path": "Amer_Grass_1_2.csv",
+      "assets": [
+        "Amer_Grass_1_2_H.dds",
+        "Amer_Grass_1_2_T1.dds",
+        "Amer_Grass_1_2_H_BLEND.dds",
+        "Amer_Grass_1_2_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_1_3.csv",
+      "declared_path": "Amer_Grass_1_3.csv",
+      "assets": [
+        "Amer_Grass_1_3_H.dds",
+        "Amer_Grass_1_3_T1.dds",
+        "Amer_Grass_1_3_H_BLEND.dds",
+        "Amer_Grass_1_3_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Grass_1_1.csv",
+      "declared_path": "Asia_Grass_1_1.csv",
+      "assets": [
+        "Asia_Grass_1_1_H.dds",
+        "Asia_Grass_1_1_T1.dds",
+        "Asia_Grass_1_1_H_BLEND.dds",
+        "Asia_Grass_1_1_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_1_2.csv",
+      "declared_path": "Asia_Grass_1_2.csv",
+      "assets": [
+        "Asia_Grass_1_2_H.dds",
+        "Asia_Grass_1_2_T1.dds",
+        "Asia_Grass_1_2_H_BLEND.dds",
+        "Asia_Grass_1_2_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_1_3.csv",
+      "declared_path": "Asia_Grass_1_3.csv",
+      "assets": [
+        "Asia_Grass_1_3_H.dds",
+        "Asia_Grass_1_3_T1.dds",
+        "Asia_Grass_1_3_H_BLEND.dds",
+        "Asia_Grass_1_3_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Grass_1_1.csv",
+      "declared_path": "Afri_Grass_1_1.csv",
+      "assets": [
+        "Afri_Grass_1_1_H.dds",
+        "Afri_Grass_1_1_T1.dds",
+        "Afri_Grass_1_1_H_BLEND.dds",
+        "Afri_Grass_1_1_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_1_2.csv",
+      "declared_path": "Afri_Grass_1_2.csv",
+      "assets": [
+        "Afri_Grass_1_2_H.dds",
+        "Afri_Grass_1_2_T1.dds",
+        "Afri_Grass_1_2_H_BLEND.dds",
+        "Afri_Grass_1_2_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_1_3.csv",
+      "declared_path": "Afri_Grass_1_3.csv",
+      "assets": [
+        "Afri_Grass_1_3_H.dds",
+        "Afri_Grass_1_3_T1.dds",
+        "Afri_Grass_1_3_H_BLEND.dds",
+        "Afri_Grass_1_3_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 3
+    },
+    {
+      "name": "Grass 01.csv",
+      "declared_path": "Grass 01.csv",
+      "assets": [
+        "Grass 01_H.dds",
+        "Grass 01_T1.dds",
+        "Grass 01_H_BLEND.dds",
+        "Grass 01_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 4
+    },
+    {
+      "name": "Grass 02.csv",
+      "declared_path": "Grass 02.csv",
+      "assets": [
+        "Grass 02_H.dds",
+        "Grass 02_T1.dds",
+        "Grass 02_H_BLEND.dds",
+        "Grass 02_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 4
+    },
+    {
+      "name": "Grass 03.csv",
+      "declared_path": "Grass 03.csv",
+      "assets": [
+        "Grass 03_H.dds",
+        "Grass 03_T1.dds",
+        "Grass 03_H_BLEND.dds",
+        "Grass 03_T_BLEND.dds"
+      ],
+      "category": 0,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Plains_1_1.csv",
+      "declared_path": "Amer_Plains_1_1.csv",
+      "assets": [
+        "Amer_Plains_1_1_H.dds",
+        "Amer_Plains_1_1_T1.dds",
+        "Amer_Plains_1_1_H_BLEND.dds",
+        "Amer_Plains_1_1_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_1_2.csv",
+      "declared_path": "Amer_Plains_1_2.csv",
+      "assets": [
+        "Amer_Plains_1_2_H.dds",
+        "Amer_Plains_1_2_T1.dds",
+        "Amer_Plains_1_2_H_BLEND.dds",
+        "Amer_Plains_1_2_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_1_3.csv",
+      "declared_path": "Amer_Plains_1_3.csv",
+      "assets": [
+        "Amer_Plains_1_2_H.dds",
+        "Amer_Plains_1_2_T1.dds",
+        "Amer_Plains_1_2_H_BLEND.dds",
+        "Amer_Plains_1_2_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Plains_1_1.csv",
+      "declared_path": "Asia_Plains_1_1.csv",
+      "assets": [
+        "Asia_Plains_1_1_H.dds",
+        "Asia_Plains_1_1_T1.dds",
+        "Asia_Plains_1_1_H_BLEND.dds",
+        "Asia_Plains_1_1_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_1_2.csv",
+      "declared_path": "Asia_Plains_1_2.csv",
+      "assets": [
+        "Asia_Plains_1_2_H.dds",
+        "Asia_Plains_1_2_T1.dds",
+        "Asia_Plains_1_2_H_BLEND.dds",
+        "Asia_Plains_1_2_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_1_3.csv",
+      "declared_path": "Asia_Plains_1_3.csv",
+      "assets": [
+        "Asia_Plains_1_3_H.dds",
+        "Asia_Plains_1_3_T1.dds",
+        "Asia_Plains_1_3_H_BLEND.dds",
+        "Asia_Plains_1_3_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Plains_1_1.csv",
+      "declared_path": "Afri_Plains_1_1.csv",
+      "assets": [
+        "Afri_Plains_1_1_H.dds",
+        "Afri_Plains_1_1_T1.dds",
+        "Afri_Plains_1_1_H_BLEND.dds",
+        "Afri_Plains_1_1_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_1_2.csv",
+      "declared_path": "Afri_Plains_1_2.csv",
+      "assets": [
+        "Afri_Plains_1_2_H.dds",
+        "Afri_Plains_1_2_T1.dds",
+        "Afri_Plains_1_2_H_BLEND.dds",
+        "Afri_Plains_1_2_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_1_3.csv",
+      "declared_path": "Afri_Plains_1_3.csv",
+      "assets": [
+        "Afri_Plains_1_3_H.dds",
+        "Afri_Plains_1_3_T1.dds",
+        "Afri_Plains_1_3_H_BLEND.dds",
+        "Afri_Plains_1_3_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 3
+    },
+    {
+      "name": "Plains 01.csv",
+      "declared_path": "Plains 01.csv",
+      "assets": [
+        "Plains 01_H.dds",
+        "Plains 01_T1.dds",
+        "Plains 01_H_BLEND.dds",
+        "Plains 01_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 4
+    },
+    {
+      "name": "Plains_1_2.csv",
+      "declared_path": "Plains_1_2.csv",
+      "assets": [
+        "Plains_1_2_H.dds",
+        "Plains_1_2_T1.dds",
+        "Plains_1_2_H_BLEND.dds",
+        "Plains_1_2_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 4
+    },
+    {
+      "name": "Plains_1_3.csv",
+      "declared_path": "Plains_1_3.csv",
+      "assets": [
+        "Plains_1_3_H.dds",
+        "Plains_1_3_T1.dds",
+        "Plains_1_3_H_BLEND.dds",
+        "Plains_1_3_T_BLEND.dds"
+      ],
+      "category": 1,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Desert_1_1.csv",
+      "declared_path": "Amer_Desert_1_1.csv",
+      "assets": [
+        "Amer_Desert_1_1_H.dds",
+        "Amer_Desert_1_1_T1.dds",
+        "Amer_Desert_1_1_H_BLEND.dds",
+        "Amer_Desert_1_1_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_1_2.csv",
+      "declared_path": "Amer_Desert_1_2.csv",
+      "assets": [
+        "Amer_Desert_1_2_H.dds",
+        "Amer_Desert_1_2_T1.dds",
+        "Amer_Desert_1_2_H_BLEND.dds",
+        "Amer_Desert_1_2_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_1_3.csv",
+      "declared_path": "Amer_Desert_1_3.csv",
+      "assets": [
+        "Amer_Desert_1_3_H.dds",
+        "Amer_Desert_1_3_T1.dds",
+        "Amer_Desert_1_3_H_BLEND.dds",
+        "Amer_Desert_1_3_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Desert_1_1.csv",
+      "declared_path": "Asia_Desert_1_1.csv",
+      "assets": [
+        "Asia_Desert_1_1_H.dds",
+        "Asia_Desert_1_1_T1.dds",
+        "Asia_Desert_1_1_H_BLEND.dds",
+        "Asia_Desert_1_1_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_1_2.csv",
+      "declared_path": "Asia_Desert_1_2.csv",
+      "assets": [
+        "Asia_Desert_1_2_H.dds",
+        "Asia_Desert_1_2_T1.dds",
+        "Asia_Desert_1_2_H_BLEND.dds",
+        "Asia_Desert_1_2_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_1_3.csv",
+      "declared_path": "Asia_Desert_1_3.csv",
+      "assets": [
+        "Asia_Desert_1_3_H.dds",
+        "Asia_Desert_1_3_T1.dds",
+        "Asia_Desert_1_3_H_BLEND.dds",
+        "Asia_Desert_1_3_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Desert_1_1.csv",
+      "declared_path": "Afri_Desert_1_1.csv",
+      "assets": [
+        "Afri_Desert_1_1_H.dds",
+        "Afri_Desert_1_1_T1.dds",
+        "Afri_Desert_1_1_H_BLEND.dds",
+        "Afri_Desert_1_1_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_1_2.csv",
+      "declared_path": "Afri_Desert_1_2.csv",
+      "assets": [
+        "Afri_Desert_1_2_H.dds",
+        "Afri_Desert_1_2_T1.dds",
+        "Afri_Desert_1_2_H_BLEND.dds",
+        "Afri_Desert_1_2_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_1_3.csv",
+      "declared_path": "Afri_Desert_1_3.csv",
+      "assets": [
+        "Afri_Desert_1_3_H.dds",
+        "Afri_Desert_1_3_T1.dds",
+        "Afri_Desert_1_3_H_BLEND.dds",
+        "Afri_Desert_1_3_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 3
+    },
+    {
+      "name": "Desert 01.csv",
+      "declared_path": "Desert 01.csv",
+      "assets": [
+        "Desert 01_H.dds",
+        "Desert 01_T1.dds",
+        "Desert 01_H_BLEND.dds",
+        "Desert 01_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 4
+    },
+    {
+      "name": "Desert 02.csv",
+      "declared_path": "Desert 02.csv",
+      "assets": [
+        "Desert 02_H.dds",
+        "Desert 02_T1.dds",
+        "Desert 02_H_BLEND.dds",
+        "Desert 02_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 4
+    },
+    {
+      "name": "Desert 03.csv",
+      "declared_path": "Desert 03.csv",
+      "assets": [
+        "Desert 02_H.dds",
+        "Desert 02_T1.dds",
+        "Desert 02_H_BLEND.dds",
+        "Desert 02_T_BLEND.dds"
+      ],
+      "category": 2,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Tundra 01.csv",
+      "declared_path": "Amer_Tundra 01.csv",
+      "assets": [
+        "Amer_Tundra 01_H.dds",
+        "Amer_Tundra 01_T1.dds",
+        "Amer_Tundra 01_H_BLEND.dds",
+        "Amer_Tundra 01_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra 02.csv",
+      "declared_path": "Amer_Tundra 02.csv",
+      "assets": [
+        "Amer_Tundra 02_H.dds",
+        "Amer_Tundra 02_T1.dds",
+        "Amer_Tundra 02_H_BLEND.dds",
+        "Amer_Tundra 02_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra 03.csv",
+      "declared_path": "Amer_Tundra 03.csv",
+      "assets": [
+        "Amer_Tundra 03_H.dds",
+        "Amer_Tundra 03_T1.dds",
+        "Amer_Tundra 03_H_BLEND.dds",
+        "Amer_Tundra 03_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Tundra 01.csv",
+      "declared_path": "Asia_Tundra 01.csv",
+      "assets": [
+        "Asia_Tundra 01_H.dds",
+        "Asia_Tundra 01_T1.dds",
+        "Asia_Tundra 01_H_BLEND.dds",
+        "Asia_Tundra 01_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra 02.csv",
+      "declared_path": "Asia_Tundra 02.csv",
+      "assets": [
+        "Asia_Tundra 02_H.dds",
+        "Asia_Tundra 02_T1.dds",
+        "Asia_Tundra 02_H_BLEND.dds",
+        "Asia_Tundra 02_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra 03.csv",
+      "declared_path": "Asia_Tundra 03.csv",
+      "assets": [
+        "Asia_Tundra 03_H.dds",
+        "Asia_Tundra 03_T1.dds",
+        "Asia_Tundra 03_H_BLEND.dds",
+        "Asia_Tundra 03_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Tundra 01.csv",
+      "declared_path": "Afri_Tundra 01.csv",
+      "assets": [
+        "Afri_Tundra 01_H.dds",
+        "Afri_Tundra 01_T1.dds",
+        "Afri_Tundra 01_H_BLEND.dds",
+        "Afri_Tundra 01_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra 02.csv",
+      "declared_path": "Afri_Tundra 02.csv",
+      "assets": [
+        "Afri_Tundra 02_H.dds",
+        "Afri_Tundra 02_T1.dds",
+        "Afri_Tundra 02_H_BLEND.dds",
+        "Afri_Tundra 02_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra 03.csv",
+      "declared_path": "Afri_Tundra 03.csv",
+      "assets": [
+        "Afri_Tundra 03_H.dds",
+        "Afri_Tundra 03_T1.dds",
+        "Afri_Tundra 03_H_BLEND.dds",
+        "Afri_Tundra 03_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 3
+    },
+    {
+      "name": "Euro_Tundra 01.csv",
+      "declared_path": "Euro_Tundra 01.csv",
+      "assets": [
+        "Euro_Tundra 01_H.dds",
+        "Euro_Tundra 01_T1.dds",
+        "Euro_Tundra 01_H_BLEND.dds",
+        "Euro_Tundra 01_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra 02.csv",
+      "declared_path": "Euro_Tundra 02.csv",
+      "assets": [
+        "Euro_Tundra 02_H.dds",
+        "Euro_Tundra 02_T1.dds",
+        "Euro_Tundra 02_H_BLEND.dds",
+        "Euro_Tundra 02_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra 03.csv",
+      "declared_path": "Euro_Tundra 03.csv",
+      "assets": [
+        "Euro_Tundra 03_H.dds",
+        "Euro_Tundra 03_T1.dds",
+        "Euro_Tundra 03_H_BLEND.dds",
+        "Euro_Tundra 03_T_BLEND.dds"
+      ],
+      "category": 3,
+      "continent": 4
+    },
+    {
+      "name": "Snow 01.csv",
+      "declared_path": "Snow 01.csv",
+      "assets": [
+        "Snow 01_H.dds",
+        "Snow 01_T1.dds",
+        "Snow 01_H_BLEND.dds",
+        "Snow 01_T_BLEND.dds"
+      ],
+      "category": 4,
+      "continent": 0
+    },
+    {
+      "name": "Snow 02.csv",
+      "declared_path": "Snow 02.csv",
+      "assets": [
+        "Snow 02_H.dds",
+        "Snow 02_T1.dds",
+        "Snow 02_H_BLEND.dds",
+        "Snow 02_T_BLEND.dds"
+      ],
+      "category": 4,
+      "continent": 0
+    },
+    {
+      "name": "Snow 03.csv",
+      "declared_path": "Snow 03.csv",
+      "assets": [
+        "Snow 03_H.dds",
+        "Snow 03_T1.dds",
+        "Snow 03_H_BLEND.dds",
+        "Snow 03_T_BLEND.dds"
+      ],
+      "category": 4,
+      "continent": 0
+    },
+    {
+      "name": "Amer_Grass_Hill_1_1.csv",
+      "declared_path": "Amer_Grass_Hill_1_1.csv",
+      "assets": [
+        "Amer_Grass_Hill_1_1_H.dds",
+        "Amer_Grass_Hill_1_1_T1.dds",
+        "Amer_Grass_Hill_1_1_H_BLEND.dds",
+        "Amer_Grass_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_1_2.csv",
+      "declared_path": "Amer_Grass_Hill_1_2.csv",
+      "assets": [
+        "Amer_Grass_Hill_1_2_H.dds",
+        "Amer_Grass_Hill_1_2_T1.dds",
+        "Amer_Grass_Hill_1_2_H_BLEND.dds",
+        "Amer_Grass_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_2_1.csv",
+      "declared_path": "Amer_Grass_Hill_2_1.csv",
+      "assets": [
+        "Amer_Grass_Hill_2_1_H.dds",
+        "Amer_Grass_Hill_2_1_T1.dds",
+        "Amer_Grass_Hill_2_1_H_BLEND.dds",
+        "Amer_Grass_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_2_2.csv",
+      "declared_path": "Amer_Grass_Hill_2_2.csv",
+      "assets": [
+        "Amer_Grass_Hill_2_2_H.dds",
+        "Amer_Grass_Hill_2_2_T1.dds",
+        "Amer_Grass_Hill_2_2_H_BLEND.dds",
+        "Amer_Grass_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_3_1.csv",
+      "declared_path": "Amer_Grass_Hill_3_1.csv",
+      "assets": [
+        "Amer_Grass_Hill_3_1_H.dds",
+        "Amer_Grass_Hill_3_1_T1.dds",
+        "Amer_Grass_Hill_3_1_H_BLEND.dds",
+        "Amer_Grass_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_3_2.csv",
+      "declared_path": "Amer_Grass_Hill_3_2.csv",
+      "assets": [
+        "Amer_Grass_Hill_3_2_H.dds",
+        "Amer_Grass_Hill_3_2_T1.dds",
+        "Amer_Grass_Hill_3_2_H_BLEND.dds",
+        "Amer_Grass_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_3_3.csv",
+      "declared_path": "Amer_Grass_Hill_3_3.csv",
+      "assets": [
+        "Amer_Grass_Hill_3_3_H.dds",
+        "Amer_Grass_Hill_3_3_T1.dds",
+        "Amer_Grass_Hill_3_3_H_BLEND.dds",
+        "Amer_Grass_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_3_4.csv",
+      "declared_path": "Amer_Grass_Hill_3_4.csv",
+      "assets": [
+        "Amer_Grass_Hill_3_4_H.dds",
+        "Amer_Grass_Hill_3_4_T1.dds",
+        "Amer_Grass_Hill_3_4_H_BLEND.dds",
+        "Amer_Grass_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Grass_Hill_3_5.csv",
+      "declared_path": "Amer_Grass_Hill_3_5.csv",
+      "assets": [
+        "Amer_Grass_Hill_3_5_H.dds",
+        "Amer_Grass_Hill_3_5_T1.dds",
+        "Amer_Grass_Hill_3_5_H_BLEND.dds",
+        "Amer_Grass_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Grass_Hill_1_1.csv",
+      "declared_path": "Asia_Grass_Hill_1_1.csv",
+      "assets": [
+        "Asia_Grass_Hill_1_1_H.dds",
+        "Asia_Grass_Hill_1_1_T1.dds",
+        "Asia_Grass_Hill_1_1_H_BLEND.dds",
+        "Asia_Grass_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_1_2.csv",
+      "declared_path": "Asia_Grass_Hill_1_2.csv",
+      "assets": [
+        "Asia_Grass_Hill_1_2_H.dds",
+        "Asia_Grass_Hill_1_2_T1.dds",
+        "Asia_Grass_Hill_1_2_H_BLEND.dds",
+        "Asia_Grass_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_2_1.csv",
+      "declared_path": "Asia_Grass_Hill_2_1.csv",
+      "assets": [
+        "Asia_Grass_Hill_2_1_H.dds",
+        "Asia_Grass_Hill_2_1_T1.dds",
+        "Asia_Grass_Hill_2_1_H_BLEND.dds",
+        "Asia_Grass_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_2_2.csv",
+      "declared_path": "Asia_Grass_Hill_2_2.csv",
+      "assets": [
+        "Asia_Grass_Hill_2_2_H.dds",
+        "Asia_Grass_Hill_2_2_T1.dds",
+        "Asia_Grass_Hill_2_2_H_BLEND.dds",
+        "Asia_Grass_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_3_1.csv",
+      "declared_path": "Asia_Grass_Hill_3_1.csv",
+      "assets": [
+        "Asia_Grass_Hill_3_1_H.dds",
+        "Asia_Grass_Hill_3_1_T1.dds",
+        "Asia_Grass_Hill_3_1_H_BLEND.dds",
+        "Asia_Grass_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_3_2.csv",
+      "declared_path": "Asia_Grass_Hill_3_2.csv",
+      "assets": [
+        "Asia_Grass_Hill_3_2_H.dds",
+        "Asia_Grass_Hill_3_2_T1.dds",
+        "Asia_Grass_Hill_3_2_H_BLEND.dds",
+        "Asia_Grass_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_3_3.csv",
+      "declared_path": "Asia_Grass_Hill_3_3.csv",
+      "assets": [
+        "Asia_Grass_Hill_3_3_H.dds",
+        "Asia_Grass_Hill_3_3_T1.dds",
+        "Asia_Grass_Hill_3_3_H_BLEND.dds",
+        "Asia_Grass_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_3_4.csv",
+      "declared_path": "Asia_Grass_Hill_3_4.csv",
+      "assets": [
+        "Asia_Grass_Hill_3_4_H.dds",
+        "Asia_Grass_Hill_3_4_T1.dds",
+        "Asia_Grass_Hill_3_4_H_BLEND.dds",
+        "Asia_Grass_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Grass_Hill_3_5.csv",
+      "declared_path": "Asia_Grass_Hill_3_5.csv",
+      "assets": [
+        "Asia_Grass_Hill_3_5_H.dds",
+        "Asia_Grass_Hill_3_5_T1.dds",
+        "Asia_Grass_Hill_3_5_H_BLEND.dds",
+        "Asia_Grass_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Grass_Hill_1_1.csv",
+      "declared_path": "Afri_Grass_Hill_1_1.csv",
+      "assets": [
+        "Afri_Grass_Hill_1_1_H.dds",
+        "Afri_Grass_Hill_1_1_T1.dds",
+        "Afri_Grass_Hill_1_1_H_BLEND.dds",
+        "Afri_Grass_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_1_2.csv",
+      "declared_path": "Afri_Grass_Hill_1_2.csv",
+      "assets": [
+        "Afri_Grass_Hill_1_2_H.dds",
+        "Afri_Grass_Hill_1_2_T1.dds",
+        "Afri_Grass_Hill_1_2_H_BLEND.dds",
+        "Afri_Grass_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_2_1.csv",
+      "declared_path": "Afri_Grass_Hill_2_1.csv",
+      "assets": [
+        "Afri_Grass_Hill_2_1_H.dds",
+        "Afri_Grass_Hill_2_1_T1.dds",
+        "Afri_Grass_Hill_2_1_H_BLEND.dds",
+        "Afri_Grass_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_2_2.csv",
+      "declared_path": "Afri_Grass_Hill_2_2.csv",
+      "assets": [
+        "Afri_Grass_Hill_2_2_H.dds",
+        "Afri_Grass_Hill_2_2_T1.dds",
+        "Afri_Grass_Hill_2_2_H_BLEND.dds",
+        "Afri_Grass_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_3_1.csv",
+      "declared_path": "Afri_Grass_Hill_3_1.csv",
+      "assets": [
+        "Afri_Grass_Hill_3_1_H.dds",
+        "Afri_Grass_Hill_3_1_T1.dds",
+        "Afri_Grass_Hill_3_1_H_BLEND.dds",
+        "Afri_Grass_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_3_2.csv",
+      "declared_path": "Afri_Grass_Hill_3_2.csv",
+      "assets": [
+        "Afri_Grass_Hill_3_2_H.dds",
+        "Afri_Grass_Hill_3_2_T1.dds",
+        "Afri_Grass_Hill_3_2_H_BLEND.dds",
+        "Afri_Grass_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_3_3.csv",
+      "declared_path": "Afri_Grass_Hill_3_3.csv",
+      "assets": [
+        "Afri_Grass_Hill_3_3_H.dds",
+        "Afri_Grass_Hill_3_3_T1.dds",
+        "Afri_Grass_Hill_3_3_H_BLEND.dds",
+        "Afri_Grass_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_3_4.csv",
+      "declared_path": "Afri_Grass_Hill_3_4.csv",
+      "assets": [
+        "Afri_Grass_Hill_3_4_H.dds",
+        "Afri_Grass_Hill_3_4_T1.dds",
+        "Afri_Grass_Hill_3_4_H_BLEND.dds",
+        "Afri_Grass_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Grass_Hill_3_5.csv",
+      "declared_path": "Afri_Grass_Hill_3_5.csv",
+      "assets": [
+        "Afri_Grass_Hill_3_5_H.dds",
+        "Afri_Grass_Hill_3_5_T1.dds",
+        "Afri_Grass_Hill_3_5_H_BLEND.dds",
+        "Afri_Grass_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 3
+    },
+    {
+      "name": "Grass_Hill_01.csv",
+      "declared_path": "Grass_Hill_01.csv",
+      "assets": [
+        "Grass_Hill_01_H.dds",
+        "Grass_Hill_01_T1.dds",
+        "Grass_Hill_01_H_BLEND.dds",
+        "Grass_Hill_01_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_02.csv",
+      "declared_path": "Grass_Hill_02.csv",
+      "assets": [
+        "Grass_Hill_02_H.dds",
+        "Grass_Hill_02_T1.dds",
+        "Grass_Hill_02_H_BLEND.dds",
+        "Grass_Hill_02_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_2_1.csv",
+      "declared_path": "Grass_Hill_2_1.csv",
+      "assets": [
+        "Grass_Hill_2_1_H.dds",
+        "Grass_Hill_2_1_T1.dds",
+        "Grass_Hill_2_1_H_BLEND.dds",
+        "Grass_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_2_2.csv",
+      "declared_path": "Grass_Hill_2_2.csv",
+      "assets": [
+        "Grass_Hill_2_2_H.dds",
+        "Grass_Hill_2_2_T1.dds",
+        "Grass_Hill_2_2_H_BLEND.dds",
+        "Grass_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_3_1.csv",
+      "declared_path": "Grass_Hill_3_1.csv",
+      "assets": [
+        "Grass_Hill_3_1_H.dds",
+        "Grass_Hill_3_1_T1.dds",
+        "Grass_Hill_3_1_H_BLEND.dds",
+        "Grass_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_3_2.csv",
+      "declared_path": "Grass_Hill_3_2.csv",
+      "assets": [
+        "Grass_Hill_3_2_H.dds",
+        "Grass_Hill_3_2_T1.dds",
+        "Grass_Hill_3_2_H_BLEND.dds",
+        "Grass_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_3_3.csv",
+      "declared_path": "Grass_Hill_3_3.csv",
+      "assets": [
+        "Grass_Hill_3_3_H.dds",
+        "Grass_Hill_3_3_T1.dds",
+        "Grass_Hill_3_3_H_BLEND.dds",
+        "Grass_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_3_4.csv",
+      "declared_path": "Grass_Hill_3_4.csv",
+      "assets": [
+        "Grass_Hill_3_4_H.dds",
+        "Grass_Hill_3_4_T1.dds",
+        "Grass_Hill_3_4_H_BLEND.dds",
+        "Grass_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Grass_Hill_3_5.csv",
+      "declared_path": "Grass_Hill_3_5.csv",
+      "assets": [
+        "Grass_Hill_3_5_H.dds",
+        "Grass_Hill_3_5_T1.dds",
+        "Grass_Hill_3_5_H_BLEND.dds",
+        "Grass_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 5,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Plains_Hill_1_1.csv",
+      "declared_path": "Amer_Plains_Hill_1_1.csv",
+      "assets": [
+        "Amer_Plains_Hill_1_1_H.dds",
+        "Amer_Plains_Hill_1_1_T1.dds",
+        "Amer_Plains_Hill_1_1_H_BLEND.dds",
+        "Amer_Plains_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_1_2.csv",
+      "declared_path": "Amer_Plains_Hill_1_2.csv",
+      "assets": [
+        "Amer_Plains_Hill_1_2_H.dds",
+        "Amer_Plains_Hill_1_2_T1.dds",
+        "Amer_Plains_Hill_1_2_H_BLEND.dds",
+        "Amer_Plains_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_2_1.csv",
+      "declared_path": "Amer_Plains_Hill_2_1.csv",
+      "assets": [
+        "Amer_Plains_Hill_2_1_H.dds",
+        "Amer_Plains_Hill_2_1_T1.dds",
+        "Amer_Plains_Hill_2_1_H_BLEND.dds",
+        "Amer_Plains_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_2_2.csv",
+      "declared_path": "Amer_Plains_Hill_2_2.csv",
+      "assets": [
+        "Amer_Plains_Hill_2_2_H.dds",
+        "Amer_Plains_Hill_2_2_T1.dds",
+        "Amer_Plains_Hill_2_2_H_BLEND.dds",
+        "Amer_Plains_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_3_1.csv",
+      "declared_path": "Amer_Plains_Hill_3_1.csv",
+      "assets": [
+        "Amer_Plains_Hill_3_1_H.dds",
+        "Amer_Plains_Hill_3_1_T1.dds",
+        "Amer_Plains_Hill_3_1_H_BLEND.dds",
+        "Amer_Plains_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_3_2.csv",
+      "declared_path": "Amer_Plains_Hill_3_2.csv",
+      "assets": [
+        "Amer_Plains_Hill_3_2_H.dds",
+        "Amer_Plains_Hill_3_2_T1.dds",
+        "Amer_Plains_Hill_3_2_H_BLEND.dds",
+        "Amer_Plains_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_3_3.csv",
+      "declared_path": "Amer_Plains_Hill_3_3.csv",
+      "assets": [
+        "Amer_Plains_Hill_3_3_H.dds",
+        "Amer_Plains_Hill_3_3_T1.dds",
+        "Amer_Plains_Hill_3_3_H_BLEND.dds",
+        "Amer_Plains_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_3_4.csv",
+      "declared_path": "Amer_Plains_Hill_3_4.csv",
+      "assets": [
+        "Amer_Plains_Hill_3_4_H.dds",
+        "Amer_Plains_Hill_3_4_T1.dds",
+        "Amer_Plains_Hill_3_4_H_BLEND.dds",
+        "Amer_Plains_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Plains_Hill_3_5.csv",
+      "declared_path": "Amer_Plains_Hill_3_5.csv",
+      "assets": [
+        "Amer_Plains_Hill_3_5_H.dds",
+        "Amer_Plains_Hill_3_5_T1.dds",
+        "Amer_Plains_Hill_3_5_H_BLEND.dds",
+        "Amer_Plains_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Plains_Hill_1_1.csv",
+      "declared_path": "Asia_Plains_Hill_1_1.csv",
+      "assets": [
+        "Asia_Plains_Hill_1_1_H.dds",
+        "Asia_Plains_Hill_1_1_T1.dds",
+        "Asia_Plains_Hill_1_1_H_BLEND.dds",
+        "Asia_Plains_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_1_2.csv",
+      "declared_path": "Asia_Plains_Hill_1_2.csv",
+      "assets": [
+        "Asia_Plains_Hill_1_2_H.dds",
+        "Asia_Plains_Hill_1_2_T1.dds",
+        "Asia_Plains_Hill_1_2_H_BLEND.dds",
+        "Asia_Plains_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_2_1.csv",
+      "declared_path": "Asia_Plains_Hill_2_1.csv",
+      "assets": [
+        "Asia_Plains_Hill_2_1_H.dds",
+        "Asia_Plains_Hill_2_1_T1.dds",
+        "Asia_Plains_Hill_2_1_H_BLEND.dds",
+        "Asia_Plains_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_2_2.csv",
+      "declared_path": "Asia_Plains_Hill_2_2.csv",
+      "assets": [
+        "Asia_Plains_Hill_2_2_H.dds",
+        "Asia_Plains_Hill_2_2_T1.dds",
+        "Asia_Plains_Hill_2_2_H_BLEND.dds",
+        "Asia_Plains_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_3_1.csv",
+      "declared_path": "Asia_Plains_Hill_3_1.csv",
+      "assets": [
+        "Asia_Plains_Hill_3_1_H.dds",
+        "Asia_Plains_Hill_3_1_T1.dds",
+        "Asia_Plains_Hill_3_1_H_BLEND.dds",
+        "Asia_Plains_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_3_2.csv",
+      "declared_path": "Asia_Plains_Hill_3_2.csv",
+      "assets": [
+        "Asia_Plains_Hill_3_2_H.dds",
+        "Asia_Plains_Hill_3_2_T1.dds",
+        "Asia_Plains_Hill_3_2_H_BLEND.dds",
+        "Asia_Plains_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_3_3.csv",
+      "declared_path": "Asia_Plains_Hill_3_3.csv",
+      "assets": [
+        "Asia_Plains_Hill_3_3_H.dds",
+        "Asia_Plains_Hill_3_3_T1.dds",
+        "Asia_Plains_Hill_3_3_H_BLEND.dds",
+        "Asia_Plains_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_3_4.csv",
+      "declared_path": "Asia_Plains_Hill_3_4.csv",
+      "assets": [
+        "Asia_Plains_Hill_3_4_H.dds",
+        "Asia_Plains_Hill_3_4_T1.dds",
+        "Asia_Plains_Hill_3_4_H_BLEND.dds",
+        "Asia_Plains_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Plains_Hill_3_5.csv",
+      "declared_path": "Asia_Plains_Hill_3_5.csv",
+      "assets": [
+        "Asia_Plains_Hill_3_5_H.dds",
+        "Asia_Plains_Hill_3_5_T1.dds",
+        "Asia_Plains_Hill_3_5_H_BLEND.dds",
+        "Asia_Plains_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Plains_Hill_1_1.csv",
+      "declared_path": "Afri_Plains_Hill_1_1.csv",
+      "assets": [
+        "Afri_Plains_Hill_1_1_H.dds",
+        "Afri_Plains_Hill_1_1_T1.dds",
+        "Afri_Plains_Hill_1_1_H_BLEND.dds",
+        "Afri_Plains_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_1_2.csv",
+      "declared_path": "Afri_Plains_Hill_1_2.csv",
+      "assets": [
+        "Afri_Plains_Hill_1_2_H.dds",
+        "Afri_Plains_Hill_1_2_T1.dds",
+        "Afri_Plains_Hill_1_2_H_BLEND.dds",
+        "Afri_Plains_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_2_1.csv",
+      "declared_path": "Afri_Plains_Hill_2_1.csv",
+      "assets": [
+        "Afri_Plains_Hill_2_1_H.dds",
+        "Afri_Plains_Hill_2_1_T1.dds",
+        "Afri_Plains_Hill_2_1_H_BLEND.dds",
+        "Afri_Plains_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_2_2.csv",
+      "declared_path": "Afri_Plains_Hill_2_2.csv",
+      "assets": [
+        "Afri_Plains_Hill_2_2_H.dds",
+        "Afri_Plains_Hill_2_2_T1.dds",
+        "Afri_Plains_Hill_2_2_H_BLEND.dds",
+        "Afri_Plains_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_3_1.csv",
+      "declared_path": "Afri_Plains_Hill_3_1.csv",
+      "assets": [
+        "Afri_Plains_Hill_3_1_H.dds",
+        "Afri_Plains_Hill_3_1_T1.dds",
+        "Afri_Plains_Hill_3_1_H_BLEND.dds",
+        "Afri_Plains_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_3_2.csv",
+      "declared_path": "Afri_Plains_Hill_3_2.csv",
+      "assets": [
+        "Afri_Plains_Hill_3_2_H.dds",
+        "Afri_Plains_Hill_3_2_T1.dds",
+        "Afri_Plains_Hill_3_2_H_BLEND.dds",
+        "Afri_Plains_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_3_3.csv",
+      "declared_path": "Afri_Plains_Hill_3_3.csv",
+      "assets": [
+        "Afri_Plains_Hill_3_3_H.dds",
+        "Afri_Plains_Hill_3_3_T1.dds",
+        "Afri_Plains_Hill_3_3_H_BLEND.dds",
+        "Afri_Plains_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_3_4.csv",
+      "declared_path": "Afri_Plains_Hill_3_4.csv",
+      "assets": [
+        "Afri_Plains_Hill_3_4_H.dds",
+        "Afri_Plains_Hill_3_4_T1.dds",
+        "Afri_Plains_Hill_3_4_H_BLEND.dds",
+        "Afri_Plains_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Plains_Hill_3_5.csv",
+      "declared_path": "Afri_Plains_Hill_3_5.csv",
+      "assets": [
+        "Afri_Plains_Hill_3_5_H.dds",
+        "Afri_Plains_Hill_3_5_T1.dds",
+        "Afri_Plains_Hill_3_5_H_BLEND.dds",
+        "Afri_Plains_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 3
+    },
+    {
+      "name": "Plains Hill 01.csv",
+      "declared_path": "Plains Hill 01.csv",
+      "assets": [
+        "Plains Hill 01_H.dds",
+        "Plains Hill 01_T1.dds",
+        "Plains Hill 01_H_BLEND.dds",
+        "Plains Hill 01_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_02.csv",
+      "declared_path": "Plains_Hill_02.csv",
+      "assets": [
+        "Plains_Hill_02_H.dds",
+        "Plains_Hill_02_T1.dds",
+        "Plains_Hill_02_H_BLEND.dds",
+        "Plains_Hill_02_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_2_1.csv",
+      "declared_path": "Plains_Hill_2_1.csv",
+      "assets": [
+        "Plains_Hill_2_1_H.dds",
+        "Plains_Hill_2_1_T1.dds",
+        "Plains_Hill_2_1_H_BLEND.dds",
+        "Plains_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_2_2.csv",
+      "declared_path": "Plains_Hill_2_2.csv",
+      "assets": [
+        "Plains_Hill_2_2_H.dds",
+        "Plains_Hill_2_2_T1.dds",
+        "Plains_Hill_2_2_H_BLEND.dds",
+        "Plains_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_3_1.csv",
+      "declared_path": "Plains_Hill_3_1.csv",
+      "assets": [
+        "Plains_Hill_3_1_H.dds",
+        "Plains_Hill_3_1_T1.dds",
+        "Plains_Hill_3_1_H_BLEND.dds",
+        "Plains_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_3_2.csv",
+      "declared_path": "Plains_Hill_3_2.csv",
+      "assets": [
+        "Plains_Hill_3_2_H.dds",
+        "Plains_Hill_3_2_T1.dds",
+        "Plains_Hill_3_2_H_BLEND.dds",
+        "Plains_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_3_3.csv",
+      "declared_path": "Plains_Hill_3_3.csv",
+      "assets": [
+        "Plains_Hill_3_3_H.dds",
+        "Plains_Hill_3_3_T1.dds",
+        "Plains_Hill_3_3_H_BLEND.dds",
+        "Plains_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_3_4.csv",
+      "declared_path": "Plains_Hill_3_4.csv",
+      "assets": [
+        "Plains_Hill_3_4_H.dds",
+        "Plains_Hill_3_4_T1.dds",
+        "Plains_Hill_3_4_H_BLEND.dds",
+        "Plains_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Plains_Hill_3_5.csv",
+      "declared_path": "Plains_Hill_3_5.csv",
+      "assets": [
+        "Plains_Hill_3_5_H.dds",
+        "Plains_Hill_3_5_T1.dds",
+        "Plains_Hill_3_5_H_BLEND.dds",
+        "Plains_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 6,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Desert_Hill_1_1.csv",
+      "declared_path": "Amer_Desert_Hill_1_1.csv",
+      "assets": [
+        "Amer_Desert_Hill_1_1_H.dds",
+        "Amer_Desert_Hill_1_1_T1.dds",
+        "Amer_Desert_Hill_1_1_H_BLEND.dds",
+        "Amer_Desert_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_1_2.csv",
+      "declared_path": "Amer_Desert_Hill_1_2.csv",
+      "assets": [
+        "Amer_Desert_Hill_1_2_H.dds",
+        "Amer_Desert_Hill_1_2_T1.dds",
+        "Amer_Desert_Hill_1_2_H_BLEND.dds",
+        "Amer_Desert_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_2_1.csv",
+      "declared_path": "Amer_Desert_Hill_2_1.csv",
+      "assets": [
+        "Amer_Desert_Hill_2_1_H.dds",
+        "Amer_Desert_Hill_2_1_T1.dds",
+        "Amer_Desert_Hill_2_1_H_BLEND.dds",
+        "Amer_Desert_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_2_2.csv",
+      "declared_path": "Amer_Desert_Hill_2_2.csv",
+      "assets": [
+        "Amer_Desert_Hill_2_2_H.dds",
+        "Amer_Desert_Hill_2_2_T1.dds",
+        "Amer_Desert_Hill_2_2_H_BLEND.dds",
+        "Amer_Desert_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_3_1.csv",
+      "declared_path": "Amer_Desert_Hill_3_1.csv",
+      "assets": [
+        "Amer_Desert_Hill_3_1_H.dds",
+        "Amer_Desert_Hill_3_1_T1.dds",
+        "Amer_Desert_Hill_3_1_H_BLEND.dds",
+        "Amer_Desert_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_3_2.csv",
+      "declared_path": "Amer_Desert_Hill_3_2.csv",
+      "assets": [
+        "Amer_Desert_Hill_3_2_H.dds",
+        "Amer_Desert_Hill_3_2_T1.dds",
+        "Amer_Desert_Hill_3_2_H_BLEND.dds",
+        "Amer_Desert_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_3_3.csv",
+      "declared_path": "Amer_Desert_Hill_3_3.csv",
+      "assets": [
+        "Amer_Desert_Hill_3_3_H.dds",
+        "Amer_Desert_Hill_3_3_T1.dds",
+        "Amer_Desert_Hill_3_3_H_BLEND.dds",
+        "Amer_Desert_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_3_4.csv",
+      "declared_path": "Amer_Desert_Hill_3_4.csv",
+      "assets": [
+        "Amer_Desert_Hill_3_4_H.dds",
+        "Amer_Desert_Hill_3_4_T1.dds",
+        "Amer_Desert_Hill_3_4_H_BLEND.dds",
+        "Amer_Desert_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Desert_Hill_3_5.csv",
+      "declared_path": "Amer_Desert_Hill_3_5.csv",
+      "assets": [
+        "Amer_Desert_Hill_3_5_H.dds",
+        "Amer_Desert_Hill_3_5_T1.dds",
+        "Amer_Desert_Hill_3_5_H_BLEND.dds",
+        "Amer_Desert_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Desert_Hill_1_1.csv",
+      "declared_path": "Asia_Desert_Hill_1_1.csv",
+      "assets": [
+        "Asia_Desert_Hill_1_1_H.dds",
+        "Asia_Desert_Hill_1_1_T1.dds",
+        "Asia_Desert_Hill_1_1_H_BLEND.dds",
+        "Asia_Desert_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_1_2.csv",
+      "declared_path": "Asia_Desert_Hill_1_2.csv",
+      "assets": [
+        "Asia_Desert_Hill_1_2_H.dds",
+        "Asia_Desert_Hill_1_2_T1.dds",
+        "Asia_Desert_Hill_1_2_H_BLEND.dds",
+        "Asia_Desert_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_2_1.csv",
+      "declared_path": "Asia_Desert_Hill_2_1.csv",
+      "assets": [
+        "Asia_Desert_Hill_2_1_H.dds",
+        "Asia_Desert_Hill_2_1_T1.dds",
+        "Asia_Desert_Hill_2_1_H_BLEND.dds",
+        "Asia_Desert_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_2_2.csv",
+      "declared_path": "Asia_Desert_Hill_2_2.csv",
+      "assets": [
+        "Asia_Desert_Hill_2_2_H.dds",
+        "Asia_Desert_Hill_2_2_T1.dds",
+        "Asia_Desert_Hill_2_2_H_BLEND.dds",
+        "Asia_Desert_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_3_1.csv",
+      "declared_path": "Asia_Desert_Hill_3_1.csv",
+      "assets": [
+        "Asia_Desert_Hill_3_1_H.dds",
+        "Asia_Desert_Hill_3_1_T1.dds",
+        "Asia_Desert_Hill_3_1_H_BLEND.dds",
+        "Asia_Desert_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_3_2.csv",
+      "declared_path": "Asia_Desert_Hill_3_2.csv",
+      "assets": [
+        "Asia_Desert_Hill_3_2_H.dds",
+        "Asia_Desert_Hill_3_2_T1.dds",
+        "Asia_Desert_Hill_3_2_H_BLEND.dds",
+        "Asia_Desert_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_3_3.csv",
+      "declared_path": "Asia_Desert_Hill_3_3.csv",
+      "assets": [
+        "Asia_Desert_Hill_3_3_H.dds",
+        "Asia_Desert_Hill_3_3_T1.dds",
+        "Asia_Desert_Hill_3_3_H_BLEND.dds",
+        "Asia_Desert_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_3_4.csv",
+      "declared_path": "Asia_Desert_Hill_3_4.csv",
+      "assets": [
+        "Asia_Desert_Hill_3_4_H.dds",
+        "Asia_Desert_Hill_3_4_T1.dds",
+        "Asia_Desert_Hill_3_4_H_BLEND.dds",
+        "Asia_Desert_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Desert_Hill_3_5.csv",
+      "declared_path": "Asia_Desert_Hill_3_5.csv",
+      "assets": [
+        "Asia_Desert_Hill_3_5_H.dds",
+        "Asia_Desert_Hill_3_5_T1.dds",
+        "Asia_Desert_Hill_3_5_H_BLEND.dds",
+        "Asia_Desert_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Desert_Hill_1_1.csv",
+      "declared_path": "Afri_Desert_Hill_1_1.csv",
+      "assets": [
+        "Afri_Desert_Hill_1_1_H.dds",
+        "Afri_Desert_Hill_1_1_T1.dds",
+        "Afri_Desert_Hill_1_1_H_BLEND.dds",
+        "Afri_Desert_Hill_1_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_1_2.csv",
+      "declared_path": "Afri_Desert_Hill_1_2.csv",
+      "assets": [
+        "Afri_Desert_Hill_1_2_H.dds",
+        "Afri_Desert_Hill_1_2_T1.dds",
+        "Afri_Desert_Hill_1_2_H_BLEND.dds",
+        "Afri_Desert_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_1_3.csv",
+      "declared_path": "Afri_Desert_Hill_1_3.csv",
+      "assets": [
+        "Afri_Desert_Hill_1_3_H.dds",
+        "Afri_Desert_Hill_1_3_T1.dds",
+        "Afri_Desert_Hill_1_3_H_BLEND.dds",
+        "Afri_Desert_Hill_1_3_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_2_1.csv",
+      "declared_path": "Afri_Desert_Hill_2_1.csv",
+      "assets": [
+        "Afri_Desert_Hill_2_1_H.dds",
+        "Afri_Desert_Hill_2_1_T1.dds",
+        "Afri_Desert_Hill_2_1_H_BLEND.dds",
+        "Afri_Desert_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_2_2.csv",
+      "declared_path": "Afri_Desert_Hill_2_2.csv",
+      "assets": [
+        "Afri_Desert_Hill_2_2_H.dds",
+        "Afri_Desert_Hill_2_2_T1.dds",
+        "Afri_Desert_Hill_2_2_H_BLEND.dds",
+        "Afri_Desert_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_3_1.csv",
+      "declared_path": "Afri_Desert_Hill_3_1.csv",
+      "assets": [
+        "Afri_Desert_Hill_3_1_H.dds",
+        "Afri_Desert_Hill_3_1_T1.dds",
+        "Afri_Desert_Hill_3_1_H_BLEND.dds",
+        "Afri_Desert_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_3_2.csv",
+      "declared_path": "Afri_Desert_Hill_3_2.csv",
+      "assets": [
+        "Afri_Desert_Hill_3_2_H.dds",
+        "Afri_Desert_Hill_3_2_T1.dds",
+        "Afri_Desert_Hill_3_2_H_BLEND.dds",
+        "Afri_Desert_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_3_3.csv",
+      "declared_path": "Afri_Desert_Hill_3_3.csv",
+      "assets": [
+        "Afri_Desert_Hill_3_3_H.dds",
+        "Afri_Desert_Hill_3_3_T1.dds",
+        "Afri_Desert_Hill_3_3_H_BLEND.dds",
+        "Afri_Desert_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_3_4.csv",
+      "declared_path": "Afri_Desert_Hill_3_4.csv",
+      "assets": [
+        "Afri_Desert_Hill_3_4_H.dds",
+        "Afri_Desert_Hill_3_4_T1.dds",
+        "Afri_Desert_Hill_3_4_H_BLEND.dds",
+        "Afri_Desert_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Desert_Hill_3_5.csv",
+      "declared_path": "Afri_Desert_Hill_3_5.csv",
+      "assets": [
+        "Afri_Desert_Hill_3_5_H.dds",
+        "Afri_Desert_Hill_3_5_T1.dds",
+        "Afri_Desert_Hill_3_5_H_BLEND.dds",
+        "Afri_Desert_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 3
+    },
+    {
+      "name": "Desert Hill 01.csv",
+      "declared_path": "Desert Hill 01.csv",
+      "assets": [
+        "Desert Hill 01_H.dds",
+        "Desert Hill 01_T1.dds",
+        "Desert Hill 01_H_BLEND.dds",
+        "Desert Hill 01_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_1_2.csv",
+      "declared_path": "Euro_Desert_Hill_1_2.csv",
+      "assets": [
+        "Euro_Desert_Hill_1_2_H.dds",
+        "Euro_Desert_Hill_1_2_T1.dds",
+        "Euro_Desert_Hill_1_2_H_BLEND.dds",
+        "Euro_Desert_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_2_1.csv",
+      "declared_path": "Euro_Desert_Hill_2_1.csv",
+      "assets": [
+        "Euro_Desert_Hill_2_1_H.dds",
+        "Euro_Desert_Hill_2_1_T1.dds",
+        "Euro_Desert_Hill_2_1_H_BLEND.dds",
+        "Euro_Desert_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_2_2.csv",
+      "declared_path": "Euro_Desert_Hill_2_2.csv",
+      "assets": [
+        "Euro_Desert_Hill_2_2_H.dds",
+        "Euro_Desert_Hill_2_2_T1.dds",
+        "Euro_Desert_Hill_2_2_H_BLEND.dds",
+        "Euro_Desert_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_3_1.csv",
+      "declared_path": "Euro_Desert_Hill_3_1.csv",
+      "assets": [
+        "Euro_Desert_Hill_3_1_H.dds",
+        "Euro_Desert_Hill_3_1_T1.dds",
+        "Euro_Desert_Hill_3_1_H_BLEND.dds",
+        "Euro_Desert_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_3_2.csv",
+      "declared_path": "Euro_Desert_Hill_3_2.csv",
+      "assets": [
+        "Euro_Desert_Hill_3_2_H.dds",
+        "Euro_Desert_Hill_3_2_T1.dds",
+        "Euro_Desert_Hill_3_2_H_BLEND.dds",
+        "Euro_Desert_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_3_3.csv",
+      "declared_path": "Euro_Desert_Hill_3_3.csv",
+      "assets": [
+        "Euro_Desert_Hill_3_3_H.dds",
+        "Euro_Desert_Hill_3_3_T1.dds",
+        "Euro_Desert_Hill_3_3_H_BLEND.dds",
+        "Euro_Desert_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_3_4.csv",
+      "declared_path": "Euro_Desert_Hill_3_4.csv",
+      "assets": [
+        "Euro_Desert_Hill_3_4_H.dds",
+        "Euro_Desert_Hill_3_4_T1.dds",
+        "Euro_Desert_Hill_3_4_H_BLEND.dds",
+        "Euro_Desert_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Desert_Hill_3_5.csv",
+      "declared_path": "Euro_Desert_Hill_3_5.csv",
+      "assets": [
+        "Euro_Desert_Hill_3_5_H.dds",
+        "Euro_Desert_Hill_3_5_T1.dds",
+        "Euro_Desert_Hill_3_5_H_BLEND.dds",
+        "Euro_Desert_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 7,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Tundra Hill 01.csv",
+      "declared_path": "Amer_Tundra Hill 01.csv",
+      "assets": [
+        "Amer_Tundra Hill 01_H.dds",
+        "Amer_Tundra Hill 01_T1.dds",
+        "Amer_Tundra Hill 01_H_BLEND.dds",
+        "Amer_Tundra Hill 01_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_1_2.csv",
+      "declared_path": "Amer_Tundra_Hill_1_2.csv",
+      "assets": [
+        "Amer_Tundra_Hill_1_2_H.dds",
+        "Amer_Tundra_Hill_1_2_T1.dds",
+        "Amer_Tundra_Hill_1_2_H_BLEND.dds",
+        "Amer_Tundra_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_2_1_H.csv",
+      "declared_path": "Amer_Tundra_Hill_2_1_H.csv",
+      "assets": [
+        "Amer_Tundra_Hill_2_1_H.dds",
+        "Amer_Tundra_Hill_2_1_T1.dds",
+        "Amer_Tundra_Hill_2_1_H_BLEND.dds",
+        "Amer_Tundra_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_2_2_H.csv",
+      "declared_path": "Amer_Tundra_Hill_2_2_H.csv",
+      "assets": [
+        "Amer_Tundra_Hill_2_2_H.dds",
+        "Amer_Tundra_Hill_2_2_T1.dds",
+        "Amer_Tundra_Hill_2_2_H_BLEND.dds",
+        "Amer_Tundra_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_3_1.csv",
+      "declared_path": "Amer_Tundra_Hill_3_1.csv",
+      "assets": [
+        "Amer_Tundra_Hill_3_1_H.dds",
+        "Amer_Tundra_Hill_3_1_T1.dds",
+        "Amer_Tundra_Hill_3_1_H_BLEND.dds",
+        "Amer_Tundra_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_3_2.csv",
+      "declared_path": "Amer_Tundra_Hill_3_2.csv",
+      "assets": [
+        "Amer_Tundra_Hill_3_2_H.dds",
+        "Amer_Tundra_Hill_3_2_T1.dds",
+        "Amer_Tundra_Hill_3_2_H_BLEND.dds",
+        "Amer_Tundra_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_3_3.csv",
+      "declared_path": "Amer_Tundra_Hill_3_3.csv",
+      "assets": [
+        "Amer_Tundra_Hill_3_3_H.dds",
+        "Amer_Tundra_Hill_3_3_T1.dds",
+        "Amer_Tundra_Hill_3_3_H_BLEND.dds",
+        "Amer_Tundra_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_3_4.csv",
+      "declared_path": "Amer_Tundra_Hill_3_4.csv",
+      "assets": [
+        "Amer_Tundra_Hill_3_4_H.dds",
+        "Amer_Tundra_Hill_3_4_T1.dds",
+        "Amer_Tundra_Hill_3_4_H_BLEND.dds",
+        "Amer_Tundra_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Tundra_Hill_3_5.csv",
+      "declared_path": "Amer_Tundra_Hill_3_5.csv",
+      "assets": [
+        "Amer_Tundra_Hill_3_5_H.dds",
+        "Amer_Tundra_Hill_3_5_T1.dds",
+        "Amer_Tundra_Hill_3_5_H_BLEND.dds",
+        "Amer_Tundra_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Tundra Hill 01.csv",
+      "declared_path": "Asia_Tundra Hill 01.csv",
+      "assets": [
+        "Asia_Tundra Hill 01_H.dds",
+        "Asia_Tundra Hill 01_T1.dds",
+        "Asia_Tundra Hill 01_H_BLEND.dds",
+        "Asia_Tundra Hill 01_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_1_2.csv",
+      "declared_path": "Asia_Tundra_Hill_1_2.csv",
+      "assets": [
+        "Asia_Tundra_Hill_1_2_H.dds",
+        "Asia_Tundra_Hill_1_2_T1.dds",
+        "Asia_Tundra_Hill_1_2_H_BLEND.dds",
+        "Asia_Tundra_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_2_1_H.csv",
+      "declared_path": "Asia_Tundra_Hill_2_1_H.csv",
+      "assets": [
+        "Asia_Tundra_Hill_2_1_H.dds",
+        "Asia_Tundra_Hill_2_1_T1.dds",
+        "Asia_Tundra_Hill_2_1_H_BLEND.dds",
+        "Asia_Tundra_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_2_2_H.csv",
+      "declared_path": "Asia_Tundra_Hill_2_2_H.csv",
+      "assets": [
+        "Asia_Tundra_Hill_2_2_H.dds",
+        "Asia_Tundra_Hill_2_2_T1.dds",
+        "Asia_Tundra_Hill_2_2_H_BLEND.dds",
+        "Asia_Tundra_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_3_1.csv",
+      "declared_path": "Asia_Tundra_Hill_3_1.csv",
+      "assets": [
+        "Asia_Tundra_Hill_3_1_H.dds",
+        "Asia_Tundra_Hill_3_1_T1.dds",
+        "Asia_Tundra_Hill_3_1_H_BLEND.dds",
+        "Asia_Tundra_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_3_2.csv",
+      "declared_path": "Asia_Tundra_Hill_3_2.csv",
+      "assets": [
+        "Asia_Tundra_Hill_3_2_H.dds",
+        "Asia_Tundra_Hill_3_2_T1.dds",
+        "Asia_Tundra_Hill_3_2_H_BLEND.dds",
+        "Asia_Tundra_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_3_3.csv",
+      "declared_path": "Asia_Tundra_Hill_3_3.csv",
+      "assets": [
+        "Asia_Tundra_Hill_3_3_H.dds",
+        "Asia_Tundra_Hill_3_3_T1.dds",
+        "Asia_Tundra_Hill_3_3_H_BLEND.dds",
+        "Asia_Tundra_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_3_4.csv",
+      "declared_path": "Asia_Tundra_Hill_3_4.csv",
+      "assets": [
+        "Asia_Tundra_Hill_3_4_H.dds",
+        "Asia_Tundra_Hill_3_4_T1.dds",
+        "Asia_Tundra_Hill_3_4_H_BLEND.dds",
+        "Asia_Tundra_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Tundra_Hill_3_5.csv",
+      "declared_path": "Asia_Tundra_Hill_3_5.csv",
+      "assets": [
+        "Asia_Tundra_Hill_3_5_H.dds",
+        "Asia_Tundra_Hill_3_5_T1.dds",
+        "Asia_Tundra_Hill_3_5_H_BLEND.dds",
+        "Asia_Tundra_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Tundra Hill 01.csv",
+      "declared_path": "Afri_Tundra Hill 01.csv",
+      "assets": [
+        "Afri_Tundra Hill 01_H.dds",
+        "Afri_Tundra Hill 01_T1.dds",
+        "Afri_Tundra Hill 01_H_BLEND.dds",
+        "Afri_Tundra Hill 01_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_1_2.csv",
+      "declared_path": "Afri_Tundra_Hill_1_2.csv",
+      "assets": [
+        "Afri_Tundra_Hill_1_2_H.dds",
+        "Afri_Tundra_Hill_1_2_T1.dds",
+        "Afri_Tundra_Hill_1_2_H_BLEND.dds",
+        "Afri_Tundra_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_2_1_H.csv",
+      "declared_path": "Afri_Tundra_Hill_2_1_H.csv",
+      "assets": [
+        "Afri_Tundra_Hill_2_1_H.dds",
+        "Afri_Tundra_Hill_2_1_T1.dds",
+        "Afri_Tundra_Hill_2_1_H_BLEND.dds",
+        "Afri_Tundra_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_2_2_H.csv",
+      "declared_path": "Afri_Tundra_Hill_2_2_H.csv",
+      "assets": [
+        "Afri_Tundra_Hill_2_2_H.dds",
+        "Afri_Tundra_Hill_2_2_T1.dds",
+        "Afri_Tundra_Hill_2_2_H_BLEND.dds",
+        "Afri_Tundra_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_3_1.csv",
+      "declared_path": "Afri_Tundra_Hill_3_1.csv",
+      "assets": [
+        "Afri_Tundra_Hill_3_1_H.dds",
+        "Afri_Tundra_Hill_3_1_T1.dds",
+        "Afri_Tundra_Hill_3_1_H_BLEND.dds",
+        "Afri_Tundra_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_3_2.csv",
+      "declared_path": "Afri_Tundra_Hill_3_2.csv",
+      "assets": [
+        "Afri_Tundra_Hill_3_2_H.dds",
+        "Afri_Tundra_Hill_3_2_T1.dds",
+        "Afri_Tundra_Hill_3_2_H_BLEND.dds",
+        "Afri_Tundra_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_3_3.csv",
+      "declared_path": "Afri_Tundra_Hill_3_3.csv",
+      "assets": [
+        "Afri_Tundra_Hill_3_3_H.dds",
+        "Afri_Tundra_Hill_3_3_T1.dds",
+        "Afri_Tundra_Hill_3_3_H_BLEND.dds",
+        "Afri_Tundra_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_3_4.csv",
+      "declared_path": "Afri_Tundra_Hill_3_4.csv",
+      "assets": [
+        "Afri_Tundra_Hill_3_4_H.dds",
+        "Afri_Tundra_Hill_3_4_T1.dds",
+        "Afri_Tundra_Hill_3_4_H_BLEND.dds",
+        "Afri_Tundra_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Tundra_Hill_3_5.csv",
+      "declared_path": "Afri_Tundra_Hill_3_5.csv",
+      "assets": [
+        "Afri_Tundra_Hill_3_5_H.dds",
+        "Afri_Tundra_Hill_3_5_T1.dds",
+        "Afri_Tundra_Hill_3_5_H_BLEND.dds",
+        "Afri_Tundra_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 3
+    },
+    {
+      "name": "Euro_Tundra Hill 01.csv",
+      "declared_path": "Euro_Tundra Hill 01.csv",
+      "assets": [
+        "Euro_Tundra Hill 01_H.dds",
+        "Euro_Tundra Hill 01_T1.dds",
+        "Euro_Tundra Hill 01_H_BLEND.dds",
+        "Euro_Tundra Hill 01_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_1_2.csv",
+      "declared_path": "Euro_Tundra_Hill_1_2.csv",
+      "assets": [
+        "Euro_Tundra_Hill_1_2_H.dds",
+        "Euro_Tundra_Hill_1_2_T1.dds",
+        "Euro_Tundra_Hill_1_2_H_BLEND.dds",
+        "Euro_Tundra_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_2_1_H.csv",
+      "declared_path": "Euro_Tundra_Hill_2_1_H.csv",
+      "assets": [
+        "Euro_Tundra_Hill_2_1_H.dds",
+        "Euro_Tundra_Hill_2_1_T1.dds",
+        "Euro_Tundra_Hill_2_1_H_BLEND.dds",
+        "Euro_Tundra_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_2_2_H.csv",
+      "declared_path": "Euro_Tundra_Hill_2_2_H.csv",
+      "assets": [
+        "Euro_Tundra_Hill_2_2_H.dds",
+        "Euro_Tundra_Hill_2_2_T1.dds",
+        "Euro_Tundra_Hill_2_2_H_BLEND.dds",
+        "Euro_Tundra_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_3_1.csv",
+      "declared_path": "Euro_Tundra_Hill_3_1.csv",
+      "assets": [
+        "Euro_Tundra_Hill_3_1_H.dds",
+        "Euro_Tundra_Hill_3_1_T1.dds",
+        "Euro_Tundra_Hill_3_1_H_BLEND.dds",
+        "Euro_Tundra_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_3_2.csv",
+      "declared_path": "Euro_Tundra_Hill_3_2.csv",
+      "assets": [
+        "Euro_Tundra_Hill_3_2_H.dds",
+        "Euro_Tundra_Hill_3_2_T1.dds",
+        "Euro_Tundra_Hill_3_2_H_BLEND.dds",
+        "Euro_Tundra_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_3_3.csv",
+      "declared_path": "Euro_Tundra_Hill_3_3.csv",
+      "assets": [
+        "Euro_Tundra_Hill_3_3_H.dds",
+        "Euro_Tundra_Hill_3_3_T1.dds",
+        "Euro_Tundra_Hill_3_3_H_BLEND.dds",
+        "Euro_Tundra_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_3_4.csv",
+      "declared_path": "Euro_Tundra_Hill_3_4.csv",
+      "assets": [
+        "Euro_Tundra_Hill_3_4_H.dds",
+        "Euro_Tundra_Hill_3_4_T1.dds",
+        "Euro_Tundra_Hill_3_4_H_BLEND.dds",
+        "Euro_Tundra_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Tundra_Hill_3_5.csv",
+      "declared_path": "Euro_Tundra_Hill_3_5.csv",
+      "assets": [
+        "Euro_Tundra_Hill_3_5_H.dds",
+        "Euro_Tundra_Hill_3_5_T1.dds",
+        "Euro_Tundra_Hill_3_5_H_BLEND.dds",
+        "Euro_Tundra_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 8,
+      "continent": 4
+    },
+    {
+      "name": "Snow Hill 01.csv",
+      "declared_path": "Snow Hill 01.csv",
+      "assets": [
+        "Snow Hill 01_H.dds",
+        "Snow Hill 01_T1.dds",
+        "Snow Hill 01_H_BLEND.dds",
+        "Snow Hill 01_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_1_2.csv",
+      "declared_path": "Snow_Hill_1_2.csv",
+      "assets": [
+        "Snow_Hill_1_2_H.dds",
+        "Snow_Hill_1_2_T1.dds",
+        "Snow_Hill_1_2_H_BLEND.dds",
+        "Snow_Hill_1_2_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_2_1.csv",
+      "declared_path": "Snow_Hill_2_1.csv",
+      "assets": [
+        "Snow_Hill_2_1_H.dds",
+        "Snow_Hill_2_1_T1.dds",
+        "Snow_Hill_2_1_H_BLEND.dds",
+        "Snow_Hill_2_1_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_2_2.csv",
+      "declared_path": "Snow_Hill_2_2.csv",
+      "assets": [
+        "Snow_Hill_2_2_H.dds",
+        "Snow_Hill_2_2_T1.dds",
+        "Snow_Hill_2_2_H_BLEND.dds",
+        "Snow_Hill_2_2_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_3_1.csv",
+      "declared_path": "Snow_Hill_3_1.csv",
+      "assets": [
+        "Snow_Hill_3_1_H.dds",
+        "Snow_Hill_3_1_T1.dds",
+        "Snow_Hill_3_1_H_BLEND.dds",
+        "Snow_Hill_3_1_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_3_2.csv",
+      "declared_path": "Snow_Hill_3_2.csv",
+      "assets": [
+        "Snow_Hill_3_2_H.dds",
+        "Snow_Hill_3_2_T1.dds",
+        "Snow_Hill_3_2_H_BLEND.dds",
+        "Snow_Hill_3_2_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_3_3.csv",
+      "declared_path": "Snow_Hill_3_3.csv",
+      "assets": [
+        "Snow_Hill_3_3_H.dds",
+        "Snow_Hill_3_3_T1.dds",
+        "Snow_Hill_3_3_H_BLEND.dds",
+        "Snow_Hill_3_3_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_3_4.csv",
+      "declared_path": "Snow_Hill_3_4.csv",
+      "assets": [
+        "Snow_Hill_3_4_H.dds",
+        "Snow_Hill_3_4_T1.dds",
+        "Snow_Hill_3_4_H_BLEND.dds",
+        "Snow_Hill_3_4_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Snow_Hill_3_5.csv",
+      "declared_path": "Snow_Hill_3_5.csv",
+      "assets": [
+        "Snow_Hill_3_5_H.dds",
+        "Snow_Hill_3_5_T1.dds",
+        "Snow_Hill_3_5_H_BLEND.dds",
+        "Snow_Hill_3_5_T_BLEND.dds"
+      ],
+      "category": 9,
+      "continent": 0
+    },
+    {
+      "name": "Amer_Mountain_1_1.csv",
+      "declared_path": "Amer_Mountain_1_1.csv",
+      "assets": [
+        "Amer_Mountain_1_1_H.dds",
+        "Amer_Mountain_1_1_T1.dds",
+        "Amer_Mountain_1_1_H_BLEND.dds",
+        "Amer_Mountain_1_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_1_2.csv",
+      "declared_path": "Amer_Mountain_1_2.csv",
+      "assets": [
+        "Amer_Mountain_1_2_H.dds",
+        "Amer_Mountain_1_2_T1.dds",
+        "Amer_Mountain_1_2_H_BLEND.dds",
+        "Amer_Mountain_1_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_2_1.csv",
+      "declared_path": "Amer_Mountain_2_1.csv",
+      "assets": [
+        "Amer_Mountain_2_1_H.dds",
+        "Amer_Mountain_2_1_T1.dds",
+        "Amer_Mountain_2_1_H_BLEND.dds",
+        "Amer_Mountain_2_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_2_2.csv",
+      "declared_path": "Amer_Mountain_2_2.csv",
+      "assets": [
+        "Amer_Mountain_2_2_H.dds",
+        "Amer_Mountain_2_2_T1.dds",
+        "Amer_Mountain_2_2_H_BLEND.dds",
+        "Amer_Mountain_2_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_3_1.csv",
+      "declared_path": "Amer_Mountain_3_1.csv",
+      "assets": [
+        "Amer_Mountain_3_1_H.dds",
+        "Amer_Mountain_3_1_T1.dds",
+        "Amer_Mountain_3_1_H_BLEND.dds",
+        "Amer_Mountain_3_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_3_2.csv",
+      "declared_path": "Amer_Mountain_3_2.csv",
+      "assets": [
+        "Amer_Mountain_3_2_H.dds",
+        "Amer_Mountain_3_2_T1.dds",
+        "Amer_Mountain_3_2_H_BLEND.dds",
+        "Amer_Mountain_3_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_3_3.csv",
+      "declared_path": "Amer_Mountain_3_3.csv",
+      "assets": [
+        "Amer_Mountain_3_3_H.dds",
+        "Amer_Mountain_3_3_T1.dds",
+        "Amer_Mountain_3_3_H_BLEND.dds",
+        "Amer_Mountain_3_3_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_3_4.csv",
+      "declared_path": "Amer_Mountain_3_4.csv",
+      "assets": [
+        "Amer_Mountain_3_4_H.dds",
+        "Amer_Mountain_3_4_T1.dds",
+        "Amer_Mountain_3_4_H_BLEND.dds",
+        "Amer_Mountain_3_4_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Amer_Mountain_3_5.csv",
+      "declared_path": "Amer_Mountain_3_5.csv",
+      "assets": [
+        "Amer_Mountain_3_5_H.dds",
+        "Amer_Mountain_3_5_T1.dds",
+        "Amer_Mountain_3_5_H_BLEND.dds",
+        "Amer_Mountain_3_5_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Moun_1_1.csv",
+      "declared_path": "Asia_Moun_1_1.csv",
+      "assets": [
+        "Asia_Moun_1_1_H.dds",
+        "Asia_Moun_1_1_T1.dds",
+        "Asia_Moun_1_1_H_BLEND.dds",
+        "Asia_Moun_1_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_1_2.csv",
+      "declared_path": "Asia_Moun_1_2.csv",
+      "assets": [
+        "Asia_Moun_1_2_H.dds",
+        "Asia_Moun_1_2_T1.dds",
+        "Asia_Moun_1_2_H_BLEND.dds",
+        "Asia_Moun_1_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_2_1.csv",
+      "declared_path": "Asia_Moun_2_1.csv",
+      "assets": [
+        "Asia_Moun_2_1_H.dds",
+        "Asia_Moun_2_1_T1.dds",
+        "Asia_Moun_2_1_H_BLEND.dds",
+        "Asia_Moun_2_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_2_2.csv",
+      "declared_path": "Asia_Moun_2_2.csv",
+      "assets": [
+        "Asia_Moun_2_2_H.dds",
+        "Asia_Moun_2_2_T1.dds",
+        "Asia_Moun_2_2_H_BLEND.dds",
+        "Asia_Moun_2_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_3_1.csv",
+      "declared_path": "Asia_Moun_3_1.csv",
+      "assets": [
+        "Asia_Moun_3_1_H.dds",
+        "Asia_Moun_3_1_T1.dds",
+        "Asia_Moun_3_1_H_BLEND.dds",
+        "Asia_Moun_3_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_3_2.csv",
+      "declared_path": "Asia_Moun_3_2.csv",
+      "assets": [
+        "Asia_Moun_3_2_H.dds",
+        "Asia_Moun_3_2_T1.dds",
+        "Asia_Moun_3_2_H_BLEND.dds",
+        "Asia_Moun_3_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_3_3.csv",
+      "declared_path": "Asia_Moun_3_3.csv",
+      "assets": [
+        "Asia_Moun_3_3_H.dds",
+        "Asia_Moun_3_3_T1.dds",
+        "Asia_Moun_3_3_H_BLEND.dds",
+        "Asia_Moun_3_3_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_3_4.csv",
+      "declared_path": "Asia_Moun_3_4.csv",
+      "assets": [
+        "Asia_Moun_3_4_H.dds",
+        "Asia_Moun_3_4_T1.dds",
+        "Asia_Moun_3_4_H_BLEND.dds",
+        "Asia_Moun_3_4_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Asia_Moun_3_5.csv",
+      "declared_path": "Asia_Moun_3_5.csv",
+      "assets": [
+        "Asia_Moun_3_5_H.dds",
+        "Asia_Moun_3_5_T1.dds",
+        "Asia_Moun_3_5_H_BLEND.dds",
+        "Asia_Moun_3_5_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Mountain_1_1.csv",
+      "declared_path": "Afri_Mountain_1_1.csv",
+      "assets": [
+        "Afri_Mountain_1_1_H.dds",
+        "Afri_Mountain_1_1_T1.dds",
+        "Afri_Mountain_1_1_H_BLEND.dds",
+        "Afri_Mountain_1_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_1_2.csv",
+      "declared_path": "Afri_Mountain_1_2.csv",
+      "assets": [
+        "Afri_Mountain_1_2_H.dds",
+        "Afri_Mountain_1_2_T1.dds",
+        "Afri_Mountain_1_2_H_BLEND.dds",
+        "Afri_Mountain_1_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_2_1.csv",
+      "declared_path": "Afri_Mountain_2_1.csv",
+      "assets": [
+        "Afri_Mountain_2_1_H.dds",
+        "Afri_Mountain_2_1_T1.dds",
+        "Afri_Mountain_2_1_H_BLEND.dds",
+        "Afri_Mountain_2_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_2_2.csv",
+      "declared_path": "Afri_Mountain_2_2.csv",
+      "assets": [
+        "Afri_Mountain_2_2_H.dds",
+        "Afri_Mountain_2_2_T1.dds",
+        "Afri_Mountain_2_2_H_BLEND.dds",
+        "Afri_Mountain_2_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_3_1.csv",
+      "declared_path": "Afri_Mountain_3_1.csv",
+      "assets": [
+        "Afri_Mountain_3_1_H.dds",
+        "Afri_Mountain_3_1_T1.dds",
+        "Afri_Mountain_3_1_H_BLEND.dds",
+        "Afri_Mountain_3_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_3_2.csv",
+      "declared_path": "Afri_Mountain_3_2.csv",
+      "assets": [
+        "Afri_Mountain_3_2_H.dds",
+        "Afri_Mountain_3_2_T1.dds",
+        "Afri_Mountain_3_2_H_BLEND.dds",
+        "Afri_Mountain_3_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_3_3.csv",
+      "declared_path": "Afri_Mountain_3_3.csv",
+      "assets": [
+        "Afri_Mountain_3_3_H.dds",
+        "Afri_Mountain_3_3_T1.dds",
+        "Afri_Mountain_3_3_H_BLEND.dds",
+        "Afri_Mountain_3_3_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_3_4.csv",
+      "declared_path": "Afri_Mountain_3_4.csv",
+      "assets": [
+        "Afri_Mountain_3_4_H.dds",
+        "Afri_Mountain_3_4_T1.dds",
+        "Afri_Mountain_3_4_H_BLEND.dds",
+        "Afri_Mountain_3_4_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Afri_Mountain_3_5.csv",
+      "declared_path": "Afri_Mountain_3_5.csv",
+      "assets": [
+        "Afri_Mountain_3_5_H.dds",
+        "Afri_Mountain_3_5_T1.dds",
+        "Afri_Mountain_3_5_H_BLEND.dds",
+        "Afri_Mountain_3_5_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 3
+    },
+    {
+      "name": "Euro_Moun_1_1.csv",
+      "declared_path": "Euro_Moun_1_1.csv",
+      "assets": [
+        "Euro_Moun_1_1_H.dds",
+        "Euro_Moun_1_1_T1.dds",
+        "Euro_Moun_1_1_H_BLEND.dds",
+        "Euro_Moun_1_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_1_2.csv",
+      "declared_path": "Euro_Moun_1_2.csv",
+      "assets": [
+        "Euro_Moun_1_2_H.dds",
+        "Euro_Moun_1_2_T1.dds",
+        "Euro_Moun_1_2_H_BLEND.dds",
+        "Euro_Moun_1_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_2_1.csv",
+      "declared_path": "Euro_Moun_2_1.csv",
+      "assets": [
+        "Euro_Moun_2_1_H.dds",
+        "Euro_Moun_2_1_T1.dds",
+        "Euro_Moun_2_1_H_BLEND.dds",
+        "Euro_Moun_2_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_2_2.csv",
+      "declared_path": "Euro_Moun_2_2.csv",
+      "assets": [
+        "Euro_Moun_2_2_H.dds",
+        "Euro_Moun_2_2_T1.dds",
+        "Euro_Moun_2_2_H_BLEND.dds",
+        "Euro_Moun_2_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_3_1.csv",
+      "declared_path": "Euro_Moun_3_1.csv",
+      "assets": [
+        "Euro_Moun_3_1_H.dds",
+        "Euro_Moun_3_1_T1.dds",
+        "Euro_Moun_3_1_H_BLEND.dds",
+        "Euro_Moun_3_1_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_3_2.csv",
+      "declared_path": "Euro_Moun_3_2.csv",
+      "assets": [
+        "Euro_Moun_3_2_H.dds",
+        "Euro_Moun_3_2_T1.dds",
+        "Euro_Moun_3_2_H_BLEND.dds",
+        "Euro_Moun_3_2_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_3_3.csv",
+      "declared_path": "Euro_Moun_3_3.csv",
+      "assets": [
+        "Euro_Moun_3_3_H.dds",
+        "Euro_Moun_3_3_T1.dds",
+        "Euro_Moun_3_3_H_BLEND.dds",
+        "Euro_Moun_3_3_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_3_4.csv",
+      "declared_path": "Euro_Moun_3_4.csv",
+      "assets": [
+        "Euro_Moun_3_4_H.dds",
+        "Euro_Moun_3_4_T1.dds",
+        "Euro_Moun_3_4_H_BLEND.dds",
+        "Euro_Moun_3_4_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Euro_Moun_3_5.csv",
+      "declared_path": "Euro_Moun_3_5.csv",
+      "assets": [
+        "Euro_Moun_3_5_H.dds",
+        "Euro_Moun_3_5_T1.dds",
+        "Euro_Moun_3_5_H_BLEND.dds",
+        "Euro_Moun_3_5_T_BLEND.dds"
+      ],
+      "category": 10,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Kilimanjaro.csv",
+      "declared_path": "Amer_Kilimanjaro.csv",
+      "assets": [
+        "Amer_Kilimanjaro_H.dds",
+        "Amer_Kilimanjaro_T1.dds",
+        "Amer_Kilimanjaro_H_BLEND.dds",
+        "Amer_Kilimanjaro_T_BLEND.dds"
+      ],
+      "category": 11,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Kilimanjaro.csv",
+      "declared_path": "Asia_Kilimanjaro.csv",
+      "assets": [
+        "Asia_Kilimanjaro_H.dds",
+        "Asia_Kilimanjaro_T1.dds",
+        "Asia_Kilimanjaro_H_BLEND.dds",
+        "Asia_Kilimanjaro_T_BLEND.dds"
+      ],
+      "category": 11,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Kilimanjaro.csv",
+      "declared_path": "Afri_Kilimanjaro.csv",
+      "assets": [
+        "Afri_Kilimanjaro_H.dds",
+        "Afri_Kilimanjaro_T1.dds",
+        "Afri_Kilimanjaro_H_BLEND.dds",
+        "Afri_Kilimanjaro_T_BLEND.dds"
+      ],
+      "category": 11,
+      "continent": 3
+    },
+    {
+      "name": "Kilimanjaro.csv",
+      "declared_path": "Kilimanjaro.csv",
+      "assets": [
+        "Kilimanjaro_H.dds",
+        "Kilimanjaro_T1.dds",
+        "Kilimanjaro_H_BLEND.dds",
+        "Kilimanjaro_T_BLEND.dds"
+      ],
+      "category": 11,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Lake_Victoria.csv",
+      "declared_path": "Amer_Lake_Victoria.csv",
+      "assets": [
+        "Amer_Lake_Victoria_H.dds",
+        "Amer_Lake_Victoria_T1.dds",
+        "Amer_Lake_Victoria_H_BLEND.dds",
+        "Amer_Lake_Victoria_T_BLEND.dds"
+      ],
+      "category": 12,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Lake_Victoria.csv",
+      "declared_path": "Asia_Lake_Victoria.csv",
+      "assets": [
+        "Asia_Lake_Victoria_H.dds",
+        "Asia_Lake_Victoria_T1.dds",
+        "Asia_Lake_Victoria_H_BLEND.dds",
+        "Asia_Lake_Victoria_T_BLEND.dds"
+      ],
+      "category": 12,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Lake_Victoria.csv",
+      "declared_path": "Afri_Lake_Victoria.csv",
+      "assets": [
+        "Afri_Lake_Victoria_H.dds",
+        "Afri_Lake_Victoria_T1.dds",
+        "Afri_Lake_Victoria_H_BLEND.dds",
+        "Afri_Lake_Victoria_T_BLEND.dds"
+      ],
+      "category": 12,
+      "continent": 3
+    },
+    {
+      "name": "Lake_Victoria.csv",
+      "declared_path": "Lake_Victoria.csv",
+      "assets": [
+        "Lake_Victoria_H.dds",
+        "Lake_Victoria_T1.dds",
+        "Lake_Victoria_H_BLEND.dds",
+        "Lake_Victoria_T_BLEND.dds"
+      ],
+      "category": 12,
+      "continent": 4
+    },
+    {
+      "name": "Coast 21.csv",
+      "declared_path": "Coast 21.csv",
+      "assets": [
+        "Coast 21_H.dds",
+        "Coast 21_T1.dds",
+        "Coast 21_H_BLEND.dds",
+        "Coast 21_T_BLEND.dds"
+      ],
+      "category": 13,
+      "continent": 0
+    },
+    {
+      "name": "Ocean 21.csv",
+      "declared_path": "Ocean 21.csv",
+      "assets": [
+        "Ocean 21_H.dds",
+        "Ocean 21_T1.dds",
+        "Ocean 21_H_BLEND.dds",
+        "Ocean 21_T_BLEND.dds"
+      ],
+      "category": 14,
+      "continent": 0
+    },
+    {
+      "name": "Wonder_Amer_Geyser.csv",
+      "declared_path": "Wonder_Amer_Geyser.csv",
+      "assets": [
+        "Wonder_Amer_Geyser_H.dds",
+        "Wonder_Amer_Geyser_T1.dds",
+        "Wonder_Amer_Geyser_H_BLEND.dds",
+        "Wonder_Amer_Geyser_T_BLEND.dds"
+      ],
+      "category": 15,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Geyser.csv",
+      "declared_path": "Wonder_Asia_Geyser.csv",
+      "assets": [
+        "Wonder_Asia_Geyser_H.dds",
+        "Wonder_Asia_Geyser_T1.dds",
+        "Wonder_Asia_Geyser_H_BLEND.dds",
+        "Wonder_Asia_Geyser_T_BLEND.dds"
+      ],
+      "category": 15,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Geyser.csv",
+      "declared_path": "Wonder_Afri_Geyser.csv",
+      "assets": [
+        "Wonder_Afri_Geyser_H.dds",
+        "Wonder_Afri_Geyser_T1.dds",
+        "Wonder_Afri_Geyser_H_BLEND.dds",
+        "Wonder_Afri_Geyser_T_BLEND.dds"
+      ],
+      "category": 15,
+      "continent": 3
+    },
+    {
+      "name": "Wonder_Euro_Geyser.csv",
+      "declared_path": "Wonder_Euro_Geyser.csv",
+      "assets": [
+        "Wonder_Euro_Geyser_H.dds",
+        "Wonder_Euro_Geyser_T1.dds",
+        "Wonder_Euro_Geyser_H_BLEND.dds",
+        "Wonder_Euro_Geyser_T_BLEND.dds"
+      ],
+      "category": 15,
+      "continent": 4
+    },
+    {
+      "name": "Wonder_Amer_Crater.csv",
+      "declared_path": "Wonder_Amer_Crater.csv",
+      "assets": [
+        "Wonder_Amer_Crater_H.dds",
+        "Wonder_Amer_Crater_T1.dds",
+        "Wonder_Amer_Crater_H_BLEND.dds",
+        "Wonder_Amer_Crater_T_BLEND.dds"
+      ],
+      "category": 16,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Crater.csv",
+      "declared_path": "Wonder_Asia_Crater.csv",
+      "assets": [
+        "Wonder_Asia_Crater_H.dds",
+        "Wonder_Asia_Crater_T1.dds",
+        "Wonder_Asia_Crater_H_BLEND.dds",
+        "Wonder_Asia_Crater_T_BLEND.dds"
+      ],
+      "category": 16,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Crater.csv",
+      "declared_path": "Wonder_Afri_Crater.csv",
+      "assets": [
+        "Wonder_Afri_Crater_H.dds",
+        "Wonder_Afri_Crater_T1.dds",
+        "Wonder_Afri_Crater_H_BLEND.dds",
+        "Wonder_Afri_Crater_T_BLEND.dds"
+      ],
+      "category": 16,
+      "continent": 3
+    },
+    {
+      "name": "crater.csv",
+      "declared_path": "crater.csv",
+      "assets": [
+        "crater_H.dds",
+        "crater_T1.dds",
+        "crater_H_BLEND.dds",
+        "crater_T_BLEND.dds"
+      ],
+      "category": 16,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Cerro_de_Potosi.csv",
+      "declared_path": "Amer_Cerro_de_Potosi.csv",
+      "assets": [
+        "Amer_Cerro_de_Potosi_H.dds",
+        "Amer_Cerro_de_Potosi_T1.dds",
+        "Amer_Cerro_de_Potosi_H_BLEND.dds",
+        "Amer_Cerro_de_Potosi_T_BLEND.dds"
+      ],
+      "category": 17,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Cerro_de_Potosi.csv",
+      "declared_path": "Asia_Cerro_de_Potosi.csv",
+      "assets": [
+        "Asia_Cerro_de_Potosi_H.dds",
+        "Asia_Cerro_de_Potosi_T1.dds",
+        "Asia_Cerro_de_Potosi_H_BLEND.dds",
+        "Asia_Cerro_de_Potosi_T_BLEND.dds"
+      ],
+      "category": 17,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Cerro_de_Potosi.csv",
+      "declared_path": "Afri_Cerro_de_Potosi.csv",
+      "assets": [
+        "Afri_Cerro_de_Potosi_H.dds",
+        "Afri_Cerro_de_Potosi_T1.dds",
+        "Afri_Cerro_de_Potosi_H_BLEND.dds",
+        "Afri_Cerro_de_Potosi_T_BLEND.dds"
+      ],
+      "category": 17,
+      "continent": 3
+    },
+    {
+      "name": "Euro_Cerro_de_Potosi.csv",
+      "declared_path": "Euro_Cerro_de_Potosi.csv",
+      "assets": [
+        "Euro_Cerro_de_Potosi_H.dds",
+        "Euro_Cerro_de_Potosi_T1.dds",
+        "Euro_Cerro_de_Potosi_H_BLEND.dds",
+        "Euro_Cerro_de_Potosi_T_BLEND.dds"
+      ],
+      "category": 17,
+      "continent": 4
+    },
+    {
+      "name": "Wonder_Amer_Fuji.csv",
+      "declared_path": "Wonder_Amer_Fuji.csv",
+      "assets": [
+        "Wonder_Amer_Fuji_H.dds",
+        "Wonder_Amer_Fuji_T1.dds",
+        "Wonder_Amer_Fuji_H_BLEND.dds",
+        "Wonder_Amer_Fuji_T_BLEND.dds"
+      ],
+      "category": 18,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Fuji.csv",
+      "declared_path": "Wonder_Asia_Fuji.csv",
+      "assets": [
+        "Wonder_Asia_Fuji_H.dds",
+        "Wonder_Asia_Fuji_T1.dds",
+        "Wonder_Asia_Fuji_H_BLEND.dds",
+        "Wonder_Asia_Fuji_T_BLEND.dds"
+      ],
+      "category": 18,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Fuji.csv",
+      "declared_path": "Wonder_Afri_Fuji.csv",
+      "assets": [
+        "Wonder_Afri_Fuji_H.dds",
+        "Wonder_Afri_Fuji_T1.dds",
+        "Wonder_Afri_Fuji_H_BLEND.dds",
+        "Wonder_Afri_Fuji_T_BLEND.dds"
+      ],
+      "category": 18,
+      "continent": 3
+    },
+    {
+      "name": "Euro_Fuji.csv",
+      "declared_path": "Euro_Fuji.csv",
+      "assets": [
+        "Euro_Fuji_H.dds",
+        "Euro_Fuji_T1.dds",
+        "Euro_Fuji_H_BLEND.dds",
+        "Euro_Fuji_T_BLEND.dds"
+      ],
+      "category": 18,
+      "continent": 4
+    },
+    {
+      "name": "Wonder_Amer_Mesa.csv",
+      "declared_path": "Wonder_Amer_Mesa.csv",
+      "assets": [
+        "Wonder_Amer_Mesa_H.dds",
+        "Wonder_Amer_Mesa_T1.dds",
+        "Wonder_Amer_Mesa_H_BLEND.dds",
+        "Wonder_Amer_Mesa_T_BLEND.dds"
+      ],
+      "category": 19,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Mesa.csv",
+      "declared_path": "Wonder_Asia_Mesa.csv",
+      "assets": [
+        "Wonder_Asia_Mesa_H.dds",
+        "Wonder_Asia_Mesa_T1.dds",
+        "Wonder_Asia_Mesa_H_BLEND.dds",
+        "Wonder_Asia_Mesa_T_BLEND.dds"
+      ],
+      "category": 19,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Mesa.csv",
+      "declared_path": "Wonder_Afri_Mesa.csv",
+      "assets": [
+        "Wonder_Afri_Mesa_H.dds",
+        "Wonder_Afri_Mesa_T1.dds",
+        "Wonder_Afri_Mesa_H_BLEND.dds",
+        "Wonder_Afri_Mesa_T_BLEND.dds"
+      ],
+      "category": 19,
+      "continent": 3
+    },
+    {
+      "name": "Wonder_Euro_Mesa.csv",
+      "declared_path": "Wonder_Euro_Mesa.csv",
+      "assets": [
+        "Wonder_Euro_Mesa_H.dds",
+        "Wonder_Euro_Mesa_T1.dds",
+        "Wonder_Euro_Mesa_H_BLEND.dds",
+        "Wonder_Euro_Mesa_T_BLEND.dds"
+      ],
+      "category": 19,
+      "continent": 4
+    },
+    {
+      "name": "Wonder_Amer_Reef.csv",
+      "declared_path": "Wonder_Amer_Reef.csv",
+      "assets": [
+        "Wonder_Amer_Reef_H.dds",
+        "Wonder_Amer_Reef_T1.dds",
+        "Wonder_Amer_Reef_H_BLEND.dds",
+        "Wonder_Amer_Reef_T_BLEND.dds"
+      ],
+      "category": 20,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Reef.csv",
+      "declared_path": "Wonder_Asia_Reef.csv",
+      "assets": [
+        "Wonder_Asia_Reef_H.dds",
+        "Wonder_Asia_Reef_T1.dds",
+        "Wonder_Asia_Reef_H_BLEND.dds",
+        "Wonder_Asia_Reef_T_BLEND.dds"
+      ],
+      "category": 20,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Reef.csv",
+      "declared_path": "Wonder_Afri_Reef.csv",
+      "assets": [
+        "Wonder_Afri_Reef_H.dds",
+        "Wonder_Afri_Reef_T1.dds",
+        "Wonder_Afri_Reef_H_BLEND.dds",
+        "Wonder_Afri_Reef_T_BLEND.dds"
+      ],
+      "category": 20,
+      "continent": 3
+    },
+    {
+      "name": "Wonder_Reef.csv",
+      "declared_path": "Wonder_Reef.csv",
+      "assets": [
+        "Wonder_Reef_H.dds",
+        "Wonder_Reef_T1.dds",
+        "Wonder_Reef_H_BLEND.dds",
+        "Wonder_Reef_T_BLEND.dds"
+      ],
+      "category": 20,
+      "continent": 4
+    },
+    {
+      "name": "Wonder_Amer_Volcano.csv",
+      "declared_path": "Wonder_Amer_Volcano.csv",
+      "assets": [
+        "Wonder_Amer_Volcano_H.dds",
+        "Wonder_Amer_Volcano_T1.dds",
+        "Wonder_Amer_Volcano_H_BLEND.dds",
+        "Wonder_Amer_Volcano_T_BLEND.dds"
+      ],
+      "category": 21,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Volcano.csv",
+      "declared_path": "Wonder_Asia_Volcano.csv",
+      "assets": [
+        "Wonder_Asia_Volcano_H.dds",
+        "Wonder_Asia_Volcano_T1.dds",
+        "Wonder_Asia_Volcano_H_BLEND.dds",
+        "Wonder_Asia_Volcano_T_BLEND.dds"
+      ],
+      "category": 21,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Volcano.csv",
+      "declared_path": "Wonder_Afri_Volcano.csv",
+      "assets": [
+        "Wonder_Afri_Volcano_H.dds",
+        "Wonder_Afri_Volcano_T1.dds",
+        "Wonder_Afri_Volcano_H_BLEND.dds",
+        "Wonder_Afri_Volcano_T_BLEND.dds"
+      ],
+      "category": 21,
+      "continent": 3
+    },
+    {
+      "name": "volcano.csv",
+      "declared_path": "volcano.csv",
+      "assets": [
+        "volcano_H.dds",
+        "volcano_T1.dds",
+        "volcano_H_BLEND.dds",
+        "volcano_T_BLEND.dds"
+      ],
+      "category": 21,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Uluru.csv",
+      "declared_path": "Amer_Uluru.csv",
+      "assets": [
+        "Amer_Uluru_H.dds",
+        "Amer_Uluru_T1.dds",
+        "Amer_Uluru_H_BLEND.dds",
+        "Amer_Uluru_T_BLEND.dds"
+      ],
+      "category": 22,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Uluru.csv",
+      "declared_path": "Asia_Uluru.csv",
+      "assets": [
+        "Asia_Uluru_H.dds",
+        "Asia_Uluru_T1.dds",
+        "Asia_Uluru_H_BLEND.dds",
+        "Asia_Uluru_T_BLEND.dds"
+      ],
+      "category": 22,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Uluru.csv",
+      "declared_path": "Afri_Uluru.csv",
+      "assets": [
+        "Afri_Uluru_H.dds",
+        "Afri_Uluru_T1.dds",
+        "Afri_Uluru_H_BLEND.dds",
+        "Afri_Uluru_T_BLEND.dds"
+      ],
+      "category": 22,
+      "continent": 3
+    },
+    {
+      "name": "Uluru.csv",
+      "declared_path": "Uluru.csv",
+      "assets": [
+        "Uluru_H.dds",
+        "Uluru_T1.dds",
+        "Uluru_H_BLEND.dds",
+        "Uluru_T_BLEND.dds"
+      ],
+      "category": 22,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Sinai.csv",
+      "declared_path": "Amer_Sinai.csv",
+      "assets": [
+        "Amer_Sinai_H.dds",
+        "Amer_Sinai_T1.dds",
+        "Amer_Sinai_H_BLEND.dds",
+        "Amer_Sinai_T_BLEND.dds"
+      ],
+      "category": 23,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Sinai.csv",
+      "declared_path": "Asia_Sinai.csv",
+      "assets": [
+        "Asia_Sinai_H.dds",
+        "Asia_Sinai_T1.dds",
+        "Asia_Sinai_H_BLEND.dds",
+        "Asia_Sinai_T_BLEND.dds"
+      ],
+      "category": 23,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Sinai.csv",
+      "declared_path": "Afri_Sinai.csv",
+      "assets": [
+        "Afri_Sinai_H.dds",
+        "Afri_Sinai_T1.dds",
+        "Afri_Sinai_H_BLEND.dds",
+        "Afri_Sinai_T_BLEND.dds"
+      ],
+      "category": 23,
+      "continent": 3
+    },
+    {
+      "name": "Sinai.csv",
+      "declared_path": "Sinai.csv",
+      "assets": [
+        "Sinai_H.dds",
+        "Sinai_T1.dds",
+        "Sinai_H_BLEND.dds",
+        "Sinai_T_BLEND.dds"
+      ],
+      "category": 23,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Kailash.csv",
+      "declared_path": "Amer_Kailash.csv",
+      "assets": [
+        "Amer_Kailash_H.dds",
+        "Amer_Kailash_T1.dds",
+        "Amer_Kailash_H_BLEND.dds",
+        "Amer_Kailash_T_BLEND.dds"
+      ],
+      "category": 24,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Kailash.csv",
+      "declared_path": "Asia_Kailash.csv",
+      "assets": [
+        "Asia_Kailash_H.dds",
+        "Asia_Kailash_T1.dds",
+        "Asia_Kailash_H_BLEND.dds",
+        "Asia_Kailash_T_BLEND.dds"
+      ],
+      "category": 24,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Kailash.csv",
+      "declared_path": "Afri_Kailash.csv",
+      "assets": [
+        "Afri_Kailash_H.dds",
+        "Afri_Kailash_T1.dds",
+        "Afri_Kailash_H_BLEND.dds",
+        "Afri_Kailash_T_BLEND.dds"
+      ],
+      "category": 24,
+      "continent": 3
+    },
+    {
+      "name": "Kailash.csv",
+      "declared_path": "Kailash.csv",
+      "assets": [
+        "Kailash_H.dds",
+        "Kailash_T1.dds",
+        "Kailash_H_BLEND.dds",
+        "Kailash_T_BLEND.dds"
+      ],
+      "category": 24,
+      "continent": 4
+    },
+    {
+      "name": "Amer_Sri_Pada.csv",
+      "declared_path": "Amer_Sri_Pada.csv",
+      "assets": [
+        "Amer_Sri_Pada_H.dds",
+        "Amer_Sri_Pada_T1.dds",
+        "Amer_Sri_Pada_H_BLEND.dds",
+        "Amer_Sri_Pada_T_BLEND.dds"
+      ],
+      "category": 25,
+      "continent": 1
+    },
+    {
+      "name": "Asia_Sri_Pada.csv",
+      "declared_path": "Asia_Sri_Pada.csv",
+      "assets": [
+        "Asia_Sri_Pada_H.dds",
+        "Asia_Sri_Pada_T1.dds",
+        "Asia_Sri_Pada_H_BLEND.dds",
+        "Asia_Sri_Pada_T_BLEND.dds"
+      ],
+      "category": 25,
+      "continent": 2
+    },
+    {
+      "name": "Afri_Sri_Pada.csv",
+      "declared_path": "Afri_Sri_Pada.csv",
+      "assets": [
+        "Afri_Sri_Pada_H.dds",
+        "Afri_Sri_Pada_T1.dds",
+        "Afri_Sri_Pada_H_BLEND.dds",
+        "Afri_Sri_Pada_T_BLEND.dds"
+      ],
+      "category": 25,
+      "continent": 3
+    },
+    {
+      "name": "Sri_Pada.csv",
+      "declared_path": "Sri_Pada.csv",
+      "assets": [
+        "Sri_Pada_H.dds",
+        "Sri_Pada_T1.dds",
+        "Sri_Pada_H_BLEND.dds",
+        "Sri_Pada_T_BLEND.dds"
+      ],
+      "category": 25,
+      "continent": 4
+    },
+    {
+      "name": "Wonder_Amer_Gibraltar.csv",
+      "declared_path": "Wonder_Amer_Gibraltar.csv",
+      "assets": [
+        "Wonder_Amer_Gibraltar_H.dds",
+        "Wonder_Amer_Gibraltar_T1.dds",
+        "Wonder_Amer_Gibraltar_H_BLEND.dds",
+        "Wonder_Amer_Gibraltar_T_BLEND.dds"
+      ],
+      "category": 26,
+      "continent": 1
+    },
+    {
+      "name": "Wonder_Asia_Gibraltar.csv",
+      "declared_path": "Wonder_Asia_Gibraltar.csv",
+      "assets": [
+        "Wonder_Asia_Gibraltar_H.dds",
+        "Wonder_Asia_Gibraltar_T1.dds",
+        "Wonder_Asia_Gibraltar_H_BLEND.dds",
+        "Wonder_Asia_Gibraltar_T_BLEND.dds"
+      ],
+      "category": 26,
+      "continent": 2
+    },
+    {
+      "name": "Wonder_Afri_Gibraltar.csv",
+      "declared_path": "Wonder_Afri_Gibraltar.csv",
+      "assets": [
+        "Wonder_Afri_Gibraltar_H.dds",
+        "Wonder_Afri_Gibraltar_T1.dds",
+        "Wonder_Afri_Gibraltar_H_BLEND.dds",
+        "Wonder_Afri_Gibraltar_T_BLEND.dds"
+      ],
+      "category": 26,
+      "continent": 3
+    },
+    {
+      "name": "Wonder_Euro_Gibraltar.csv",
+      "declared_path": "Wonder_Euro_Gibraltar.csv",
+      "assets": [
+        "Wonder_Euro_Gibraltar_H.dds",
+        "Wonder_Euro_Gibraltar_T1.dds",
+        "Wonder_Euro_Gibraltar_H_BLEND.dds",
+        "Wonder_Euro_Gibraltar_T_BLEND.dds"
+      ],
+      "category": 26,
+      "continent": 4
+    }
+  ],
+  "category_names": [
+    "Grass",
+    "Plains",
+    "Desert",
+    "Tundra",
+    "Snow",
+    "Grass Hill",
+    "Plains Hill",
+    "Desert Hill",
+    "Tundra Hill",
+    "Snow Hill",
+    "Mountain",
+    "Wonder_Kilimanjaro",
+    "Wonder_Lake_Victoria",
+    "Coast",
+    "Ocean",
+    "Wonder_Geyser",
+    "Wonder_Crater",
+    "Wonder_Potosi",
+    "Wonder_Fuji",
+    "Wonder_Mesa",
+    "Wonder_Reef",
+    "Wonder_Krakatoa",
+    "Wonder_Uluru",
+    "Wonder_Mt_Sinai",
+    "Wonder_Mt_Kailash",
+    "Wonder_Sri_Pada",
+    "Wonder_Gibraltar",
+    "Empty Water Wonder1"
+  ],
+  "art_continent_names": [
+    "Generic",
+    "America",
+    "Asia",
+    "Africa",
+    "Europe"
+  ],
+  "loose_only": [
+    "game/Assets/terrain/pieces/missing_hex.csv"
+  ],
+  "binary_interpretation_area": "C6I-TERRAIN-LIB",
+  "layout": "Not part of the client contract; no native layout or byte ranges supplied."
+}

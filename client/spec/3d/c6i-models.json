@@ -1,0 +1,1367 @@
+{
+  "schema": "C6i-models-1",
+  "provenance": "DATA",
+  "models": [
+    {
+      "path": "game/Assets/DLC/Shared/Decals/RoadsandRails_new.gr2",
+      "sha256": "a29fb855ae85534a7d8b39b7177df326ab1bb80bfe18f30a227537ee6aca0210",
+      "models": [
+        "RR_PL3",
+        "Road_PL3",
+        "Road_HB4",
+        "Road_HB3",
+        "Road_HB2",
+        "RR_HB4",
+        "RR_HB3",
+        "RR_HB2",
+        "RR_PL2",
+        "Road_PL2",
+        "Road_HB1",
+        "Road_PL1",
+        "RR_reg",
+        "Road_Trade",
+        "RR_HB1",
+        "RR_PL1",
+        "Road_reg",
+        "RR_Trade"
+      ],
+      "meshes": [
+        {
+          "name": "RR_PL3",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_PL3",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_HB4",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_HB3",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_HB2",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_HB4",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_HB3",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_HB2",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_PL2",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_PL2",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_HB1",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_PL1",
+          "vertices": 30,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_reg",
+          "vertices": 24,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_Trade",
+          "vertices": 17,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_HB1",
+          "vertices": 14,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_PL1",
+          "vertices": 32,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Road_reg",
+          "vertices": 17,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "RR_Trade",
+          "vertices": 17,
+          "materials": [
+            "01 - Default"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "01 - Default",
+          "maps": [
+            {
+              "usage": "BaseTextureMap",
+              "file": "RoadsandRails_new_D.dds"
+            },
+            {
+              "usage": "HeightTextureMap",
+              "file": "RoadsandRails_new_H.dds"
+            },
+            {
+              "usage": "SpecTextureMap",
+              "file": "RoadsandRails_new_SREF.dds"
+            }
+          ],
+          "shader": "LandmarkShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Resource/Common/MiscData.fpk::bridges.gr2",
+      "sha256": "b5d22b5244a0c45270415a824fc2bed32273843efac11267ef045d78303b8f7e",
+      "models": [
+        "IND_Bridge_End2",
+        "IND_Bridge_Mid",
+        "ANC_Bridge_End2",
+        "ANC_Bridge_Mid",
+        "ANC_Bridge_End1",
+        "IND_Bridge_End1"
+      ],
+      "meshes": [
+        {
+          "name": "IND_Bridge_End2",
+          "vertices": 64,
+          "materials": [
+            "Bridges"
+          ]
+        },
+        {
+          "name": "IND_Bridge_Mid",
+          "vertices": 32,
+          "materials": [
+            "Bridges"
+          ]
+        },
+        {
+          "name": "ANC_Bridge_End2",
+          "vertices": 84,
+          "materials": [
+            "Bridges"
+          ]
+        },
+        {
+          "name": "ANC_Bridge_Mid",
+          "vertices": 28,
+          "materials": [
+            "Bridges"
+          ]
+        },
+        {
+          "name": "ANC_Bridge_End1",
+          "vertices": 84,
+          "materials": [
+            "Bridges"
+          ]
+        },
+        {
+          "name": "IND_Bridge_End1",
+          "vertices": 64,
+          "materials": [
+            "Bridges"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "Bridges",
+          "maps": [
+            {
+              "usage": "Diffuse",
+              "file": "Bridges_DIFF.dds"
+            },
+            {
+              "usage": "BuildingSREF",
+              "file": "Bridges_SREF.dds"
+            },
+            {
+              "usage": "ColorCorrection",
+              "file": "Bridges_DIFF.dds"
+            },
+            {
+              "usage": "FOWColorKey",
+              "file": "Bridges_SREF.dds"
+            }
+          ],
+          "shader": "BuildingShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Forest/Africa/forest_africa_2.gr2",
+      "sha256": "c34bdca0c5ca18abdc404de36c9b1c7d1747d8e2ab7f9cc168a26d11fe008088",
+      "models": [
+        "Plane12",
+        "Plane11",
+        "Plane10",
+        "Plane09",
+        "Plane08",
+        "Plane07",
+        "Plane06",
+        "Plane05",
+        "Plane04",
+        "Plane03",
+        "Plane02",
+        "Plane01"
+      ],
+      "meshes": [
+        {
+          "name": "Plane12",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane11",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane10",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane09",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane08",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane07",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane06",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane05",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane04",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane03",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane02",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane01",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "01 - Default",
+          "maps": [
+            {
+              "usage": "Diffuse",
+              "file": "forest_europe.dds"
+            }
+          ],
+          "shader": "BuildingShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Forest/America/forest_america_2.gr2",
+      "sha256": "c34bdca0c5ca18abdc404de36c9b1c7d1747d8e2ab7f9cc168a26d11fe008088",
+      "models": [
+        "Plane12",
+        "Plane11",
+        "Plane10",
+        "Plane09",
+        "Plane08",
+        "Plane07",
+        "Plane06",
+        "Plane05",
+        "Plane04",
+        "Plane03",
+        "Plane02",
+        "Plane01"
+      ],
+      "meshes": [
+        {
+          "name": "Plane12",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane11",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane10",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane09",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane08",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane07",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane06",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane05",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane04",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane03",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane02",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane01",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "01 - Default",
+          "maps": [
+            {
+              "usage": "Diffuse",
+              "file": "forest_europe.dds"
+            }
+          ],
+          "shader": "BuildingShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Forest/Asia/forest_asia_2.gr2",
+      "sha256": "c34bdca0c5ca18abdc404de36c9b1c7d1747d8e2ab7f9cc168a26d11fe008088",
+      "models": [
+        "Plane12",
+        "Plane11",
+        "Plane10",
+        "Plane09",
+        "Plane08",
+        "Plane07",
+        "Plane06",
+        "Plane05",
+        "Plane04",
+        "Plane03",
+        "Plane02",
+        "Plane01"
+      ],
+      "meshes": [
+        {
+          "name": "Plane12",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane11",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane10",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane09",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane08",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane07",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane06",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane05",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane04",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane03",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane02",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane01",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "01 - Default",
+          "maps": [
+            {
+              "usage": "Diffuse",
+              "file": "forest_europe.dds"
+            }
+          ],
+          "shader": "BuildingShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Forest/Europe/forest_europe_2.gr2",
+      "sha256": "c34bdca0c5ca18abdc404de36c9b1c7d1747d8e2ab7f9cc168a26d11fe008088",
+      "models": [
+        "Plane12",
+        "Plane11",
+        "Plane10",
+        "Plane09",
+        "Plane08",
+        "Plane07",
+        "Plane06",
+        "Plane05",
+        "Plane04",
+        "Plane03",
+        "Plane02",
+        "Plane01"
+      ],
+      "meshes": [
+        {
+          "name": "Plane12",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane11",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane10",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane09",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane08",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane07",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane06",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane05",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane04",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane03",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane02",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        },
+        {
+          "name": "Plane01",
+          "vertices": 9,
+          "materials": [
+            "01 - Default"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "01 - Default",
+          "maps": [
+            {
+              "usage": "Diffuse",
+              "file": "forest_europe.dds"
+            }
+          ],
+          "shader": "BuildingShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Jungle/Africa/jungle_africa_2.gr2",
+      "sha256": "ddf0e7bc4a2216c074ba5a9b129429c9eee6112c08c89cec569b44fe2f3a72d5",
+      "models": [
+        "Tree_Forrest_17",
+        "Tree_Forrest_16",
+        "Tree_Forrest_15",
+        "Tree_Forrest_14",
+        "Tree_Forrest_13",
+        "Tree_Forrest_12",
+        "Tree_Forrest_11",
+        "Tree_Forrest_10",
+        "Tree_Forrest_09",
+        "Tree_Forrest_08",
+        "Tree_Forrest_07",
+        "Tree_Forrest_06",
+        "Tree_Forrest_05",
+        "Tree_Forrest_04",
+        "Tree_Forrest_03",
+        "Tree_Forrest_01",
+        "Tree_Forrest_02"
+      ],
+      "meshes": [
+        {
+          "name": "Tree_Forrest_17",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_16",
+          "vertices": 10,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_15",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_14",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_13",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_12",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_11",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_10",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_09",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_08",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_07",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_06",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_05",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_04",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_03",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_01",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_02",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "Hex",
+          "maps": [
+            {
+              "usage": "BaseSampler",
+              "file": "jungle_asia.dds"
+            }
+          ],
+          "shader": "SimpleShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Jungle/America/jungle_america_2.gr2",
+      "sha256": "ddf0e7bc4a2216c074ba5a9b129429c9eee6112c08c89cec569b44fe2f3a72d5",
+      "models": [
+        "Tree_Forrest_17",
+        "Tree_Forrest_16",
+        "Tree_Forrest_15",
+        "Tree_Forrest_14",
+        "Tree_Forrest_13",
+        "Tree_Forrest_12",
+        "Tree_Forrest_11",
+        "Tree_Forrest_10",
+        "Tree_Forrest_09",
+        "Tree_Forrest_08",
+        "Tree_Forrest_07",
+        "Tree_Forrest_06",
+        "Tree_Forrest_05",
+        "Tree_Forrest_04",
+        "Tree_Forrest_03",
+        "Tree_Forrest_01",
+        "Tree_Forrest_02"
+      ],
+      "meshes": [
+        {
+          "name": "Tree_Forrest_17",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_16",
+          "vertices": 10,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_15",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_14",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_13",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_12",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_11",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_10",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_09",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_08",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_07",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_06",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_05",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_04",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_03",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_01",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_02",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "Hex",
+          "maps": [
+            {
+              "usage": "BaseSampler",
+              "file": "jungle_asia.dds"
+            }
+          ],
+          "shader": "SimpleShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Jungle/Asia/jungle_asia_2.gr2",
+      "sha256": "ddf0e7bc4a2216c074ba5a9b129429c9eee6112c08c89cec569b44fe2f3a72d5",
+      "models": [
+        "Tree_Forrest_17",
+        "Tree_Forrest_16",
+        "Tree_Forrest_15",
+        "Tree_Forrest_14",
+        "Tree_Forrest_13",
+        "Tree_Forrest_12",
+        "Tree_Forrest_11",
+        "Tree_Forrest_10",
+        "Tree_Forrest_09",
+        "Tree_Forrest_08",
+        "Tree_Forrest_07",
+        "Tree_Forrest_06",
+        "Tree_Forrest_05",
+        "Tree_Forrest_04",
+        "Tree_Forrest_03",
+        "Tree_Forrest_01",
+        "Tree_Forrest_02"
+      ],
+      "meshes": [
+        {
+          "name": "Tree_Forrest_17",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_16",
+          "vertices": 10,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_15",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_14",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_13",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_12",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_11",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_10",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_09",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_08",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_07",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_06",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_05",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_04",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_03",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_01",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_02",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "Hex",
+          "maps": [
+            {
+              "usage": "BaseSampler",
+              "file": "jungle_asia.dds"
+            }
+          ],
+          "shader": "SimpleShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Terrain/Jungle/Europe/jungle_europe_2.gr2",
+      "sha256": "ddf0e7bc4a2216c074ba5a9b129429c9eee6112c08c89cec569b44fe2f3a72d5",
+      "models": [
+        "Tree_Forrest_17",
+        "Tree_Forrest_16",
+        "Tree_Forrest_15",
+        "Tree_Forrest_14",
+        "Tree_Forrest_13",
+        "Tree_Forrest_12",
+        "Tree_Forrest_11",
+        "Tree_Forrest_10",
+        "Tree_Forrest_09",
+        "Tree_Forrest_08",
+        "Tree_Forrest_07",
+        "Tree_Forrest_06",
+        "Tree_Forrest_05",
+        "Tree_Forrest_04",
+        "Tree_Forrest_03",
+        "Tree_Forrest_01",
+        "Tree_Forrest_02"
+      ],
+      "meshes": [
+        {
+          "name": "Tree_Forrest_17",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_16",
+          "vertices": 10,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_15",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_14",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_13",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_12",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_11",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_10",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_09",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_08",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_07",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_06",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_05",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_04",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_03",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_01",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        },
+        {
+          "name": "Tree_Forrest_02",
+          "vertices": 9,
+          "materials": [
+            "Hex"
+          ]
+        }
+      ],
+      "material_maps": [
+        {
+          "name": "Hex",
+          "maps": [
+            {
+              "usage": "BaseSampler",
+              "file": "jungle_asia.dds"
+            }
+          ],
+          "shader": "SimpleShader"
+        }
+      ],
+      "world_width": null,
+      "placement": "UNKNOWN; source mesh coordinates are not world widths"
+    }
+  ],
+  "forest_override": "C6-FEATURE3D-04: native forest arrays override authored texture choices; preserve both identities"
+}

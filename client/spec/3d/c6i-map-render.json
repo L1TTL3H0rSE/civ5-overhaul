@@ -1,0 +1,3427 @@
+{
+  "schema": "C6i-map-render-1",
+  "role": "ANALYST under 14a; implementers receive client/spec only",
+  "base_commit": "08b6075aaad74f6065c97fa8cd9e49edb8ac1031",
+  "branch": "codex/C6i",
+  "status": "PARTIAL",
+  "areas_settled": 0,
+  "areas_total": 6,
+  "settled_definition": "An area is settled only when its complete requested native draw behavior is established. Partial DATA coverage does not settle a 1:1 area.",
+  "intent": "Renderer-agnostic original Civ5 look; decision 93 enhanced graphics deferred. No S1d stack decision is made.",
+  "profile": {
+    "exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "database": {
+      "path": "owner/cache/Civ5DebugDatabase.db",
+      "sha256": "0e65f626fa4d588c9c10ba6c7ff503b2247c84007846a29b5f8bd10002ac27f7"
+    },
+    "c6h_database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+    "database_scope": "Current read-only cache differs from C6h historical snapshot; not proof of the original loaded T128 asset choices.",
+    "mod_descriptors": [
+      {
+        "path": "mods/(1) Community Patch/(1) Community Patch (v 151).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/(2) Vox Populi/(2) Vox Populi (v 17).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/(3a) VP - EUI Compatibility Files/(3a) VP - EUI Compatibility Files (v 1).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/(3b) 43 Civs Community Patch/(3b) 43 Civs Community Patch (v 1).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/(4a) Squads for VP/(4a) Squads for VP (v 1).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/(5) Modpack Maker for VP/(5) Modpack Maker for VP (v 1).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/Gedemon's YnAEMP v25/Gedemon's YnAEMP (v 25).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/InfoAddict (v 22)/InfoAddict (v 22).modinfo",
+        "same_as_c4j": true
+      },
+      {
+        "path": "mods/Ingame Editor (v 39)/Ingame Editor (v 39).modinfo",
+        "same_as_c4j": true
+      }
+    ],
+    "map_dimensions": [
+      166,
+      118
+    ],
+    "wrap": [
+      false,
+      false
+    ],
+    "runtime_observed": false
+  },
+  "catalogs": {
+    "asset_identities": [
+      "c6i-assets-01.json",
+      "c6i-assets-02.json",
+      "c6i-assets-03.json"
+    ],
+    "asset_requests": [
+      "c6i-asset-requests-01.json",
+      "c6i-asset-requests-02.json"
+    ],
+    "terrain_pieces": [
+      "c6i-terrain-pieces-01.json",
+      "c6i-terrain-pieces-02.json"
+    ],
+    "piece_library": [
+      "c6i-piece-library.json"
+    ],
+    "materials": [
+      "c6i-materials.json"
+    ],
+    "settings": [
+      "c6i-settings.json"
+    ],
+    "landmarks": [
+      "c6i-landmarks-01.json"
+    ],
+    "fxsxml_dependencies": [
+      "c6i-dependencies-01.json",
+      "c6i-dependencies-02.json",
+      "c6i-dependencies-03.json"
+    ],
+    "models": [
+      "c6i-models.json"
+    ],
+    "icons": [
+      "c6i-resource-icons.json"
+    ],
+    "table_sources": [
+      "c6i-table-sources.json"
+    ],
+    "shader_identities": [
+      "c6i-shader-identities.json"
+    ]
+  },
+  "provenance_inheritance": "Catalog provenance and source identity apply to every contained row/field unless explicitly overridden. BINARY rules carry an area and two independent derivations. UNKNOWN rules carry a measurement proposal.",
+  "per_terrain": [
+    {
+      "ID": 0,
+      "Type": "TERRAIN_GRASS",
+      "ArtDefineTag": "ART_DEF_TERRAIN_GRASS",
+      "Water": 0,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Grass",
+        "Grass Hill"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 1,
+      "Type": "TERRAIN_PLAINS",
+      "ArtDefineTag": "ART_DEF_TERRAIN_PLAINS",
+      "Water": 0,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Plains",
+        "Plains Hill"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 2,
+      "Type": "TERRAIN_DESERT",
+      "ArtDefineTag": "ART_DEF_TERRAIN_DESERT",
+      "Water": 0,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Desert",
+        "Desert Hill"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 3,
+      "Type": "TERRAIN_TUNDRA",
+      "ArtDefineTag": "ART_DEF_TERRAIN_TUNDRA",
+      "Water": 0,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Tundra",
+        "Tundra Hill"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 4,
+      "Type": "TERRAIN_SNOW",
+      "ArtDefineTag": "ART_DEF_TERRAIN_SNOW",
+      "Water": 0,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Snow",
+        "Snow Hill"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 5,
+      "Type": "TERRAIN_COAST",
+      "ArtDefineTag": "ART_DEF_TERRAIN_COAST",
+      "Water": 1,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Coast"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 6,
+      "Type": "TERRAIN_OCEAN",
+      "ArtDefineTag": "ART_DEF_TERRAIN_OCEAN",
+      "Water": 1,
+      "GraphicalOnly": 0,
+      "catalog_folders": [
+        "Ocean"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 7,
+      "Type": "TERRAIN_MOUNTAIN",
+      "ArtDefineTag": "ART_DEF_TERRAIN_MOUNTAIN",
+      "Water": 0,
+      "GraphicalOnly": 1,
+      "catalog_folders": [
+        "Mountain"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    },
+    {
+      "ID": 8,
+      "Type": "TERRAIN_HILL",
+      "ArtDefineTag": "ART_DEF_TERRAIN_HILL",
+      "Water": 1,
+      "GraphicalOnly": 1,
+      "catalog_folders": [
+        "Grass Hill",
+        "Plains Hill",
+        "Desert Hill",
+        "Tundra Hill",
+        "Snow Hill"
+      ],
+      "binding": "name-based catalog navigation only; native selection UNKNOWN"
+    }
+  ],
+  "per_feature": [
+    {
+      "ID": 0,
+      "Type": "FEATURE_ICE",
+      "ArtDefineTag": "ART_DEF_FEATURE_ICE",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": []
+    },
+    {
+      "ID": 1,
+      "Type": "FEATURE_JUNGLE",
+      "ArtDefineTag": "ART_DEF_FEATURE_JUNGLE",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": "EFFECT_BIRDSCATTER",
+      "art_rows": []
+    },
+    {
+      "ID": 2,
+      "Type": "FEATURE_MARSH",
+      "ArtDefineTag": "ART_DEF_FEATURE_MARSH",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": []
+    },
+    {
+      "ID": 3,
+      "Type": "FEATURE_OASIS",
+      "ArtDefineTag": "ART_DEF_FEATURE_OASIS",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        185
+      ]
+    },
+    {
+      "ID": 4,
+      "Type": "FEATURE_FLOOD_PLAINS",
+      "ArtDefineTag": "ART_DEF_FEATURE_FLOOD_PLAINS",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": []
+    },
+    {
+      "ID": 5,
+      "Type": "FEATURE_FOREST",
+      "ArtDefineTag": "ART_DEF_FEATURE_FOREST",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": "EFFECT_BIRDSCATTER",
+      "art_rows": []
+    },
+    {
+      "ID": 6,
+      "Type": "FEATURE_FALLOUT",
+      "ArtDefineTag": "ART_DEF_FEATURE_FALLOUT",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        181
+      ]
+    },
+    {
+      "ID": 7,
+      "Type": "FEATURE_CRATER",
+      "ArtDefineTag": "ART_DEF_FEATURE_CRATER",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        179
+      ]
+    },
+    {
+      "ID": 8,
+      "Type": "FEATURE_FUJI",
+      "ArtDefineTag": "ART_DEF_FEATURE_FUJI",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        182
+      ]
+    },
+    {
+      "ID": 9,
+      "Type": "FEATURE_MESA",
+      "ArtDefineTag": "ART_DEF_FEATURE_MESA",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        184
+      ]
+    },
+    {
+      "ID": 10,
+      "Type": "FEATURE_REEF",
+      "ArtDefineTag": "ART_DEF_FEATURE_REEF",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        186
+      ]
+    },
+    {
+      "ID": 11,
+      "Type": "FEATURE_VOLCANO",
+      "ArtDefineTag": "ART_DEF_FEATURE_VOLCANO",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        188
+      ]
+    },
+    {
+      "ID": 12,
+      "Type": "FEATURE_GIBRALTAR",
+      "ArtDefineTag": "ART_DEF_FEATURE_GIBRALTAR",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": []
+    },
+    {
+      "ID": 13,
+      "Type": "FEATURE_GEYSER",
+      "ArtDefineTag": "ART_DEF_FEATURE_GEYSER",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        183
+      ]
+    },
+    {
+      "ID": 14,
+      "Type": "FEATURE_FOUNTAIN_YOUTH",
+      "ArtDefineTag": "ART_DEF_FEATURE_FOUNTAIN_YOUTH",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        472
+      ]
+    },
+    {
+      "ID": 15,
+      "Type": "FEATURE_POTOSI",
+      "ArtDefineTag": "ART_DEF_FEATURE_POTOSI",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        474
+      ]
+    },
+    {
+      "ID": 16,
+      "Type": "FEATURE_EL_DORADO",
+      "ArtDefineTag": "ART_DEF_FEATURE_EL_DORADO",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        473
+      ]
+    },
+    {
+      "ID": 17,
+      "Type": "FEATURE_ATOLL",
+      "ArtDefineTag": "ART_DEF_FEATURE_ATOLL",
+      "NaturalWonder": 0,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        475,
+        476,
+        477,
+        478,
+        479
+      ]
+    },
+    {
+      "ID": 18,
+      "Type": "FEATURE_SRI_PADA",
+      "ArtDefineTag": "ART_DEF_FEATURE_SRI_PADA",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        413,
+        444
+      ]
+    },
+    {
+      "ID": 19,
+      "Type": "FEATURE_MT_SINAI",
+      "ArtDefineTag": "ART_DEF_FEATURE_MT_SINAI",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        412,
+        443
+      ]
+    },
+    {
+      "ID": 20,
+      "Type": "FEATURE_MT_KAILASH",
+      "ArtDefineTag": "ART_DEF_FEATURE_MT_KAILASH",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        411,
+        442
+      ]
+    },
+    {
+      "ID": 21,
+      "Type": "FEATURE_ULURU",
+      "ArtDefineTag": "ART_DEF_FEATURE_ULURU",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        410,
+        441
+      ]
+    },
+    {
+      "ID": 22,
+      "Type": "FEATURE_LAKE_VICTORIA",
+      "ArtDefineTag": "ART_DEF_FEATURE_LAKE_VICTORIA",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        470
+      ]
+    },
+    {
+      "ID": 23,
+      "Type": "FEATURE_KILIMANJARO",
+      "ArtDefineTag": "ART_DEF_FEATURE_KILIMANJARO",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        468
+      ]
+    },
+    {
+      "ID": 24,
+      "Type": "FEATURE_SOLOMONS_MINES",
+      "ArtDefineTag": "ART_DEF_FEATURE_SOLOMONS_MINES",
+      "NaturalWonder": 1,
+      "PseudoNaturalWonder": 0,
+      "VisibleAlways": 0,
+      "EffectType": null,
+      "art_rows": [
+        469
+      ]
+    }
+  ],
+  "per_resource": [
+    {
+      "ID": 0,
+      "Type": "RESOURCE_IRON",
+      "ArtDefineTag": "ART_DEF_RESOURCE_IRON",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_IRON_MARSH",
+      "ArtDefineTagHeavy": "ART_DEF_RESOURCE_IRON_HEAVY",
+      "AltArtDefineTagHeavy": "ART_DEF_RESOURCE_IRON_HEAVY_MARSH",
+      "TechReveal": "TECH_BRONZE_WORKING",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_IRON]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 0,
+      "art_rows": [
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        208,
+        209,
+        210,
+        211
+      ]
+    },
+    {
+      "ID": 1,
+      "Type": "RESOURCE_HORSE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_HORSE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": "ART_DEF_RESOURCE_SUPERHORSE",
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_ANIMAL_HUSBANDRY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_HORSE]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 1,
+      "art_rows": [
+        206,
+        225,
+        237,
+        239
+      ]
+    },
+    {
+      "ID": 2,
+      "Type": "RESOURCE_COAL",
+      "ArtDefineTag": "ART_DEF_RESOURCE_COAL",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_COAL_MARSH",
+      "ArtDefineTagHeavy": "ART_DEF_RESOURCE_COAL_HEAVY",
+      "AltArtDefineTagHeavy": "ART_DEF_RESOURCE_COAL_HEAVY_MARSH",
+      "TechReveal": "TECH_CHEMISTRY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_COAL]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 2,
+      "art_rows": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        192,
+        193,
+        194,
+        195
+      ]
+    },
+    {
+      "ID": 3,
+      "Type": "RESOURCE_OIL",
+      "ArtDefineTag": "ART_DEF_RESOURCE_OIL",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_OIL_WATER",
+      "ArtDefineTagHeavy": "ART_DEF_RESOURCE_OIL_HEAVY",
+      "AltArtDefineTagHeavy": "ART_DEF_RESOURCE_OIL_HEAVY_WATER",
+      "TechReveal": "TECH_DYNAMITE",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_OIL]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 3,
+      "art_rows": [
+        214,
+        215,
+        216,
+        217,
+        234,
+        235,
+        318,
+        319
+      ]
+    },
+    {
+      "ID": 4,
+      "Type": "RESOURCE_ALUMINUM",
+      "ArtDefineTag": "ART_DEF_RESOURCE_ALUMINUM",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_ALUMINUM",
+      "ArtDefineTagHeavy": "ART_DEF_RESOURCE_ALUMINUM_HEAVY",
+      "AltArtDefineTagHeavy": "ART_DEF_RESOURCE_ALUMINUM_HEAVY",
+      "TechReveal": "TECH_INDUSTRIALIZATION",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_ALUMINUM]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 4,
+      "art_rows": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        189,
+        190
+      ]
+    },
+    {
+      "ID": 5,
+      "Type": "RESOURCE_URANIUM",
+      "ArtDefineTag": "ART_DEF_RESOURCE_URANIUM",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_URANIUM_MARSH",
+      "ArtDefineTagHeavy": "ART_DEF_RESOURCE_URANIUM_HEAVY",
+      "AltArtDefineTagHeavy": "ART_DEF_RESOURCE_URANIUM_HEAVY_MARSH",
+      "TechReveal": "TECH_ATOMIC_THEORY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_URANIUM]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 5,
+      "art_rows": [
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        226,
+        227,
+        228,
+        229
+      ]
+    },
+    {
+      "ID": 6,
+      "Type": "RESOURCE_WHEAT",
+      "ArtDefineTag": "ART_DEF_RESOURCE_WHEAT",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_AGRICULTURE",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_WHEAT]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 6,
+      "art_rows": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        232
+      ]
+    },
+    {
+      "ID": 7,
+      "Type": "RESOURCE_COW",
+      "ArtDefineTag": "ART_DEF_RESOURCE_COW",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_ANIMAL_HUSBANDRY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_COW]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 7,
+      "art_rows": [
+        197,
+        236
+      ]
+    },
+    {
+      "ID": 8,
+      "Type": "RESOURCE_SHEEP",
+      "ArtDefineTag": "ART_DEF_RESOURCE_SHEEP",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_ANIMAL_HUSBANDRY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_SHEEP]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 26,
+      "art_rows": [
+        220,
+        238
+      ]
+    },
+    {
+      "ID": 9,
+      "Type": "RESOURCE_DEER",
+      "ArtDefineTag": "ART_DEF_RESOURCE_DEER",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_TRAPPING",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_DEER]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 8,
+      "art_rows": [
+        7,
+        198
+      ]
+    },
+    {
+      "ID": 10,
+      "Type": "RESOURCE_BANANA",
+      "ArtDefineTag": "ART_DEF_RESOURCE_BANANA",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_AGRICULTURE",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_BANANA]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 11,
+      "art_rows": [
+        191,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245
+      ]
+    },
+    {
+      "ID": 11,
+      "Type": "RESOURCE_FISH",
+      "ArtDefineTag": "ART_DEF_RESOURCE_FISH",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_POTTERY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_FISH]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 9,
+      "art_rows": [
+        31,
+        32,
+        200,
+        201
+      ]
+    },
+    {
+      "ID": 12,
+      "Type": "RESOURCE_STONE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_STONE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_THE_WHEEL",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_STONE]",
+      "IconAtlas": "EXTENDED_RESOURCE_ATLAS",
+      "PortraitIndex": 0,
+      "art_rows": [
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486
+      ]
+    },
+    {
+      "ID": 13,
+      "Type": "RESOURCE_WHALE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_WHALE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_WHALE]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 10,
+      "art_rows": [
+        35,
+        36,
+        230,
+        231
+      ]
+    },
+    {
+      "ID": 14,
+      "Type": "RESOURCE_PEARLS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_PEARLS",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_PEARLS]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 21,
+      "art_rows": [
+        33,
+        34,
+        218,
+        219
+      ]
+    },
+    {
+      "ID": 15,
+      "Type": "RESOURCE_GOLD",
+      "ArtDefineTag": "ART_DEF_RESOURCE_GOLD",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_GOLD",
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_GOLD]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 12,
+      "art_rows": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        205
+      ]
+    },
+    {
+      "ID": 16,
+      "Type": "RESOURCE_SILVER",
+      "ArtDefineTag": "ART_DEF_RESOURCE_SILVER",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_SILVER]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 24,
+      "art_rows": [
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        222
+      ]
+    },
+    {
+      "ID": 17,
+      "Type": "RESOURCE_GEMS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_GEMS",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_GEMS",
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_GEMS]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 13,
+      "art_rows": [
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        204
+      ]
+    },
+    {
+      "ID": 18,
+      "Type": "RESOURCE_MARBLE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_MARBLE",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_MARBLE",
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_MARBLE]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 14,
+      "art_rows": [
+        213,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293
+      ]
+    },
+    {
+      "ID": 19,
+      "Type": "RESOURCE_IVORY",
+      "ArtDefineTag": "ART_DEF_RESOURCE_IVORY",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_IVORY]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 15,
+      "art_rows": [
+        10,
+        212
+      ]
+    },
+    {
+      "ID": 20,
+      "Type": "RESOURCE_FUR",
+      "ArtDefineTag": "ART_DEF_RESOURCE_FURS",
+      "AltArtDefineTag": "ART_DEF_RESOURCE_FURS_HILL",
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_FUR]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 25,
+      "art_rows": [
+        8,
+        9,
+        202,
+        203
+      ]
+    },
+    {
+      "ID": 21,
+      "Type": "RESOURCE_DYE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_DYE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_DYE]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 16,
+      "art_rows": [
+        199,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257
+      ]
+    },
+    {
+      "ID": 22,
+      "Type": "RESOURCE_SPICES",
+      "ArtDefineTag": "ART_DEF_RESOURCE_SPICE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_SPICES]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 17,
+      "art_rows": [
+        223,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275
+      ]
+    },
+    {
+      "ID": 23,
+      "Type": "RESOURCE_SILK",
+      "ArtDefineTag": "ART_DEF_RESOURCE_SILK",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_SILK]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 18,
+      "art_rows": [
+        221,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269
+      ]
+    },
+    {
+      "ID": 24,
+      "Type": "RESOURCE_SUGAR",
+      "ArtDefineTag": "ART_DEF_RESOURCE_SUGAR_ALT",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_SUGAR]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 19,
+      "art_rows": [
+        635,
+        636,
+        637,
+        638,
+        639,
+        640,
+        641
+      ]
+    },
+    {
+      "ID": 25,
+      "Type": "RESOURCE_COTTON",
+      "ArtDefineTag": "ART_DEF_RESOURCE_COTTON",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_COTTON]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 20,
+      "art_rows": [
+        196,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251
+      ]
+    },
+    {
+      "ID": 26,
+      "Type": "RESOURCE_WINE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_WINE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_WINE]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 23,
+      "art_rows": [
+        233,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287
+      ]
+    },
+    {
+      "ID": 27,
+      "Type": "RESOURCE_INCENSE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_INCENSE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_INCENSE]",
+      "IconAtlas": "RESOURCE_ATLAS",
+      "PortraitIndex": 22,
+      "art_rows": [
+        207,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263
+      ]
+    },
+    {
+      "ID": 28,
+      "Type": "RESOURCE_JEWELRY",
+      "ArtDefineTag": "ART_DEF_RESOURCE_ALL",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_JEWELRY]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 3,
+      "art_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        320,
+        321,
+        322,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        414,
+        415,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        457,
+        459,
+        461,
+        462,
+        463,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549
+      ]
+    },
+    {
+      "ID": 29,
+      "Type": "RESOURCE_PORCELAIN",
+      "ArtDefineTag": "ART_DEF_RESOURCE_ALL",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_PORCELAIN]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 4,
+      "art_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        320,
+        321,
+        322,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        414,
+        415,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        457,
+        459,
+        461,
+        462,
+        463,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549
+      ]
+    },
+    {
+      "ID": 30,
+      "Type": "RESOURCE_COPPER",
+      "ArtDefineTag": "ART_DEF_RESOURCE_COPPER",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_COPPER]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 1,
+      "art_rows": [
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436
+      ]
+    },
+    {
+      "ID": 31,
+      "Type": "RESOURCE_SALT",
+      "ArtDefineTag": "ART_DEF_RESOURCE_SALT",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_SALT]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 5,
+      "art_rows": [
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422
+      ]
+    },
+    {
+      "ID": 32,
+      "Type": "RESOURCE_CRAB",
+      "ArtDefineTag": "ART_DEF_RESOURCE_CRAB",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_CRAB]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 2,
+      "art_rows": [
+        408,
+        409,
+        439,
+        440
+      ]
+    },
+    {
+      "ID": 33,
+      "Type": "RESOURCE_TRUFFLES",
+      "ArtDefineTag": "ART_DEF_RESOURCE_TRUFFLES",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_TRUFFLES]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 6,
+      "art_rows": [
+        406,
+        407,
+        437,
+        438
+      ]
+    },
+    {
+      "ID": 34,
+      "Type": "RESOURCE_CITRUS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_CITRUS",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_CITRUS]",
+      "IconAtlas": "EXPANSION_RESOURCE_ATLAS",
+      "PortraitIndex": 0,
+      "art_rows": [
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429
+      ]
+    },
+    {
+      "ID": 35,
+      "Type": "RESOURCE_ARTIFACTS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_ARTIFACTS",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_ARCHAEOLOGY",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_ARTIFACTS]",
+      "IconAtlas": "RESOURCE_ATLAS_EXP2",
+      "PortraitIndex": 3,
+      "art_rows": [
+        445,
+        496
+      ]
+    },
+    {
+      "ID": 36,
+      "Type": "RESOURCE_NUTMEG",
+      "ArtDefineTag": "ART_DEF_RESOURCE_NUTMEG",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_NUTMEG]",
+      "IconAtlas": "RESOURCE_ATLAS_EXP2",
+      "PortraitIndex": 2,
+      "art_rows": [
+        550,
+        551,
+        552,
+        553,
+        554,
+        555,
+        556
+      ]
+    },
+    {
+      "ID": 37,
+      "Type": "RESOURCE_CLOVES",
+      "ArtDefineTag": "ART_DEF_RESOURCE_CLOVES",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_CLOVES]",
+      "IconAtlas": "RESOURCE_ATLAS_EXP2",
+      "PortraitIndex": 1,
+      "art_rows": [
+        557,
+        558,
+        559,
+        560,
+        561,
+        562,
+        563
+      ]
+    },
+    {
+      "ID": 38,
+      "Type": "RESOURCE_PEPPER",
+      "ArtDefineTag": "ART_DEF_RESOURCE_PEPPER",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_PEPPER]",
+      "IconAtlas": "RESOURCE_ATLAS_EXP2",
+      "PortraitIndex": 0,
+      "art_rows": [
+        564,
+        565,
+        566,
+        567,
+        568,
+        569,
+        570
+      ]
+    },
+    {
+      "ID": 39,
+      "Type": "RESOURCE_HIDDEN_ARTIFACTS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_HIDDEN_ARTIFACTS",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": "POLICY_AESTHETICS_FINISHER",
+      "IconString": "[ICON_RES_HIDDEN_ARTIFACTS]",
+      "IconAtlas": "RESOURCE_ATLAS_EXP2",
+      "PortraitIndex": 4,
+      "art_rows": [
+        446,
+        497
+      ]
+    },
+    {
+      "ID": 40,
+      "Type": "RESOURCE_BISON",
+      "ArtDefineTag": "ART_DEF_RESOURCE_BISON",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_TRAPPING",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_BISON]",
+      "IconAtlas": "RESOURCE_ATLAS_DLC_07",
+      "PortraitIndex": 1,
+      "art_rows": [
+        494,
+        495
+      ]
+    },
+    {
+      "ID": 41,
+      "Type": "RESOURCE_COCOA",
+      "ArtDefineTag": "ART_DEF_RESOURCE_COCOA",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_COCOA]",
+      "IconAtlas": "RESOURCE_ATLAS_DLC_07",
+      "PortraitIndex": 0,
+      "art_rows": [
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493
+      ]
+    },
+    {
+      "ID": 42,
+      "Type": "RESOURCE_COFFEE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_COFFEE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_COFFEE]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 1,
+      "art_rows": [
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577
+      ]
+    },
+    {
+      "ID": 43,
+      "Type": "RESOURCE_TEA",
+      "ArtDefineTag": "ART_DEF_RESOURCE_TEA",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_TEA]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 2,
+      "art_rows": [
+        578,
+        579,
+        580,
+        581,
+        582,
+        583,
+        584
+      ]
+    },
+    {
+      "ID": 44,
+      "Type": "RESOURCE_TOBACCO",
+      "ArtDefineTag": "ART_DEF_RESOURCE_TOBACCO",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_TOBACCO]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 3,
+      "art_rows": [
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591
+      ]
+    },
+    {
+      "ID": 45,
+      "Type": "RESOURCE_AMBER",
+      "ArtDefineTag": "ART_DEF_RESOURCE_AMBER",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_AMBER]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 4,
+      "art_rows": [
+        592,
+        593,
+        594,
+        595,
+        596,
+        597,
+        598
+      ]
+    },
+    {
+      "ID": 46,
+      "Type": "RESOURCE_JADE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_JADE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_JADE]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 5,
+      "art_rows": [
+        599,
+        600,
+        601,
+        602,
+        603,
+        604,
+        605
+      ]
+    },
+    {
+      "ID": 47,
+      "Type": "RESOURCE_OLIVE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_OLIVE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_OLIVE]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 6,
+      "art_rows": [
+        606,
+        607,
+        608,
+        609,
+        610,
+        611,
+        612
+      ]
+    },
+    {
+      "ID": 48,
+      "Type": "RESOURCE_PERFUME",
+      "ArtDefineTag": "ART_DEF_RESOURCE_PERFUME",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_PERFUME]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 7,
+      "art_rows": [
+        613,
+        614,
+        615,
+        616,
+        617,
+        618,
+        619
+      ]
+    },
+    {
+      "ID": 49,
+      "Type": "RESOURCE_CORAL",
+      "ArtDefineTag": "ART_DEF_RESOURCE_CORAL",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_CORAL]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 8,
+      "art_rows": [
+        620,
+        621,
+        622,
+        623
+      ]
+    },
+    {
+      "ID": 50,
+      "Type": "RESOURCE_LAPIS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_LAPIS",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_LAPIS]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 9,
+      "art_rows": [
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        634
+      ]
+    },
+    {
+      "ID": 51,
+      "Type": "RESOURCE_GLASS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_ALL",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_GLASS]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 10,
+      "art_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        320,
+        321,
+        322,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        414,
+        415,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        457,
+        459,
+        461,
+        462,
+        463,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549
+      ]
+    },
+    {
+      "ID": 52,
+      "Type": "RESOURCE_BRAZILWOOD",
+      "ArtDefineTag": "ART_DEF_RESOURCE_ALL",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_BRAZILWOOD]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 11,
+      "art_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        320,
+        321,
+        322,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        414,
+        415,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        457,
+        459,
+        461,
+        462,
+        463,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513,
+        514,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529,
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537,
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545,
+        546,
+        547,
+        548,
+        549
+      ]
+    },
+    {
+      "ID": 53,
+      "Type": "RESOURCE_MAIZE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_MAIZE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_AGRICULTURE",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_MAIZE]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 12,
+      "art_rows": [
+        642,
+        643,
+        644,
+        645,
+        646,
+        647,
+        648,
+        649,
+        650
+      ]
+    },
+    {
+      "ID": 54,
+      "Type": "RESOURCE_RICE",
+      "ArtDefineTag": "ART_DEF_RESOURCE_RICE",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_AGRICULTURE",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_RICE]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 13,
+      "art_rows": [
+        651,
+        652,
+        653,
+        654,
+        655,
+        656,
+        657,
+        658,
+        659
+      ]
+    },
+    {
+      "ID": 55,
+      "Type": "RESOURCE_FIGS",
+      "ArtDefineTag": "ART_DEF_RESOURCE_FIGS",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": null,
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_FIGS]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 14,
+      "art_rows": [
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666
+      ]
+    },
+    {
+      "ID": 56,
+      "Type": "RESOURCE_PAPER",
+      "ArtDefineTag": "ART_DEF_RESOURCE_FUR",
+      "AltArtDefineTag": null,
+      "ArtDefineTagHeavy": null,
+      "AltArtDefineTagHeavy": null,
+      "TechReveal": "TECH_WRITING",
+      "PolicyReveal": null,
+      "IconString": "[ICON_RES_PAPER]",
+      "IconAtlas": "RESOURCE_ATLAS_VP",
+      "PortraitIndex": 15,
+      "art_rows": []
+    }
+  ],
+  "table_provenance": {
+    "provenance": "DATA",
+    "source": {
+      "path": "owner/cache/Civ5DebugDatabase.db",
+      "sha256": "0e65f626fa4d588c9c10ba6c7ff503b2247c84007846a29b5f8bd10002ac27f7"
+    }
+  },
+  "parameters": {
+    "bicubic": {
+      "provenance": "BINARY",
+      "area": "C6I-TERRAIN-CUBIC",
+      "A": [
+        -0.125,
+        0.875,
+        -0.875,
+        0.125
+      ],
+      "B": [
+        0.375,
+        -1.5,
+        1.125,
+        0
+      ],
+      "C": [
+        -0.375,
+        0,
+        0.375,
+        0
+      ],
+      "D": [
+        0.125,
+        0.75,
+        0.125,
+        0
+      ],
+      "formula": "w(t)=A*t^3+B*t^2+C*t+D; H(u,v)=sum_j w(v)[j]*sum_i w(u)[i]*H[j][i]",
+      "domain": [
+        0,
+        1
+      ],
+      "sample_order": "four rows of four; u within rows, v across rows",
+      "rounding": "coefficients exact binary32; analytical vectors use double and tolerance 0.00001, not a GPU bit-exact claim"
+    },
+    "forest_art": {
+      "provenance": "BINARY",
+      "area": "C6I-FOREST-ART",
+      "slots": [
+        "europe",
+        "america",
+        "asia",
+        "africa",
+        "europe"
+      ],
+      "model_template": "{kind}_{continent}_2.gr2",
+      "texture_template": "{kind}_{continent}_2.dds",
+      "overlay_template": "{kind}_overlay_{continent}_2.dds"
+    },
+    "forest_batch": {
+      "provenance": "BINARY",
+      "area": "C6I-FOREST-BATCH",
+      "multiple": 90,
+      "reciprocal_float32": 0.011111111380159855,
+      "input_domain": "integer 0..10000; no negative or overflow contract"
+    },
+    "core_fog": {
+      "provenance": "CORPUS-public",
+      "OFF": 0,
+      "UNEXPLORED": 1,
+      "NOVIS": 2
+    },
+    "water_world_z": null,
+    "sun_direction": null,
+    "sun_color": null,
+    "ambient": null,
+    "fog_distance_start": null,
+    "fog_distance_end": null,
+    "river_width": null,
+    "road_width": null,
+    "rail_width": null,
+    "cpu_grid": {
+      "provenance": "BINARY",
+      "area": "C6I-TERRAIN-CPUGRID",
+      "rule": "C6-TERRAIN3D-11",
+      "domain": "integer extents 1..65, sample step 1..64; bounded no-overflow slice",
+      "dimensions": "N(extent,s)=floor((extent+s-2)/s)+1",
+      "axis_samples": "sample[i]=min(i*s,extent-1)",
+      "vertex_order": "x fastest: index=y*Nx+x",
+      "native_loaded_sample_provider": null
+    },
+    "grid_indices": {
+      "provenance": "BINARY",
+      "area": "C6I-TERRAIN-INDICES",
+      "rule": "C6-TERRAIN3D-12",
+      "domain": "integer vertex extents 1..65, index step 1..64",
+      "index_type": "unsigned 16-bit",
+      "traversal": "block=1,1+6*k,...<Nx; for each block y=1,1+k,...<Ny; x=block,block+k,...<min(block+6*k,Nx)",
+      "corners": {
+        "TL": "(y-1)*Nx+x-1",
+        "TR": "(y-1)*Nx+min(x+k-1,Nx-1)",
+        "BL": "min(y+k-1,Ny-1)*Nx+x-1",
+        "BR": "min(y+k-1,Ny-1)*Nx+min(x+k-1,Nx-1)"
+      },
+      "odd_x": [
+        "BR",
+        "TR",
+        "BL",
+        "BL",
+        "TR",
+        "TL"
+      ],
+      "even_x": [
+        "BR",
+        "TR",
+        "TL",
+        "BL",
+        "BR",
+        "TL"
+      ],
+      "owner_admitted_index_step": null
+    }
+  },
+  "owner_samples": [
+    {
+      "name": "Rome",
+      "grid": [
+        65,
+        33
+      ],
+      "terrain": "TERRAIN_PLAINS",
+      "feature": null,
+      "plot_type": 2,
+      "world": [
+        -1120.07080078125,
+        -1440.9263916015625,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    },
+    {
+      "name": "Rome east",
+      "grid": [
+        66,
+        33
+      ],
+      "terrain": "TERRAIN_PLAINS",
+      "feature": null,
+      "plot_type": 2,
+      "world": [
+        -1056.07177734375,
+        -1440.9256591796875,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    },
+    {
+      "name": "Rome northeast",
+      "grid": [
+        66,
+        34
+      ],
+      "terrain": "TERRAIN_GRASS",
+      "feature": "FEATURE_FOREST",
+      "plot_type": 2,
+      "world": [
+        -1088.07080078125,
+        -1385.5008544921875,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    },
+    {
+      "name": "Rome northwest",
+      "grid": [
+        65,
+        34
+      ],
+      "terrain": "TERRAIN_GRASS",
+      "feature": null,
+      "plot_type": 1,
+      "world": [
+        -1152.0693359375,
+        -1385.501708984375,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    },
+    {
+      "name": "Rome west",
+      "grid": [
+        64,
+        33
+      ],
+      "terrain": "TERRAIN_GRASS",
+      "feature": null,
+      "plot_type": 2,
+      "world": [
+        -1184.0693359375,
+        -1440.92724609375,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    },
+    {
+      "name": "Rome southwest",
+      "grid": [
+        65,
+        32
+      ],
+      "terrain": "TERRAIN_COAST",
+      "feature": null,
+      "plot_type": 3,
+      "world": [
+        -1152.07080078125,
+        -1496.35205078125,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    },
+    {
+      "name": "Rome southeast",
+      "grid": [
+        66,
+        32
+      ],
+      "terrain": "TERRAIN_COAST",
+      "feature": null,
+      "plot_type": 3,
+      "world": [
+        -1088.07177734375,
+        -1496.3514404296875,
+        null,
+        1
+      ],
+      "art_continent": null,
+      "selected_piece": null,
+      "loaded_height": null,
+      "provenance": "CORPUS C6h hashed T128 results",
+      "status": "inherited identity/XY; assets and loaded Z remain UNKNOWN"
+    }
+  ],
+  "families": [
+    {
+      "id": "C6-TERRAIN3D",
+      "title": "Terrain surface and piece library",
+      "rules": [
+        {
+          "id": "C6-TERRAIN3D-01",
+          "provenance": "CORPUS",
+          "evidence": [
+            "C6h native world contract",
+            "C6h owner map profile"
+          ],
+          "behavior": "Consume C6h Z-up world, global odd-row parity and padded height-raster basis. Owner T128 is 166 by 118 with neither axis wrapping. S1 radius-one Y-up coordinates are a separate preview convention."
+        },
+        {
+          "id": "C6-TERRAIN3D-02",
+          "provenance": "DATA",
+          "evidence": [
+            "300 installed piece CSVs and 1200 referenced DDS identities"
+          ],
+          "behavior": "A piece descriptor declares H, T1, H_BLEND and T_BLEND dependencies. Preserve descriptor version and dimensions: this inventory includes 4 by 4 and 10 by 10 descriptors. Descriptor dimensions are not mesh subdivisions."
+        },
+        {
+          "id": "C6-TERRAIN3D-03",
+          "provenance": "DATA",
+          "evidence": [
+            "c6i-piece-library.json",
+            "C6I-TERRAIN-LIB"
+          ],
+          "behavior": "The installed compiled catalog contains 299 named entries, all matched to source descriptors. The extra loose missing_hex.csv is not in that catalog. Category, database terrain ID, material ID and art-continent ID are separate namespaces."
+        },
+        {
+          "id": "C6-TERRAIN3D-04",
+          "provenance": "CORPUS",
+          "evidence": [
+            "C6h C6-WORLD-05 and numeric profile"
+          ],
+          "behavior": "For qualified C6h raw height samples, use unsigned low16 red times the inherited binary32 reciprocal of 255 times world Z scale. Raw source pieces do not establish the composed loaded sample, and the hover plane Z=12 does not establish ground height."
+        },
+        {
+          "id": "C6-TERRAIN3D-05",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-TERRAIN-TESS"
+          ],
+          "behavior": "The bicubic draw path requires both the effective advanced-GPU flag and bicubic flag. Disabling advanced GPU clears bicubic during settings normalization and selects another terrain draw path. The captured owner INI requests advanced GPU=0 and bicubic=1; its live reopening is unobserved.",
+          "confidence": "high",
+          "derivations": [
+            "settings-normalization control flow",
+            "independent terrain-cell draw branch and buffer selection"
+          ]
+        },
+        {
+          "id": "C6-TERRAIN3D-06",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-TERRAIN-CUBIC"
+          ],
+          "behavior": "The bounded bicubic path evaluates a tensor product over sixteen source heights, using the four coefficient vectors in parameters.bicubic. This is a rectangular patch, not a fixed triangle fan per hex. Do not substitute a generic Catmull-Rom or S1 interpolation kernel.",
+          "confidence": "high",
+          "derivations": [
+            "CPU terrain constant producer supplies the four cubic coefficient vectors",
+            "independent registered domain shader consumes those vectors over sixteen control points"
+          ]
+        },
+        {
+          "id": "C6-TERRAIN3D-07",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-TERRAIN-CUBIC"
+          ],
+          "behavior": "The qualified terrain hull stage uses sixteen input/output control points, a quad domain, integer partitioning, and counterclockwise triangle output. All four edge factors and both inside factors use one supplied factor. World-cell partition, supplied factor policy and fallback triangle mesh remain unresolved.",
+          "confidence": "high",
+          "derivations": [
+            "two registered terrain hull-stage variants agree on declarations and six factors",
+            "independent terrain patch draw preparation and sixteen-point domain-stage input"
+          ]
+        },
+        {
+          "id": "C6-TERRAIN3D-08",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-TERRAIN-COMPOSE"
+          ],
+          "behavior": "Piece choice, six-way neighborhood mask interpretation, random selection/seed, rotations, H/T1/H_BLEND/T_BLEND composition, feature/hill/wonder priority and loaded raster seams are not settled. No universal terrain/hill/mountain height or linear neighbor mix is authorized.",
+          "proposal": "A6-C6I-SURFACE"
+        },
+        {
+          "id": "C6-TERRAIN3D-09",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-TERRAIN-TESS"
+          ],
+          "behavior": "The active owner cell partition, admitted sample/index steps, cell LOD, stitch strips and terrain detail mapping are not settled. Rules 11/12 establish bounded CPU grid arithmetic and connectivity, not the loaded owner mesh. A bicubic formula alone does not reproduce the owner profile with advanced GPU disabled.",
+          "proposal": "A6-C6I-MESH"
+        },
+        {
+          "id": "C6-TERRAIN3D-10",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-COAST"
+          ],
+          "behavior": "Coast spline application to the composed landscape, beach masks, character interpolation and the relation of authored coast levels to world Z remain unsettled.",
+          "proposal": "A6-C6I-COAST"
+        },
+        {
+          "id": "C6-TERRAIN3D-11",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-TERRAIN-CPUGRID"
+          ],
+          "behavior": "For a supplied rectangular raster extent W,H and positive integer sample step s, the CPU fallback allocates and fills Nx=floor((W+s-2)/s)+1 by Ny=floor((H+s-2)/s)+1 vertices. Axis samples are min(i*s,extent-1). This is a raster grid, not a fixed vertex count per hex; loaded extent, admission and seams remain gated.",
+          "confidence": "high",
+          "derivations": [
+            "CPU fallback allocator independently computes both grid dimensions and vertex capacity",
+            "separate scheduled fallback worker recomputes dimensions and clamps each axis sample at the last raster point"
+          ]
+        },
+        {
+          "id": "C6-TERRAIN3D-12",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-TERRAIN-INDICES"
+          ],
+          "behavior": "For supplied vertex-grid dimensions and positive index step, use the alternating-column quad diagonals and six-column-block traversal specified in parameters.grid_indices. The CPU fallback worker and the separate shared grid-index generator agree. Index step and raster sampling step are distinct inputs at the consumer boundary; neither is inferred from a hex descriptor size.",
+          "confidence": "high",
+          "derivations": [
+            "fallback worker has an inline two-triangle emission loop with column-parity branch",
+            "independent shared grid-index generator used by the GPU and auxiliary grids has the same corner selection, traversal and parity branch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C6-MATERIAL3D",
+      "title": "Materials, light and atmosphere",
+      "rules": [
+        {
+          "id": "C6-MATERIAL3D-01",
+          "provenance": "DATA",
+          "evidence": [
+            "two installed TerrainDef.csv tables"
+          ],
+          "behavior": "Look up material data by table identity, art continent and material ID. The eight columns preserve diffuse, heightmap, specmap, base dominance, texture scale and projection. NULL is absent, not a filename. Both 41-row tables are retained because their rows differ."
+        },
+        {
+          "id": "C6-MATERIAL3D-02",
+          "provenance": "DATA",
+          "evidence": [
+            "TerrainDef.csv header and row values"
+          ],
+          "behavior": "Preserve authored texture_scale and projection values without substituting S1 tiling or PBR parameters. The header labels projection 0 horizontal and 1 vertical. A heightmap column is not proof of a tangent-space normal map."
+        },
+        {
+          "id": "C6-MATERIAL3D-03",
+          "provenance": "CORPUS",
+          "evidence": [
+            "C4j VFS rules and fresh mod descriptor identities"
+          ],
+          "behavior": "Resolve an art request through the qualified C4j mod-import and eligible loose-mount rules. Record differing packed candidates as UNKNOWN when graphics package admission is unmeasured. An identical payload across packages settles bytes, not the physical winner."
+        },
+        {
+          "id": "C6-MATERIAL3D-04",
+          "provenance": "DATA",
+          "evidence": [
+            "lighting and screen-map texture identities"
+          ],
+          "behavior": "Preserve Sunlight_*_Terrain, ShadowLight_*_Terrain and SpecScreenMap candidates with hashes and quality variants. These authored textures do not by themselves specify a sun direction, ambient intensity or color-space equation."
+        },
+        {
+          "id": "C6-MATERIAL3D-05",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-MATERIAL-SHADERS"
+          ],
+          "behavior": "Native normal derivation, material weight normalization/dominance, scale-to-world UV transform, specular exponent/response, shadow filtering, light LUT coordinates, color correction and final blend space are unsettled.",
+          "proposal": "A6-C6I-MATERIAL"
+        },
+        {
+          "id": "C6-MATERIAL3D-06",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-MATERIAL-LIGHT"
+          ],
+          "behavior": "Default loaded sun direction/color, ambient contribution and their quality-dependent updates lack two independent qualified derivations. No map-lighting XML with these defaults was established; leader-light files are not substitutes.",
+          "proposal": "A6-C6I-LIGHT"
+        },
+        {
+          "id": "C6-MATERIAL3D-07",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-DISTANCE-FOG"
+          ],
+          "behavior": "DistanceFog consumes FogColor/FogRamp candidates, but near/far distances, density units, height term and final blend equation are not established. Camera far clip is not an atmosphere distance.",
+          "proposal": "A6-C6I-ATMOSPHERE"
+        }
+      ]
+    },
+    {
+      "id": "C6-WATER3D",
+      "title": "Coast, ocean and lake water",
+      "rules": [
+        {
+          "id": "C6-WATER3D-01",
+          "provenance": "DATA",
+          "evidence": [
+            "CoastStyles.xml"
+          ],
+          "behavior": "Preserve each of the thirteen named coast styles and its separate HighBeach, LowBeach, Waterline and smoothing fields. Preserve 65535 sentinels as authored. A HighBeach value is not the water plane."
+        },
+        {
+          "id": "C6-WATER3D-02",
+          "provenance": "DATA",
+          "evidence": [
+            "CoastStyles.xml character list",
+            "nine CoastCharacterSpline text assets"
+          ],
+          "behavior": "Character references address the declared ordered water/surf/beach list. The nine files are distinct dependencies; do not substitute a generic shore curve or convert the values to world units without the unresolved coast transform."
+        },
+        {
+          "id": "C6-WATER3D-03",
+          "provenance": "DATA",
+          "evidence": [
+            "water, river and shoreline asset identities"
+          ],
+          "behavior": "The installed candidates include waterbumps16.lean, waterdepthcolor_new.dds, river_diffuse_new.dds, river_alpha_new.dds, riversmooth16.lean, riverrough_new16.lean and Wave_Coastline_ALL.dds. The binary water/shore areas locate consumers, but this asset list does not settle sampling or animation parameters."
+        },
+        {
+          "id": "C6-WATER3D-04",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "CvPlot::isLake/updateWaterFlags",
+            "CvPlot::isWater"
+          ],
+          "behavior": "Water terrain classification and lake membership are different core facts. Lake is a cached landmass-derived property, not simply TERRAIN_COAST or a fake feature row. An unavailable lake provider remains unknown."
+        },
+        {
+          "id": "C6-WATER3D-05",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-WATER"
+          ],
+          "behavior": "Ocean/coast/lake surface elevation, depth-to-color/opacity, normal and reflection blend, animation periods/directions and quality selection are not fully derived. Do not treat an authored coast Waterline number as world water Z.",
+          "proposal": "A6-C6I-WATER"
+        },
+        {
+          "id": "C6-WATER3D-06",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-COAST",
+            "C6I-WATER"
+          ],
+          "behavior": "Foam strip placement, amplitude, phase, width, coast/lake suppression and river-mouth joins are unsettled even though a coastline wave texture and wave shader family exist.",
+          "proposal": "A6-C6I-FOAM"
+        }
+      ]
+    },
+    {
+      "id": "C6-RIVERROAD3D",
+      "title": "River edges, routes and bridges",
+      "rules": [
+        {
+          "id": "C6-RIVERROAD3D-01",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "CvWorldBuilderMapLoader river conversion",
+            "CvPlot river setters and getters"
+          ],
+          "behavior": "Preserve IsWOfRiver, IsNWOfRiver and IsNEOfRiver presence separately from flow. In a map base record, masks 1/2/4 are presence, 8/16/32 select the opposite flow. A flow bit without presence creates no river. These property names do not directly name a west/northwest/northeast drawing edge."
+        },
+        {
+          "id": "C6-RIVERROAD3D-02",
+          "provenance": "DATA",
+          "evidence": [
+            "RoadsandRails_new.gr2 model graph"
+          ],
+          "behavior": "The source route asset has eighteen named road/rail parts: regular, PL1..3, HB1..4 and Trade for each. Source model names and material dependencies are catalog facts; their raw bounds are not map widths."
+        },
+        {
+          "id": "C6-RIVERROAD3D-03",
+          "provenance": "DATA",
+          "evidence": [
+            "Bridges.gr2 model graph"
+          ],
+          "behavior": "The bridge asset has six named Ancient/Industrial End1/Mid/End2 parts. Preserve its BuildingShader material declarations and texture dependencies. Placement, era choice and deck height remain unresolved."
+        },
+        {
+          "id": "C6-RIVERROAD3D-04",
+          "provenance": "DATA",
+          "evidence": [
+            "decal_filenames.xml"
+          ],
+          "behavior": "Keep all ten parent decal groups and their entries. Main_Road priority=.7, Detail_Road=.6, Crops=.5, floodplain/riverbank=.4. Riverbank heightmaps name grey.dds. Child labels repeat across different parents; do not flatten them into a unique child-name map. These values do not prove painter order."
+        },
+        {
+          "id": "C6-RIVERROAD3D-05",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CL4/CL5 observation projection and observation_details.h",
+            "C6-FOG knowledge boundary"
+          ],
+          "behavior": "Version-2 current.river_edges exposes east=IsWOfRiver, southeast=IsNWOfRiver and southwest=IsNEOfRiver presence only, not flow; require successful coverage and boolean values. Hidden current is null. Remembered route is separate from current pillage and river topology. Unknown neighboring dependencies are not absent edges. The strategic-view atlas is not 3D geometry."
+        },
+        {
+          "id": "C6-RIVERROAD3D-06",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-RIVERROAD"
+          ],
+          "behavior": "Native edge-to-spline layout, river widths/depth/flow UVs, confluences, route center curves/widths, road/rail joining, terrain draping, pillage appearance and bridge crossings remain unsettled.",
+          "proposal": "A6-C6I-RIVERROAD"
+        }
+      ]
+    },
+    {
+      "id": "C6-FOG3D",
+      "title": "Visibility and normal-view fog",
+      "rules": [
+        {
+          "id": "C6-FOG3D-01",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "CvPlot::GetActiveFogOfWarMode",
+            "CvEnums.h FogOfWarModeTypes"
+          ],
+          "behavior": "For the active team with debug=false, unrevealed selects core UNEXPLORED=1; revealed and invisible selects NOVIS=2; revealed and visible selects OFF=0. Core, Lua-event and renderer-cache integers are separate domains."
+        },
+        {
+          "id": "C6-FOG3D-02",
+          "provenance": "CORPUS",
+          "evidence": [
+            "CL4/CL5 player observation",
+            "C6-FOG-01/02/07"
+          ],
+          "behavior": "Only a complete successful unrestricted viewer observation with map dimensions supports treating an omitted plot as unrevealed. A present hidden plot has current=null, retaining qualified remembered owner/improvement/route only. Version/coverage errors or restricted observer/terminal projections do not establish unexplored terrain."
+        },
+        {
+          "id": "C6-FOG3D-03",
+          "provenance": "DATA",
+          "evidence": [
+            "FluidFOWSettings.xml"
+          ],
+          "behavior": "Keep all eighteen authored fog-particle parameters, including raw f-suffixed values. FogHeight=11, HeightVariation=50f and SpawnFrequency=22 do not establish world units or a frame/second conversion. Do not replace this cloud configuration with strategic-view alpha .6."
+        },
+        {
+          "id": "C6-FOG3D-04",
+          "provenance": "DATA",
+          "evidence": [
+            "FogColor.csv",
+            "FogRamp and cloud texture identities"
+          ],
+          "behavior": "Distance fog RGB bytes are [146,182,243]. Cloud texture candidates and distance-fog ramp are different assets. RGB/255 is only normalized byte arithmetic here; color space and the rendered 3D fog blend remain unknown."
+        },
+        {
+          "id": "C6-FOG3D-05",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-FOW"
+          ],
+          "behavior": "Normal-view cloud mask construction, revealed-hidden darkening, soft frontier width, particle motion, quality branches, cache population and core-to-renderer state transitions are not fully qualified.",
+          "proposal": "A6-C6I-FOW"
+        }
+      ]
+    },
+    {
+      "id": "C6-FEATURE3D",
+      "title": "Features, resources and per-plot asset candidates",
+      "rules": [
+        {
+          "id": "C6-FEATURE3D-01",
+          "provenance": "DATA",
+          "evidence": [
+            "hashed effective Terrains/Features/Resources tables"
+          ],
+          "behavior": "Resolve IDs through this database snapshot and preserve symbolic type names. Feature/resource absence is separate from an art-tag lookup. Enumerate all primary/alt/heavy tags as candidates; database metadata does not select the native active variant."
+        },
+        {
+          "id": "C6-FEATURE3D-02",
+          "provenance": "DATA",
+          "evidence": [
+            "ArtDefine_Landmarks effective rows"
+          ],
+          "behavior": "A catalog candidate join matches the requested ResourceType art tag exactly and preserves Era, State, Scale, ImprovementType, LayoutHandler, TerrainContour and Tech. It is not the native placement algorithm. ART_DEF_RESOURCE_ALL must not cause every joined generic improvement to be drawn on a plot."
+        },
+        {
+          "id": "C6-FEATURE3D-03",
+          "provenance": "DATA",
+          "evidence": [
+            "declared FXSXML references and hashed candidate closure"
+          ],
+          "behavior": "For every candidate FXSXML preserve declared Mesh/Animation/Texture and other file references, then qualified VFS candidates and hashes. Missing authoring TGA/PSD/FTSXML references are unresolved declarations, not proof that runtime rendering fails. No unlisted filename is fabricated."
+        },
+        {
+          "id": "C6-FEATURE3D-04",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-FOREST-ART"
+          ],
+          "behavior": "The inspected forest/jungle arrays map art slots 0 and 4 to Europe, 1 America, 2 Asia, 3 Africa, using _2.gr2, _2.dds and overlay_*_2.dds names. Do not reuse the S1 old forest_europe.gr2 asset or assume the map name chooses art slot 4.",
+          "confidence": "high",
+          "derivations": [
+            "forest/jungle model and texture name-array initialization",
+            "independent forest model loading loops consume five entries in each array; installed model graphs verify names"
+          ]
+        },
+        {
+          "id": "C6-FEATURE3D-05",
+          "provenance": "BINARY",
+          "evidence": [
+            "C6I-FOREST-BATCH"
+          ],
+          "behavior": "The bounded nonnegative count input is rounded to a multiple of 90: float32 division by 90 via the stored reciprocal, then floor(value+.5), times 90. Forest placement and shader instance capacity independently use batches of 90. This is not ninety or 360 trees per plot.",
+          "confidence": "high",
+          "derivations": [
+            "forest XML count reader and rounding path",
+            "separate ninety-instance placement builder and forest vertex-shader array capacity"
+          ]
+        },
+        {
+          "id": "C6-FEATURE3D-06",
+          "provenance": "DATA",
+          "evidence": [
+            "forests.xml",
+            "eight forest/jungle _2 model graphs"
+          ],
+          "behavior": "Authored forest settings are random=360, gridded=0, num_tiles=4, overlay_alpha=.60, space_between=1.33. Each inspected forest _2 file has twelve meshes; each jungle _2 file has seventeen. Counts and authoring names do not establish per-plot density or camera-facing behavior."
+        },
+        {
+          "id": "C6-FEATURE3D-07",
+          "provenance": "DATA",
+          "evidence": [
+            "IceSettings.xml and IceSettings_Low.xml"
+          ],
+          "behavior": "Preserve both ice configuration profiles. High/low FarSamples are 48/16, NearSamples 16/8 and LatticeVertsPerHex 12/8; other declared numeric fields remain in c6i-settings. These are ice-generation settings, not terrain tessellation defaults."
+        },
+        {
+          "id": "C6-FEATURE3D-08",
+          "provenance": "DATA",
+          "evidence": [
+            "Resources and IconTextureAtlases"
+          ],
+          "behavior": "A resource UI icon candidate is determined by IconAtlas, PortraitIndex and a requested atlas IconSize. Index quotient/remainder gives the atlas row/column; do not use a UI icon as proof of the 3D resource model or enable icons contrary to user settings."
+        },
+        {
+          "id": "C6-FEATURE3D-09",
+          "provenance": "CORPUS-public",
+          "evidence": [
+            "CvPlot::getResourceType(team)",
+            "CL4/CL5 observer exclusion"
+          ],
+          "behavior": "Consume a team-qualified resource value. Core reveal rules include team/plot force-reveal and debug/observer paths, and barbarian-camp suppression; checking TechReveal alone is insufficient. Rendering must not call unrestricted getResourceType() to fill hidden or unavailable observations."
+        },
+        {
+          "id": "C6-FEATURE3D-10",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "C6I-FOREST-ART",
+            "C6I-RIVERROAD"
+          ],
+          "behavior": "Native forest/jungle random seed, placement/density/culling, marsh and floodplain path choice, oasis/wonder placement, resource alt/heavy selection, landmark snapshot layout and terrain contour application remain unsettled.",
+          "proposal": "A6-C6I-FEATURES"
+        },
+        {
+          "id": "C6-FEATURE3D-11",
+          "provenance": "UNKNOWN",
+          "evidence": [
+            "CvPlot::GetContinentType",
+            "CL4/CL5 observation fields"
+          ],
+          "behavior": "The loaded owner per-plot art-continent provider is not present in the audited observation projection. Geographic continent, map filename and S1 explicit Europe selection do not supply it; the public core can change art continent for farm appearance.",
+          "proposal": "A6-C6I-ARTCONTINENT"
+        }
+      ]
+    }
+  ],
+  "rule_count": 47,
+  "resolved_rule_count": 35,
+  "unknown_rule_count": 12,
+  "vector_suite": "c6i",
+  "vector_count": null,
+  "runtime_conformance": "NOT RUN. No game, engine or renderer executed; analytical vectors do not prove native pixels.",
+  "catalog_integrity": [
+    {
+      "path": "c6i-settings.json",
+      "bytes": 17270,
+      "sha256": "66641ec5fd868e198a9ebd9527daafa1aec3a9e82707b8ea0619af5c7319f23a"
+    },
+    {
+      "path": "c6i-materials.json",
+      "bytes": 24970,
+      "sha256": "f90b5fcbb864ea2800ce134637442ff9c47c42b8d0935d0f1f3740fb12a19650"
+    },
+    {
+      "path": "c6i-terrain-pieces-01.json",
+      "bytes": 644395,
+      "sha256": "11955f31e2a7b3679d23ee5af6e40ae70ba69b2bba353fa288139c16adde6245"
+    },
+    {
+      "path": "c6i-terrain-pieces-02.json",
+      "bytes": 114639,
+      "sha256": "e618c977f3bf96d86f3c07e7dec6fd5883882f7b5a3e3ca278ddce7abf74abee"
+    },
+    {
+      "path": "c6i-piece-library.json",
+      "bytes": 96193,
+      "sha256": "976f9f199b3c298538ce848385e843a152eb54fc1da48b9083b4f6547fa9692e"
+    },
+    {
+      "path": "c6i-models.json",
+      "bytes": 29345,
+      "sha256": "f7ed27e9e8af5d290a1dff6779bdb57b00c2b7885cfca8eff16844a02fbc4596"
+    },
+    {
+      "path": "c6i-landmarks-01.json",
+      "bytes": 234065,
+      "sha256": "5735f31362e72e68889ab64a796eb9cbe724944f700271be6adbab2acc691f0e"
+    },
+    {
+      "path": "c6i-dependencies-01.json",
+      "bytes": 644108,
+      "sha256": "f9edf9657979f704b0615f4ca889f69dc3de41af1acec11a41c6f6aae497b712"
+    },
+    {
+      "path": "c6i-dependencies-02.json",
+      "bytes": 647241,
+      "sha256": "47209b4aaa7174f86d9576659f64c4f6a98dfdb40738a34c0fc504a6f708dc4b"
+    },
+    {
+      "path": "c6i-dependencies-03.json",
+      "bytes": 159903,
+      "sha256": "c19ebbba6829bcc405515a1dc5877be70d8d7be029f094819226ec425d50dc7e"
+    },
+    {
+      "path": "c6i-resource-icons.json",
+      "bytes": 4596,
+      "sha256": "6398295e59c962e5feae850ea969720f8fbb2f9ff0a5376355f0e85bc0bad5c9"
+    },
+    {
+      "path": "c6i-table-sources.json",
+      "bytes": 16920,
+      "sha256": "9716d248da584ad446828019546267126694bbc3eb2d0bb2b550c6c52ee4956a"
+    },
+    {
+      "path": "c6i-assets-01.json",
+      "bytes": 632617,
+      "sha256": "8503400acb58450d530d654bd0ea908dd2eb36ceea03d0c73ffbfdc96154590b"
+    },
+    {
+      "path": "c6i-assets-02.json",
+      "bytes": 619092,
+      "sha256": "44d9a73d11e8db35d99214e9576ab575ea193859227bd763b8432176d0c59873"
+    },
+    {
+      "path": "c6i-assets-03.json",
+      "bytes": 400839,
+      "sha256": "432fa747b62604c69878eb53cb6cd0a0d48f41fb6bf5a85692e3a077c3504fe0"
+    },
+    {
+      "path": "c6i-asset-requests-01.json",
+      "bytes": 590618,
+      "sha256": "ae3735935e9ea8d6a725cf11e1dc1cc138ec183caa6ff52e584e4e7ff36bbf37"
+    },
+    {
+      "path": "c6i-asset-requests-02.json",
+      "bytes": 287396,
+      "sha256": "1aac05f196075f72858d0e914b280c102f5e856ee8b5aaba2c23f2e2bcd10041"
+    },
+    {
+      "path": "c6i-shader-identities.json",
+      "bytes": 35825,
+      "sha256": "e57094d4dab24535402b0a73a293a95f688671c1257c79cf3463de8c2d610dfb"
+    }
+  ]
+}
