@@ -49,8 +49,9 @@ static void requestLoad(LuaHost &lua,const std::string &path,bool commit=true) {
     auto validate=(decltype(&civ5core_validate_reload))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_validate_reload");
     auto error=(decltype(&civ5core_last_error))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_last_error");
     require(validate && error,"CL9 reload validation service missing");
-    if(lua.coreHandle) require(validate(lua.coreHandle,root.c_str(),m4Path(root,path,true).c_str(),
-        config["database"]["path"].str().c_str(),config["localization"]["path"].str().c_str(),config["registry"].str().c_str())!=0,error());
+    if(lua.coreHandle && !validate(lua.coreHandle,root.c_str(),m4Path(root,path,true).c_str(),
+        config["database"]["path"].str().c_str(),config["localization"]["path"].str().c_str(),config["registry"].str().c_str()))
+        throw std::runtime_error(error());
     if(commit) {
         lua.providerState["m4_load_request"]=entry(root,path);lua.providerState["m4_load_client"]=client;
         J &stopped=lua.effects["m4_stopped_context_queue"];stopped=J::array();
@@ -74,7 +75,7 @@ int m4Provider(LuaHost &lua,lua_State *L,Node *node,const std::string &name) {
             require((key=="GAMEOPTION_DYNAMIC_TURNS" || key=="GAMEOPTION_SIMULTANEOUS_TURNS" || key=="GAMEOPTION_PITBOSS") &&
                 lua_type(L,2)==LUA_TBOOLEAN && !lua_toboolean(L,2),"private LoadScreen only clears its three MP options");
             J before=nativeOption(L,"PreGame","GetGameOption",key);
-            require(before.type==J::Number,"loaded PreGame option must exist");
+            require(before.type==J::Number || before.type==J::Null,"loaded PreGame option read has an invalid type");
             // Public VP CvLuaGame::lSetOption forwards this string/bool to the live CvGame.
             // Call the installed guarded native closure; never cache or bypass it.
             nativeOption(L,"Game","SetOption",key,true);

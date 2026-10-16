@@ -6,10 +6,28 @@ namespace c3 {
 void m4HumanReturn(LuaHost &lua);
 static Node *target(Node *n,Vec point,Rect clip) {
     if(!n || !n->visible()) return NULL;
+    if(n->type=="CheckBox") {
+        if(n->disabled) return NULL;
+        if(hit(n->rect,point,clip)) return n;
+        for(size_t i=0;i<n->chrome.size();++i)
+            if(n->chrome[i]->visible() && hit(n->chrome[i]->rect,point,clip)) return n;
+        return NULL;
+    }
     Rect inner=n->type=="ScrollPanel"?intersect(clip,n->rect):clip;
     for(size_t i=n->chrome.size();i>0;--i) { Node *found=target(n->chrome[i-1],point,clip); if(found) return found; }
     for(size_t i=n->children.size();i>0;--i) { Node *found=target(n->children[i-1],point,n->children[i-1]->noClip?Rect(0,0,32768,32768):inner); if(found) return found; }
     return hit(n->rect,point,clip) && !n->disabled && (n->button() || n->type=="EditBox" || n->type=="CheckBox" || n->consumeButton)?n:NULL;
+}
+static Node *openPullDown(Node *n) {
+    if(!n || !n->visible()) return NULL;
+    if(n->type=="PullDown" && n->popup && n->popup->visible()) return n;
+    for(size_t i=n->children.size();i>0;--i) { Node *found=openPullDown(n->children[i-1]);if(found) return found; }
+    return NULL;
+}
+static Node *pick(Node *receiver,Vec point,Rect clip) {
+    Node *pull=openPullDown(receiver);
+    if(pull && hit(pull->popup->rect,point,clip)) return target(pull->popup,point,clip);
+    return target(receiver,point,clip);
 }
 static void edited(UI &ui,Node *n,bool enter) {
     if(n->handlers.count("RegisterCallback") && ui.hooks) {
@@ -25,7 +43,10 @@ bool m4WindowInput(LuaHost &lua,const MSG &msg) {
     if(msg.message==WM_LBUTTONDOWN || msg.message==WM_LBUTTONUP) {
         Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
         Vec point((short)LOWORD(msg.lParam)/ui.scale,(short)HIWORD(msg.lParam)/ui.scale);
-        Node *n=target(receiver,point,Rect(0,0,ui.screen.x,ui.screen.y));
+        Rect clip(0,0,ui.screen.x,ui.screen.y);Node *pull=openPullDown(receiver);
+        if(pull && msg.message==WM_LBUTTONDOWN && !hit(pull->popup->rect,point,clip) && !hit(pull->displayButton->rect,point,clip))
+            ui.setHide(pull->popup,true);
+        Node *n=pick(receiver,point,clip);
         if(n && n->selectionOwner && n->selectionOwner->type=="PullDown") {
             if(msg.message==WM_LBUTTONDOWN) n->armed=true;
             else if(n->armed) {
@@ -110,7 +131,13 @@ class M4Input {
         require(pid==GetCurrentProcessId() && thread==GetCurrentThreadId(),"C7d driver only targets our current window/thread");
         require(PostMessageW(render.window,message,w,l)!=0,"private own-window input post failed");
     }
-    void key(int key) { post(WM_KEYDOWN,key);post(WM_KEYUP,key);messages(); }
+    void key(int key) {
+        size_t start=lua.calls.a.size();post(WM_KEYDOWN,key);post(WM_KEYUP,key);messages();
+        J row=J::object();row["source"]="own HWND keyboard";row["control"]=key==VK_RETURN?"VK_RETURN":key==VK_ESCAPE?"VK_ESCAPE":J(key).dump();
+        row["callbacks"]=J::array();
+        for(size_t i=start;i<lua.calls.a.size();++i) if(lua.calls[i]["api"].str()=="Lua.callback") row["callbacks"].add(lua.calls[i]);
+        report["input"].add(row);record();
+    }
     void type(const std::string &text) {
         post(WM_KEYDOWN,VK_CONTROL);post(WM_KEYDOWN,'A');post(WM_KEYUP,'A');post(WM_KEYUP,VK_CONTROL);
         post(WM_KEYDOWN,VK_BACK);post(WM_KEYUP,VK_BACK);
@@ -123,7 +150,7 @@ class M4Input {
             if(!n->owner || basename(n->owner->source)!=source || n->id!=id || !n->visible() || n->disabled || seen.count(n)) continue;
             seen.insert(n);Vec p(n->rect.x+n->rect.w/2,n->rect.y+n->rect.h/2);
             Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
-            if(hit(n->rect,p,items[i].clip) && target(receiver,p,Rect(0,0,ui.screen.x,ui.screen.y))==n) found.push_back(n);
+            if(hit(n->rect,p,items[i].clip) && pick(receiver,p,Rect(0,0,ui.screen.x,ui.screen.y))==n) found.push_back(n);
         }
         require(ordinal>=0 && (size_t)ordinal<found.size(),"original visible control unavailable: "+source+"/"+id+" count="+J((int)found.size()).dump());
         return found[ordinal];
@@ -136,7 +163,7 @@ class M4Input {
         frame("before-input",false);
         Vec point(n->rect.x+n->rect.w/2,n->rect.y+n->rect.h/2);
         Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
-        require(n->visible() && !n->disabled && target(receiver,point,Rect(0,0,ui.screen.x,ui.screen.y))==n,"original click target is obscured");
+        require(n->visible() && !n->disabled && pick(receiver,point,Rect(0,0,ui.screen.x,ui.screen.y))==n,"original click target is obscured");
         J row=J::object();row["source"]=basename(n->owner->source);row["control"]=n->id;row["rect"]=n->rect.json();row["ordinal"]=ordinal;
         int x=(int)floor((n->rect.x+n->rect.w/2)*ui.scale),y=(int)floor((n->rect.y+n->rect.h/2)*ui.scale);
         RECT bounds;require(GetClientRect(render.window,&bounds) && x>=0 && y>=0 && x<bounds.right && y<bounds.bottom,"private click outside own window");
@@ -226,10 +253,13 @@ class M4Input {
         click("gamemenu.xml","QuickSaveButton");
         report["quick"]=lua.providerState["m4_last_save"];
         require(report["quick"]["kind"].str()=="quick","original QuickSave did not publish a quick checkpoint");
+        checkpoint("after-quicksave");frame("quicksave");
         openMenu();load(name);
     }
     void frame(const std::string &name,bool capture=true) {
         ui.layout(ui.root);render.begin();scene.draw(render);ui.draw(render,ui.root);
+        Node *pull=openPullDown(ui.popups.empty()?ui.root:ui.popups[0].first);
+        if(pull) ui.draw(render,pull->popup);
         if(lua.providerState["m4_error"].type==J::String) {
             ui.setText(errorText,"Save/load failed: "+lua.providerState["m4_error"].str());
             Rect clip(0,0,ui.screen.x,ui.screen.y);render.box(Rect(50,70,ui.screen.x-100,100),Color(.3,0,0,.98),clip);
@@ -277,6 +307,12 @@ class M4Input {
                 frame("load-screen-failed");report["status"]="FAIL";report["error"]=lua.providerState["m4_error"];record();return;
             }
             if(scenario=="continue") {
+                report["before_continue"]["popup_suppression"]=lua.providerState["native_ui"]["dont_show_popups"];
+                report["before_continue"]["native"]=svRoot(lua,"return {paused=Game.GetPausePlayer(),active=Game.GetActivePlayer()}");
+                report["before_continue"]["options"]=lua.effects["m4_loadscreen_options"];
+                require(report["before_continue"]["popup_suppression"].boolean(),"original LoadScreen did not suppress popups");
+                require(report["before_continue"]["native"]["paused"].num(-2)==report["before_continue"]["native"]["active"].num(-3),"original LoadScreen did not pause the active native player");
+                require(report["before_continue"]["options"].a.size()==3,"original LoadScreen did not clear all three native MP options");
                 frame("load-screen");click("loadscreen.xml","ActivateButton");
                 require(lua.providerState["m4_loadscreen_close_requested"].boolean(),"original LoadScreen did not emit close");
                 require(!lua.providerState["native_ui"]["dont_show_popups"].boolean(),"original LoadScreen did not release popup suppression");
@@ -315,6 +351,8 @@ class M4Input {
                 if(scenario=="accept" && generation==1) {
                     openMenu();click("gamemenu.xml","QuickSaveButton");
                     J quick=lua.providerState["m4_last_save"];report["quick"]=quick;
+                    require(quick["kind"].str()=="quick","original QuickSave did not publish after reload");
+                    checkpoint("after-quicksave");frame("quicksave");
                     openMenu();load(quick["name"].str());
                 }
                 report["status"]="PASS";record();return;

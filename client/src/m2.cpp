@@ -47,15 +47,17 @@ class Core {
     J report;
     Core() : library(NULL), close(NULL), error(NULL), handle(0), attach(NULL), report(J::object()) {}
     ~Core() {
+        bool retained=false;
         if (handle && close) {
             int ok = close(handle);
             report["close_success"] = ok != 0;
             if (!ok) report["close_error"] = std::string(error());
-            try { writeText("client/out/m2-core.json", report.dump() + "\n"); }
-            catch (const std::exception &e) { fprintf(stderr, "core close report: %s\n", e.what()); }
-            if (!ok) return; // Keep native finalizers' code loaded after a refused close.
-        }
-        if (library) FreeLibrary(library);
+            retained=!ok;
+        } else report["no_live_handle_created"]=true;
+        try { writeText("client/out/m2-core.json", report.dump() + "\n"); }
+        catch (const std::exception &e) { fprintf(stderr, "core close report: %s\n", e.what()); }
+        // Keep native finalizers' code loaded after a refused close.
+        if (library && !retained) FreeLibrary(library);
     }
     void load(const J &profile, const std::string &save, const std::string &output) {
         const J &config = profile["core"];
@@ -399,7 +401,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lifecycle(lua, "Events.SequenceGameInitComplete");
     if(loadScreen) {
         SvScene loading;
-        m4Interact(ui,lua,*rendererOwner,loading,"continue");
+        try { m4Interact(ui,lua,*rendererOwner,loading,"continue"); }
+        catch(...) {
+            writeText("client/out/c7d-loadscreen.json",jsonFile("client/out/m4-ui.json").dump()+"\n");
+            diagnostics(ui,lua);throw;
+        }
         writeText("client/out/c7d-loadscreen.json",jsonFile("client/out/m4-ui.json").dump()+"\n");
         ui.setHide(loadScreen,true);
     } else lifecycle(lua, "Events.LoadScreenClose");
@@ -502,7 +508,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (args.count("--sv-camera")) lua.providerState["m4_view"]["camera"] = profile["private_restore"]["strategic"]["camera"].type==J::Object ?
             profile["private_restore"]["strategic"]["camera"] : jsonFile(args.find("--sv-camera")->second);
         m4HumanReturn(lua);
-        m4Interact(ui, lua, renderer, scene, args.find("--m4")->second);
+        try { m4Interact(ui, lua, renderer, scene, args.find("--m4")->second); }
+        catch(...) { diagnostics(ui,lua);throw; }
         diagnostics(ui, lua);
     } else if (strategic.active()) {
         strategic.verifyReadOnly();

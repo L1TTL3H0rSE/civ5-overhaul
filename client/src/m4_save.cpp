@@ -74,7 +74,7 @@ J m4Header(const std::string &root,const std::string &path) {
     std::string p=m4Path(root,path,true),r=ansi(root);
     auto read=(decltype(&civ5core_read_save_header))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_read_save_header");
     require(read!=NULL,"CL9 private header service missing");
-    const char *raw=read(r.c_str(),p.c_str()); require(raw!=NULL,nativeError());
+    const char *raw=read(r.c_str(),p.c_str()); if(!raw) throw std::runtime_error(nativeError());
     return parseJson(std::string(raw));
 }
 static std::string indexPath(const std::string &root,const std::string &kind) {
@@ -99,6 +99,7 @@ static std::string uniqueSuffix() {
 }
 static void writeNew(const std::string &root,const std::string &path,const std::string &text) {
     m4Path(root,path,false); require(text.size()<=1024*1024,"private client metadata exceeds bound");
+    if(text.size()>=1024*1024) svDiskGate("C7d metadata write");
     HANDLE f=CreateFileW(wide(path).c_str(),GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
     require(f!=INVALID_HANDLE_VALUE,"private metadata create refused"); DWORD count=0;
     bool ok=WriteFile(f,text.data(),(DWORD)text.size(),&count,NULL)!=0 && count==text.size() && FlushFileBuffers(f)!=0;
@@ -148,6 +149,10 @@ J m4Client(const std::string &root,const std::string &path) {
     J row=findRow(root,path); m4Path(root,path+".client.json",true);
     require(hash(readFile(path))==row["sha256"].str() && hash(readFile(path+".client.json"))==row["client_sha256"].str(),"private checkpoint/client metadata integrity failed");
     J client=jsonFile(path+".client.json"); require(client["checkpoint_sha256"].str()==row["sha256"].str(),"client metadata binds another checkpoint");
+    require(client["schema"].str()=="C7d-client-metadata-1" && client["name"].str()==row["name"].str() &&
+        client["kind"].str()==row["kind"].str(),"private published metadata identity differs");
+    require(client["strategic"]["enabled"].type==J::Bool && (!client["strategic"]["enabled"].boolean() ||
+        client["strategic"]["camera"].type==J::Object),"private saved view metadata unavailable");
     client["native_header"]=m4Header(root,path);client["header"]=menuHeader(client["native_header"]);return client;
 }
 static std::string upperName(LuaHost &lua,const std::string &name) {
@@ -161,6 +166,9 @@ J m4Save(LuaHost &lua,const std::string &name,const std::string &kind,bool confi
     std::string root=m4Root(lua.ui.vfs.profile); m4Name(name);
     require(lua.coreHandle && lua.coreFailure.empty() && !lua.providerState["m3_pending"].boolean() &&
         !lua.providerState["loaded_state"]["core_busy"].boolean(),"saving refused while busy, pending, or unhealthy");
+    const J &view=lua.providerState["m4_view"];
+    require(view["enabled"].type==J::Bool && (!view["enabled"].boolean() || view["camera"].type==J::Object),
+        "saving requires initialized private view metadata");
     J rows=indexRead(root,kind); int replace=-1;
     std::string folded=upperName(lua,name);
     for(size_t i=0;i<rows.a.size();++i) if(upperName(lua,rows[i]["name"].str())==folded) replace=(int)i;
@@ -169,7 +177,7 @@ J m4Save(LuaHost &lua,const std::string &name,const std::string &kind,bool confi
     svDiskGate("C7d private save publication");
     auto save=(decltype(&civ5core_save_private))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_save_private");
     require(save!=NULL,"CL9 private writer missing");
-    const char *raw=save(lua.coreHandle,r.c_str(),p.c_str()); require(raw!=NULL,nativeError());
+    const char *raw=save(lua.coreHandle,r.c_str(),p.c_str()); if(!raw) throw std::runtime_error(nativeError());
     J receipt=parseJson(std::string(raw)),header=m4Header(root,path);
     J client=J::object(); client["schema"]="C7d-client-metadata-1"; client["checkpoint_sha256"]=hash(readFile(path));
     client["name"]=name; client["kind"]=kind; client["native_header"]=header;
@@ -182,6 +190,7 @@ J m4Save(LuaHost &lua,const std::string &name,const std::string &kind,bool confi
     client["producer"]["registry_sha256"]=config["registry_identity"]["sha256"];
     client["header"]=menuHeader(header);
     writeNew(root,path+".client.json",client.dump()+"\n");
+    require(jsonFile(path+".client.json").dump()==client.dump(),"private client metadata readback failed before publication");
     J row=J::object(); row["name"]=name; row["path"]=path; row["sha256"]=client["checkpoint_sha256"];
     row["client_sha256"]=hash(readFile(path+".client.json")); row["kind"]=kind;
     if(replace>=0) { receipt["previous"]=rows[replace]; rows[replace]=row; } else rows.add(row);

@@ -8,7 +8,7 @@ void m4HumanReturn(LuaHost &lua) {
     auto take=(decltype(&civ5core_take_autosave_requests))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_take_autosave_requests");
     auto error=(decltype(&civ5core_last_error))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_last_error");
     require(take && error,"CL9 autosave request service missing");
-    const char *raw=take(lua.coreHandle);require(raw!=NULL,error());J delivery=parseJson(std::string(raw));
+    const char *raw=take(lua.coreHandle);if(!raw) throw std::runtime_error(error());J delivery=parseJson(std::string(raw));
     require(delivery["save_permitted"].boolean() && delivery["requests"].type==J::Array,"CL9 healthy autosave delivery required");
     const J &requests=delivery["requests"];
     J &policy=lua.effects["m4_autosave"];

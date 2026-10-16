@@ -29,7 +29,7 @@ void m4PrepareReload(LuaHost &lua) {
     auto prepare=(decltype(&civ5core_lua_prepare_reload))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_lua_prepare_reload");
     auto error=(decltype(&civ5core_last_error))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_last_error");
     require(prepare && error,"CL9 teardown API missing");
-    const char *raw=prepare(lua.coreHandle,lua.state);require(raw!=NULL,error());J receipt=parseJson(std::string(raw));
+    const char *raw=prepare(lua.coreHandle,lua.state);if(!raw) throw std::runtime_error(error());J receipt=parseJson(std::string(raw));
     lua.providerState["synchronous_gameevents_bridge"]=false;
     receipt["client_contexts_closed"]=true;receipt["client_listeners_updates_cleared"]=true;
     receipt["next"]=request;receipt["client"]=lua.providerState["m4_load_client"];
@@ -76,7 +76,9 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
     LibraryLifetime library(initial); // Keep generation IDs and native service code alive across orderly core closes.
     std::map<std::string,std::string> args=original;args["--m4-generation"]="0";
     J profile=initial,history=J::array();std::string base=original.find("--core-output")->second;
-    if(original.count("--m4-screen")) {
+    require(!(original.count("--m4-screen") && original.count("--m4-storage-only")),"choose full LoadScreen or explicit isolated persistence diagnostics");
+    if(!original.count("--m4-storage-only")) {
+        args["--m4-screen"]="1";
         const J windows=jsonFile("client/spec/c7c-windows.json");J record=J::object();record["id"]="C7d-LoadScreen";
         record["request"]="LoadScreen";record["route"]="C7d private load lifecycle";record["phase"]="fresh attached generation";
         for(size_t i=0;i<windows["windows"].a.size();++i) if(windows["windows"][i]["context"].str()=="LoadScreen") {
@@ -98,11 +100,17 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
     }
     args["--save"]=profile["core"]["save"]["path"].str();
     for(unsigned generation=0;generation<8;++generation) {
+        if(profile["private_load"].boolean()) {
+            const J &view=profile["private_restore"]["strategic"];
+            require(view["enabled"].type==J::Bool,"private saved view mode required");
+            if(view["enabled"].boolean()) { args["--sv"]="1";args["--sv-loaded"]="1"; }
+            else { args.erase("--sv");args.erase("--sv-loaded"); }
+        }
         profile["private_generation"]=(int)generation;
         profile["private_output"]=args["--core-output"];
         int result=2;std::string failure;
         try { result=runM2(args,profile,physical); }
-        catch(const std::exception &e) { if(!profile["private_load"].boolean()) throw;failure=e.what(); }
+        catch(const std::exception &e) { failure=e.what(); }
         J row=J::object();row["generation"]=generation;row["core"]=jsonFile("client/out/m2-core.json");
         if(GetFileAttributesW(L"client/out/m4-ui.json")!=INVALID_FILE_ATTRIBUTES) row["ui"]=jsonFile("client/out/m4-ui.json");
         row["result"]=result;
@@ -110,8 +118,9 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
         row["failure"]=failure;
         history.add(row);writeText("client/out/c7d-generations.json",history.dump()+"\n");
         J next;
-        if(!failure.empty() && profile["private_load"].boolean()) {
-            require(row["core"]["close_success"].boolean(),"failed generation must close before recovery menu");
+        if(!failure.empty()) {
+            require(profile["private_load"].boolean() || row["ui"]["load"].type==J::Object,failure);
+            require(row["core"]["close_success"].boolean() || row["core"]["no_live_handle_created"].boolean(),"failed generation must close before recovery menu");
             archive("failed-generation-"+J(generation).dump());
             next=frontList(original,initial,physical,failure);
             writeText("client/out/c7d-recovery.json",next.dump()+"\n");
@@ -120,7 +129,7 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
             if(GetFileAttributesW(L"client/out/m4-next.json")==INVALID_FILE_ATTRIBUTES) return result;
             next=jsonFile("client/out/m4-next.json");
         }
-        require(row["core"]["close_success"].boolean(),"old native generation did not close");
+        require(row["core"]["close_success"].boolean() || row["core"]["no_live_handle_created"].boolean(),"old native generation did not close");
         archive("generation-"+J(generation).dump());
         profile["core"]["save"]=next["next"];profile["private_load"]=true;
         profile["private_restore"]=next["client"];args["--save"]=next["next"]["path"].str();
