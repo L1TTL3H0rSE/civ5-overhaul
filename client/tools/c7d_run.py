@@ -18,6 +18,7 @@ def main():
     parser.add_argument('name')
     parser.add_argument('--scenario', default='save')
     parser.add_argument('--loadscreen', action='store_true')
+    parser.add_argument('--storage-only', action='store_true', help='explicit diagnostic bypass of LoadScreen; never full load-flow acceptance')
     args = parser.parse_args()
     assert args.name.replace('-', '').isalnum()
     assert REPO.name == 'civ5-c7d'
@@ -36,6 +37,9 @@ def main():
         '--sv-camera', camera]
     if args.loadscreen:
         command.append('--m4-screen')
+    if args.storage_only:
+        assert not args.loadscreen
+        command.append('--m4-storage-only')
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0')
     disk_gate('core')
     started = time.time()
