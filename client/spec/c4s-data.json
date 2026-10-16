@@ -1,0 +1,2111 @@
+{
+  "schema": "C4s-data-1",
+  "role": "ANALYST; implementers receive client/spec only",
+  "profile": "C4j owner active-mod VFS candidates and existing M2 context manifest; declarations not live objects",
+  "files": [
+    {
+      "path": "db/localization.db",
+      "bytes": 53306368,
+      "sha256": "38fcd7bbb2d78e9e031ef3e1458a283eca5a6d116c01ebe4b4b6ab3a0d0e466b"
+    },
+    {
+      "path": "db/modded.db",
+      "bytes": 7582720,
+      "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/CityStateGreetingPopup.xml",
+      "bytes": 6899,
+      "sha256": "95fce964cad0c7ab2d303994ffc2f8e6fbebf1650bc2a91b2f9681ea39e252d3"
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "bytes": 9027,
+      "sha256": "453d3521804cd11dd807723560d81a86621182dce4aeba2e07b562b6174b7efd"
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_context.xml",
+      "bytes": 5652,
+      "sha256": "b2a0fee157ac113e8e091e338c11ccd2a23dc8246134388c59a166533de47b80"
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitList.xml",
+      "bytes": 7305,
+      "sha256": "6521eea174a240b5a62e004969c10eec847c747762c24b69eb227380c85ab97c"
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitMemberOverlay.xml",
+      "bytes": 562,
+      "sha256": "cbc84701fa0765c91de9d61f42b6f232fa8886bb8296143635310756137de27e"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+      "bytes": 2968,
+      "sha256": "ccd77722a3087314f6dc71f56ae82bff1e8ef885d54b5dc301f4f8ff4d3caf80"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "bytes": 6604,
+      "sha256": "5efa549540384208614b172ef0c994dde35f025d25471947efd991f53c162769"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.xml",
+      "bytes": 2862,
+      "sha256": "e12dbfb43f7bf21b2990cb4016bd99ac977450ab35e1efb4086cfd76ff4f4d38"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "bytes": 10892,
+      "sha256": "664741cad02c3bb46895c8f14bfddd2ea9e8fe740edffe776d6b8dab3f9d785d"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.xml",
+      "bytes": 150876,
+      "sha256": "297c2e94fc58b3079edd9074f00aff6c66166ab1d84f3da303ca45d8405d829b"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "bytes": 17206,
+      "sha256": "99bd3543bd438642e70f56d8328cdb1acd2830faf87cf0d375dd1ce6ab446cce"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "bytes": 78196,
+      "sha256": "22af2b7da66e735ebe98fe0f1d6f607d9d99992fc691ab89fe04108e25a0dee8"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GPList.xml",
+      "bytes": 14781,
+      "sha256": "0225021d2ab631e77064499623e16d1f492bb853096cdec01e29d8d90c76413e"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/MilitaryOverview.xml",
+      "bytes": 15321,
+      "sha256": "ed67fa5ec1c12b5a59b677cecef770c59af45e987ffc1d1f3cda28bf0f29b28b"
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.xml",
+      "bytes": 33293,
+      "sha256": "2eb2f6d3e03ed7a4b0f3b216399c5c603779e56b4bc06ada827f9b8cb57b4324"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "bytes": 150868,
+      "sha256": "1161b88fe32a32974eff0dae857b1bf26200c81bfc59210205b60961f5ebb04c"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "bytes": 10075,
+      "sha256": "adcbbfe06c5788ddd5d246daa10457f621dded823e6d12bfc35ba02c84653718"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "bytes": 16377,
+      "sha256": "b35e3ae28ea9d77e8e648257533b59fd84e47edd5eb814b2b875177e8f8e9b57"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.xml",
+      "bytes": 26290,
+      "sha256": "d5795155426821d5640f790bfe342dce8a45e2ba45e191493d7b26e059c87c95"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "bytes": 36134,
+      "sha256": "8c3a232b7220809994d0a4b290a08f6ab2076d0cf835942de1e90a394e8c6e0d"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.xml",
+      "bytes": 4813,
+      "sha256": "34fff37c24ee3602ffc0c19236f29c3573db79c6a259ca768e8d5f62da0e7b7a"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "bytes": 94915,
+      "sha256": "fbf8cab08e0a30c3c786fc731bb50d7c6084180504ff760a4cab3902f9997e51"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "bytes": 13885,
+      "sha256": "dec92e375dbbdbace34c90ccf67f02f587ea4b57214cf085a2c05c8d65731eca"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "bytes": 6624,
+      "sha256": "2851a54c42e7737c9c799f962ad7865ff211da23e29b94c81c1f4d3cf4239c51"
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ProductionPopup.xml",
+      "bytes": 19160,
+      "sha256": "d507b2876a518750e515528529dc0c88c7566f45310693131a03c2a1a4e888fc"
+    },
+    {
+      "path": "game/CivilizationV_DX11.exe",
+      "bytes": 16982584,
+      "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+      "identity_source": "copied executable; static only"
+    }
+  ],
+  "counts": {
+    "m2_context_declarations": {
+      "Bar": 37,
+      "TextureBar": 29,
+      "Meter": 8
+    },
+    "screen_hud_declarations": {
+      "Meter": 3,
+      "Bar": 10,
+      "TextureBar": 5
+    }
+  },
+  "screen_hud": [
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+      "line": 29,
+      "route": "Context@2/MultiplayerStack/TurnTimeRoot/EndTurnTimerButton/AlphaAnim@28/EndTurnTimeMeter",
+      "type": "Meter",
+      "attrs": {
+        "Size": "100,100",
+        "Texture": "assets\\UI\\Art\\WorldView\\TimerMeter.dds",
+        "HasShadow": "1",
+        "Color": "White.255",
+        "ShadowColor": "0,0,0,100",
+        "ID": "EndTurnTimeMeter"
+      },
+      "hidden": false,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+      "line": 30,
+      "route": "Context@2/MultiplayerStack/TurnTimeRoot/EndTurnTimerButton/AlphaAnim@28/EndTurnTimeMeter_TurnEnded",
+      "type": "Meter",
+      "attrs": {
+        "Size": "100,100",
+        "Texture": "assets\\DLC\\Shared\\TimerMeter_TurnEnded.dds",
+        "HasShadow": "1",
+        "Color": "White.255",
+        "ShadowColor": "0,0,0,100",
+        "ID": "EndTurnTimeMeter_TurnEnded"
+      },
+      "hidden": false,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.xml",
+      "line": 38,
+      "route": "Context@2/BigTechButton/ResearchMeter",
+      "type": "Meter",
+      "attrs": {
+        "Anchor": "C,C",
+        "Size": "220,220",
+        "Texture": "TechPanelMeter.dds",
+        "HasShadow": "1",
+        "Color": "255,255,255,255",
+        "ShadowColor": "255,255,255,100",
+        "ID": "ResearchMeter"
+      },
+      "hidden": false,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 44,
+      "route": "Context@2/TopPanelInfoStack/ScienceBox/ScienceBarShadow",
+      "type": "Bar",
+      "attrs": {
+        "ID": "ScienceBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Science,128",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 45,
+      "route": "Context@2/TopPanelInfoStack/ScienceBox/ScienceBar",
+      "type": "Bar",
+      "attrs": {
+        "ID": "ScienceBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Science,255",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 56,
+      "route": "Context@2/TopPanelInfoStack/CultureBox/CultureBarShadow",
+      "type": "Bar",
+      "attrs": {
+        "ID": "CultureBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Culture,128",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 57,
+      "route": "Context@2/TopPanelInfoStack/CultureBox/CultureBar",
+      "type": "Bar",
+      "attrs": {
+        "ID": "CultureBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Culture,255",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 68,
+      "route": "Context@2/TopPanelInfoStack/FaithBox/FaithBarShadow",
+      "type": "Bar",
+      "attrs": {
+        "ID": "FaithBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,128",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 69,
+      "route": "Context@2/TopPanelInfoStack/FaithBox/FaithBar",
+      "type": "Bar",
+      "attrs": {
+        "ID": "FaithBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,255",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 89,
+      "route": "Context@2/TopPanelInfoStack/HappyBox/HappyBarShadow",
+      "type": "Bar",
+      "attrs": {
+        "ID": "HappyBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,128",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 90,
+      "route": "Context@2/TopPanelInfoStack/HappyBox/HappyBar",
+      "type": "Bar",
+      "attrs": {
+        "ID": "HappyBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,255",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 146,
+      "route": "Context@2/TopPanelDiploStack/GpBox/GpBarShadow",
+      "type": "Bar",
+      "attrs": {
+        "ID": "GpBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,128",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 147,
+      "route": "Context@2/TopPanelDiploStack/GpBox/GpBar",
+      "type": "Bar",
+      "attrs": {
+        "ID": "GpBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,255",
+        "Direction": "Up"
+      },
+      "hidden": true,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 56,
+      "route": "Context@2/Base/Panel/Grid@38/XPFrame/XPMeter",
+      "type": "TextureBar",
+      "attrs": {
+        "ID": "XPMeter",
+        "Anchor": "L,T",
+        "Offset": "3,2",
+        "Texture": "XPmeter.dds",
+        "Size": "269,7"
+      },
+      "hidden": false,
+      "template": false,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 143,
+      "route": "Context@2/CityInstance/Button/BuildIcon/BuildMeter",
+      "type": "TextureBar",
+      "attrs": {
+        "ID": "BuildMeter",
+        "Anchor": "C,C",
+        "Size": "64,64",
+        "Texture": "64x64FrameButtons.dds",
+        "HasShadow": "1",
+        "ShadowColor": "White,99",
+        "Direction": "Down"
+      },
+      "hidden": false,
+      "template": true,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 145,
+      "route": "Context@2/CityInstance/Button/GrowthMeter",
+      "type": "TextureBar",
+      "attrs": {
+        "ID": "GrowthMeter",
+        "Anchor": "C,C",
+        "Size": "64,64",
+        "Texture": "BuildCity64.dds",
+        "Color": "Green,255",
+        "Direction": "Up",
+        "Hidden": "1"
+      },
+      "hidden": true,
+      "template": true,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 172,
+      "route": "Context@2/UnitInstance/Button/HealthMeter",
+      "type": "TextureBar",
+      "attrs": {
+        "ID": "HealthMeter",
+        "Anchor": "C,C",
+        "Size": "64,64",
+        "Texture": "64x64FrameButtons.dds",
+        "Direction": "Up",
+        "Hidden": "1"
+      },
+      "hidden": true,
+      "template": true,
+      "scope": "screen-hud"
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 197,
+      "route": "Context@2/UnitAction/UnitActionButton/WorkerProgressBar",
+      "type": "TextureBar",
+      "attrs": {
+        "ID": "WorkerProgressBar",
+        "Anchor": "C,C",
+        "Size": "46,45",
+        "Texture": "WorkerMeter.dds",
+        "Direction": "Up"
+      },
+      "hidden": false,
+      "template": true,
+      "scope": "screen-hud"
+    }
+  ],
+  "m2_context_controls": [
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "line": 58,
+      "type": "Bar",
+      "attributes": {
+        "ID": "GrowthBarShadow",
+        "Anchor": "C,B",
+        "Size": "4,30",
+        "FGColor": "Food,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/CityBannerManager"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "line": 59,
+      "type": "Bar",
+      "attributes": {
+        "ID": "GrowthBar",
+        "Anchor": "C,B",
+        "Size": "4,30",
+        "FGColor": "Food,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/CityBannerManager"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "line": 91,
+      "type": "Bar",
+      "attributes": {
+        "ID": "ProductionBarShadow",
+        "Anchor": "C,B",
+        "Size": "4,30",
+        "FGColor": "Production,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/CityBannerManager"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "line": 92,
+      "type": "Bar",
+      "attributes": {
+        "ID": "ProductionBar",
+        "Anchor": "C,B",
+        "Size": "4,30",
+        "FGColor": "Production,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/CityBannerManager"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "line": 102,
+      "type": "Bar",
+      "attributes": {
+        "ID": "CityBannerHealthBar",
+        "Anchor": "C,C",
+        "Size": "98,3",
+        "Direction": "Right",
+        "FGColor": "Green,255"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/CityBannerManager"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.xml",
+      "line": 205,
+      "type": "Bar",
+      "attributes": {
+        "ID": "CityBannerHealthBar",
+        "Anchor": "C,C",
+        "Size": "98,3",
+        "Direction": "Right",
+        "FGColor": "Green,255"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/CityBannerManager"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "line": 156,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Food,128",
+        "Hidden": "0",
+        "ID": "GrowthBarShadow",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/CityList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "line": 157,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Food,255",
+        "Hidden": "0",
+        "ID": "GrowthBar",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/CityList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "line": 173,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,C",
+        "Offset": "0,0",
+        "Size": "138,3",
+        "Direction": "Right",
+        "FGColor": "Green,255",
+        "ID": "HealthBar"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/CityList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "line": 199,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,128",
+        "Hidden": "0",
+        "ID": "ProductionBarShadow",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/CityList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CityList.xml",
+      "line": 200,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,255",
+        "Hidden": "0",
+        "ID": "ProductionBar",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/CityList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GPList.xml",
+      "line": 16,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,T",
+        "Offset": "0,0",
+        "Texture": "MeterBarGreatPersonGold.dds",
+        "Size": "214,29",
+        "ID": "GPMeter"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/GPList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GPList.xml",
+      "line": 260,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "L,T",
+        "Offset": "1,2",
+        "Direction": "R",
+        "Size": "357,18",
+        "FGColor": "0,255,0,100",
+        "ID": "GAMeter"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/GPList"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/GPList.xml",
+      "line": 276,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "L,T",
+        "Offset": "1,2",
+        "Direction": "R",
+        "Size": "357,18",
+        "FGColor": "0,255,0,100",
+        "ID": "GGMeter"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/GPList"
+      ]
+    },
+    {
+      "path": "mods/(1) Community Patch/Core Files/Overrides/TechPanel.xml",
+      "line": 38,
+      "type": "Meter",
+      "attributes": {
+        "Anchor": "C,C",
+        "Size": "220,220",
+        "Texture": "TechPanelMeter.dds",
+        "HasShadow": "1",
+        "Color": "255,255,255,255",
+        "ShadowColor": "255,255,255,100",
+        "ID": "ResearchMeter"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/TechPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 44,
+      "type": "Bar",
+      "attributes": {
+        "ID": "ScienceBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Science,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 45,
+      "type": "Bar",
+      "attributes": {
+        "ID": "ScienceBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Science,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 56,
+      "type": "Bar",
+      "attributes": {
+        "ID": "CultureBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Culture,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 57,
+      "type": "Bar",
+      "attributes": {
+        "ID": "CultureBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Culture,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 68,
+      "type": "Bar",
+      "attributes": {
+        "ID": "FaithBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 69,
+      "type": "Bar",
+      "attributes": {
+        "ID": "FaithBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 89,
+      "type": "Bar",
+      "attributes": {
+        "ID": "HappyBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 90,
+      "type": "Bar",
+      "attributes": {
+        "ID": "HappyBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "White,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 146,
+      "type": "Bar",
+      "attributes": {
+        "ID": "GpBarShadow",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,128",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+      "line": 147,
+      "type": "Bar",
+      "attributes": {
+        "ID": "GpBar",
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,255",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/TopPanel",
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/TopPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.xml",
+      "line": 95,
+      "type": "Bar",
+      "attributes": {
+        "ID": "HealthBar",
+        "Offset": "52,16",
+        "Size": "2,32",
+        "Direction": "Up",
+        "FGColor": "0,255,255,255",
+        "BGColor": "0,0,0,255",
+        "Hidden": "1"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldViewControls/UnitFlagManager"
+      ]
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitList.xml",
+      "line": 20,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,C",
+        "Offset": "0,0",
+        "Size": "138,3",
+        "Direction": "Right",
+        "FGColor": "Green,255",
+        "Hidden": "0",
+        "ID": "HealthBar"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/InfoCorner/UnitList"
+      ]
+    },
+    {
+      "path": "game/Assets/UI/InGame/UnitMemberOverlay.xml",
+      "line": 9,
+      "type": "Bar",
+      "attributes": {
+        "ID": "TargetColor",
+        "Offset": "0,32",
+        "Size": "32,8",
+        "Direction": "Up",
+        "FGColor": "0,255,0,255",
+        "BGColor": "0,0,0,255",
+        "Hidden": "1"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/UnitMemberOverlay"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "line": 21,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "PeopleMeter",
+        "Anchor": "C,C",
+        "Size": "88.88",
+        "Texture": "CitizenMeter88.dds",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityView"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "line": 93,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "CultureMeter",
+        "Anchor": "C,C",
+        "Offset": "0,-1",
+        "Size": "46.52",
+        "Texture": "MeterBarCultureBorder.dds",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityView"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "line": 102,
+      "type": "Meter",
+      "attributes": {
+        "ID": "PQmeter",
+        "Anchor": "L,B",
+        "Size": "256,256",
+        "Texture": "ProductionPanelMeter.dds",
+        "HasShadow": "1"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityView"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "line": 215,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "HealthMeter",
+        "Anchor": "L,C",
+        "Size": "278.10",
+        "Direction": "Right",
+        "Texture": "CityNamePanelHealthBarGreen.dds"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityView"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityView.xml",
+      "line": 489,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "GPMeter",
+        "Anchor": "L,C",
+        "Size": "214.29",
+        "Texture": "MeterBarGreatPersonGold.dds",
+        "Direction": "Right"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityView"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.xml",
+      "line": 31,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "NegativeStatusMeter",
+        "Anchor": "L,C",
+        "Size": "81.7",
+        "Direction": "Left",
+        "Texture": "CityStateMeterBaseRed.dds"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityStateDiploPopup"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.xml",
+      "line": 32,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "PositiveStatusMeter",
+        "Anchor": "R,C",
+        "Size": "81.7",
+        "Direction": "Right",
+        "Texture": "CityStateMeterBaseBlue.dds"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityStateDiploPopup"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/CityStateGreetingPopup.xml",
+      "line": 29,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "NegativeStatusMeter",
+        "Anchor": "L,C",
+        "Size": "81.7",
+        "Direction": "Left",
+        "Texture": "Assets/UI/Art/Notification/CityStateMeterBaseRed.dds",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityStateGreetingPopup"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/CityStateGreetingPopup.xml",
+      "line": 30,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "PositiveStatusMeter",
+        "Anchor": "R,C",
+        "Size": "81.7",
+        "Direction": "Right",
+        "Texture": "Assets/UI/Art/Notification/CityStateMeterBaseBlue.dds",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/BulkUI/CityStateGreetingPopup"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "line": 58,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "NegativeStatusMeter",
+        "Anchor": "L,C",
+        "Size": "81.7",
+        "Direction": "Left",
+        "Texture": "Assets/UI/Art/Notification/CityStateMeterBaseRed.dds",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/BulkUI/DiploOverview/RelationsPanel"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploRelationships.xml",
+      "line": 59,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "PositiveStatusMeter",
+        "Anchor": "R,C",
+        "Size": "81.7",
+        "Direction": "Right",
+        "Texture": "Assets/UI/Art/Notification/CityStateMeterBaseBlue.dds",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/BulkUI/DiploOverview/RelationsPanel"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "line": 209,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Food,128",
+        "Hidden": "0",
+        "ID": "GrowthBarShadow",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/EconomicOverview/EconomicGeneralInfo"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "line": 210,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Food,255",
+        "Hidden": "0",
+        "ID": "GrowthBar",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/EconomicOverview/EconomicGeneralInfo"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "line": 219,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,C",
+        "Offset": "0,0",
+        "Size": "138,3",
+        "Direction": "Right",
+        "FGColor": "Green,255",
+        "Hidden": "0",
+        "ID": "HealthBar"
+      },
+      "contexts": [
+        "InGame/BulkUI/EconomicOverview/EconomicGeneralInfo"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "line": 257,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,128",
+        "Hidden": "0",
+        "ID": "ProductionBarShadow",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/EconomicOverview/EconomicGeneralInfo"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EconomicGeneralInfo.xml",
+      "line": 258,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,255",
+        "Hidden": "0",
+        "ID": "ProductionBar",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/EconomicOverview/EconomicGeneralInfo"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/MilitaryOverview.xml",
+      "line": 170,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "214.29",
+        "Texture": "MeterBarGreatPersonGold.dds",
+        "Direction": "Right",
+        "ID": "GPMeter",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/BulkUI/MilitaryOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/MilitaryOverview.xml",
+      "line": 181,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "214.29",
+        "Texture": "MeterBarGreatPersonGold.dds",
+        "Direction": "Right",
+        "ID": "GAMeter",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/BulkUI/MilitaryOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.xml",
+      "line": 291,
+      "type": "TextureBar",
+      "attributes": {
+        "Hidden": "1",
+        "ID": "TechProgress",
+        "Anchor": "C,C",
+        "Offset": "0,1",
+        "Size": "86.86",
+        "Texture": "assets\\UI\\Art\\Notification\\TechMeter.dds",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/VictoryProgress"
+      ]
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+      "line": 29,
+      "type": "Meter",
+      "attributes": {
+        "Size": "100,100",
+        "Texture": "assets\\UI\\Art\\WorldView\\TimerMeter.dds",
+        "HasShadow": "1",
+        "Color": "White.255",
+        "ShadowColor": "0,0,0,100",
+        "ID": "EndTurnTimeMeter"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/MPTurnPanel"
+      ]
+    },
+    {
+      "path": "game/Assets/UI/InGame/WorldView/MPTurnPanel.xml",
+      "line": 30,
+      "type": "Meter",
+      "attributes": {
+        "Size": "100,100",
+        "Texture": "assets\\DLC\\Shared\\TimerMeter_TurnEnded.dds",
+        "HasShadow": "1",
+        "Color": "White.255",
+        "ShadowColor": "0,0,0,100",
+        "ID": "EndTurnTimeMeter_TurnEnded"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/MPTurnPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 56,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "XPMeter",
+        "Anchor": "L,T",
+        "Offset": "3,2",
+        "Texture": "XPmeter.dds",
+        "Size": "269,7"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/UnitPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 143,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "BuildMeter",
+        "Anchor": "C,C",
+        "Size": "64,64",
+        "Texture": "64x64FrameButtons.dds",
+        "HasShadow": "1",
+        "ShadowColor": "White,99",
+        "Direction": "Down"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/UnitPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 145,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "GrowthMeter",
+        "Anchor": "C,C",
+        "Size": "64,64",
+        "Texture": "BuildCity64.dds",
+        "Color": "Green,255",
+        "Direction": "Up",
+        "Hidden": "1"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/UnitPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 172,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "HealthMeter",
+        "Anchor": "C,C",
+        "Size": "64,64",
+        "Texture": "64x64FrameButtons.dds",
+        "Direction": "Up",
+        "Hidden": "1"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/UnitPanel"
+      ]
+    },
+    {
+      "path": "mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.xml",
+      "line": 197,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "WorkerProgressBar",
+        "Anchor": "C,C",
+        "Size": "46,45",
+        "Texture": "WorkerMeter.dds",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/BulkUI/WorldView/UnitPanel"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/CultureOverview.xml",
+      "line": 10,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,C",
+        "Size": "138,3",
+        "Direction": "Right",
+        "FGColor": "Green,255",
+        "Hidden": "0",
+        "ID": "HealthBar"
+      },
+      "contexts": [
+        "InGame/BulkUI/CultureOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 37,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,B",
+        "Size": "214,29",
+        "Texture": "MeterBarGreatPersonGold.dds",
+        "ShadowColor": "255,255,255,120",
+        "HasShadow": "1",
+        "Direction": "Right",
+        "ID": "AgentActivityProgress"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 71,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "93,20",
+        "Texture": "Esp_CityPotential_Stars.dds",
+        "Direction": "Right",
+        "ID": "PotentialMeterFront"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 107,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "93,20",
+        "Texture": "Esp_CityPotential_Stars.dds",
+        "Direction": "Right",
+        "ID": "PotentialMeterFront"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 152,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "93,20",
+        "Texture": "Esp_CityPotential_Stars_Blue.dds",
+        "Direction": "Right",
+        "ID": "PotentialMeterGhost"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 153,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "93,20",
+        "Texture": "Esp_CityPotential_Stars.dds",
+        "Direction": "Right",
+        "ID": "PotentialMeterFront"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 212,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "93,20",
+        "Texture": "Esp_CityPotential_Stars_Blue.dds",
+        "Direction": "Right",
+        "ID": "PotentialMeterGhost"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 213,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,C",
+        "Size": "93,20",
+        "Texture": "Esp_CityPotential_Stars.dds",
+        "Direction": "Right",
+        "ID": "PotentialMeterFront"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.xml",
+      "line": 515,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "L,B",
+        "Size": "214,29",
+        "Texture": "MeterBarGreatPersonGold.dds",
+        "ShadowColor": "255,255,255,120",
+        "HasShadow": "1",
+        "Direction": "Right",
+        "ID": "AgentActivityProgress"
+      },
+      "contexts": [
+        "InGame/BulkUI/EspionageOverview"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_context.xml",
+      "line": 79,
+      "type": "Meter",
+      "attributes": {
+        "ID": "LossMeter",
+        "Anchor": "C,C",
+        "Size": "256,256",
+        "Texture": "ProductionPanelMeter.dds",
+        "HasShadow": "0",
+        "Color": "Red,128"
+      },
+      "contexts": [
+        "InGame/@EUI_context"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_context.xml",
+      "line": 80,
+      "type": "Meter",
+      "attributes": {
+        "ID": "BlankMeter",
+        "Anchor": "C,C",
+        "Size": "256,256",
+        "Texture": "ProductionPanelBack.dds",
+        "HasShadow": "0"
+      },
+      "contexts": [
+        "InGame/@EUI_context"
+      ]
+    },
+    {
+      "path": "game/Assets/DLC/UI_bc1/Core/EUI_context.xml",
+      "line": 83,
+      "type": "Meter",
+      "attributes": {
+        "ID": "ProgressMeter",
+        "Anchor": "C,C",
+        "Size": "256,256",
+        "Texture": "TechMeter256.dds",
+        "HasShadow": "1"
+      },
+      "contexts": [
+        "InGame/@EUI_context"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "line": 35,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Food,128",
+        "Hidden": "0",
+        "ID": "GrowthBarShadow",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/CityBanner"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "line": 36,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Food,255",
+        "Hidden": "0",
+        "ID": "GrowthBar",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/CityBanner"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "line": 43,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,128",
+        "Hidden": "0",
+        "ID": "ProductionBarShadow",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/CityBanner"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "line": 44,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,B",
+        "Offset": "0,0",
+        "Size": "4,30",
+        "FGColor": "Production,255",
+        "Hidden": "0",
+        "ID": "ProductionBar",
+        "Direction": "Up"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/CityBanner"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "line": 51,
+      "type": "TextureBar",
+      "attributes": {
+        "ID": "StatusMeter",
+        "Anchor": "C,C",
+        "Size": "156.7",
+        "Direction": "Right",
+        "Texture": "Assets/UI/Art/Notification/CityStateMeterBaseRed.dds",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/CityBanner"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_CityBanner.xml",
+      "line": 76,
+      "type": "Bar",
+      "attributes": {
+        "Anchor": "C,C",
+        "Offset": "0,0",
+        "Size": "98,3",
+        "Direction": "Right",
+        "FGColor": "Green,255",
+        "ID": "CityBannerHealthBar",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/CityBanner"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ProductionPopup.xml",
+      "line": 131,
+      "type": "TextureBar",
+      "attributes": {
+        "Anchor": "C,C",
+        "Offset": "0,-1",
+        "Size": "54.54",
+        "Texture": "CitizenMeter54.dds",
+        "Direction": "Up",
+        "ID": "GrowthBar",
+        "Hidden": "0"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/ProductionPopup"
+      ]
+    },
+    {
+      "path": "mods/Ingame Editor (v 39)/BulkUI/IGE_ProductionPopup.xml",
+      "line": 180,
+      "type": "Meter",
+      "attributes": {
+        "Anchor": "L,B",
+        "Size": "128,128",
+        "Texture": "ProductionPanelMeter128.dds",
+        "HasShadow": "1",
+        "ID": "ProductionMeter"
+      },
+      "contexts": [
+        "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/ProductionPopup"
+      ]
+    }
+  ],
+  "texture_candidates": [
+    {
+      "base": {
+        "package": "game/Resource/DX9/Expansion2UITextures.fpk",
+        "name": "64x64framebuttons.dds",
+        "bytes": 23872,
+        "sha256": "8ea66b5381adecb5f75bdd138063831f215af0f6df85707dd8929a14365e4d76",
+        "dds": {
+          "height": 28,
+          "width": 212,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/Expansion2UITextures.fpk",
+        "name": "64x64framebuttons-index.dds",
+        "bytes": 2176,
+        "sha256": "527304b93b6a4860a3993c404ba463224373291a618bd082291795ce106ea83b",
+        "dds": {
+          "height": 64,
+          "width": 16,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 4,
+      "logical_extent": [
+        64,
+        256
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/Expansion2UITextures.fpk",
+        "name": "buildcity64.dds",
+        "bytes": 16512,
+        "sha256": "1ab94e3e84e9f06979f8bf7e8711f93251fedb8d8437ccae4be44beb154b6aec",
+        "dds": {
+          "height": 64,
+          "width": 64,
+          "marker": "BC040",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/Expansion2UITextures.fpk",
+        "name": "buildcity64-index.dds",
+        "bytes": 129,
+        "sha256": "8d729adc7239c43e8a89df2c5ff32a4f2512c93d7b6c2893924f89f762ae21ff",
+        "dds": {
+          "height": 1,
+          "width": 1,
+          "marker": "BC040",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 64,
+      "logical_extent": [
+        64,
+        64
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "64x64framebuttons.dds",
+        "bytes": 21760,
+        "sha256": "a41a603506dc853a1103262cfeb30509f5b8b9d4509c049e79d4259411a6325d",
+        "dds": {
+          "height": 52,
+          "width": 104,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "64x64framebuttons-index.dds",
+        "bytes": 2176,
+        "sha256": "6b4e972351a3a516cbca3d212c05559346825c2556e576cd1a404671f0d2e808",
+        "dds": {
+          "height": 64,
+          "width": 16,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 4,
+      "logical_extent": [
+        64,
+        256
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "buildcity64.dds",
+        "bytes": 14416,
+        "sha256": "6211e66ce03c86c4b04be48eb9c275e32355ba4aa36bec2c08e0b9f80aa397b0",
+        "dds": {
+          "height": 38,
+          "width": 94,
+          "marker": "BC002",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "buildcity64-index.dds",
+        "bytes": 2176,
+        "sha256": "af4a3c00a0507e755ab329868179dc2105e3376825ba36c85636cbb9615b301b",
+        "dds": {
+          "height": 32,
+          "width": 32,
+          "marker": "BC002",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 2,
+      "logical_extent": [
+        64,
+        64
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "workermeter.dds",
+        "bytes": 160,
+        "sha256": "540794e40b32fd26ed1293c94af1458ec7dae11f1db194f6ae8e03b1a8258555",
+        "dds": {
+          "height": 2,
+          "width": 4,
+          "marker": "BC001",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "workermeter-index.dds",
+        "bytes": 2198,
+        "sha256": "c44c5302e3d097f9e1f89d6e5a7e7f2cf71b4ad19ce64750347152cdc5da4ece",
+        "dds": {
+          "height": 45,
+          "width": 46,
+          "marker": "BC001",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 1,
+      "logical_extent": [
+        46,
+        45
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "xpmeter.dds",
+        "bytes": 972,
+        "sha256": "48e3a27795e9821898159249bec70e8917540f675c38795354a252be81a97c69",
+        "dds": {
+          "height": 1,
+          "width": 211,
+          "marker": "BC001",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "xpmeter-index.dds",
+        "bytes": 2011,
+        "sha256": "f8acf2cd1011c02da1fdf1bef1b5d5cf7173e1223d0bdcadebf98f57f45f2c71",
+        "dds": {
+          "height": 7,
+          "width": 269,
+          "marker": "BC001",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 1,
+      "logical_extent": [
+        269,
+        7
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "techpanelmeter.dds",
+        "bytes": 52992,
+        "sha256": "e37baba31ed4598fa6e67c632e6465069afc1639620650dc22f541770c262568",
+        "dds": {
+          "height": 56,
+          "width": 236,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "techpanelmeter-index.dds",
+        "bytes": 6178,
+        "sha256": "9ea267276a855d54344d1d76e8d5c48697b6cbcd77f97b2813f3e3891428cd82",
+        "dds": {
+          "height": 55,
+          "width": 55,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 4,
+      "logical_extent": [
+        220,
+        220
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "timermeter.dds",
+        "bytes": 36736,
+        "sha256": "1b242ea7ed0cb7027110130a5fa146e3da61bc634c9ab1d8176fada7701d623c",
+        "dds": {
+          "height": 88,
+          "width": 104,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/UITextures.fpk",
+        "name": "timermeter-index.dds",
+        "bytes": 1378,
+        "sha256": "19ed1e2e7f76eab7c108da7ef1d3f2ed8816120a250ebd05b0cf957cf15d8dd7",
+        "dds": {
+          "height": 25,
+          "width": 25,
+          "marker": "BC004",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 4,
+      "logical_extent": [
+        100,
+        100
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    },
+    {
+      "base": {
+        "package": "game/Resource/DX9/Upgrade1Textures.fpk",
+        "name": "timermeter_turnended.dds",
+        "bytes": 14012,
+        "sha256": "59645ca0361814d74d153614df220fd94a6f6084c05345259ea408e6ee6d4a4d",
+        "dds": {
+          "height": 39,
+          "width": 89,
+          "marker": "BC001",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "index": {
+        "package": "game/Resource/DX9/Upgrade1Textures.fpk",
+        "name": "timermeter_turnended-index.dds",
+        "bytes": 20128,
+        "sha256": "1cc6ccc3625ee71d7447905e7788460aeb00b08e4d183682d64985fdb66f94d4",
+        "dds": {
+          "height": 100,
+          "width": 100,
+          "marker": "BC001",
+          "fourcc": "\u0000\u0000\u0000\u0000"
+        }
+      },
+      "tile_edge": 1,
+      "logical_extent": [
+        100,
+        100
+      ],
+      "selection": "candidate pair; cross-container winner not newly qualified"
+    }
+  ],
+  "texture_scan": {
+    "fpk_tables_read": 147,
+    "errors": [],
+    "loose_matches": [],
+    "payloads_published": false
+  },
+  "inherited_top_panel": [
+    {
+      "id": "ScienceBarShadow",
+      "percent_binary32": 0.3880891799926758,
+      "foreground_local_rect": [
+        0,
+        18,
+        4,
+        12
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "ScienceBar",
+      "percent_binary32": 0.28401273488998413,
+      "foreground_local_rect": [
+        0,
+        21,
+        4,
+        9
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "CultureBarShadow",
+      "percent_binary32": 0.5466223955154419,
+      "foreground_local_rect": [
+        0,
+        14,
+        4,
+        16
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "CultureBar",
+      "percent_binary32": 0.5333333611488342,
+      "foreground_local_rect": [
+        0,
+        14,
+        4,
+        16
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "FaithBarShadow",
+      "percent_binary32": 0.6175000071525574,
+      "foreground_local_rect": [
+        0,
+        11,
+        4,
+        19
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "FaithBar",
+      "percent_binary32": 0.6041666865348816,
+      "foreground_local_rect": [
+        0,
+        12,
+        4,
+        18
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "HappyBarShadow",
+      "percent_binary32": 0.09444444626569748,
+      "foreground_local_rect": [
+        0,
+        27,
+        4,
+        3
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "HappyBar",
+      "percent_binary32": 0.09130434691905975,
+      "foreground_local_rect": [
+        0,
+        27,
+        4,
+        3
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    },
+    {
+      "id": "GpBarShadow",
+      "percent_binary32": 0.1733333319425583,
+      "foreground_local_rect": [
+        0,
+        25,
+        4,
+        5
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 128
+    },
+    {
+      "id": "GpBar",
+      "percent_binary32": 0.1688888818025589,
+      "foreground_local_rect": [
+        0,
+        25,
+        4,
+        5
+      ],
+      "background_enabled": false,
+      "fg_alpha_byte": 255
+    }
+  ],
+  "retained_receipt": {
+    "source": "c4r-open-questions.md",
+    "completed_contexts": 116,
+    "total_contexts": 125,
+    "row_19_rectangles": [
+      [
+        -7,
+        70,
+        64,
+        64
+      ],
+      [
+        -7,
+        126,
+        64,
+        64
+      ],
+      [
+        -7,
+        182,
+        64,
+        64
+      ]
+    ],
+    "recorded_first_percent": 0,
+    "second_percent": "not established by this receipt",
+    "new_run": false
+  }
+}
