@@ -7,11 +7,12 @@ import sys
 from common import ROOT, STORAGE, WORK, BUNDLE, cl3, configure, disk_wait
 
 
-def main():
+def main(client_root=None):
     configure()
-    out=ROOT/'client/out';assert STORAGE in out.resolve().parents
+    client_root=client_root or ROOT
+    out=client_root/'client/out';assert STORAGE in out.resolve().parents
     os.environ.update(CIV5_CLIENT_DISK_POLICY='C4p-E',CIV5_CLIENT_RUNS_ROOT=str(STORAGE/'client-runs'))
-    sys.path.insert(0,str(ROOT/'client/tools'))
+    sys.path.insert(0,str(client_root/'client/tools'))
     import c4b_profile,c4i_profile
     from asset_inventory import Corpus,GAME,MODS,parse_xml
     from c3c_profile import ini,options_from_ini

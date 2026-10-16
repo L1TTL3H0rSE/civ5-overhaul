@@ -49,6 +49,7 @@ void requireCore(bool condition, const char* message) {
 void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook = false, bool allowPrepared = false) {
     requireCore(core && id && core->id == id, "invalid or closed core handle");
     requireCore(core->thread == GetCurrentThreadId(), "core must be used on its opening thread");
+    requireCore(!core->engine.opinionRead || allowHook,"CL11 embedding reentry refused during opinion callbacks");
     requireCore(allowPrepared || !core->reloadPrepared,"old generation is prepared for reload; close Lua then core");
     requireCore(!core->busy || (allowPending && core->pendingDiplomacy) || (allowHook && (core->engine.hooks.executing || core->engine.progressExecuting)), "core calls cannot reenter an engine operation");
 }

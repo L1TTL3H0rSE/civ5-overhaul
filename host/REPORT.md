@@ -10,6 +10,74 @@ The separate existing CL5 canonical wire replay on the same CL10 inputs reaches 
 
 Role boundary complied with: no host analysis, Firaxis binary inspection, original game, Computer Use, x86 or installed DATA mutation. Original game/mod sources are unchanged and read through client loaders. Local commits only; no push/merge. Resource receipts retain gate checks and all attempts on E:.
 
+---
+
+# CL11
+
+**PARTIAL — bounded ENGINE delivery on codex/CL11.** Case mapping and installer
+fix PASS; pending `Player.GetOpinionTable` ADMITTED with **0 changed raw bytes**.
+The unchanged client still stops during T128 initialization; M3/M4 acceptance
+is not claimed. Final regressions: **78 PASS / 1 FAIL / 81 NOT RUN of 160**.
+
+- **Case mapping:** official Unicode 5.1.0, 33/33 C7c vectors, 21 additional
+  explicit cases, eight complete table corpora, 37 Lua checks and 35 refusals.
+  Ten candidate versions were checked; 5.1 through 7.0 fit. 5.1 is the earliest
+  tested fit, not a uniquely identified embedded version. UTF-8/UTF-16 full
+  casing resolves text keys first, does not normalize, and retains strict
+  malformed UTF-8/NUL refusal. Generator, compact table and download hashes
+  are committed. Production active dictionary remains en_US; other locale
+  rules are qualified through the scoped formatter lab.
+- **Opinion composition:** 183 direct diplomacy methods / 388-name source
+  closure plus review of calls into other game objects; three scenario accumulators and the
+  optional civilization-filtered registry callback. Both real T128 leader
+  windows pass with owner and marked optional DB copies, original close/back
+  handlers through T129, and twenty complete zero-byte snapshot pairs. Each
+  final run checks 3340 native/UI callback refusals, 54 embedding refusals and
+  44 progress callbacks. Self-review added explicit dispatcher/response
+  reentry guards; the final rebuilt bundle was requalified. A literal optional
+  Description is qualified; arbitrary new parameterized metadata retains the
+  inherited initial-load formatter refusal.
+- **ModProperties:** malformed table/schema/view refusal, registration retry,
+  real prepare/both-bind/step errors, lock recovery and post-install schema
+  change checks PASS. No-match is false; SQL failures are errors.
+- **Unchanged client:** 876 source files copied to E and hash-checked around
+  build/run; no worktree client edits/junctions. Build PASS, M1 707/707,
+  45/45 contexts, self-test and three exact P2 frames PASS. Final M3 loads and
+  attaches T128, then stops at `TutorialEngine.lua:543 -> Game.GetTutorialLevel`
+  (native exit 78, driver exit 1), with **0/2 answers and 0/5 actions** completed.
+  C5f owns the missing tutorial/provider integration and XML formatter routing.
+- **Regressions:** all 87 CL10 NOT RUN rows lead the single-worker matrix;
+  their final counts are {'PASS': 78, 'FAIL': 1, 'NOT RUN': 8}.
+  Every declared input is checked before admission. 78 PASS / 1 FAIL / 81 NOT RUN of 160. Safe historical
+  tests: 40 PASS; 237 tests in modules containing cleanup/termination lifecycles
+  are named NOT RUN. This is a conservative module-level exclusion. Parent/child
+  receipts, final hashes and historical validators are checked by the ledger.
+- **Regression failure `trade-edit-full`:** native turn deadline exceeded.
+  T133: 94735 ms against 90000 ms; free commit 7786.113 MiB, CPU busy 47.71%. The existing limit is unchanged; the cause of the overrun is unqualified.
+
+All existing exports remain: core 72 -> 73, own gamecore 25 -> 26, Lua 123
+unchanged. The two additions are opt-in laboratory entries; the production
+permission delta is the separately published `callback_reads` entry. No VP
+patch is added; ordered source patch checks PASS (x86 source only, x64 source).
+No original-game/Firaxis/analyst binary was read or executed, no x86 engine
+was run, and frozen CL10, owner inputs, fixtures, pins and other worktrees
+were not modified. Local commits only; no push/merge. Self-review is not an
+independent review.
+
+Admission: minimum admitted free commit **6418.02 MiB**;
+minimum observed including waits **1661.67 MiB**.
+**36 waits / 2160 seconds**. Final private E
+usage **39.872 GiB**; C free **109.14 GiB**, E free
+**366.59 GiB**. One native slot, jobs ceiling 2, required 6144/8192
+MiB memory and C 30/E 100 GiB disk thresholds, 60-second waits retained.
+
+[Contract](CONTRACT.md), [core integration](core/README.md#cl11),
+[case audit](cl11_probe/case.md), [opinion audit](cl11_probe/opinion.md),
+[installer audit](cl11_probe/mods.md), [client trace](cl11_probe/client.md),
+[complete evidence and named NOT RUN rows](../stand/evidence/cl11-case-opinion.json).
+
+<!-- /CL11 -->
+
 # C6i
 
 **PARTIAL — ANALYST under 14a, codex/C6i; implementers receive client/spec only.**

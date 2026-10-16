@@ -4,7 +4,7 @@ const char* cl8Localized(const char* key,const civ5core_text_argument* args,unsi
     Localize localize=(Localize)GetProcAddress(core->module,"Civ5CL10Localize");
     requireCore(localize!=NULL,"native localization export unavailable");
     const char* result=localize(key,args,count,1);
-    requireCore(result!=NULL,caseMode?"CL10 Unicode case conversion is unqualified; only resolved ASCII is admitted":"native localization argument refused"); return result;
+    requireCore(result!=NULL,caseMode?"case conversion requires valid UTF-8 without NUL and a bounded result":"native localization argument refused"); return result;
 }
 bool cl8NumberPattern(const std::string& pattern) {
     if(pattern.empty() || pattern.size()>64 || pattern.find_first_not_of("#0,.")!=std::string::npos) return false;
@@ -38,10 +38,15 @@ int cl8Locale(lua_State* L) {
             key="{1:number "+pattern+"}";
         } else {
             requireCore(lua_type(L,1)==LUA_TSTRING && count>=0 && count<=32,"ConvertTextKey requires a key and at most 32 arguments");
-            key=lua_tostring(L,1); requireCore(key.size()<=1048576,"text key too long");
+            size_t bytes=0;const char* text=lua_tolstring(L,1,&bytes);
+            requireCore(bytes<=1048576 && !memchr(text,0,bytes),"text key too long or contains NUL");key.assign(text,bytes);
             for(int i=0;i<count;++i) {
                 if(lua_type(L,i+2)==LUA_TNUMBER) { args[i].type=3; args[i].decimal=lua_tonumber(L,i+2); }
-                else if(lua_type(L,i+2)==LUA_TSTRING) { args[i].type=4; args[i].text=lua_tostring(L,i+2); }
+                else if(lua_type(L,i+2)==LUA_TSTRING) {
+                    size_t length=0;const char* value=lua_tolstring(L,i+2,&length);
+                    requireCore(length<=1048576 && !memchr(value,0,length),"text argument too long or contains NUL");
+                    args[i].type=4;args[i].text=value;
+                }
                 else throw std::runtime_error("text arguments must be numbers or strings");
             }
         }

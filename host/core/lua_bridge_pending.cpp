@@ -29,6 +29,9 @@ bool cl10CacheRead(const std::string& type,const char* name) {
 bool cl8Suspended() {
     return core && core->turnFiber && core->pendingDiplomacy && GetCurrentFiber() == core->callerFiber;
 }
+bool cl11OpinionRead(const char* type,const char* name) {
+    return !strcmp(type,"Player") && !strcmp(name,"GetOpinionTable");
+}
 bool cl8HookRead(const std::string& type,const char* name) {
     if(cl8ReadAllowed(type,name)) return true;
     const Cl8ReadList extra[]={
@@ -111,7 +114,7 @@ void cl8NativeAnswer(lua_State* L,const std::string& type,const char* name) {
 void cl8WrapTypes(lua_State* L);
 int cl8NativeCall(lua_State* L) {
     typedef int (*ReadScope)(int);ReadScope readScope=NULL;
-    bool failed=false;
+    bool failed=false,opinion=false;
     try {
         checkClientLua(bridgeHandle(L),L,true);
         const char* type=lua_tostring(L,lua_upvalueindex(3));
@@ -132,6 +135,8 @@ int cl8NativeCall(lua_State* L) {
                         "CL8 operation refused inside an AI-progress callback");
         } else if(core->engine.hooks.executing) {
             requireCore(cl8HookRead(type,name),"CL8 operation refused inside a synchronous GameEvents hook");
+            requireCore(!core->engine.opinionRead || strcmp(type,"Player") || strcmp(name,"AddNotification"),
+                        "CL11 notification mutation refused during opinion callbacks");
         } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0) {
             requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name))) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
                 || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
@@ -143,7 +148,15 @@ int cl8NativeCall(lua_State* L) {
                 requireCore(!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"),
                     "a staged ClearItems permits only the matching offer-refusal call");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
-            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name),"CL8 operation refused while pending");
+            opinion=cl11OpinionRead(type,name);
+            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion,"CL8 operation refused while pending");
+            if(opinion) {
+                requireCore((lua_gettop(L)==2 || lua_gettop(L)==3) && cl8Integer(L,2)==g.diplomacyTo
+                    && (lua_gettop(L)==2 || lua_isboolean(L,3)),"CL11 opinion requires the pending target and optional boolean debug mode");
+                lua_getglobal(L,"Players");lua_rawgeti(L,-1,g.diplomacyFrom);
+                bool speaker=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
+                requireCore(speaker,"CL11 opinion receiver must be the pending speaker");
+            }
         }
     } catch(const std::exception& error) {
         if(core && core->engine.response.active) core->engine.response.invalid=true;
@@ -154,7 +167,10 @@ int cl8NativeCall(lua_State* L) {
     int count=lua_gettop(L);
     lua_pushvalue(L,lua_upvalueindex(2)); lua_insert(L,1);
     int previousReadScope=readScope?readScope(1):0;
+    bool previousOpinion=core->engine.opinionRead;
+    if(opinion) core->engine.opinionRead=true;
     int error=lua_pcall(L,count,LUA_MULTRET,0);
+    core->engine.opinionRead=previousOpinion;
     if(readScope) readScope(previousReadScope); // Also restore after a protected Lua failure.
     if(error) {
         if(core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
@@ -193,6 +209,7 @@ int cl8UiAnswer(lua_State* L) {
     bool failed=false;
     try {
         checkClientLua(bridgeHandle(L),L,true);
+        requireCore(!core->engine.opinionRead,"CL11 UI answer refused during opinion callbacks");
         const char* name=lua_tostring(L,lua_upvalueindex(2));
         requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 UI answer requires returned interactive diplomacy");
         if(!strcmp(name,"RequestLeaveLeader")) {
@@ -218,6 +235,7 @@ int cl8LeaderRoot(lua_State* L) {
     try {
         checkClientLua(bridgeHandle(L),L,true);
         if(lua_toboolean(L,lua_upvalueindex(2))) {
+            requireCore(!core->engine.opinionRead,"CL11 leader mutation refused during opinion callbacks");
             requireCore(lua_gettop(L)==1 && lua_isboolean(L,1),"SetLeaderHeadRootUp requires a boolean");
             core->engine.leaderRootUp=lua_toboolean(L,1)!=0;
         }
@@ -264,6 +282,7 @@ extern "C" int civ5core_lua_dispatch_pending(civ5core_handle id,lua_State* L,int
     coreError.clear();
     try {
         checkClientLua(id,L,true);
+        requireCore(!core->engine.opinionRead,"CL11 pending dispatch refused during opinion callbacks");
         requireCore(core->engine.pendingLuaEnabled && cl8Suspended(),"dispatch requires installed returned interactive diplomacy");
         requireCore(lua_isfunction(L,callback)!=0,"AILeaderMessage dispatcher must be a function");
         std::deque<Cl8LeaderMessage>& queue=core->engine.leaderMessages;
@@ -283,7 +302,7 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
     coreError.clear();
     try {
         checkLoaded(id,true); requireCore(core->engine.pendingLuaEnabled,"pending surface not installed");
-        coreJson="{\"reads\":[";
+        coreJson="{\"callback_reads\":[\"Player.GetOpinionTable\"],\"reads\":[";
         for(unsigned i=0;i<sizeof cl8Reads/sizeof *cl8Reads;++i) {
             std::istringstream names(cl8Reads[i].names); std::string name;
             while(names>>name) { if(coreJson[coreJson.size()-1]!='[') coreJson+=","; coreJson+=jstr(std::string(cl8Reads[i].type)+"."+name); }

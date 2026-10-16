@@ -1,6 +1,6 @@
 # CL3 in-process gamecore integration
 
-The additive attached-client extensions are documented in [CL8](#cl8), [CL9](#cl9) and [CL10](#cl10).
+The additive attached-client extensions are documented in [CL8](#cl8), [CL9](#cl9), [CL10](#cl10) and [CL11](#cl11).
 
 `civ5core64.dll` runs the existing x64 host adapters and VP gamecore inside the
 caller's process. The public C ABI is [civ5core64.h](civ5core64.h). It supports one
@@ -1397,3 +1397,88 @@ Before compilers/loads require free commit >=6144 MiB, before the 43-civ link
 >=8192 MiB, and before builds/loads/large writes C free >=30 GiB and E free
 >=100 GiB. Failed gates record 60-second waits. Jobs are capped at 2, with one
 native slot and SUMMARY=2, PERSISTENT=1, PERF=0 for owner-save copies.
+
+## CL11
+
+CL11 supersedes CL10's non-ASCII case refusal, unqualified opinion read and
+ModProperties SQL-error behavior. The implementation and receipts are bounded
+by [cl11-case-opinion.json](../../stand/evidence/cl11-case-opinion.json).
+No existing ABI export is removed; client integration remains separate.
+
+### Full case mapping
+
+`Locale.ToUpper` / `ToLower` and formatter `{1: upper}` / `{1: lower}` resolve
+the string argument's text key first, then perform strict UTF-8 -> UTF-16 ->
+full-string contextual case mapping -> UTF-8, without normalization. The
+generated Unicode 5.1.0 table covers expansions, Greek final sigma, Turkish/
+Azeri and Lithuanian contexts, and supplementary letters. Later Mtavruli and
+Cherokee small letters retain their old-table identity. Invalid UTF-8, NUL,
+and input/output over 1 MiB refuse. Existing argument/mode and dictionary
+boundaries remain; the loaded dictionary/formatter is still en_US. No general
+locale-switch or dictionary-loader API is added.
+
+All 33 C7c vectors were evaluated against ten official UCD versions. Versions
+5.1 through 7.0 fit; 5.1 is the earliest fitting candidate, **not uniquely
+identified original binary data**. Each download URL/hash was recorded before
+parsing. The committed [generator](../cl11_probe/generate_case.py),
+[manifest](../cl11_probe/ucd-manifest.json) and [case audit](../cl11_probe/case.md)
+retain the selection and limits. Non-root locale tests use an opt-in scoped
+formatter lab; production Locale uses its actual active formatter locale.
+
+### Pending opinion callbacks
+
+`civ5core_pending_lua_operations` adds
+`"callback_reads":["Player.GetOpinionTable"]`. The receiver must be the
+current pending leader, the target the pending recipient, and an optional
+third argument a boolean. Idle native behavior is unchanged. This permission
+does not extend to AI-progress, synchronous hooks or mandatory-choice windows.
+
+The full [native composition audit](../cl11_probe/opinion.md) includes all
+three scenario accumulators, the optional filtered `GetDiploModifier` registry,
+score helpers, localization, ordering and value labels. The two real T128
+leader windows, original close/back handlers and T129 continuation pass on
+the owner DB copy and a separately marked optional-registry copy. Twenty
+complete raw snapshot pairs have **zero changed bytes**. Caller Lua handler
+state and journals can change; this is not a claim that arbitrary Lua code
+has no effects outside serialized game state.
+
+During this read, existing hook guards additionally refuse notifications,
+UI answers, leader-root/offer mutation, scratch publication and embedding
+reentry. Recursive opinion/cache/mutation calls remain refused. The protected
+scope is restored on Lua failure. Historical defaults are unchanged;
+`--cl11 --cl10` explicitly selects the newly audited pending refusal profile.
+The optional fixture uses a literal Description: arbitrary newly parameterized
+Descriptions still hit the existing missing-argument guard during DB metadata
+loading. That limit is retained, not bypassed by this qualification.
+
+### ModProperties and reproduction
+
+The installer validates a real `ModProperties` table with `ModID TEXT`,
+`Version INTEGER`, `Name TEXT`, `Value TEXT`; malformed tables/views refuse.
+Prepare, either bind and step failures raise errors. Only completed iteration
+means no match. Tests cover malformed schemas, failed registration/retry,
+both bind parameters, actual SQLite lock failure, recovery and a schema change
+after installation. See [the installer audit](../cl11_probe/mods.md).
+
+The only added native exports are disabled-by-default test entries
+`Civ5CL11CaseProbe` and `civ5core_cl11_probe_mod_sql_fault`; they require their
+respective `CIV5_CL11_CASE_LAB=1` / `CIV5_CL11_MODS_LAB=1` switches. They are not
+new client providers. Production APIs retain their signatures and ownership.
+
+Use `python -B host/cl11_probe/cases.py --name <fresh-name>`, `mods.py` with
+the same name option, and `opinion.py` with/without `--optional`. The final
+bundle is `host/out/cl11`, physically under `E:/civ5-cl11-20261016`. The client
+harness copies every tracked client source byte-for-byte to that E area,
+builds there and invokes the unchanged `client/tools/c4b_check.py --m3` path.
+It does not create or edit worktree `client/**` files or output junctions.
+
+`regressions.py --workers 1 --bundle host/out/cl11 --out
+host/work/cl8/<fresh-name> --deadline-utc <ISO-UTC>` prepares all row inputs
+first and orders the 87 CL10 NOT RUN rows before the other 73. Missing inputs,
+unsafe inherited cleanup/termination, unavailable native actions and budget
+limits remain named NOT RUN. `ledger.py` verifies final source/binary hashes,
+parent/child receipts, inputs and historical validators. No normalization or
+success stub is used. All compilation/load/write gates retain CL10 thresholds:
+6144 MiB free commit, 8192 for the 43-civ link, C >=30 GiB, E >=100 GiB, task
+usage <80 GiB; wait 60 seconds on failure. One native slot, jobs ceiling 2,
+owner-save environment SUMMARY=2/PERSISTENT=1/PERF=0. No new VP patches.

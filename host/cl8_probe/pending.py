@@ -53,9 +53,12 @@ def cl10_cache_reads(operations):
     return expected
 
 
-def native_refusals(core, operations, cl10=False):
+def native_refusals(core, operations, cl10=False, cl11=False):
     allowed = set(operations['reads']+operations['answers'])
     if cl10:allowed.update(cl10_cache_reads(operations))
+    if cl11:
+        assert cl10 and operations['callback_reads']==['Player.GetOpinionTable']
+        allowed.update(operations['callback_reads'])
     source = '''local rows={}; for _,ns in ipairs({'Game','Map','Fractal'}) do
         for name,f in pairs(_G[ns] or {}) do if type(f)=='function' and name:sub(1,2)~='__' then
         rows[#rows+1]={name=ns..'.'..name,expression=ns..'['..string.format('%q',name)..']'} end end end
@@ -129,6 +132,7 @@ def main():
     parser.add_argument('--ai-progress', action='store_true')
     parser.add_argument('--full-handlers', action='store_true')
     parser.add_argument('--cl10',action='store_true',help='explicit audited CL10 cache-read profile; historical default unchanged')
+    parser.add_argument('--cl11',action='store_true',help='explicit audited pending opinion callback read; requires --cl10')
     args = parser.parse_args()
     out = args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
@@ -199,7 +203,7 @@ def main():
                     core.lua.lua_settop(core.state,0)
                     report['progress_pending_set_refusal']=core.dll.civ5core_last_error().decode()
                     assert core.execute('return #CL8Progress',1)[0]==count
-                report['native_refusals'] = native_refusals(core,report['operations'],args.cl10)
+                report['native_refusals'] = native_refusals(core,report['operations'],args.cl10,args.cl11)
                 report['abi_refusals'] = abi_refusals(core,out)
                 assert core.json('observe') == observation and core.json('legal_commands') == legal
                 ok,error = core.execute('return pcall(Game.DoFromUIDiploEvent,-1,9,0,0)',2)

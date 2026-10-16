@@ -1,0 +1,302 @@
+[
+  {
+    "url": "https://www.unicode.org/Public/5.0.0/ucd/UnicodeData.txt",
+    "sha256": "e458a6cab52182af09cb40defab6d00e6927d51ef7291017647e9c10b3e196b9",
+    "bytes": 1038607,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.0.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.0.0/ucd/SpecialCasing.txt",
+    "sha256": "05e837308cdb6dadeb48bfa3678f8fb34f5ac90d85d618dbde3cd6059451aa81",
+    "bytes": 15590,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.0.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.0.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "b589e73de193d19492c762ff65b59f123649ee531749848346189a95ac975236",
+    "bytes": 416587,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.0.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.0.0/ucd/PropList.txt",
+    "sha256": "836502c0604a7761458fc35423d872d1127be971d683c698b9a68edfc0c4e956",
+    "bytes": 73598,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.0.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.0.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "e8e443e0a458795bd7789346c621135a06f93e94f847e36c5f2de2b36fdd19f9",
+    "bytes": 38896,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.0.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.1.0/ucd/UnicodeData.txt",
+    "sha256": "8bd83e9c4e339728ecd532c5b174de5beb9cb4bab5db14e44fcd03ccb2e2c1b5",
+    "bytes": 1117369,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.1.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.1.0/ucd/SpecialCasing.txt",
+    "sha256": "5a254f594e076ada38900722e3baa049659c57fafef79d997800b6819be324fe",
+    "bytes": 16309,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.1.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.1.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "8f54c77587fee99facc2f28b94e748dfdda5da44f42adab31a65f88b63587ae0",
+    "bytes": 473188,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.1.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.1.0/ucd/PropList.txt",
+    "sha256": "d4a63f2aa019bf7ae09c25dad7ba1d9dbad183519390142e140736b0d86a117f",
+    "bytes": 84950,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.1.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.1.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "65703d3a7f7a6901928e142fb3c718c27b401caa88ba9263c4d5e775df288677",
+    "bytes": 59485,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.1.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.2.0/ucd/UnicodeData.txt",
+    "sha256": "e066e0685b870d0c205530e827c18f76ddf01293c26adbfbec9338f27b239f85",
+    "bytes": 1239519,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.2.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.2.0/ucd/SpecialCasing.txt",
+    "sha256": "e60c3bae7d64cc4f56c522f38b14fe5d6c14454fdd6bb456662c7048d2ddcbf9",
+    "bytes": 16345,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.2.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.2.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "dc866e4ca16c353d341a22bc00e79f8a0ac20fc7e7872e0388fad12b31c8a4f1",
+    "bytes": 770110,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.2.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.2.0/ucd/PropList.txt",
+    "sha256": "cae48171828a94cf4074d546ccc7a97110e561c3a48b90fdc495bb11fc04c06a",
+    "bytes": 92425,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.2.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/5.2.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "abea29362763386f2d8b482eda1673ec72e5dbdd2d1c8842c6440df14dc3d36b",
+    "bytes": 66026,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\5.2.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.0.0/ucd/UnicodeData.txt",
+    "sha256": "90b45b777346bef027556f9c6cb3ea5d7d745bd60d6762855c08d8a22d34f771",
+    "bytes": 1329401,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.0.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.0.0/ucd/SpecialCasing.txt",
+    "sha256": "a15c62b60079cb13c8fd54b337bbfd491a66d816453ce3f1446b50911c10887a",
+    "bytes": 16345,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.0.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.0.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "2951c37a5419750612aad7164ce90904d5141ab29dc542100cca5f546ac93135",
+    "bytes": 790119,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.0.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.0.0/ucd/PropList.txt",
+    "sha256": "2696c995b4bedb3c4ed30b1cb3e08ddcd3667bbecf300634ef7a9d6d643afb9f",
+    "bytes": 92219,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.0.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.0.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "c8bf685653abdee974a597c3a5ed5418ada31865b62358d3afc13044ba07124c",
+    "bytes": 68265,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.0.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.1.0/ucd/UnicodeData.txt",
+    "sha256": "3066262585a3c4f407b16db787e6d3a6e033b90f27405b6c76d1babefffca6ad",
+    "bytes": 1366733,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.1.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.1.0/ucd/SpecialCasing.txt",
+    "sha256": "7d047fe1aa8a68cc12101427cf03bfbce83201ee277e907822901735f0bfee3c",
+    "bytes": 16349,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.1.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.1.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "a03e62ba5fa9c6f327b6e6cfc5d014f59af9b262b768dd9a6aaa39d205dd8b7a",
+    "bytes": 836197,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.1.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.1.0/ucd/PropList.txt",
+    "sha256": "450c6811e2b03c35b9684db2e2ee70b92f2ae6bb3168b6aaa46eefc575ae0e9d",
+    "bytes": 99048,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.1.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.1.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "0ef303693a7e684996dd5ee5fc886e08e97daaeda4b1d0aa57f9b58f986a779c",
+    "bytes": 75230,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.1.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.2.0/ucd/UnicodeData.txt",
+    "sha256": "8b2cd18247527aa08ec320c3352b6a01b95d63199f20b3b593ea5d5217bdd170",
+    "bytes": 1366791,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.2.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.2.0/ucd/SpecialCasing.txt",
+    "sha256": "707209a69d7f760e3cc461ce26d789f83d6fb694336c83b14652cd44413aa334",
+    "bytes": 16349,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.2.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.2.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "142e873f34656987c657998626ab465d0bf997a61299bb721bdf6bf12a8c58bb",
+    "bytes": 836197,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.2.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.2.0/ucd/PropList.txt",
+    "sha256": "e64fc92dd96be6f998ba7a7606d92f3a1731d25908c9800ec826fa54c52bebff",
+    "bytes": 99048,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.2.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.2.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "6562e23db67471ee9adbeb4c7135783b211587c7ddabd1658a5b3f68495a6087",
+    "bytes": 75425,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.2.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.3.0/ucd/UnicodeData.txt",
+    "sha256": "3f76924f0410ca8ae0e9b5c59bd1ba03196293c32616204b393300f091f52013",
+    "bytes": 1367023,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.3.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.3.0/ucd/SpecialCasing.txt",
+    "sha256": "9edafba261e23e72f6e21e3d85d7f15dd4866f38004ab3bfdc6f7057c589d034",
+    "bytes": 16349,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.3.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.3.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "790826f4cfa82c5845ab4040b5e811f1e67bf1ec4c88cdbf722795c3292b0102",
+    "bytes": 836985,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.3.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.3.0/ucd/PropList.txt",
+    "sha256": "d9d385fb37afa30e81debeb45f26c34921012b8f3c4df0ce8bff6b7b8dd0059c",
+    "bytes": 99531,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.3.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/6.3.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "4cfdfad5a6bda872f9f3de3dba01896c8d05dda65646d83f3793ac05729734fb",
+    "bytes": 76105,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\6.3.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/7.0.0/ucd/UnicodeData.txt",
+    "sha256": "bfa3da58ea982199829e1107ac5a9a544b83100470a2d0cc28fb50ec234cb840",
+    "bytes": 1509570,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\7.0.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/7.0.0/ucd/SpecialCasing.txt",
+    "sha256": "35496d45fc8babd8deb866491ea82ff7b3d2d49ad4c9c656685cd14833101e25",
+    "bytes": 16740,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\7.0.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/7.0.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "f2ff892add5e6624cee8300c297373216df7f1a596c6e74510afe5e8b96c8d91",
+    "bytes": 899859,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\7.0.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/7.0.0/ucd/PropList.txt",
+    "sha256": "0df343d93293f14e9ff0b0a721d8b8e6c23c86dbad7be18d362d6bf1281590d9",
+    "bytes": 109310,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\7.0.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/7.0.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "82f7304030e6866ef8e02cdfb0485c52c18a661282bfce9c259cc6300abd79ad",
+    "bytes": 85229,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\7.0.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/8.0.0/ucd/UnicodeData.txt",
+    "sha256": "38b17e1118206489a7e0ab5d29d7932212d38838df7d3ec025ecb58e8798ec20",
+    "bytes": 1621978,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\8.0.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/8.0.0/ucd/SpecialCasing.txt",
+    "sha256": "fb2025dae3b9b17649b6e379c1cdbddf50641267ca6d2446caeccf4a141fe167",
+    "bytes": 16740,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\8.0.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/8.0.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "ff666dece87dfdbdbf04a2e26a0bfb52c4ba98db1f8965b0b01ddb9e15f97476",
+    "bytes": 919945,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\8.0.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/8.0.0/ucd/PropList.txt",
+    "sha256": "70d40297f1bf91397fbdab5a770c12100733e67c5c3398446c5e950715d5e535",
+    "bytes": 111166,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\8.0.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/8.0.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "c255bd2e1f163373510679bf4b272eee97b635bfce2a6550d6c10fe5c917f01a",
+    "bytes": 87664,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\8.0.0\\auxiliary\\WordBreakProperty.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/11.0.0/ucd/UnicodeData.txt",
+    "sha256": "4997a3196eb79b4d0d6b8384560f6aeb46a062693f0abd5ba736abbff7976099",
+    "bytes": 1769137,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\11.0.0\\UnicodeData.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/11.0.0/ucd/SpecialCasing.txt",
+    "sha256": "9f5668c3a6f3bbb88e2c07234ecfb2ec5db39e8dc5d7d04b994f6df6dbfdb5dd",
+    "bytes": 16830,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\11.0.0\\SpecialCasing.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/11.0.0/ucd/DerivedCoreProperties.txt",
+    "sha256": "3406825d64564bf2a37031c36a3e0f99d708aa17595b81f8b539d0f3d1a3923f",
+    "bytes": 979482,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\11.0.0\\DerivedCoreProperties.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/11.0.0/ucd/PropList.txt",
+    "sha256": "205baca4772f1935060f3d652d36956c2b7a193440428cc7bae5414e9e7198f3",
+    "bytes": 121315,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\11.0.0\\PropList.txt"
+  },
+  {
+    "url": "https://www.unicode.org/Public/11.0.0/ucd/auxiliary/WordBreakProperty.txt",
+    "sha256": "6bdb70f837a40dde1336f88470766c5e0c5934fc235dca7126977817443ea961",
+    "bytes": 98367,
+    "path": "E:\\civ5-cl11-20261016\\ucd\\11.0.0\\auxiliary\\WordBreakProperty.txt"
+  }
+]

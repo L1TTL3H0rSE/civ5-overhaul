@@ -4,6 +4,19 @@
 **C5f — PARTIAL, IMPLEMENTER 14a, pinned CL10.** M2 **119/125** (was 117), 21 addins executed / 19 complete, IGE excluded. The owner settings copy removes the fatal TutorialLevel startup gap; NotificationPanel, RelationsPanel and GameMenu complete. M1 707/707, self-test, exact P2 `8f206612...`, SV 915/22/131 and six contract suites/self-tests are kept. First `(9,12)` reaches original DiscussionDialog `InfoTooltipInclude.lua:4482`, then CL10 refuses `Player.GetOpinionTable` while pending: **0/2 original leader answers, 0/5 original R129 actions**. CL11 owns the next engine boundary; no partial-handler click or fabricated answer. Full client R129/H130 parity and Astra game reference remain NOT RUN. [Evidence](stand/evidence/c5f-m3.json), [gaps](client/spec/c5f-open-questions.md).
 <!-- /C5f -->
 
+<!-- CL11 -->
+**CL11 (ENGINE, codex/CL11): PARTIAL.** Unicode 5.1 full case mapping **33/33 C7c**
+(earliest fitting tested version, not unique binary proof); pending
+`Player.GetOpinionTable` **ADMITTED**, including three accumulators and optional
+callback, **0 changed raw bytes**; ModProperties SQL/schema fix **PASS**.
+Final bundle `E:/civ5-cl11-20261016/host-out/cl11`; regressions **78 PASS / 1 FAIL / 81 NOT RUN of 160**,
+former 87 NOT RUN first, one native slot. Unchanged client: M1 **707/707**, exact
+P2 retained; M3 reaches T128 `TutorialEngine.lua:543 -> Game.GetTutorialLevel`
+then native exit 78, **0/2 answers, 0/5 actions**, M4 NOT RUN. Client integration
+remains C5f's work; its frozen CL10 bundle was untouched. [Evidence](stand/evidence/cl11-case-opinion.json),
+[contract](host/core/README.md#cl11), [client boundary](host/cl11_probe/client.md).
+<!-- /CL11 -->
+
 <!-- C6i addendum -->
 **C6i — PARTIAL, ANALYST 14a; implementers receive client/spec only.** Renderer-agnostic normal 3D map contract for original Civ5 appearance, independent of S1d's stack choice: **47 rules (35 established, 12 UNKNOWN), 185 vectors in six families**. DATA covers terrain pieces/materials/coasts, water assets, route/bridge parts, FOW settings and every terrain/feature/resource table row, with 4,074 hashed file identities. Static derivations establish bicubic gates/basis, bounded CPU grid/index arithmetic and specialized forest art/batching. **0/6 areas fully settled:** loaded terrain composition and owner mesh admission, shaders/light/water, native joins, FOW transitions and placement retain explicit measurement gates. S2 can start world/knowledge/assets/bounded mesh work after S1d; 1:1 image acceptance remains NOT RUN. All 13 suites/self-tests pass; 150 inherited vector files are byte-identical. Ghidra11 29 batches, REA 0 native queries, zero gate waits; no game/engine run or CL10 implementation change. [Contract](client/spec/3d/c6i-contract.md), [S2 handoff](client/spec/3d/c6i-handoff.md), [UNKNOWNs](client/spec/3d/c6i-unresolved.md), [provenance](client/spec/3d/c6i-provenance.md).
 <!-- /C6i addendum -->
