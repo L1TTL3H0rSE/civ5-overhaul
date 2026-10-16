@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "family": "C4-QTEXTURE",
+  "profile": "C4q bounded M2 causes; analyst expectations, not native execution",
+  "vectors": [
+    {
+      "id": "C4-QTEXTURE.lookup-0",
+      "rules": [
+        "C4-QTEXTURE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS",
+        "UI-C4Q-TEXTURE-COMPANION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "Blank.dds",
+        "base_source": "mod-A",
+        "companion_winner_source": "game",
+        "bc_tile_size": 1
+      },
+      "expected": {
+        "companion_request": "Blank-index.dds",
+        "same_source_required": false,
+        "lookup_source": "game"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.lookup-1",
+      "rules": [
+        "C4-QTEXTURE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS",
+        "UI-C4Q-TEXTURE-COMPANION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "Art/Blank.dds",
+        "base_source": "mod-A",
+        "companion_winner_source": "mod-B",
+        "bc_tile_size": 1
+      },
+      "expected": {
+        "companion_request": "Art/Blank-index.dds",
+        "same_source_required": false,
+        "lookup_source": "mod-B"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.lookup-2",
+      "rules": [
+        "C4-QTEXTURE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS",
+        "UI-C4Q-TEXTURE-COMPANION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "tile.DDS",
+        "base_source": "game",
+        "companion_winner_source": "mod-A",
+        "bc_tile_size": 1
+      },
+      "expected": {
+        "companion_request": "tile-index.DDS",
+        "same_source_required": false,
+        "lookup_source": "mod-A"
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.cache",
+      "rules": [
+        "C4-QTEXTURE-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4J-VFS",
+        "UI-C4Q-TEXTURE-COMPANION"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "Blank.dds",
+        "cached_resource": "selected-blank",
+        "vfs_changed": true
+      },
+      "expected": {
+        "resource": "selected-blank",
+        "new_lookup": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.fallback-0",
+      "rules": [
+        "C4-QTEXTURE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "base_size": [
+          1,
+          1
+        ],
+        "marker_tile": 1,
+        "index_size": null,
+        "companion_result": "absent"
+      },
+      "expected": {
+        "logical_size": [
+          1,
+          1
+        ],
+        "paired": false,
+        "marker_tile": 1,
+        "companion_handle": "base",
+        "base_failure_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.fallback-1",
+      "rules": [
+        "C4-QTEXTURE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "base_size": [
+          32,
+          64
+        ],
+        "marker_tile": 8,
+        "index_size": null,
+        "companion_result": "creation-failed"
+      },
+      "expected": {
+        "logical_size": [
+          32,
+          64
+        ],
+        "paired": false,
+        "marker_tile": 8,
+        "companion_handle": "base",
+        "base_failure_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.fallback-2",
+      "rules": [
+        "C4-QTEXTURE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "base_size": [
+          64,
+          64
+        ],
+        "marker_tile": 4,
+        "index_size": [
+          8,
+          16
+        ],
+        "companion_result": "valid"
+      },
+      "expected": {
+        "logical_size": [
+          32,
+          64
+        ],
+        "paired": true,
+        "marker_tile": 4,
+        "companion_handle": "index",
+        "base_failure_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.fallback-3",
+      "rules": [
+        "C4-QTEXTURE-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "base_size": [
+          128,
+          32
+        ],
+        "marker_tile": 16,
+        "index_size": [
+          4,
+          2
+        ],
+        "companion_result": "valid"
+      },
+      "expected": {
+        "logical_size": [
+          64,
+          32
+        ],
+        "paired": true,
+        "marker_tile": 16,
+        "companion_handle": "index",
+        "base_failure_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.selected",
+      "rules": [
+        "C4-QTEXTURE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json blank/blank_scan"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Assets/UI/Blank.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "Blank.dds"
+      },
+      "expected": {
+        "source": "mods/(1) Community Patch/Assets/UI/Blank.dds",
+        "size": [
+          1,
+          1
+        ],
+        "paired": false
+      }
+    },
+    {
+      "id": "C4-QTEXTURE.index-inventory",
+      "rules": [
+        "C4-QTEXTURE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json blank/blank_scan"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Assets/UI/Blank.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "request": "Blank-index.dds"
+      },
+      "expected": {
+        "loose_matches": 0,
+        "package_matches": 0,
+        "packages_scanned": 147,
+        "parse_errors": 0
+      }
+    },
+    {
+      "id": "C4-QTEXTURE.payload",
+      "rules": [
+        "C4-QTEXTURE-03"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "c4q-data.json blank/blank_scan"
+      ],
+      "assets": [
+        "mods/(1) Community Patch/Assets/UI/Blank.dds"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "selected_source": "mods/(1) Community Patch/Assets/UI/Blank.dds"
+      },
+      "expected": {
+        "bytes": 132,
+        "rgba": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "marker": "BC001"
+      }
+    },
+    {
+      "id": "C4-QTEXTURE.base-failure-0",
+      "rules": [
+        "C4-QTEXTURE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "",
+        "base_load_success": false
+      },
+      "expected": {
+        "resource": null,
+        "load_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.base-failure-1",
+      "rules": [
+        "C4-QTEXTURE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": null,
+        "base_load_success": false
+      },
+      "expected": {
+        "resource": null,
+        "load_diagnostic": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.base-failure-2",
+      "rules": [
+        "C4-QTEXTURE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "missing.dds",
+        "base_load_success": false
+      },
+      "expected": {
+        "resource": "manager-fallback",
+        "load_diagnostic": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QTEXTURE.base-failure-3",
+      "rules": [
+        "C4-QTEXTURE-04"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-TEXTURE-FALLBACK"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "name": "invalid.dds",
+        "base_load_success": false
+      },
+      "expected": {
+        "resource": "manager-fallback",
+        "load_diagnostic": true
+      },
+      "confidence": "high"
+    }
+  ]
+}

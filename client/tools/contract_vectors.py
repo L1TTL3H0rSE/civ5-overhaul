@@ -73,6 +73,12 @@ C7C_FILES = {
     "c7c-case": "C7-CASE", "c7c-choice": "C7-CHOICEUI",
     "c7c-splash": "C7-SPLASHUI", "c7c-tail": "C7-MTAIL",
 }
+# C4q addendum: separate M2-cause suite; inherited files and inventories stay intact.
+C4Q_FILES = {
+    "c4q-stack": "C4-QSTACK", "c4q-text": "C4-QTEXT", "c4q-bar": "C4-QBAR",
+    "c4q-scroll": "C4-QSCROLL", "c4q-texture": "C4-QTEXTURE",
+    "c4q-network": "C4-QNETWORK", "c4q-locale": "C4-QLOCALE",
+}
 
 
 def require(condition, message):
@@ -164,7 +170,7 @@ def validate_document(doc, known_rules, known_assets):
         require(not re.search(r"host[/\\]+work[/\\]+analysis|(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}", serialized),
                 ident + ": private analysis reference/address")
     if (family in C4J_FAMILIES or family in C4L_FILES.values() or family in C6H_FILES.values()
-            or family in C5E_FILES.values() or family in C4O_FILES.values()):
+            or family in C5E_FILES.values() or family in C4O_FILES.values() or family in C4Q_FILES.values()):
         for rule, provenance in known_rules.items():
             if rule.startswith(family + "-") and provenance != "UNKNOWN":
                 covered = [v for v in vectors if rule in v["rules"]]
@@ -272,7 +278,7 @@ def self_test():
     for doc in documents:
         if (doc["family"] not in C4J_FAMILIES and doc["family"] not in C4L_FILES.values()
                 and doc["family"] not in C6H_FILES.values() and doc["family"] not in C5E_FILES.values()
-                and doc["family"] not in C4O_FILES.values()):
+                and doc["family"] not in C4O_FILES.values() and doc["family"] not in C4Q_FILES.values()):
             continue
         group = doc["family"] + "-02"
         group_rules = dict(rules, **{group: "BINARY"})
@@ -301,7 +307,8 @@ def self_test():
     public_rules = rules
     if (public["family"].startswith("C7-") or public["family"] in C5C_FILES.values()
             or public["family"] in C4L_FILES.values() or public["family"] in C6H_FILES.values()
-            or public["family"] in C5E_FILES.values() or public["family"] in C4O_FILES.values()):
+            or public["family"] in C5E_FILES.values() or public["family"] in C4O_FILES.values()
+            or public["family"] in C4Q_FILES.values()):
         # C7 groups use one evidence class consistently in all their vectors.
         public_rules = dict(rules, **{public["family"] + "-01": "CORPUS-public"})
         for vector in public["vectors"]:
@@ -316,7 +323,7 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -358,17 +365,20 @@ def main():
         FAMILIES = set(C7C_FILES.values())
         COMPUTATION = FAMILIES.copy()
         RULE_ROW = RULE_ROW.replace("C[245]-", "C[2457]-")
+    elif args.suite == "c4q":
+        FAMILIES = set(C4Q_FILES.values())
+        COMPUTATION = FAMILIES.copy()
     if args.self_test:
         self_test()
         return
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "3d":
         spec /= "3d"
-    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l", "c6h": "c6h", "c5e": "c5e", "c4o": "c4o", "c7c": "c7c"}[args.suite]
+    prefix = {"3d": "S1", "sv": "C6", "c2": "C[245]", "m4": "C7", "c5c": "c5c", "c4l": "c4l", "c6h": "c6h", "c5e": "c5e", "c4o": "c4o", "c7c": "c7c", "c4q": "c4q"}[args.suite]
     rules = {}
     for path in (spec / "contracts").glob(f"{prefix}-*.md"):
         rules.update(re.findall(RULE_ROW, path.read_text(encoding="utf-8"), re.M))
-    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json", "c4l": "c4l-sources.json", "c6h": "c6h-world-basis.json", "c5e": "c5e-diplo.json", "c4o": "c4o-sources.json", "c7c": "c7c-families.json"}[args.suite]
+    manifest_name = {"3d": "assets.json", "sv": "sv-assets.json", "c2": "m1-main-menu-assets.json", "m4": "c7a-source-identities.json", "c5c": "c5c-turnflow.json", "c4l": "c4l-sources.json", "c6h": "c6h-world-basis.json", "c5e": "c5e-diplo.json", "c4o": "c4o-sources.json", "c7c": "c7c-families.json", "c4q": "c4q-families.json"}[args.suite]
     manifest = json.loads((spec / manifest_name).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     assets = {row["path"] for row in manifest["files"]}
     if args.suite == "c5c":
@@ -389,6 +399,9 @@ def main():
     if args.suite == "c7c":
         require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
                 "C7c manifest/contract rule mismatch")
+    if args.suite == "c4q":
+        require(rules == {r["id"]: r["provenance"] for f in manifest["families"] for r in f["rules"]},
+                "C4q manifest/contract rule mismatch")
     if args.suite == "sv":
         assets |= {row["path"] for row in manifest["inputs"]}
         source_profile = json.loads((spec / "sv-source-profile.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
@@ -402,13 +415,13 @@ def main():
         m2_manifest = json.loads((spec / "m2-hud-assets.json").read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         m2_assets = {row["path"] for row in m2_manifest["files"]}
     paths = sorted((spec / "contract-vectors").glob(f"{prefix}-*.json"))
-    require({p.stem for p in paths} == (set(C7C_FILES) if args.suite == "c7c" else set(C4O_FILES) if args.suite == "c4o" else set(C5E_FILES) if args.suite == "c5e" else set(C6H_FILES) if args.suite == "c6h" else set(C4L_FILES) if args.suite == "c4l" else set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
+    require({p.stem for p in paths} == (set(C4Q_FILES) if args.suite == "c4q" else set(C7C_FILES) if args.suite == "c7c" else set(C4O_FILES) if args.suite == "c4o" else set(C5E_FILES) if args.suite == "c5e" else set(C6H_FILES) if args.suite == "c6h" else set(C4L_FILES) if args.suite == "c4l" else set(C5C_FILES) if args.suite == "c5c" else FAMILIES), "missing/unexpected family file")
     total = 0
     for path in paths:
         require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
         doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         count = validate_document(doc, rules, m2_assets if path.stem.startswith(("C4-", "C5-")) else assets)
-        require(doc["family"] == (C7C_FILES[path.stem] if args.suite == "c7c" else C4O_FILES[path.stem] if args.suite == "c4o" else C5E_FILES[path.stem] if args.suite == "c5e" else C6H_FILES[path.stem] if args.suite == "c6h" else C4L_FILES[path.stem] if args.suite == "c4l" else C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
+        require(doc["family"] == (C4Q_FILES[path.stem] if args.suite == "c4q" else C7C_FILES[path.stem] if args.suite == "c7c" else C4O_FILES[path.stem] if args.suite == "c4o" else C5E_FILES[path.stem] if args.suite == "c5e" else C6H_FILES[path.stem] if args.suite == "c6h" else C4L_FILES[path.stem] if args.suite == "c4l" else C5C_FILES[path.stem] if args.suite == "c5c" else path.stem), "family/filename mismatch")
         total += count
         print(f"{path.stem}: {count} vectors")
     print(f"PASS: {len(paths)} families, {total} vectors. Schema/references only; UI behavior NOT RUN.")

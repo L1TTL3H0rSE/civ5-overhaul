@@ -19,3 +19,8 @@ XML state initialization, not a replacement button/text engine.
 C4-GLYPHS-01–05 closes the GoldenAgeString missing-Base diagnostic and common icon geometry. TwCenMT16/Base is the surrounding text style; the icon path does not require Base in FontIcons. Existing state-layer/color rules stay intact. MEASURE-C4C-TEXTBUTTON still requires native state and GPU observations; the font correction is not state/pixel acceptance.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4q addendum
+
+[C4q text](c4q-text.md) rechecks the initialized TextButton extent assignment and separates glyph sampling padding from advance. [C4q Stack](c4q-stack.md) supplies the remaining parent layout rules; ordinary Button sizes are not TextButton auto-size.

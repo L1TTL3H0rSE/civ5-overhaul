@@ -15,3 +15,8 @@ Computational family. ANALYST 14a. Scope: finite reached Lua numbers, short vali
 | C4-LOCALEBRIDGE-09 | UNKNOWN | MEASURE-C4O-LOCALE | Qualify rounding ties/negative zero, nonfinite and malformed/overlong patterns, arbitrary dynamic grammar, locale switching, contextual Unicode case, nested/empty textkey differences and the missing CL7 named transforms. Later reference matrix must log EXE/localization/ICU/database hashes, exact Lua types, pattern, result count and UTF-8 bytes; compare with the same core request. No original runtime is permitted in C4o. |
 
 All vectors are declarative analyst expectations. `contract_vectors.py` validates schema/references and per-rule coverage; UI/engine behavior is NOT RUN. See [C4o provenance](../c4o-provenance.md) and [unresolved proposals](../c4o-unresolved.md).
+
+
+## C4q addendum
+
+[C4q locale](c4q-locale.md) binds the inherited missing-positive-argument result to TXT_KEY_AT_WAR_WITH and the loaded two-selector template. Native expected return is one empty string. The current CL8 guard remains until an independently safe host receipt; no argument or translation is injected.

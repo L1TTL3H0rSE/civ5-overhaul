@@ -23,3 +23,8 @@ by the static main menu and are not silently included in the resolved surface.
 C4-CONTROL-05 closes Stack:SetWrapWidth for bounded nonnegative widths as storage without immediate CalculateSize/reanchor. C4-CONTROL-01/02 close ordinary ChangeParent tree order, including same-parent append. Other wrapping/comparator and cross-context cases retain their explicit UNKNOWN limits.
 
 The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.
+
+
+## C4q addendum
+
+[C4q Stack](c4q-stack.md) qualifies the unwrapped Left/Top padding and signed-offset subset of rule 07, plus attachment-axis normalization, control-size union and flow origin. Use the explicit domain and vectors; wrapping, post-attachment anchor changes and whole-HUD pixels remain open. Historical rules/vectors are unchanged.

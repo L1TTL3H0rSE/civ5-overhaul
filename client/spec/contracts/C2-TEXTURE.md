@@ -45,3 +45,8 @@ must identify the state, never select it by minimum image error.
 C4-CONTROL-10/11 separate source-window extent, explicit NormalizeTexture, and destination size; TopPanel.lua:3081-3082 uses that order. C4-CONTROL-12 specifies SetTextureAndResize success/failure while preserving source origin. Resource selection and sampler/pixel acceptance are unchanged.
 
 The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.
+
+
+## C4q addendum
+
+[C4q texture](c4q-texture.md) qualifies the BC missing-companion path beyond rule 06: independent VFS lookup for the companion, accepted base DDS fallback, retained marker and unpaired logical base size. It does not make same-source indices mandatory in the original loader or authorize manufacturing one. Base-failure pixels and GPU conformance remain open.

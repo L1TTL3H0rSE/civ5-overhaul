@@ -32,3 +32,8 @@ generalized beyond the inspected path.
 C4-WIDGETS-12–14 narrows rule 11 with Meter defaults, ShadowAlpha (not ShadowColor), half-window geometry, odd-width shadow source offset and submission order. C4-WIDGETS-15 retains the radial shader/raster gate. Other reached FlipAnim, RadioButton, HideOnMouseOver and ReplayMap slices are separately bounded in C4-WIDGETS; none implies complete control or pixel coverage.
 
 Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
+
+
+## C4q addendum
+
+[C4q Bar](c4q-bar.md) narrows rule 11 for the ten ordinary TopPanel Bar siblings: colored Box pieces, optional BGColor, Up foreground geometry and source draw order. GPU blending/coverage, TextureBar cropping and Meter shaders are not newly qualified. The original vectors remain unchanged.

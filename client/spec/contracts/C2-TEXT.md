@@ -94,3 +94,8 @@ Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
 C4-CONTROL-06 specifies Label SetWrapWidth storage, truncation disabling and text rebuild. C4-CONTROL-08 specifies explicit palette-index SetColor. These do not replace font metrics, shaping or measured raster boundaries.
 
 The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.
+
+
+## C4q addendum
+
+[C4q text](c4q-text.md) binds the existing bitmap measurement and glyph-padding rules to the selected TopPanel fonts and 20 retained text samples. [C4q locale](c4q-locale.md) applies rule 19 to the exact RelationsPanel one-argument call. Neither adds a fallback caption or native pixel acceptance.

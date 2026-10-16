@@ -1,0 +1,3100 @@
+{
+  "schema": 1,
+  "family": "C4-QSTACK",
+  "profile": "C4q bounded M2 causes; analyst expectations, not native execution",
+  "vectors": [
+    {
+      "id": "C4-QSTACK.attach-0",
+      "rules": [
+        "C4-QSTACK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ATTACH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Left",
+        "child_anchor": [
+          "R",
+          "T"
+        ],
+        "outside_growth_axis": false,
+        "offset": [
+          -6,
+          9
+        ]
+      },
+      "expected": {
+        "anchor": [
+          "L",
+          "T"
+        ],
+        "offset": [
+          -6,
+          9
+        ],
+        "order_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.attach-1",
+      "rules": [
+        "C4-QSTACK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ATTACH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "child_anchor": [
+          "C",
+          "B"
+        ],
+        "outside_growth_axis": false,
+        "offset": [
+          -6,
+          9
+        ]
+      },
+      "expected": {
+        "anchor": [
+          "L",
+          "B"
+        ],
+        "offset": [
+          -6,
+          9
+        ],
+        "order_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.attach-2",
+      "rules": [
+        "C4-QSTACK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ATTACH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Top",
+        "child_anchor": [
+          "R",
+          "B"
+        ],
+        "outside_growth_axis": false,
+        "offset": [
+          -6,
+          9
+        ]
+      },
+      "expected": {
+        "anchor": [
+          "R",
+          "T"
+        ],
+        "offset": [
+          -6,
+          9
+        ],
+        "order_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.attach-3",
+      "rules": [
+        "C4-QSTACK-01"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ATTACH"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Bottom",
+        "child_anchor": [
+          "L",
+          "C"
+        ],
+        "outside_growth_axis": true,
+        "offset": [
+          -6,
+          9
+        ]
+      },
+      "expected": {
+        "anchor": [
+          "L",
+          "C"
+        ],
+        "offset": [
+          -6,
+          9
+        ],
+        "order_preserved": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.participation-0",
+      "rules": [
+        "C4-QSTACK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "child_kind": "hidden",
+        "size": [
+          20,
+          8
+        ],
+        "padding": 10
+      },
+      "expected": {
+        "flow_advance": [
+          0,
+          0
+        ],
+        "size_contribution": [
+          0,
+          0
+        ],
+        "drawn": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.participation-1",
+      "rules": [
+        "C4-QSTACK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "child_kind": "inside",
+        "size": [
+          0,
+          8
+        ],
+        "padding": 10
+      },
+      "expected": {
+        "flow_advance": [
+          0,
+          0
+        ],
+        "size_contribution": [
+          0,
+          0
+        ],
+        "drawn": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.participation-2",
+      "rules": [
+        "C4-QSTACK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "child_kind": "inside",
+        "size": [
+          20,
+          0
+        ],
+        "padding": 10
+      },
+      "expected": {
+        "flow_advance": [
+          0,
+          0
+        ],
+        "size_contribution": [
+          0,
+          0
+        ],
+        "drawn": false
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.participation-3",
+      "rules": [
+        "C4-QSTACK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "child_kind": "outside-x",
+        "size": [
+          20,
+          8
+        ],
+        "padding": 10
+      },
+      "expected": {
+        "flow_advance": [
+          0,
+          0
+        ],
+        "size_contribution": [
+          0,
+          0
+        ],
+        "drawn": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.participation-4",
+      "rules": [
+        "C4-QSTACK-02"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "child_kind": "inside",
+        "size": [
+          20,
+          8
+        ],
+        "padding": 10
+      },
+      "expected": {
+        "flow_advance": [
+          30,
+          0
+        ],
+        "size_contribution": [
+          20,
+          8
+        ],
+        "drawn": true
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-0",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "padding": 0,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          12
+        ],
+        "flow_origin": [
+          100,
+          20
+        ],
+        "flows": [
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            100,
+            20,
+            20,
+            8
+          ],
+          [
+            120,
+            20,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-1",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          60,
+          12
+        ],
+        "flow_origin": [
+          100,
+          20
+        ],
+        "flows": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            100,
+            20,
+            20,
+            8
+          ],
+          [
+            130,
+            20,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-2",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Left",
+        "padding": 0,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          50,
+          12
+        ],
+        "flow_origin": [
+          150,
+          20
+        ],
+        "flows": [
+          [
+            -20,
+            0
+          ],
+          [
+            -50,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            130,
+            20,
+            20,
+            8
+          ],
+          [
+            100,
+            20,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-3",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Left",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          70,
+          12
+        ],
+        "flow_origin": [
+          170,
+          20
+        ],
+        "flows": [
+          [
+            -30,
+            0
+          ],
+          [
+            -70,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            140,
+            20,
+            20,
+            8
+          ],
+          [
+            100,
+            20,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-4",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Bottom",
+        "padding": 0,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          20
+        ],
+        "flow_origin": [
+          100,
+          20
+        ],
+        "flows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            8
+          ]
+        ],
+        "child_rects": [
+          [
+            100,
+            20,
+            20,
+            8
+          ],
+          [
+            100,
+            28,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-5",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Bottom",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          30
+        ],
+        "flow_origin": [
+          100,
+          20
+        ],
+        "flows": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            18
+          ]
+        ],
+        "child_rects": [
+          [
+            100,
+            20,
+            20,
+            8
+          ],
+          [
+            100,
+            38,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-6",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Top",
+        "padding": 0,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          20
+        ],
+        "flow_origin": [
+          100,
+          40
+        ],
+        "flows": [
+          [
+            0,
+            -8
+          ],
+          [
+            0,
+            -20
+          ]
+        ],
+        "child_rects": [
+          [
+            100,
+            32,
+            20,
+            8
+          ],
+          [
+            100,
+            20,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-7",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Top",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              20,
+              8
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          },
+          {
+            "size": [
+              30,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          30,
+          40
+        ],
+        "flow_origin": [
+          100,
+          60
+        ],
+        "flows": [
+          [
+            0,
+            -18
+          ],
+          [
+            0,
+            -40
+          ]
+        ],
+        "child_rects": [
+          [
+            100,
+            42,
+            20,
+            8
+          ],
+          [
+            100,
+            20,
+            30,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-8",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Left",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              28,
+              28
+            ],
+            "resolved_offset": [
+              0,
+              -6
+            ],
+            "authored_offset": [
+              0,
+              -6
+            ]
+          },
+          {
+            "size": [
+              39,
+              12
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          87,
+          34
+        ],
+        "flow_origin": [
+          187,
+          20
+        ],
+        "flows": [
+          [
+            -38,
+            0
+          ],
+          [
+            -87,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            149,
+            14,
+            28,
+            28
+          ],
+          [
+            100,
+            20,
+            39,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-9",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Left",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              22,
+              12
+            ],
+            "resolved_offset": [
+              -6,
+              0
+            ],
+            "authored_offset": [
+              -6,
+              0
+            ]
+          },
+          {
+            "size": [
+              45,
+              45
+            ],
+            "resolved_offset": [
+              -18,
+              -13
+            ],
+            "authored_offset": [
+              -18,
+              -13
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          65,
+          58
+        ],
+        "flow_origin": [
+          165,
+          20
+        ],
+        "flows": [
+          [
+            -26,
+            0
+          ],
+          [
+            -63,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            133,
+            20,
+            22,
+            12
+          ],
+          [
+            84,
+            7,
+            45,
+            45
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-10",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "padding": 0,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              45,
+              45
+            ],
+            "resolved_offset": [
+              -7,
+              -17
+            ],
+            "authored_offset": [
+              -7,
+              -17
+            ]
+          },
+          {
+            "size": [
+              16,
+              10
+            ],
+            "resolved_offset": [
+              -12,
+              9
+            ],
+            "authored_offset": [
+              -12,
+              9
+            ]
+          },
+          {
+            "size": [
+              6,
+              30
+            ],
+            "resolved_offset": [
+              0,
+              -6
+            ],
+            "authored_offset": [
+              0,
+              -6
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          66,
+          62
+        ],
+        "flow_origin": [
+          100,
+          20
+        ],
+        "flows": [
+          [
+            0,
+            0
+          ],
+          [
+            38,
+            0
+          ],
+          [
+            42,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            93,
+            3,
+            45,
+            45
+          ],
+          [
+            126,
+            29,
+            16,
+            10
+          ],
+          [
+            142,
+            14,
+            6,
+            30
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-11",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Left",
+        "padding": 10,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              6,
+              30
+            ],
+            "resolved_offset": [
+              -9,
+              -6
+            ],
+            "authored_offset": [
+              -9,
+              -6
+            ]
+          },
+          {
+            "size": [
+              22,
+              10
+            ],
+            "resolved_offset": [
+              -14,
+              9
+            ],
+            "authored_offset": [
+              -14,
+              9
+            ]
+          },
+          {
+            "size": [
+              30,
+              30
+            ],
+            "resolved_offset": [
+              -5,
+              -8
+            ],
+            "authored_offset": [
+              -5,
+              -8
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          71,
+          38
+        ],
+        "flow_origin": [
+          171,
+          20
+        ],
+        "flows": [
+          [
+            -7,
+            0
+          ],
+          [
+            -25,
+            0
+          ],
+          [
+            -60,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            155,
+            14,
+            6,
+            30
+          ],
+          [
+            132,
+            29,
+            22,
+            10
+          ],
+          [
+            106,
+            12,
+            30,
+            30
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-12",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Right",
+        "padding": 2,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              5,
+              5
+            ],
+            "resolved_offset": [
+              -20,
+              0
+            ],
+            "authored_offset": [
+              -20,
+              0
+            ]
+          },
+          {
+            "size": [
+              10,
+              5
+            ],
+            "resolved_offset": [
+              0,
+              0
+            ],
+            "authored_offset": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          38,
+          5
+        ],
+        "flow_origin": [
+          100,
+          20
+        ],
+        "flows": [
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            0
+          ]
+        ],
+        "child_rects": [
+          [
+            93,
+            20,
+            5,
+            5
+          ],
+          [
+            113,
+            20,
+            10,
+            5
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.geometry-13",
+      "rules": [
+        "C4-QSTACK-03",
+        "C4-QSTACK-04",
+        "C4-QSTACK-05"
+      ],
+      "provenance": "BINARY",
+      "evidence": [
+        "UI-C4Q-STACK-ANCHOR",
+        "UI-C4Q-STACK-DRAW",
+        "UI-C4Q-STACK-EXTENT",
+        "UI-C4Q-STACK-FLOW"
+      ],
+      "assets": [
+        "game/CivilizationV_DX11.exe"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "growth": "Top",
+        "padding": 3,
+        "anchored_origin": [
+          100,
+          20
+        ],
+        "children": [
+          {
+            "size": [
+              10,
+              7
+            ],
+            "resolved_offset": [
+              3,
+              -2
+            ],
+            "authored_offset": [
+              3,
+              -2
+            ]
+          },
+          {
+            "size": [
+              9,
+              12
+            ],
+            "resolved_offset": [
+              -2,
+              4
+            ],
+            "authored_offset": [
+              -2,
+              4
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "size": [
+          13,
+          28
+        ],
+        "flow_origin": [
+          100,
+          48
+        ],
+        "flows": [
+          [
+            0,
+            -8
+          ],
+          [
+            0,
+            -27
+          ]
+        ],
+        "child_rects": [
+          [
+            103,
+            38,
+            10,
+            7
+          ],
+          [
+            98,
+            25,
+            9,
+            12
+          ]
+        ]
+      },
+      "confidence": "high"
+    },
+    {
+      "id": "C4-QSTACK.info",
+      "rules": [
+        "C4-QSTACK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C2-INSTANCE-13/14",
+        "TopPanel.lua:930-937,3074-3088",
+        "TopPanel.xml:38-153"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "source_stack": "TopPanelInfoStack"
+      },
+      "expected": {
+        "growth": "Right",
+        "padding": 0,
+        "offset": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "id": "C4-QSTACK.diplo",
+      "rules": [
+        "C4-QSTACK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C2-INSTANCE-13/14",
+        "TopPanel.lua:930-937,3074-3088",
+        "TopPanel.xml:38-153"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "source_stack": "TopPanelDiploStack"
+      },
+      "expected": {
+        "growth": "Left",
+        "padding": 10,
+        "anchor": [
+          "R",
+          "T"
+        ],
+        "offset": [
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "id": "C4-QSTACK.bar-width",
+      "rules": [
+        "C4-QSTACK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C2-INSTANCE-13/14",
+        "TopPanel.lua:930-937,3074-3088",
+        "TopPanel.xml:38-153"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "calculated_stack_widths": [
+          611,
+          611
+        ]
+      },
+      "expected": {
+        "source_bar_widths": [
+          626,
+          626
+        ]
+      }
+    },
+    {
+      "id": "C4-QSTACK.resource-order",
+      "rules": [
+        "C4-QSTACK-06"
+      ],
+      "provenance": "CORPUS",
+      "evidence": [
+        "C2-INSTANCE-13/14",
+        "TopPanel.lua:930-937,3074-3088",
+        "TopPanel.xml:38-153"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "initial_children": [
+          "Menu",
+          "Help",
+          "Time",
+          "Date",
+          "Turn",
+          "ResourceString",
+          "Trade",
+          "Luxury",
+          "spacer"
+        ],
+        "insertions_at_8": [
+          "iron",
+          "horse",
+          "coal"
+        ]
+      },
+      "expected": {
+        "children": [
+          "Menu",
+          "Help",
+          "Time",
+          "Date",
+          "Turn",
+          "ResourceString",
+          "Trade",
+          "Luxury",
+          "coal",
+          "horse",
+          "iron",
+          "spacer"
+        ]
+      }
+    },
+    {
+      "id": "C4-QSTACK.TopPanelInfoStack",
+      "rules": [
+        "C4-QSTACK-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C4p retained control receipt",
+        "UI-C4Q-STACK-FLOW/EXTENT/ANCHOR",
+        "c4q-data.json layout_scenarios"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "scenario": "TopPanelInfoStack",
+        "children": [
+          {
+            "id": "SciencePerTurn",
+            "source_child_index": 0,
+            "size": [
+              55,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": " [COLOR:33:190:247:255]+16[ENDCOLOR][ICON_RESEARCH]",
+            "flow": 0,
+            "expected_rect": [
+              4.0,
+              6.0,
+              55,
+              12
+            ],
+            "c4p_rect": [
+              4,
+              6,
+              55,
+              12
+            ]
+          },
+          {
+            "id": "ScienceTurns",
+            "source_child_index": 1,
+            "size": [
+              7,
+              10
+            ],
+            "offset": [
+              0.0,
+              9.0
+            ],
+            "text": "[COLOR_RESEARCH_STORED]7[ENDCOLOR]",
+            "flow": 55.0,
+            "expected_rect": [
+              59.0,
+              15.0,
+              7,
+              10
+            ],
+            "c4p_rect": [
+              59,
+              6,
+              7,
+              10
+            ]
+          },
+          {
+            "id": "ScienceBox",
+            "source_child_index": 2,
+            "size": [
+              6,
+              30
+            ],
+            "offset": [
+              0.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": 62.0,
+            "expected_rect": [
+              66.0,
+              0.0,
+              6,
+              30
+            ],
+            "c4p_rect": [
+              66,
+              6,
+              6,
+              30
+            ]
+          },
+          {
+            "id": "anonymous-4",
+            "source_child_index": 4,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 68.0,
+            "expected_rect": [
+              72.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "CultureString",
+            "source_child_index": 5,
+            "size": [
+              51,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "[COLOR_MAGENTA]+12[ENDCOLOR][ICON_CULTURE]",
+            "flow": 78.0,
+            "expected_rect": [
+              82.0,
+              6.0,
+              51,
+              12
+            ],
+            "c4p_rect": [
+              82,
+              6,
+              51,
+              12
+            ]
+          },
+          {
+            "id": "CultureTurns",
+            "source_child_index": 6,
+            "size": [
+              16,
+              10
+            ],
+            "offset": [
+              0.0,
+              9.0
+            ],
+            "text": "[COLOR:255:75:255:255]36[ENDCOLOR]",
+            "flow": 129.0,
+            "expected_rect": [
+              133.0,
+              15.0,
+              16,
+              10
+            ],
+            "c4p_rect": [
+              133,
+              6,
+              16,
+              10
+            ]
+          },
+          {
+            "id": "CultureBox",
+            "source_child_index": 7,
+            "size": [
+              6,
+              30
+            ],
+            "offset": [
+              0.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": 145.0,
+            "expected_rect": [
+              149.0,
+              0.0,
+              6,
+              30
+            ],
+            "c4p_rect": [
+              149,
+              6,
+              6,
+              30
+            ]
+          },
+          {
+            "id": "anonymous-8",
+            "source_child_index": 8,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 151.0,
+            "expected_rect": [
+              155.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "FaithString",
+            "source_child_index": 9,
+            "size": [
+              51,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "+16[ICON_PEACE]",
+            "flow": 161.0,
+            "expected_rect": [
+              165.0,
+              6.0,
+              51,
+              12
+            ],
+            "c4p_rect": [
+              165,
+              6,
+              51,
+              12
+            ]
+          },
+          {
+            "id": "FaithIcon",
+            "source_child_index": 10,
+            "size": [
+              45,
+              45
+            ],
+            "offset": [
+              -7,
+              -17
+            ],
+            "text": "[ICON_PROPHET_TP]",
+            "flow": 212.0,
+            "expected_rect": [
+              209.0,
+              -11,
+              45,
+              45
+            ],
+            "c4p_rect": [
+              216,
+              6,
+              45,
+              45
+            ]
+          },
+          {
+            "id": "FaithTurns",
+            "source_child_index": 11,
+            "size": [
+              16,
+              10
+            ],
+            "offset": [
+              -12,
+              9
+            ],
+            "text": "30",
+            "flow": 250.0,
+            "expected_rect": [
+              242.0,
+              15,
+              16,
+              10
+            ],
+            "c4p_rect": [
+              261,
+              6,
+              16,
+              10
+            ]
+          },
+          {
+            "id": "FaithBox",
+            "source_child_index": 12,
+            "size": [
+              6,
+              30
+            ],
+            "offset": [
+              0.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": 254.0,
+            "expected_rect": [
+              258.0,
+              0.0,
+              6,
+              30
+            ],
+            "c4p_rect": [
+              277,
+              6,
+              6,
+              30
+            ]
+          },
+          {
+            "id": "anonymous-13",
+            "source_child_index": 13,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 260.0,
+            "expected_rect": [
+              264.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "GoldPerTurn",
+            "source_child_index": 14,
+            "size": [
+              69,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "[COLOR:255:235:0:255]+14[ICON_GOLD]62[/COLOR]",
+            "flow": 270.0,
+            "expected_rect": [
+              274.0,
+              6.0,
+              69,
+              12
+            ],
+            "c4p_rect": [
+              293,
+              6,
+              69,
+              12
+            ]
+          },
+          {
+            "id": "anonymous-15",
+            "source_child_index": 15,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 339.0,
+            "expected_rect": [
+              343.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "HappinessString",
+            "source_child_index": 16,
+            "size": [
+              109,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "[ICON_HAPPINESS_1][COLOR_FONT_GREEN]96%[ENDCOLOR] ([COLOR_POSITIVE_TEXT]27[ENDCOLOR]/[COLOR_NEGATIVE_TEXT]14[ENDCOLOR])",
+            "flow": 349.0,
+            "expected_rect": [
+              353.0,
+              6.0,
+              109,
+              12
+            ],
+            "c4p_rect": [
+              372,
+              6,
+              109,
+              12
+            ]
+          },
+          {
+            "id": "anonymous-17",
+            "source_child_index": 17,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 458.0,
+            "expected_rect": [
+              462.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "GoldenAgeString",
+            "source_child_index": 18,
+            "size": [
+              22,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "[ICON_GOLDEN_AGE]",
+            "flow": 468.0,
+            "expected_rect": [
+              472.0,
+              6.0,
+              22,
+              12
+            ],
+            "c4p_rect": [
+              491,
+              6,
+              22,
+              12
+            ]
+          },
+          {
+            "id": "HappyTurns",
+            "source_child_index": 19,
+            "size": [
+              24,
+              10
+            ],
+            "offset": [
+              0.0,
+              9.0
+            ],
+            "text": "290",
+            "flow": 490.0,
+            "expected_rect": [
+              494.0,
+              15.0,
+              24,
+              10
+            ],
+            "c4p_rect": [
+              513,
+              6,
+              24,
+              10
+            ]
+          },
+          {
+            "id": "HappyBox",
+            "source_child_index": 20,
+            "size": [
+              6,
+              30
+            ],
+            "offset": [
+              0.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": 514.0,
+            "expected_rect": [
+              518.0,
+              0.0,
+              6,
+              30
+            ],
+            "c4p_rect": [
+              537,
+              6,
+              6,
+              30
+            ]
+          },
+          {
+            "id": "anonymous-21",
+            "source_child_index": 21,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 520.0,
+            "expected_rect": [
+              524.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "UnitSupplyString",
+            "source_child_index": 22,
+            "size": [
+              67,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "  [ICON_SILVER_FIST] 3/13",
+            "flow": 530.0,
+            "expected_rect": [
+              534.0,
+              6.0,
+              67,
+              12
+            ],
+            "c4p_rect": [
+              553,
+              6,
+              67,
+              12
+            ]
+          },
+          {
+            "id": "anonymous-26",
+            "source_child_index": 26,
+            "size": [
+              10.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": 597.0,
+            "expected_rect": [
+              601.0,
+              6.0,
+              10.0,
+              1.0
+            ]
+          },
+          {
+            "id": "anonymous-27",
+            "source_child_index": 27,
+            "size": [
+              4,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": " ",
+            "flow": 607.0,
+            "expected_rect": [
+              611.0,
+              6.0,
+              4,
+              12
+            ]
+          }
+        ],
+        "growth": "Right",
+        "padding": 0,
+        "flow_origin": [
+          4,
+          6
+        ]
+      },
+      "expected": {
+        "size": [
+          611.0,
+          62
+        ],
+        "stack_rect": [
+          4,
+          6,
+          611.0,
+          62
+        ],
+        "background_width": 626.0
+      }
+    },
+    {
+      "id": "C4-QSTACK.TopPanelDiploStack",
+      "rules": [
+        "C4-QSTACK-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C4p retained control receipt",
+        "UI-C4Q-STACK-FLOW/EXTENT/ANCHOR",
+        "c4q-data.json layout_scenarios"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml",
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "scenario": "TopPanelDiploStack",
+        "children": [
+          {
+            "id": "MenuButton",
+            "source_child_index": 0,
+            "size": [
+              28,
+              28
+            ],
+            "offset": [
+              0.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": -38.0,
+            "expected_rect": [
+              1879.0,
+              0.0,
+              28,
+              28
+            ],
+            "c4p_rect": [
+              1228,
+              6,
+              28,
+              28
+            ]
+          },
+          {
+            "id": "CivilopediaButton",
+            "source_child_index": 1,
+            "size": [
+              28,
+              28
+            ],
+            "offset": [
+              0.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": -76.0,
+            "expected_rect": [
+              1841.0,
+              0.0,
+              28,
+              28
+            ],
+            "c4p_rect": [
+              1266,
+              6,
+              28,
+              28
+            ]
+          },
+          {
+            "id": "CurrentTime",
+            "source_child_index": 2,
+            "size": [
+              39,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "05:41",
+            "flow": -125.0,
+            "expected_rect": [
+              1792.0,
+              6.0,
+              39,
+              12
+            ],
+            "c4p_rect": [
+              1304,
+              6,
+              39,
+              12
+            ]
+          },
+          {
+            "id": "CurrentDate",
+            "source_child_index": 3,
+            "size": [
+              48,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "800 BC",
+            "flow": -183.0,
+            "expected_rect": [
+              1734.0,
+              6.0,
+              48,
+              12
+            ],
+            "c4p_rect": [
+              1353,
+              6,
+              48,
+              12
+            ]
+          },
+          {
+            "id": "CurrentTurn",
+            "source_child_index": 4,
+            "size": [
+              60,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "Turn: 128",
+            "flow": -253.0,
+            "expected_rect": [
+              1664.0,
+              6.0,
+              60,
+              12
+            ],
+            "c4p_rect": [
+              1411,
+              6,
+              60,
+              12
+            ]
+          },
+          {
+            "id": "InternationalTradeRoutes",
+            "source_child_index": 6,
+            "size": [
+              52,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "[COLOR_POSITIVE_TEXT]0/1[ENDCOLOR] [ICON_INTERNATIONAL_TRADE]",
+            "flow": -315.0,
+            "expected_rect": [
+              1602.0,
+              6.0,
+              52,
+              12
+            ],
+            "c4p_rect": [
+              1481,
+              6,
+              52,
+              12
+            ]
+          },
+          {
+            "id": "LuxuryResources",
+            "source_child_index": 7,
+            "size": [
+              22,
+              12
+            ],
+            "offset": [
+              -6.0,
+              0.0
+            ],
+            "text": "[ICON_TRADE]",
+            "flow": -341.0,
+            "expected_rect": [
+              1570.0,
+              6.0,
+              22,
+              12
+            ],
+            "c4p_rect": [
+              1543,
+              6,
+              22,
+              12
+            ]
+          },
+          {
+            "id": "ResourceImage-0",
+            "size": [
+              45,
+              45
+            ],
+            "offset": [
+              -18,
+              -13
+            ],
+            "texture": "VPResourceAtlas_045.dds",
+            "source_child_index": "insert-at-8; final retained order",
+            "flow": -378.0,
+            "expected_rect": [
+              1521.0,
+              -7,
+              45,
+              45
+            ]
+          },
+          {
+            "id": "ResourceImage-1",
+            "size": [
+              45,
+              45
+            ],
+            "offset": [
+              -18,
+              -13
+            ],
+            "texture": "Resources360.dds",
+            "source_child_index": "insert-at-8; final retained order",
+            "flow": -415.0,
+            "expected_rect": [
+              1484.0,
+              -7,
+              45,
+              45
+            ]
+          },
+          {
+            "id": "ResourceImage-2",
+            "size": [
+              45,
+              45
+            ],
+            "offset": [
+              -18,
+              -13
+            ],
+            "texture": "Resources360.dds",
+            "source_child_index": "insert-at-8; final retained order",
+            "flow": -452.0,
+            "expected_rect": [
+              1447.0,
+              -7,
+              45,
+              45
+            ]
+          },
+          {
+            "id": "anonymous-8",
+            "source_child_index": 8,
+            "size": [
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": null,
+            "flow": -463.0,
+            "expected_rect": [
+              1454.0,
+              6.0,
+              1.0,
+              1.0
+            ]
+          },
+          {
+            "id": "TourismString",
+            "source_child_index": 9,
+            "size": [
+              46,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "+0 [ICON_TOURISM]",
+            "flow": -519.0,
+            "expected_rect": [
+              1398.0,
+              6.0,
+              46,
+              12
+            ],
+            "c4p_rect": [
+              1751,
+              6,
+              46,
+              12
+            ]
+          },
+          {
+            "id": "InstantYieldsIcon",
+            "source_child_index": 10,
+            "size": [
+              22,
+              12
+            ],
+            "offset": [
+              0.0,
+              0.0
+            ],
+            "text": "[ICON_CAPITAL]",
+            "flow": -551.0,
+            "expected_rect": [
+              1366.0,
+              6.0,
+              22,
+              12
+            ],
+            "c4p_rect": [
+              1807,
+              6,
+              22,
+              12
+            ]
+          },
+          {
+            "id": "GpBox",
+            "source_child_index": 11,
+            "size": [
+              6,
+              30
+            ],
+            "offset": [
+              -9.0,
+              -6.0
+            ],
+            "text": null,
+            "flow": -558.0,
+            "expected_rect": [
+              1350.0,
+              0.0,
+              6,
+              30
+            ],
+            "c4p_rect": [
+              1839,
+              6,
+              6,
+              30
+            ]
+          },
+          {
+            "id": "GpTurns",
+            "source_child_index": 12,
+            "size": [
+              22,
+              10
+            ],
+            "offset": [
+              -14.0,
+              9.0
+            ],
+            "text": "[COLOR:255:234:128:255]187[ENDCOLOR]",
+            "flow": -576.0,
+            "expected_rect": [
+              1327.0,
+              15.0,
+              22,
+              10
+            ],
+            "c4p_rect": [
+              1855,
+              6,
+              22,
+              10
+            ]
+          },
+          {
+            "id": "GpIcon",
+            "source_child_index": 13,
+            "size": [
+              30,
+              30
+            ],
+            "offset": [
+              -5,
+              -8
+            ],
+            "text": "[ICON_GREAT_MERCHANT]",
+            "flow": -611.0,
+            "expected_rect": [
+              1301.0,
+              -2,
+              30,
+              30
+            ],
+            "c4p_rect": [
+              1887,
+              6,
+              30,
+              30
+            ]
+          }
+        ],
+        "growth": "Left",
+        "padding": 10,
+        "flow_origin": [
+          1917,
+          6
+        ]
+      },
+      "expected": {
+        "size": [
+          611.0,
+          58
+        ],
+        "stack_rect": [
+          1306.0,
+          6,
+          611.0,
+          58
+        ],
+        "background_width": 626.0
+      }
+    },
+    {
+      "id": "C4-QSTACK.retained-MenuButton",
+      "rules": [
+        "C4-QSTACK-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C4p retained control receipt",
+        "UI-C4Q-STACK-FLOW/EXTENT/ANCHOR",
+        "c4q-data.json layout_scenarios"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "scenario": "TopPanelDiploStack frozen C4q",
+        "control": "MenuButton"
+      },
+      "expected": {
+        "rect": [
+          1879.0,
+          0.0,
+          28,
+          28
+        ],
+        "c4p_rect_is_not_expected": [
+          1228,
+          6,
+          28,
+          28
+        ]
+      }
+    },
+    {
+      "id": "C4-QSTACK.retained-CurrentDate",
+      "rules": [
+        "C4-QSTACK-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C4p retained control receipt",
+        "UI-C4Q-STACK-FLOW/EXTENT/ANCHOR",
+        "c4q-data.json layout_scenarios"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "scenario": "TopPanelDiploStack frozen C4q",
+        "control": "CurrentDate"
+      },
+      "expected": {
+        "rect": [
+          1734.0,
+          6.0,
+          48,
+          12
+        ],
+        "c4p_rect_is_not_expected": [
+          1353,
+          6,
+          48,
+          12
+        ]
+      }
+    },
+    {
+      "id": "C4-QSTACK.retained-CurrentTurn",
+      "rules": [
+        "C4-QSTACK-07"
+      ],
+      "provenance": "DATA",
+      "evidence": [
+        "C4p retained control receipt",
+        "UI-C4Q-STACK-FLOW/EXTENT/ANCHOR",
+        "c4q-data.json layout_scenarios"
+      ],
+      "assets": [
+        "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml"
+      ],
+      "input": {
+        "viewport": [
+          3834,
+          2120
+        ],
+        "scale": 2,
+        "scenario": "TopPanelDiploStack frozen C4q",
+        "control": "CurrentTurn"
+      },
+      "expected": {
+        "rect": [
+          1664.0,
+          6.0,
+          60,
+          12
+        ],
+        "c4p_rect_is_not_expected": [
+          1411,
+          6,
+          60,
+          12
+        ]
+      }
+    }
+  ]
+}
