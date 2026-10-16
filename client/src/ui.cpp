@@ -288,6 +288,21 @@ double Node::opacity() const {
 bool Node::flow() const {
     return alive && !hidden && size.x != 0 && size.y != 0 && !outsideX && !outsideY;
 }
+void stackAttachment(Node *n) {
+    if (!n->parent || n->parent->type != "Stack") return;
+    bool vertical = n->parent->growth == "Bottom" || n->parent->growth == "Top";
+    if (vertical && !n->outsideY) n->anchorY = 'T';
+    if (!vertical && !n->outsideX) n->anchorX = 'L';
+}
+static Vec stackFlow(Node *stack, Node *child, double &cursor) {
+    bool vertical = stack->growth == "Bottom" || stack->growth == "Top";
+    double sign = stack->growth == "Left" || stack->growth == "Top" ? -1 : 1;
+    double advance = sign * ((vertical ? child->size.y + child->offset.y : child->size.x + child->offset.x) + stack->padding);
+    double flow = cursor;
+    cursor += sign * fabs(advance);
+    if (advance < 0) flow = cursor;
+    return vertical ? Vec(0, flow) : Vec(flow, 0);
+}
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
       leaderRoot(NULL), tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
@@ -596,6 +611,7 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     } catch (const std::exception &e) {
         issue("XML.attributes", e.what(), n);
     }
+    stackAttachment(n);
     if (owner && !n->id.empty() && !instanceConstruction)
         owner->controls[n->id] = n;
     static const char *known[] = {"Context",   "LuaContext",  "Grid",       "Box",        "Image",
@@ -675,17 +691,18 @@ void UI::calculate(Node *n) {
     if (n->type == "TextButton" && n->parent && n->parent->caption == n &&
         (n->parent->type == "CheckBox" || n->parent->type == "RadioButton")) n->size = n->run.size;
     if (n->type == "Stack") {
-        bool vertical = n->growth == "Bottom" || n->growth == "Top";
-        double along = 0, cross = 0;
-        int count = 0;
+        double cursor = 0;
+        Vec low, high;
         for (size_t i = 0; i < n->children.size(); ++i) {
             Node *c = n->children[i];
             if (!c->flow())
                 continue;
-            along += (vertical ? c->size.y : c->size.x) + (count++ ? n->padding : 0);
-            cross = std::max(cross, vertical ? c->size.x : c->size.y);
+            Vec flow = stackFlow(n, c, cursor);
+            low.x = std::min(low.x, flow.x); low.y = std::min(low.y, flow.y);
+            high.x = std::max(high.x, flow.x + c->size.x + fabs(c->offset.x));
+            high.y = std::max(high.y, flow.y + c->size.y + fabs(c->offset.y));
         }
-        n->size = vertical ? Vec(cross, along) : Vec(along, cross);
+        n->size = Vec(high.x-low.x, high.y-low.y);
     }
     if (n->type == "Slider" && n->shuttle) setValue(n, n->value);
     if (n->type == "ScrollPanel") calculateScroll(n);
@@ -716,23 +733,23 @@ void UI::layout(Node *n) {
         n->rect.x = n->worldAnchor["screen_position"][0].num()/scale;
         n->rect.y = n->worldAnchor["screen_position"][1].num()/scale;
     }
-    bool vertical = n->growth == "Bottom" || n->growth == "Top",
-         reverse = n->growth == "Top" || n->growth == "Left";
-    double cursor = reverse ? (vertical ? n->size.y : n->size.x) : 0;
+    double cursor = 0;
     for (size_t i = 0; i < n->children.size(); ++i) {
         Node *c = n->children[i];
-        layout(c);
         if (n->type == "Stack" && c->flow()) {
-            double extent = vertical ? c->size.y : c->size.x;
-            if (reverse)
-                cursor -= extent;
-            double dx = vertical ? 0 : cursor, dy = vertical ? cursor : 0;
+            Vec flow = stackFlow(n, c, cursor);
             Vec saved = c->offset;
-            c->offset = Vec(dx, dy);
+            c->offset = Vec(saved.x + flow.x + (n->growth == "Left" ? n->size.x : 0),
+                            saved.y + flow.y + (n->growth == "Top" ? n->size.y : 0));
             layout(c);
             c->offset = saved;
-            cursor += reverse ? -n->padding : extent + n->padding;
-        }
+        } else layout(c);
+    }
+    if (n->type == "Bar" && n->progressDirection == "Up" && n->chrome.size() == 2) {
+        J extents = progressExtents(n->type, n->progressDirection, n->size, n->percent);
+        double unfilled = extents["remaining_extent"].num();
+        n->chrome[0]->offset = Vec(0, unfilled); n->chrome[0]->size = Vec(n->size.x, n->size.y-unfilled);
+        n->chrome[1]->offset = Vec(); n->chrome[1]->size = Vec(n->size.x, unfilled);
     }
     for (size_t i = 0; i < n->chrome.size(); ++i) layout(n->chrome[i]);
 }
@@ -1087,8 +1104,13 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
     }
     if (recordObservation)
         n->renderObservation["children_clip"] = n->type == "ScrollPanel" ? panelClip.json() : clip ? clip->json() : J();
+    if (n->type == "Bar" && n->progressDirection == "Up" && n->chrome.size() == 2) {
+        collectDraw(n->chrome[1], items, clip, opacity, popupPass, recordObservation);
+        collectDraw(n->chrome[0], items, clip, opacity, popupPass, recordObservation);
+    }
     for (size_t i = 0; i < n->children.size(); ++i) {
         Node *child = n->children[i];
+        if (n->type == "Stack" && (child->size.x == 0 || child->size.y == 0)) continue;
         bool queued = false;
         for (size_t j = 0; j < popups.size(); ++j) if (popups[j].first == child) queued = true;
         if (queued) continue;
@@ -1100,7 +1122,8 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
         collectDraw(child, items, next, opacity, popupPass, recordObservation);
     }
     for (size_t i = 0; i < n->chrome.size(); ++i)
-        if (!(n->button() && n->type != "GridButton" && n->chrome[i] == n->caption)) collectDraw(n->chrome[i], items, clip, opacity, popupPass, recordObservation);
+        if (!(n->type == "Bar" && n->progressDirection == "Up") &&
+            !(n->button() && n->type != "GridButton" && n->chrome[i] == n->caption)) collectDraw(n->chrome[i], items, clip, opacity, popupPass, recordObservation);
     if (text && n->type == "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
     if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
         collectDraw(popups[0].first, items, NULL, 1, true, recordObservation);
@@ -1128,7 +1151,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
             if (n->type == "FlipAnim" && !n->explicitFlipFrame)
                 throw std::runtime_error("UNKNOWN MEASURE-C4C-FLIP: original animation phase; explicit frame geometry implemented");
             if (n->type == "ReplayMap") throw std::runtime_error("UNKNOWN MEASURE-C4C-REPLAY: renderer and Lua returns");
-            if (n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter")
+            if ((n->type == "Bar" && n->progressDirection != "Up") || n->type == "TextureBar" || n->type == "Meter")
                 throw std::runtime_error("UNKNOWN C4-PROGRESS-11 raster/crop/shadow; arithmetic state retained");
             if (items[item].caption) {
                 Vec at(n->rect.x, n->rect.y);

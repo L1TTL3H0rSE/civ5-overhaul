@@ -1,6 +1,7 @@
 #include "lua_host.h"
 #include <float.h>
 namespace c3 {
+void stackAttachment(Node *node);
 int animationControl(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 int nativeControlCall(LuaHost &host, lua_State *L, Node *node, const std::string &method);
 static float component(lua_State *L, int at) {
@@ -24,7 +25,8 @@ int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
     if (host.nativeEnabled()) { int result = nativeControlCall(host, L, n, method); if (result >= 0) return result; }
     if (host.nativeEnabled() && (method == "SetFGColor" || method == "SetBGColor")) {
         require(n->type == "Bar" && n->chrome.size() == 2, "CL-C4G-APPLICATION: Bar color child unavailable");
-        n->chrome[method == "SetFGColor" ? 0 : 1]->color = vectorColor(L, 2); return 0;
+        Node *piece = n->chrome[method == "SetFGColor" ? 0 : 1];
+        piece->color = vectorColor(L, 2); piece->hidden = false; return 0;
     }
     int animation = animationControl(host, L, n, method);
     if (animation >= 0) return animation;
@@ -38,7 +40,7 @@ int m2Control(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
             auto found = std::find(children.begin(), children.end(), n);
             require(found != children.end(), "UNKNOWN chrome reparenting"); children.erase(found);
         }
-        parent->children.push_back(n); n->parent = parent; n->owner = parent->owner; return 0;
+        parent->children.push_back(n); n->parent = parent; n->owner = parent->owner; stackAttachment(n); return 0;
     }
     if (method == "GetGrid") {
         require(n->type == "PullDown" && n->popup && lua_gettop(L) == 1, "PullDown GetGrid receiver/arity");

@@ -7,7 +7,10 @@ import subprocess
 import time
 
 LOG = Path(__file__).resolve().parents[1] / 'out/disk-gates.jsonl'
-C4P = Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
+C4R = Path(__file__).resolve().parents[2].name == 'civ5-c4r'
+if C4R:
+    os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4r-20261016/runs')
+C4P = C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
 if C4P:
     # Inherited by the native gate, compiler and shader compiler subprocesses.
     os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'

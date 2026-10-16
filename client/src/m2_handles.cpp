@@ -3,6 +3,7 @@
 #include "c6_world.h"
 #include <float.h>
 namespace c3 {
+void stackAttachment(Node *node);
 static float number(lua_State *L, int at) {
     double value = luaL_checknumber(L, at); require(_finite(value), "finite geometry required"); return (float)value;
 }
@@ -135,7 +136,7 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
         require(parent->alive && n->alive, "stale ChangeParent handle");
         for (Node *p = parent; p; p = p->parent) require(p != n, "ChangeParent cycle rejected");
         if (n->parent) { auto &children = n->parent->children; auto found = std::find(children.begin(), children.end(), n); require(found != children.end(), "MEASURE-C4G-HANDLES: chrome reparent"); children.erase(found); }
-        parent->children.push_back(n); n->parent = parent; n->owner = parent->isContext() ? parent : parent->owner; return 0;
+        parent->children.push_back(n); n->parent = parent; n->owner = parent->isContext() ? parent : parent->owner; stackAttachment(n); return 0;
     }
     if (method == "SetSize" || method == "SetSizeVal" || method == "SetSizeX" || method == "SetSizeY" || method == "Resize") {
         Vec size = n->size;

@@ -22,7 +22,9 @@ J progressExtents(const std::string &type, const std::string &direction, Vec siz
     require(extent >= 0 && _finite(extent), "progress extent must be finite and nonnegative");
     double p = progressPercent(percent);
     bool unfilled = type == "Bar" && direction != "Down";
-    double rounded = floor((unfilled ? 1-p : p) * extent + .5);
+    double product = (unfilled ? 1-p : p) * extent;
+    if (type == "Bar" && direction == "Up") product = (float)((1.f-(float)p) * (float)extent);
+    double rounded = floor(product + .5);
     double filled = unfilled ? extent-rounded : rounded;
     J result = J::object(); result["filled_extent"] = filled; result["remaining_extent"] = extent-filled; return result;
 }
@@ -32,6 +34,7 @@ void UI::setPercent(Node *n, double value, bool next) {
     else { n->percent = progressPercent(value); n->percentAssigned = true; }
     if (n->type != "Meter" && !n->progressDirection.empty() && n->percentAssigned)
         n->renderObservation["progress_geometry"] = progressExtents(n->type, n->progressDirection, n->size, n->percent);
+    if (n->type == "Bar") layout(n);
 }
 std::string textButtonFont(const Xml &xml, const std::string &inherited, bool resolved) {
     std::string selected = xml.get("Font", inherited);
