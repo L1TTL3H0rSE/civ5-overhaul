@@ -118,6 +118,13 @@ class Core {
         handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
         if (!handle) throw std::runtime_error(error());
         report["open_seconds"] = seconds() - start;
+        const J &settings = config["tutorial_settings"];
+        requireOutputPath(settings["path"].str());
+        require(hash(readFile(settings["path"].str())) == settings["sha256"].str(), "CL9 tutorial settings copy identity changed");
+        auto tutorial = (decltype(&civ5core_set_tutorial_settings))GetProcAddress(library, "civ5core_set_tutorial_settings");
+        require(tutorial != NULL, "CL9 tutorial settings service missing");
+        if (!tutorial(handle, settings["path"].str().c_str())) throw std::runtime_error(error());
+        report["tutorial_settings_before_load"] = settings;
         svDiskGate("M2 core save load");
         memoryGate("M2 core save load");
         report["memory_before_load"] = processMemory();
@@ -169,6 +176,33 @@ class Core {
         lua.coreHandle = handle;
         lua.installCL6Providers();
         lua.installCL8Providers();
+        auto choices = (decltype(&civ5core_lua_install_choices))GetProcAddress(library, "civ5core_lua_install_choices");
+        auto mods = (decltype(&civ5core_lua_install_mod_properties))GetProcAddress(library, "civ5core_lua_install_mod_properties");
+        require(choices && mods, "CL9/CL10 attached providers missing");
+        if (!choices(handle, lua.state)) throw std::runtime_error(error());
+        const J &modDatabase = lua.ui.vfs.profile["m2_mod_registry"]["session"];
+        requireOutputPath(modDatabase["path"].str());
+        require(hash(readFile(modDatabase["path"].str())) == modDatabase["sha256"].str(), "CL10 ModProperties database copy identity changed");
+        const std::string selectedMods = "client/out/mod-properties.db";
+        requireOutputPath(selectedMods); svDiskGate("CL10 private mod properties copy");
+        require(CopyFileW(wide(modDatabase["path"].str()).c_str(), wide(selectedMods).c_str(), TRUE) != 0,
+            "CL10 mod properties requires a fresh private copy");
+        {
+            Database db(selectedMods, true);
+            const J &excluded = lua.ui.vfs.profile["client_excluded_mods"];
+            for (size_t i = 0; i < excluded.a.size(); ++i) {
+                J args = J::array(); args.add(excluded[i]["id"]); args.add(excluded[i]["version"]);
+                db.query("UPDATE Mods SET Activated=0 WHERE ModID=? AND Version=?", args);
+            }
+            // CL10's query does not yet distinguish SQL failure from false. Validate its schema first.
+            db.query("SELECT m.ModID,m.Version,p.Name,p.Value FROM Mods m JOIN ModProperties p "
+                "ON m.ModID=p.ModID AND m.Version=p.Version WHERE m.Activated=1 LIMIT 0");
+        }
+        if (!mods(handle, lua.state, selectedMods.c_str())) throw std::runtime_error(error());
+        report["cl9_choices_before_contexts"] = true;
+        report["cl10_mod_properties_before_contexts"] = modDatabase;
+        report["cl10_selected_mod_properties"]["sha256"] = hash(readFile(selectedMods));
+        report["cl10_selected_mod_properties"]["excluded"] = lua.ui.vfs.profile["client_excluded_mods"];
         report["cl8_providers_installed_before_contexts"] = true;
         report["cl6_providers_installed_before_contexts"] = true;
         report["cl4_ui_installed_before_drain"] = true;

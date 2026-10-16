@@ -1,3 +1,15 @@
+# C5f
+
+**PARTIAL — IMPLEMENTER under 14a, codex/C5f, frozen CL10.** Client integration only; no host code changes. M1 707/707 and exact P2 `8f206612...` kept, self-test PASS; SV 1068 keeps 915 PASS / 22 FAIL / 131 NOT RUN. Six requested contract suites and their self-tests pass. **M2 119/125** (was 117); IGE excluded, 21 addins execute / 19 complete.
+
+The client now configures TutorialLevel from a verified private settings copy before save load, then attaches the ordered CL4 UI, CL6 HUD, CL8 providers and CL9/CL10 choices/ModProperties services before creating contexts. Original TutorialEngine passes its settings read. NotificationPanel and RelationsPanel complete on CL10; XML `: upper` handling closes GameMenu. Unicode case remains an explicit contained core refusal. GetHostID for a present SP session lacks a qualified contract; the absent VPUI loader and advisor-history service remain explicit gaps.
+
+The original first leader callback passes the previously refused PreGame reads, then fails at CP InfoTooltipInclude.lua:4482 (`Player.GetOpinionTable`) while pending. The native decision is unanswered: **0 of 2 original-control decisions; 0 of 5 R129 actions**. Full UI M3, R129/H130 client parity and post-turn TopPanel checks are **NOT RUN**. AI progress invokes original listeners on the native bounded coroutine, records their individual failures, renders, and rethrows diagnostics for native copying; it supplies no replacement native values.
+
+The separate existing CL5 canonical wire replay on the same CL10 inputs reaches R129 and H130, including both recorded choices, Library and the three fortifies; this is standalone evidence, not client action credit. Detailed repeated-prefix comparisons, exact CL8 might-cache byte qualification, HUD values, build hashes and inspected P2/preview identities are in [C5f evidence](../stand/evidence/c5f-m3.json). Remaining IDs are in [C5f open questions](../client/spec/c5f-open-questions.md). The world/minimap remain black and the failed leader frame has no visible answer panel. **3D leader: NOT RUN. Astra real-game reference: NOT RUN (Steam elevated; original launch prohibited).**
+
+Role boundary complied with: no host analysis, Firaxis binary inspection, original game, Computer Use, x86 or installed DATA mutation. Original game/mod sources are unchanged and read through client loaders. Local commits only; no push/merge. Resource receipts retain gate checks and all attempts on E:.
+
 # C6i
 
 **PARTIAL — ANALYST under 14a, codex/C6i; implementers receive client/spec only.**

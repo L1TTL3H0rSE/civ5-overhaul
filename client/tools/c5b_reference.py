@@ -22,9 +22,10 @@ ENV = dict(CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_
 
 class GuardedFunction:
     """Preserve ctypes signatures/results; add admission before the published ABI call."""
-    def __init__(self, function, before):
+    def __init__(self, function, before, after=None):
         object.__setattr__(self, '_function', function)
         object.__setattr__(self, '_before', before)
+        object.__setattr__(self, '_after', after)
 
     def __getattr__(self, name):
         return getattr(self._function, name)
@@ -34,10 +35,13 @@ class GuardedFunction:
 
     def __call__(self, *args):
         self._before()
-        return self._function(*args)
+        result = self._function(*args)
+        if self._after:
+            self._after(result)
+        return result
 
 
-def guarded_replay(command, log, receipt, receipt_path, entry=None):
+def guarded_replay(command, log, receipt, receipt_path, entry=None, tutorial_settings=None):
     # The provided runner's legacy C-only checks are augmented at its caller boundary.
     load = {'civ5core_open', 'civ5core_load_save'}
     write_abi = load | {'civ5core_submit', 'civ5core_end_turn', 'civ5core_end_turn_interactive', 'civ5core_save'}
@@ -68,7 +72,18 @@ def guarded_replay(command, log, receipt, receipt_path, entry=None):
 
         def __getitem__(self, name):
             function = super().__getitem__(name)
-            return GuardedFunction(function, lambda: admit(name, name in load)) if name in write_abi else function
+            after = None
+            if name == 'civ5core_open' and tutorial_settings is not None:
+                def after(handle):
+                    if not handle:
+                        return
+                    settings = self.civ5core_set_tutorial_settings
+                    settings.argtypes = [ctypes.c_uint64, ctypes.c_char_p]
+                    settings.restype = ctypes.c_int
+                    assert settings(handle, str(tutorial_settings).encode('utf-8')) == 1, 'CL9 reference tutorial settings refused'
+                    receipt.setdefault('tutorial_configured_handles', []).append(handle)
+                    write(receipt_path, receipt)
+            return GuardedFunction(function, lambda: admit(name, name in load), after) if name in write_abi else function
 
     cdll, windll, popen, copyfile = ctypes.CDLL, ctypes.WinDLL, subprocess.Popen, shutil.copyfile
 
@@ -83,6 +98,8 @@ def guarded_replay(command, log, receipt, receipt_path, entry=None):
             executable = args[0] if isinstance(args, (list, tuple)) else args
             if 'civ5host64.exe' in str(executable).lower():
                 admit('standalone host load', True)
+                if tutorial_settings is not None:
+                    args = [*args, '--tutorial-settings-copy', str(tutorial_settings)]
             super().__init__(args, *positional, **kwargs)
 
     def guarded_copy(source, destination, *args, **kwargs):
