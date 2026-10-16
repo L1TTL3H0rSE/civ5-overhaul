@@ -57,6 +57,9 @@ int LuaHost::nativeApplicationCall(lua_State *L, Node *node, const std::string &
     }
     if (name == "Modding.GetActivatedModVersion") {
         J args = J::array(); args.add(luaL_checkstring(L, 1)); J rows = modRows("SELECT Version FROM Mods WHERE Activated=1 AND ModID=?", args);
+        for (size_t i = 0; i < rows.a.size();)
+            if (clientModExcluded(ui.vfs.profile, args[0], rows[i]["Version"])) rows.a.erase(rows.a.begin() + i);
+            else ++i;
         push(L, rows.a.empty() ? J() : rows.a.back()["Version"]); return 1;
     }
     if (name == "Modding.OpenSaveData") {

@@ -3,20 +3,26 @@
 #include <d3d11.h>
 #include <dxgi.h>
 namespace c3 {
+enum SpritePipeline { LegacySmooth, ProgressPoint, ProgressSmooth, ProgressColor };
 class Renderer {
     friend class SvPipeline;
+    friend J c4sGpuProbe(Renderer &, const J &, const Texture *);
     ID3D11Device *device;
     ID3D11DeviceContext *context;
     IDXGISwapChain *swap;
     ID3D11RenderTargetView *target;
     ID3D11VertexShader *vs;
     ID3D11PixelShader *ps;
+    ID3D11PixelShader *pointPs, *colorPs;
     ID3D11InputLayout *layout;
     ID3D11Buffer *vertices;
     ID3D11BlendState *blend;
+    ID3D11BlendState *screenBlend;
     ID3D11RasterizerState *raster;
     ID3D11SamplerState *sampler;
+    ID3D11SamplerState *wrapSampler;
     std::map<const Texture *, ID3D11ShaderResourceView *> textures;
+    std::map<const Texture *, unsigned> uploadedMips;
     Texture white;
 
   public:
@@ -29,7 +35,10 @@ class Renderer {
     void begin();
     void present();
     void sprite(const Texture &texture, const Rect &dest, const Rect &source, const Color &color,
-                const Rect &clip);
+                const Rect &clip, SpritePipeline pipeline = LegacySmooth, bool normalized = false, bool blending = true);
+    void progressSprite(const Texture &texture, const Rect &dest, const Rect &uv, Color tint,
+                        float opacity, const Rect &clip, bool smooth);
+    void progressBox(const Rect &dest, Color tint, float opacity, const Rect &clip);
     void box(const Rect &dest, const Color &color, const Rect &clip);
     void screenshot(const std::string &path);
 };

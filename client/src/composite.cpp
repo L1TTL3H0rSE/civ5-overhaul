@@ -25,10 +25,15 @@ void UI::composite(Node *n) {
     bool native = vfs.profile["m2"].boolean() || vfs.profile["provider_state"]["native_surface"].boolean();
     if (n->type == "Bar") {
         Xml foreground, background;
-        foreground.attr["Color"] = x.get("FGColor", "255,255,255,255");
+        foreground.attr["Color"] = x.get("FGColor", "0,255,0,255");
+        foreground.attr["Size"] = background.attr["Size"] = sizeText(n->size);
         background.attr["Color"] = x.get("BGColor", "0,0,0,255");
         background.attr["Hidden"] = x.has("BGColor") ? "0" : "1";
         embedded(n, foreground, "Box"); embedded(n, background, "Box");
+    }
+    if (n->type == "TextureBar" && !n->texture.empty()) {
+        Texture &texture = vfs.texture(n->texture);
+        initializeTextureBar(n, Vec(texture.w, texture.h));
     }
     if (checkbox) {
         n->size = pair(x.get("ButtonSize", "32,32"), screen);

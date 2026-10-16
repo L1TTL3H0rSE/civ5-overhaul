@@ -1,4 +1,5 @@
 #include "render.h"
+#include "sv_gate.h"
 #include <d3dcommon.h>
 #include <ctime>
 #define D3DCOMPILE_ENABLE_STRICTNESS (1 << 11)
@@ -85,10 +86,12 @@ static const char *shader =
     "float4 weights=float4((1-f.x)*(1-f.y),f.x*(1-f.y),f.x*f.y,(1-f.x)*f.y);"
     "float alpha=1e-9+dot(weights,float4(a.a,b.a,c.a,d.a));"
     "float3 rgb=(a.rgb*a.a*weights.x+b.rgb*b.a*weights.y+c.rgb*c.a*weights.z+d.rgb*d.a*weights.w)/alpha;"
-    "return float4(rgb,alpha)*p.c;}";
+    "return float4(rgb,alpha)*p.c;}"
+    "float4 pointPixel(P p):SV_TARGET{if(any(p.p.xy<p.clip.xy)||any(p.p.xy>p.clip.zw))discard;return tex.Sample(samp,p.uv)*p.c;}"
+    "float4 colorPixel(P p):SV_TARGET{if(any(p.p.xy<p.clip.xy)||any(p.p.xy>p.clip.zw))discard;return p.c;}";
 Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     : device(NULL), context(NULL), swap(NULL), target(NULL), vs(NULL), ps(NULL), layout(NULL), vertices(NULL),
-      blend(NULL), raster(NULL), sampler(NULL), window(NULL), width(w), height(h), scale(s),
+      pointPs(NULL), colorPs(NULL), blend(NULL), screenBlend(NULL), raster(NULL), sampler(NULL), wrapSampler(NULL), window(NULL), width(w), height(h), scale(s),
       probe(J::object()) {
     SetProcessDPIAware();
     WNDCLASSW wc = {0};
@@ -145,14 +148,14 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     Compile compile = (Compile)GetProcAddress(module, "D3DCompile");
     require(compile != NULL, "D3DCompile export");
     ID3D10Blob *vb = NULL, *pb = NULL, *error = NULL;
-    memoryGate("D3DCompile vertex");
+    svDiskGate("D3DCompile vertex"); memoryGate("D3DCompile vertex");
     result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "vertex", "vs_5_0",
                      D3DCOMPILE_ENABLE_STRICTNESS, 0, &vb, &error);
     if (FAILED(result) && error)
         fprintf(stderr, "%s\n", (char *)error->GetBufferPointer());
     release(error);
     hr(result, "vertex compile");
-    memoryGate("D3DCompile pixel");
+    svDiskGate("D3DCompile pixel"); memoryGate("D3DCompile pixel");
     result = compile(shader, strlen(shader), "c3-own-shader", NULL, NULL, "pixel", "ps_5_0",
                      D3DCOMPILE_ENABLE_STRICTNESS, 0, &pb, &error);
     if (FAILED(result) && error)
@@ -170,6 +173,17 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
        "input layout");
     release(vb);
     release(pb);
+    const char *entries[] = {"pointPixel", "colorPixel"};
+    ID3D11PixelShader **outputs[] = {&pointPs, &colorPs};
+    for (int i = 0; i < 2; ++i) {
+        svDiskGate(entries[i]); memoryGate(entries[i]);
+        result = compile(shader, strlen(shader), "c4s-progress-shader", NULL, NULL, entries[i], "ps_5_0",
+                         D3DCOMPILE_ENABLE_STRICTNESS, 0, &pb, &error);
+        if (FAILED(result) && error) fprintf(stderr, "%s\n", (char *)error->GetBufferPointer());
+        release(error); hr(result, entries[i]);
+        hr(device->CreatePixelShader(pb->GetBufferPointer(), pb->GetBufferSize(), NULL, outputs[i]), entries[i]);
+        release(pb);
+    }
     FreeLibrary(module);
     D3D11_BUFFER_DESC bd = {0};
     bd.ByteWidth = 6 * sizeof(Vertex);
@@ -187,6 +201,8 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     bl.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
     bl.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
     hr(device->CreateBlendState(&bl, &blend), "blend");
+    bl.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;
+    hr(device->CreateBlendState(&bl, &screenBlend), "C4s screen blend");
     D3D11_RASTERIZER_DESC rd = {};
     rd.FillMode = D3D11_FILL_SOLID;
     rd.CullMode = D3D11_CULL_NONE;
@@ -197,6 +213,8 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     sd.AddressU = sd.AddressV = sd.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP;
     sd.MaxLOD = D3D11_FLOAT32_MAX;
     hr(device->CreateSamplerState(&sd, &sampler), "sampler");
+    sd.AddressU = sd.AddressV = sd.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+    hr(device->CreateSamplerState(&sd, &wrapSampler), "C4s point/wrap sampler");
     white.w = white.h = 1;
     white.rgba.assign(4, 255);
     probe["physical_client"] = numbers(w, h);
@@ -215,11 +233,14 @@ Renderer::~Renderer() {
          i != textures.end(); ++i)
         release(i->second);
     release(sampler);
+    release(wrapSampler);
     release(raster);
     release(blend);
+    release(screenBlend);
     release(vertices);
     release(layout);
     release(ps);
+    release(pointPs); release(colorPs);
     release(vs);
     release(target);
     release(swap);
@@ -245,34 +266,45 @@ void Renderer::begin() {
     context->PSSetShader(ps, NULL, 0);
     context->PSSetSamplers(0, 1, &sampler);
 }
-void Renderer::sprite(const Texture &t, const Rect &d, const Rect &src, const Color &col, const Rect &clip) {
+void Renderer::sprite(const Texture &t, const Rect &d, const Rect &src, const Color &col, const Rect &clip,
+                      SpritePipeline pipeline, bool normalized, bool blending) {
     if (d.w <= 0 || d.h <= 0)
         return;
     ID3D11ShaderResourceView *&view = textures[&t];
+    unsigned levels = 1 + (unsigned)t.rgbaMips.size();
+    if (view && levels > 1 && uploadedMips[&t] != levels) release(view);
     if (!view) {
         require(t.rgba.size() == size_t(t.w) * t.h * 4, "texture RGBA size");
         D3D11_TEXTURE2D_DESC td = {0};
         td.Width = t.w;
         td.Height = t.h;
-        td.MipLevels = td.ArraySize = 1;
+        td.MipLevels = levels; td.ArraySize = 1;
         td.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
         td.SampleDesc.Count = 1;
         td.Usage = D3D11_USAGE_IMMUTABLE;
         td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-        D3D11_SUBRESOURCE_DATA data = {&t.rgba[0], t.w * 4, 0};
+        std::vector<D3D11_SUBRESOURCE_DATA> data(levels);
+        unsigned w = t.w, h = t.h;
+        for (unsigned i = 0; i < levels; ++i) {
+            const Bytes &pixels = i ? t.rgbaMips[i-1] : t.rgba;
+            require(pixels.size() == size_t(w)*h*4, "progress mip RGBA size");
+            data[i].pSysMem = &pixels[0]; data[i].SysMemPitch = w*4; data[i].SysMemSlicePitch = 0;
+            w = std::max(1u,w/2); h = std::max(1u,h/2);
+        }
         ID3D11Texture2D *resource = NULL;
-        hr(device->CreateTexture2D(&td, &data, &resource), "texture create");
+        hr(device->CreateTexture2D(&td, &data[0], &resource), "texture create");
         HRESULT result = device->CreateShaderResourceView(resource, NULL, &view);
         release(resource);
         hr(result, "texture view");
+        uploadedMips[&t] = levels;
     }
     Vertex v[6];
     const int xs[] = {0, 1, 0, 0, 1, 1}, ys[] = {0, 0, 1, 1, 0, 1};
     for (int i = 0; i < 6; ++i) {
         v[i].x = float((d.x + xs[i] * d.w) * 2 * scale / width - 1);
         v[i].y = float(1 - (d.y + ys[i] * d.h) * 2 * scale / height);
-        v[i].u = float((src.x + xs[i] * src.w) / t.w);
-        v[i].v = float((src.y + ys[i] * src.h) / t.h);
+        v[i].u = normalized ? (float)((float)src.x + xs[i]*(float)src.w) : float((src.x + xs[i] * src.w) / t.w);
+        v[i].v = normalized ? (float)((float)src.y + ys[i]*(float)src.h) : float((src.y + ys[i] * src.h) / t.h);
         v[i].r = (float)col.r;
         v[i].g = (float)col.g;
         v[i].b = (float)col.b;
@@ -286,8 +318,24 @@ void Renderer::sprite(const Texture &t, const Rect &d, const Rect &src, const Co
     hr(context->Map(vertices, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped), "map vertices");
     memcpy(mapped.pData, v, sizeof(v));
     context->Unmap(vertices, 0);
+    context->PSSetShader(pipeline == ProgressPoint ? pointPs : pipeline == ProgressColor ? colorPs : ps, NULL, 0);
+    ID3D11SamplerState *selectedSampler = pipeline == ProgressPoint ? wrapSampler : sampler;
+    context->PSSetSamplers(0, 1, &selectedSampler);
+    float factors[] = {1, 1, 1, 1};
+    context->OMSetBlendState(!blending ? NULL : pipeline == LegacySmooth ? blend : screenBlend, factors, 0xffffffff);
     context->PSSetShaderResources(0, 1, &view);
     context->Draw(6, 0);
+}
+void Renderer::progressSprite(const Texture &t, const Rect &dest, const Rect &uv, Color tint,
+                              float opacity, const Rect &clip, bool smooth) {
+    require(t.header["paired"].boolean() || std::max(1.,t.header["mip_count"].num(1)) == 1+t.rgbaMips.size(),
+        "regular TextureBar requires its complete mip chain");
+    tint.a = (float)((float)tint.a * opacity);
+    sprite(t, dest, uv, tint, clip, smooth ? ProgressSmooth : ProgressPoint, true);
+}
+void Renderer::progressBox(const Rect &dest, Color tint, float opacity, const Rect &clip) {
+    tint.a = (float)((float)tint.a * opacity);
+    sprite(white, dest, Rect(0, 0, 1, 1), tint, clip, ProgressColor);
 }
 void Renderer::box(const Rect &d, const Color &color, const Rect &clip) {
     sprite(white, d, Rect(0, 0, 1, 1), color, clip);

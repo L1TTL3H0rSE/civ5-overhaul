@@ -410,9 +410,9 @@ Vfs::Vfs(const std::string &game, const std::string &mod, const std::string &spe
 }
 void Vfs::configureMounts(const J &input) {
     resolved.clear();
-    profile = input;
+    profile = selectClientMods(input);
     profile.o.erase("c4m_secondary_include_index");
-    mounts = orderMounts(eligibleMounts(input["mounts_in_registration_order"], input));
+    mounts = orderMounts(eligibleMounts(profile["mounts_in_registration_order"], profile));
     for (size_t i = 0; i < mounts.a.size(); ++i) {
         J &mount = mounts[i];
         if (mount.has("qualified_import_rows")) {
@@ -426,7 +426,7 @@ void Vfs::configureMounts(const J &input) {
             mount["entries"] = commonPackageIndex(mount["qualified_common_index"]);
         }
     }
-    rootEntries = input["root_entries"];
+    rootEntries = profile["root_entries"];
     refreshIncludes();
 }
 void Vfs::refreshIncludes() {

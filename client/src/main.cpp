@@ -29,6 +29,7 @@ int main(int argc, char **argv) {
             m3CommandSelfTest();
             m3ProviderSelfTest();
             modEnableSelfTest();
+            clientModSelectionSelfTest();
             Vfs v(args.count("--install") ? args["--install"] : "", args.count("--mods") ? args["--mods"] : "", "client/spec", profile);
             require(physicalSize("3834x2120").json().dump() == "[3834,2120]", "physical size parser");
             const char *badSizes[] = {"1", "0x2", "-1x2", "2x0", "2x3tail", "2x3x4", "16385x2", "4294967297x1"};
@@ -159,7 +160,10 @@ int main(int argc, char **argv) {
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);
             puts(runSvVectors(v, jsonFile(args["--sv-vectors"])).dump().c_str()); return 0;
         }
-        if (args.count("--m2") || args.count("--sv")) return runM2(args, profile, physical);
+        if (args.count("--m2") || args.count("--sv")) {
+            profile["client_mod_exclusions"] = clientModExclusions();
+            return runM2(args, profile, physical);
+        }
         if (args.count("--m1")) {
             require(args.count("--install") && args.count("--mods"), "--m1 requires --install and --mods");
             Vfs v(args["--install"], args["--mods"], "client/spec", profile);

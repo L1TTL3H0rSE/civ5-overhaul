@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C4t -->
+**C4t - DONE (bounded client implementation), IMPLEMENTER 14a, pinned CL8.** M2 is **117/125** (was 116); **21/22 addins execute, 19 complete**. One ID/version exclusion policy removes IGE from client activation/VFS/addins without changing installed DATA or the core registry. TextureBar now submits independent primary/second crops through the qualified sampling/blending path; the three T128 BuildMeters use heights **19/52/17**, and row 103 keeps its ten Bars. M1 707/707, self-test, exact P2 `8f206612...`, SV 915/22/131 and the exact C5d T128 first-leader boundary are kept. C4s: **136 PASS / 0 FAIL / 5 NOT RUN**, plus two GPU mip checks. Six P2 captures/previews were inspected: no IGE or overlapping TopPanel values; only the wall clock changes in T128. [Evidence](../stand/evidence/c4t-m2.json), [remaining IDs and limits](spec/c4t-open-questions.md).
+<!-- /C4t -->
+
 <!-- C4r -->
 **C4r — PARTIAL, IMPLEMENTER 14a, pinned final CL8.** M2 is **116/125** (was 115); 22/22 addins execute, 20 root chunks complete. TopPanel numeric values no longer overlap; the raw 142-unit IGE caption still intersects resources. Scroll ratio, DDS companion fallback and SP Network reads pass their client-Lua cases, exposing later deal-provider/TextureBar stops; the native locale guard remains. C4q execution: 147 PASS / 0 FAIL / 5 NOT RUN. M1 707/707, self-test/P2 `8f206612…`, SV 915/22/131 and C5d's exact T128 first-dispatch boundary are retained. The 119-context target is not met. [Evidence](../stand/evidence/c4r-m2.json), [remaining IDs and limits](spec/c4r-open-questions.md).
 <!-- /C4r -->

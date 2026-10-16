@@ -4,6 +4,7 @@ namespace c3 {
 double progressPercent(double value) {
     require(_finite(value) != 0, "UNKNOWN non-finite progress input");
     float narrowed = (float)value;
+    require(_finite(narrowed) != 0, "UNKNOWN overflowing progress input");
     return std::max(0., std::min(1., (double)narrowed));
 }
 std::string progressDirection(const std::string &value, const std::string &previous) {
@@ -16,14 +17,13 @@ std::string progressDirection(const std::string &value, const std::string &previ
     return previous;
 }
 J progressExtents(const std::string &type, const std::string &direction, Vec size, double percent) {
-    require((type == "Bar" || type == "TextureBar") && (direction == "Up" || direction == "Down" || direction == "Left"),
+    require((type == "Bar" || type == "TextureBar") && (direction == "Up" || direction == "Down" || direction == "Left" || direction == "Right"),
             "UNKNOWN progress geometry type/direction");
-    double extent = direction == "Left" ? size.x : size.y;
+    double extent = direction == "Left" || direction == "Right" ? size.x : size.y;
     require(extent >= 0 && _finite(extent), "progress extent must be finite and nonnegative");
     double p = progressPercent(percent);
-    bool unfilled = type == "Bar" && direction != "Down";
-    double product = (unfilled ? 1-p : p) * extent;
-    if (type == "Bar" && direction == "Up") product = (float)((1.f-(float)p) * (float)extent);
+    bool unfilled = type == "Bar" && (direction == "Up" || direction == "Left");
+    double product = (float)((unfilled ? 1.f-(float)p : (float)p) * (float)extent);
     double rounded = floor(product + .5);
     double filled = unfilled ? extent-rounded : rounded;
     J result = J::object(); result["filled_extent"] = filled; result["remaining_extent"] = extent-filled; return result;
@@ -32,6 +32,12 @@ void UI::setPercent(Node *n, double value, bool next) {
     require(n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter", "SetPercent receiver type");
     if (next) { n->nextPercent = progressPercent(value); n->nextPercentAssigned = true; }
     else { n->percent = progressPercent(value); n->percentAssigned = true; }
+    if (n->type == "TextureBar") {
+        J call = J::object(); call["piece"] = next ? "secondary" : "primary";
+        call["supplied"] = value; call["stored"] = next ? n->nextPercent : n->percent;
+        n->progressHistory.add(call);
+        if (n->progressReady) cropTextureBar(n, call["stored"].num(), next);
+    }
     if (n->type != "Meter" && !n->progressDirection.empty() && n->percentAssigned)
         n->renderObservation["progress_geometry"] = progressExtents(n->type, n->progressDirection, n->size, n->percent);
     if (n->type == "Bar") layout(n);

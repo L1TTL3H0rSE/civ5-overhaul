@@ -258,6 +258,8 @@ Node::Node(const std::string &tag)
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
     percent = nextPercent = 0; percentAssigned = nextPercentAssigned = false;
+    progressDirection = "Right"; progressReady = false;
+    progressShadowColor = Color(1, 1, 1, .5); progressHistory = J::array();
     ownedByParent = true; modal = focused = trackingRight = trackingMiddle = false;
     externalTextureHandle = 0; lineWidth = 1; scrollRatio = 0; scrollRatioKnown = false;
     flipColumns = 1; flipLast = flipFrame = 0; flipSpeed = 30; flipRate = 0;
@@ -397,6 +399,14 @@ Xml UI::styled(const Xml &x, Node *owner) const {
                               "ConsumeMouse",  "ConsumeMouseButton", "ConsumeMouseOver", "ConsumeMouseWheel",
                               "NoStateChange", "DeferLoad",          "AutoSize"};
     for (std::map<std::string, std::string>::const_iterator i = x.attr.begin(); i != x.attr.end(); ++i) {
+        if ((x.tag == "Bar" || x.tag == "TextureBar") && i->first == "Direction") {
+            out.attr[i->first] = progressDirection(i->second, progressDirection(out.get("Direction"), "Right"));
+            continue;
+        }
+        if (x.tag == "TextureBar" && i->first == "HasShadow") {
+            std::string previous = lower(out.get("HasShadow"));
+            if (!previous.empty() && (previous[0] == 't' || previous == "1")) continue;
+        }
         bool accumulated = false;
         for (size_t p = 0; p < sizeof(positive) / sizeof(*positive); ++p)
             if (i->first == positive[p] && flag(out.get(i->first)))
@@ -465,7 +475,7 @@ void UI::apply(Node *n, const Xml &source) {
         for (int c = 0; c < 4; ++c)
             n->palette[c] = palettes[p][c];
     }
-    if (x.has("Color")) {
+    if (x.has("Color") && n->type != "TextureBar" && n->type != "Bar") {
         n->color = color(x.get("Color"));
         n->palette[0] = n->color;
     }
@@ -488,6 +498,12 @@ void UI::apply(Node *n, const Xml &source) {
     }
     if (n->type == "Bar" || n->type == "TextureBar")
         n->progressDirection = c3::progressDirection(x.get("Direction"), n->progressDirection);
+    if (n->type == "TextureBar") {
+        std::string shadow = lower(x.get("HasShadow"));
+        n->hasShadow = n->hasShadow || (!shadow.empty() && (shadow[0] == 't' || shadow == "1"));
+        if (x.has("ShadowColor")) { n->progressShadowColor = color(x.get("ShadowColor")); n->hasShadow = true; }
+        n->stretch.clear();
+    }
     if (n->type == "Grid") n->gridPadding = pair(x.get("Padding", "0,0"), screen);
     if (n->type == "Meter") {
         n->hasShadow = flag(x.get("HasShadow"));
@@ -745,11 +761,15 @@ void UI::layout(Node *n) {
             c->offset = saved;
         } else layout(c);
     }
-    if (n->type == "Bar" && n->progressDirection == "Up" && n->chrome.size() == 2) {
+    if (n->type == "Bar" && n->percentAssigned && n->chrome.size() == 2) {
         J extents = progressExtents(n->type, n->progressDirection, n->size, n->percent);
-        double unfilled = extents["remaining_extent"].num();
-        n->chrome[0]->offset = Vec(0, unfilled); n->chrome[0]->size = Vec(n->size.x, n->size.y-unfilled);
-        n->chrome[1]->offset = Vec(); n->chrome[1]->size = Vec(n->size.x, unfilled);
+        double filled = extents["filled_extent"].num(), unfilled = extents["remaining_extent"].num();
+        bool horizontal = n->progressDirection == "Left" || n->progressDirection == "Right";
+        bool reverse = n->progressDirection == "Left" || n->progressDirection == "Up";
+        n->chrome[0]->offset = horizontal ? Vec(reverse ? unfilled : 0, 0) : Vec(0, reverse ? unfilled : 0);
+        n->chrome[1]->offset = horizontal ? Vec(reverse ? 0 : filled, 0) : Vec(0, reverse ? 0 : filled);
+        n->chrome[0]->size = horizontal ? Vec(filled, n->size.y) : Vec(n->size.x, filled);
+        n->chrome[1]->size = horizontal ? Vec(unfilled, n->size.y) : Vec(n->size.x, unfilled);
     }
     for (size_t i = 0; i < n->chrome.size(); ++i) layout(n->chrome[i]);
 }
@@ -1075,7 +1095,8 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
     if (n->type == "WorldAnchor" && n->worldAnchor["culled"].boolean()) return;
-    opacity *= n->alpha;
+    opacity = n->type == "TextureBar" || n->type == "Bar" || (n->parent && n->parent->type == "Bar")
+        ? (double)((float)opacity * (float)n->alpha) : opacity * n->alpha;
     if (recordObservation) {
         n->renderObservation = J::object();
         n->renderObservation["incoming_clip"] = clip ? clip->json() : J();
@@ -1090,7 +1111,7 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
     }
     Rect viewport(0, 0, screen.x, screen.y), primitiveClip = clip ? *clip : viewport;
     // C2-STYLE-12: grid/image first; GridButton caption follows ordinary children.
-    items.push_back(DrawItem(n, primitiveClip, false, opacity));
+    items.push_back(DrawItem(n, primitiveClip, false, opacity, clip != NULL));
     bool text = n->assigned && (n->type == "Label" || n->button()) && !(n->button() && n->caption);
     if (text && n->type != "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
     if (n->button() && n->caption && n->type != "GridButton") collectDraw(n->caption, items, clip, opacity, popupPass, recordObservation);
@@ -1104,7 +1125,7 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
     }
     if (recordObservation)
         n->renderObservation["children_clip"] = n->type == "ScrollPanel" ? panelClip.json() : clip ? clip->json() : J();
-    if (n->type == "Bar" && n->progressDirection == "Up" && n->chrome.size() == 2) {
+    if (n->type == "Bar" && n->chrome.size() == 2) {
         collectDraw(n->chrome[1], items, clip, opacity, popupPass, recordObservation);
         collectDraw(n->chrome[0], items, clip, opacity, popupPass, recordObservation);
     }
@@ -1122,7 +1143,7 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
         collectDraw(child, items, next, opacity, popupPass, recordObservation);
     }
     for (size_t i = 0; i < n->chrome.size(); ++i)
-        if (!(n->type == "Bar" && n->progressDirection == "Up") &&
+        if (n->type != "Bar" &&
             !(n->button() && n->type != "GridButton" && n->chrome[i] == n->caption)) collectDraw(n->chrome[i], items, clip, opacity, popupPass, recordObservation);
     if (text && n->type == "GridButton") items.push_back(DrawItem(n, primitiveClip, true, opacity));
     if (n == root && !popupPass && !popups.empty() && popups[0].first != root)
@@ -1151,8 +1172,31 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
             if (n->type == "FlipAnim" && !n->explicitFlipFrame)
                 throw std::runtime_error("UNKNOWN MEASURE-C4C-FLIP: original animation phase; explicit frame geometry implemented");
             if (n->type == "ReplayMap") throw std::runtime_error("UNKNOWN MEASURE-C4C-REPLAY: renderer and Lua returns");
-            if ((n->type == "Bar" && n->progressDirection != "Up") || n->type == "TextureBar" || n->type == "Meter")
-                throw std::runtime_error("UNKNOWN C4-PROGRESS-11 raster/crop/shadow; arithmetic state retained");
+            if (n->type == "Meter")
+                throw std::runtime_error("UNKNOWN MEASURE-C4S-METER radial raster; arithmetic state retained");
+            if (n->type == "TextureBar") {
+                Texture &t = vfs.progressTexture(n->texture);
+                J submission = textureBarSubmission(*n, opacity);
+                bool smooth = items[item].clipped && vfs.profile["launcher_settings"]["launcher"]["smooth"].str() == "1";
+                submission["dispatch"] = items[item].clipped ? "clip" : "ordinary";
+                submission["sampling"] = smooth ? "clamped alpha-weighted four taps" : "native point wrap";
+                submission["clip"] = clip.json(); submission["resource"] = vfs.resolve(n->texture);
+                submission["resource_sha256"] = hash(vfs.read(submission["resource"].str()));
+                submission["texture_header"] = t.header;
+                submission["uploaded_mip_levels"] = 1 + (int)t.rgbaMips.size();
+                if (t.header["paired"].boolean())
+                    submission["index_sha256"] = hash(vfs.read(t.header["companion_source"].str()));
+                for (size_t i = 0; i < submission["pieces"].a.size(); ++i) {
+                    const J &piece = submission["pieces"][i];
+                    const J &d = piece["destination"], &uv = piece["uv_origin_extent"], &rgba = piece["rgba"];
+                    r.progressSprite(t, Rect(d[0].num(), d[1].num(), d[2].num(), d[3].num()),
+                        Rect(uv[0].num(), uv[1].num(), uv[2].num(), uv[3].num()),
+                        Color(rgba[0].num(), rgba[1].num(), rgba[2].num(), rgba[3].num()), (float)opacity, clip, smooth);
+                }
+                n->renderObservation["texturebar_submission"] = submission;
+                n->renderObservation["draw_status"][part] = "DRAWN";
+                continue;
+            }
             if (items[item].caption) {
                 Vec at(n->rect.x, n->rect.y);
                 if (n->type == "GridButton") {
@@ -1171,8 +1215,10 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                 continue;
             }
             if (n->type == "ScrollAnim") throw std::runtime_error("UNKNOWN MEASURE-C2B-SCROLL: visible ScrollAnim pixels/phase");
-            if ((n->type == "Box" || n->type == "ColorBox" || n->type == "BoxButton") && !flag(n->xml.get("HideBox")))
-                r.box(n->rect, c, clip);
+            if ((n->type == "Box" || n->type == "ColorBox" || n->type == "BoxButton") && !flag(n->xml.get("HideBox"))) {
+                if (n->parent && n->parent->type == "Bar") r.progressBox(n->rect, n->color, (float)opacity, clip);
+                else r.box(n->rect, c, clip);
+            }
             std::string texture =
                 n->type == "Grid" || n->type == "GridButton" ? n->grid.get("Texture", n->texture) : n->texture;
             if (!texture.empty()) {

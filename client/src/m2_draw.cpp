@@ -50,6 +50,23 @@ J m2DrawManifest(UI &ui) {
         row["effective_alpha"]=items[i].caption ? n->renderObservation["text_draw_alpha"].num() : items[i].opacity*n->color.a;
         row["display_text"]=n->assigned ? J(n->run.visible) : J();
         J drawn=items[i].caption ? n->renderObservation["text_draw_bounds"] : n->rect.json();
+        if (n->type == "TextureBar") {
+            const J &pieces=n->renderObservation["texturebar_submission"]["pieces"];
+            double alpha=0;Rect bounds(n->rect.x,n->rect.y,0,0);
+            for(size_t p=0;p<pieces.a.size();++p) {
+                const J &piece=pieces[p], &d=piece["destination"];
+                double a=piece["rgba"][3].num()*piece["branch_opacity"].num();
+                if(d[2].num()<=0 || d[3].num()<=0 || a<=0) continue;
+                if(alpha==0) bounds=Rect(d[0].num(),d[1].num(),d[2].num(),d[3].num());
+                else {
+                    double left=std::min(bounds.x,d[0].num()),top=std::min(bounds.y,d[1].num());
+                    bounds=Rect(left,top,std::max(bounds.x+bounds.w,d[0].num()+d[2].num())-left,
+                        std::max(bounds.y+bounds.h,d[1].num()+d[3].num())-top);
+                }
+                alpha=std::max(alpha,a);
+            }
+            drawn=bounds.json();row["effective_alpha"]=alpha;
+        }
         row["physical_draw_rect"]=J();
         if(drawn.type!=J::Null) {
             require(drawn.a.size()==4,"observed draw rectangle");
@@ -57,6 +74,8 @@ J m2DrawManifest(UI &ui) {
         }
         row["xml_line"] = (int)n->xml.sourceLine; row["xml_offset"] = (double)n->xml.sourceOffset;
         row["percent"] = n->percentAssigned ? J(n->percent) : J();
+        row["next_percent"] = n->nextPercentAssigned ? J(n->nextPercent) : J();
+        if (n->type == "TextureBar") row["texturebar"] = n->renderObservation["texturebar_submission"];
         row["checked"] = n->checked; row["value"] = n->value;
         row["texture"] = texture; row["state"] = "candidate controls; expected region geometry NOT SEALED";
         rows.add(row);

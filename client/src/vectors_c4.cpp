@@ -9,11 +9,13 @@ J c4jVector(Vfs &vfs, const std::string &family, const J &input);
 J c4lVector(Vfs &vfs, const std::string &family, const J &input);
 J c6hVector(Vfs &vfs, const std::string &family, const J &input);
 J c4qVector(Vfs &vfs, const std::string &family, const J &input);
+J c4sVector(Vfs &vfs, const std::string &family, const J &input);
 J notificationArgs(const J &row);
 static J raw(const J &typed) {
     J out = J::array(); for (size_t i = 0; i < typed.a.size(); ++i) out.add(typed[i]["value"]); return out;
 }
 static J c4Vector(Vfs &v, const std::string &family, const J &in) {
+    if (family == "C4-STEXTUREBAR" || family == "C4-SBAR" || family == "C4-SPROGRESS") return c4sVector(v, family, in);
     if (family.substr(0, 4) == "C4-Q") return c4qVector(v, family, in);
     if (family == "C6-WORLD" || family == "C6-CAMERA3D" || family == "C6-PICK3D") return c6hVector(v, family, in);
     if (family == "C4-RICHTEXT" || family == "C4-WORLDHUD" || family == "C4-GAMEEVENTS" || family == "C4-SPSESSION" ||
@@ -35,7 +37,7 @@ static J c4Vector(Vfs &v, const std::string &family, const J &in) {
     if (family == "C4-PROGRESS") {
         Xml x; x.tag = in["control_type"].str(); x.attr["ID"] = "Probe";
         Node *n = ui.create(x, p.context, p.context);
-        n->progressDirection = in["initial_direction"].str();
+        if (in.has("initial_direction")) n->progressDirection = in["initial_direction"].str();
         if (in.has("direction")) n->progressDirection = progressDirection(in["direction"].str(), n->progressDirection);
         if (in.has("xml")) n->progressDirection = progressDirection(parseXml(in["xml"].str()).get("Direction"), n->progressDirection);
         if (in.has("size")) n->size = Vec(in["size"][0].num(), in["size"][1].num());
