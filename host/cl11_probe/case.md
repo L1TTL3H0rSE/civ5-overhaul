@@ -40,3 +40,9 @@ CRT environment; cases-02 passed its assertions but failed at process shutdown
 because the harness retained an extra gamecore DLL reference. The lab now reads
 the process environment and the harness borrows the already-loaded module handle.
 Neither failed process is counted as PASS.
+
+The rebuilt final bundle repeats this qualification in `cases-final-v2`, exit 0:
+33/33 vectors, 21 explicit additions, eight table corpora, 37 Lua checks and
+35 refusals. It also verifies that the disabled ModProperties fault lab refuses.
+`final-native-processes-v2.json` records the process exit; the final evidence
+and regression ledger identify the exact rebuilt binaries.

@@ -25,3 +25,7 @@ alter the game database, SQLite build options, or ordinary query semantics.
 The initial build attempted SQLite authorization/progress callbacks, but this
 historical SQLite build omits them. The final probe uses supported limits and
 a private file lock; that failed link is retained as earlier evidence.
+
+The rebuilt final bundle repeats all installer checks in `mods-final-v2`,
+exit 0 in 18.17 seconds. `final-native-processes-v2.json` records the process
+exit, and the final evidence identifies the binaries used for this repeat.

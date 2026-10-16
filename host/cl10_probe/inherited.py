@@ -15,7 +15,7 @@ def main():
     if args.script=='pure':
         # Historical gate unit tests supply mocked, generation-specific policies.
         # This whitelist starts no engine/compiler; do not shadow their policy.
-        for key in ('CIV5_CL10_ROOT','CIV5_CL9_ROOT','CIV5_CL8_ROOT','CIV5_CL7_ROOT','CIV5_CL6_ROOT'):
+        for key in ('CIV5_CL11_ROOT','CIV5_CL10_ROOT','CIV5_CL9_ROOT','CIV5_CL8_ROOT','CIV5_CL7_ROOT','CIV5_CL6_ROOT'):
             os.environ.pop(key,None)
     from pathlib import Path
     target=Path(args.out).resolve()

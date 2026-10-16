@@ -1,4 +1,40 @@
-# CL10 pending UI reads
+# CL11 case mapping, pending opinion and SQL errors
+
+CL11's [exact boundary](core/README.md#cl11) supersedes the three historical
+CL10 limits below. Full Unicode case mapping uses the generated 5.1.0 UCD
+table, with all 33 C7c vectors passing. Several tested versions fit; 5.1 is
+the earliest, not a uniquely proven embedded version. String text keys resolve
+first; the active formatter locale supplies contextual casing. UTF-8/UTF-16
+conversion is strict, no normalization is applied, and malformed UTF-8/NUL
+refuse. The existing loaded locale remains en_US; general switching is absent.
+
+`Player.GetOpinionTable` is a separate published `callback_reads` entry,
+admitted only for the current pending leader and recipient with optional
+boolean debug. It is not added to pure/cache/hook/progress/mandatory lists.
+The native three scenario accumulators and optional filtered modifier callback
+are qualified with nonzero values, errors and complete raw before/after
+snapshots: 20 pairs, zero bytes changed. The new callback scope prevents
+notifications, UI responses/state mutation, scratch publication and embedding
+reentry; all other native operations keep their explicit guards. Arbitrary
+caller Lua effects and untested game branches are not claimed absent.
+
+The mod-property installer rejects malformed `ModProperties` schemas.
+Prepare/bind/step errors are errors; only SQLITE_DONE means no match. A failed
+Lua registration can retry without retaining a live query on a closed DB.
+Native exports are additive; two opt-in laboratory entries are not production
+client services. No VP patches are added.
+
+The [CL11 evidence](../stand/evidence/cl11-case-opinion.json) records official
+download identities, candidate results, final bundle hashes, callback effects,
+refusals, unchanged-client progress and all named NOT RUN regressions. The
+unchanged client runs from hashed source copies on E. M3/M4 acceptance is not
+inferred from a successful attached-engine probe. The final regression queue
+starts with all 87 CL10 NOT RUN rows, uses one native slot and CL8-CL10 receipt
+validation. `--cl11` is explicit; historical test defaults remain unchanged.
+All CL10 memory/disk thresholds and 60-second waits apply to the separate
+CL11 E area. No original game or Firaxis binary is opened, inspected or run.
+
+# CL10 pending UI reads (historical; CL11 supersedes the three limits above)
 
 CL10 adds the exact [audited permission delta](core/README.md#cl10). Eight
 loaded ICvPreGame1 getters and three native pure reads are admitted in the

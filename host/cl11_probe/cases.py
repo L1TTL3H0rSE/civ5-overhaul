@@ -29,6 +29,10 @@ def main():
     core=Probe(BUNDLE.resolve(),out)
     try:
         report['load']=core.open(out/'core',save,mods)
+        mod_fault=cl3.signature(core.dll,'civ5core_cl11_probe_mod_sql_fault',c.c_int,[c.c_uint64,c.c_int])
+        assert not mod_fault(core.handle,0)
+        report['mod_lab_disabled_refused']=core.dll.civ5core_last_error().decode()
+        assert 'lab is disabled' in report['mod_lab_disabled_refused']
         kernel=c.WinDLL('kernel32',use_last_error=True)
         kernel.GetModuleHandleW.restype=c.c_void_p
         kernel.GetModuleHandleW.argtypes=[c.c_wchar_p]
