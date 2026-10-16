@@ -1,6 +1,7 @@
 #include "lua_host.h"
 #include "m2_surface.h"
 #include "m3.h"
+#include "m4.h"
 namespace c3 {
 int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
@@ -411,6 +412,13 @@ void LuaHost::environment(Node *n) {
     }
     lua_setfield(L, -2, "Controls");
     J all = menuConstants();
+    if (ui.vfs.profile.has("private_saves")) {
+        // C7c c7c-popup-data.json: context queue priorities, not native popup Types.
+        all["PopupPriority"]["InGameMenu"] = 54;
+        all["PopupPriority"]["SaveMenu"] = 56;
+        all["PopupPriority"]["LoadMenu"] = 57;
+        all["PopupPriority"]["SaveMapMenu"] = 58;
+    }
     if (nativeEnabled()) {
         // C4-SESSION-05 and public CvEnums.h slot values consumed by the loaded UI.
         all["SlotClaim"] = parseJson("{\"SLOTCLAIM_UNASSIGNED\":0,\"SLOTCLAIM_RESERVED\":1,\"SLOTCLAIM_ASSIGNED\":2}");
@@ -873,6 +881,8 @@ static std::string localizedText(LuaHost &host, lua_State *L, Node *node, int at
     return host.ui.localize(luaL_checkstring(L, at), args, node);
 }
 int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
+    int persistence = m4Provider(*this, L, n, name);
+    if (persistence >= 0) return persistence;
     if (nativeEnabled() && name.substr(0, 8) == "Control.") {
         const J &entry = nativeControlEntry(n, name.substr(8));
         require(entry.type != J::Null, "control receiver does not expose " + name);

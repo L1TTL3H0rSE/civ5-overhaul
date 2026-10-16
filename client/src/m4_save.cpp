@@ -125,18 +125,45 @@ static J findRow(const std::string &root,const std::string &path) {
     }
     throw std::runtime_error("private save is not a published entry");
 }
-static J verifiedClient(const std::string &root,const std::string &path) {
+static J menuHeader(const J &native) {
+    require(native["format"].str()=="c5rt" && native["layout"].num()==2 && native["metadata_status"].str()=="hash-bound","private v2 hash-bound header required");
+    const J &metadata=native["metadata"];J result=J::object();
+    const char *strings[]={"PlayerCivilization","GameSpeed","StartEra","CurrentEra","Difficulty","WorldSize","MapScript","CivilizationName","LeaderName","PlayerColor"};
+    for(unsigned i=0;i<sizeof(strings)/sizeof(*strings);++i) {
+        require(metadata[strings[i]].type==J::String,"private header string unavailable");result[strings[i]]=metadata[strings[i]];
+    }
+    const char *numbers[]={"TurnNumber","GameType"};
+    for(unsigned i=0;i<2;++i) {
+        J number=parseJson(metadata[numbers[i]].str());require(number.type==J::Number,"private header number unavailable");result[numbers[i]]=number;
+    }
+    J mods=parseJson(metadata["ActivatedModsJSON"].str());
+    require(mods.type==J::Array,"private activated mod metadata unavailable");result["ActivatedMods"]=J::array();
+    for(size_t i=0;i<mods.a.size();++i) {
+        require(mods[i]["ModID"].type==J::String && mods[i]["Version"].type==J::Number,"private activated mod identity unavailable");
+        J mod=J::object();mod["ModID"]=mods[i]["ModID"];mod["Version"]=mods[i]["Version"];result["ActivatedMods"].add(mod);
+    }
+    return result;
+}
+J m4Client(const std::string &root,const std::string &path) {
     J row=findRow(root,path); m4Path(root,path+".client.json",true);
     require(hash(readFile(path))==row["sha256"].str() && hash(readFile(path+".client.json"))==row["client_sha256"].str(),"private checkpoint/client metadata integrity failed");
     J client=jsonFile(path+".client.json"); require(client["checkpoint_sha256"].str()==row["sha256"].str(),"client metadata binds another checkpoint");
-    m4Header(root,path); return client;
+    client["native_header"]=m4Header(root,path);client["header"]=menuHeader(client["native_header"]);return client;
+}
+static std::string upperName(LuaHost &lua,const std::string &name) {
+    int base=lua_gettop(lua.state);lua_getglobal(lua.state,"Locale");lua_getfield(lua.state,-1,"ToUpper");lua_remove(lua.state,-2);
+    lua_pushlstring(lua.state,name.data(),name.size());
+    if(lua_pcall(lua.state,1,1,0)) { std::string error=lua_tostring(lua.state,-1);lua_settop(lua.state,base);throw std::runtime_error(error); }
+    bool valid=lua_type(lua.state,-1)==LUA_TSTRING;std::string value=valid?lua_tostring(lua.state,-1):"";
+    lua_settop(lua.state,base);require(valid,"current Locale.ToUpper did not return a save-name key");return value;
 }
 J m4Save(LuaHost &lua,const std::string &name,const std::string &kind,bool confirmed) {
     std::string root=m4Root(lua.ui.vfs.profile); m4Name(name);
     require(lua.coreHandle && lua.coreFailure.empty() && !lua.providerState["m3_pending"].boolean() &&
         !lua.providerState["loaded_state"]["core_busy"].boolean(),"saving refused while busy, pending, or unhealthy");
     J rows=indexRead(root,kind); int replace=-1;
-    for(size_t i=0;i<rows.a.size();++i) if(lower(rows[i]["name"].str())==lower(name)) replace=(int)i;
+    std::string folded=upperName(lua,name);
+    for(size_t i=0;i<rows.a.size();++i) if(upperName(lua,rows[i]["name"].str())==folded) replace=(int)i;
     require(replace<0 || confirmed,"overwrite requires the original confirmation control");
     std::string path=root+"/"+kind+"/"+uniqueSuffix()+".c5rt",p=m4Path(root,path,false),r=ansi(root);
     svDiskGate("C7d private save publication");
@@ -147,30 +174,49 @@ J m4Save(LuaHost &lua,const std::string &name,const std::string &kind,bool confi
     J client=J::object(); client["schema"]="C7d-client-metadata-1"; client["checkpoint_sha256"]=hash(readFile(path));
     client["name"]=name; client["kind"]=kind; client["native_header"]=header;
     client["strategic"]=lua.providerState["m4_view"];
-    client["header"]=svRoot(lua,"local p=Game.GetActivePlayer(); local civ=GameInfo.Civilizations[PreGame.GetCivilization(p)]; return {"
-        "PlayerCivilization=civ.Type,GameSpeed=GameInfo.GameSpeeds[PreGame.GetGameSpeed()].Type,StartEra=GameInfo.Eras[PreGame.GetEra()].Type,"
-        "CurrentEra=GameInfo.Eras[Players[p]:GetCurrentEra()].Type,Difficulty=GameInfo.HandicapInfos[PreGame.GetHandicap(p)].Type,"
-        "WorldSize=GameInfo.Worlds[PreGame.GetWorldSize()].Type,MapScript=PreGame.GetMapScript(),CivilizationName=PreGame.GetCivilizationDescription(p),"
-        "LeaderName=PreGame.GetLeaderName(p),PlayerColor=GameInfo.PlayerColors[PreGame.GetCivilizationColor(p)].Type,TurnNumber=Game.GetGameTurn(),GameType=PreGame.GetGameType()}");
-    client["header"]["ActivatedMods"]=J::array();
-    J mods=lua.enabledModPairs();
-    for(size_t i=0;i<mods.a.size();++i) { J mod=J::object(); mod["ModID"]=mods[i]["id"]; mod["Version"]=mods[i]["version"]; client["header"]["ActivatedMods"].add(mod); }
+    const J &config=lua.ui.vfs.profile["core"];
+    for(auto it=config["bundle_files"].o.begin();it!=config["bundle_files"].o.end();++it)
+        client["producer"]["bundle_files"][it->first]["sha256"]=it->second["sha256"];
+    client["producer"]["database_sha256"]=config["database"]["sha256"];
+    client["producer"]["localization_sha256"]=config["localization"]["sha256"];
+    client["producer"]["registry_sha256"]=config["registry_identity"]["sha256"];
+    client["header"]=menuHeader(header);
     writeNew(root,path+".client.json",client.dump()+"\n");
     J row=J::object(); row["name"]=name; row["path"]=path; row["sha256"]=client["checkpoint_sha256"];
     row["client_sha256"]=hash(readFile(path+".client.json")); row["kind"]=kind;
     if(replace>=0) { receipt["previous"]=rows[replace]; rows[replace]=row; } else rows.add(row);
-    publish(root,kind,rows); verifiedClient(root,path);
+    publish(root,kind,rows); m4Client(root,path);
     receipt["published"]=row; receipt["header"]=header; receipt["confirmed"]=confirmed;
     lua.providerState["m4_last_save"]=row; lua.providerState["m4_error"]=J();
     if(!lua.effects.has("m4_saves")) lua.effects["m4_saves"]=J::array(); lua.effects["m4_saves"].add(receipt);
     writeText("client/out/m4-saves.json",lua.effects["m4_saves"].dump()+"\n"); return row;
 }
 void m4Delete(const std::string &root,const std::string &path) {
-    J row=findRow(root,path); verifiedClient(root,path);
+    J row=findRow(root,path); m4Client(root,path);
+    std::vector<std::string> files;
+    std::string directory=path+".journals";
+    m4Path(root,directory+"/.guard",false);
+    WIN32_FIND_DATAW data;HANDLE search=FindFirstFileW(wide(directory+"/*").c_str(),&data);
+    require(search!=INVALID_HANDLE_VALUE,"private journal inventory failed");
+    bool valid=true;
+    do {
+        std::string name=utf8(data.cFileName);if(name=="." || name=="..") continue;
+        if(data.dwFileAttributes&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DEVICE)) { valid=false;break; }
+        files.push_back(directory+"/"+name);
+    } while(FindNextFileW(search,&data));
+    DWORD end=GetLastError();FindClose(search);
+    require(valid && end==ERROR_NO_MORE_FILES,"private journal deletion refuses nested/reparse or unreadable entries");
+    files.push_back(path+".metadata");files.push_back(path+".client.json");files.push_back(path);
+    for(size_t i=0;i<files.size();++i) m4Path(root,files[i],true);
     J rows=indexRead(root,row["kind"].str());
     for(size_t i=0;i<rows.a.size();++i) if(rows[i]["path"].str()==path) { rows.a.erase(rows.a.begin()+i); break; }
-    // Logical deletion publishes the new list first; immutable checkpoint files stay recoverable.
     publish(root,row["kind"].str(),rows);
+    for(size_t i=0;i<files.size();++i) {
+        m4Path(root,files[i],true);
+        require(DeleteFileW(wide(files[i]).c_str())!=0,"private checkpoint unlisted but file cleanup failed");
+    }
+    m4Path(root,directory+"/.guard",false);
+    require(RemoveDirectoryW(wide(directory).c_str())!=0,"private checkpoint unlisted but journal directory cleanup failed");
 }
 void m4Error(LuaHost &lua,const std::string &error) {
     lua.providerState["m4_error"]=error;

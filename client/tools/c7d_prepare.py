@@ -8,6 +8,7 @@ from asset_inventory import Corpus, MODS
 from c4b_profile import OUT, REPO, identity, write
 from sv_gate import disk_gate
 from sv_storage import copy_file, relocate
+from c7d_packages import augment
 
 BUNDLE = Path('E:/civ5-cl10-20261016/host-out/cl10')
 SOURCE = Path('E:/civ5-cl10-20261016/client-runtime/client/out')
@@ -72,6 +73,7 @@ def main():
         item = relocate(relocate(json.loads((SOURCE / name).read_text()), OLD, OUT), SOURCE, OUT)
         if 'core' in item:
             item['private_saves'] = dict(root=str(private), list_profile='private-dense-v1', interval=2, keep=20)
+            augment(item)
             item['core']['abi'] = 'CL10 final 2f251e2abc2d8309; CL9 tutorial configured before load'
             item['core']['bundle_files'] = {n: identity(OUT / 'core' / n) for n in expected}
             item['core']['tutorial_settings'] = identity(target)
