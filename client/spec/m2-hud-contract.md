@@ -302,3 +302,119 @@ M2 acceptance requires a coherent in-process core, completed eager contexts,
 correct event delivery, stable declared state, sealed regions and the P2
 comparison. A successful loader, schema validator, a CL1 count match or a
 rendered approximation does not establish this acceptance.
+
+## C4u addendum — A5 measurement addendum to §7
+
+Append-only amendment, 17 October 2026, ANALYST 14a. The original §7 proposal
+and all preceding rules remain intact. This section records which parts of
+that proposal A5 run 6 actually measured on 16 October and refines the phase
+target under decision 111. It does **not** turn the whole procedure into PASS.
+No new Astra run is authorized by this addendum.
+
+**Provenance: MEASURED** for A5 capture/profile/observer-event facts, independently
+read and hashed by C4u. Source: `stand/evidence/a5-m2-reference.json`, SHA-256
+`718af946ef5e817d4efcd1cbf2f9d05eab1d85c58f70a80a4397a42d4e800421`.
+The retained originals reside under `E:\civ5-a5-20261016\astra\20261016-a5\`;
+only hashes, coordinates and analytical descriptions enter `client/spec`.
+Full phase timings and limitations are in [c4u-reference-phases.md](c4u-reference-phases.md).
+Source-derived control geometry and call chains are **CORPUS/DATA**, not a
+new native control-tree measurement; see [c4u-hud-gaps.json](c4u-hud-gaps.json).
+
+### What A5 measured
+
+Two loads of the identified T128 save reached a transient T128 / 800 BC HUD,
+then resumed AI processing without End Turn or any gameplay input and stopped
+at the first France discussion. The native game **never idled at T128 in
+either observed load**. Load 2 provides R1 at 20:54:53.353267–53.632149 UTC,
+R1′ processing at 20:54:54.246048–54.509682 and Morocco at
+20:54:55.122838–55.383995. France was observed by 20:55:03.536 UTC. Load 1's
+first HUD and popup observations were 20:46:58.249 and 20:47:10.696 UTC.
+These are capture/observer timestamps, not GPU frame or engine event timings.
+
+The six required reference PNGs are all **R2**, Napoleon the Mighty of France,
+FRIENDLY, the Netherlands friendship message and Back. The right civilization
+ribbon persists. Source/C5e mapping is LeaderHeadRoot + DiscussionDialog,
+speaker 9/state 12; Back maps to the recorded
+`1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -` through UI.RequestLeaveLeader,
+without FromUIDiploEvent. A5 did not click it, so this mapping remains
+CORPUS/DATA corroborated visually, not a measured native answer trace.
+
+Actual profile: client-only **1914×1051**, desktop 1920×1080, origin (3,26),
+DPI 96, effective scale 1, visible English. Logical size is inferred from
+client pixels and the verified scale branch, not a captured UIManager query.
+The cursorless PrintWindow samples recorded the OS pointer at client
+(359,-15); a Coast tooltip in R1′ prevents calling internal hover cleared.
+Native scale 1 uses the game's own 1x glyph pages. The C4t 1917×1060 preview
+is derived from P2 and is not a native FHD or P2 acceptance oracle.
+
+Top-panel visible numbers match C4t; font/spacing and icon/ribbon differences
+remain. C4t's clock already updates; different clock strings are capture-time
+state, not proof of a missing feature. R2 small rows below major portraits
+are associated with CityStateInstance/MinorStack by source/geometry. Exact
+notification IDs/types and which small items belong to SmallStack remain
+UNKNOWN; the A5 descriptive label “notifications” does not supply that trace.
+
+### Lossless capture identities
+
+All nine rows are original 1914×1051 PNGs. SHA-256 values were rechecked in
+place; no game pixels were copied into git or this specification.
+
+| Phase / original file | SHA-256 |
+|---|---|
+| R1 `r6-load2-early-1.png` | `e8a15a97a16089c049731d484fdc3828ac6b9f173b032a02ac610818ca95975e` |
+| R1′ `r6-load2-early-2.png` | `5b079942a980477706364cc9e753e7b6d58c507f06acac0999a6278163e09bcd` |
+| R1′ `r6-load2-early-3.png` | `e3acea72af77b7ea74deb1ac1735cb93b529be395294e26a5d082803c46d3110` |
+| R2 `r6-load1-ref-1.png` | `8f1c6d0d0f8e0691a647f08d6367b3b194c4c0970adfa8c4153c3662b7bbe74d` |
+| R2 `r6-load1-ref-2.png` | `86e079e862ac10996171347b142e95c97515a597b69fda52e7db3067b9658adb` |
+| R2 `r6-load1-ref-3.png` | `275d80a02159a2af3fcb446f6eaf81e457bff85ec8d9729416cb0265b44989bb` |
+| R2 `r6-load2-ref-1.png` | `a01fb3d424e0f3b06b9b342e6652a6169bfd4d239dd9db7f424ebbcdad435dd5` |
+| R2 `r6-load2-ref-2.png` | `56adfc5f2588ad693826104192f57dcf1aeb33526741971f9b7c833d36b6fd4c` |
+| R2 `r6-load2-ref-3.png` | `850c13fdf6f8882fbebec626eb2b1569b5b57c368389eaf5b2f2e4b545af48b8` |
+
+The two R2 triplets are animated; first-to-second differences are 1,134,870
+and 1,410,481 pixels of 2,011,614. C4u independently reproduced those counts.
+They are full-image changes, not a HUD error score or per-region stability
+test. Numbered transition diagnostics decode as JPEG despite `.png` names;
+side-by-side panels resample native images. Neither replaces these originals.
+
+### Phase-qualified criterion proposed for subsequent acceptance
+
+Use the **first available R1 for HUD** and the **first available R2 for the
+leader overlay**, with R1′ as an explicit processing-state test. Do not wait
+for a nonexistent settled T128, suppress AI, edit the save or issue an order
+to manufacture it. Retain native phase-dependent treasury, movement, tooltip,
+clock and visibility changes. R2 does not certify its hidden TopPanel,
+city/unit ribbons, normal action row or minimap.
+
+Existing region IDs/membership remain unchanged. HUD-TRANSIENT-GUARD now has
+an explicitly declared R1′/R2 phase baseline through this addendum; an admitted
+phase does not waive its state/ownership checks. C5e owns the separate R2
+speech/buttons; NotificationPanel continues to own its reparented CivPanel.
+Derive and seal actual geometry before future comparison. A5's ten region
+results are **INAPPLICABLE with null hashes**, not PASS and not sealed masks.
+
+The §6 tolerances, all translucent pixels, the clock and animation treatment,
+and the independent world-only plate or authorized HUD-layer requirement are
+unchanged. A5 establishes FHD presence/content and phase facts; it does not
+establish full RGB HUD parity. The later owner-planned P2 run must retain its
+own profile and three cursorless samples ≥500 ms apart where available. If R1
+does not persist for a stable triplet, report that fact and capture its
+transition; do not pause processing to satisfy a stability premise.
+
+### What remains UNKNOWN or NOT RUN
+
+| Gate | Status after A5 / next measurement |
+|---|---|
+| Native P2 HUD/leader comparison | NOT RUN; later authorized 4K capture after the owner's monitor returns |
+| Typed active-player, selection, phase/event and popup queue trace | UNKNOWN; approved read-only synchronized trace, including the automatic load remainder |
+| Exact visible instance IDs, notifications, runtime source/atlas winners | UNKNOWN; source hashes and pictures alone do not establish native lookup/provider results |
+| Internal hover and tooltip timer | UNKNOWN; record engine hover/picking state, not only OS pointer |
+| Native glyph pages/bounds, clip/scissor and sealed draw supports | UNKNOWN; source-derived candidates need a qualified runtime control/layout readback |
+| Clock/animation phase equivalence | NOT ESTABLISHED; record real time/format/phase without freezing or masking |
+| Independent world-only plate/HUD layer | NOT RUN; §6 composite gate remains open |
+| M1 runtime regression on a new implementation, complete M2 ledger | NOT RUN by C4u; historical receipts are not a fresh accepted build |
+| Back execution, second decision, R129/H130 and M4 save/reload | NOT RUN by A5/C4u; original-control M3/M4 evidence required |
+| Minimap/world/leader scene rendering | Stage 3/C6 and stage 4/S-track; not certified by M2 context completion |
+
+The ordered work and exit gates are [c4u-handoff.md](c4u-handoff.md).
+No existing vector is changed and no new vector is added by this addendum.
