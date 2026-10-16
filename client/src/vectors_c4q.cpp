@@ -1,6 +1,7 @@
 #include "vector_probe.h"
 namespace c3 {
 J c4qTextureVector(Vfs &v, const J &in);
+J singlePlayerNetworkSession(int gameType);
 static Vec qvec(const J &v) { return v.type == J::Array ? Vec(v[0].num(), v[1].num()) : Vec(); }
 static std::string qpair(Vec v) { return J(v.x).dump()+","+J(v.y).dump(); }
 static Node *qchild(UI &ui, Node *parent, const J &row, int index) {
@@ -19,6 +20,31 @@ J c4qVector(Vfs &v, const std::string &family, const J &in) {
     UI ui(v,3834,2120,2,true); MenuProbe p(ui); p.lua.providerState["native_surface"]=true;
     p.context=ui.create(parseXml("<Context ID='C4q'/>"),NULL,NULL,"C4q");
     J out=J::object();
+    if(family=="C4-QNETWORK") {
+        J session;
+        if(in.has("phase")) {
+            require(in["game_type"].str()=="GAME_SINGLE_PLAYER","network fixture mode");
+            session=singlePlayerNetworkSession(0); out["members"]=session["members"];
+        } else {
+            session=singlePlayerNetworkSession(0);
+            const char *fields[]={"backend","session","members","transport_mode","pending","joining"};
+            for(int i=0;i<6;++i) if(in.has(fields[i])) session[fields[i]]=in[fields[i]];
+        }
+        if(in.has("connected")) {
+            session["members"]=J::array(); if(in["connected"].boolean()) session["members"].add(0);
+        }
+        p.lua.providerState["c4q_network_session"]=session; p.start();
+        if(in.has("connected")) {
+            p.global("human",in["human"]); p.global("observer",in["observer"]);
+            out["can_show_player"]=p.run("Network.IsPlayerConnected(0) or (human and not observer)")[0]["value"];
+        } else {
+            J args=J::array(); args.add(in["player"]);
+            std::string method=in.has("pending")?"Network.IsPlayerHotJoining":in.has("transport_mode")?"Network.GetPingTime":"Network.IsPlayerConnected";
+            J result=p.call(method,args); out["return_values"]=J::array();
+            for(size_t i=0;i<result.a.size();++i) out["return_values"].add(result[i]["value"]);
+        }
+        return out;
+    }
     if(family=="C4-QSCROLL") {
         double viewport=in["viewport_height"].num(), content=in.has("child_extent") ? in["child_extent"].num() : in["content_height"].num();
         if(in.has("ratio") || in.has("calculated_ratio")) { content=100; viewport=content*(in.has("ratio")?in["ratio"].num():in["calculated_ratio"].num()); }
