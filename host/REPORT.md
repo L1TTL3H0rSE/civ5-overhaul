@@ -1,3 +1,25 @@
+# C6i
+
+**PARTIAL — ANALYST under 14a, codex/C6i; implementers receive client/spec only.**
+Original Civ5 normal-view rendering contract, renderer-agnostic for the S1d-selected stack; enhanced graphics remain deferred. **0 of 6 areas fully settled; 47 rules (35 established, 12 UNKNOWN), 185 vectors.**
+
+| Area | Established subset | Remaining native gate |
+|---|---|---|
+| Terrain surface | C6h basis; 300 source descriptors/1,200 masks, 299 compiled names; bicubic gate/basis; bounded CPU grid and alternating-diagonal indices | Loaded composition, selected pieces, active owner cell partition/steps, seams and coast conversion |
+| Materials/light | Two 41-row material tables, map/spec/height candidates, scale/projection; light and fog assets | Native blend/UV/normal/specular, default sun/ambient and distance equation |
+| Water | CoastStyles/characters, water/river/foam dependencies and core lake semantics | Surface Z, color/depth/transparency, animation and foam geometry |
+| Rivers/routes | Core edge/flow semantics, actual observation fields, road/rail/bridge parts and decal groups | Curves, widths, confluences, joins, draping and crossings |
+| FOW | Core state domains, viewer knowledge boundary, 18 fluid-fog settings and cloud assets | Normal-view masks/darkening, transitions and cold-load art cache |
+| Features/resources | All 25 feature/57 resource rows, 631 landmark candidates, 515 FXSXML closures, specialized forest art and batch arithmetic, ice/icon tables | Art-continent provider, native variants, placement, density and contour rules |
+
+The current read-only DB identity differs from C6h's historical cache; the nine matching installed mod descriptors do not override current client activation or C4t's IGE exclusion. Source identities/candidates are not loaded draw choices. The owner INI requests advanced GPU=0; the qualified bicubic path cannot alone reproduce that profile. Every UNKNOWN has a specific owner-assisted A6/RenderDoc proposal with discriminating cases.
+
+Validation: all **13 suites and their self-tests PASS**; **150 inherited vector files / 4,994 vectors remain byte-identical**. C6i checks catalog/schema/provenance/coverage plus **58 bounded arithmetic cases**. No game, engine or renderer run, no native pixel PASS. Ghidra 11.0.3: **29 headless batches, MAXMEM3G** on the E: junction; **36 gates, zero failures/waits**. REA **0 native queries**: wrapper scratch/heap configuration conflicted with task constraints, so it was left unchanged; empty evidence bundle saved before close_binary. No monitor started or process killed. No host implementation, pins, fixtures, reference bundle, installed data or CL10 changes; local commits only, no push/merge.
+
+[Contract and catalog entry](../client/spec/3d/c6i-contract.md), [S2 build order](../client/spec/3d/c6i-handoff.md), [unresolved ledger](../client/spec/3d/c6i-unresolved.md), [source/tool/validation evidence](../client/spec/3d/c6i-provenance.md).
+
+<!-- /C6i -->
+
 # C4t
 
 **C4t - DONE (bounded client implementation), IMPLEMENTER 14a, pinned CL8.** M2 is **117/125** (was 116); **21/22 addins execute, 19 complete**. One ID/version exclusion policy removes IGE from client activation/VFS/addins without changing installed DATA or the core registry. TextureBar now submits independent primary/second crops through the qualified sampling/blending path; the three T128 BuildMeters use heights **19/52/17**, and row 103 keeps its ten Bars. M1 707/707, self-test, exact P2 `8f206612...`, SV 915/22/131 and the exact C5d T128 first-leader boundary are kept. C4s: **136 PASS / 0 FAIL / 5 NOT RUN**, plus two GPU mip checks. Six P2 captures/previews were inspected: no IGE or overlapping TopPanel values; only the wall clock changes in T128. [Evidence](../stand/evidence/c4t-m2.json), [remaining IDs and limits](../client/spec/c4t-open-questions.md).

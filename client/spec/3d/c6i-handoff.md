@@ -1,0 +1,67 @@
+# C6i — handoff to S2
+
+**PARTIAL — ANALYST under 14a. Implementers receive `client/spec` only.** S1d chooses the stack. This contract works for either C++/D3D11 or Bevy and targets the original Civ5 map appearance, 1:1. Enhanced graphics under decision 93 remain a deferred proposal.
+
+S2 can begin the world, knowledge, asset and bounded mesh work immediately after S1d. C6i does **not** supply the loaded owner's terrain height raster, final material shader or a native image acceptance. Those remain explicit gates. All six requested areas have established subsets; none is fully settled.
+
+## Read and pin
+
+Read [the contract](c6i-contract.md), [machine-readable entry](c6i-map-render.json), [unresolved ledger](c6i-unresolved.md) and [provenance](c6i-provenance.md). Continue to use [C6h](../c6h-contract.md), [its world basis](../c6h-world-basis.json), [S1 scene](s1-scene.md), [S1 measurement protocol](s1-measurement-protocol.md), [C4j VFS rules](../c4j-vfs-rules.md) and the existing C6 logical visibility/river contracts.
+
+The manifest pins the executable, T128 save, effective DB snapshot, nine installed mod descriptors and source identities. The current DB differs from C6h's historical cache. A matching filename or map name cannot bridge that difference. The nine descriptors are an inventory; they do not activate mods or override the current client selection, including C4t's IGE exclusion. No C6i art request has an IGE winner.
+
+All repository catalogs are metadata. The consumer reads asset bytes from the owner's qualified installation and applies the existing VFS policy. Preserve candidate ambiguity, missing declarations and the distinction between identical payloads and a known physical package winner. Do not copy assets into git or change an installed file to match a catalog.
+
+## Build order
+
+1. **World and map identity.** Apply C6h's native Z-up basis, global odd-row parity, map dimensions and wrapping. Keep renderer axis conversion at a single boundary, including normals, culling and picking. The T128 profile is 166×118, neither axis wraps. Check the seven inherited named anchors and keep their loaded ground Z unavailable. Camera/viewport qualification follows C6h and the S1 protocol.
+
+2. **Player knowledge before art.** Consume the CL4/CL5 qualified viewer observation. A complete successful unrestricted projection can distinguish omitted/unrevealed, present hidden, and visible plots. An incomplete projection cannot. Hidden `current` is null; remembered owner/improvement/route is not a remembered terrain/feature/resource snapshot. Never fill that gap from a full-world audit or an unrestricted core getter. Store any later acquired history with viewer, map/save identity and observation generation; a cold load still needs a qualified history provider.
+
+3. **Symbolic tables and candidate assets.** Resolve terrain, feature and resource IDs through the actual DB identity, retaining symbolic types. Use the per-type tables, piece catalog, two material tables and exact-tag landmark joins. Request the per-plot art continent explicitly. It is absent from the audited observation interface; `EuroGiant` does not mean Europe art. Close each selected candidate FXSXML through the asset-request catalogs. A candidate set is useful for loading diagnostics and budgets, but is not a list of every object to draw.
+
+4. **Surface provider and mesh.** Make the loaded raster, dimensions, sample basis, effective rendering mode and cell partition explicit inputs. A missing raster is UNKNOWN; neither a terrain-name constant nor S1 relief supplies it. The bounded CPU grid dimensions, clamped sample coordinates and alternating-diagonal index generation are ready to implement from C6-TERRAIN3D-11/12. Keep sample step and index step explicit. The bicubic basis and hull-stage properties are also established for their qualified path. The owner's captured advanced-GPU setting is zero, so bicubic alone is insufficient. Resolve A6-C6I-SURFACE and A6-C6I-MESH before claiming that the displayed mesh is the owner's native landscape.
+
+5. **Terrain materials and coasts.** Preserve table identity, art continent, material ID, diffuse/height/spec inputs, scale, projection and dominance. Do not rename the height input to a normal map or reinterpret its scale as a proven world-UV transform. Implement the final blend, normal generation, lighting and atmosphere only against their resolved contracts. Treat the thirteen CoastStyles and nine ordered character files as authored inputs pending the coast/world conversion. Surface seams, shadows, gamma and material transitions belong in native acceptance.
+
+6. **Water.** Keep a separate water layer and core-qualified lake status. Terrain coast/ocean materials do not establish the water plane. Resolve actual resource bindings, depth/color sampling, animation and foam before native acceptance. Preserve river-water and shore-wave dependencies separately from the terrain piece mask.
+
+7. **Rivers, roads and railroads.** Consume river presence in `current.river_edges.east/southeast/southwest`, which wrap IsWOfRiver/IsNWOfRiver/IsNEOfRiver. The projection does not supply flow. Require coverage and boolean values; null is not false. Road/rail model parts, bridge parts and decal parent groups are cataloged, while native curves, widths, joins, draping and crossings remain gated. Do not transplant SV atlas geometry into the normal view.
+
+8. **Normal-view FOW, features and resources.** Wire core knowledge states first, retaining their enum domain. Resolve normal-view cloud masks, hidden darkening and transitions separately from distance fog. Forest/jungle art slots select the `_2` models and overlays; batches of 90 describe an internal capacity, not trees per plot. Use ice profiles as ice settings, preserve resource visibility from the team-qualified core value, and keep UI resource icons separate from resource models. Placement, density, variants and loaded snapshots need the listed measurements.
+
+9. **Native comparison.** Use the owner-assisted proposals in the unresolved ledger and the existing measurement protocol. Compare the exact owner profile first. Any optional alternative quality profile must be separately named and cannot replace it. Record geometry/resource agreement separately from pixel differences and from schema/arithmetic vector results. None of those measurements was performed in C6i.
+
+## What S1 and SV already contribute
+
+| Existing work | Safe reuse | Boundary |
+|---|---|---|
+| S1a contracts | DDS/FPK/GR2 data interpretation within the documented format slice, mesh/material ownership, explicit absent/error states | No new original asset bytes or private analysis are required |
+| S1b/S1c spikes | The selected stack's asset-loading, upload, indexed-draw, camera and instrumentation plumbing, to the extent already validated by S1 | Do not transfer the spike's visual defaults as native map facts |
+| S1 synthetic terrain | A separately labeled engineering smoke scene | Radius-one Y-up geometry, fixed subdivision count, artificial relief and constant lighting are not S2 acceptance data |
+| S1 forest sample | Generic model decoding and draw plumbing | The normal map's specialized forest/jungle path uses the qualified `_2` families; old `forest_europe.gr2` is not its asset selection |
+| C6h | Native world/camera/pick basis and qualified owner XY anchors | Loaded heights and final owner matrices remain subject to C6h's own UNKNOWNs |
+| C6 strategic view | Logical player knowledge, symbolic plot state, river presence/flow semantics when supplied, route ownership and invalidation discipline | Its 222×192/256 geometry, river atlas, black mask and .6 darkening are not normal-view rendering |
+
+## Consumer boundary and missing providers
+
+These are conceptual requirements, not new CL10 wire fields or an instruction to edit the host in this task.
+
+| Required information | Currently available | Missing qualification |
+|---|---|---|
+| Map identity, dimensions, wrap and native XY | C6h owner profile | Actual loaded rendering state and camera capture |
+| Visible terrain, feature, team-qualified resource, route pillage, river presence | Qualified version-2 observation fields | Per-getter coverage and observer restrictions must remain attached |
+| Hidden plot art | Only limited remembered fields | Cold-load terrain/feature/resource history and native cache policy |
+| Art continent | Core has a distinct mutable value | No audited viewer observation field exposes it |
+| Loaded terrain surface | Source pieces and C6h sampling basis | Selected pieces, transforms, composition and final raster |
+| Cell mesh | Bounded CPU and bicubic arithmetic | Admitted cell dimensions/steps, LOD and seams for this owner |
+| River flow and lake status | Core concepts and map-file semantics | Not present in the audited current observation projection |
+| Models per plot | Hashed candidates and declared dependencies | Native variant, layout, random seed, density and draping |
+
+S2 should report which of these inputs is unavailable in its engineering diagnostics. Placeholder art or a synthetic scene must not produce a 1:1 acceptance result. Coordinate any future provider extension with its engine owner; C6i has not changed CL10, host implementation, pins or fixtures.
+
+## Validation handoff
+
+Run `python client/tools/contract_vectors.py --suite c6i` and the same command with `--self-test`. The suite has **185 vectors in six families**, covering every established rule with at least three cases and every family with at least ten. **58 cases recompute bounded arithmetic**; the rest validate schema, provenance and catalog references. UNKNOWN groups deliberately have no passing behavior vectors. The twelve unresolved groups each have at least three proposed discriminating cases in the ledger.
+
+All thirteen existing/new suites and their self-tests passed, and all 150 inherited vector files remain byte-identical. A consumer still needs its own implementation checks and owner-assisted native comparison. No game, engine, GPU scene, RenderDoc session or original-client pixels were run here.
