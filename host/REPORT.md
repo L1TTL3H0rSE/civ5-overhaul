@@ -1,5 +1,99 @@
 # A5
 
+**PARTIAL — run 6, Full-HD scale-1 native capture.** Two loads reached the allowed first-popup stopping state. Six required client-area PrintWindow PNGs and three extra early HUD PNGs were captured, plus loading transitions, two side-by-side comparisons and a labelled 1280×720 preview. This is useful phase/visual evidence, **not a stable idle M2 acceptance reference**.
+
+First action: 2026-10-16 20:26:23 UTC; 90-minute deadline: 21:56:23 UTC. Native UI work ended 20:57:26 UTC. All r6 artifacts are under `host/work/astra/20261016-a5/` (E: junction), with hashes in [evidence](../stand/evidence/a5-m2-reference.json). No capture-tool defect, code change, push or merge.
+
+| Observation | Load 1 | Load 2 |
+|---|---|---|
+| Game / launcher PID | 12348 / 7864 | 19040 / 21836 |
+| Load click UTC | 20:46:02.589 | 20:53:34.434 |
+| Continue UTC | 20:46:57.795, visible button | 20:54:51.965, supported Return |
+| First captured HUD UTC | 20:46:58.249 | 20:54:52.684 |
+| First captured turn/date | T128 / 800 BC / NEXT TURN | T128 / 800 BC / NEXT TURN |
+| Automatic processing | France appears by 20:47:10.696 | 20:54:55.123: PLEASE WAIT, Processing Turn For Morocco; France by 20:55:03.535 |
+| First idle human turn | Not established | Not established |
+| Popup | Napoleon the Mighty of France, FRIENDLY | Same leader, mood and text |
+| Normal game exit observed | 20:49:06.705, code 0 | 20:56:03.214, code 0 |
+| Normal launcher exit | 20:49:07.779, code 0 | 20:56:04.153, code 0 |
+
+The dialog praises friendship with The Netherlands and offers Back; it was not dismissed or answered. No T129, Venice or later decision was observed. Prior CL0 reaching T129 remains historical evidence. The new finding is that a T128 HUD is visibly available before automatic remainder, but its NEXT TURN label does not establish settled idle state. C4t's idle T128 target is not phase-equivalent to the native stopping state. Times above are sampled presentation observations, not instrumented first-render/event timestamps.
+
+Actual profile at both Mods menus and loaded states: client `[0,0,1914,1051]`, screen origin `[3,26]`, GetDpiForWindow 96, awareness 2 (per-monitor), desktop 1920×1080, effective scale 1. Logical units are inferred from measured client plus the verified unpatched scale-1 branch. They are approximately P2's 1917×1060 units (3×9 smaller), at half P2's UI pixel scale; physical size is not exact P2 3834×2120. Next is fully visible; neither Mods click stalled. The ten region declarations contain membership, not sealed physical support: **HUD-TOP, HUD-NOTIFICATIONS, HUD-ENDTURN, HUD-UNIT, HUD-INFO, HUD-TECH, HUD-DIPLO, HUD-MINIMAP-FRAME, HUD-IGE-BUTTON and HUD-TRANSIENT-GUARD all have INAPPLICABLE/null hashes**. No guessed rectangles, masks or resampling were used for reference stability/hashes.
+
+Both required triplets show animated France/horse/background, not a clean HUD. Load 1 pairwise changed pixels: 1,134,870 / 1,238,842 / 1,041,079 of 2,011,614. Load 2: 1,410,481 / 1,576,600 / 1,311,388. Between first popup images: 1,563,299 changed pixels, RGB RMSE 17.8176. `a4_compare.py` raw RGB metrics are retained in `r6-stability.json`; individual declared-region stability cannot be certified without geometry. Every required frame is lossless 1914×1051 PrintWindow, cursorless, with more than 500 ms between captures. Pointer `[362,11]` is outside client, client-relative `[359,-15]`.
+
+| Load/frame | UTC start | SHA256 |
+|---|---|---|
+| 1/1 | 2026-10-16T20:47:11.383287+00:00 | `8f1c6d0d0f8e0691a647f08d6367b3b194c4c0970adfa8c4153c3662b7bbe74d` |
+| 1/2 | 2026-10-16T20:47:12.235186+00:00 | `86e079e862ac10996171347b142e95c97515a597b69fda52e7db3067b9658adb` |
+| 1/3 | 2026-10-16T20:47:13.076418+00:00 | `275d80a02159a2af3fcb446f6eaf81e457bff85ec8d9729416cb0265b44989bb` |
+| 2/1 | 2026-10-16T20:55:04.210776+00:00 | `a01fb3d424e0f3b06b9b342e6652a6169bfd4d239dd9db7f424ebbcdad435dd5` |
+| 2/2 | 2026-10-16T20:55:05.057487+00:00 | `56adfc5f2588ad693826104192f57dcf1aeb33526741971f9b7c833d36b6fd4c` |
+| 2/3 | 2026-10-16T20:55:05.894233+00:00 | `850c13fdf6f8882fbebec626eb2b1569b5b57c368389eaf5b2f2e4b545af48b8` |
+
+Visible HUD inventory (transient first HUD, then modal):
+
+- **HUD-TOP:** Science +16 (small 7), culture +12 (small 36), faith +16 (small 30), gold +14 and 62, happiness 96% (27/14), golden diamond 290, supply fist 3/13. Right cluster: badge 187, tourism +0, resource icons with 2/0/2, trade 0/1, Turn 128, 800 BC; clock 23:46 on load 1 and 23:54 on load 2. Icon names not independently queried.
+- **HUD-UNIT:** Left city ribbon: Rome, Antium, Cumae, production portraits and counters. Four round unit entries at lower left, a visible 3 counter and small red/blue status pips; bottom >>> control. No large selected-unit detail/action panel is visible. Exact selected unit/selection state UNKNOWN; nothing deselected.
+- **HUD-NOTIFICATIONS:** Full right-side leader/civilization ribbon with portraits, scores, treasury/trade/resource icons and scrollbar. Notification icons at lower right remain visible during the France dialog. Membership/identities are not a typed notification trace.
+- **HUD-ENDTURN:** NEXT TURN in first presented T128 HUD; second load automatically changes to PLEASE WAIT without input. No End Turn click.
+- **HUD-INFO / HUD-TECH:** Upper-left double-chevron selector. No expanded TechPanel or large InfoCorner child panel visible in captured HUD.
+- **HUD-DIPLO:** Upper-right round action row includes dollar, swap arrows, globe, building, InfoAddict graph, shield, scroll, handshake, castle, trophy and flag imagery. Exact control/provider names not inferred from icon shapes alone.
+- **HUD-MINIMAP-FRAME:** Bottom-right gold/teal frame below End Turn, adjacent round buttons, populated minimap with land, borders/cities and camera outline. Minimap texture is outside declared frame-pixel scope.
+- **HUD-IGE-BUTTON:** No IGE button visible; installed IGE v39 is unchecked in the Mods list. This is an observed profile difference, not an IGE rendering failure.
+- **HUD-TRANSIENT-GUARD:** Load 2 explicitly shows Processing Turn For Morocco and PLEASE WAIT while still T128/800 BC. Both loads then show the un-dismissed France diplomacy dialog. Settled idle state gate NOT MET.
+- **World and hover:** Normal 3D view centered on Rome coast, terrain, fog, water, yields/resources and city banners. No camera movement or strategic-view toggle. Early load-2 frame 3 has Coast / Output: 2 food tooltip despite OS pointer being outside client. Internal hover state is therefore not certified clear.
+- **Animation / time:** Water/fog and UI progress/status change in transient HUD. France/horse/background animate across popup references. Clock is live; no frozen time, masks, hidden panels or frame normalization used.
+- **Active player:** Selected save/loading screen identifies Augustus Caesar / Roman Empire; Roman cities and purple Roman HUD visible. Typed active-player ID and internal turn ownership are not read.
+
+Step-7 inspection uses `r6-side-by-side-popup.png` for the first required reference and `r6-side-by-side-hud-printwindow.png` for the cursorless second-load transient HUD. Each panel is 1917×1060; native 1914×1051 is slightly upsampled with BOX, so calling it a downscale would be incorrect. Originals are retained. C4t was read only from `E:\civ5-moved\previews\c4t-HUD-T128.png`, SHA256 `b8aa79e689c7be7575218a45a9b46f24462046f73857b77c2f354e9df65a4f91`; no standalone copy. `r6-side-by-side-hud.png` additionally shows the first-load Sky diagnostic, which includes a cursor. `r6-preview-1280x720.png` is labelled and visually checked. Qualitative differences:
+
+- **State and phase:** C4t is labelled T128 idle. Native T128 is available transiently, then resumes turn processing and enters France diplomacy without End Turn input. The first required reference is the blocking animated France dialog, not an idle HUD. It hides most ordinary HUD while C4t continues to show it.
+- **Visible top-panel numbers:** Native transient HUD and C4t agree on +16 science, +12 culture, +16 faith, +14 gold rate, 62 gold, 96% happiness (27/14), 290, 3/13, small 7/36/30, badge 187, +0 tourism, resource 2/0/2 and 0/1 trade; both read Turn 128 / 800 BC. Native clock 23:46 or 23:54 differs from C4t 14:31. C4t core receipt additionally has culture total 481 and faith total 725; these totals are not visible here and were not verified in native UI.
+- **Right civilization / notification ribbon:** Native has a full vertical civilization ribbon, leader portraits, score/treasury rows, trade/resource icons and scrollbar. C4t has no such ribbon. Native lower-right notification stack is prominent during diplomacy; C4t does not show the equivalent stack in its idle screenshot.
+- **Left city ribbon:** Both anchor Rome, Antium and Cumae at the upper left. Native uses production/building portraits; C4t shows green gear imagery. C4t labels/counters are more crowded and overlap more visibly than native rows.
+- **Unit ribbon:** Both show four round lower-left unit entries and a 3 counter, but native has small status pips/treatments which change from red to blue during processing; these treatments are absent from C4t. Neither image has an expanded selected-unit action/detail panel.
+- **Upper-right buttons:** The round action row is at the same general anchor, but native has more icons and a different sequence. InfoAddict graph, handshake and castle imagery visible in native are absent from the C4t row.
+- **End Turn and minimap:** Gold/teal frame and NEXT TURN button have broadly similar logical size and bottom-right placement. Native changes to PLEASE WAIT during automatic processing; C4t remains NEXT TURN. Native minimap is populated; C4t content is black. The terrain texture is outside HUD-MINIMAP-FRAME scope, but its absence is visibly recorded.
+- **Fonts and colors:** Both use broadly similar gold/teal framing and white/yellow/magenta/green text. Native scale 1 uses launcher-provided original fonts; C4t city rows have different spacing and crowded counters. Family, glyph AA and exact color parity are not established by a slightly resized qualitative comparison.
+- **Corners / companions:** Upper-left selector and lower-left chevrons exist in both; no expanded TechPanel/InfoCorner or IGE button is visible. Native diplomacy adds Check InfoAddict... and the Back dialog control. IGE is disabled in the observed mod profile.
+- **World plate:** Native shows Rome coast terrain, water, fog, yields/resources and city banners; C4t world is black. World pixels are outside M2 HUD pixel scope. No independent world plate or separated HUD layer was obtained.
+
+Enabled mods as shown: Community Patch v151, Vox Populi v17, VP-EUI Compatibility v1, 43 Civs Community Patch v1, Squads for VP v1, Modpack Maker for VP v1, Gedemon's YnAEMP v25, InfoAddict v22. Ingame Editor v39 and Yet (not) Another Earth Maps Pack v22 are unchecked. No checkbox changes. Mods-in-use display order is recorded, but is not proof of include/activation order.
+
+Wrapper and launcher main/called file writers were read before launch. Pending Wanted was absent; scale/smooth config keys existed. The scale-1 branch starts unpatched. `PYTHONDONTWRITEBYTECODE=1` was set only in the child environment to avoid import caches in the game folder. Launcher ini stayed `951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51` before and after both starts. Launcher code, smooth helper and wrapper are unchanged. Permitted normal writes were log append, UI_4K/Fonts refresh and userdata Scale (read back as 1). No claim that every game file is unchanged. Launcher log for this run (local UTC+3):
+
+```text
+23:42:55 A5 run 6 (Fable): ini scale 2 overridden to 1 in memory for the 1920x1080 desktop; ini untouched
+23:42:55 launch: ["Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe"], scale 1, smooth
+23:42:55 scale 1, starting unpatched
+23:49:07 game exited, code 0x0
+23:50:41 A5 run 6 (Fable): ini scale 2 overridden to 1 in memory for the 1920x1080 desktop; ini untouched
+23:50:41 launch: ["Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V\\CivilizationV_DX11.exe"], scale 1, smooth
+23:50:41 scale 1, starting unpatched
+23:56:04 game exited, code 0x0
+```
+
+Input SHA256 `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff` remains unchanged. Manifest SHA256 `eceebe8d3b7d98c89041a74b8102c28257e867cbffefb21afcfd9f5f2f88ad15`; 63 saves before/after, no new or deleted files. The game changed `auto/AutoSave_Post_0128 BC-0800.Civ5Save`: baseline `678a87a39670b0649c15af0e8959c117857123affbdf6745523334d5d53325a9`, after load 1 `123ee3dfde64d2c1cf4d2b01c8516d298d561e98f257425824efdde2afa60662`, after load 2 `f6fdecab645f2d7ea332c6683f2063be2f5ae2aa182213c84b277a56f5a2078a`. No restoration/deletion. All three ini hashes are unchanged in r6: config `22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d`, UserSettings `251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f`, GraphicsSettingsDX11 `cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a`. Run-2 graphics drift predates r6. Fifteen existing logs were copied and hashed after each exit; 14 per start have mtimes during that launch, Gamecore.log is old. No game or launcher process remains in the final check.
+
+Deviations and limits: native sky.list_windows succeeded before app input, but the first attempted route used browser-only cua and failed with `cua.listWindows is not a function`; the literal first-action sequence was not met. Non-game PrintWindow and both tool self-tests passed after supplying the required PID. Free-commit wait took 15 samples from 20:28:26 to 20:42:31, then launch admission passed at 6180.21 MB. Initial second-launch admission failed before process creation; the next passing check was earlier than the requested 60-second cadence, with final admission 6220.375 MB. Disk gates passed. First-load Continue left the pointer at its loading-button position until title-bar parking 12.472 s later, so that transient HUD is not hover-clean. Load 2 parked before Return, but a Coast tooltip still appeared in early frame 3; internal hover state is not certified. To avoid dismissing the diplomacy popup, both exits used title-bar X and the native no-save confirmation; repeatability is across fresh processes, not the specified Main Menu route. Game ExitTime was invalid/unavailable, so observation times and launcher logs are used; raw 1601 receipt is retained, not treated as a real timestamp. Optional Options was skipped. No owner-input pause, gameplay command, save action, process kill, binary inspection, injection, live-process memory read, download or Steam setting/agreement action. Docker and C7d/CL11 untouched. Polling cannot identify every physical key.
+
+Mechanism proposals:
+
+- **MEASURE-C4A-SOURCES — mechanism BLOCKED:** In a separately authorized analysis session, qualify an existing read-only native logging/debug surface for activated mod ordering, paired XML/Lua winners, include order and context lifetimes. Enabled rows establish neither activation nor include order.
+- **MEASURE-C4A-EVENTS — mechanism BLOCKED:** Qualify an existing read-only event logger against m2-event-sequence.md: producer, emission/delivery ordinal, typed payload, context and frame boundary. Lua.log is not proof of a complete event sequence.
+- **MEASURE-C4A-STATE/CORE/API/MINIMAP/ASSETS/CONTROLS — mechanism BLOCKED for typed native values:** First prove that a permitted read-only observer provides the requested loaded-state fields. Pixels establish visible UI facts only.
+- **MEASURE-C4A-REGIONS — NOT READY:** After a reachable accepted loaded state, resolve source/control instance raster support and clipping, seal physical geometry and hash it before comparison. Current file declares memberships, not usable rectangles.
+- **MEASURE-C4A-COMPOSITE — mechanism BLOCKED:** Separately qualify a reversible native UI-visibility route or authorized HUD-layer capture for an independent world plate. No plate was synthesized from a HUD image.
+- **MEASURE-C4A-FRAME — PARTIALLY OBSERVED; idle target unresolved:** Use the captured transient T128 -> automatic AI remainder -> France boundary to correct the idle assumption. Choose a separately declared modal baseline, or obtain explicit authorization for the pending diplomatic responses before a future T129 idle capture. This run does not dismiss them.
+- **MEASURE-C4A-TIME — OBSERVED ANIMATION; deterministic time mechanism BLOCKED:** Qualify a permitted observation of presentation/frame clock and animations before stable-pixel acceptance. Preserve live clock and animation here; do not hide or mask differences.
+
+Runs 2–5 evidence and timeline are preserved in `r6-prior-r5-evidence.json` and the current evidence's prior_history. Their environment differences from A4b are historical inputs, not established causes. Final local commit ID and verification result are recorded in `r6-impl-status.md`, `r6-commit-receipt.json` and the expressly requested main-checkout `host/work/pipeline/A5/impl-status.md`.
+
+
+## Previous A5 run 5 report (historical)
+
 **A5 run 5 — BLOCKED, 16 October.** Fresh game PID 8288 reached the Mods list immediately after one click; the previous stall did not recur. At client **1914×1051 / DPI 96**, unchanged launcher scale **2** gives logical **957×526**: the Mods Next/Back footer is clipped outside the visible client. No supported Next keyboard/accessibility route was found. **0/2 loads; no T128/T129 or HUD reference.** Eight mods were enabled; IGE v39 and YnAEMP v22 were disabled, with no checkbox changes. Exited normally: game and launcher code 0, neither remains. All 63 saves, three ini files and launcher/config hashes are unchanged from run-5 preflight. All 15 existing game logs were copied and hashed after exit; 11 were written during this launch. Settings, Docker and concurrent sessions were left untouched.
 
 The blocked control is Next, before activation/configuration and the mods main menu. Screenshots show the list reaching the bottom of the physical client; the footer is absent. The launcher log explicitly warns that logical 957×526 is below 1024×768 and some screens will not fit. Read-only inspection of installed ModsBrowser.lua/XML found only Escape navigation and mouse callbacks for Next, and a 960×650 logical grid. Computer Use accessibility exposed only window chrome. No off-screen click, key guess, resize, setting change, direct callback or injected mechanism was attempted. The next action for the owner is to approve/provide a profile in which Next is visible; this session does not change that profile.
