@@ -1,6 +1,7 @@
 #include "tests.h"
 #include "m2.h"
 #include "m3.h"
+#include "m4.h"
 #include "sv.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); }
@@ -26,6 +27,7 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
+            m4SelfTest();
             m3CommandSelfTest();
             m3ProviderSelfTest();
             m3ProgressSelfTest();

@@ -10,6 +10,11 @@ LOG = Path(__file__).resolve().parents[1] / 'out/disk-gates.jsonl'
 C4R = Path(__file__).resolve().parents[2].name == 'civ5-c4r'
 C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
 C5F = Path(__file__).resolve().parents[2].name == 'civ5-c5f' or os.environ.get('CIV5_C5F') == '1'
+C7D = Path(__file__).resolve().parents[2].name == 'civ5-c7d' or os.environ.get('CIV5_C7D') == '1'
+if C7D:
+    os.environ['CIV5_C7D'] = '1'
+    os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c7d-20261016/runs')
+    os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C5F:
     os.environ['CIV5_C5F'] = '1'
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c5f-20261016/runs')
@@ -19,7 +24,7 @@ if C4T:
     os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C4R:
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4r-20261016/runs')
-C4P = C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
+C4P = C7D or C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
 if C4P:
     # Inherited by the native gate, compiler and shader compiler subprocesses.
     os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'
