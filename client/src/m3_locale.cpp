@@ -18,7 +18,7 @@ void m3CheckLocale(LuaHost &host) {
         }
         for (int method = 0; method < 3; ++method) {
             bool number = method == 1;
-            if (number && (pattern.empty() || pattern.find_first_not_of("#0,.") != std::string::npos)) continue;
+            if (number && (pattern.empty() || (pattern.find_first_not_of("#0,.") != std::string::npos && pattern != "#'%'") )) continue;
             int top = lua_gettop(L); const char *name = number ? "ToNumber" : method == 2 ? "Lookup" : "ConvertTextKey";
             lua_getglobal(L, "Locale"); lua_getfield(L, -1, name); lua_remove(L, -2);
             if (!number) lua_pushstring(L, key.c_str());

@@ -7,6 +7,7 @@ int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method
 void traceCoreThread(lua_State *L);
 void stopCoreTrace(LuaHost &host);
 void c4lGameEventsNamespace(LuaHost &host, lua_State *L);
+void c4pInstallNumberFormat(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 static void callsite(lua_State *L, J &record) {
     lua_Debug where;
@@ -364,6 +365,7 @@ void LuaHost::installCL8Providers() {
     }
     lua_getglobal(state, "Locale"); lua_getfield(state, -1, "ConvertTextKey");
     lua_pushcclosure(state, checkedLocaleKey, 1); lua_setfield(state, -2, "ConvertTextKey"); lua_pop(state, 1);
+    c4pInstallNumberFormat(*this);
     providerState["cl8_installed"] = true;
     c4lGameEventsNamespace(*this, state); lua_setglobal(state, "GameEvents");
     Install connect = (Install)GetProcAddress(library, "civ5core_lua_connect_gameevents");
