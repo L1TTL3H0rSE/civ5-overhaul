@@ -80,8 +80,28 @@ static bool parseDiplomacyChoice(const std::string& version, const std::string& 
 }
 
 #include "cl10_probe/session.h"
+#include "cl12_probe/session.h"
 static bool sessionRequestLine(ICvGameContext1* ctx, Engine& engine, std::string& line, std::string& error) {
     while(sessionLine(line,error)) {
+        if(cl12LabEnabled() && line=="cl12_seed_spy") {
+            bool ok=g.diplomacyFrom<0 && luaL_dostring(engine.script.state(),"Players[0]:EspionageCreateSpy()")==0;
+            if(!sessionWrite(ok?"true\n":"false\n")) return false;
+            continue;
+        }
+        if(cl12LabEnabled() && line=="cl12_seed_scratch") {
+            if(!sessionWrite(cl12SeedScratch(ctx,engine)?"true\n":"false\n")) return false;
+            continue;
+        }
+        if(cl12LabEnabled() && line=="cl12_resume_state") {
+            if(!sessionWrite(cl12ResumeRead()+"\n")) return false;
+            continue;
+        }
+        if(cl12LabEnabled() && line.compare(0,11,"cl12_probe ")==0) {
+            std::string result;
+            bool ok=cl12LabRead(ctx,engine,line.substr(11),result);
+            if(!sessionWrite("{\"ok\":"+std::string(ok?"true":"false")+",\"value\":"+jstr(result)+"}\n")) return false;
+            continue;
+        }
         if(cl10LabEnabled() && line.compare(0,17,"cl10_cache_probe ")==0) {
             std::string result;
             const std::string number=line.substr(17);

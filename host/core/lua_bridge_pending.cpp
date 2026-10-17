@@ -32,6 +32,19 @@ bool cl8Suspended() {
 bool cl11OpinionRead(const char* type,const char* name) {
     return !strcmp(type,"Player") && !strcmp(name,"GetOpinionTable");
 }
+// Observed NotificationPanel.UpdateCivListNow continuation, audited in CL12.
+// These reads do not inherit the broader progress/hook permissions of cl8Reads.
+const Cl8ReadList cl12CallbackReads[] = {
+    {"Game"," GetResourceUsageType GetTutorialLevel IsStaticTutorialActive IsPaused "},
+    {"Map"," PlotDistance "},
+    {"Team"," GetNumMembers GetScore IsDefensivePact IsHasResearchAgreement IsHuman "},
+    {"Player"," GetCapitalCity GetExcessHappiness GetMajorCivApproach GetMinorCivFriendshipWithMajor GetQuestData1 IsAllies IsFriends IsGlobalQuest IsMarried IsMinorCivDisplayedQuestForPlayer IsPersonalQuest IsProtectingMinor IsProxyWarActiveForMajor IsQuestInfluenceDisabled IsThreateningBarbariansEventActiveForPlayer "}
+};
+bool cl12CallbackRead(const char* type,const char* name) {
+    for(unsigned i=0;i<sizeof cl12CallbackReads/sizeof *cl12CallbackReads;++i)
+        if(!strcmp(type,cl12CallbackReads[i].type) && strstr(cl12CallbackReads[i].names,(" "+std::string(name)+" ").c_str())) return true;
+    return false;
+}
 bool cl8HookRead(const std::string& type,const char* name) {
     if(cl8ReadAllowed(type,name)) return true;
     const Cl8ReadList extra[]={
@@ -149,7 +162,27 @@ int cl8NativeCall(lua_State* L) {
                     "a staged ClearItems permits only the matching offer-refusal call");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             opinion=cl11OpinionRead(type,name);
-            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion,"CL8 operation refused while pending");
+            bool spies=!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies");
+            bool clear=!strcmp(type,"Deal") && !strcmp(name,"ClearItems")
+                && g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION && !core->engine.response.active;
+            bool parties=!strcmp(type,"Deal") && (!strcmp(name,"SetFromPlayer") || !strcmp(name,"SetToPlayer"))
+                && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
+            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name),"CL8 operation refused while pending");
+            if(spies) {
+                requireCore(lua_gettop(L)==1,"CL12 espionage read requires only the pending recipient receiver");
+                lua_getglobal(L,"Players");lua_rawgeti(L,-1,g.diplomacyTo);
+                bool recipient=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
+                requireCore(recipient,"CL12 espionage receiver must be the pending recipient");
+            }
+            if(clear || parties) {
+                requireCore(lua_gettop(L)==(parties?2:1),"CL12 scratch operation has the wrong argument count");
+                if(parties) requireCore(cl8Integer(L,2)==(!strcmp(name,"SetFromPlayer")?g.diplomacyTo:g.diplomacyFrom),
+                    "CL12 scratch parties must match the current message recipient and speaker");
+                CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
+                core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
+                bool current=lua_rawequal(L,1,-1)!=0;lua_pop(L,1);
+                requireCore(current,"CL12 scratch operation requires the UI scratch deal");
+            }
             if(opinion) {
                 requireCore((lua_gettop(L)==2 || lua_gettop(L)==3) && cl8Integer(L,2)==g.diplomacyTo
                     && (lua_gettop(L)==2 || lua_isboolean(L,3)),"CL11 opinion requires the pending target and optional boolean debug mode");
@@ -302,7 +335,14 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
     coreError.clear();
     try {
         checkLoaded(id,true); requireCore(core->engine.pendingLuaEnabled,"pending surface not installed");
-        coreJson="{\"callback_reads\":[\"Player.GetOpinionTable\"],\"reads\":[";
+        coreJson="{\"callback_reads\":[\"Player.GetOpinionTable\",\"Player.GetEspionageSpies\",\"UI.HasMadeProposal\",\"UI.IsAIRequestingConcessions\"";
+        for(unsigned i=0;i<sizeof cl12CallbackReads/sizeof *cl12CallbackReads;++i) {
+            std::istringstream names(cl12CallbackReads[i].names);std::string name;
+            while(names>>name) coreJson+=","+jstr(std::string(cl12CallbackReads[i].type)+"."+name);
+        }
+        coreJson+="],\"callback_effects\":[{\"operation\":\"Deal.ClearItems\",\"state\":12,\"receiver\":\"UI scratch\"},"
+            "{\"operation\":\"Deal.SetFromPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"recipient\"},"
+            "{\"operation\":\"Deal.SetToPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"}],\"reads\":[";
         for(unsigned i=0;i<sizeof cl8Reads/sizeof *cl8Reads;++i) {
             std::istringstream names(cl8Reads[i].names); std::string name;
             while(names>>name) { if(coreJson[coreJson.size()-1]!='[') coreJson+=","; coreJson+=jstr(std::string(cl8Reads[i].type)+"."+name); }
