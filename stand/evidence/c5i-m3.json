@@ -1,0 +1,4962 @@
+{
+ "task": "C5i",
+ "role": "IMPLEMENTER 14a",
+ "branch": "codex/C5i",
+ "bundle": "cl13",
+ "generated_utc": "2026-10-17T18:40:21.878877+00:00",
+ "bundle_sums": {
+  "path": "E:\\civ5-bundles\\cl13\\SHA256SUMS",
+  "bytes": 1408,
+  "sha256": "aa79d47c0fbbe3efc39d589bf96fc4a0bd070cae05e8942bc492c2f83281fc93"
+ },
+ "bundle_files": {
+  "civ5core64.dll": "e80edbea8dfb53a6c646733d99a9ed3bbd62be84afb74aa4038637009de89a53",
+  "CvGameCore_Expansion2.dll": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c",
+  "r1_lua.dll": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c",
+  "r1_sqlite.dll": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76",
+  "zlib1.dll": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+  "civ5host64.exe": "2ccc457560f093168d168770b19eddf523728a8e8771dff7b411a23704677ad9"
+ },
+ "preparation": {
+  "path": "E:\\civ5-c5i-20261017\\out\\c5h-preparation-cl13.json",
+  "bytes": 15950,
+  "sha256": "f03173f079087cc5565635e09eec513ae11d55177e74825cbc29950461934138"
+ },
+ "builds": {
+  "build-01": {
+   "executable": {
+    "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-01\\client\\out\\client.exe",
+    "bytes": 12317184,
+    "sha256": "b8b09f58a4bdb34ade6c7db952814a83e2317d26531368177f903c5d679838c5"
+   },
+   "status": "PARTIAL",
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1662786631085,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1662804387322,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1662819910428,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   },
+   "schema": {
+    "schema-default": 0,
+    "schema-default-self": 0,
+    "schema-c5e": 0,
+    "schema-c5e-self": 0,
+    "schema-c4o": 0,
+    "schema-c4o-self": 0,
+    "schema-c7c": 0,
+    "schema-c7c-self": 0,
+    "schema-c4q": 0,
+    "schema-c4q-self": 0,
+    "schema-c4s": 0,
+    "schema-c4s-self": 0,
+    "schema-m4": 0,
+    "schema-m4-self": 0
+   },
+   "m3": {
+    "report": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-01\\client\\out\\m2-build-01-m3\\m3-ui-run.json",
+     "bytes": 1346000,
+     "sha256": "619a0eceb460185d70d1b6a57c09bc04191b4a0e2d39b32925e7ff852fc9b240"
+    },
+    "status": "BLOCKED",
+    "reason": "C5b original click did not submit exactly one command",
+    "decisions": 1,
+    "actions": 0,
+    "continuation": {
+     "scheduler": "CL12 post-load continuation contract",
+     "origin": [
+      "C5h load scheduler: CL12 post-load continuation, no posted input"
+     ],
+     "request": [
+      "1 1 128 human_active 0 -1 end_turn -1 -1 -"
+     ],
+     "outcome": [
+      "pending_decision"
+     ],
+     "scheduled_utc": "2026-10-17T16:45:52.544088+00:00",
+     "returned_utc": "2026-10-17T16:46:14.649989+00:00",
+     "posted_input_before_first_decision": 0,
+     "end_turn_text_after": "PLEASE WAIT"
+    },
+    "turn_end_routing": [
+     {
+      "name": "ui.PublishActivePlayerTurnEnd",
+      "ai_progress_index": 2,
+      "utc": "2026-10-17T16:45:54.663821+00:00",
+      "deferred_before": 9,
+      "end_turn_text_before": "NEXT TURN",
+      "end_turn_text_after": "PLEASE WAIT",
+      "listeners": [
+       {
+        "context": "InGame/WorldView/MPTurnPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+        "completed": false,
+        "diagnostic": "CL-C4G-DATABASE: save-data provider unavailable"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/CityView",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "timeline": [
+     {
+      "name": "L128-HUD",
+      "utc": "2026-10-17T16:45:28.646585+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "835531af3bbf81d0da116c339161fce7a1ff630b956ea9973ea1515b6a7da4c8"
+     },
+     {
+      "name": "progress-1",
+      "utc": "2026-10-17T16:45:54.376459+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "8c67be5e0afe7c016245bd054d3196ed9a97656b06c7c92804ce99530c90d152",
+      "active_players": [
+       0
+      ]
+     },
+     {
+      "name": "progress-2",
+      "utc": "2026-10-17T16:45:56.215095+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "07755bf12ccc97a28e732a1b4dc2aaacd76a7bb1c4858f7c9b4258d76242651e",
+      "active_players": [
+       1
+      ]
+     },
+     {
+      "name": "progress-3",
+      "utc": "2026-10-17T16:45:57.566856+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "1a76b8a2746393ec7dcfc8b2fe3397bee6b8c53066ac68555d4076000156268b",
+      "active_players": [
+       2
+      ]
+     },
+     {
+      "name": "progress-4",
+      "utc": "2026-10-17T16:45:58.746319+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "331178a03c38179455b3fe30a9cd88f4c7c4cafceabde0d8da88d824fe06e444",
+      "active_players": [
+       3
+      ]
+     },
+     {
+      "name": "progress-5",
+      "utc": "2026-10-17T16:45:59.933904+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9efc386780a27d58316e4a9fcbffcc22d79a30d7a19ee1a6be19ce6245865aba",
+      "active_players": [
+       4
+      ]
+     },
+     {
+      "name": "progress-6",
+      "utc": "2026-10-17T16:46:01.181671+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "69a0c7352c5889b9d7d88385c8f5da3ea0dc5025f6aa13867a65f1fada54cd58",
+      "active_players": [
+       5
+      ]
+     },
+     {
+      "name": "progress-7",
+      "utc": "2026-10-17T16:46:02.486486+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "063c90d88e8702242636686feedc72cf35cabaa8cb2b4b842cbaa1b9117dc950",
+      "active_players": [
+       6
+      ]
+     },
+     {
+      "name": "progress-8",
+      "utc": "2026-10-17T16:46:03.612488+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "caf30a37a18d7b8b0c551b2adf0a532027866e5b8c0ae7d7e2e9d61b953152b2",
+      "active_players": [
+       7
+      ]
+     },
+     {
+      "name": "progress-9",
+      "utc": "2026-10-17T16:46:04.852172+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "27670e3e8db9dd863ce5f3531784dd1d4f0d94a86b7910a003e4979c6b50b878",
+      "active_players": [
+       8
+      ]
+     },
+     {
+      "name": "progress-10",
+      "utc": "2026-10-17T16:46:05.974599+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "db6eb146669e176065d7312e95f43981d49b24fe8681b110d807143034084567",
+      "active_players": [
+       9
+      ]
+     },
+     {
+      "name": "T128-leader-1",
+      "utc": "2026-10-17T16:46:17.920716+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "7ff4ef4da2f3e53185e30450c3930d1e4353471f1452c022849ee02093a4cf65",
+      "active_players": null
+     },
+     {
+      "name": "T128-leader-1-answer",
+      "utc": "2026-10-17T16:46:51.410876+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "eeea020c1ac26bbaa950c8b005c5c827452abde539f36adbbd8a6ef742857ae7",
+      "active_players": null
+     },
+     {
+      "name": "progress-11",
+      "utc": "2026-10-17T16:47:15.788006+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "eeea020c1ac26bbaa950c8b005c5c827452abde539f36adbbd8a6ef742857ae7",
+      "active_players": [
+       10
+      ]
+     },
+     {
+      "name": "progress-12",
+      "utc": "2026-10-17T16:47:16.951977+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "d52aee2b41d400388a2a7ee2ad2a23c1aa1025dbba0f387e4a588288ceb23995",
+      "active_players": [
+       11
+      ]
+     },
+     {
+      "name": "progress-13",
+      "utc": "2026-10-17T16:47:18.078399+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "2fa7b76afc0316d8703fae392c25eff82c66addb76fd886b34af04995fac5787",
+      "active_players": [
+       12
+      ]
+     },
+     {
+      "name": "progress-14",
+      "utc": "2026-10-17T16:47:19.223563+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "2fa7b76afc0316d8703fae392c25eff82c66addb76fd886b34af04995fac5787",
+      "active_players": [
+       13
+      ]
+     },
+     {
+      "name": "progress-15",
+      "utc": "2026-10-17T16:47:20.441058+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "5dad02774cc90db45a59c3f65ad49def592674b0152b4d6de6bfcdf5a9a96ab5",
+      "active_players": [
+       14
+      ]
+     },
+     {
+      "name": "progress-16",
+      "utc": "2026-10-17T16:47:21.670230+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "5dad02774cc90db45a59c3f65ad49def592674b0152b4d6de6bfcdf5a9a96ab5",
+      "active_players": [
+       15
+      ]
+     },
+     {
+      "name": "T128-leader-2",
+      "utc": "2026-10-17T16:47:33.047843+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "f0ac048c766544ad8d5420e88aeab23d3d751d93498bb5365515996cb42c3b65",
+      "active_players": null
+     }
+    ],
+    "dispatch": [
+     {
+      "result": 1
+     },
+     {
+      "result": 1
+     }
+    ],
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": 1
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "FAIL",
+      "reason": "C5b original click did not submit exactly one command",
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "pending_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": false,
+        "diagnostic": "pending response was refused or did not select one answer"
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       }
+      ],
+      "commands": 0
+     }
+    ],
+    "commands": [
+     {
+      "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+      "outcome": "pending_decision",
+      "origin": "C5h load scheduler: CL12 post-load continuation, no posted input"
+     },
+     {
+      "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "outcome": "ok",
+      "origin": null
+     }
+    ],
+    "response_refusals": [
+     {
+      "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "error": "pending response was refused or did not select one answer",
+      "outcome": "refused"
+     }
+    ],
+    "ai_update_failures": 27,
+    "checkpoints": [
+     "T128-leader-1",
+     "T128-leader-1-answer",
+     "T128-leader-2"
+    ]
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-build-01.json",
+    "bytes": 13501,
+    "sha256": "7829985627e93327bcb4521945b44c14b4834a57b74beff6c35c1b1f19f39908"
+   },
+   "action_row_t128_m2": {
+    "count": 6,
+    "left_to_right": [
+     {
+      "id": "DiploButton",
+      "texture": "DC45_DiplomacyOverview.dds",
+      "rect": [
+       1647,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_Demographics.dds",
+      "rect": [
+       1692,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_MilitaryOverview.dds",
+      "rect": [
+       1737,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_NotificationLog.dds",
+      "rect": [
+       1782,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VictoryProgress.dds",
+      "rect": [
+       1827,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "LeagueButton",
+      "texture": "DC45_WorldCongress.dds",
+      "rect": [
+       1872,
+       29,
+       45,
+       45
+      ]
+     }
+    ],
+    "span": [
+     1647,
+     1917
+    ]
+   },
+   "city_ribbon_t128_m2": [
+    {
+     "name": "Rome",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        92,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          92,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 10 ",
+         "rect": [
+          66,
+          92,
+          29,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          95,
+          92,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        112,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "6",
+         "rect": [
+          53,
+          99,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "71",
+         "rect": [
+          70,
+          100,
+          17,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Rome",
+         "rect": [
+          93,
+          102,
+          31,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": -10
+    },
+    {
+     "name": "Antium",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        148,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "7",
+         "rect": [
+          53,
+          148,
+          14,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": "",
+         "rect": [
+          53,
+          148,
+          0,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_RES_MARBLE]",
+         "rect": [
+          67,
+          148,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        168,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "8",
+         "rect": [
+          53,
+          155,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "6",
+         "rect": [
+          70,
+          156,
+          9,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Antium",
+         "rect": [
+          85,
+          158,
+          38,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": -10
+    },
+    {
+     "name": "Cumae",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        204,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          204,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 5 ",
+         "rect": [
+          66,
+          204,
+          19,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          85,
+          204,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        224,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "2",
+         "rect": [
+          53,
+          211,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "19",
+         "rect": [
+          70,
+          212,
+          18,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Cumae",
+         "rect": [
+          94,
+          214,
+          40,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": -10
+    }
+   ],
+   "top_panel_clock_t128_m2": {
+    "CurrentTime": {
+     "text": "19:41",
+     "rect": [
+      1791,
+      6,
+      40,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentDate": {
+     "text": "800 BC",
+     "rect": [
+      1733,
+      6,
+      48,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentTurn": {
+     "text": "Turn: 128",
+     "rect": [
+      1663,
+      6,
+      60,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "frame": {
+     "sha256": "7a1239246deaefbc9504868cdb3d92f7f56bb49e7997237e740cd48d75976553",
+     "utc": "2026-10-17T16:41:30.085358+00:00",
+     "local_offset": "3:00:00",
+     "comparison": "NOT SYNCHRONIZED with A5 (A5 23:54); local wall clock HH:MM at frame time"
+    }
+   },
+   "notifications_m3": {
+    "native_cache": {
+     "items": [],
+     "native_updates": 4,
+     "player": 0,
+     "source": "native_callback_cache"
+    },
+    "client_initial_rebroadcast": "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED",
+    "lua_rebroadcasts": [
+     {
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "line": 1678
+     }
+    ],
+    "listeners": [
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/DiploCorner"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/EspionageOverview"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationRemoved.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/CityView"
+     }
+    ],
+    "add_rows": [],
+    "remove_rows": [],
+    "save_data": null
+   },
+   "run_storage": "pruned after recording"
+  },
+  "build-02": {
+   "executable": {
+    "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-02\\client\\out\\client.exe",
+    "bytes": 12315648,
+    "sha256": "c726fc1d8d7b66653587000b4ca111399f941a7751496ef4e8ec31fa5dec24c3"
+   },
+   "status": "PARTIAL",
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-02\\client\\out\\c3g\\c4b-build-02\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1671104379186,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-02\\client\\out\\c3g\\c4b-build-02\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1671122844138,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-02\\client\\out\\c3g\\c4b-build-02\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1671138712246,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m2": {
+    "count": 119,
+    "gained": [
+     1
+    ],
+    "lost": [
+     58
+    ],
+    "addins_executed": 21,
+    "addins_completed": 19
+   },
+   "schema": {
+    "schema-default": 0,
+    "schema-default-self": 0,
+    "schema-c5e": 0,
+    "schema-c5e-self": 0,
+    "schema-c4o": 0,
+    "schema-c4o-self": 0,
+    "schema-c7c": 0,
+    "schema-c7c-self": 0,
+    "schema-c4q": 0,
+    "schema-c4q-self": 0,
+    "schema-c4s": 0,
+    "schema-c4s-self": 0,
+    "schema-m4": 0,
+    "schema-m4-self": 0
+   },
+   "m3": {
+    "report": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-02\\client\\out\\m2-build-02-m3\\m3-ui-run.json",
+     "bytes": 1346004,
+     "sha256": "56263f4906c8e75a3a2b4eb811b64a99e5c1dadeb431e5148f255edc6d400ca2"
+    },
+    "status": "BLOCKED",
+    "reason": "C5b original click did not submit exactly one command",
+    "decisions": 1,
+    "actions": 0,
+    "continuation": {
+     "scheduler": "CL12 post-load continuation contract",
+     "origin": [
+      "C5h load scheduler: CL12 post-load continuation, no posted input"
+     ],
+     "request": [
+      "1 1 128 human_active 0 -1 end_turn -1 -1 -"
+     ],
+     "outcome": [
+      "pending_decision"
+     ],
+     "scheduled_utc": "2026-10-17T16:59:43.990255+00:00",
+     "returned_utc": "2026-10-17T17:00:05.725649+00:00",
+     "posted_input_before_first_decision": 0,
+     "end_turn_text_after": "PLEASE WAIT"
+    },
+    "turn_end_routing": [
+     {
+      "name": "ui.PublishActivePlayerTurnEnd",
+      "ai_progress_index": 2,
+      "utc": "2026-10-17T16:59:46.070210+00:00",
+      "deferred_before": 9,
+      "end_turn_text_before": "NEXT TURN",
+      "end_turn_text_after": "PLEASE WAIT",
+      "listeners": [
+       {
+        "context": "InGame/WorldView/MPTurnPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+        "completed": false,
+        "diagnostic": "CL-C4G-DATABASE: save-data provider unavailable"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/CityView",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "timeline": [
+     {
+      "name": "L128-HUD",
+      "utc": "2026-10-17T16:59:20.106753+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "91c186945c76831586d239496adebf0038f607c8d79d143ce5f86749bd01f27f"
+     },
+     {
+      "name": "progress-1",
+      "utc": "2026-10-17T16:59:45.822328+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "5e03061d90fb6415ab0df890f45242f72b17377d2e0e8dfb31cb7c14b6cfba32",
+      "active_players": [
+       0
+      ]
+     },
+     {
+      "name": "progress-2",
+      "utc": "2026-10-17T16:59:47.152197+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "f7f00d98e959f5eef3d4d66321b5986e0aab39e761e6d0914eb595a55cf1e4bb",
+      "active_players": [
+       1
+      ]
+     },
+     {
+      "name": "progress-3",
+      "utc": "2026-10-17T16:59:48.564310+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "3736e2b9981e8ea43d8d1be908297103b56375841666293c865a5c6ca773c096",
+      "active_players": [
+       2
+      ]
+     },
+     {
+      "name": "progress-4",
+      "utc": "2026-10-17T16:59:49.727906+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "3c8c9c07d0d08cf5cef0a81762b5efb3465575d96fe59b230548d102bb3bec9e",
+      "active_players": [
+       3
+      ]
+     },
+     {
+      "name": "progress-5",
+      "utc": "2026-10-17T16:59:50.965819+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "e0f59160c0698f449ea96bbb529b428609bfdf085146b78bb57ebbdd9fe0ef08",
+      "active_players": [
+       4
+      ]
+     },
+     {
+      "name": "progress-6",
+      "utc": "2026-10-17T16:59:52.190348+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "7d3a46f48e5642a6b50ee89a1a9c464645fa7939d56469a53e0e4952305502c7",
+      "active_players": [
+       5
+      ]
+     },
+     {
+      "name": "progress-7",
+      "utc": "2026-10-17T16:59:53.415440+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "b2e9c677c44796066f06da7306b321cc27ebf307bcd6db3937eac765c92a040c",
+      "active_players": [
+       6
+      ]
+     },
+     {
+      "name": "progress-8",
+      "utc": "2026-10-17T16:59:54.529305+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "37b6dec44d61a5710cb0d51d39e9945c952ebd1b4be475a6db9211065998e6f9",
+      "active_players": [
+       7
+      ]
+     },
+     {
+      "name": "progress-9",
+      "utc": "2026-10-17T16:59:55.745015+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "384876fc0ed48b346e395b95b1c25e43bd6d07bf52c77dfbec18944f7f133589",
+      "active_players": [
+       8
+      ]
+     },
+     {
+      "name": "progress-10",
+      "utc": "2026-10-17T16:59:56.806679+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4557f76a720933f9d017be1cdab5c80da87a6239b0d397830c878cd9614f66e8",
+      "active_players": [
+       9
+      ]
+     },
+     {
+      "name": "T128-leader-1",
+      "utc": "2026-10-17T17:00:09.027897+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "7ff4ef4da2f3e53185e30450c3930d1e4353471f1452c022849ee02093a4cf65",
+      "active_players": null
+     },
+     {
+      "name": "T128-leader-1-answer",
+      "utc": "2026-10-17T17:00:42.258702+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "eeea020c1ac26bbaa950c8b005c5c827452abde539f36adbbd8a6ef742857ae7",
+      "active_players": null
+     },
+     {
+      "name": "progress-11",
+      "utc": "2026-10-17T17:01:06.776504+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "eeea020c1ac26bbaa950c8b005c5c827452abde539f36adbbd8a6ef742857ae7",
+      "active_players": [
+       10
+      ]
+     },
+     {
+      "name": "progress-12",
+      "utc": "2026-10-17T17:01:07.934969+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "d52aee2b41d400388a2a7ee2ad2a23c1aa1025dbba0f387e4a588288ceb23995",
+      "active_players": [
+       11
+      ]
+     },
+     {
+      "name": "progress-13",
+      "utc": "2026-10-17T17:01:09.045611+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "2fa7b76afc0316d8703fae392c25eff82c66addb76fd886b34af04995fac5787",
+      "active_players": [
+       12
+      ]
+     },
+     {
+      "name": "progress-14",
+      "utc": "2026-10-17T17:01:10.163058+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "2fa7b76afc0316d8703fae392c25eff82c66addb76fd886b34af04995fac5787",
+      "active_players": [
+       13
+      ]
+     },
+     {
+      "name": "progress-15",
+      "utc": "2026-10-17T17:01:11.461317+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "5dad02774cc90db45a59c3f65ad49def592674b0152b4d6de6bfcdf5a9a96ab5",
+      "active_players": [
+       14
+      ]
+     },
+     {
+      "name": "progress-16",
+      "utc": "2026-10-17T17:01:12.744529+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "5dad02774cc90db45a59c3f65ad49def592674b0152b4d6de6bfcdf5a9a96ab5",
+      "active_players": [
+       15
+      ]
+     },
+     {
+      "name": "T128-leader-2",
+      "utc": "2026-10-17T17:01:24.334218+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "f0ac048c766544ad8d5420e88aeab23d3d751d93498bb5365515996cb42c3b65",
+      "active_players": null
+     }
+    ],
+    "dispatch": [
+     {
+      "result": 1
+     },
+     {
+      "result": 1
+     }
+    ],
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": 1
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "FAIL",
+      "reason": "C5b original click did not submit exactly one command",
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "pending_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": false,
+        "diagnostic": "pending response was refused or did not select one answer"
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       }
+      ],
+      "commands": 0
+     }
+    ],
+    "commands": [
+     {
+      "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+      "outcome": "pending_decision",
+      "origin": "C5h load scheduler: CL12 post-load continuation, no posted input"
+     },
+     {
+      "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "outcome": "ok",
+      "origin": null
+     }
+    ],
+    "response_refusals": [
+     {
+      "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "error": "pending response was refused or did not select one answer",
+      "outcome": "refused"
+     }
+    ],
+    "ai_update_failures": 27,
+    "checkpoints": [
+     "T128-leader-1",
+     "T128-leader-1-answer",
+     "T128-leader-2"
+    ]
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-build-02.json",
+    "bytes": 13508,
+    "sha256": "5978cf94ddda722181b59975c60e7b8543d596e5022a502403946493e1d5a2f4"
+   },
+   "action_row_t128_m2": {
+    "count": 10,
+    "left_to_right": [
+     {
+      "id": "Button",
+      "texture": "DC45_Corporations.dds",
+      "rect": [
+       1467,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_Demographics.dds",
+      "rect": [
+       1512,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "DiploButton",
+      "texture": "DC45_DiplomacyOverview.dds",
+      "rect": [
+       1557,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_EventsOverview.dds",
+      "rect": [
+       1602,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_MilitaryOverview.dds",
+      "rect": [
+       1647,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_NotificationLog.dds",
+      "rect": [
+       1692,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "SquadsIcon.dds",
+      "rect": [
+       1737,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VassalOverview.dds",
+      "rect": [
+       1782,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VictoryProgress.dds",
+      "rect": [
+       1827,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "LeagueButton",
+      "texture": "DC45_WorldCongress.dds",
+      "rect": [
+       1872,
+       29,
+       45,
+       45
+      ]
+     }
+    ],
+    "span": [
+     1467,
+     1917
+    ]
+   },
+   "city_ribbon_t128_m2": [
+    {
+     "name": "Rome",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        92,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          92,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 10 ",
+         "rect": [
+          66,
+          92,
+          29,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          95,
+          92,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        112,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "6",
+         "rect": [
+          53,
+          99,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "71",
+         "rect": [
+          70,
+          100,
+          17,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Rome",
+         "rect": [
+          93,
+          102,
+          31,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": -10
+    },
+    {
+     "name": "Antium",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        148,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "7",
+         "rect": [
+          53,
+          148,
+          14,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": "",
+         "rect": [
+          53,
+          148,
+          0,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_RES_MARBLE]",
+         "rect": [
+          67,
+          148,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        168,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "8",
+         "rect": [
+          53,
+          155,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "6",
+         "rect": [
+          70,
+          156,
+          9,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Antium",
+         "rect": [
+          85,
+          158,
+          38,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": -10
+    },
+    {
+     "name": "Cumae",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        204,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          204,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 5 ",
+         "rect": [
+          66,
+          204,
+          19,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          85,
+          204,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        224,
+        0,
+        0
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "2",
+         "rect": [
+          53,
+          211,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "19",
+         "rect": [
+          70,
+          212,
+          18,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Cumae",
+         "rect": [
+          94,
+          214,
+          40,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": -10
+    }
+   ],
+   "top_panel_clock_t128_m2": {
+    "CurrentTime": {
+     "text": "19:55",
+     "rect": [
+      1793,
+      6,
+      38,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentDate": {
+     "text": "800 BC",
+     "rect": [
+      1735,
+      6,
+      48,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentTurn": {
+     "text": "Turn: 128",
+     "rect": [
+      1665,
+      6,
+      60,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "frame": {
+     "sha256": "876968909cd909cba35d14e2b41d5e2dc0d1743499858b461332ad1420b15fa1",
+     "utc": "2026-10-17T16:55:15.238187+00:00",
+     "local_offset": "3:00:00",
+     "comparison": "NOT SYNCHRONIZED with A5 (A5 23:54); local wall clock HH:MM at frame time"
+    }
+   },
+   "notifications_m3": {
+    "native_cache": {
+     "items": [],
+     "native_updates": 4,
+     "player": 0,
+     "source": "native_callback_cache"
+    },
+    "client_initial_rebroadcast": "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED",
+    "lua_rebroadcasts": [
+     {
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "line": 1678
+     }
+    ],
+    "listeners": [
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/DiploCorner"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/EspionageOverview"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationRemoved.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/CityView"
+     }
+    ],
+    "add_rows": [],
+    "remove_rows": [],
+    "save_data": null
+   },
+   "run_storage": "pruned after recording"
+  },
+  "build-03": {
+   "executable": {
+    "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\client.exe",
+    "bytes": 12331520,
+    "sha256": "53239fdbe1e38e8efe76a2bed3a7fe4e08b9b3a7d97d27d8abf9bc3fd83406b2"
+   },
+   "status": "PARTIAL",
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\c3g\\c4b-build-03\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1679852849074,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\c3g\\c4b-build-03\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1679870877737,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\c3g\\c4b-build-03\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1679886284093,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   },
+   "schema": {
+    "schema-default": 0,
+    "schema-default-self": 0,
+    "schema-c5e": 0,
+    "schema-c5e-self": 0,
+    "schema-c4o": 0,
+    "schema-c4o-self": 0,
+    "schema-c7c": 0,
+    "schema-c7c-self": 0,
+    "schema-c4q": 0,
+    "schema-c4q-self": 0,
+    "schema-c4s": 0,
+    "schema-c4s-self": 0,
+    "schema-m4": 0,
+    "schema-m4-self": 0
+   },
+   "m3": {
+    "report": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\m2-build-03-m3\\m3-ui-run.json",
+     "bytes": 1346004,
+     "sha256": "25f0d598d6ff5903cf3dbac4ced0cc6a29db242b5a83841c335d25d9c01c43b2"
+    },
+    "status": "BLOCKED",
+    "reason": "C5b original click did not submit exactly one command",
+    "decisions": 1,
+    "actions": 0,
+    "continuation": {
+     "scheduler": "CL12 post-load continuation contract",
+     "origin": [
+      "C5h load scheduler: CL12 post-load continuation, no posted input"
+     ],
+     "request": [
+      "1 1 128 human_active 0 -1 end_turn -1 -1 -"
+     ],
+     "outcome": [
+      "pending_decision"
+     ],
+     "scheduled_utc": "2026-10-17T17:14:39.203152+00:00",
+     "returned_utc": "2026-10-17T17:15:00.722716+00:00",
+     "posted_input_before_first_decision": 0,
+     "end_turn_text_after": "PLEASE WAIT"
+    },
+    "turn_end_routing": [
+     {
+      "name": "ui.PublishActivePlayerTurnEnd",
+      "ai_progress_index": 2,
+      "utc": "2026-10-17T17:14:41.175925+00:00",
+      "deferred_before": 9,
+      "end_turn_text_before": "NEXT TURN",
+      "end_turn_text_after": "PLEASE WAIT",
+      "listeners": [
+       {
+        "context": "InGame/WorldView/MPTurnPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+        "completed": false,
+        "diagnostic": "Lua argument error: failed store query object"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/CityView",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "timeline": [
+     {
+      "name": "L128-HUD",
+      "utc": "2026-10-17T17:14:14.180883+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "29a3626c18ea5749c631c3867deb1f6f31a3b8b0b9beca67039b8c928dd2f851"
+     },
+     {
+      "name": "progress-1",
+      "utc": "2026-10-17T17:14:40.905960+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "f733abd8d531f3dba229c29d8201865fd4116dd0344afefa709cf1df67ad2250",
+      "active_players": [
+       0
+      ]
+     },
+     {
+      "name": "progress-2",
+      "utc": "2026-10-17T17:14:42.179002+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "e91aba70eee2e6d42bd1abae36a23a0e82f203d9eaf9cc628419ab1a286b7532",
+      "active_players": [
+       1
+      ]
+     },
+     {
+      "name": "progress-3",
+      "utc": "2026-10-17T17:14:43.550105+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "a01cbb11c5da7431f30a7b883ecefed5c5a91d2e9fd75653df03c0547c9acafe",
+      "active_players": [
+       2
+      ]
+     },
+     {
+      "name": "progress-4",
+      "utc": "2026-10-17T17:14:44.772878+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "2233f912e37655e8f8f748be5ca9910739f63e12c50893b1bcef0445baf0ae57",
+      "active_players": [
+       3
+      ]
+     },
+     {
+      "name": "progress-5",
+      "utc": "2026-10-17T17:14:45.962325+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "8b9cb6acafba366f2b683fa9a00502920a7fc3154d380d0e4b611d8f1552d955",
+      "active_players": [
+       4
+      ]
+     },
+     {
+      "name": "progress-6",
+      "utc": "2026-10-17T17:14:47.265683+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "936ca45992b0c871a38a3b254a0f932c946aecf1c695cb825cedc19a58bf5242",
+      "active_players": [
+       5
+      ]
+     },
+     {
+      "name": "progress-7",
+      "utc": "2026-10-17T17:14:48.522394+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "3b6fcece45dcf8b1288668ec1652c906a0e1da9b1c544d58640758f7519992e8",
+      "active_players": [
+       6
+      ]
+     },
+     {
+      "name": "progress-8",
+      "utc": "2026-10-17T17:14:49.654467+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "d9f9a6e7dbfd4a3cfd15bf8c5fa151c157f29326963d5b90098e77abc360276d",
+      "active_players": [
+       7
+      ]
+     },
+     {
+      "name": "progress-9",
+      "utc": "2026-10-17T17:14:50.935779+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "d880cc01966e994880f7b65d746852fc114130e3fca5d1b143d584f7a39fbe47",
+      "active_players": [
+       8
+      ]
+     },
+     {
+      "name": "progress-10",
+      "utc": "2026-10-17T17:14:52.047223+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "ebc0e99de63d6200f2bd69a3d1bb1f1dc20967710c217482b822601d014ab508",
+      "active_players": [
+       9
+      ]
+     },
+     {
+      "name": "T128-leader-1",
+      "utc": "2026-10-17T17:15:04.223356+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "8118d6c1a1a928c5e0662e3eb7c6018076a657f1fe501b0d7d3ad9f7798ea9cd",
+      "active_players": null
+     },
+     {
+      "name": "T128-leader-1-answer",
+      "utc": "2026-10-17T17:15:42.700091+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+      "active_players": null
+     },
+     {
+      "name": "progress-11",
+      "utc": "2026-10-17T17:16:10.034844+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+      "active_players": [
+       10
+      ]
+     },
+     {
+      "name": "progress-12",
+      "utc": "2026-10-17T17:16:11.191663+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+      "active_players": [
+       11
+      ]
+     },
+     {
+      "name": "progress-13",
+      "utc": "2026-10-17T17:16:12.294683+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+      "active_players": [
+       12
+      ]
+     },
+     {
+      "name": "progress-14",
+      "utc": "2026-10-17T17:16:13.521987+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+      "active_players": [
+       13
+      ]
+     },
+     {
+      "name": "progress-15",
+      "utc": "2026-10-17T17:16:14.904647+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+      "active_players": [
+       14
+      ]
+     },
+     {
+      "name": "progress-16",
+      "utc": "2026-10-17T17:16:16.176470+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+      "active_players": [
+       15
+      ]
+     },
+     {
+      "name": "T128-leader-2",
+      "utc": "2026-10-17T17:16:29.766992+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "a1449a205f37324c04afd19dfa15745736dd52a6837379c83e8e10680c774e81",
+      "active_players": null
+     }
+    ],
+    "dispatch": [
+     {
+      "result": 1
+     },
+     {
+      "result": 1
+     }
+    ],
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": 1
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "FAIL",
+      "reason": "C5b original click did not submit exactly one command",
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "pending_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": false,
+        "diagnostic": "pending response was refused or did not select one answer"
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       }
+      ],
+      "commands": 0
+     }
+    ],
+    "commands": [
+     {
+      "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+      "outcome": "pending_decision",
+      "origin": "C5h load scheduler: CL12 post-load continuation, no posted input"
+     },
+     {
+      "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "outcome": "ok",
+      "origin": null
+     }
+    ],
+    "response_refusals": [
+     {
+      "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "error": "pending response was refused or did not select one answer",
+      "outcome": "refused"
+     }
+    ],
+    "ai_update_failures": 27,
+    "checkpoints": [
+     "T128-leader-1",
+     "T128-leader-1-answer",
+     "T128-leader-2"
+    ]
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-build-03.json",
+    "bytes": 13498,
+    "sha256": "6096f54b441de17dd192b589ff2c85d88328c51b37c2924334f79903dfa60ebb"
+   },
+   "action_row_t128_m2": {
+    "count": 11,
+    "left_to_right": [
+     {
+      "id": "Button",
+      "texture": "DC45_Corporations.dds",
+      "rect": [
+       1422,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_Demographics.dds",
+      "rect": [
+       1467,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "DiploButton",
+      "texture": "DC45_DiplomacyOverview.dds",
+      "rect": [
+       1512,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_EventsOverview.dds",
+      "rect": [
+       1557,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_InfoAddict.dds",
+      "rect": [
+       1602,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_MilitaryOverview.dds",
+      "rect": [
+       1647,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_NotificationLog.dds",
+      "rect": [
+       1692,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "SquadsIcon.dds",
+      "rect": [
+       1737,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VassalOverview.dds",
+      "rect": [
+       1782,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VictoryProgress.dds",
+      "rect": [
+       1827,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "LeagueButton",
+      "texture": "DC45_WorldCongress.dds",
+      "rect": [
+       1872,
+       29,
+       45,
+       45
+      ]
+     }
+    ],
+    "span": [
+     1422,
+     1917
+    ]
+   },
+   "city_ribbon_t128_m2": [
+    {
+     "name": "Rome",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        84,
+        64,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          84,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 10 ",
+         "rect": [
+          66,
+          84,
+          29,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          95,
+          84,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        106,
+        71,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "6",
+         "rect": [
+          53,
+          106,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "71",
+         "rect": [
+          70,
+          107,
+          17,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Rome",
+         "rect": [
+          93,
+          109,
+          31,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    },
+    {
+     "name": "Antium",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        140,
+        36,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "7",
+         "rect": [
+          53,
+          140,
+          14,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": "",
+         "rect": [
+          53,
+          140,
+          0,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_RES_MARBLE]",
+         "rect": [
+          67,
+          140,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        162,
+        70,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "8",
+         "rect": [
+          53,
+          162,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "6",
+         "rect": [
+          70,
+          163,
+          9,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Antium",
+         "rect": [
+          85,
+          165,
+          38,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    },
+    {
+     "name": "Cumae",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        196,
+        54,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          196,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 5 ",
+         "rect": [
+          66,
+          196,
+          19,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          85,
+          196,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        218,
+        81,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "2",
+         "rect": [
+          53,
+          218,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "19",
+         "rect": [
+          70,
+          219,
+          18,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Cumae",
+         "rect": [
+          94,
+          221,
+          40,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    }
+   ],
+   "top_panel_clock_t128_m2": {
+    "CurrentTime": {
+     "text": "20:09",
+     "rect": [
+      1791,
+      6,
+      40,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentDate": {
+     "text": "800 BC",
+     "rect": [
+      1733,
+      6,
+      48,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentTurn": {
+     "text": "Turn: 128",
+     "rect": [
+      1663,
+      6,
+      60,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "frame": {
+     "sha256": "ed524bb87d221142f3f437055a8035872e7f74e6456afbd53a256ee16dc80544",
+     "utc": "2026-10-17T17:09:52.899028+00:00",
+     "local_offset": "3:00:00",
+     "comparison": "NOT SYNCHRONIZED with A5 (A5 23:54); local wall clock HH:MM at frame time"
+    }
+   },
+   "notifications_m3": {
+    "native_cache": {
+     "items": [],
+     "native_updates": 4,
+     "player": 0,
+     "source": "native_callback_cache"
+    },
+    "client_initial_rebroadcast": "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED",
+    "lua_rebroadcasts": [
+     {
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "line": 1678
+     }
+    ],
+    "listeners": [
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/DiploCorner"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/EspionageOverview"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationRemoved.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/CityView"
+     }
+    ],
+    "add_rows": [],
+    "remove_rows": [],
+    "save_data": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\core\\runs\\build-03-m3\\client\\out\\run/client-save-data.db",
+     "source": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\core\\runs\\build-03-m3\\client\\out\\run/Civ5SavedGameDatabase.db",
+     "source_sha256": "dd33b4046f10d8ec828d4f1346da0d347247a47daba96f5569d9199af96d1da4"
+    }
+   }
+  },
+  "build-04": {
+   "executable": {
+    "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\client.exe",
+    "bytes": 12333568,
+    "sha256": "f64b7532f4ff5125c31d09626b69093144fa0ae1a9e2ad394b53b19d41094135"
+   },
+   "status": "PARTIAL",
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\c3g\\c4b-build-04\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1699459829510,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\c3g\\c4b-build-04\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1699477247676,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\c3g\\c4b-build-04\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1699492699396,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   },
+   "schema": {
+    "schema-default": 0,
+    "schema-default-self": 0,
+    "schema-c5e": 0,
+    "schema-c5e-self": 0,
+    "schema-c4o": 0,
+    "schema-c4o-self": 0,
+    "schema-c7c": 0,
+    "schema-c7c-self": 0,
+    "schema-c4q": 0,
+    "schema-c4q-self": 0,
+    "schema-c4s": 0,
+    "schema-c4s-self": 0,
+    "schema-m4": 0,
+    "schema-m4-self": 0
+   },
+   "m3": {
+    "report": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\m2-build-04-m3\\m3-ui-run.json",
+     "bytes": 1346009,
+     "sha256": "fa1f4944b5264370899e64c2dab3974f4c89e3e3d2372ac8cb66b176f701859a"
+    },
+    "status": "BLOCKED",
+    "reason": "C5b original click did not submit exactly one command",
+    "decisions": 1,
+    "actions": 0,
+    "continuation": {
+     "scheduler": "CL12 post-load continuation contract",
+     "origin": [
+      "C5h load scheduler: CL12 post-load continuation, no posted input"
+     ],
+     "request": [
+      "1 1 128 human_active 0 -1 end_turn -1 -1 -"
+     ],
+     "outcome": [
+      "pending_decision"
+     ],
+     "scheduled_utc": "2026-10-17T17:47:20.142531+00:00",
+     "returned_utc": "2026-10-17T17:47:41.491075+00:00",
+     "posted_input_before_first_decision": 0,
+     "end_turn_text_after": "PLEASE WAIT"
+    },
+    "turn_end_routing": [
+     {
+      "name": "ui.PublishActivePlayerTurnEnd",
+      "ai_progress_index": 2,
+      "utc": "2026-10-17T17:47:22.046154+00:00",
+      "deferred_before": 9,
+      "end_turn_text_before": "NEXT TURN",
+      "end_turn_text_after": "PLEASE WAIT",
+      "listeners": [
+       {
+        "context": "InGame/WorldView/MPTurnPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+        "completed": false,
+        "diagnostic": "Lua argument error: failed store query object"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/CityView",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "timeline": [
+     {
+      "name": "L128-HUD",
+      "utc": "2026-10-17T17:46:56.324978+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "bb4c83934455acde56ae8bdfbe479746a90a7c6fb06903a5f574071b38f17a9d"
+     },
+     {
+      "name": "progress-1",
+      "utc": "2026-10-17T17:47:21.788817+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "e71d77a317577130af0b352ce802c88fea629a27e35da490374cd24b4dd2a2ef",
+      "active_players": [
+       0
+      ]
+     },
+     {
+      "name": "progress-2",
+      "utc": "2026-10-17T17:47:23.035969+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "3e9ca7f091f24fc8bf1d38a02d0a0c276f442814a855ccaa8e635ab5ca72fba1",
+      "active_players": [
+       1
+      ]
+     },
+     {
+      "name": "progress-3",
+      "utc": "2026-10-17T17:47:24.393398+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "f0bbe3300aabb35f378e2710ea0b17e896b3b9600c82636abe7d3ce48cabe10c",
+      "active_players": [
+       2
+      ]
+     },
+     {
+      "name": "progress-4",
+      "utc": "2026-10-17T17:47:25.562491+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "70077c5c28b3ed53c873f8a57381bbb859bad949cde21bed1a5d93f0e8e756fd",
+      "active_players": [
+       3
+      ]
+     },
+     {
+      "name": "progress-5",
+      "utc": "2026-10-17T17:47:26.743539+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "94feead766511dc7e9ebccf22a43217fa2e7af0eeeca406f46a6973285e7243f",
+      "active_players": [
+       4
+      ]
+     },
+     {
+      "name": "progress-6",
+      "utc": "2026-10-17T17:47:27.997500+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "5d13b935c63508ca791558654b229f7008db99148c59b9f5281cf3359f8357a2",
+      "active_players": [
+       5
+      ]
+     },
+     {
+      "name": "progress-7",
+      "utc": "2026-10-17T17:47:29.228050+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "c2eaccec14c83a322e5d58c7c89256f7b5b28ac5bf51dd4ecdab9b057ede9228",
+      "active_players": [
+       6
+      ]
+     },
+     {
+      "name": "progress-8",
+      "utc": "2026-10-17T17:47:30.324980+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "3332bd2edfd161495c7235bfb06f30641e172a9ec1c732a9af8bcc503a40718f",
+      "active_players": [
+       7
+      ]
+     },
+     {
+      "name": "progress-9",
+      "utc": "2026-10-17T17:47:31.534412+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "74c7cd7a912009ff68d716c7291881bcac154cdd84fc56eb1ac0a003bc8b9bda",
+      "active_players": [
+       8
+      ]
+     },
+     {
+      "name": "progress-10",
+      "utc": "2026-10-17T17:47:32.647250+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "0c687e860d612365577bc033dd64bee349677361bf5759263666ee7a954fc414",
+      "active_players": [
+       9
+      ]
+     },
+     {
+      "name": "T128-leader-1",
+      "utc": "2026-10-17T17:47:44.832025+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "8118d6c1a1a928c5e0662e3eb7c6018076a657f1fe501b0d7d3ad9f7798ea9cd",
+      "active_players": null
+     },
+     {
+      "name": "T128-leader-1-answer",
+      "utc": "2026-10-17T17:48:16.933730+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+      "active_players": null
+     },
+     {
+      "name": "progress-11",
+      "utc": "2026-10-17T17:48:39.926337+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+      "active_players": [
+       10
+      ]
+     },
+     {
+      "name": "progress-12",
+      "utc": "2026-10-17T17:48:41.057058+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+      "active_players": [
+       11
+      ]
+     },
+     {
+      "name": "progress-13",
+      "utc": "2026-10-17T17:48:42.080514+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+      "active_players": [
+       12
+      ]
+     },
+     {
+      "name": "progress-14",
+      "utc": "2026-10-17T17:48:43.203237+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+      "active_players": [
+       13
+      ]
+     },
+     {
+      "name": "progress-15",
+      "utc": "2026-10-17T17:48:44.486979+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+      "active_players": [
+       14
+      ]
+     },
+     {
+      "name": "progress-16",
+      "utc": "2026-10-17T17:48:45.715872+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+      "active_players": [
+       15
+      ]
+     },
+     {
+      "name": "T128-leader-2",
+      "utc": "2026-10-17T17:48:56.832250+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "a1449a205f37324c04afd19dfa15745736dd52a6837379c83e8e10680c774e81",
+      "active_players": null
+     }
+    ],
+    "dispatch": [
+     {
+      "result": 1
+     },
+     {
+      "result": 1
+     }
+    ],
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": 1
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "FAIL",
+      "reason": "C5b original click did not submit exactly one command",
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "pending_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": false,
+        "diagnostic": "pending response was refused or did not select one answer"
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       }
+      ],
+      "commands": 0
+     }
+    ],
+    "commands": [
+     {
+      "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+      "outcome": "pending_decision",
+      "origin": "C5h load scheduler: CL12 post-load continuation, no posted input"
+     },
+     {
+      "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "outcome": "ok",
+      "origin": null
+     }
+    ],
+    "response_refusals": [
+     {
+      "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "error": "pending response was refused or did not select one answer",
+      "outcome": "refused"
+     }
+    ],
+    "ai_update_failures": 27,
+    "checkpoints": [
+     "T128-leader-1",
+     "T128-leader-1-answer",
+     "T128-leader-2"
+    ]
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-build-04.json",
+    "bytes": 13500,
+    "sha256": "14034a93159a29cfe0ff99be97a7c09b1852e29d3e76299a4c0ea56b39935632"
+   },
+   "action_row_t128_m2": {
+    "count": 11,
+    "left_to_right": [
+     {
+      "id": "Button",
+      "texture": "DC45_Corporations.dds",
+      "rect": [
+       1422,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_Demographics.dds",
+      "rect": [
+       1467,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "DiploButton",
+      "texture": "DC45_DiplomacyOverview.dds",
+      "rect": [
+       1512,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_EventsOverview.dds",
+      "rect": [
+       1557,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_InfoAddict.dds",
+      "rect": [
+       1602,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_MilitaryOverview.dds",
+      "rect": [
+       1647,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_NotificationLog.dds",
+      "rect": [
+       1692,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "SquadsIcon.dds",
+      "rect": [
+       1737,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VassalOverview.dds",
+      "rect": [
+       1782,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VictoryProgress.dds",
+      "rect": [
+       1827,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "LeagueButton",
+      "texture": "DC45_WorldCongress.dds",
+      "rect": [
+       1872,
+       29,
+       45,
+       45
+      ]
+     }
+    ],
+    "span": [
+     1422,
+     1917
+    ]
+   },
+   "city_ribbon_t128_m2": [
+    {
+     "name": "Rome",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        84,
+        64,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          84,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 10 ",
+         "rect": [
+          66,
+          84,
+          29,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          95,
+          84,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        106,
+        71,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "6",
+         "rect": [
+          53,
+          106,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "71",
+         "rect": [
+          70,
+          107,
+          17,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Rome",
+         "rect": [
+          93,
+          109,
+          31,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    },
+    {
+     "name": "Antium",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        140,
+        36,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "7",
+         "rect": [
+          53,
+          140,
+          14,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": "",
+         "rect": [
+          53,
+          140,
+          0,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_RES_MARBLE]",
+         "rect": [
+          67,
+          140,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        162,
+        70,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "8",
+         "rect": [
+          53,
+          162,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "6",
+         "rect": [
+          70,
+          163,
+          9,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Antium",
+         "rect": [
+          85,
+          165,
+          38,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    },
+    {
+     "name": "Cumae",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        196,
+        54,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          196,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 5 ",
+         "rect": [
+          66,
+          196,
+          19,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          85,
+          196,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        218,
+        81,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "2",
+         "rect": [
+          53,
+          218,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "19",
+         "rect": [
+          70,
+          219,
+          18,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Cumae",
+         "rect": [
+          94,
+          221,
+          40,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    }
+   ],
+   "top_panel_clock_t128_m2": {
+    "CurrentTime": {
+     "text": "20:42",
+     "rect": [
+      1791,
+      6,
+      40,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentDate": {
+     "text": "800 BC",
+     "rect": [
+      1733,
+      6,
+      48,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentTurn": {
+     "text": "Turn: 128",
+     "rect": [
+      1663,
+      6,
+      60,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "frame": {
+     "sha256": "f7ebd46b72c0e55226a0b820999bbbf1d34e9f92cfd04a86503970db4435ff37",
+     "utc": "2026-10-17T17:42:32.184181+00:00",
+     "local_offset": "3:00:00",
+     "comparison": "NOT SYNCHRONIZED with A5 (A5 23:54); local wall clock HH:MM at frame time"
+    }
+   },
+   "notifications_m3": {
+    "native_cache": {
+     "items": [],
+     "native_updates": 4,
+     "player": 0,
+     "source": "native_callback_cache"
+    },
+    "client_initial_rebroadcast": "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED",
+    "lua_rebroadcasts": [
+     {
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "line": 1678
+     }
+    ],
+    "listeners": [
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/DiploCorner"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/EspionageOverview"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationRemoved.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/CityView"
+     }
+    ],
+    "add_rows": [],
+    "remove_rows": [],
+    "save_data": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\core\\runs\\build-04-m3\\client\\out\\run/client-save-data.db",
+     "source": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-04\\client\\out\\core\\runs\\build-04-m3\\client\\out\\run/Civ5SavedGameDatabase.db",
+     "source_sha256": "dd33b4046f10d8ec828d4f1346da0d347247a47daba96f5569d9199af96d1da4"
+    }
+   },
+   "run_storage": "pruned after recording"
+  },
+  "build-05": {
+   "executable": {
+    "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\client.exe",
+    "bytes": 12333568,
+    "sha256": "30ec0708676978dac0cad08cc51793eda36e7a9b9a1221205d862622f262f98c"
+   },
+   "status": "PARTIAL",
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\c3g\\c4b-build-05\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1715366485681,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\c3g\\c4b-build-05\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1715383847054,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\c3g\\c4b-build-05\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 1715399158660,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   },
+   "schema": {
+    "schema-default": 0,
+    "schema-default-self": 0,
+    "schema-c5e": 0,
+    "schema-c5e-self": 0,
+    "schema-c4o": 0,
+    "schema-c4o-self": 0,
+    "schema-c7c": 0,
+    "schema-c7c-self": 0,
+    "schema-c4q": 0,
+    "schema-c4q-self": 0,
+    "schema-c4s": 0,
+    "schema-c4s-self": 0,
+    "schema-m4": 0,
+    "schema-m4-self": 0
+   },
+   "m3": {
+    "report": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\m2-build-05-m3\\m3-ui-run.json",
+     "bytes": 1346007,
+     "sha256": "158d1095206d1b0556963a4c690c42d5b9dd36d6e2049f1e2af98bc7f399c097"
+    },
+    "status": "BLOCKED",
+    "reason": "C5b original click did not submit exactly one command",
+    "decisions": 1,
+    "actions": 0,
+    "continuation": {
+     "scheduler": "CL12 post-load continuation contract",
+     "origin": [
+      "C5h load scheduler: CL12 post-load continuation, no posted input"
+     ],
+     "request": [
+      "1 1 128 human_active 0 -1 end_turn -1 -1 -"
+     ],
+     "outcome": [
+      "pending_decision"
+     ],
+     "scheduled_utc": "2026-10-17T18:14:24.083495+00:00",
+     "returned_utc": "2026-10-17T18:14:45.808130+00:00",
+     "posted_input_before_first_decision": 0,
+     "end_turn_text_after": "PLEASE WAIT"
+    },
+    "turn_end_routing": [
+     {
+      "name": "ui.PublishActivePlayerTurnEnd",
+      "ai_progress_index": 2,
+      "utc": "2026-10-17T18:14:26.052427+00:00",
+      "deferred_before": 9,
+      "end_turn_text_before": "NEXT TURN",
+      "end_turn_text_after": "PLEASE WAIT",
+      "listeners": [
+       {
+        "context": "InGame/WorldView/MPTurnPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/CityView",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "timeline": [
+     {
+      "name": "L128-HUD",
+      "utc": "2026-10-17T18:13:59.083505+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "371c419214a61c99d8681db8db3a065f4bd18c860310713108d205306437e514"
+     },
+     {
+      "name": "progress-1",
+      "utc": "2026-10-17T18:14:25.793356+00:00",
+      "end_turn_text": "NEXT TURN",
+      "sha256": "1f25f818e2fdcd70f409deddf43132523e104b30c4f6963d379a7af6bb3c53c5",
+      "active_players": [
+       0
+      ]
+     },
+     {
+      "name": "progress-2",
+      "utc": "2026-10-17T18:14:27.164217+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "a9e85b1838724aa2d76efcbcd404ab8e1cb64fa687b9e8c87f748dcefed31a97",
+      "active_players": [
+       1
+      ]
+     },
+     {
+      "name": "progress-3",
+      "utc": "2026-10-17T18:14:28.542167+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "454eaf666278111ec06ff27e4a5f0f96a67315ab1c12b7f02627be3ae1dd9334",
+      "active_players": [
+       2
+      ]
+     },
+     {
+      "name": "progress-4",
+      "utc": "2026-10-17T18:14:29.715872+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "efe9fc14da5cf51b882a2b7023cfd6053006f4233ae01eddabea918e650883b4",
+      "active_players": [
+       3
+      ]
+     },
+     {
+      "name": "progress-5",
+      "utc": "2026-10-17T18:14:30.874535+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "32c457c183f176af89fde87c1d49df4b26c3c23be269ea92266b3a9205b9b325",
+      "active_players": [
+       4
+      ]
+     },
+     {
+      "name": "progress-6",
+      "utc": "2026-10-17T18:14:32.103696+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "babe77a9ece48601bc7543f0d17abbb566707eed3499a744612202ede5156c51",
+      "active_players": [
+       5
+      ]
+     },
+     {
+      "name": "progress-7",
+      "utc": "2026-10-17T18:14:33.421348+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "741898cdac753fa675d959c4c9faa2c5e2963647b4453f41d104c888237c40b0",
+      "active_players": [
+       6
+      ]
+     },
+     {
+      "name": "progress-8",
+      "utc": "2026-10-17T18:14:34.671479+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "aeca8d6775357d6488db0995d4dcb2ae5efcb54ad95bd9a3b5f255699e312d7a",
+      "active_players": [
+       7
+      ]
+     },
+     {
+      "name": "progress-9",
+      "utc": "2026-10-17T18:14:35.934226+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "8a5f401ce117f2b746b23686bc11971e64afe48c05ee7b6661915dbb6ac5ed8f",
+      "active_players": [
+       8
+      ]
+     },
+     {
+      "name": "progress-10",
+      "utc": "2026-10-17T18:14:37.032562+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "42a0bf4dbe6223e1778b3bffd51b4cc3ede1c7c860c207f471e6421e0cc1ccf1",
+      "active_players": [
+       9
+      ]
+     },
+     {
+      "name": "T128-leader-1",
+      "utc": "2026-10-17T18:14:49.080558+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "bb784089a3d5ba4f7c496f0b87dbdb5d1a96728e6219a55b506b2e3f4bc524f6",
+      "active_players": null
+     },
+     {
+      "name": "T128-leader-1-answer",
+      "utc": "2026-10-17T18:15:21.960569+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+      "active_players": null
+     },
+     {
+      "name": "progress-11",
+      "utc": "2026-10-17T18:15:45.838786+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+      "active_players": [
+       10
+      ]
+     },
+     {
+      "name": "progress-12",
+      "utc": "2026-10-17T18:15:46.954123+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+      "active_players": [
+       11
+      ]
+     },
+     {
+      "name": "progress-13",
+      "utc": "2026-10-17T18:15:48.013849+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+      "active_players": [
+       12
+      ]
+     },
+     {
+      "name": "progress-14",
+      "utc": "2026-10-17T18:15:49.114366+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+      "active_players": [
+       13
+      ]
+     },
+     {
+      "name": "progress-15",
+      "utc": "2026-10-17T18:15:50.368191+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+      "active_players": [
+       14
+      ]
+     },
+     {
+      "name": "progress-16",
+      "utc": "2026-10-17T18:15:51.601157+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+      "active_players": [
+       15
+      ]
+     },
+     {
+      "name": "T128-leader-2",
+      "utc": "2026-10-17T18:16:02.510850+00:00",
+      "end_turn_text": "PLEASE WAIT",
+      "sha256": "705ad7d394b7b1c2571ae07e1f9513244dfaedcb7c079ddbfe3846a880bd9c2c",
+      "active_players": null
+     }
+    ],
+    "dispatch": [
+     {
+      "result": 1
+     },
+     {
+      "result": 1
+     }
+    ],
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": 1
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "FAIL",
+      "reason": "C5b original click did not submit exactly one command",
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "pending_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": false,
+        "diagnostic": "pending response was refused or did not select one answer"
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": false,
+        "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1526: a staged ClearItems refuses reads of the uncleared scratch deal"
+       }
+      ],
+      "commands": 0
+     }
+    ],
+    "commands": [
+     {
+      "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+      "outcome": "pending_decision",
+      "origin": "C5h load scheduler: CL12 post-load continuation, no posted input"
+     },
+     {
+      "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+      "outcome": "ok",
+      "origin": null
+     }
+    ],
+    "response_refusals": [
+     {
+      "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+      "error": "pending response was refused or did not select one answer",
+      "outcome": "refused"
+     }
+    ],
+    "ai_update_failures": 27,
+    "checkpoints": [
+     "T128-leader-1",
+     "T128-leader-1-answer",
+     "T128-leader-2"
+    ]
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-build-05.json",
+    "bytes": 13503,
+    "sha256": "6758794b8e00d65bbd4434d6e843cfef8ff517c7ff1cecf7d0c4c06b5ca36094"
+   },
+   "action_row_t128_m2": {
+    "count": 11,
+    "left_to_right": [
+     {
+      "id": "Button",
+      "texture": "DC45_Corporations.dds",
+      "rect": [
+       1422,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_Demographics.dds",
+      "rect": [
+       1467,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "DiploButton",
+      "texture": "DC45_DiplomacyOverview.dds",
+      "rect": [
+       1512,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_EventsOverview.dds",
+      "rect": [
+       1557,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_InfoAddict.dds",
+      "rect": [
+       1602,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_MilitaryOverview.dds",
+      "rect": [
+       1647,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_NotificationLog.dds",
+      "rect": [
+       1692,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "SquadsIcon.dds",
+      "rect": [
+       1737,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VassalOverview.dds",
+      "rect": [
+       1782,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "Button",
+      "texture": "DC45_VictoryProgress.dds",
+      "rect": [
+       1827,
+       29,
+       45,
+       45
+      ]
+     },
+     {
+      "id": "LeagueButton",
+      "texture": "DC45_WorldCongress.dds",
+      "rect": [
+       1872,
+       29,
+       45,
+       45
+      ]
+     }
+    ],
+    "span": [
+     1422,
+     1917
+    ]
+   },
+   "city_ribbon_t128_m2": [
+    {
+     "name": "Rome",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        84,
+        64,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          84,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 10 ",
+         "rect": [
+          66,
+          84,
+          29,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          95,
+          84,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        106,
+        71,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "6",
+         "rect": [
+          53,
+          106,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "71",
+         "rect": [
+          70,
+          107,
+          17,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Rome",
+         "rect": [
+          93,
+          109,
+          31,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    },
+    {
+     "name": "Antium",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        140,
+        36,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "7",
+         "rect": [
+          53,
+          140,
+          14,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": "",
+         "rect": [
+          53,
+          140,
+          0,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_RES_MARBLE]",
+         "rect": [
+          67,
+          140,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        162,
+        70,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "8",
+         "rect": [
+          53,
+          162,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "6",
+         "rect": [
+          70,
+          163,
+          9,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Antium",
+         "rect": [
+          85,
+          165,
+          38,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    },
+    {
+     "name": "Cumae",
+     "stacks": [
+      {
+       "rect": [
+        53,
+        196,
+        54,
+        17
+       ],
+       "labels": [
+        {
+         "id": "Population",
+         "text": "6",
+         "rect": [
+          53,
+          196,
+          13,
+          17
+         ]
+        },
+        {
+         "id": "CityGrowth",
+         "text": " 5 ",
+         "rect": [
+          66,
+          196,
+          19,
+          12
+         ]
+        },
+        {
+         "id": "CityQuests",
+         "text": "[ICON_HAPPINESS_1]",
+         "rect": [
+          85,
+          196,
+          22,
+          13
+         ]
+        }
+       ]
+      },
+      {
+       "rect": [
+        53,
+        218,
+        81,
+        13
+       ],
+       "labels": [
+        {
+         "id": "BuildGrowth",
+         "text": "2",
+         "rect": [
+          53,
+          218,
+          11,
+          13
+         ]
+        },
+        {
+         "id": "BorderGrowth",
+         "text": "19",
+         "rect": [
+          70,
+          219,
+          18,
+          12
+         ]
+        },
+        {
+         "id": "Name",
+         "text": "Cumae",
+         "rect": [
+          94,
+          221,
+          40,
+          10
+         ]
+        }
+       ]
+      }
+     ],
+     "row_center_separation": 20.0,
+     "label_row_gap": 5
+    }
+   ],
+   "top_panel_clock_t128_m2": {
+    "CurrentTime": {
+     "text": "21:09",
+     "rect": [
+      1791,
+      6,
+      40,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentDate": {
+     "text": "800 BC",
+     "rect": [
+      1733,
+      6,
+      48,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "CurrentTurn": {
+     "text": "Turn: 128",
+     "rect": [
+      1663,
+      6,
+      60,
+      12
+     ],
+     "font": "TwCenMT16"
+    },
+    "frame": {
+     "sha256": "6342b80a5223b55cb8e40a858861b49d410c7277a7f0848be90d0e3173bafc37",
+     "utc": "2026-10-17T18:09:18.385650+00:00",
+     "local_offset": "3:00:00",
+     "comparison": "NOT SYNCHRONIZED with A5 (A5 23:54); local wall clock HH:MM at frame time"
+    }
+   },
+   "notifications_m3": {
+    "native_cache": {
+     "items": [],
+     "native_updates": 4,
+     "player": 0,
+     "source": "native_callback_cache"
+    },
+    "client_initial_rebroadcast": "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED",
+    "lua_rebroadcasts": [
+     {
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "line": 1678
+     }
+    ],
+    "listeners": [
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/DiploCorner"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/EspionageOverview"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationRemoved.Add",
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel"
+     },
+     {
+      "api": "Events.NotificationAdded.Add",
+      "context": "InGame/CityView"
+     }
+    ],
+    "add_rows": [],
+    "remove_rows": [],
+    "save_data": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\core\\runs\\build-05-m3\\client\\out\\run/client-save-data.db",
+     "source": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\core\\runs\\build-05-m3\\client\\out\\run/Civ5SavedGameDatabase.db",
+     "source_sha256": "dd33b4046f10d8ec828d4f1346da0d347247a47daba96f5569d9199af96d1da4"
+    }
+   }
+  }
+ },
+ "c7d": {
+  "build-03": {
+   "accept": {
+    "exit": 1,
+    "seconds": 320,
+    "ui_result": {
+     "status": "FAIL",
+     "generations": [
+      {
+       "generation": 0,
+       "status": "FAIL",
+       "failure": "original visible control unavailable: savemenu.xml/NameBox count=0",
+       "closed": true
+      }
+     ],
+     "final_status": "FAIL",
+     "error": "original visible control unavailable: savemenu.xml/NameBox count=0"
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5i-20261017\\out\\c5i-m4-run-build-03-accept.json",
+     "bytes": 2618,
+     "sha256": "2bf9e5269b5fc532eaa08cbab603ec6491775f7f5b904d7197b499ad5406ab75"
+    }
+   },
+   "fresh": {
+    "exit": 1,
+    "seconds": 2,
+    "ui_result": {
+     "status": "FAIL",
+     "error": "[Errno 2] No such file or directory: 'E:\\\\civ5-c5i-20261017\\\\runs\\\\core\\\\runs\\\\m4-build-03-fresh\\\\client\\\\out\\\\c7d-generations.json'"
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5i-20261017\\out\\c5i-m4-run-build-03-fresh.json",
+     "bytes": 2441,
+     "sha256": "3eff2ece4eb72addb8e8514e96772c7c3a43571504e61eff1a5e0711cded730d"
+    }
+   }
+  },
+  "build-05": {
+   "accept": {
+    "exit": 1,
+    "seconds": 555,
+    "ui_result": {
+     "status": "FAIL",
+     "generations": [
+      {
+       "generation": 0,
+       "status": "FAIL",
+       "failure": "original visible control unavailable: toppanel.xml/MenuButton count=0",
+       "closed": true
+      }
+     ],
+     "final_status": "FAIL",
+     "error": "original visible control unavailable: toppanel.xml/MenuButton count=0"
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5i-20261017\\out\\c5i-m4-run-build-05-accept.json",
+     "bytes": 2624,
+     "sha256": "e604e3624efef7ca39d1edde0a7ff38259e6358c0c6a3f8f9485d9567d72b65d"
+    }
+   },
+   "fresh": {
+    "exit": 2,
+    "seconds": 316,
+    "ui_result": {
+     "status": "PASS",
+     "generations": [
+      {
+       "generation": 0,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      }
+     ],
+     "final_status": "PASS",
+     "error": null
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5i-20261017\\out\\c5i-m4-run-build-05-fresh.json",
+     "bytes": 2475,
+     "sha256": "866942c55285d51ce030d79580f37713fc6d5c459ca9c68f6af29467ddb3f336"
+    }
+   }
+  }
+ },
+ "frames": {
+  "build-03": [
+   {
+    "phase": "T128-HUD",
+    "source_sha256": "29a3626c18ea5749c631c3867deb1f6f31a3b8b0b9beca67039b8c928dd2f851",
+    "preview": "m2-build-03-m3-T128-HUD-1917x1060.png",
+    "preview_sha256": "3ee18d27a25536b7aefe1f07442e5e5e69c40b5966441475d6975baa3a4421c3"
+   },
+   {
+    "phase": "T128-leader-1",
+    "source_sha256": "8118d6c1a1a928c5e0662e3eb7c6018076a657f1fe501b0d7d3ad9f7798ea9cd",
+    "preview": "m2-build-03-m3-T128-leader-1-1917x1060.png",
+    "preview_sha256": "57b4ee9571643bee2d7fef0659695ee82d785b03d03b2789e66e10c3b6cf8711"
+   },
+   {
+    "phase": "T128-leader-1-answer",
+    "source_sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+    "preview": "m2-build-03-m3-T128-leader-1-answer-1917x1060.png",
+    "preview_sha256": "9125a979d8a5a741b110d351e78a345765d2627041bb0dd6b2ee74a54d274aed"
+   },
+   {
+    "phase": "T128-leader-2",
+    "source_sha256": "a1449a205f37324c04afd19dfa15745736dd52a6837379c83e8e10680c774e81",
+    "preview": "m2-build-03-m3-T128-leader-2-1917x1060.png",
+    "preview_sha256": "d232202953de59af754d3c7112b0c4642c3b6f48b53e512bacdfd3355185f3d5"
+   },
+   {
+    "phase": "progress-1",
+    "source_sha256": "f733abd8d531f3dba229c29d8201865fd4116dd0344afefa709cf1df67ad2250",
+    "preview": "m2-build-03-m3-progress-1-1917x1060.png",
+    "preview_sha256": "1d285b43fb307118e35058f528a47185faad311dabf4ce4ed50a6531cf1f0ad9"
+   },
+   {
+    "phase": "progress-10",
+    "source_sha256": "ebc0e99de63d6200f2bd69a3d1bb1f1dc20967710c217482b822601d014ab508",
+    "preview": "m2-build-03-m3-progress-10-1917x1060.png",
+    "preview_sha256": "e696d2899b5b771c1589beb303ca0e85b52e9abcb1cbdf6b2a92a9ef68d083e2"
+   },
+   {
+    "phase": "progress-11",
+    "source_sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+    "preview": "m2-build-03-m3-progress-11-1917x1060.png",
+    "preview_sha256": "9125a979d8a5a741b110d351e78a345765d2627041bb0dd6b2ee74a54d274aed"
+   },
+   {
+    "phase": "progress-12",
+    "source_sha256": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+    "preview": "m2-build-03-m3-progress-12-1917x1060.png",
+    "preview_sha256": "696c756ac992eeb16f659d6857cd0eb420c2619a660b8f266bed8ae81dd65cc9"
+   },
+   {
+    "phase": "progress-13",
+    "source_sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+    "preview": "m2-build-03-m3-progress-13-1917x1060.png",
+    "preview_sha256": "67f73414e6fb7faef0b19f67f34eaf0b0c4aa76e06c553fc35615d905e3994aa"
+   },
+   {
+    "phase": "progress-14",
+    "source_sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+    "preview": "m2-build-03-m3-progress-14-1917x1060.png",
+    "preview_sha256": "67f73414e6fb7faef0b19f67f34eaf0b0c4aa76e06c553fc35615d905e3994aa"
+   },
+   {
+    "phase": "progress-15",
+    "source_sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+    "preview": "m2-build-03-m3-progress-15-1917x1060.png",
+    "preview_sha256": "af0d77393b00d4a193865c8941017326b198b619788a1976cf5a688ac1835242"
+   },
+   {
+    "phase": "progress-16",
+    "source_sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+    "preview": "m2-build-03-m3-progress-16-1917x1060.png",
+    "preview_sha256": "af0d77393b00d4a193865c8941017326b198b619788a1976cf5a688ac1835242"
+   },
+   {
+    "phase": "progress-2",
+    "source_sha256": "e91aba70eee2e6d42bd1abae36a23a0e82f203d9eaf9cc628419ab1a286b7532",
+    "preview": "m2-build-03-m3-progress-2-1917x1060.png",
+    "preview_sha256": "aad8a9fd9f562291f733bb06de4658d3d4846b66da7ec316f06079da57f11b60"
+   },
+   {
+    "phase": "progress-3",
+    "source_sha256": "a01cbb11c5da7431f30a7b883ecefed5c5a91d2e9fd75653df03c0547c9acafe",
+    "preview": "m2-build-03-m3-progress-3-1917x1060.png",
+    "preview_sha256": "37bf6e955bc5b62ed1c0c26a7ab534900a6d82c0f9baca31034d32ec30f28839"
+   },
+   {
+    "phase": "progress-4",
+    "source_sha256": "2233f912e37655e8f8f748be5ca9910739f63e12c50893b1bcef0445baf0ae57",
+    "preview": "m2-build-03-m3-progress-4-1917x1060.png",
+    "preview_sha256": "51f605eae40b1499c440097c4a0a3fb00db1fa7f5aeadb7e3f6143e8fc10a2d4"
+   },
+   {
+    "phase": "progress-5",
+    "source_sha256": "8b9cb6acafba366f2b683fa9a00502920a7fc3154d380d0e4b611d8f1552d955",
+    "preview": "m2-build-03-m3-progress-5-1917x1060.png",
+    "preview_sha256": "843f3670560c99dd71c64331815fe1010cfe22bb85bb7ff36ecf564cfece2e85"
+   },
+   {
+    "phase": "progress-6",
+    "source_sha256": "936ca45992b0c871a38a3b254a0f932c946aecf1c695cb825cedc19a58bf5242",
+    "preview": "m2-build-03-m3-progress-6-1917x1060.png",
+    "preview_sha256": "9816881e69eeba5500483b3ea5e18859c52dcca4e0de1d47f36705a844a1f74c"
+   },
+   {
+    "phase": "progress-7",
+    "source_sha256": "3b6fcece45dcf8b1288668ec1652c906a0e1da9b1c544d58640758f7519992e8",
+    "preview": "m2-build-03-m3-progress-7-1917x1060.png",
+    "preview_sha256": "44fc9f964b444b219bc08491d1a66e95dfede26b5287f54568a5ca41897afeb6"
+   },
+   {
+    "phase": "progress-8",
+    "source_sha256": "d9f9a6e7dbfd4a3cfd15bf8c5fa151c157f29326963d5b90098e77abc360276d",
+    "preview": "m2-build-03-m3-progress-8-1917x1060.png",
+    "preview_sha256": "b3017c244ce56375441e5fbe183626655f6d0795d7bb3f70d57dc896ca750cb9"
+   },
+   {
+    "phase": "progress-9",
+    "source_sha256": "d880cc01966e994880f7b65d746852fc114130e3fca5d1b143d584f7a39fbe47",
+    "preview": "m2-build-03-m3-progress-9-1917x1060.png",
+    "preview_sha256": "776c49e5d62e98b1c731a3df628ecab016dda3cf15fba3922c5532568cb68936"
+   }
+  ],
+  "build-05": [
+   {
+    "phase": "T128-HUD",
+    "source_sha256": "371c419214a61c99d8681db8db3a065f4bd18c860310713108d205306437e514",
+    "preview": "m2-build-05-m3-T128-HUD-1917x1060.png",
+    "preview_sha256": "dab9c67bac4a541a1c8a63bb34c2d56055be0df28209c1f1d1cc34b90f8ef3a9"
+   },
+   {
+    "phase": "T128-leader-1",
+    "source_sha256": "bb784089a3d5ba4f7c496f0b87dbdb5d1a96728e6219a55b506b2e3f4bc524f6",
+    "preview": "m2-build-05-m3-T128-leader-1-1917x1060.png",
+    "preview_sha256": "07949da284b9e9a3ac387b77aec65ce02b93a117e62e167b732fc5cd54d9af2b"
+   },
+   {
+    "phase": "T128-leader-1-answer",
+    "source_sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+    "preview": "m2-build-05-m3-T128-leader-1-answer-1917x1060.png",
+    "preview_sha256": "9125a979d8a5a741b110d351e78a345765d2627041bb0dd6b2ee74a54d274aed"
+   },
+   {
+    "phase": "T128-leader-2",
+    "source_sha256": "705ad7d394b7b1c2571ae07e1f9513244dfaedcb7c079ddbfe3846a880bd9c2c",
+    "preview": "m2-build-05-m3-T128-leader-2-1917x1060.png",
+    "preview_sha256": "98ee3c0c09a6fce36bb7f4e719261714175be3eab5dd7c824efa001170df0072"
+   },
+   {
+    "phase": "progress-1",
+    "source_sha256": "1f25f818e2fdcd70f409deddf43132523e104b30c4f6963d379a7af6bb3c53c5",
+    "preview": "m2-build-05-m3-progress-1-1917x1060.png",
+    "preview_sha256": "857df1b2dd1a43d9c33800d3db4694333caffdf6ffe746bd7698e53760ba4502"
+   },
+   {
+    "phase": "progress-10",
+    "source_sha256": "42a0bf4dbe6223e1778b3bffd51b4cc3ede1c7c860c207f471e6421e0cc1ccf1",
+    "preview": "m2-build-05-m3-progress-10-1917x1060.png",
+    "preview_sha256": "424698ef7257f426d8ddf74b7ee49fedea05185c730c61801475654c502b0ceb"
+   },
+   {
+    "phase": "progress-11",
+    "source_sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+    "preview": "m2-build-05-m3-progress-11-1917x1060.png",
+    "preview_sha256": "9125a979d8a5a741b110d351e78a345765d2627041bb0dd6b2ee74a54d274aed"
+   },
+   {
+    "phase": "progress-12",
+    "source_sha256": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+    "preview": "m2-build-05-m3-progress-12-1917x1060.png",
+    "preview_sha256": "696c756ac992eeb16f659d6857cd0eb420c2619a660b8f266bed8ae81dd65cc9"
+   },
+   {
+    "phase": "progress-13",
+    "source_sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+    "preview": "m2-build-05-m3-progress-13-1917x1060.png",
+    "preview_sha256": "67f73414e6fb7faef0b19f67f34eaf0b0c4aa76e06c553fc35615d905e3994aa"
+   },
+   {
+    "phase": "progress-14",
+    "source_sha256": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+    "preview": "m2-build-05-m3-progress-14-1917x1060.png",
+    "preview_sha256": "67f73414e6fb7faef0b19f67f34eaf0b0c4aa76e06c553fc35615d905e3994aa"
+   },
+   {
+    "phase": "progress-15",
+    "source_sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+    "preview": "m2-build-05-m3-progress-15-1917x1060.png",
+    "preview_sha256": "af0d77393b00d4a193865c8941017326b198b619788a1976cf5a688ac1835242"
+   },
+   {
+    "phase": "progress-16",
+    "source_sha256": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+    "preview": "m2-build-05-m3-progress-16-1917x1060.png",
+    "preview_sha256": "af0d77393b00d4a193865c8941017326b198b619788a1976cf5a688ac1835242"
+   },
+   {
+    "phase": "progress-2",
+    "source_sha256": "a9e85b1838724aa2d76efcbcd404ab8e1cb64fa687b9e8c87f748dcefed31a97",
+    "preview": "m2-build-05-m3-progress-2-1917x1060.png",
+    "preview_sha256": "1919a5597e7760200411eae8a4f8402d69a0837761233be6c9ae0abd2c7a9c52"
+   },
+   {
+    "phase": "progress-3",
+    "source_sha256": "454eaf666278111ec06ff27e4a5f0f96a67315ab1c12b7f02627be3ae1dd9334",
+    "preview": "m2-build-05-m3-progress-3-1917x1060.png",
+    "preview_sha256": "ac22270b5e7182861924af15ea44cc039bd95d4d357416ffcb54c393178f5316"
+   },
+   {
+    "phase": "progress-4",
+    "source_sha256": "efe9fc14da5cf51b882a2b7023cfd6053006f4233ae01eddabea918e650883b4",
+    "preview": "m2-build-05-m3-progress-4-1917x1060.png",
+    "preview_sha256": "c36fa7fde02dfe3c9a9c90ba3a2be0ae83e8a74efbc86be5aa72b580444b70e6"
+   },
+   {
+    "phase": "progress-5",
+    "source_sha256": "32c457c183f176af89fde87c1d49df4b26c3c23be269ea92266b3a9205b9b325",
+    "preview": "m2-build-05-m3-progress-5-1917x1060.png",
+    "preview_sha256": "96c0dd3cfd71adbeb93e9eb7a8be1b0cc186b01e7284cd9b5c1ab2a83d8fee73"
+   },
+   {
+    "phase": "progress-6",
+    "source_sha256": "babe77a9ece48601bc7543f0d17abbb566707eed3499a744612202ede5156c51",
+    "preview": "m2-build-05-m3-progress-6-1917x1060.png",
+    "preview_sha256": "3229c3121d49daa17a92103548cd064ead4e39230a3cd7f9c18fcbaaecfe9ce4"
+   },
+   {
+    "phase": "progress-7",
+    "source_sha256": "741898cdac753fa675d959c4c9faa2c5e2963647b4453f41d104c888237c40b0",
+    "preview": "m2-build-05-m3-progress-7-1917x1060.png",
+    "preview_sha256": "7ea67303103e0b9c6c90ca6159c046888bd1c4bb789c938a5ee258ca0b36c1e0"
+   },
+   {
+    "phase": "progress-8",
+    "source_sha256": "aeca8d6775357d6488db0995d4dcb2ae5efcb54ad95bd9a3b5f255699e312d7a",
+    "preview": "m2-build-05-m3-progress-8-1917x1060.png",
+    "preview_sha256": "9ab1ac94a71eca3b8962ef035121d03668d471a446a0added356d9b31f46d1d8"
+   },
+   {
+    "phase": "progress-9",
+    "source_sha256": "8a5f401ce117f2b746b23686bc11971e64afe48c05ee7b6661915dbb6ac5ed8f",
+    "preview": "m2-build-05-m3-progress-9-1917x1060.png",
+    "preview_sha256": "17fb9bd6be3d3eb4f17f90fb63a489f4d44c777ae5bbeccf94c769a550b32e31"
+   }
+  ]
+ },
+ "repeat": {
+  "c5i-repeat-03": {
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-repeat-03.json",
+    "bytes": 1357,
+    "sha256": "b257c34faf8da0fd4a94266263809294547ba61043591f1b703755ad97ee905a"
+   },
+   "checked": "build-03",
+   "prefix": {
+    "left": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\m2-build-03-m3\\m3-ui-run.json",
+     "bytes": 1346004,
+     "sha256": "25f0d598d6ff5903cf3dbac4ced0cc6a29db242b5a83841c335d25d9c01c43b2"
+    },
+    "right": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-03\\client\\out\\m2-repeat-03\\m3-ui-run.json",
+     "bytes": 1346001,
+     "sha256": "6fc3045629ca1f3a9457cefae08c669255e595280c751251aada6b0a4e0a518b"
+    },
+    "fields": {
+     "pending_legal": true,
+     "pending_ui": true,
+     "pending_observation": true,
+     "france_frame": true,
+     "dispatch": true,
+     "answer_request": true,
+     "answer_callbacks": true,
+     "status": true
+    },
+    "equal": true,
+    "scope": "Prefix to the Back boundary only; R129/H130 full-script comparison NOT RUN (script incomplete)."
+   },
+   "refuse_prefix": {
+    "fields": {
+     "venice_legal": true,
+     "venice_ui": true,
+     "venice_observation": true,
+     "venice_frame": true,
+     "answer_frame": true,
+     "commands": true,
+     "refuse_request": true,
+     "refuse_callbacks": true
+    },
+    "equal": true,
+    "scope": "Prefix to the engine-refused Refuse boundary (TradeLogic.lua:517 pending_response)."
+   }
+  },
+  "c5i-repeat-04": {
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-repeat-04.json",
+    "bytes": 1356,
+    "sha256": "2933adbdc9bde3ae9adb0e49d9936e4f145cbf4acfc12a6227df466e0f65c43d"
+   },
+   "checked": "build-04",
+   "prefix": "NOT RUN",
+   "refuse_prefix": "NOT RUN",
+   "run_storage": "pruned after recording"
+  },
+  "c5i-repeat-05": {
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-repeat-05.json",
+    "bytes": 1356,
+    "sha256": "d1fe500411431fe07e51e380f79db99c6a550d39940789dd54984494ce207abe"
+   },
+   "checked": "build-05",
+   "prefix": {
+    "left": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\m2-build-05-m3\\m3-ui-run.json",
+     "bytes": 1346007,
+     "sha256": "158d1095206d1b0556963a4c690c42d5b9dd36d6e2049f1e2af98bc7f399c097"
+    },
+    "right": {
+     "path": "E:\\civ5-c5i-20261017\\runs\\core\\runs\\checks-build-05\\client\\out\\m2-repeat-05\\m3-ui-run.json",
+     "bytes": 1346009,
+     "sha256": "bf122d7b579fdede27b63a55af1c0d45c79cb6f373ab96e4bdc4d30a073dc540"
+    },
+    "fields": {
+     "pending_legal": true,
+     "pending_ui": true,
+     "pending_observation": true,
+     "france_frame": true,
+     "dispatch": true,
+     "answer_request": true,
+     "answer_callbacks": true,
+     "status": true
+    },
+    "equal": true,
+    "scope": "Prefix to the Back boundary only; R129/H130 full-script comparison NOT RUN (script incomplete)."
+   },
+   "refuse_prefix": {
+    "fields": {
+     "venice_legal": true,
+     "venice_ui": true,
+     "venice_observation": true,
+     "venice_frame": true,
+     "answer_frame": true,
+     "commands": true,
+     "refuse_request": true,
+     "refuse_callbacks": true
+    },
+    "equal": true,
+    "scope": "Prefix to the engine-refused Refuse boundary (TradeLogic.lua:517 pending_response)."
+   }
+  }
+ },
+ "gates": {
+  "memory": {
+   "records": 252,
+   "waits": 0,
+   "wait_seconds": 0,
+   "minimum": 3975.046875,
+   "minimum_c_gb": null
+  },
+  "disk": {
+   "records": 616,
+   "waits": 0,
+   "wait_seconds": 0,
+   "minimum": 392.861946105957,
+   "minimum_c_gb": 107.446407318115
+  },
+  "native_process_waits": 0
+ },
+ "storage_bytes": 14103469238
+}

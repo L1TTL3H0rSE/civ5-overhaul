@@ -86,7 +86,8 @@ def main():
                       if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))},
         preparation=identity(OUT / 'c5h-preparation-cl13.json'), builds={}, c7d={}, frames={})
     target = REPO / 'stand/evidence/c5i-m3.json'
-    previous = read(target)['builds'] if target.exists() else {}
+    old = read(target) if target.exists() else {}
+    previous = old.get('builds', {})
     for receipt_path in sorted(OUT.glob('c5i-build-[0-9][0-9].json')):
         step = receipt_path.stem[4:]
         receipt = read(receipt_path)
@@ -131,6 +132,9 @@ def main():
         step = read(Path(r['parent_gates']['path']))['step']
         left = RUNS / ('checks-' + step) / 'client/out' / ('m2-' + step + '-m3') / 'm3-ui-run.json'
         right = Path(r['m3']['report']['path']) if 'm3' in r else None
+        if not left.exists() and path.stem in old.get('repeat', {}):  # pruned run storage: keep the recorded row
+            evidence['repeat'][path.stem] = dict(old['repeat'][path.stem], run_storage='pruned after recording')
+            continue
         evidence['repeat'][path.stem] = dict(receipt=identity(path), checked=step,
             prefix=prefix(left, right) if right and right.exists() else 'NOT RUN',
             refuse_prefix=refuse_prefix(left, right) if right and right.exists() else 'NOT RUN')
