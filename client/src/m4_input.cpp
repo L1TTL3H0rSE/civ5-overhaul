@@ -203,6 +203,13 @@ class M4Input {
     }
     void enterName(const std::string &name) { click("savemenu.xml","NameBox");type(name);key(VK_RETURN); }
     void openMenu() { click("toppanel.xml","MenuButton"); }
+    // C5i: with Squads' save-data hooks complete, SquadNames.lua:120 replaces the QuickSave callback with a bare
+    // UI.QuickSave(), so the original GameMenu stays up; continue from it instead of reopening an obscured menu.
+    void menuAfterQuickSave() {
+        for(auto it=lua.contexts.begin();it!=lua.contexts.end();++it)
+            if(it->first->visible() && basename(it->first->source)=="gamemenu.xml") { report["quick_menu_left_open"]=true;return; }
+        report["quick_menu_left_open"]=false;openMenu();
+    }
     void openSave() { click("gamemenu.xml","SaveGameButton"); }
     void load(const std::string &name) {
         click("gamemenu.xml","LoadGameButton");
@@ -267,7 +274,7 @@ class M4Input {
         report["quick"]=lua.providerState["m4_last_save"];
         require(report["quick"]["kind"].str()=="quick","original QuickSave did not publish a quick checkpoint");
         checkpoint("after-quicksave");frame("quicksave");
-        openMenu();load(name);
+        menuAfterQuickSave();load(name);
     }
     void frame(const std::string &name,bool capture=true) {
         ui.layout(ui.root);render.begin();scene.draw(render);ui.draw(render,ui.root);
@@ -366,7 +373,7 @@ class M4Input {
                     J quick=lua.providerState["m4_last_save"];report["quick"]=quick;
                     require(quick["kind"].str()=="quick","original QuickSave did not publish after reload");
                     checkpoint("after-quicksave");frame("quicksave");
-                    openMenu();load(quick["name"].str());
+                    menuAfterQuickSave();load(quick["name"].str());
                 }
                 report["status"]="PASS";record();return;
             }

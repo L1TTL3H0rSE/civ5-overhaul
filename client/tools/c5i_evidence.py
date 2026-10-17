@@ -85,9 +85,14 @@ def main():
         bundle_files={Path(r['copy']['path']).name: r['copy']['sha256'] for r in prep['copies']
                       if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))},
         preparation=identity(OUT / 'c5h-preparation-cl13.json'), builds={}, c7d={}, frames={})
+    target = REPO / 'stand/evidence/c5i-m3.json'
+    previous = read(target)['builds'] if target.exists() else {}
     for receipt_path in sorted(OUT.glob('c5i-build-[0-9][0-9].json')):
         step = receipt_path.stem[4:]
         receipt = read(receipt_path)
+        if not (RUNS / ('checks-' + step)).exists():  # pruned run storage: keep the recorded row
+            evidence['builds'][step] = dict(previous[step], run_storage='pruned after recording')
+            continue
         if 'm3' not in receipt:
             evidence['builds'][step] = dict(status=receipt['status'], error=receipt.get('error'), receipt=identity(receipt_path))
             continue
