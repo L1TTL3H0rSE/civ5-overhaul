@@ -1,0 +1,3187 @@
+{
+  "task": "CL13",
+  "status": "PARTIAL",
+  "generated_utc": "2026-10-17T15:05:13Z",
+  "branch": "codex/CL13",
+  "launch_head": "7d5a173",
+  "head": "7173b6bf9ac2dd286f0bbe76c7c91fcbaf45f9d5",
+  "native": {
+    "run": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\run.json",
+      "bytes": 3996052,
+      "sha256": "9f32d26eff6d1b314f248d3664bcd2ced4948073f5f2ab9bb213dfe3cbf1e8ec"
+    },
+    "status": "PASS",
+    "binaries": [
+      {
+        "path": "E:\\civ5-cl13-20261017\\host-out\\cl13\\civ5core64.dll",
+        "bytes": 1880064,
+        "sha256": "e80edbea8dfb53a6c646733d99a9ed3bbd62be84afb74aa4038637009de89a53"
+      },
+      {
+        "path": "E:\\civ5-cl13-20261017\\host-out\\cl13\\CvGameCore_Expansion2.dll",
+        "bytes": 17452544,
+        "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+      },
+      {
+        "path": "E:\\civ5-cl13-20261017\\host-out\\cl13\\civ5host64.exe",
+        "bytes": 1420800,
+        "sha256": "2ccc457560f093168d168770b19eddf523728a8e8771dff7b411a23704677ad9"
+      },
+      {
+        "path": "E:\\civ5-cl13-20261017\\host-out\\cl13\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+      }
+    ],
+    "input": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "operations": {
+      "response_reads": [
+        "UI.HasMadeProposal",
+        "UI.IsAIRequestingConcessions"
+      ],
+      "after_staged_clear": "Player.DoTradeScreenClosed and non-Deal reads/callback_reads",
+      "callback_reads": [
+        "Player.GetOpinionTable",
+        "Player.GetEspionageSpies",
+        "UI.HasMadeProposal",
+        "UI.IsAIRequestingConcessions",
+        "Game.GetResourceUsageType",
+        "Game.GetTutorialLevel",
+        "Game.IsStaticTutorialActive",
+        "Game.IsPaused",
+        "Map.PlotDistance",
+        "Team.GetNumMembers",
+        "Team.GetScore",
+        "Team.IsDefensivePact",
+        "Team.IsHasResearchAgreement",
+        "Team.IsHuman",
+        "Player.GetCapitalCity",
+        "Player.GetExcessHappiness",
+        "Player.GetMajorCivApproach",
+        "Player.GetMinorCivFriendshipWithMajor",
+        "Player.GetQuestData1",
+        "Player.IsAllies",
+        "Player.IsFriends",
+        "Player.IsGlobalQuest",
+        "Player.IsMarried",
+        "Player.IsMinorCivDisplayedQuestForPlayer",
+        "Player.IsPersonalQuest",
+        "Player.IsProtectingMinor",
+        "Player.IsProxyWarActiveForMajor",
+        "Player.IsQuestInfluenceDisabled",
+        "Player.IsThreateningBarbariansEventActiveForPlayer"
+      ],
+      "callback_effects": [
+        {
+          "operation": "Deal.ClearItems",
+          "state": 12,
+          "receiver": "UI scratch"
+        },
+        {
+          "operation": "Deal.SetFromPlayer",
+          "state": 4,
+          "receiver": "UI scratch",
+          "argument": "recipient"
+        },
+        {
+          "operation": "Deal.SetToPlayer",
+          "state": 4,
+          "receiver": "UI scratch",
+          "argument": "speaker"
+        }
+      ]
+    },
+    "decisions": [
+      {
+        "speaker": 9,
+        "state": 12,
+        "pending_id": 1,
+        "window_reads": [
+          {
+            "operation": "clear",
+            "value_sha256": "a19fbbf05b129bc4bb423d1a9e5d0b0b37d5808e14954865d6721ecedf0c8482",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_clear_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_clear_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "spies",
+            "value_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_spies_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_spies_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "civlist",
+            "value_sha256": "fbcfea014d3f998c17f22ba2ffce5d55978b00af4531fb7cd57b99f2d61e138e",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_civlist_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_civlist_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "proposal",
+            "value_sha256": "6b54ef0f2b5a5ef8e655f3ee42f1630f4f098d1007decc5ca13855879dd63657",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_proposal_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_proposal_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "concessions",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_concessions_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_concessions_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "tutorial",
+            "value_sha256": "488c493693eb6086acc5dffccdefd5fba0b7317d5286578d7953ea4a611a4ca0",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_tutorial_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p9_tutorial_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          }
+        ],
+        "response_reads": {
+          "response_refused_without_answer": true,
+          "error": "pending response was refused or did not select one answer",
+          "after_staged_clear": false,
+          "values_equal_outside_response": true,
+          "values_sha256": "2af4dcc764d38330eea530719ee05f58ecb9c780912466cdf6f615796d375635",
+          "changed_bytes": 0,
+          "span_count": 0,
+          "before": {
+            "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl13_p9_response_before.bin",
+            "bytes": 50350267,
+            "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+          },
+          "after": {
+            "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl13_p9_response_after.bin",
+            "bytes": 50350267,
+            "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+          }
+        },
+        "atomic_refusals": [
+          {
+            "call": "UI.HasMadeProposal(9)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          },
+          {
+            "call": "UI.IsAIRequestingConcessions(0)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          },
+          {
+            "call": "Players[0]:ChangeGold(1)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          }
+        ],
+        "argument_refusals": 7,
+        "unlisted_native_refusals": 3296,
+        "answer_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "answer_chain_completed": true,
+        "discussion_source": {
+          "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files\\Overrides\\DiscussionDialog.lua",
+          "bytes": 76533,
+          "sha256": "56179766d60d0bad08edbfa79e41cc1acf98db32edd04ced03608b963368bc54"
+        }
+      },
+      {
+        "speaker": 16,
+        "state": 4,
+        "pending_id": 2,
+        "window_reads": [
+          {
+            "operation": "parties",
+            "value_sha256": "bdbee61cbfa35082fe7466f95a12fdf4d684179067e14c0dd14f56429b71c375",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_parties_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_parties_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "spies",
+            "value_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_spies_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_spies_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "civlist",
+            "value_sha256": "3bb650792a027fdd678e2166581c31372805884f7513c74a03d3abfafb8d9452",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_civlist_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_civlist_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "proposal",
+            "value_sha256": "6b54ef0f2b5a5ef8e655f3ee42f1630f4f098d1007decc5ca13855879dd63657",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_proposal_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_proposal_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "concessions",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_concessions_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_concessions_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "tutorial",
+            "value_sha256": "488c493693eb6086acc5dffccdefd5fba0b7317d5286578d7953ea4a611a4ca0",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_tutorial_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl12_p16_tutorial_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          }
+        ],
+        "response_reads": {
+          "response_refused_without_answer": true,
+          "error": "pending response was refused or did not select one answer",
+          "after_staged_clear": true,
+          "values_equal_outside_response": true,
+          "values_sha256": "a25ef56a3070985ec849561bd69862410ae1f34b8b8e7586338200a929493f1c",
+          "changed_bytes": 0,
+          "span_count": 0,
+          "before": {
+            "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl13_p16_response_before.bin",
+            "bytes": 50357477,
+            "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+          },
+          "after": {
+            "path": "E:\\civ5-cl13-20261017\\host-work\\state13-03\\core\\state_cl10_cl13_p16_response_after.bin",
+            "bytes": 50357477,
+            "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+          }
+        },
+        "atomic_refusals": [
+          {
+            "call": "UI.HasMadeProposal(9)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          },
+          {
+            "call": "UI.IsAIRequestingConcessions(0)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          },
+          {
+            "call": "Players[0]:ChangeGold(1)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          },
+          {
+            "call": "CL5Deal:GetNumItems()",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true
+          }
+        ],
+        "argument_refusals": 7,
+        "unlisted_native_refusals": 3295,
+        "answer_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "answer_chain_completed": true,
+        "discussion_source": null
+      }
+    ],
+    "final": {
+      "turn": 129,
+      "status": "pending_decision",
+      "decision_kind": "mandatory_choice",
+      "blocking_type": 2
+    },
+    "standalone_replay": {
+      "status": "PASS",
+      "final_raw_bytes_equal": true,
+      "seconds": 291.90454049999244
+    }
+  },
+  "client": {
+    "receipt": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\cl13-m3-01-bounded.json",
+      "bytes": 14599,
+      "sha256": "cc5734060857d8e9b41c986de6c6d939a015c1f5759bae969e646277022fa1b5"
+    },
+    "client_exe": {
+      "path": "E:\\civ5-cl13-20261017\\client-runtime\\client\\out\\client.exe",
+      "bytes": 12238848,
+      "sha256": "606fa14b71eb9363ff218ccc66e48f56ed313deabf315b0d592feb375899f7b7"
+    },
+    "deployment": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\cl13-deploy-01-deployment.json",
+      "bytes": 5911,
+      "sha256": "6629174ba1b790028de1a6edded74e8d2299405c6b12865e82c708be1a787e0a"
+    },
+    "build": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\cl13-client-build-client.json",
+      "bytes": 192654,
+      "sha256": "f6a5d9ee6a3098c2f8110ed1634ae1a2158b2746be2d6a5bfe7a11564ed70a2c"
+    },
+    "exit": 2,
+    "physical": "1914x1051",
+    "status": "BLOCKED",
+    "reason": "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: {\"context\":\"diplotrade.xml\",\"id\":\"CancelButton\",\"rendered_enabled_unoccluded_matches\":0,\"void1\":null,\"void2\":null}",
+    "decisions_completed": 1,
+    "actions_completed": 0,
+    "checkpoints": [
+      "T128-leader-1",
+      "T128-leader-1-answer",
+      "T128-leader-2"
+    ],
+    "responses": [
+      {
+        "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+        "outcome": "pending_decision",
+        "transport": "civ5core_end_turn_interactive",
+        "reply": {
+          "status": "pending_decision",
+          "returned": null,
+          "scope": null
+        },
+        "input": {
+          "context": null,
+          "control": null,
+          "step": null,
+          "pending_request": null
+        }
+      },
+      {
+        "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "outcome": "ok",
+        "transport": "civ5core_lua_pending_response",
+        "reply": {
+          "status": null,
+          "returned": 1,
+          "scope": "CL8 atomic response result; exact native command reply remains in engine journal"
+        },
+        "input": {
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "control": "BackButton",
+          "step": "T128-leader-1-answer",
+          "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+        }
+      }
+    ],
+    "leader_callbacks": [
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot/DiploTrade",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot/DiploTrade",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true
+      }
+    ],
+    "pending_callback_failures": null,
+    "last_control_query": {
+      "context": "diplotrade.xml",
+      "id": "CancelButton",
+      "rendered_enabled_unoccluded_matches": 0,
+      "void1": null,
+      "void2": null
+    },
+    "ai_progress_failure_count": 34,
+    "delivered_text": {
+      "9,12": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "16,4": "Come, let us open our borders as a sign of goodwill and faith."
+    },
+    "france": {
+      "delivered": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "original": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "equal": true,
+      "original_source": "CL12-NESTED-TEXT.01 (retained A5 displayed text)"
+    },
+    "frame_leader_2": {
+      "path": "E:\\civ5-cl13-20261017\\client-runtime\\client\\out\\core\\runs\\cl13-m3-01\\client\\out\\m3-frame-T128-leader-2.png",
+      "bytes": 8048185,
+      "sha256": "f749afdd66ed0524e2c2003ed2907282a2d69c24844ccb94c928f7ee7291dc7e"
+    }
+  },
+  "client_font_rerun": {
+    "receipt": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\cl13-m3-02-bounded.json",
+      "bytes": 14599,
+      "sha256": "b435846fc4ee64d2bc49be812e16f24ed6d4595971f6c90887fa680a040581dd"
+    },
+    "client_exe": {
+      "path": "E:\\civ5-cl13-20261017\\client-runtime\\client\\out\\client.exe",
+      "bytes": 12238848,
+      "sha256": "606fa14b71eb9363ff218ccc66e48f56ed313deabf315b0d592feb375899f7b7"
+    },
+    "deployment": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\cl13-deploy-01-deployment.json",
+      "bytes": 5911,
+      "sha256": "6629174ba1b790028de1a6edded74e8d2299405c6b12865e82c708be1a787e0a"
+    },
+    "build": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\cl13-client-build-client.json",
+      "bytes": 192654,
+      "sha256": "f6a5d9ee6a3098c2f8110ed1634ae1a2158b2746be2d6a5bfe7a11564ed70a2c"
+    },
+    "exit": 2,
+    "physical": "1914x1051",
+    "status": "BLOCKED",
+    "reason": "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: {\"context\":\"diplotrade.xml\",\"id\":\"CancelButton\",\"rendered_enabled_unoccluded_matches\":0,\"void1\":null,\"void2\":null}",
+    "decisions_completed": 1,
+    "actions_completed": 0,
+    "checkpoints": [
+      "T128-leader-1",
+      "T128-leader-1-answer",
+      "T128-leader-2"
+    ],
+    "responses": [
+      {
+        "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+        "outcome": "pending_decision",
+        "transport": "civ5core_end_turn_interactive",
+        "reply": {
+          "status": "pending_decision",
+          "returned": null,
+          "scope": null
+        },
+        "input": {
+          "context": null,
+          "control": null,
+          "step": null,
+          "pending_request": null
+        }
+      },
+      {
+        "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "outcome": "ok",
+        "transport": "civ5core_lua_pending_response",
+        "reply": {
+          "status": null,
+          "returned": 1,
+          "scope": "CL8 atomic response result; exact native command reply remains in engine journal"
+        },
+        "input": {
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "control": "BackButton",
+          "step": "T128-leader-1-answer",
+          "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+        }
+      }
+    ],
+    "leader_callbacks": [
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot/DiploTrade",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "LeaderHeadRoot",
+        "completed": true
+      },
+      {
+        "args": [
+          9,
+          12
+        ],
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot/DiploTrade",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "LeaderHeadRoot",
+        "completed": true
+      },
+      {
+        "args": [
+          16,
+          4
+        ],
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "completed": true
+      }
+    ],
+    "pending_callback_failures": null,
+    "last_control_query": {
+      "context": "diplotrade.xml",
+      "id": "CancelButton",
+      "rendered_enabled_unoccluded_matches": 0,
+      "void1": null,
+      "void2": null
+    },
+    "ai_progress_failure_count": 34,
+    "delivered_text": {
+      "9,12": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "16,4": "Come, let us open our borders as a sign of goodwill and faith."
+    },
+    "france": {
+      "delivered": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "original": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+      "equal": true,
+      "original_source": "CL12-NESTED-TEXT.01 (retained A5 displayed text)"
+    },
+    "frame_leader_2": {
+      "path": "E:\\civ5-cl13-20261017\\client-runtime\\client\\out\\core\\runs\\cl13-m3-02\\client\\out\\m3-frame-T128-leader-2.png",
+      "bytes": 8048185,
+      "sha256": "f33800f4ff1b02d4d30db811bb5673baa820a8068aeb6df43a43dbdcfd625fc0"
+    },
+    "font_tier": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\font-tier.json",
+      "bytes": 29235,
+      "sha256": "a86915a515bae54be9da863470222dcf8e91d070ad255aa635d62c9a3c62622b"
+    },
+    "scope": "Same unchanged client after the existing C7d x2 font selection in private CL13 profiles only"
+  },
+  "localization": {
+    "run": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\localization-01\\run.json",
+      "bytes": 1784,
+      "sha256": "9b53d5f6661b11d2c042fefcba525af7a7ef0a34f09ac4bfb6174706fd9c6793"
+    },
+    "status": "PASS",
+    "rows": [
+      {
+        "id": "CL12-NESTED-TEXT.01",
+        "native_string": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "locale": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "expected": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation."
+      },
+      {
+        "id": "CL12-NESTED-TEXT.02",
+        "native_string": "The Netherlands",
+        "locale": "The Netherlands",
+        "expected": "The Netherlands"
+      },
+      {
+        "id": "CL12-NESTED-TEXT.03",
+        "native_string": "Napoleon",
+        "locale": "Napoleon",
+        "expected": "Napoleon"
+      },
+      {
+        "id": "CL12-NESTED-TEXT.04",
+        "native_string": "literal TXT_KEY_CIV_NETHERLANDS_SHORT_DESC",
+        "locale": "literal TXT_KEY_CIV_NETHERLANDS_SHORT_DESC",
+        "expected": "literal TXT_KEY_CIV_NETHERLANDS_SHORT_DESC"
+      },
+      {
+        "id": "CL12-NESTED-TEXT.05",
+        "native_string": "TXT_KEY_CL12_MISSING_TEST",
+        "locale": "TXT_KEY_CL12_MISSING_TEST",
+        "expected": "TXT_KEY_CL12_MISSING_TEST"
+      }
+    ]
+  },
+  "build": {
+    "receipt": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\build-01.json",
+      "bytes": 41408,
+      "sha256": "2cfd63ca5ac3169a53388e49b0783bbd920bd3eb4952c238655e33efa7e3e3db"
+    },
+    "status": "PASS",
+    "commands": [
+      {
+        "name": "db_x64",
+        "exit": 0,
+        "seconds": 0.8
+      },
+      {
+        "name": "r1_lua-link",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "name": "r1_sqlite-link",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "name": "host",
+        "exit": 0,
+        "seconds": 15.2
+      },
+      {
+        "name": "civ5core64",
+        "exit": 0,
+        "seconds": 17.5
+      },
+      {
+        "name": "cl4_native",
+        "exit": 0,
+        "seconds": 8.0
+      },
+      {
+        "name": "r1_closed_data",
+        "exit": 0,
+        "seconds": 8.0
+      },
+      {
+        "name": "civ5host64-link-final",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "name": "civ5core64-link-final",
+        "exit": 0,
+        "seconds": 0.3
+      },
+      {
+        "name": "CvGameCore_Expansion2-link-final",
+        "exit": 0,
+        "seconds": 0.7
+      }
+    ],
+    "sources": 130,
+    "prepare": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\prepare.json",
+      "bytes": 2747507,
+      "sha256": "b82ce52cc37f18d480ce50de1d88eb19b7272aa84cc30e5e0d8ba30df9b81788"
+    },
+    "refresh_aborts": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\refresh-aborts.json",
+      "bytes": 1335,
+      "sha256": "fafeddb284d1531272c170cafc14f1e5744572a2f07122016f03b63dd6b32248"
+    },
+    "commit_limit": [
+      {
+        "command": "probe",
+        "time": 1792233943.4381192,
+        "commit_limit_mb": 43028.48828125,
+        "committed_mb": 38599.6015625,
+        "free_commit_mb": 4428.88671875
+      },
+      {
+        "command": "build before --name build-01 --jobs 2 db_x64 r1_lua-link r1_sqlite-link host civ5core64 cl4_native r1_closed_data civ5host64-link-final civ5core64-link-final CvGameCore_Expansion2-link-final",
+        "time": 1792237460.941652,
+        "commit_limit_mb": 48840.453125,
+        "committed_mb": 39120.96484375,
+        "free_commit_mb": 9719.48828125
+      },
+      {
+        "command": "build after --name build-01 --jobs 2 db_x64 r1_lua-link r1_sqlite-link host civ5core64 cl4_native r1_closed_data civ5host64-link-final civ5core64-link-final CvGameCore_Expansion2-link-final",
+        "time": 1792237528.677646,
+        "commit_limit_mb": 48840.453125,
+        "committed_mb": 39166.50390625,
+        "free_commit_mb": 9673.94921875
+      }
+    ]
+  },
+  "bundle": {
+    "path": "E:/civ5-cl13-20261017/host-out/cl13",
+    "sha256sums": [
+      "e80edbea8dfb53a6c646733d99a9ed3bbd62be84afb74aa4038637009de89a53  civ5core64.dll",
+      "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+      "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+      "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+      "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+      "2ccc457560f093168d168770b19eddf523728a8e8771dff7b411a23704677ad9  civ5host64.exe",
+      "eb62837a3fa1bffe4c5f85bfae6a53654be6cb2a6e423cfee9ffa71f12c661e3  civ5core64.pdb",
+      "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+      "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+      "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+      "7b40433e753adc1a17adf719f842ff6f3a63fce647383bde4159be166368f002  civ5host64.pdb",
+      "a79c3884091a6121c05c9dbc07a8255c13c1c2ed807805585370f06d58641495  civ5core64.lib",
+      "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+      "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+      "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+      "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+      "eb5bb7635dbc8892f28eb26feb79659bf2be33188967ca575e535b7dc806adb0  build.json"
+    ]
+  },
+  "gates": {
+    "memory_waits": {
+      "CL13 retained abort object dev-cl13": {
+        "waits": 57,
+        "minimum_mb": 6144,
+        "min_free_mb": 540.78125
+      }
+    },
+    "memory_rows": 194,
+    "engine_memory_gates": [
+      {
+        "phase": "open",
+        "pid": 31048,
+        "time": 1792237566,
+        "free_commit_mb": 9579.504,
+        "commit_limit_mb": 48840.453,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31048,
+        "time": 1792237568,
+        "free_commit_mb": 9731.539,
+        "commit_limit_mb": 48840.453,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 26556,
+        "time": 1792237613,
+        "free_commit_mb": 9489.406,
+        "commit_limit_mb": 48757.242,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 26556,
+        "time": 1792237615,
+        "free_commit_mb": 9631.863,
+        "commit_limit_mb": 48757.242,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31988,
+        "time": 1792237637,
+        "free_commit_mb": 9652.664,
+        "commit_limit_mb": 48757.242,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31988,
+        "time": 1792237639,
+        "free_commit_mb": 9466.48,
+        "commit_limit_mb": 48757.242,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 22908,
+        "time": 1792238317,
+        "free_commit_mb": 9241.434,
+        "commit_limit_mb": 48673.988,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 22908,
+        "time": 1792238318,
+        "free_commit_mb": 9296.016,
+        "commit_limit_mb": 48673.988,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 24420,
+        "time": 1792238689,
+        "free_commit_mb": 8781.426,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 24420,
+        "time": 1792238691,
+        "free_commit_mb": 8832.402,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33980,
+        "time": 1792238719,
+        "free_commit_mb": 7543.18,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33980,
+        "time": 1792238721,
+        "free_commit_mb": 7524.102,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 2004,
+        "time": 1792238841,
+        "free_commit_mb": 5230.531,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 2004,
+        "time": 1792238843,
+        "free_commit_mb": 5217.902,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 21744,
+        "time": 1792238975,
+        "free_commit_mb": 6381.141,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 21744,
+        "time": 1792238977,
+        "free_commit_mb": 6366.746,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 2368,
+        "time": 1792239112,
+        "free_commit_mb": 6221.703,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 2368,
+        "time": 1792239114,
+        "free_commit_mb": 6338.008,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 8904,
+        "time": 1792239265,
+        "free_commit_mb": 6824.035,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 8904,
+        "time": 1792239267,
+        "free_commit_mb": 6451.652,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 6328,
+        "time": 1792239412,
+        "free_commit_mb": 5660.336,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 6328,
+        "time": 1792239413,
+        "free_commit_mb": 5709.742,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 22856,
+        "time": 1792239541,
+        "free_commit_mb": 9155.988,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 22856,
+        "time": 1792239543,
+        "free_commit_mb": 8774.75,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 11568,
+        "time": 1792239679,
+        "free_commit_mb": 5885.418,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 11568,
+        "time": 1792239681,
+        "free_commit_mb": 5865.609,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 16548,
+        "time": 1792239868,
+        "free_commit_mb": 9570.465,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 16548,
+        "time": 1792239870,
+        "free_commit_mb": 9609.57,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 10000,
+        "time": 1792240006,
+        "free_commit_mb": 9556.074,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 10000,
+        "time": 1792240008,
+        "free_commit_mb": 9588.063,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 30700,
+        "time": 1792240147,
+        "free_commit_mb": 6886.348,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 30700,
+        "time": 1792240148,
+        "free_commit_mb": 6877.832,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 27520,
+        "time": 1792240286,
+        "free_commit_mb": 9318.543,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 27520,
+        "time": 1792240287,
+        "free_commit_mb": 9391.25,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19460,
+        "time": 1792240427,
+        "free_commit_mb": 6435.824,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19460,
+        "time": 1792240428,
+        "free_commit_mb": 6431.789,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 14460,
+        "time": 1792240578,
+        "free_commit_mb": 9540.625,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 14460,
+        "time": 1792240580,
+        "free_commit_mb": 9418.371,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 12172,
+        "time": 1792241046,
+        "free_commit_mb": 8408.164,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 12172,
+        "time": 1792241047,
+        "free_commit_mb": 8350.547,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 27216,
+        "time": 1792241167,
+        "free_commit_mb": 5360.57,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 27216,
+        "time": 1792241169,
+        "free_commit_mb": 5260.633,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19676,
+        "time": 1792241302,
+        "free_commit_mb": 9120.129,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19676,
+        "time": 1792241304,
+        "free_commit_mb": 9160.332,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31848,
+        "time": 1792241444,
+        "free_commit_mb": 6351.84,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31848,
+        "time": 1792241446,
+        "free_commit_mb": 6341.441,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33500,
+        "time": 1792241597,
+        "free_commit_mb": 4964.25,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33500,
+        "time": 1792241598,
+        "free_commit_mb": 4975.457,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 10528,
+        "time": 1792241749,
+        "free_commit_mb": 5713.262,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 10528,
+        "time": 1792241751,
+        "free_commit_mb": 5582.977,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 21284,
+        "time": 1792241905,
+        "free_commit_mb": 6513.488,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 21284,
+        "time": 1792241907,
+        "free_commit_mb": 6386.727,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 15876,
+        "time": 1792242095,
+        "free_commit_mb": 5120.504,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 15876,
+        "time": 1792242097,
+        "free_commit_mb": 4898.129,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 34732,
+        "time": 1792242230,
+        "free_commit_mb": 7625.98,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 34732,
+        "time": 1792242231,
+        "free_commit_mb": 7490.645,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 5232,
+        "time": 1792242353,
+        "free_commit_mb": 5443.277,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 5232,
+        "time": 1792242355,
+        "free_commit_mb": 5326.383,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 3360,
+        "time": 1792242719,
+        "free_commit_mb": 4785.629,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 3360,
+        "time": 1792242721,
+        "free_commit_mb": 5810.484,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 10524,
+        "time": 1792242843,
+        "free_commit_mb": 8962.281,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 10524,
+        "time": 1792242845,
+        "free_commit_mb": 8888.797,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 2572,
+        "time": 1792242970,
+        "free_commit_mb": 6083.371,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 2572,
+        "time": 1792242972,
+        "free_commit_mb": 6017.625,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 28524,
+        "time": 1792243093,
+        "free_commit_mb": 5260.094,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 28524,
+        "time": 1792243095,
+        "free_commit_mb": 5089.543,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 21316,
+        "time": 1792243322,
+        "free_commit_mb": 5810.391,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 21316,
+        "time": 1792243324,
+        "free_commit_mb": 5712.438,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 10276,
+        "time": 1792243445,
+        "free_commit_mb": 9282.578,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 10276,
+        "time": 1792243447,
+        "free_commit_mb": 9284.184,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 32812,
+        "time": 1792243565,
+        "free_commit_mb": 9305.48,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 32812,
+        "time": 1792243567,
+        "free_commit_mb": 9297.402,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 2256,
+        "time": 1792243681,
+        "free_commit_mb": 9204.367,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 2256,
+        "time": 1792243683,
+        "free_commit_mb": 9267.434,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 22540,
+        "time": 1792243798,
+        "free_commit_mb": 9377.688,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 22540,
+        "time": 1792243800,
+        "free_commit_mb": 9380.969,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 26420,
+        "time": 1792243914,
+        "free_commit_mb": 9301.059,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 26420,
+        "time": 1792243915,
+        "free_commit_mb": 9317.379,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19748,
+        "time": 1792244030,
+        "free_commit_mb": 9345.961,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19748,
+        "time": 1792244031,
+        "free_commit_mb": 9214.719,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 12280,
+        "time": 1792244147,
+        "free_commit_mb": 9318.254,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 12280,
+        "time": 1792244148,
+        "free_commit_mb": 9282.105,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 30444,
+        "time": 1792244263,
+        "free_commit_mb": 9282.273,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 30444,
+        "time": 1792244265,
+        "free_commit_mb": 9310.824,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 18140,
+        "time": 1792244381,
+        "free_commit_mb": 9273.934,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 18140,
+        "time": 1792244383,
+        "free_commit_mb": 9325.965,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 18140,
+        "time": 1792244485,
+        "free_commit_mb": 9282.289,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 18140,
+        "time": 1792244487,
+        "free_commit_mb": 9291.285,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31352,
+        "time": 1792244660,
+        "free_commit_mb": 9275.723,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31352,
+        "time": 1792244661,
+        "free_commit_mb": 9164.789,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31352,
+        "time": 1792244754,
+        "free_commit_mb": 9290.48,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31352,
+        "time": 1792244755,
+        "free_commit_mb": 9313.711,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33700,
+        "time": 1792244920,
+        "free_commit_mb": 9305.523,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33700,
+        "time": 1792244922,
+        "free_commit_mb": 9215.754,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33700,
+        "time": 1792245023,
+        "free_commit_mb": 9136.883,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33700,
+        "time": 1792245025,
+        "free_commit_mb": 9200.602,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19376,
+        "time": 1792245199,
+        "free_commit_mb": 9258.02,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19376,
+        "time": 1792245201,
+        "free_commit_mb": 9248.004,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19376,
+        "time": 1792245305,
+        "free_commit_mb": 9183.574,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19376,
+        "time": 1792245306,
+        "free_commit_mb": 9171.133,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 5832,
+        "time": 1792245481,
+        "free_commit_mb": 9251.375,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 5832,
+        "time": 1792245482,
+        "free_commit_mb": 9120.379,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 5832,
+        "time": 1792245586,
+        "free_commit_mb": 9214.137,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 5832,
+        "time": 1792245587,
+        "free_commit_mb": 9211.402,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33920,
+        "time": 1792245760,
+        "free_commit_mb": 9250.617,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33920,
+        "time": 1792245762,
+        "free_commit_mb": 9162.633,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33920,
+        "time": 1792245865,
+        "free_commit_mb": 9218.883,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33920,
+        "time": 1792245867,
+        "free_commit_mb": 9201.133,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 34308,
+        "time": 1792246040,
+        "free_commit_mb": 9168.566,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 34308,
+        "time": 1792246041,
+        "free_commit_mb": 9036.426,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 34308,
+        "time": 1792246135,
+        "free_commit_mb": 9182.977,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 34308,
+        "time": 1792246137,
+        "free_commit_mb": 9157.508,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 23104,
+        "time": 1792246304,
+        "free_commit_mb": 9209.07,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 23104,
+        "time": 1792246306,
+        "free_commit_mb": 9161.91,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 8352,
+        "time": 1792246421,
+        "free_commit_mb": 9057.371,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 8352,
+        "time": 1792246423,
+        "free_commit_mb": 9117.227,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31568,
+        "time": 1792246571,
+        "free_commit_mb": 9158.195,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31568,
+        "time": 1792246573,
+        "free_commit_mb": 9058.988,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31108,
+        "time": 1792246700,
+        "free_commit_mb": 9118.688,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31108,
+        "time": 1792246702,
+        "free_commit_mb": 9001.477,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 28704,
+        "time": 1792246831,
+        "free_commit_mb": 9106.863,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 28704,
+        "time": 1792246833,
+        "free_commit_mb": 9108.266,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 18880,
+        "time": 1792246960,
+        "free_commit_mb": 9159.289,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 18880,
+        "time": 1792246962,
+        "free_commit_mb": 9064.461,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33652,
+        "time": 1792247089,
+        "free_commit_mb": 9119.125,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33652,
+        "time": 1792247091,
+        "free_commit_mb": 9105.047,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 23336,
+        "time": 1792247221,
+        "free_commit_mb": 9018.609,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 23336,
+        "time": 1792247223,
+        "free_commit_mb": 8879.176,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 34680,
+        "time": 1792247350,
+        "free_commit_mb": 9025.125,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 34680,
+        "time": 1792247352,
+        "free_commit_mb": 8938.609,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 5252,
+        "time": 1792247478,
+        "free_commit_mb": 8998.395,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 5252,
+        "time": 1792247480,
+        "free_commit_mb": 8992.609,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 11776,
+        "time": 1792247608,
+        "free_commit_mb": 9027.211,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 11776,
+        "time": 1792247610,
+        "free_commit_mb": 9020.426,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19572,
+        "time": 1792247738,
+        "free_commit_mb": 9063.16,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19572,
+        "time": 1792247739,
+        "free_commit_mb": 9060.238,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 8568,
+        "time": 1792247867,
+        "free_commit_mb": 8981.766,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 8568,
+        "time": 1792247869,
+        "free_commit_mb": 8991.773,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 31852,
+        "time": 1792247996,
+        "free_commit_mb": 9048.344,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 31852,
+        "time": 1792247998,
+        "free_commit_mb": 9030.566,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 17884,
+        "time": 1792248127,
+        "free_commit_mb": 8984.816,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 17884,
+        "time": 1792248129,
+        "free_commit_mb": 8994.523,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33852,
+        "time": 1792248259,
+        "free_commit_mb": 8966.82,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33852,
+        "time": 1792248261,
+        "free_commit_mb": 8947.086,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 32380,
+        "time": 1792248391,
+        "free_commit_mb": 9000.906,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 32380,
+        "time": 1792248392,
+        "free_commit_mb": 8883.797,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 19880,
+        "time": 1792248521,
+        "free_commit_mb": 8970.977,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 19880,
+        "time": 1792248523,
+        "free_commit_mb": 8956.73,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 27260,
+        "time": 1792248653,
+        "free_commit_mb": 8838.359,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 27260,
+        "time": 1792248655,
+        "free_commit_mb": 8962.195,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33120,
+        "time": 1792248784,
+        "free_commit_mb": 8887.152,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33120,
+        "time": 1792248785,
+        "free_commit_mb": 8931.43,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 33616,
+        "time": 1792248914,
+        "free_commit_mb": 8931.047,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 33616,
+        "time": 1792248916,
+        "free_commit_mb": 8863.617,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 9296,
+        "time": 1792249044,
+        "free_commit_mb": 8858.98,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 9296,
+        "time": 1792249046,
+        "free_commit_mb": 8877.887,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "open",
+        "pid": 20316,
+        "time": 1792249202,
+        "free_commit_mb": 8557.059,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      },
+      {
+        "phase": "load_save",
+        "pid": 20316,
+        "time": 1792249203,
+        "free_commit_mb": 8551.43,
+        "commit_limit_mb": 48535.266,
+        "minimum_mb": 4096,
+        "admitted": true
+      }
+    ],
+    "disk_rows": 360,
+    "disk_waits": 0,
+    "min_c_free_gb": 107.48052597045898,
+    "min_e_free_gb": 383.8996391296387,
+    "rules": "compile/link 6144 MB; 43-civ link 6144 MB (CL13 brief); native start/open/load 4096 MB; in-process 1024 MB; C>=30 GiB, E>=100 GiB, task<40 GiB; 60 s waits"
+  },
+  "disk_usage_bytes": 31005845577,
+  "regressions": {
+    "receipt": {
+      "path": "E:\\civ5-cl13-20261017\\host-work\\final-ledger.json",
+      "bytes": 148975,
+      "sha256": "144fe46f817ae11de1da1c7299dceefe8c6eee14e7c3ca4974ea28400af13455"
+    },
+    "counts": {
+      "PASS": 66,
+      "FAIL": 0,
+      "NOT RUN": 94
+    },
+    "cl11_prior_pass": {
+      "total": 78,
+      "counts": {
+        "PASS": 66,
+        "FAIL": 0,
+        "NOT RUN": 12
+      }
+    },
+    "rows": [
+      {
+        "name": "cl5-case-build_append",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-group_move_to",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-ideology",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-ideology_switch",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-league_proposal",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-league_proposal_repeal",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-league_repeal",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-league_vote",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-mission_cancel",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-mission_cancel_all",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-pantheon",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-policy",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-policy_branch",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-production",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-production_process",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-production_project",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-promotion",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-reformation",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-religion_enhance",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-religion_found",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-research_queue",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-research_steal",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-skip_append",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-case-units",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-city_annex",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-city_liberate",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-city_puppet",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-espionage",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-minor_bully_gold",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-minor_bully_unit",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-minor_gift_gold",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-minor_gift_unit",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-religion_remove",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-trade_home",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-trade_land",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-trade_mission",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl7-case-trade_sea",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-counter",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-duplicate",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-edit",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-editor",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-gold",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-gpt",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-malformed",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-alert",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-attack_city",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_camp",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_farm",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_fort",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_lumbermill",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_mine",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_pasture",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_plantation",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_quarry",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_railroad",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_remove",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_remove_forest",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_remove_jungle",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_remove_marsh",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_repair",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_road",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_scrub_fallout",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_trading_post",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_villa",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-build_well",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-city_ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-disembark",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "unit-embark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-fortify",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-heal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-pillage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-ranged_attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-sleep",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-upgrade",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-wake",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-interactive",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-ai-progress",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-original-handlers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-pending",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-city_event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-faith_great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_abstain",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_sequence",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_sequence_refusal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-research",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-tenet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-mandatory-checkpoint",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-private-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-readbacks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-reward-faith-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-reward-free-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-hooks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-providers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-tutorial",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-canonical",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-fresh-reload",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-data",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-diplomacy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-mods",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-pregame",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-selection",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-player-state",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl2",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl3-deadline-telemetry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl3-t129",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl3-t130",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl4-a",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl4-b",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-notifications",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-academy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-citadel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_management",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_raze",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-culture_bomb",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-customs_house",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-discover",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_religious_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-gold_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-gold_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-golden_age",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-great_work",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-holy_site",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-hurry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-manufactory",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-religion_spread",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-tile_purchase",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-accept-hostile",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-edit-full",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-embassy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-embassy-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gift",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-t139-accept",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      }
+    ]
+  }
+}

@@ -1692,3 +1692,19 @@ CL10 VP objects, not a fresh full VP compilation; zlib is copied.
 | r1_sqlite.dll | 2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76 |
 | zlib1.dll | cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443 |
 | civ5host64.exe | 2ccc457560f093168d168770b19eddf523728a8e8771dff7b411a23704677ad9 |
+
+### Measurements and limits
+
+Final-bundle native probe `state13-03` (attached core + standalone replay): see
+the evidence for every pair hash. The unchanged client (`cl13-m3-01`, and
+`cl13-m3-02` after the existing C7d x2 font selection in private profiles)
+gets Back accepted (`diplomacy_choice 9 0` through `civ5core_lua_pending_response`)
+and reaches (16,4) with all subscribers complete; it then stops on its own
+C5B-CONTROL REFUSE match although the screen is drawn. R129/H130 through the
+client remain NOT RUN for CL13. Regressions: `regressions.py --workers 1
+--bundle host/out/cl13 --deadline-utc 2026-10-17T15:00:00Z` and `ledger.py`
+give 66 PASS / 0 FAIL / 94 NOT RUN; `cl8-*` rows are past the budget cut.
+Reproduce with `host/cl13_probe/{prepare,refresh_aborts,build,finish}.py`,
+`state13.py --name N`, `localization.py --name N`, `client.py layout|build|m3-direct`,
+`fonts.py`, `deploy_client.py`, `regressions.py`, `ledger.py`, `evidence.py`;
+set `CIV5_CL13_BUNDLE` to an absolute path (probes change directory).
