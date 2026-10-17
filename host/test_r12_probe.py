@@ -65,7 +65,7 @@ class R12Checks(unittest.TestCase):
     def test_link_gate_waits_for_eight_gib(self):
         stream = mock_open()
         with patch('host.memory_gate.Path.mkdir'), patch('host.memory_gate.Path.open', stream), \
-             patch('host.memory_gate.subprocess.run', side_effect=[SimpleNamespace(stdout='8191'), SimpleNamespace(stdout='8192')]), \
+             patch('host.memory_gate.subprocess.run', side_effect=[SimpleNamespace(stdout='8191 49152 10000'), SimpleNamespace(stdout='8192 49152 10000')]), \
              patch('host.memory_gate.time.sleep') as sleep:
             self.assertEqual(wait('link', 'gate.jsonl', 8192)['wait_seconds'], 0)
             sleep.assert_called_once_with(60)
