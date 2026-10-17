@@ -56,9 +56,9 @@ def wait(name, log, minimum_mb=6144):
         if name in starts or name.startswith('cl3-regression-'):
             minimum_mb = 4096
         elif name.startswith(('cl3-open-', 'cl3-load-')):
-            # The frozen core retains 6144 guards in both open and load_save.
-            # Honor that binary contract in addition to the task's lower floor.
-            minimum_mb = 6144
+            # The frozen CL12 core retains 6144 guards in both open and load_save;
+            # CL13 cores apply decision 113 (4096) inside the engine itself.
+            minimum_mb = 4096 if os.environ.get('CIV5_CL13_ROOT') else 6144
     # CL12 can yield the single native slot before loading any caller DLL.
     # A running engine is never suspended or terminated by this admission pause.
     if os.environ.get('CIV5_CL12_ROOT') and name == 'cl3-load-caller-dlls' and not os.environ.get('CIV5_CL12_SLOT_OWNER'):
