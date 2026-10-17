@@ -263,6 +263,10 @@ class M3Input {
         } catch (const std::exception &e) { report["status"] = "BLOCKED"; report["reason"] = e.what(); }
         report["commands"] = lua.effects["cl5_commands"]; report["remaining_actions"] = 5-report["actions_completed"].num();
         report["pending_dispatch"] = lua.effects["cl8_pending_dispatch"]; report["pending_messages"] = lua.effects["cl8_pending_messages"];
+        report["pending_callback_failures"] = lua.effects["cl8_pending_callback_failures"];
+        for (auto frame = lua.effects["cl8_ai_frames"].o.begin(); frame != lua.effects["cl8_ai_frames"].o.end(); ++frame)
+            report["frames"][frame->first] = frame->second;
+        report["ai_update_failures"] = lua.effects["cl8_ai_update_failures"];
         report["continuations"] = lua.effects["cl8_continuations"]; report["response_refusals"] = lua.effects["cl8_response_refusals"];
         lua.effects["m3_status"] = report["status"]; save();
     }

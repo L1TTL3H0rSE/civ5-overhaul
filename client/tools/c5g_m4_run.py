@@ -27,6 +27,19 @@ def owner_listing():
     return rows
 
 
+def ui_result(out, scenario):
+    history = json.loads((out / 'c7d-generations.json').read_text())
+    final = json.loads((out / 'm4-ui.json').read_text())
+    generations = [dict(generation=r['generation'], status=r.get('ui', {}).get('status'),
+                        failure=r.get('failure'), closed=r['core'].get('close_success')) for r in history]
+    complete = bool(generations) and final.get('status') == 'PASS' and all(
+        r['status'] == 'PASS' and not r['failure'] and r['closed'] for r in generations)
+    expected = {'accept': 3, 'fresh': 1}.get(scenario)
+    complete = complete and (expected is None or len(generations) == expected)
+    return dict(status='PASS' if complete else 'FAIL', generations=generations,
+                final_status=final.get('status'), error=final.get('error'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name')
@@ -70,9 +83,14 @@ def main():
     receipt['owner_listing'] = dict(equal=protected == after, before=identity(out / 'owner-listing-before.json'),
         after=identity(out / 'owner-listing-after.json'),
         scope='Metadata-only Saves/ModdedSaves audit; concurrent A6 changes are not attributed to this client.')
+    try:
+        receipt['ui_result'] = ui_result(out, args.scenario)
+    except (OSError, ValueError, KeyError) as error:
+        receipt['ui_result'] = dict(status='FAIL', error=str(error))
     write(OUT / ('c5g-m4-run-' + args.name + '.json'), receipt)
     print(json.dumps(receipt, indent=2))
     assert result.returncode in (0, 2), str(log)
+    assert receipt['ui_result']['status'] == 'PASS', receipt['ui_result']
 
 
 if __name__ == '__main__':
