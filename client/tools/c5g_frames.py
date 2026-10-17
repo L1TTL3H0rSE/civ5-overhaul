@@ -15,7 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directories', nargs='+', type=Path)
     args = parser.parse_args()
-    target = REPO / 'host/work/astra' / ('20261017-' + TASK)
+    target = REPO / 'host/work/astra' / (STORAGE.name[-8:] + '-' + TASK)
     assert target.resolve().is_relative_to(STORAGE)
     target.mkdir(parents=True, exist_ok=True)
     rows = []

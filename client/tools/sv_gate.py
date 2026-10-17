@@ -12,9 +12,12 @@ C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
 C5F = Path(__file__).resolve().parents[2].name == 'civ5-c5f' or os.environ.get('CIV5_C5F') == '1'
 C7D = Path(__file__).resolve().parents[2].name == 'civ5-c7d' or os.environ.get('CIV5_C7D') == '1'
 C5G = Path(__file__).resolve().parents[2].name == 'civ5-c5g' or os.environ.get('CIV5_C5G') == '1'
-C5I = Path(__file__).resolve().parents[2].name == 'civ5-c5i' or os.environ.get('CIV5_C5I') == '1'
+C5J = Path(__file__).resolve().parents[2].name == 'civ5-c5j' or os.environ.get('CIV5_C5J') == '1'
+C5I = C5J or Path(__file__).resolve().parents[2].name == 'civ5-c5i' or os.environ.get('CIV5_C5I') == '1'
 C5H = C5I or Path(__file__).resolve().parents[2].name == 'civ5-c5h' or os.environ.get('CIV5_C5H') == '1'
-STORAGE_ROOT = 'E:/civ5-c5i-20261017' if C5I else 'E:/civ5-c5h-20261017'
+STORAGE_ROOT = 'E:/civ5-c5j-20261018' if C5J else 'E:/civ5-c5i-20261017' if C5I else 'E:/civ5-c5h-20261017'
+if C5J:
+    os.environ['CIV5_C5J'] = '1'
 if C5I:
     os.environ['CIV5_C5I'] = '1'
 if C5H:
