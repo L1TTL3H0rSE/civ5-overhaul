@@ -1,0 +1,69 @@
+"""Verify finalized one-slot receipts against the frozen final CL12 bundle."""
+import argparse
+import json
+from pathlib import Path
+from common import ROOT,WORK,cl3,configure
+from host.cl8_probe import ledger
+from host.cl10_probe.regressions import result
+
+
+def classify_admission(report):
+    """A refused open before GameCore exists is NOT RUN, retaining raw FAIL receipts."""
+    error='free system commit below 6144 MB; wait 60 seconds and retry'
+    refused=0
+    for row in report['results']:
+        for attempt in row['attempts']:
+            if attempt['status']!='FAIL' or attempt.get('reason')!=error:continue
+            runs=[Path(p['path']) for p in attempt['reports'] if Path(p['path']).name=='run.json']
+            assert len(runs)==1
+            run=cl3.read(runs[0]);core=runs[0].parent/'core'
+            gate_path=runs[0].parent/'memory-gates.jsonl'
+            gates=[json.loads(line) for line in gate_path.read_text().splitlines()] if gate_path.is_file() else []
+            open_only=(bool(gates) and gates[-1]['command']=='cl3-open-'+core.name
+                and gates[-1]['wait_seconds']==0
+                and not any(r['command'].startswith('cl3-load-') and r['command']!='cl3-load-caller-dlls' for r in gates))
+            empty=dict(commands=[],pending_dialogs=[],ui_states={})
+            empty_cl7=dict(empty,player_states={},capture_ui_callback_names=['engine.GameplayUnitResetAnimationState'])
+            if not (open_only and run['status']=='FAIL' and run.get('error')==error and run.get('input_unchanged') is True
+                    and run.get('core') in (empty,empty_cl7) and core.is_dir()
+                    and {p.name for p in core.iterdir()}=={'gameplay.db','localization.db'}):
+                continue  # Other failures keep the historical FAIL result.
+            attempt.update(status='NOT RUN',historical_validator_status='FAIL',
+                reason='Frozen core refused open at its 6144 MiB admission guard, before loading GameCore',
+                admission_refusal=dict(run=cl3.info(runs[0]),no_engine_outputs=True,
+                    open_gate_without_load_gate=cl3.info(gate_path),
+                    caller=cl3.info(ROOT/'host/cl3_probe/run.py'),
+                    source=cl3.info(ROOT/'host/core/civ5core64.cpp')))
+            refused+=1
+        if row['attempts']:
+            completed=[a for a in row['attempts'] if a['status'] in ('PASS','FAIL')]
+            # A later unrun attempt cannot erase an earlier completed result.
+            row.update((completed or row['attempts'])[-1])
+    report['counts']={s:sum(r['status']==s for r in report['results']) for s in ('PASS','FAIL','NOT RUN')}
+    report['open_admission_refusals']=refused
+    report['admission_classification']='Raw FAIL receipts and historical validation are retained; only proven pre-GameCore refusals become NOT RUN. Completed gameplay failures are not relabeled.'
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--batch',type=Path,action='append',required=True)
+    parser.add_argument('--name',default='final-ledger');args=parser.parse_args();configure()
+    ledger.result=result
+    report=ledger.combine([p.resolve() for p in args.batch],WORK/'final-source-manifest.json')
+    classify_admission(report)
+    passed={r['name'] for r in cl3.read(ROOT/'stand/evidence/cl11-case-opinion.json')['regressions']['rows'] if r['status']=='PASS'}
+    assert len(passed)==78
+    for path in args.batch:
+        batch=cl3.read(path);assert all(r['name'] in passed for r in batch['results'][:78])
+        for raw in batch['results']:
+            row=next(r for r in report['results'] if r['name']==raw['name'])
+            if row['status']=='NOT RUN' and not row.get('attempts') and raw.get('reason'):
+                row['reason']=raw['reason']
+            if raw.get('missing_inputs'):row['missing_inputs']=raw['missing_inputs']
+    report['cl11_prior_pass']=dict(total=78,counts={status:sum(r['name'] in passed and r['status']==status
+        for r in report['results']) for status in ('PASS','FAIL','NOT RUN')})
+    target=WORK/(args.name+'.json');assert not target.exists();cl3.write(target,report)
+    print(report['status'],report['counts'],'CL11 prior PASS',report['cl11_prior_pass']['counts'])
+
+
+if __name__=='__main__':main()

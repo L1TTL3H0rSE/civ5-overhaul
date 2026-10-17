@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "family": "CL12-NESTED-TEXT",
+  "profile": "Owner T128 en_US; C5e diplomacy and C7c formatter family extension",
+  "qualification": "Open VP caller, retained A5 displayed text, and CL12 native formatter measurements; no original binary inspection",
+  "vectors": [
+    {
+      "id": "CL12-NESTED-TEXT.01",
+      "rules": ["Implicit Localization::String text-key argument resolves before substitution"],
+      "provenance": "SOURCE+DATA",
+      "evidence": ["CvDiplomacyAI::GetDiploStringForMessage", "CvGame::GetDiploResponse", "A5 France state 12"],
+      "input": {"key": "TXT_KEY_HUMAN_DOF_SO_AI_DOF_4", "argument": "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "form": 1},
+      "expected": {"result": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation."}
+    },
+    {
+      "id": "CL12-NESTED-TEXT.02",
+      "rules": ["Civilization key is a text argument"],
+      "provenance": "SOURCE+DATA",
+      "input": {"key": "{1}", "argument": "TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "form": 1},
+      "expected": {"result": "The Netherlands"}
+    },
+    {
+      "id": "CL12-NESTED-TEXT.03",
+      "rules": ["Leader key is a text argument"],
+      "provenance": "SOURCE+DATA",
+      "input": {"key": "{1}", "argument": "TXT_KEY_LEADER_NAPOLEON", "form": 1},
+      "expected": {"result": "Napoleon"}
+    },
+    {
+      "id": "CL12-NESTED-TEXT.04",
+      "rules": ["Literal sentences are not searched and rewritten"],
+      "provenance": "SOURCE",
+      "input": {"key": "{1}", "argument": "literal TXT_KEY_CIV_NETHERLANDS_SHORT_DESC", "form": 1},
+      "expected": {"result": "literal TXT_KEY_CIV_NETHERLANDS_SHORT_DESC"}
+    },
+    {
+      "id": "CL12-NESTED-TEXT.05",
+      "rules": ["Missing keys retain existing formatter fallback"],
+      "provenance": "SOURCE",
+      "input": {"key": "{1}", "argument": "TXT_KEY_CL12_MISSING_TEST", "form": 1},
+      "expected": {"result": "TXT_KEY_CL12_MISSING_TEST"}
+    }
+  ]
+}

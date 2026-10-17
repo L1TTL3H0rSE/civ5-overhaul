@@ -839,6 +839,7 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 #endif
 
 #include "tutorial_settings.h"
+#include "cl12_probe/memory.h"
 struct Engine : EngineStubs {
     bool tutorialConfigured;
     int tutorialLevel;
@@ -1326,6 +1327,7 @@ struct Engine : EngineStubs {
         greetingPlayer = player; ui.diploActive = true;
     }
     void update(ICvGame1* game) {
+        cl12RunningMemoryGate();
         ++g.nativeUpdateSerial; g.insideNativeUpdate = true;
         { CL9_SCOPE(NativeUpdate) game->Update(); }
         g.insideNativeUpdate = false;
@@ -1760,7 +1762,10 @@ static bool playTurn(ICvGameContext1* ctx, Engine& engine, std::string& err, boo
     turnProgress(ctx, start, 0, began, "running");
     for (; frames < 100000 && GetTickCount() - t0 < timeout; ++frames) {       // cooperative bound between engine frames
         game->UpdateTestEndTurn();
-        if (game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()] && strcmp(g.arg("inject"), "stuckturn")) {   // stuckturn: nobody ends the turn
+        const char* resumeLab=getenv("CIV5_CL12_RESUME_LAB");
+        // Qualification of loaded Post-turn state: native frames, no button command.
+        bool frameOnly=resumeLab && !strcmp(resumeLab,"1");
+        if (!frameOnly && game->GetGameTurn() == start && human->IsTurnActive() && !engine.turnComplete[human->GetID()] && strcmp(g.arg("inject"), "stuckturn")) {   // stuckturn: nobody ends the turn
             if (engine.ui.endTurn) {
                 if (!autoSkip && presses) { err = "explicit end_turn was cancelled by the engine"; return false; }
                 if (!journal(ctx, "human_active", human->GetID(), -1, "end_turn", "{}")) return false;

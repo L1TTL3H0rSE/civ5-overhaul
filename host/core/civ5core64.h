@@ -204,6 +204,12 @@ CIV5CORE_API const char* civ5core_localize(civ5core_handle handle,const char* ke
 /* CL8 opt-in, install immediately after CL4 on the root before caching bindings.
  * Native functions keep idle behavior; while interactive diplomacy is suspended
  * only the explicit read list and shared-boundary answers are admitted.
+ * CL12 callback_reads adds GetEspionageSpies for the current message recipient
+ * and the audited NotificationPanel continuation (see pending_lua_operations).
+ * State-12 callbacks may ClearItems on the actual UI scratch deal outside a
+ * response transaction (zero serialized bytes; not a gameplay deal mutation).
+ * State-4 callbacks may initialize only that scratch deal's From/To participants
+ * to the current recipient/speaker. No gameplay proposal is modified.
  * A dispatcher callback receives the original five AILeaderMessage arguments.
  * Dispatch returns 1 delivered, 0 no new message, -1 error; it preserves the stack.
  * The callback index refers to a function on this state's stack (not a registry ref).
@@ -211,7 +217,7 @@ CIV5CORE_API const char* civ5core_localize(civ5core_handle handle,const char* ke
 CIV5CORE_API int civ5core_lua_install_pending(civ5core_handle handle, lua_State* root);
 CIV5CORE_API int civ5core_lua_dispatch_pending(civ5core_handle handle, lua_State* state, int callback_index);
 // Execute an original button handler atomically: one staged player_v1 answer on success.
-// Scratch ClearItems is permitted only as offer-refusal preparation in this call.
+// In this call, scratch ClearItems remains state-4 offer-refusal preparation only.
 CIV5CORE_API int civ5core_lua_pending_response(civ5core_handle handle, lua_State* state, int callback_index);
 CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle);
 /* Connect the client's existing C4l GameEvents namespace to native synchronous

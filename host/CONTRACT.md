@@ -1,3 +1,61 @@
+# CL12 returned diplomacy and Post-turn continuation
+
+**Delivery is PARTIAL.** The frozen CL12 bundle uses the accepted CL11 gamecore,
+because its 8192 MiB rebuild-link gate was unavailable. Host/core changes are
+delivered; the nested-text source fix is not linked into that gamecore, and its
+matching gamecore PDB is missing. Library-vector success does not close these
+delivery gaps.
+
+CL12's [exact boundary](core/README.md#cl12) adds state-12 scratch ClearItems,
+recipient-only GetEspionageSpies and the specifically audited NotificationPanel
+continuation. `callback_reads` and `callback_effects` enumerate these separately
+from CL8 pure reads and CL10 cache writes. No permission is inferred from a
+Get/Is name. ClearItems operates on the UI scratch object, outside serialized
+proposed/current/historical deals; measured raw pairs and matching standalone
+reads establish its zero-byte serialized effect. State-4 response ClearItems
+retains its staged, atomic offer-refusal meaning.
+
+Original state-4 TradeLogic may initialize only the scratch From/To participants
+to the current recipient/speaker. The existing UI installer also exposes
+`IsAIRequestingConcessions()` from the actual stored engine UI flag. These
+additions do not admit gameplay deal edits, arbitrary players/receivers, response
+reentry, synchronous hooks or AI-progress callbacks. Other missing providers
+remain explicit errors. The unchanged client's exact reached boundary, including
+any remaining callback/provider failures, is reported separately from native
+probe success; client integration belongs to C5h.
+
+The source fix resolves nested civilization/leader text-key arguments in the
+native String overload before message substitution. Composed text, grammatical forms, literals
+and missing-key fallback retain their previous paths. The C7c/C5e-style vectors
+pass in the library-only executable. Integrated/client text acceptance remains
+NOT RUN; the frozen gamecore still delivers the raw Netherlands key.
+
+For the owner's specific Post-turn T128 save, native frame-only continuation
+matches the ordinary driver's serialized boundaries through T129, in both the
+attached core and standalone host. Therefore the existing
+`end_turn_interactive` call immediately after this load is the gameplay-equivalent
+continuation contract for C5h. Load itself does not start a hidden scheduler.
+The client must initiate continuation without another user End Turn input and
+route the actual active-player-turn-end event/state to original ActionInfoPanel:
+transient NEXT TURN, then PLEASE WAIT while the AI is processed, then the original
+leader dialog. This is not a policy to end arbitrary mid-turn saves, nor proof
+of the closed executable's internal scheduling implementation or identical
+adapter traces.
+
+The [CL12 evidence](../stand/evidence/cl12-state12.json) records measured bundle
+identities, provisional versus final runs, native exit status, raw byte counts,
+standalone matches, unchanged-client limits, missing regression inputs and the
+one-slot receipt ledger. The 43-civ link requires 8192 MiB free commit; no earlier
+DLL or unrun regression is silently promoted when this gate is unavailable.
+Other compile/link runs require 6144 MiB, native starts 4096 MiB, and cooperative
+running-process checks 1024 MiB. Failed gates wait 60 seconds without killing
+anything. The frozen core retains additional 6144 MiB guards at open/load_save;
+the runner honors these and does not claim that those two entry points are
+usable at the lower task floors. A proven refusal before GameCore loads is
+NOT RUN with its original failed receipt retained, not a completed regression.
+CL12 writes only its E area, with C >=30 GiB, E >=100 GiB and a 40 GiB
+task cap. Existing VP patch order is preserved; no new patch is added.
+
 # CL11 case mapping, pending opinion and SQL errors
 
 CL11's [exact boundary](core/README.md#cl11) supersedes the three historical

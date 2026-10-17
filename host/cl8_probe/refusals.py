@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--bundle',type=Path,default=ROOT/'host/out/cl8')
     parser.add_argument('--cl10',action='store_true',help='explicit CL10 audited PreGame/cache-read profile')
     parser.add_argument('--cl11',action='store_true',help='explicit audited pending opinion callback read; requires --cl10')
+    parser.add_argument('--cl12',action='store_true',help='explicit scratch-clear and espionage callback qualification; requires --cl11')
     args=parser.parse_args();out=args.out.resolve()
     assert (ROOT/'host/work/cl8').resolve() in out.parents and not out.exists()
     out.mkdir();os.environ.update(cl3.ENVIRONMENT,CIV5_CL8_ROOT='D:/civ5-cl8-20261012',
@@ -44,7 +45,7 @@ def main():
         reply=core.json('end_turn_interactive',90000)
         assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==9
         before=core.json('observe');legal=core.json('legal_commands')
-        report['native']=native_refusals(core,core.json('pending_lua_operations'),args.cl10,args.cl11)
+        report['native']=native_refusals(core,core.json('pending_lua_operations'),args.cl10,args.cl11,args.cl12)
         report['abi']=abi_refusals(core,out)
         core.execute('CL10AuditedProfile='+str(args.cl10).lower())
         report['providers']=core.execute('''local allowed={GetScratchDeal=true,GetLeaderHeadRootUp=true,
