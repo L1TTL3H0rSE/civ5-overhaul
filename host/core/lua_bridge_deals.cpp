@@ -10,7 +10,8 @@ int cl10Proposal(lua_State* L) {
     bool failed=false;
     try {
         bool exists=lua_toboolean(L,lua_upvalueindex(2))!=0;
-        bool pending=!exists && cl8Suspended() && g.diplomacyFrom>=0 && !core->engine.response.active;
+        // CL13: the original Back/Refuse chain reads the recipient's proposal inside the answer transaction.
+        bool pending=!exists && cl8Suspended() && g.diplomacyFrom>=0;
         checkClientLua(bridgeHandle(L),L,pending);
         requireCore(!core->engine.hooks.executing && !core->engine.progressExecuting && !core->engine.opinionRead,
             "CL10 proposal queries require idle UI outside hooks, opinion and progress callbacks");
@@ -33,7 +34,7 @@ int cl10Proposal(lua_State* L) {
 int cl12Concessions(lua_State* L) {
     bool failed=false;
     try {
-        bool pending=cl8Suspended() && g.diplomacyFrom>=0 && !core->engine.response.active;
+        bool pending=cl8Suspended() && g.diplomacyFrom>=0;
         checkClientLua(bridgeHandle(L),L,pending);
         requireCore(!core->engine.hooks.executing && !core->engine.progressExecuting && !core->engine.opinionRead,
             "CL12 concession state requires idle or returned diplomacy UI");
