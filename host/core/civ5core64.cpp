@@ -261,11 +261,24 @@ void releaseTurnFiber() {
     if (core->convertedThread) { ConvertFiberToThread(); core->convertedThread = false; }
     core->callerFiber = NULL;
 }
-void commitGate() {
+// Decision 113 phase rule: opening/loading a native engine needs 4096 MB free commit; the 1024 MB
+// floor inside an already running process is the separate cooperative running gate. Every check is
+// appended to CIV5_ENGINE_MEMORY_LOG when set (kept out of compared output directories); a refusal
+// is also written to stderr and returned as the core error.
+const unsigned kStartCommitMb = 4096;
+void commitGate(const char* phase) {
     PERFORMANCE_INFORMATION info = {}; info.cb = sizeof info;
     requireCore(GetPerformanceInfo(&info, sizeof info) != FALSE, "cannot read free system commit");
-    requireCore((info.CommitLimit - info.CommitTotal) * (unsigned __int64)info.PageSize >= 6144ULL * 1024 * 1024,
-                "free system commit below 6144 MB; wait 60 seconds and retry");
+    double mb = double(info.PageSize) / (1024.0 * 1024.0), freeMb = double(info.CommitLimit - info.CommitTotal) * mb;
+    bool admitted = freeMb >= kStartCommitMb;
+    char line[512];
+    _snprintf(line, sizeof line, "{\"phase\":\"%s\",\"pid\":%lu,\"time\":%.0f,\"free_commit_mb\":%.3f,\"commit_limit_mb\":%.3f,\"minimum_mb\":%u,\"admitted\":%s}\n",
+              phase, GetCurrentProcessId(), double(time(NULL)), freeMb, double(info.CommitLimit) * mb, kStartCommitMb, admitted ? "true" : "false");
+    line[sizeof line - 1] = 0;
+    char path[32768]; DWORD n = GetEnvironmentVariableA("CIV5_ENGINE_MEMORY_LOG", path, sizeof path);
+    if (n && n < sizeof path) if (FILE* log = fopen(path, "ab")) { fputs(line, log); fclose(log); }
+    if (!admitted) fputs(line, stderr);
+    requireCore(admitted, "free system commit below 4096 MB for native open/load; wait 60 seconds and retry");
 }
 std::string absolutePath(const char* path) {
     requireCore(path && *path, "empty required path");
@@ -370,7 +383,7 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
     if (core) { coreError = "one live core per process is supported"; return 0; }
     try {
         requireCore(options && options->size == sizeof *options, "invalid options size");
-        commitGate();
+        commitGate("open");
         std::string directory = absolutePath(game), dbPath = absolutePath(database), textPath = absolutePath(text);
         std::string out = absolutePath(options->output_directory), dll = directory + "\\CvGameCore_Expansion2.dll";
         existingFile(dll); existingFile(dbPath); existingFile(textPath);
@@ -427,7 +440,7 @@ extern "C" int civ5core_set_tutorial_settings(civ5core_handle id, const char* pa
 extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
     coreError.clear();
     try {
-        checkHandle(id); requireCore(!core->initialized, "load_save requires a new core; close after a failed load"); commitGate();
+        checkHandle(id); requireCore(!core->initialized, "load_save requires a new core; close after a failed load"); commitGate("load_save");
         std::string save = absolutePath(path); existingFile(save); g.args["save"] = save;
         char self[MAX_PATH]; HMODULE module = NULL;
         requireCore(GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,

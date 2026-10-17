@@ -1,0 +1,215 @@
+"""CL13: response-window reads with raw before/after pairs, then the original OnClose/OnBack
+bodies with the nested NotificationPanel/tutorial chain inside the answer transaction, and the
+exact standalone replay inherited from CL12."""
+import argparse
+import ctypes as c
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+from common import ROOT,WORK,BUNDLE,cl3,configure,gate,disk_wait,loaded_gamecore,copy
+CL12=ROOT/'host/cl12_probe'
+DISCUSSION=Path.home()/"Documents/My Games/Sid Meier's Civilization 5/MODS/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua"
+sys.path.insert(0,str(ROOT/'host/cl10_probe'))
+from pregame import Probe
+from cache import difference
+from host.cl8_probe.pending import original_calls, native_refusals
+from host.cl5_probe.interactive import envelope
+
+SPIES = '''local rows=Players[0]:GetEspionageSpies();local out={}
+for _,row in ipairs(rows) do local keys={};for k in pairs(row) do keys[#keys+1]=k end;table.sort(keys)
+local fields={};for _,k in ipairs(keys) do fields[#fields+1]=k..'='..tostring(row[k]) end
+out[#out+1]=table.concat(fields,';') end;return table.concat(out,'|')'''
+CLEAR = "local deal=UI.GetScratchDeal();local before=deal:GetNumItems();deal:ClearItems();return tostring(before)..':'..tostring(deal:GetNumItems())"
+
+
+def replay(out,save,mods,report):
+    directory=out/'host';disk_wait('CL13 standalone inputs',out/'disk-gates.jsonl');cl3.copy_databases(directory)
+    command=[str(BUNDLE.resolve()/'civ5host64.exe'),'--mode','load','--out',str(directory),
+        '--game',str(BUNDLE.resolve()),'--dll',str(BUNDLE.resolve()/'CvGameCore_Expansion2.dll'),
+        '--db',str(directory/'gameplay.db'),'--text',str(directory/'localization.db'),'--save',str(save),
+        '--turns','0','--command','none','--diagnostics','full','--observe-players','0',
+        '--observation-version','2','--mods',str(mods),'--session','stdio','--profile','owner-game',
+        '--tutorial-settings-copy',str(out/'UserSettings.ini')]
+    gate('CL13 standalone load');began=time.perf_counter()
+    with (directory/'host.log').open('wb') as log:
+        child=subprocess.Popen(command,cwd=directory,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log)
+        def receive():
+            data=child.stdout.readline(32*1024*1024);assert data.endswith(b'\n'),data[-1000:]
+            return json.loads(data)
+        def send(line):
+            disk_wait('CL13 standalone command',out/'disk-gates.jsonl')
+            child.stdin.write((line+'\n').encode());child.stdin.flush();return receive()
+        seq=0;closed=False
+        try:
+            assert receive()['status']=='ready'
+            if report.get('resume_state'):
+                assert send('cl12_resume_state')==report['resume_state']
+            if report.get('scratch_fixture'):assert send('cl12_seed_scratch') is True
+            if report.get('spy_fixture'):assert send('cl12_seed_spy') is True
+            reply=send(report['outer']);seq=reply['id']
+            for row in report['decisions']:
+                assert reply['status']=='pending' and reply['id']==row['pending']['id'],reply
+                for read in row['reads']:
+                    actual=send('cl12_probe '+read['operation'])
+                    assert actual==dict(ok=True,value=read['value']),actual
+                    for suffix in ('before','after'):
+                        name=f'state_cl10_cl12_p{row["speaker"]}_{read["operation"]}_{suffix}.bin'
+                        assert (out/'core'/name).read_bytes()==(directory/name).read_bytes(),name
+                    read['standalone_bytes_equal']=True
+                reply=send(row['answer_request']);seq=reply['id']
+            assert reply['status']=='ok' and reply['turn']==129,reply
+            assert (out/'core'/f'state_step_{seq}.bin').read_bytes()==(directory/f'state_step_{seq}.bin').read_bytes()
+            reply=send(f'1 {seq+1} close');closed=True;assert reply['status']=='closed'
+        finally:
+            if not closed and child.poll() is None:
+                child.stdin.write(f'1 {seq+1} close\n'.encode());child.stdin.flush()
+            child.stdin.close();status=child.wait();child.stdout.close()
+    assert status==0,status
+    return dict(status='PASS',pid=child.pid,finished=time.time(),seconds=time.perf_counter()-began,
+        command=command,final_raw_bytes_equal=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--name',required=True)
+    parser.add_argument('--spy-fixture',action='store_true')
+    parser.add_argument('--scratch-fixture',action='store_true')
+    parser.add_argument('--frames-only',action='store_true');args=parser.parse_args();configure()
+    os.environ.update(CIV5_CL10_READ_LAB='1',CIV5_CL12_READ_LAB='1',CIV5_STATE_DUMP='1')
+    os.environ.pop('CIV5_CL7_LAB_CASE',None)
+    if args.frames_only:os.environ['CIV5_CL12_RESUME_LAB']='1'
+    out=(WORK/args.name).resolve();out.mkdir();cl3.WORK=WORK/'inputs'
+    save=(WORK/'inputs'/cl3.SAVE).resolve();mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
+    report=dict(status='RUNNING',input=cl3.info(save),started=time.time(),spy_fixture=args.spy_fixture,
+        scratch_fixture=args.scratch_fixture,frames_only=args.frames_only,decisions=[],
+        binaries=[cl3.info(BUNDLE/n) for n in ('civ5core64.dll','CvGameCore_Expansion2.dll','civ5host64.exe','r1_lua.dll')])
+    report['tutorial_settings_copy']=[]
+    copy(ROOT/'host/work/r12/tutorial-02/UserSettings.ini',out/'UserSettings.ini',report['tutorial_settings_copy'])
+    core=Probe(BUNDLE.resolve(),out)
+    cl3.signature(core.dll,'civ5core_set_tutorial_settings',c.c_int,[c.c_uint64,c.c_char_p])
+    original_load=core.dll.civ5core_load_save
+    def configured_load(handle,path):
+        core.checked(core.dll.civ5core_set_tutorial_settings(handle,cl3.encoded(out/'UserSettings.ini')))
+        return original_load(handle,path)
+    core.dll.civ5core_load_save=configured_load
+    cl3.signature(core.dll,'civ5core_cl10_probe_snapshot',c.c_int,[c.c_uint64,c.c_char_p])
+    def snapshot(label):
+        disk_wait('CL13 snapshot '+label,out/'disk-gates.jsonl')
+        core.checked(core.dll.civ5core_cl10_probe_snapshot(core.handle,label.encode()))
+        return out/'core'/('state_cl10_'+label+'.bin')
+    try:
+        report['load']=core.open(out/'core',save,mods)
+        native=loaded_gamecore()
+        if hasattr(native,'Civ5CL12ResumeRead'):
+            cl3.signature(native,'Civ5CL12ResumeRead',c.c_char_p,[])
+            report['resume_state']=json.loads(native.Civ5CL12ResumeRead())
+        if args.scratch_fixture:
+            core.execute('CL5Deal:SetFromPlayer(0);CL5Deal:SetToPlayer(9);CL5Deal:AddGoldTrade(0,1);assert(CL5Deal:GetNumItems()==1)')
+        if args.spy_fixture:core.execute('Players[0]:EspionageCreateSpy()')
+        report['idle_spies']=core.execute('return Players[0]:GetEspionageSpies()',1)[0]
+        report['outer']=next(a['request'] for a in core.json('legal_commands')['commands'] if a['type']=='end_turn')
+        report['original_sources']=original_calls(core,True)
+        core.execute('function CL8Receive() UIManager.current=ContextPtr end')
+        reply=core.json('end_turn_interactive',90000)
+        for speaker,state in ((9,12),(16,4)):
+            assert reply['status']=='pending_decision' and reply['legal']['diplomacy']['from']==speaker,reply
+            assert reply['legal']['diplomacy']['state']==state,reply
+            row=dict(speaker=speaker,state=state,pending=reply,reads=[]);report['decisions'].append(row)
+            row['turn_callbacks']=[]
+            while True:
+                batch=core.json('drain_events')
+                if not batch:break
+                row['turn_callbacks'] += [e for e in batch if e.get('name') in
+                    ('ui.PublishActivePlayerTurnEnd','ui.PublishActivePlayerTurnStart','ui.PublishEndTurnDirty','ui.PublishPlayerTurnStatus')]
+            assert core.dispatch()==1
+            ops=core.json('pending_lua_operations');report['operations']=ops
+            assert set(ops['callback_reads'])==set(['Player.GetOpinionTable','Player.GetEspionageSpies','UI.IsAIRequestingConcessions',
+                'Game.GetTutorialLevel','Game.IsStaticTutorialActive','Game.IsPaused']+cl3.read(CL12/'civ-list-reads.json'))
+            allowed=dict(ops,reads=ops['reads']+ops['cache_reads']+ops['callback_reads']+(['Deal.ClearItems'] if state==12 else ['Deal.SetFromPlayer','Deal.SetToPlayer']))
+            row['unlisted_refusals']=native_refusals(core,allowed)
+            row['argument_refusals']=core.execute('''local result={};for _,f in ipairs({
+                function() return Players[9]:GetEspionageSpies() end,
+                function() return Players[0]:GetEspionageSpies(0) end,
+                function() return UI.HasMadeProposal(9) end,
+                function() return UI.IsAIRequestingConcessions(0) end,
+                function() return UI.GetScratchDeal():SetFromPlayer(9) end,
+                function() return UI.GetScratchDeal():SetToPlayer(0) end,
+                function() return LuaTypes.Deal.ClearItems({}) end}) do
+                local ok,err=pcall(f);assert(not ok);result[#result+1]=err end;return result''',1)[0]
+            readings=([('clear',CLEAR)] if state==12 else [('parties',
+                'local deal=UI.GetScratchDeal();deal:SetFromPlayer(0);deal:SetToPlayer(16);return tostring(deal:GetFromPlayer())..\':\'..tostring(deal:GetToPlayer())')])+[
+                ('spies',SPIES),('civlist',(CL12/'civ_list.lua').read_text()),
+                ('proposal','return tostring(UI.HasMadeProposal(0))'),
+                ('concessions','return tostring(UI.IsAIRequestingConcessions())'),
+                ('tutorial',"return tostring(Game.GetTutorialLevel())..':'..tostring(Game.IsStaticTutorialActive())..':'..tostring(Game.IsPaused())")]
+            if args.spy_fixture:readings=[('spies',SPIES)]
+            for operation,script in readings:
+                label=f'cl12_p{speaker}_{operation}';before=snapshot(label+'_before')
+                value=core.execute(script,1)[0];after=snapshot(label+'_after')
+                reading=dict(operation=operation,value=value,**difference(before,after,out/(label+'-diff.json')))
+                row['reads'].append(reading);assert reading['changed_bytes']==0,reading
+                if operation=='clear' and args.scratch_fixture:assert value=='1:0',value
+                if operation=='parties':assert value=='0:16',value
+            row['spies']=core.execute('return Players[0]:GetEspionageSpies()',1)[0]
+            if args.spy_fixture:assert row['spies'],'marked spy fixture did not produce a spy'
+            if state==4:
+                core.execute('''g_bPVPTrade=false;g_bTradeReview=false;g_Deal=CL5Deal;g_iThem=16;g_iUs=0
+                    g_bAIMakingOffer=true;g_iDiploUIState=4;g_iConcessionsPreviousDiploUIState=-1;g_bMessageFromDiploAI=true''')
+            # CL13: the reads reached inside the answer transaction (UIManager:DequeuePopup ->
+            # LeaderHeadRoot/NotificationPanel UpdateCivListNow, TradeLogic TryDismissTutorial).
+            core.execute('CL13Spies=function() '+SPIES+' end;CL13CivList=function() '+(CL12/'civ_list.lua').read_text()+' end;'
+                +'''function CL13Chain() CL13Values={CL13Spies(),CL13CivList(),tostring(UI.HasMadeProposal(0)),
+                    tostring(UI.IsAIRequestingConcessions()),tostring(Game.GetTutorialLevel())..':'..tostring(Game.IsStaticTutorialActive())..':'..tostring(Game.IsPaused())} end
+                function CL13ReadsOnly() '''+('' if state==12 else 'CL5Deal:ClearItems();Players[16]:DoTradeScreenClosed(true);')+''' CL13Values=nil;CL13Chain()
+                    -- A refused mutation invalidates the transaction: measured reads, no submitted answer.
+                    pcall(function() Players[0]:ChangeGold(1) end) end''')
+            label=f'cl13_p{speaker}_response';before=snapshot(label+'_before')
+            ok,error=core.respond('CL13ReadsOnly');after=snapshot(label+'_after')
+            values=core.execute('return CL13Values',1)[0]
+            idle=core.execute('CL13Chain();return CL13Values',1)[0]
+            row['response_reads']=dict(response_refused_without_answer=not ok,error=error,values_equal_outside_response=values==idle,
+                after_staged_clear=state==4,values=values,**difference(before,after,out/(label+'-diff.json')))
+            assert not ok and values and values==idle and row['response_reads']['changed_bytes']==0,row['response_reads']
+            row['atomic_ui_refusals']=[]
+            request_log=out/'core/core_requests.jsonl'
+            requests=request_log.read_bytes() if request_log.exists() else b''
+            items=core.execute('return CL5Deal:GetNumItems()',1)
+            for call in ('UI.HasMadeProposal(9)','UI.IsAIRequestingConcessions(0)','Players[0]:ChangeGold(1)')+(() if state==12 else ('CL5Deal:GetNumItems()',)):
+                answer='UI.RequestLeaveLeader()' if state==12 else 'Players[16]:DoTradeScreenClosed(true)'
+                clear='' if state==12 else 'CL5Deal:ClearItems();'
+                core.execute('function CL13InvalidResponse() '+clear+'pcall(function() '+call+' end);'+answer+' end')
+                ok,error=core.respond('CL13InvalidResponse');assert not ok and error,call
+                assert (request_log.read_bytes() if request_log.exists() else b'')==requests
+                assert core.execute('return CL5Deal:GetNumItems()',1)==items
+                row['atomic_ui_refusals'].append(dict(call=call,error=error,request_unchanged=True,scratch_unchanged=True))
+            sequence=core.json('legal_commands')['next_sequence']
+            # The client's DequeuePopup synchronously runs the hide/show handlers (CL12 trace).
+            core.execute('''if not CL13Dequeue then CL13Dequeue=UIManager.DequeuePopup
+                function UIManager:DequeuePopup(context) CL13Dequeue(self,context);CL13Values=nil;CL13Chain() end end''')
+            if state==12:
+                # C5e: state 12 is answered by VP DiscussionDialog's BackButton (OnBack), installed body.
+                text=DISCUSSION.read_bytes().decode('latin-1');start=text.index('function OnBack(bForce)')
+                body=text[start:text.index('Controls.BackButton:RegisterCallback',start)]
+                row['discussion_source']=dict(cl3.info(DISCUSSION),body=body)
+                core.execute('Controls=Controls or {};Controls.LeaderPanel={SetHide=function() end};g_bCanGoBack=true\n'
+                    +body.replace('function OnBack(bForce)','function CL13DiscussionBack(bForce)',1))
+            ok,error=core.respond('CL13DiscussionBack' if state==12 else 'OnBack')
+            assert ok,error
+            row['answer_chain_values']=core.execute('return CL13Values',1)[0]
+            assert row['answer_chain_values'],'nested chain did not run inside the answer'
+            row['answer_request']=json.loads((out/'core/core_requests.jsonl').read_text().splitlines()[-1])['request']
+            assert row['answer_request']==f'1 {sequence} 128 diplomacy 0 -1 diplomacy_choice {speaker} 0 -'
+            reply=core.json('end_turn_interactive',90000)
+        report['final']=reply
+        assert reply['turn']==129 and reply['status']=='pending_decision' and reply['decision_kind']=='mandatory_choice',envelope(reply)
+        core.close();report['replay']=replay(out,save,mods,report);report['status']='PASS'
+    except Exception as error:
+        report.update(status='FAIL',error=str(error)[:2000]);raise
+    finally:
+        core.close();assert cl3.info(save)==report['input'];report['finished']=time.time();cl3.write(out/'run.json',report)
+    print('PASS',args.name)
+
+
+if __name__=='__main__':main()

@@ -1,3 +1,31 @@
+# CL13 response window, phase memory gates and relinked gamecore
+
+CL13's [exact boundary](core/README.md#cl13) completes the original answer
+transactions of the two T128 decisions. Inside `civ5core_lua_pending_response`,
+`UI.HasMadeProposal(recipient)` and `UI.IsAIRequestingConcessions()` are now
+readable (published as `response_reads`). After a staged state-4 `ClearItems`,
+the original DequeuePopup hide/show chain may still use non-`Deal` CL8 reads,
+`callback_reads` and recipient `GetEspionageSpies`, as long as no argument is the
+uncleared scratch deal (`after_staged_clear`). Everything else keeps its
+CL8-CL12 meaning: `Deal` receivers, cache reads, mutations, second answers and
+unrelated closes refuse and invalidate the whole transaction, with no command
+submitted. `UI.ProposedDealExists` is not reached in either chain and stays
+idle-only. Raw before/after pairs around answerless responses that execute the
+whole chain change 0 serialized bytes, and the values equal the same reads
+outside the response.
+
+`civ5core_open` and `civ5core_load_save` apply decision 113: they refuse below
+**4096 MB** free system commit with an explicit error. Every check is appended
+to `CIV5_ENGINE_MEMORY_LOG` when that is set; a refusal also goes to stderr. Inside a
+running process the 1024 MB floor is the cooperative running gate. Compiler and
+linker runs still require 6144 MB (including the 43-civ link per the CL13 brief).
+
+The CL13 bundle relinks `CvGameCore_Expansion2` with CL12's nested-text fix.
+The delivered France message now contains "The Netherlands" and equals the
+original's sentence. The [CL13 evidence](../stand/evidence/cl13-response-window.json)
+indexes runs, pairs, gate logs, identities and the regression ledger. Existing
+VP patch order is preserved; no new patch is added.
+
 # CL12 returned diplomacy and Post-turn continuation
 
 **Delivery is PARTIAL.** The frozen CL12 bundle uses the accepted CL11 gamecore,

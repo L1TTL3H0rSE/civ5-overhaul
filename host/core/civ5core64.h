@@ -21,6 +21,8 @@ typedef struct civ5core_options {
  * Caller creates Lua with shared r1_lua.dll and must lua_close it BEFORE close.
  * close refuses while its attached state is alive; closed handles never rebind.
  * Zero is failure. last_error remains valid until the next ABI call.
+ * CL13: open and load_save refuse below 4096 MB free system commit (decision 113);
+ * each check is appended to CIV5_ENGINE_MEMORY_LOG when that variable names a file.
  */
 CIV5CORE_API civ5core_handle civ5core_open(const char* game_directory,
     const char* gameplay_db_copy, const char* text_db_copy, const civ5core_options* options);
@@ -218,6 +220,8 @@ CIV5CORE_API int civ5core_lua_install_pending(civ5core_handle handle, lua_State*
 CIV5CORE_API int civ5core_lua_dispatch_pending(civ5core_handle handle, lua_State* state, int callback_index);
 // Execute an original button handler atomically: one staged player_v1 answer on success.
 // In this call, scratch ClearItems remains state-4 offer-refusal preparation only.
+// CL13: UI.HasMadeProposal(recipient) and UI.IsAIRequestingConcessions() are readable inside it
+// ("response_reads"); after a staged ClearItems, non-Deal reads that do not pass the scratch deal remain.
 CIV5CORE_API int civ5core_lua_pending_response(civ5core_handle handle, lua_State* state, int callback_index);
 CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle);
 /* Connect the client's existing C4l GameEvents namespace to native synchronous

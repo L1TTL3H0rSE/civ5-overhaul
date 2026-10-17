@@ -1,3 +1,45 @@
+# CL13
+
+**PARTIAL — ENGINE, 17 October 2026.** The original answer transactions of
+both T128 decisions now complete inside `civ5core_lua_pending_response`.
+`UI.HasMadeProposal`/`UI.IsAIRequestingConcessions` are readable in the response
+(CL12's stop at NotificationPanel.lua:1591), and after the staged state-4
+`ClearItems` the DequeuePopup hide/show chain keeps its non-Deal reads
+(22 NotificationPanel reads, recipient GetEspionageSpies, three Tutorial reads,
+CL8 pure reads) unless an argument is the uncleared scratch deal. Final-bundle
+native probe `state13-03` exit 0: answerless responses executing the whole chain
+change **0 serialized bytes** (2 raw pairs, values equal to the same reads
+outside the response); the 12 CL12 window-read pairs are again 0 bytes; refused
+calls (wrong recipient/arity, ChangeGold, scratch GetNumItems after clear) still
+invalidate atomically; installed VP DiscussionDialog `OnBack` submits
+`diplomacy_choice 9 0`, EUI TradeLogic `OnBack` submits `diplomacy_choice 16 0`,
+both with the nested chain run inside DequeuePopup, then **T129
+mandatory_choice, blocking_type 2**. The standalone host replay is byte-equal.
+
+The unchanged client built from this worktree (client.exe
+606fa14b…f7b7) on the final bundle (`cl13-m3-01`, FHD physical): the five
+state-12 subscribers complete, the original Back is clicked and
+`civ5core_lua_pending_response` **accepts 9 0**; (16,4) is reached and its five
+subscribers complete. It stops before Refuse: DiploTrade/CancelButton is shown,
+enabled and labelled REFUSE in the tree but the frame draws no text, so the
+client's rendered/unoccluded control check finds 0 matches (font input, not an
+engine refusal). A rerun after the existing C7d x2 font selection (private CL13 profiles only, `cl13-m3-02`) draws the whole trade screen, including REFUSE and ACCEPT, yet the client's C5B-CONTROL check still reports 0 rendered/enabled/unoccluded matches for `diplotrade.xml/CancelButton`. This is the unchanged client's own control matching (C5h), not an engine refusal: no pending-callback failure and no response refusal is recorded. **Client R129/H130: NOT reached** (stops at (16,4) before Refuse).
+
+`civ5core_open`/`civ5core_load_save` now refuse below **4096 MB** (decision 113)
+instead of a flat 6144, with an explicit error, stderr line and
+`CIV5_ENGINE_MEMORY_LOG` rows (all 4096 checks of this task admitted). The
+43-civ gamecore is relinked with CL12's nested-text fix: integrated native
+String/Locale vectors 5/5, and the client's delivered France message equals the
+original "Your friendship with The Netherlands is an example to us all, …".
+The 6144 link gate waited 57 logged minutes (free commit down to 541 MB) and
+opened when the Z: pagefile grew (CommitLimit 43,028 → 48,840 MB).
+
+The full bundle `E:/civ5-cl13-20261017/host-out/cl13` has six binaries, five
+PDBs, four import libraries, manifest, build.json and bare-name SHA256SUMS.
+One-slot final-bundle regressions: **66 PASS / 0 FAIL / 94 NOT RUN (93 by the admission budget, `cl2` missing its seven baseline binaries); CL11's 78 PASS rows: 66 PASS, 0 FAIL, 12 NOT RUN; 59 of CL12's 153 NOT RUN rows now PASS and CL12's two FAIL rows PASS**. Patch check PASS (script:
+11 x86 / 17 x64; build applied the 21 tracked x64 patches in order); no new
+patch, no vp-src/client edits. Evidence: `stand/evidence/cl13-response-window.json`.
+
 # CL12
 
 **PARTIAL — ENGINE, 17 October 2026.** State-12 scratch ClearItems and the

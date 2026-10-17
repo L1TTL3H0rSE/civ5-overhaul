@@ -157,9 +157,21 @@ int cl8NativeCall(lua_State* L) {
         } else if(core->busy) {
             requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");
             if(cl8StageClear(L,type,name)) return 0;
+            // CL13: after the staged clear only the refusal mutates; reads that cannot observe the
+            // uncleared scratch deal (no Deal receiver) remain available to the hide/show chain.
+            if(core->engine.response.active && core->engine.response.clear && strcmp(name,"DoTradeScreenClosed")) {
+                CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
+                core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
+                bool passed=false;
+                for(int i=lua_gettop(L)-1;i>=1 && !passed;--i) passed=lua_rawequal(L,i,-1)!=0;
+                lua_pop(L,1);
+                requireCore(!passed,"a staged ClearItems refuses reads of the uncleared scratch deal");
+            }
             if(core->engine.response.active && core->engine.response.clear)
-                requireCore(!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"),
-                    "a staged ClearItems permits only the matching offer-refusal call");
+                requireCore((!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"))
+                    || (strcmp(type,"Deal") && (cl8ReadAllowed(type,name) || cl12CallbackRead(type,name)
+                        || (!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies")))),
+                    "a staged ClearItems permits only the matching offer-refusal call and non-deal reads");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             opinion=cl11OpinionRead(type,name);
             bool spies=!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies");
@@ -340,7 +352,9 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
             std::istringstream names(cl12CallbackReads[i].names);std::string name;
             while(names>>name) coreJson+=","+jstr(std::string(cl12CallbackReads[i].type)+"."+name);
         }
-        coreJson+="],\"callback_effects\":[{\"operation\":\"Deal.ClearItems\",\"state\":12,\"receiver\":\"UI scratch\"},"
+        coreJson+="],\"response_reads\":[\"UI.HasMadeProposal\",\"UI.IsAIRequestingConcessions\"],"
+            "\"after_staged_clear\":\"Player.DoTradeScreenClosed and non-Deal reads/callback_reads\"";
+        coreJson+=",\"callback_effects\":[{\"operation\":\"Deal.ClearItems\",\"state\":12,\"receiver\":\"UI scratch\"},"
             "{\"operation\":\"Deal.SetFromPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"recipient\"},"
             "{\"operation\":\"Deal.SetToPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"}],\"reads\":[";
         for(unsigned i=0;i<sizeof cl8Reads/sizeof *cl8Reads;++i) {
