@@ -12,7 +12,7 @@ def main():
         'r1_sqlite.dll','zlib1.dll','host-amd64.manifest')
     for name in names:
         source=BUNDLE/name;target=out/'core'/name;before=cl3.info(source)
-        disk_wait('CL13 client deploy '+name,WORK/'disk-gates.jsonl')
+        disk_wait('CL14 client deploy '+name,WORK/'disk-gates.jsonl')
         previous=cl3.info(target);shutil.copy2(source,target)
         assert cl3.info(source)==before and cl3.info(target)['sha256']==before['sha256']
         copies.append(dict(source=before,previous=previous,copy=cl3.info(target)))
@@ -21,7 +21,7 @@ def main():
     for name in ('m2-profile.json','sv-profile.json'):
         path=out/name;profile=cl3.read(path)
         profile['core']['bundle_files']={n:cl3.info(out/'core'/n) for n in names}
-        disk_wait('CL13 client profile '+name,WORK/'disk-gates.jsonl');cl3.write(path,profile)
+        disk_wait('CL14 client profile '+name,WORK/'disk-gates.jsonl');cl3.write(path,profile)
     cl3.write(WORK/(args.name+'-deployment.json'),dict(status='PASS',copies=copies,
         loaded_lua=cl3.info(out/'r1_lua.dll'),client=cl3.info(out/'client.exe')))
 

@@ -163,7 +163,10 @@ int cl8NativeCall(lua_State* L) {
             if(core->engine.response.active && core->engine.response.clear)
                 requireCore((!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"))
                     || (strcmp(type,"Deal") ? (cl8ReadAllowed(type,name) || cl12CallbackRead(type,name)
-                        || (!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies"))) : cl14ClearedDealRead(L,name)),
+                        || (!strcmp(type,"Player") && (!strcmp(name,"GetEspionageSpies")
+                            // CL14: CityStateStatusHelper.lua:203 (civ-list minor rows); a CL10 cache read
+                            // admitted in the state-12 response; no Deal receiver or argument.
+                            || !strcmp(name,"CanMajorBullyGold")))) : cl14ClearedDealRead(L,name)),
                     "a staged ClearItems permits only the matching offer-refusal call and reads of the cleared scratch deal");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             opinion=cl11OpinionRead(type,name);
@@ -347,7 +350,7 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
             while(names>>name) coreJson+=","+jstr(std::string(cl12CallbackReads[i].type)+"."+name);
         }
         coreJson+="],\"response_reads\":[\"UI.HasMadeProposal\",\"UI.IsAIRequestingConcessions\"],"
-            "\"after_staged_clear\":\"Player.DoTradeScreenClosed, non-Deal reads/callback_reads and pure reads of the eagerly cleared scratch deal\"";
+            "\"after_staged_clear\":\"Player.DoTradeScreenClosed, non-Deal reads/callback_reads and pure reads of the eagerly cleared scratch deal; Player.CanMajorBullyGold\"";
         coreJson+=",\"callback_effects\":[{\"operation\":\"Deal.ClearItems\",\"state\":12,\"receiver\":\"UI scratch\"},"
             "{\"operation\":\"Deal.SetFromPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"recipient\"},"
             "{\"operation\":\"Deal.SetToPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"}],\"reads\":[";

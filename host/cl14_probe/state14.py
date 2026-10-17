@@ -31,7 +31,8 @@ if p:IsMajorCiv() and p:IsAlive() and Teams[Players[0]:GetTeam()]:IsHasMet(p:Get
 local row={id,tostring(deal:IsPossibleToTradeItem(id,0,gold,1)),tostring(deal:IsPossibleToTradeItem(id,0,gpt,1))}
 for r=0,56 do row[#row+1]=(deal:IsPossibleToTradeItem(id,0,res,r,1) and 'T' or 'F')..(deal:IsPossibleToTradeItem(0,id,res,r,1) and 'T' or 'F') end -- Resources 0..56 (sealed modded.db)
 out[#out+1]=table.concat(row,':') end end
-deal:ResetIterator();out[#out+1]='next='..tostring((deal:GetNextItem()))
+local bully={};for id=0,63 do local m=Players[id];if m:IsMinorCiv() and m:IsAlive() then bully[#bully+1]=id..'='..tostring(m:CanMajorBullyGold(0)) end end
+deal:ResetIterator();out[#out+1]='bully='..table.concat(bully,',');out[#out+1]='next='..tostring((deal:GetNextItem()))
 return table.concat(out,'|')'''
 DUMP = '''local d=UI.GetScratchDeal();local r={d:GetFromPlayer(),d:GetToPlayer(),d:GetStartTurn(),d:GetDuration(),d:GetEndTurn(),d:GetNumItems(),d:GetSurrenderingPlayer()}
 for i=1,#r do r[i]=tostring(r[i]) end;d:ResetIterator()
@@ -87,6 +88,57 @@ def replay(out,save,mods,report):
         command=command,final_raw_bytes_equal=True)
 
 
+def r129(core,out):
+    """Native M3 tail after the T129 mandatory production boundary; refusals are recorded, not hidden."""
+    import sqlite3
+    tail=dict(steps=[])
+    def step(name,call):
+        try:
+            value=call();tail['steps'].append(dict(step=name,status='PASS',value=value));return value
+        except Exception as error:
+            tail['steps'].append(dict(step=name,status='FAIL',error=str(error)[:600]));raise
+    try:
+        legal=core.json('legal_commands');tail['legal_types']=sorted({r['type'] for r in legal['commands']})
+        tail['choice_operations']=core.json('choice_lua_operations')
+        step('UI.DoSelectCityAtPlot(Rome)',lambda:core.execute('local c=Players[0]:GetCityByID(1174);UI.DoSelectCityAtPlot(c:Plot());return tostring(UI.IsCityScreenUp())',1)[0])
+        library=next(r for r in legal['commands'] if r['type']=='production_push' and r['unit']==1174 and r['symbol']=='BUILDING_LIBRARY')
+        tail['library_request']=library['request']
+        db=sqlite3.connect((WORK/'inputs/modded.db').as_uri()+'?mode=ro',uri=True)
+        try:ident=db.execute("SELECT ID FROM Buildings WHERE Type='BUILDING_LIBRARY'").fetchone()[0]
+        finally:db.close()
+        y=library['y']
+        source=(f'Game.CityPushOrder(Players[0]:GetCityByID(1174),{library["x"]},{ident},'
+            f'{str(bool(y&1)).lower()},{str(bool(y&2)).lower()},{str(not bool(y&4)).lower()})')
+        tail['library_source']=source+'  -- original CityView production_push answer (CL9 recipe)'
+        def answer():
+            core.execute('function CL14Library() '+source+' end')
+            core.lua.lua_getfield(core.state,-10002,b'CL14Library')
+            try:
+                value=core.dll.civ5core_lua_choice_response(core.handle,core.state,-1)
+                error=core.dll.civ5core_last_error().decode()
+            finally:core.lua.lua_settop(core.state,0)
+            assert value,error
+            return json.loads(value)
+        reply=step('CityView Library (choice response)',answer)
+        assert reply['status']=='ok',reply
+        # The answered choice resumes the suspended T128 end-turn operation (client m3ContinueTurn).
+        reply=step('continuation after the choice',lambda:core.json('end_turn_interactive',90000))
+        tail['continuation']={k:reply.get(k) for k in ('status','turn','phase','decision_kind','blocking_type')}
+        for unit in (1002,1003,1758):
+            legal=core.json('legal_commands')
+            row=next(r for r in legal['commands'] if r['unit']==unit and r['type']=='fortify')
+            reply=step(f'fortify {unit}',lambda:core.json('submit',row['request'].encode()))
+            assert reply['status']=='ok',reply
+        reply=step('End Turn',lambda:core.json('end_turn_interactive',90000))
+        tail.update(final_turn=reply.get('turn'),final_status=reply.get('status'),final_kind=reply.get('decision_kind'),
+            final_blocking=reply.get('blocking_type'),h130=reply.get('turn')==130)
+        tail['status']='PASS' if tail['h130'] else 'FAIL'
+    except Exception as error:
+        tail.update(status='FAIL',error=str(error)[:1500])
+    cl3.write(out/'r129.json',tail);print('R129',tail['status'],tail.get('final_turn'),tail.get('error','')[:300],flush=True)
+    return tail
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--name',required=True)
     parser.add_argument('--spy-fixture',action='store_true')
@@ -102,7 +154,8 @@ def main():
         binaries=[cl3.info(BUNDLE/n) for n in ('civ5core64.dll','CvGameCore_Expansion2.dll','civ5host64.exe','r1_lua.dll')])
     report['tutorial_settings_copy']=[]
     copy(ROOT/'host/work/historical/r12/tutorial-02/UserSettings.ini',out/'UserSettings.ini',report['tutorial_settings_copy'])
-    core=Probe(BUNDLE.resolve(),out)
+    core=Probe(BUNDLE.resolve(),out);core.mandatory=True  # the unchanged client installs the CL9 choice surface too
+    cl3.signature(core.dll,'civ5core_lua_choice_response',c.c_char_p,[c.c_uint64,c.c_void_p,c.c_int])
     cl3.signature(core.dll,'civ5core_set_tutorial_settings',c.c_int,[c.c_uint64,c.c_char_p])
     original_load=core.dll.civ5core_load_save
     def configured_load(handle,path):
@@ -143,7 +196,10 @@ def main():
             assert set(ops['callback_reads'])==set(['Player.GetOpinionTable','Player.GetEspionageSpies','UI.IsAIRequestingConcessions',
                 'Game.GetTutorialLevel','Game.IsStaticTutorialActive','Game.IsPaused']+cl3.read(CL12/'civ-list-reads.json'))
             allowed=dict(ops,reads=ops['reads']+ops['cache_reads']+ops['callback_reads']+(['Deal.ClearItems'] if state==12 else ['Deal.SetFromPlayer','Deal.SetToPlayer']))
-            row['unlisted_refusals']=native_refusals(core,allowed)
+            # The CL9 choice answers (installed like the client does) refuse through their own path here.
+            choice=('Game.CityPushOrder','Player.DoEventChoice','City.DoCityEventChoice')
+            row['choice_answer_refusals']=core.execute('local r={};for _,e in ipairs({Game.CityPushOrder,LuaTypes.Player.DoEventChoice,LuaTypes.City.DoCityEventChoice}) do local ok,err=pcall(e);assert(not ok);r[#r+1]=err end;return r',1)[0]
+            row['unlisted_refusals']=native_refusals(core,dict(allowed,reads=allowed['reads']+list(choice)))
             row['argument_refusals']=core.execute('''local result={};for _,f in ipairs({
                 function() return Players[9]:GetEspionageSpies() end,
                 function() return Players[0]:GetEspionageSpies(0) end,
@@ -196,7 +252,8 @@ def main():
             assert restored==row['scratch_before'],(restored,row['scratch_before'])
             if state==4:
                 assert deal_values.startswith('items=0|') and deal_values.endswith('next=nil'),deal_values
-                row['response_reads']['deal_reads_equal_uncleared']=deal_values.split('|')[1:-1]==row['deal_reads_uncleared'].split('|')[1:-1]
+                row['response_reads']['deal_reads_equal_uncleared']=deal_values.split('|')[1:-2]==row['deal_reads_uncleared'].split('|')[1:-2]
+                row['response_reads']['bully_equal_uncleared']=deal_values.split('|')[-2]==row['deal_reads_uncleared'].split('|')[-2]
             row['atomic_ui_refusals']=[]
             request_log=out/'core/core_requests.jsonl'
             requests=request_log.read_bytes() if request_log.exists() else b''
@@ -238,6 +295,7 @@ def main():
             reply=core.json('end_turn_interactive',90000)
         report['final']=reply
         assert reply['turn']==129 and reply['status']=='pending_decision' and reply['decision_kind']=='mandatory_choice',envelope(reply)
+        report['r129']=r129(core,out)
         core.close();report['replay']=replay(out,save,mods,report);report['status']='PASS'
     except Exception as error:
         report.update(status='FAIL',error=str(error)[:2000]);raise

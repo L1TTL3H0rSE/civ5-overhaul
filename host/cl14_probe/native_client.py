@@ -21,7 +21,7 @@ def main():
     command=[str(RUNTIME/'client/out/client.exe'),'--m2','--profile',str(out/'m2-profile.json'),
         '--install',str(GAME),'--mods',str(MODS),'--physical',args.physical,'--save',before['path'],
         '--core-output',str(core_out),'--m2-resume','--m3']
-    gate('CL13 isolated unchanged client M3',4096);began=time.time()
+    gate('CL14 isolated unchanged client M3',4096);began=time.time()
     with (out/'native.log').open('wb') as log:
         child=subprocess.run(command,cwd=runtime,stdout=log,stderr=subprocess.STDOUT)
     assert cl3.info(before['path'])==before
