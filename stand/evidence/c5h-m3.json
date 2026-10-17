@@ -3,7 +3,7 @@
  "role": "IMPLEMENTER 14a",
  "branch": "codex/C5h",
  "bundle": "cl12",
- "generated_utc": "2026-10-17T15:54:06.162202+00:00",
+ "generated_utc": "2026-10-17T16:12:53.944765+00:00",
  "bundle_sums": {
   "path": "E:\\civ5-bundles\\cl12\\SHA256SUMS",
   "bytes": 1222,
@@ -2355,6 +2355,59 @@
      "sha256": "f731533081e065445f27b3f3844737cf538ba039a75612f8ac4ab164b2428ff6"
     }
    }
+  },
+  "build-06": {
+   "accept": {
+    "exit": 2,
+    "seconds": 1130,
+    "ui_result": {
+     "status": "PASS",
+     "generations": [
+      {
+       "generation": 0,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      },
+      {
+       "generation": 1,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      },
+      {
+       "generation": 2,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      }
+     ],
+     "final_status": "PASS",
+     "error": null
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5h-20261017\\out\\c5h-m4-run-build-06-accept.json",
+     "bytes": 2750,
+     "sha256": "661675ebdd580065f5d448fb2b546c33b2ebdd1e2d6a7acb15e78c8af413de66"
+    }
+   },
+   "manual_equal": {
+    "equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5h-20261017\\out\\c5h-m4-build-06-manual-equality.json",
+     "bytes": 3040,
+     "sha256": "8a9b9e1c75ad90ff09e1fcd0b012413fe237faa07cc3597b55b4637e59aeb83b"
+    }
+   },
+   "quick_equal": {
+    "equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5h-20261017\\out\\c5h-m4-build-06-quick-equality.json",
+     "bytes": 3030,
+     "sha256": "d8532785a09d8399c34b1c772c8411aad789c228a15e9c4b3c958e623316a619"
+    }
+   }
   }
  },
  "frames": {
@@ -2891,5 +2944,5 @@
   },
   "native_process_waits": 44
  },
- "storage_bytes": 30213618872
+ "storage_bytes": 33384769764
 }
