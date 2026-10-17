@@ -1,0 +1,2436 @@
+{
+  "task": "CL14",
+  "status": "PARTIAL",
+  "generated_utc": "2026-10-17T20:54:22Z",
+  "branch": "codex/CL14",
+  "launch_head": "e0f8f84",
+  "head": "046a8e05344350fd84a284a637df80e64d6ae583",
+  "variant": "eager clear at the original point (TradeLogic OnBack: ClearItems before DequeuePopup) with a CreateDeal+CopyFrom backup restored on refusal",
+  "native": {
+    "run": {
+      "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\run.json",
+      "bytes": 5344790,
+      "sha256": "1fcfcd44fddef4f86204f83a519e48b983a1fc139f2464458e1994173888b64f"
+    },
+    "status": "PASS",
+    "binaries": [
+      {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\civ5core64.dll",
+        "bytes": 1882624,
+        "sha256": "7bc2ce11188a1ccc639576939c26e40f41959eab01a177ad519c5f23c8ae2568"
+      },
+      {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.dll",
+        "bytes": 17452544,
+        "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+      },
+      {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\civ5host64.exe",
+        "bytes": 1420800,
+        "sha256": "093100307f698ada080bcc92eed65d96c70a403a4a42fc67113fca415f9e405e"
+      },
+      {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+      }
+    ],
+    "input": {
+      "path": "E:\\civ5-cl14-20261017\\host-work\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+      "bytes": 1842543,
+      "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+    },
+    "operations": {
+      "response_reads": [
+        "UI.HasMadeProposal",
+        "UI.IsAIRequestingConcessions"
+      ],
+      "after_staged_clear": "Player.DoTradeScreenClosed, non-Deal reads/callback_reads and pure reads of the eagerly cleared scratch deal; Player.CanMajorBullyGold",
+      "callback_reads": [
+        "Player.GetOpinionTable",
+        "Player.GetEspionageSpies",
+        "UI.HasMadeProposal",
+        "UI.IsAIRequestingConcessions",
+        "Game.GetResourceUsageType",
+        "Game.GetTutorialLevel",
+        "Game.IsStaticTutorialActive",
+        "Game.IsPaused",
+        "Map.PlotDistance",
+        "Team.GetNumMembers",
+        "Team.GetScore",
+        "Team.IsDefensivePact",
+        "Team.IsHasResearchAgreement",
+        "Team.IsHuman",
+        "Player.GetCapitalCity",
+        "Player.GetExcessHappiness",
+        "Player.GetMajorCivApproach",
+        "Player.GetMinorCivFriendshipWithMajor",
+        "Player.GetQuestData1",
+        "Player.IsAllies",
+        "Player.IsFriends",
+        "Player.IsGlobalQuest",
+        "Player.IsMarried",
+        "Player.IsMinorCivDisplayedQuestForPlayer",
+        "Player.IsPersonalQuest",
+        "Player.IsProtectingMinor",
+        "Player.IsProxyWarActiveForMajor",
+        "Player.IsQuestInfluenceDisabled",
+        "Player.IsThreateningBarbariansEventActiveForPlayer"
+      ],
+      "callback_effects": [
+        {
+          "operation": "Deal.ClearItems",
+          "state": 12,
+          "receiver": "UI scratch"
+        },
+        {
+          "operation": "Deal.SetFromPlayer",
+          "state": 4,
+          "receiver": "UI scratch",
+          "argument": "recipient"
+        },
+        {
+          "operation": "Deal.SetToPlayer",
+          "state": 4,
+          "receiver": "UI scratch",
+          "argument": "speaker"
+        }
+      ]
+    },
+    "decisions": [
+      {
+        "speaker": 9,
+        "state": 12,
+        "pending_id": 1,
+        "window_reads": [
+          {
+            "operation": "clear",
+            "value_sha256": "a19fbbf05b129bc4bb423d1a9e5d0b0b37d5808e14954865d6721ecedf0c8482",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_clear_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_clear_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "spies",
+            "value_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_spies_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_spies_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "civlist",
+            "value_sha256": "fbcfea014d3f998c17f22ba2ffce5d55978b00af4531fb7cd57b99f2d61e138e",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_civlist_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_civlist_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "proposal",
+            "value_sha256": "6b54ef0f2b5a5ef8e655f3ee42f1630f4f098d1007decc5ca13855879dd63657",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_proposal_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_proposal_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "concessions",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_concessions_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_concessions_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "operation": "tutorial",
+            "value_sha256": "488c493693eb6086acc5dffccdefd5fba0b7317d5286578d7953ea4a611a4ca0",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_tutorial_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p9_tutorial_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          }
+        ],
+        "response_reads": {
+          "response_refused_without_answer": true,
+          "error": "pending response was refused or did not select one answer",
+          "after_staged_clear": false,
+          "values_equal_outside_response": true,
+          "values_sha256": "2af4dcc764d38330eea530719ee05f58ecb9c780912466cdf6f615796d375635",
+          "deal_reads_cleared": null,
+          "deal_reads_uncleared": "items=0|2:true:true:FF:TT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF|3:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FT:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|4:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:TF:FF:TF:FF:FF:TF:FF:FT:FF:FF:FF:FF:FF:FF|6:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:TF:FT:FF:FF:FT:FF:FF:FF:FF:FF:FF|7:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF|8:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|9:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:FF:FT:TF:FF:FF:FF:FF:FF:FF:FF:FF|11:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:TF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|12:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:FF:FF:FT:FF:FF:FF:FF:FF:FF|14:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:TF:TF:FF:TF:FF:FT:FF:FF:FF:FF:FF:FF|16:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:TF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF|17:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF|18:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:TF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|bully=43=false,44=false,45=false,46=false,47=false,48=false,49=false,50=false,51=false,52=false,53=false,54=false,55=false,56=false,57=false,58=false,59=false,60=false,61=false,62=false|next=nil",
+          "deal_reads_equal_uncleared": null,
+          "bully_equal_uncleared": null,
+          "scratch_before": "-1|-1|4294967295|4294967295|4294967295|0|-1",
+          "scratch_after_refusal": "-1|-1|4294967295|4294967295|4294967295|0|-1",
+          "scratch_restored": true,
+          "changed_bytes": 0,
+          "span_count": 0,
+          "before": {
+            "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_response_before.bin",
+            "bytes": 50350267,
+            "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+          },
+          "after": {
+            "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_response_after.bin",
+            "bytes": 50350267,
+            "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+          }
+        },
+        "answer_deal_reads_equal_refused_response": true,
+        "atomic_refusals": [
+          {
+            "call": "UI.HasMadeProposal(9)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p9_refusal0-diff.json",
+              "bytes": 498,
+              "sha256": "79914d81e80ab21b34ce4a8d47c22f4926d6a3be7457f061589327e0b56f2424"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_refusal0_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_refusal0_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "call": "UI.IsAIRequestingConcessions(0)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p9_refusal1-diff.json",
+              "bytes": 498,
+              "sha256": "626b6e67768089ce3f3ead4daea93f9d5fbde65d5ee18609f19a63c51ef0f91f"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_refusal1_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_refusal1_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          },
+          {
+            "call": "Players[0]:ChangeGold(1)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p9_refusal2-diff.json",
+              "bytes": 498,
+              "sha256": "41915b8639b733a2d88ab112fa2d4af7d19f051c9cbcae2ef8b09737938545a4"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_refusal2_before.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p9_refusal2_after.bin",
+              "bytes": 50350267,
+              "sha256": "f5f357a0b411ea4dada9a004b584c6b1cf4cf23db5c91d1c480b48d7e4dab743"
+            }
+          }
+        ],
+        "argument_refusals": 7,
+        "unlisted_native_refusals": 3293,
+        "answer_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "answer_chain_completed": true,
+        "discussion_source": {
+          "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files\\Overrides\\DiscussionDialog.lua",
+          "bytes": 76533,
+          "sha256": "56179766d60d0bad08edbfa79e41cc1acf98db32edd04ced03608b963368bc54"
+        }
+      },
+      {
+        "speaker": 16,
+        "state": 4,
+        "pending_id": 2,
+        "window_reads": [
+          {
+            "operation": "parties",
+            "value_sha256": "bdbee61cbfa35082fe7466f95a12fdf4d684179067e14c0dd14f56429b71c375",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_parties_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_parties_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "spies",
+            "value_sha256": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_spies_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_spies_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "civlist",
+            "value_sha256": "3bb650792a027fdd678e2166581c31372805884f7513c74a03d3abfafb8d9452",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_civlist_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_civlist_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "proposal",
+            "value_sha256": "6b54ef0f2b5a5ef8e655f3ee42f1630f4f098d1007decc5ca13855879dd63657",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_proposal_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_proposal_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "concessions",
+            "value_sha256": "076de6e730df0b4c3860877a0f619c6ac11f8aefd78313ac793a2a703c026869",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_concessions_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_concessions_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "operation": "tutorial",
+            "value_sha256": "488c493693eb6086acc5dffccdefd5fba0b7317d5286578d7953ea4a611a4ca0",
+            "changed_bytes": 0,
+            "span_count": 0,
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_tutorial_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl12_p16_tutorial_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          }
+        ],
+        "response_reads": {
+          "response_refused_without_answer": true,
+          "error": "pending response was refused or did not select one answer",
+          "after_staged_clear": true,
+          "values_equal_outside_response": true,
+          "values_sha256": "a25ef56a3070985ec849561bd69862410ae1f34b8b8e7586338200a929493f1c",
+          "deal_reads_cleared": "items=0|2:true:true:FF:TT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF|3:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FT:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|4:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:TF:FF:TF:FF:FF:TF:FF:FT:FF:FF:FF:FF:FF:FF|6:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:TF:FT:FF:FF:FT:FF:FF:FF:FF:FF:FF|7:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF|8:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|9:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:FF:FT:TF:FF:FF:FF:FF:FF:FF:FF:FF|11:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:TF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|12:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:FF:FF:FT:FF:FF:FF:FF:FF:FF|14:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:TF:TF:FF:TF:FF:FT:FF:FF:FF:FF:FF:FF|16:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:TF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF|17:true:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF|18:true:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:TF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|bully=43=false,44=false,45=false,46=false,47=false,48=false,49=false,50=false,51=false,52=false,53=false,54=false,55=false,56=false,57=false,58=false,59=false,60=false,61=false,62=false|next=nil",
+          "deal_reads_uncleared": "items=3|2:false:true:FF:TT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF|3:false:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FT:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|4:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:TF:FF:TF:FF:FF:TF:FF:FT:FF:FF:FF:FF:FF:FF|6:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:TF:FT:FF:FF:FT:FF:FF:FF:FF:FF:FF|7:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF|8:false:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|9:false:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:FF:FT:TF:FF:FF:FF:FF:FF:FF:FF:FF|11:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:TF:FF:TF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|12:false:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:FF:FF:FT:FF:FF:FF:FF:FF:FF|14:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:TF:TF:FF:TF:FF:FT:FF:FF:FF:FF:FF:FF|16:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:TF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF|17:false:true:TF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF|18:false:true:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:FF:FF:FF:FF:TF:FF:FF:FF:FF:FF:FF:FF:FF:FT:FF:FF:TF:FF:FT:TF:FF:FT:FF:FF:FF:FF:FF:FF|bully=43=false,44=false,45=false,46=false,47=false,48=false,49=false,50=false,51=false,52=false,53=false,54=false,55=false,56=false,57=false,58=false,59=false,60=false,61=false,62=false|next=5",
+          "deal_reads_equal_uncleared": false,
+          "bully_equal_uncleared": true,
+          "scratch_before": "0|16|4294967295|70|4294967295|3|-1|5,70,-1,0,0,0,false,16|5,70,-1,0,0,0,false,0|1,70,-1,1,0,0,false,16",
+          "scratch_after_refusal": "0|16|4294967295|70|4294967295|3|-1|5,70,-1,0,0,0,false,16|5,70,-1,0,0,0,false,0|1,70,-1,1,0,0,false,16",
+          "scratch_restored": true,
+          "changed_bytes": 0,
+          "span_count": 0,
+          "before": {
+            "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_response_before.bin",
+            "bytes": 50357477,
+            "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+          },
+          "after": {
+            "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_response_after.bin",
+            "bytes": 50357477,
+            "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+          }
+        },
+        "answer_deal_reads_equal_refused_response": true,
+        "atomic_refusals": [
+          {
+            "call": "UI.HasMadeProposal(9)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal0-diff.json",
+              "bytes": 500,
+              "sha256": "08bf07c724588666522571d76166b18430ddfe1abe4e01a368d1ca1272bc1631"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal0_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal0_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "UI.IsAIRequestingConcessions(0)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal1-diff.json",
+              "bytes": 500,
+              "sha256": "97b00c18e54e992b584f42c6e96f44f1f886f1f4ad1b62b91112c02b827316cb"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal1_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal1_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "Players[0]:ChangeGold(1)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal2-diff.json",
+              "bytes": 500,
+              "sha256": "689820fdbb29021a57dd4994d8b3cf7a648427c60abf8f206dabee1ac543d8b7"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal2_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal2_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "CL5Deal:AddGoldTrade(0,1)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal3-diff.json",
+              "bytes": 500,
+              "sha256": "e6d999467b58ff1a9b444e418869b3eac940c4699c5f8d0483acb07d52ecf7d7"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal3_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal3_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "CL5Deal:ClearItems()",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal4-diff.json",
+              "bytes": 500,
+              "sha256": "756201fdfd75fa2f81d964b334a86a08a2e928cfe4ecbb086ec3368da65242f7"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal4_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal4_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "Players[0]:GetTotalValueToMe(CL5Deal)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal5-diff.json",
+              "bytes": 500,
+              "sha256": "c54423f4f1af122a250debfd1bd62f23f3c53980ba28e751fc5cb0de3513ef10"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal5_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal5_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "Players[9]:DoTradeScreenClosed(true)",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal6-diff.json",
+              "bytes": 500,
+              "sha256": "cf7b62cd833f1493305443136a640efe3784032a87b052752dac698efe7d30dc"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal6_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal6_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "Players[16]:DoTradeScreenClosed(true)",
+            "error": "[string \"function CL13InvalidResponse() CL5Deal:Clea...\"]:1: a pending response may submit exactly one command",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal7-diff.json",
+              "bytes": 500,
+              "sha256": "299916e89728888998c15c87edbd34b45a87d268b12e32bcd8af67f2e48bf071"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal7_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal7_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          },
+          {
+            "call": "UI.RequestLeaveLeader();UI.RequestLeaveLeader()",
+            "error": "pending response was refused or did not select one answer",
+            "request_unchanged": true,
+            "scratch_unchanged": true,
+            "changed_bytes": 0,
+            "span_count": 0,
+            "exact_diff": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\cl14_p16_refusal8-diff.json",
+              "bytes": 500,
+              "sha256": "684e458a4f11069ff12714ca2f226fbf66d6b23641c8355a621d89c51c0e1be1"
+            },
+            "before": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal8_before.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            },
+            "after": {
+              "path": "E:\\civ5-cl14-20261017\\host-work\\state14-08\\core\\state_cl10_cl14_p16_refusal8_after.bin",
+              "bytes": 50357477,
+              "sha256": "afdddb71944df2f80f41a202d5de4391d73f41731a88398f8e242a8a10387cbe"
+            }
+          }
+        ],
+        "argument_refusals": 7,
+        "unlisted_native_refusals": 3292,
+        "answer_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "answer_chain_completed": true,
+        "discussion_source": null
+      }
+    ],
+    "final": {
+      "turn": 129,
+      "status": "pending_decision",
+      "decision_kind": "mandatory_choice",
+      "blocking_type": 2
+    },
+    "r129": {
+      "library_request": "1 4 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY",
+      "library_source": "Game.CityPushOrder(Players[0]:GetCityByID(1174),1,47,false,false,false)  -- original CityView production_push answer (CL9 recipe)",
+      "continuation": {
+        "status": "ok",
+        "turn": 129,
+        "phase": "human_active",
+        "decision_kind": null,
+        "blocking_type": null
+      },
+      "final_turn": 130,
+      "final_status": "pending_decision",
+      "final_kind": "mandatory_choice",
+      "final_blocking": 2,
+      "h130": true,
+      "status": "PASS",
+      "steps": [
+        {
+          "step": "UI.DoSelectCityAtPlot(Rome)",
+          "status": "PASS",
+          "error": null,
+          "reply": "true"
+        },
+        {
+          "step": "CityView Library (choice response)",
+          "status": "PASS",
+          "error": null,
+          "reply": {
+            "status": "ok",
+            "id": 5,
+            "turn": 129,
+            "phase": "human_active",
+            "decision_kind": null,
+            "blocking_type": null
+          }
+        },
+        {
+          "step": "continuation after the choice",
+          "status": "PASS",
+          "error": null,
+          "reply": {
+            "status": "ok",
+            "id": 5,
+            "turn": 129,
+            "phase": "human_active",
+            "decision_kind": null,
+            "blocking_type": null
+          }
+        },
+        {
+          "step": "fortify 1002",
+          "status": "PASS",
+          "error": null,
+          "reply": {
+            "status": "ok",
+            "id": 6,
+            "turn": 129,
+            "phase": "human_active",
+            "decision_kind": null,
+            "blocking_type": null
+          }
+        },
+        {
+          "step": "fortify 1003",
+          "status": "PASS",
+          "error": null,
+          "reply": {
+            "status": "ok",
+            "id": 7,
+            "turn": 129,
+            "phase": "human_active",
+            "decision_kind": null,
+            "blocking_type": null
+          }
+        },
+        {
+          "step": "fortify 1758",
+          "status": "PASS",
+          "error": null,
+          "reply": {
+            "status": "ok",
+            "id": 8,
+            "turn": 129,
+            "phase": "human_active",
+            "decision_kind": null,
+            "blocking_type": null
+          }
+        },
+        {
+          "step": "End Turn",
+          "status": "PASS",
+          "error": null,
+          "reply": {
+            "status": "pending_decision",
+            "id": 9,
+            "turn": 130,
+            "phase": "human_active",
+            "decision_kind": "mandatory_choice",
+            "blocking_type": 2
+          }
+        }
+      ]
+    },
+    "standalone_replay": {
+      "status": "PASS",
+      "final_raw_bytes_equal": true,
+      "seconds": 318.65337519999593
+    }
+  },
+  "clients": {
+    "cl14-m3-01": {
+      "receipt": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\cl14-m3-01-bounded.json",
+        "bytes": 14444,
+        "sha256": "09aeee8598d7185d8ad6bea7f31e77069c0d33bc38e8e4535111f902e60b66c6"
+      },
+      "client_exe": {
+        "path": "E:\\civ5-cl14-20261017\\client-runtime\\client\\out\\client.exe",
+        "bytes": 12306432,
+        "sha256": "877a0e5f97399c40e680e116b5a364301c01e2ef13af773f25123f0ef776fbec"
+      },
+      "deployment": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\cl14-deploy-01-deployment.json",
+        "bytes": 5943,
+        "sha256": "84233e0db1716306b1a335980e937129e75224fc5a602ac677a344dceb9094c2"
+      },
+      "build": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\cl14-client-build-client.json",
+        "bytes": 193269,
+        "sha256": "427e8161cc519b8af1595eef0f3302cd1be74a928aecbe41873944b264ab38f2"
+      },
+      "exit": 2,
+      "physical": "3834x2120",
+      "status": "BLOCKED",
+      "reason": "C5b original click did not submit exactly one command",
+      "decisions_completed": 1,
+      "actions_completed": 0,
+      "checkpoints": [
+        "T128-leader-1",
+        "T128-leader-1-answer",
+        "T128-leader-2"
+      ],
+      "responses": [
+        {
+          "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+          "outcome": "pending_decision",
+          "transport": "civ5core_end_turn_interactive",
+          "reply": {
+            "status": "pending_decision",
+            "returned": null,
+            "scope": null
+          },
+          "input": {
+            "context": null,
+            "control": null,
+            "step": null,
+            "pending_request": null
+          }
+        },
+        {
+          "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+          "outcome": "ok",
+          "transport": "civ5core_lua_pending_response",
+          "reply": {
+            "status": null,
+            "returned": 1,
+            "scope": "CL8 atomic response result; exact native command reply remains in engine journal"
+          },
+          "input": {
+            "context": "LeaderHeadRoot/DiscussionDialog",
+            "control": "BackButton",
+            "step": "T128-leader-1-answer",
+            "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+          }
+        }
+      ],
+      "leader_callbacks": [
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot/DiploTrade",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot/DiploTrade",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "completed": true
+        }
+      ],
+      "pending_callback_failures": null,
+      "last_control_query": {
+        "context": "diplotrade.xml",
+        "id": "CancelButton",
+        "rendered_enabled_unoccluded_matches": 1,
+        "void1": null,
+        "void2": null
+      },
+      "ai_progress_failure_count": 27,
+      "delivered_text": {
+        "9,12": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "16,4": "Come, let us open our borders as a sign of goodwill and faith."
+      },
+      "france": {
+        "delivered": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "original": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "equal": true,
+        "original_source": "CL12-NESTED-TEXT.01 (retained A5 displayed text)"
+      },
+      "continuations": [
+        {
+          "id": 2,
+          "status": "pending_decision",
+          "turn": 128,
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "phase": "diplomacy"
+        }
+      ],
+      "response_refusals": [
+        {
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+          "error": "pending response was refused or did not select one answer",
+          "outcome": "refused"
+        }
+      ],
+      "last_attempt_callbacks": [
+        {
+          "context": "LeaderHeadRoot/DiploTrade",
+          "phase": "callback",
+          "completed": false,
+          "diagnostic": "pending response was refused or did not select one answer",
+          "handler_line": 517
+        },
+        {
+          "context": "LeaderHeadRoot/DiploTrade",
+          "phase": "show",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": 34
+        },
+        {
+          "context": "InGame/WorldView/Tutorial",
+          "phase": "LuaEvents.TryDismissTutorial",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": null
+        },
+        {
+          "context": "LeaderHeadRoot",
+          "phase": "show",
+          "completed": false,
+          "diagnostic": "...UI Compatibility Files/LUA/CityStateStatusHelper.lua:203: a staged ClearItems permits only the matching offer-refusal call and reads of the cleared scratch deal",
+          "handler_line": 485
+        },
+        {
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "phase": "LuaEvents.EUILeaderHeadRoot",
+          "completed": false,
+          "diagnostic": "...UI Compatibility Files/LUA/CityStateStatusHelper.lua:203: a staged ClearItems permits only the matching offer-refusal call and reads of the cleared scratch deal",
+          "handler_line": null
+        }
+      ],
+      "frames": [
+        "m3-frame-T128-leader-1-answer.png",
+        "m3-frame-T128-leader-1.png",
+        "m3-frame-T128-leader-2.png",
+        "m3-frame-progress-1.png",
+        "m3-frame-progress-10.png",
+        "m3-frame-progress-11.png",
+        "m3-frame-progress-12.png",
+        "m3-frame-progress-13.png",
+        "m3-frame-progress-14.png",
+        "m3-frame-progress-15.png",
+        "m3-frame-progress-16.png",
+        "m3-frame-progress-2.png",
+        "m3-frame-progress-3.png",
+        "m3-frame-progress-4.png",
+        "m3-frame-progress-5.png",
+        "m3-frame-progress-6.png",
+        "m3-frame-progress-7.png",
+        "m3-frame-progress-8.png",
+        "m3-frame-progress-9.png"
+      ]
+    },
+    "cl14-m3-02": {
+      "receipt": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\cl14-m3-02-bounded.json",
+        "bytes": 15003,
+        "sha256": "40f61d7ff1c7bc1a60247a33ab836e0273c8777c2641eca88245836b2fb70225"
+      },
+      "client_exe": {
+        "path": "E:\\civ5-cl14-20261017\\client-runtime\\client\\out\\client.exe",
+        "bytes": 12306432,
+        "sha256": "877a0e5f97399c40e680e116b5a364301c01e2ef13af773f25123f0ef776fbec"
+      },
+      "deployment": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\cl14-deploy-01-deployment.json",
+        "bytes": 5943,
+        "sha256": "84233e0db1716306b1a335980e937129e75224fc5a602ac677a344dceb9094c2"
+      },
+      "build": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\cl14-client-build-client.json",
+        "bytes": 193269,
+        "sha256": "427e8161cc519b8af1595eef0f3302cd1be74a928aecbe41873944b264ab38f2"
+      },
+      "exit": 2,
+      "physical": "3834x2120",
+      "status": "BLOCKED",
+      "reason": "C5d unexpected decision: null",
+      "decisions_completed": 2,
+      "actions_completed": 0,
+      "checkpoints": [
+        "T128-leader-1",
+        "T128-leader-1-answer",
+        "T128-leader-2",
+        "T128-leader-2-answer"
+      ],
+      "responses": [
+        {
+          "request": "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+          "outcome": "pending_decision",
+          "transport": "civ5core_end_turn_interactive",
+          "reply": {
+            "status": "pending_decision",
+            "returned": null,
+            "scope": null
+          },
+          "input": {
+            "context": null,
+            "control": null,
+            "step": null,
+            "pending_request": null
+          }
+        },
+        {
+          "request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+          "outcome": "ok",
+          "transport": "civ5core_lua_pending_response",
+          "reply": {
+            "status": null,
+            "returned": 1,
+            "scope": "CL8 atomic response result; exact native command reply remains in engine journal"
+          },
+          "input": {
+            "context": "LeaderHeadRoot/DiscussionDialog",
+            "control": "BackButton",
+            "step": "T128-leader-1-answer",
+            "pending_request": "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+          }
+        },
+        {
+          "request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+          "outcome": "ok",
+          "transport": "civ5core_lua_pending_response",
+          "reply": {
+            "status": null,
+            "returned": 1,
+            "scope": "CL8 atomic response result; exact native command reply remains in engine journal"
+          },
+          "input": {
+            "context": "LeaderHeadRoot/DiploTrade",
+            "control": "CancelButton",
+            "step": "T128-leader-2-answer",
+            "pending_request": "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -"
+          }
+        }
+      ],
+      "leader_callbacks": [
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot/DiploTrade",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "LeaderHeadRoot",
+          "completed": true
+        },
+        {
+          "args": [
+            9,
+            12
+          ],
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog/DiscussLeader",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot/DiscussionDialog",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot/DiploTrade",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "LeaderHeadRoot",
+          "completed": true
+        },
+        {
+          "args": [
+            16,
+            4
+          ],
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "completed": true
+        }
+      ],
+      "pending_callback_failures": null,
+      "last_control_query": {
+        "context": "diplotrade.xml",
+        "id": "CancelButton",
+        "rendered_enabled_unoccluded_matches": 1,
+        "void1": null,
+        "void2": null
+      },
+      "ai_progress_failure_count": 54,
+      "delivered_text": {
+        "9,12": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "16,4": "Come, let us open our borders as a sign of goodwill and faith."
+      },
+      "france": {
+        "delivered": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "original": "Your friendship with The Netherlands is an example to us all, and I want to be a part of it. I hope that others will see the benefit of such cooperation.",
+        "equal": true,
+        "original_source": "CL12-NESTED-TEXT.01 (retained A5 displayed text)"
+      },
+      "continuations": [
+        {
+          "id": 2,
+          "status": "pending_decision",
+          "turn": 128,
+          "decision_kind": "diplomacy",
+          "blocking_type": -1,
+          "phase": "diplomacy"
+        },
+        {
+          "id": 3,
+          "status": "pending_decision",
+          "turn": 129,
+          "decision_kind": "mandatory_choice",
+          "blocking_type": 2,
+          "phase": "human_active"
+        }
+      ],
+      "response_refusals": [],
+      "last_attempt_callbacks": [
+        {
+          "context": "LeaderHeadRoot/DiploTrade",
+          "phase": "callback",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": 517
+        },
+        {
+          "context": "LeaderHeadRoot/DiploTrade",
+          "phase": "show",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": 34
+        },
+        {
+          "context": "InGame/WorldView/Tutorial",
+          "phase": "LuaEvents.TryDismissTutorial",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": null
+        },
+        {
+          "context": "LeaderHeadRoot",
+          "phase": "show",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": 485
+        },
+        {
+          "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+          "phase": "LuaEvents.EUILeaderHeadRoot",
+          "completed": true,
+          "diagnostic": null,
+          "handler_line": null
+        }
+      ],
+      "frames": [
+        "m3-frame-T128-leader-1-answer.png",
+        "m3-frame-T128-leader-1.png",
+        "m3-frame-T128-leader-2-answer.png",
+        "m3-frame-T128-leader-2.png",
+        "m3-frame-progress-1.png",
+        "m3-frame-progress-10.png",
+        "m3-frame-progress-11.png",
+        "m3-frame-progress-12.png",
+        "m3-frame-progress-13.png",
+        "m3-frame-progress-14.png",
+        "m3-frame-progress-15.png",
+        "m3-frame-progress-16.png",
+        "m3-frame-progress-2.png",
+        "m3-frame-progress-3.png",
+        "m3-frame-progress-4.png",
+        "m3-frame-progress-5.png",
+        "m3-frame-progress-6.png",
+        "m3-frame-progress-7.png",
+        "m3-frame-progress-8.png",
+        "m3-frame-progress-9.png"
+      ]
+    }
+  },
+  "builds": {
+    "build-01": {
+      "receipt": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\build-01.json",
+        "bytes": 35233,
+        "sha256": "927bc9b93c5bf5581d6453dc22b78a5567e1b6469af4837f67a092fb39daf39f"
+      },
+      "status": "PASS",
+      "commands": [
+        {
+          "name": "db_x64",
+          "exit": 0,
+          "seconds": 1.2
+        },
+        {
+          "name": "host",
+          "exit": 0,
+          "seconds": 15.3
+        },
+        {
+          "name": "civ5core64",
+          "exit": 0,
+          "seconds": 17.0
+        },
+        {
+          "name": "civ5host64-link-final",
+          "exit": 0,
+          "seconds": 0.3
+        },
+        {
+          "name": "civ5core64-link-final",
+          "exit": 0,
+          "seconds": 0.3
+        }
+      ],
+      "sources": 130
+    },
+    "build-02": {
+      "receipt": {
+        "path": "E:\\civ5-cl14-20261017\\host-work\\build-02.json",
+        "bytes": 30174,
+        "sha256": "cc8b281edba05a07ea2ce3dd485145a39c3b4647f649c1b31d372b1ec01737c2"
+      },
+      "status": "PASS",
+      "commands": [
+        {
+          "name": "civ5core64",
+          "exit": 0,
+          "seconds": 16.3
+        },
+        {
+          "name": "civ5core64-link-final",
+          "exit": 0,
+          "seconds": 0.5
+        }
+      ],
+      "sources": 131
+    }
+  },
+  "prepare": {
+    "path": "E:\\civ5-cl14-20261017\\host-work\\prepare.json",
+    "bytes": 2747507,
+    "sha256": "5ded43c5ed64398dea57eab857f7e988df26d7da6ada944c347a14468101c7b1"
+  },
+  "reused_cl13": [
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\CvGameCore_Expansion2.dll",
+        "bytes": 17452544,
+        "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\CvGameCore_Expansion2.dll",
+        "bytes": 17452544,
+        "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.dll",
+        "bytes": 17452544,
+        "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.dll",
+        "bytes": 17369600,
+        "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\CvGameCore_Expansion2.pdb",
+        "bytes": 89051136,
+        "sha256": "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\CvGameCore_Expansion2.pdb",
+        "bytes": 89051136,
+        "sha256": "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.pdb",
+        "bytes": 89051136,
+        "sha256": "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.pdb",
+        "bytes": 89026560,
+        "sha256": "4599e9509e8c30a6b8a3113f31e0470fc485c8378a6e0d5db1ab0a93a7688ca1"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\CvGameCore_Expansion2.lib",
+        "bytes": 7978,
+        "sha256": "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\CvGameCore_Expansion2.lib",
+        "bytes": 7978,
+        "sha256": "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.lib",
+        "bytes": 7978,
+        "sha256": "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\CvGameCore_Expansion2.lib",
+        "bytes": 7290,
+        "sha256": "22b1cd9607bf3f581c6e74f670a145dcfad07a0f9e3f633b5169a4478bc9ba5b"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.dll",
+        "bytes": 126464,
+        "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_lua.pdb",
+        "bytes": 684032,
+        "sha256": "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_lua.pdb",
+        "bytes": 684032,
+        "sha256": "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.pdb",
+        "bytes": 684032,
+        "sha256": "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.pdb",
+        "bytes": 684032,
+        "sha256": "b6026e5a8ea64ae01c0b914393dcfbad8b8ead58f0eb8e7bd6cb939bcf1fc16f"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_lua.lib",
+        "bytes": 24188,
+        "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_sqlite.dll",
+        "bytes": 477184,
+        "sha256": "8c0e4040704ef0b9d324094d22238c9bb2cf5cc816b0d7cc8d5bb1f695a14d65"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_sqlite.pdb",
+        "bytes": 1617920,
+        "sha256": "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_sqlite.pdb",
+        "bytes": 1617920,
+        "sha256": "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_sqlite.pdb",
+        "bytes": 1617920,
+        "sha256": "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_sqlite.pdb",
+        "bytes": 1617920,
+        "sha256": "cc99d56c573b7c6279ed5bf20a5ecb9d91e2e2c2ff92013765392c569981d582"
+      }
+    },
+    {
+      "source_before": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_sqlite.lib",
+        "bytes": 45054,
+        "sha256": "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7"
+      },
+      "source_after": {
+        "path": "E:\\civ5-bundles\\cl13\\r1_sqlite.lib",
+        "bytes": 45054,
+        "sha256": "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7"
+      },
+      "copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_sqlite.lib",
+        "bytes": 45054,
+        "sha256": "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7"
+      },
+      "replaced_cl10_copy": {
+        "path": "E:\\civ5-cl14-20261017\\host-out\\dev-cl14\\r1_sqlite.lib",
+        "bytes": 45054,
+        "sha256": "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7"
+      }
+    }
+  ],
+  "commit_limit": [
+    {
+      "command": "build before --name build-01 --jobs 2 db_x64 host civ5core64 civ5host64-link-final civ5core64-link-final",
+      "time": 1792254968.9372458,
+      "commit_limit_mb": 48535.265625,
+      "committed_mb": 40781.59375,
+      "free_commit_mb": 7753.671875
+    },
+    {
+      "command": "build after --name build-01 --jobs 2 db_x64 host civ5core64 civ5host64-link-final civ5core64-link-final",
+      "time": 1792255009.4682345,
+      "commit_limit_mb": 48535.265625,
+      "committed_mb": 40845.57421875,
+      "free_commit_mb": 7689.69140625
+    },
+    {
+      "command": "build before --name build-02 --jobs 2 civ5core64 civ5core64-link-final",
+      "time": 1792257505.4085736,
+      "commit_limit_mb": 50595.828125,
+      "committed_mb": 41261.09375,
+      "free_commit_mb": 9334.734375
+    },
+    {
+      "command": "build after --name build-02 --jobs 2 civ5core64 civ5core64-link-final",
+      "time": 1792257525.4632642,
+      "commit_limit_mb": 50595.828125,
+      "committed_mb": 41742.25390625,
+      "free_commit_mb": 8853.57421875
+    }
+  ],
+  "bundle": {
+    "path": "E:/civ5-cl14-20261017/host-out/cl14",
+    "sha256sums": [
+      "7bc2ce11188a1ccc639576939c26e40f41959eab01a177ad519c5f23c8ae2568  civ5core64.dll",
+      "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+      "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+      "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+      "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+      "093100307f698ada080bcc92eed65d96c70a403a4a42fc67113fca415f9e405e  civ5host64.exe",
+      "2aafe72fe6b0deab611f1ce56d5493dc2fb27ebf999dc1843ad228ae6cea3d93  civ5core64.pdb",
+      "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+      "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+      "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+      "ef42372c0110e8ea9b76b251f7396818b5bac7aee6d7e61066492e856ffe9083  civ5host64.pdb",
+      "a79c3884091a6121c05c9dbc07a8255c13c1c2ed807805585370f06d58641495  civ5core64.lib",
+      "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+      "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+      "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+      "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+      "8ffbcb9cfe2ed42f5ae2eefad9df9618d9f27bb3391e42c91c2fadf50e474f32  build.json"
+    ]
+  },
+  "gates": {
+    "memory_waits": {},
+    "memory_rows": 136,
+    "engine_memory_gates": 97,
+    "disk_rows": 329,
+    "disk_waits": 0,
+    "min_c_free_gb": 107.60161590576172,
+    "min_e_free_gb": 397.5193786621094,
+    "rules": "compile/link and 43-civ link 6144 MB; native start/open/load 4096 MB; in-process 1024 MB; decision 118 Z: pagefile room counted with >=4096 MB physical; C>=30 GiB, E>=100 GiB, task<40 GiB; 60 s waits"
+  },
+  "disk_usage_bytes": 32671353705,
+  "regressions": {
+    "receipt": {
+      "path": "E:\\civ5-cl14-20261017\\host-work\\final-ledger.json",
+      "bytes": 83003,
+      "sha256": "a0a7cf6e496b196d7df18da7c59e1fc26f8ff0ebb30c71787eb10d6c7287693d"
+    },
+    "counts": {
+      "PASS": 20,
+      "FAIL": 2,
+      "NOT RUN": 138
+    },
+    "cl13_prior_pass": {
+      "total": 66,
+      "counts": {
+        "PASS": 7,
+        "FAIL": 0,
+        "NOT RUN": 59
+      }
+    },
+    "cl13_prior_not_run": {
+      "total": 94,
+      "counts": {
+        "PASS": 13,
+        "FAIL": 2,
+        "NOT RUN": 79
+      }
+    },
+    "rows": [
+      {
+        "name": "cl8-ai-progress",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl8-original-handlers",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl8-pending",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl8-city",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl8-hooks",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl8-providers",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl8-refusals",
+        "status": "FAIL",
+        "reason": "client Lua: [string \"local allowed={GetScratchDeal=true,GetLeade...\"]:12: UI.HasMadeProposal"
+      },
+      {
+        "name": "trade-accept-hostile",
+        "status": "FAIL",
+        "reason": "free system commit below 4096 MB for native open/load; wait 60 seconds and retry"
+      },
+      {
+        "name": "trade-counter",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-duplicate",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-edit",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-edit-full",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-editor",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-embassy",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-embassy-duplicate",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-gift",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-gold",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-gpt",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-malformed",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "trade-t139-accept",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-cancel",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl5-interactive",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-city_event_choice",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-event_choice",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-faith_great_person",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-great_person",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-ideology",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_abstain",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_sequence",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_sequence_refusal",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-league_vote",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-pantheon",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-policy",
+        "status": "NOT RUN",
+        "reason": "Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step"
+      },
+      {
+        "name": "cl9-choice-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-production",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-reformation",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-religion_found",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-research",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-research_free",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-research_steal",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-choice-tenet",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-mandatory-checkpoint",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-private-refusals",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-readbacks",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-reward-faith-refusals",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-reward-free-refusals",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl9-tutorial",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-canonical",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-fresh-reload",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl6-data",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl6-diplomacy",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl6-localization",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl6-mods",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl6-pregame",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl6-selection",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-localization",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-player-state",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl2",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl3-deadline-telemetry",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl3-t129",
+        "status": "PASS",
+        "reason": ""
+      },
+      {
+        "name": "cl3-t130",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl4-a",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl4-b",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-notifications",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-research_free",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-academy",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-citadel",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-city_management",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-city_raze",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-culture_bomb",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-customs_house",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-discover",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-faith_building",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-faith_religious_unit",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-faith_unit",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-gold_building",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-gold_unit",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-golden_age",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-great_work",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-holy_site",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-hurry",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-manufactory",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-religion_spread",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-tile_purchase",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-city_ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-embark",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-fortify",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-found",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-heal",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-move_to",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-pillage",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-ranged_attack_city",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-sleep",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-upgrade",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-wake",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-build_append",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-group_move_to",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-ideology",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-league_vote",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-mission_cancel",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-mission_cancel_all",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-pantheon",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-policy",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-production",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-production_process",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-production_project",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-promotion",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-reformation",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-religion_found",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-research_queue",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-research_steal",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-skip_append",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl5-case-units",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-city_annex",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-city_liberate",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-city_puppet",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-espionage",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-minor_bully_gold",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-minor_bully_unit",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-minor_gift_gold",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-minor_gift_unit",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-religion_remove",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-trade_home",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-trade_land",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-trade_mission",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl7-case-trade_sea",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-alert",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-attack_city",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_camp",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_farm",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_fort",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_lumbermill",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_mine",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_pasture",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_plantation",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_quarry",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_railroad",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_remove",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_remove_forest",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_remove_jungle",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_remove_marsh",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_repair",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_road",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_scrub_fallout",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_trading_post",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_villa",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-build_well",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "unit-disembark",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      }
+    ]
+  }
+}

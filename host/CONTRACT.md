@@ -1,3 +1,31 @@
+# CL14 state-4 Refuse: eager scratch clear inside the response
+
+CL14's [contract](core/README.md#cl14) completes the original TradeLogic Refuse
+(`OnBack`) inside `civ5core_lua_pending_response`. The staged state-4
+`Deal.ClearItems` now clears the UI scratch deal at the original point (before
+`DequeuePopup`), after taking a backup copy. A refused response restores the
+scratch deal exactly; an accepted one keeps it cleared, which is also what the
+native refusal command produces. After the clear the nested chain may read the
+cleared scratch deal: pure CL8 `Deal` reads on that receiver
+(NotificationPanel `IsPossibleToTradeItem` at 1526/1531/1543/1560), non-Deal
+reads that take it as an argument, and `Player.CanMajorBullyGold`
+(CityStateStatusHelper.lua:203; a CL10 cache read already admitted in the
+state-12 response). Deal mutations, a second clear, cache reads that take the
+deal, wrong-speaker or duplicate closes and second answers still refuse and
+invalidate the transaction atomically. Raw pairs around refused responses change
+0 serialized bytes. `civ5core_pending_lua_operations` keeps its keys; only the
+`after_staged_clear` description is extended. Public signatures are unchanged.
+
+`host/memory_gate.py` applies decision 118. It admits when free commit >= minimum,
+or when free commit + (49152 - Z: pagefile AllocatedBaseSize) >= minimum and
+available physical memory >= 4096 MB. Every check logs the free commit and the
+expansion room. The engine's own 4096 MB open/load check is unchanged and counts raw free
+commit only, so the Python gate for `cl3-open-*`/`cl3-load-*` also requires raw free commit
+>= 4096 (added after one regression row was admitted on pagefile room and then refused by the
+engine at 4044 MB, before GameCore loaded).
+The CL14 bundle reuses CL13's `CvGameCore_Expansion2`, `r1_lua` and `r1_sqlite`
+byte-for-byte; no VP patch is added.
+
 # CL13 response window, phase memory gates and relinked gamecore
 
 CL13's [exact boundary](core/README.md#cl13) completes the original answer
