@@ -148,6 +148,10 @@ void m3ContinueTurn(LuaHost &host) {
     require(host.providerState["core_owner_thread"].num() == GetCurrentThreadId(), "CL8 continuation opening thread required");
     // Deliver the engine's actual completion event, not an invented scene ack.
     const char *streams[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
+    array(host.effects["cl4_deferred_callbacks"]); array(host.effects["civ5core_ui_drain_callbacks"]);
+    for (size_t i = 0; i < host.effects["cl4_deferred_callbacks"].a.size(); ++i)
+        host.effects["civ5core_ui_drain_callbacks"].add(host.effects["cl4_deferred_callbacks"][i]);
+    host.effects["cl4_deferred_callbacks"] = J::array();
     for (int stream = 0; stream < 2; ++stream) for (;;) {
         J rows = read(streams[stream], host); if (rows.a.empty()) break;
         array(host.effects[streams[stream]]);
