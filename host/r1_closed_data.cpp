@@ -227,7 +227,17 @@ bool Localization::String::PushArgument(const char* text, size_t length) {
     LookupOrigin origin("adapter PushArgument local std::string");
     return PushArgument(Lookup(value.c_str()));
 }
-bool Localization::String::PushArgument(const String& value) { return PushArgument(ParameterArgument(value)); }
+bool Localization::String::PushArgument(const String& value) {
+    size_t bytes; const char* base=value.GetBaseString(bytes);
+    // Diplomacy implicitly constructs String(key), bypassing the char* overload's lookup.
+    // Keep composed strings and explicit grammatical forms intact.
+    if(value.m_arguments.empty() && value.m_Forms.empty() && bytes>=8 && !strncmp(base,"TXT_KEY_",8)
+        && strspn(base,"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_")==bytes) {
+        LookupOrigin origin("adapter String argument text key");
+        return PushArgument(ParameterArgument(Lookup(base)));
+    }
+    return PushArgument(ParameterArgument(value));
+}
 bool Localization::String::PushArgument(int value) {
     char args[48]; sprintf(args, "[%d]", value); r1_call("Localization::String::PushArgument.int", args);
     return PushArgument(ParameterArgument(value));
@@ -425,4 +435,14 @@ extern "C" __declspec(dllexport) const char* Civ5CL11CaseProbe(const char* key,c
         ~Scope() { formatterLocale=previous; }
     } scope(locale);
     return Civ5CL10Localize(key,args,count,form);
+}
+
+// Exercise the native diplomacy String overload, independently of the C ABI char* path.
+extern "C" __declspec(dllexport) const char* Civ5CL12StringProbe(const char* key,const char* argument) {
+    char lab[8]={0};
+    if(GetEnvironmentVariableA("CIV5_CL12_READ_LAB",lab,sizeof lab)!=1 || lab[0]!='1' || !key || !argument) return NULL;
+    static std::string result;
+    Localization::String text=Localization::Lookup(key);
+    text.PushArgument(Localization::String(argument));
+    result=text.toUTF8(); return result.c_str();
 }
