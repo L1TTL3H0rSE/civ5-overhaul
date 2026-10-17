@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
-from tools.sv_gate import disk_gate
+from tools.sv_gate import commit_gate, disk_gate
 
 
 def main():
@@ -41,16 +41,13 @@ def main():
         argv = list(map(str, argv))
         disk_gate(name)
         while True:
-            probe = subprocess.run(['powershell', '-NoProfile', '-Command',
-                '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
-                capture_output=True, text=True, check=True)
-            free = float(probe.stdout.strip().replace(',', '.'))
-            gate = dict(command=name, time=time.time(), free_commit_mb=free, wait_seconds=0 if free >= 6144 else 60)
+            gate = dict(command=name, time=time.time(), **commit_gate(6144))
             report['memory_gates'].append(gate)
             with (out / 'memory-gates.jsonl').open('a', encoding='utf-8') as log:
                 log.write(json.dumps(gate) + '\n')
-            print(f'MEMORY {name}: {free:.0f} MB free commit; ' + ('PASS' if free >= 6144 else 'WAIT 60 s'), flush=True)
-            if free >= 6144:
+            print(f"MEMORY {name}: {gate['free_commit_mb']:.0f} MB free commit, {gate['expandable_commit_mb']:.0f} with Z: expansion, "
+                  f"{gate['available_physical_mb']:.0f} MB physical; " + ('WAIT 60 s' if gate['wait_seconds'] else 'PASS'), flush=True)
+            if not gate['wait_seconds']:
                 break
             time.sleep(60)
         result = subprocess.run(argv, env=env, capture_output=True, text=True)
