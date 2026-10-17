@@ -2,6 +2,10 @@
 #include "lua_host.h"
 namespace c3 {
 void m3PopupSelfTest(UI &ui) {
+    J priorities = constants()["PopupPriority"], expected = jsonFile("client/spec/c5e-diplo.json")["popup_priorities"];
+    const char *leaders[] = {"LeaderHead", "LeaderDiscuss", "LeaderTrade"};
+    for (int i = 0; i < 3; ++i) require(priorities[leaders[i]].type == J::Number &&
+        priorities[leaders[i]].dump() == expected[leaders[i]].dump(), "C5e source leader priority missing or changed");
     struct QueueHooks : Hooks {
         UI &queue; J seen;
         QueueHooks(UI &u) : queue(u), seen(J::array()) {}

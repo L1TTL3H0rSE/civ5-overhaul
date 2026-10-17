@@ -194,6 +194,11 @@ class Core {
         lua.coreHandle = handle;
         lua.installCL6Providers();
         lua.installCL8Providers();
+        auto pendingOperations = (decltype(&civ5core_pending_lua_operations))GetProcAddress(library, "civ5core_pending_lua_operations");
+        require(pendingOperations != NULL, "pending Lua operation inventory missing");
+        const char *operations = pendingOperations(handle);
+        if (!operations) throw std::runtime_error(error());
+        lua.effects["pending_lua_operations"] = parseJson(std::string(operations));
         auto choices = (decltype(&civ5core_lua_install_choices))GetProcAddress(library, "civ5core_lua_install_choices");
         auto mods = (decltype(&civ5core_lua_install_mod_properties))GetProcAddress(library, "civ5core_lua_install_mod_properties");
         require(choices && mods, "CL9/CL10 attached providers missing");
@@ -274,9 +279,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // ledger and native game. Both shader and subsequent core-load gates remain.
     std::auto_ptr<Renderer> rendererOwner;
     if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    SvScene scene;
+    // Compile the strategic shaders at the same pre-load memory boundary as HUD
+    // shaders; retain every gate, including reloads, instead of lowering it.
+    if (rendererOwner.get() && args.count("--sv")) scene.initializeRenderer(*rendererOwner);
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
     core.bind(lua);
+    if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
     lua.initializeCoreFramework();
     c4pInstallArtInfo(lua);
     if(!args.count("--m4")) lua.checkCoreBridges();
@@ -425,7 +435,6 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
     diagnostics(ui, lua);
-    SvScene scene;
     if(args.count("--hud-legend")) {
         J &probe=lua.effects["c4m_legend_probe"];probe["scope"]="explicit source callback stimulus; UI-only, no colored world overlay or context-completion claim";probe["selection"]=7;
         try {

@@ -1381,9 +1381,10 @@ J constants() {
         c["ButtonStates"][state[i]] = i;
     const char *popup[] = {"MainMenu",       "LegalScreen", "SinglePlayerScreen", "MultiplayerSelectScreen",
                            "ModsEULAScreen", "OtherMenu",   "OptionsMenu",        "Current",
-                           "Default"};
-    int prio[] = {0, 1, 2, 3, 4, 5, 55, 9999, 10000};
-    for (int i = 0; i < 9; ++i)
+                           "Default", "LeaderHead", "LeaderDiscuss", "LeaderTrade"};
+    // C5e popup_priorities: original leader contexts share the ordinary queue.
+    int prio[] = {0, 1, 2, 3, 4, 5, 55, 9999, 10000, 63, 64, 65};
+    for (int i = 0; i < sizeof(popup)/sizeof(*popup); ++i)
         c["PopupPriority"][popup[i]] = prio[i];
     const char *sys[] = {"ScreenResize", "ReloadUI", "ReprocessAnchoring", "BulkHideUI",
                          "BulkShowUI",   "UnloadUI", "RestoreUI"};

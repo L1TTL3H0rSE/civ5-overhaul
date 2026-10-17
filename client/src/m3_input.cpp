@@ -68,6 +68,25 @@ class M3Input {
             result["hud"] = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; return {turn=Game.GetGameTurn(),date=Game.GetTurnString(),science=p:GetScience(),culture=p:GetJONSCulture(),culture_rate=p:GetTotalJONSCulturePerTurn(),faith=p:GetFaith(),faith_rate=p:GetTotalFaithPerTurn(),gold=p:GetGold(),gold_rate=p:CalculateGoldRate(),happiness=p:GetExcessHappiness()}");
             result["hud_basis"] = "independent core read; original control text retained separately";
         }
+        if (name == "R129" || name == "H130") {
+            const std::string output = lua.providerState["m3_output"].str();
+            requireOutputPath(output+"/.checkpoint-check");
+            result["journals"] = J::object();
+            WIN32_FIND_DATAW data; HANDLE search = FindFirstFileW(wide(output+"/*.jsonl").c_str(), &data);
+            require(search != INVALID_HANDLE_VALUE, "M3 checkpoint journal inventory absent");
+            do {
+                require(!(data.dwFileAttributes & (FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DEVICE)), "M3 checkpoint journal path refused");
+                std::string file = utf8(data.cFileName); Bytes bytes = readFile(output+"/"+file);
+                result["journals"][file]["sha256"] = hash(bytes); result["journals"][file]["bytes"] = (double)bytes.size();
+            } while (FindNextFileW(search, &data));
+            DWORD end = GetLastError(); FindClose(search);
+            require(end == ERROR_NO_MORE_FILES, "M3 checkpoint journal enumeration failed");
+            std::string step = J((int)result["legal"]["next_sequence"].num()-1).dump();
+            result["snapshot"] = jsonFile(output+"/snap_step_"+step+".json");
+            result["snapshot_path"] = output+"/snap_step_"+step+".json";
+            result["state_path"] = output+"/state_step_"+step+".bin";
+            result["state_sha256"] = hash(readFile(result["state_path"].str()));
+        }
         report["checkpoints"][name] = result; save(); return result;
     }
     void frame(const std::string &name) {

@@ -13,7 +13,6 @@ class SvPipeline {
     ID3D11DepthStencilState *depth;
     ID3D11SamplerState *sampler;
     std::map<const Texture *,ID3D11ShaderResourceView *> textures;
-    void initialize(Renderer &r);
     void bind(Renderer &r);
     void submit(Renderer &r,const SvPrimitive &p,const std::vector<Texture> &levels,Vec pan,double zoom,const J &material=J());
     ID3D11ShaderResourceView *texture(Renderer &r,const std::vector<Texture> &levels);
@@ -21,6 +20,7 @@ class SvPipeline {
     J report;
     SvPipeline();
     ~SvPipeline();
+    void initialize(Renderer &r);
     void draw(Renderer &r,SvArt &art,const J &draws,Vec pan,double zoom,bool hd);
     J probe(const J &input);
     static void resize(Renderer &renderer,unsigned width,unsigned height);

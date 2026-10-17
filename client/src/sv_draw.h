@@ -14,6 +14,7 @@ class SvScene {
     J report;
     SvScene() : art(NULL), zoom(0), hd(true), report(J::object()) {}
     ~SvScene() { delete art; }
+    void initializeRenderer(Renderer &renderer) { pipeline.initialize(renderer); }
     void prepare(UI &ui, const J &snapshot, const J &camera);
     void draw(Renderer &renderer);
 };

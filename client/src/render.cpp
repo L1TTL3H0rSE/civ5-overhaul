@@ -37,8 +37,9 @@ static void hr(HRESULT code, const char *what) {
 }
 void memoryGate(const char *command) {
     const char *c7d = getenv("CIV5_C7D");
+    const char *c5g = getenv("CIV5_C5G");
     // Run-4 policy: process launch is gated at 4096 MiB by the runner.
-    const int minimum = c7d && std::string(c7d) == "1" ? 1024 : 6144;
+    const int minimum = !(c5g && std::string(c5g) == "1") && c7d && std::string(c7d) == "1" ? 1024 : 6144;
     for (;;) {
         FILE *pipe = _popen("powershell -NoProfile -Command \"(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })\"", "r");
         require(pipe != NULL, "shader memory gate could not start");

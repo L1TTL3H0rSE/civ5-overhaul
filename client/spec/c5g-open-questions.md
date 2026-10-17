@@ -34,3 +34,43 @@ The recovered CL11 bundle has no `civ5host64.exe` at initial deployment.
 Standalone R129/H130 parity is NOT RUN unless that exact bundle is supplied.
 Full original-UI repeatability, remaining controls and live input refusals
 remain NOT RUN until reached and separately recorded.
+
+## Slice 2: complete event delivery is still blocked on CL11
+
+Build `35b5cbb2bc254a9cdcb9066dfe554391ef9dacd79d056e1a26702c7933c3961a`
+supplies the sealed 63/64/65 priorities and uses the owner's separate C5g
+private-save root with the inherited path/publication guards. M2 is **120/125**;
+the remaining IDs are 7, 20, 35, 76 and 110. M1/P2/self-test, SV outcomes and
+all required contract suites are retained.
+
+The real first `(9,12)` event reaches all five original subscribers. The
+DiscussLeader and DiscussionDialog callbacks complete. Three other subscribers
+fail; dispatch therefore stops and no partial delivery is answered:
+
+| Subscriber | Observed failure | Required next qualification |
+|---|---|---|
+| DiploTrade / original TradeLogic | line 401, `g_Deal:ClearItems()`, native `LuaTypes.Deal.ClearItems` entry, CL8 pending refusal | Engine-owned callback effect at state 12. CL11 only stages this operation inside the state-4 response transaction. No client no-op, skipped listener or substitute deal is permitted. |
+| LeaderHeadRoot | line 191, local `GetMoodInfo` is nil; captured from `EUI.GetMoodInfo` at line 20 | Source/environment handoff. The sealed CP InfoTooltipInclude defines global `GetMoodInfo`; this Root uses `EUI.GetMoodInfo`. Current client has no EUI_context instance. This is not proof of a wrong native VFS winner or a bug in the original game. Do not alter frozen winners or invent an alias. |
+| NotificationPanel | line 1403, active player's `GetEspionageSpies()`, native `LuaTypes.Player.GetEspionageSpies` entry, CL8 pending refusal | Engine-owned pending read/effect qualification for the original right-ribbon refresh. |
+
+The public `host/core/README.md` explicitly refuses direct ClearItems outside
+the state-4 response transaction. The supplied CL11 opinion callback admission
+does not cover this net-new callback effect. Implementer 14a does not extend
+that native permission set. Both decisions, all five actions and H130 remain
+unreached; Escape/stale/duplicate/wrong-speaker **live** acceptance is NOT RUN.
+Existing pure input/transaction self-tests are not substituted for that result.
+
+The failed-dispatch frame already contains the original bottom-center France
+panel, Napoleon's title, FRIENDLY and Back. Its speech preserves the native
+Netherlands localization key. The ordinary HUD remains drawn behind it in this
+build, unlike A5 R2. The flat backdrop and original foreground context need a
+separate application-view draw boundary; no 3D leader scene is planned here.
+
+Further client trace isolates the Root helper's missing initialization:
+`EUI_utilities.lua:9` obtains the parent InGame context, but its `GetID()` at
+line 10 returns an empty string. The original conditional therefore includes a
+local core library instead of loading EUI_context. C4-LOAD / C2-ENV-08 and
+`m2-hud-contract.md` describe this conditional. The next client slice declares
+the application root as ID InGame; it neither prepopulates UI_bc1 nor aliases
+GetMoodInfo. Original EUI_context/EUI_tooltip_library must execute and publish
+the shared table themselves. Its measured outcome is recorded separately.
