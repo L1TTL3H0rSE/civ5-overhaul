@@ -21,11 +21,16 @@ from host.cl3_probe import run as cl3
 
 def usage():
     total = 0
+    seen = set()
     for directory, folders, files in os.walk(STORAGE):
         folders[:] = [n for n in folders if not (Path(directory)/n).is_junction()
                       and not (Path(directory)/n).is_symlink()]
-        total += sum((Path(directory)/n).stat().st_size for n in files
-                     if not (Path(directory)/n).is_symlink())
+        for name in files:
+            path=Path(directory)/name
+            if path.is_symlink():continue
+            stat=path.stat();identity=(stat.st_dev,stat.st_ino)
+            if identity not in seen:
+                seen.add(identity);total+=stat.st_size
     return total
 
 

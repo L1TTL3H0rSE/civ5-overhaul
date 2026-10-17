@@ -688,12 +688,17 @@ def replay(host, out, save, mods, core_result):
     result['journals'] = {}
     result['all_journal_identities'] = {}
     names = {p.name for directory in (out / 'core', directory) for p in directory.glob('*.jsonl')}
+    diagnostics = ('calls.jsonl', 'core_requests.jsonl')
+    if os.environ.get('CIV5_CL12_ROOT'):
+        diagnostics += ('running-memory-gates.jsonl',)
     for name in sorted(names):
         left, right = out / 'core' / name, directory / name
         result['all_journal_identities'][name] = dict(
             left=info(left) if left.exists() else None, right=info(right) if right.exists() else None,
             bytes_equal=left.read_bytes() == right.read_bytes() if left.exists() and right.exists() else False)
-        if name not in ('calls.jsonl', 'core_requests.jsonl'):
+        # CL12 admission telemetry contains PID, wall time and free commit, not game state.
+        # Retain both byte identities above; gameplay journals below remain exact.
+        if name not in diagnostics:
             require(result['all_journal_identities'][name]['bytes_equal'], 'native gameplay journal differs: ' + name)
     for name in (*pins.JOURNALS, 'diplomacy.jsonl', 'trade_actions.jsonl', 'mission_ends.jsonl'):
         left, right = out / 'core' / name, directory / name

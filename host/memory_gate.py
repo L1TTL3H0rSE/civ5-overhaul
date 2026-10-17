@@ -47,6 +47,32 @@ def disk_wait(name, log):
 def wait(name, log, minimum_mb=6144):
     log = Path(log)
     log.parent.mkdir(parents=True, exist_ok=True)
+    requested_minimum = minimum_mb
+    if os.environ.get('CIV5_CL12_ROOT'):
+        # Decision 113 phases for retained runners; other profiles keep their gates.
+        starts = ('cl3-load-caller-dlls', 'cl3-standalone-host-load',
+                  'cl4-standalone-native-reference-load', 'r12-standalone-v2-load',
+                  'r12-v2-host-load', 'cl6-selection-fixture-library')
+        if name in starts or name.startswith('cl3-regression-'):
+            minimum_mb = 4096
+        elif name.startswith(('cl3-open-', 'cl3-load-')):
+            # The frozen core retains 6144 guards in both open and load_save.
+            # Honor that binary contract in addition to the task's lower floor.
+            minimum_mb = 6144
+    # CL12 can yield the single native slot before loading any caller DLL.
+    # A running engine is never suspended or terminated by this admission pause.
+    if os.environ.get('CIV5_CL12_ROOT') and name == 'cl3-load-caller-dlls' and not os.environ.get('CIV5_CL12_SLOT_OWNER'):
+        work=Path(os.environ['CIV5_CL12_ROOT'])/'host/work/cl12'
+        pause=work/'native-slot-pause.json'
+        while pause.is_file():
+            check_deadline(name)
+            row=dict(command=name,pid=os.getpid(),time=time.time(),wait_seconds=60,
+                reason='Yield native slot before caller DLL load',pause=str(pause))
+            (work/'native-slot-paused.json').write_text(json.dumps(row)+'\n',encoding='utf-8')
+            with (work/'native-slot-pauses.jsonl').open('a',encoding='utf-8') as stream:
+                stream.write(json.dumps(row)+'\n')
+            print('CL12 native slot yielded before caller DLL load; WAIT 60 s',flush=True)
+            time.sleep(60)
     while True:
         check_deadline(name)
         if os.environ.get('CIV5_CL4_DISK_GATE_LOG'):
@@ -62,6 +88,8 @@ def wait(name, log, minimum_mb=6144):
         free = float(result.stdout.strip().replace(',', '.'))
         row = dict(command=name, time=time.time(), free_commit_mb=free, minimum_mb=minimum_mb,
                    wait_seconds=0 if free >= minimum_mb else 60)
+        if requested_minimum != minimum_mb:
+            row['historical_requested_minimum_mb'] = requested_minimum
         with _log_lock, log.open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row) + '\n')
         print(f'MEMORY {name}: {free:.1f} MB; ' + ('PASS' if free >= minimum_mb else 'WAIT 60 s'), flush=True)

@@ -60,6 +60,16 @@ The new vector family specifies comparison of this native String path with insta
 
 The existing host turn driver also issues `CONTROL_ENDTURN` when its adapter's fresh `turnComplete` flag is false. The CL12 lab can omit this button path and pump only the same native frames. Equality with the ordinary driver must be measured; source inspection alone does not establish an automatic-load contract.
 
+The frame-only control retains `UpdateTestEndTurn` as well as `Update`. The open
+`updateTestEndTurn` body updates blocking/UI state and can send turn completion
+when automatic-turn options permit it. In the measured control it sends none:
+both attached and standalone traces contain **zero** `engine.sendTurnComplete`
+calls, versus one in each ordinary run. The matching serialized boundaries thus
+do not depend on an unrecorded End Turn button or automatic completion message.
+The direct turn-flag laboratory export is not in the retained CL11 gamecore and
+is NOT RUN; the continuation conclusion uses source ordering and these measured
+frames/state/event comparisons, not a claim that those individual flags were read.
+
 The source emits `DLLUI->PublishActivePlayerTurnEnd` while deactivating the human. Our event journal retains this actual native occurrence. The selected `ActionInfoPanel.lua` subscribes `Listeners.OnActivePlayerTurnEnd`, which invokes `Actions.SetEndTurnWaiting`; its single-player text is `TXT_KEY_PLEASE_WAIT`. Its normal dirty handler also chooses waiting when `Players[Game.GetActivePlayer()]:IsTurnActive()` is false. C5h must preserve these native event/state semantics; injecting a synthetic end-turn event or merely changing the label is not equivalent.
 
 Retained A5 establishes transient T128/NEXT TURN, then PLEASE WAIT/AI processing without an End Turn input, then France state 12. It establishes neither the original executable's internal scheduler implementation nor any response after France. CL12's implementation-path conclusion is bounded to the open native source and standalone measurements.

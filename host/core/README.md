@@ -1,6 +1,6 @@
 # CL3 in-process gamecore integration
 
-The additive attached-client extensions are documented in [CL8](#cl8), [CL9](#cl9), [CL10](#cl10) and [CL11](#cl11).
+The additive attached-client extensions are documented in [CL8](#cl8), [CL9](#cl9), [CL10](#cl10), [CL11](#cl11) and [CL12](#cl12).
 
 `civ5core64.dll` runs the existing x64 host adapters and VP gamecore inside the
 caller's process. The public C ABI is [civ5core64.h](civ5core64.h). It supports one
@@ -1482,3 +1482,121 @@ success stub is used. All compilation/load/write gates retain CL10 thresholds:
 6144 MiB free commit, 8192 for the 43-civ link, C >=30 GiB, E >=100 GiB, task
 usage <80 GiB; wait 60 seconds on failure. One native slot, jobs ceiling 2,
 owner-save environment SUMMARY=2/PERSISTENT=1/PERF=0. No new VP patches.
+
+## CL12
+
+**Package status: PARTIAL.** `host/out/cl12` contains the rebuilt host/core and
+runtime libraries, but retains the accepted CL11 gamecore byte-for-byte: the
+8192 MiB link gate was unavailable when the regression bundle was frozen.
+Its matching gamecore PDB is unavailable. The nested-text fix below is source
+and library-vector work only; the delivered gamecore still emits the raw
+Netherlands key. Integrated formatter and full unchanged-client M3 acceptance
+are not established by this package.
+
+CL12 extends the existing installers and keeps the public C signatures and
+response transaction semantics. The [bounded evidence index](../../stand/evidence/cl12-state12.json)
+identifies each measured bundle, raw pair, standalone replay, unchanged-client
+run and final regression receipt. Source qualification is in
+[the audit](../cl12_probe/audit.md); reproduction commands are in
+[the probe guide](../cl12_probe/README.md). Provisional measurements are not
+final-bundle regression acceptance.
+
+The final unchanged client hits Back's original handler, but the answer
+transaction fails after nested LeaderHeadRoot/NotificationPanel reentry. The
+source-correlated boundary is response-time `UI.HasMadeProposal`, still excluded
+by the current callback-read contract. The minimal probe's two original answer
+bodies do not exercise that full show/hide chain. Provisional command completion
+also retained nested callback errors and is not acceptance of the entire Back
+flow. These failures are indexed separately from the successful five-subscriber
+message dispatch; no sticky refusal or staged-clear guard is waived.
+
+In a returned state-12 diplomacy window, `Deal.ClearItems` is admitted only
+on the exact UI scratch receiver with no additional arguments and outside
+`civ5core_lua_pending_response`. Original TradeLogic clears this UI buffer
+when the message is not a trade screen; it does not reject an offer there.
+The scratch allocation is outside the native proposed/current/historical
+deal serialization. The nonempty fixture removes its one gold item and the
+raw state remains byte-identical; matching standalone reads qualify the
+effect, rather than relabeling ClearItems as a pure read. In state 4, the
+existing staged ClearItems still requires the matching original offer refusal.
+
+`Player.GetEspionageSpies` is a separate `callback_reads` operation, restricted
+to the current recipient and receiver-only arity. It returns the original
+dense table, skipping terminated spies without renumbering `AgentID`. Native
+rank/state/name, assignment, progress and network-point composition are
+documented in the audit. The owner save's empty table is measured. The optional
+marked nonempty in-memory fixture has a separate status in the evidence index;
+active-city branches are not inferred from an empty read.
+
+Full delivery also reaches NotificationPanel's audited 22 native reads plus
+`UI.HasMadeProposal`, enumerated in `cl12_probe/civ-list-reads.json`. These are
+callback-only additions, not hook/progress/mandatory permissions. The proposal
+query scans native proposed deals for the recipient. `CanMajorWithdrawProtection`
+remains refused because it can dispatch a GameEvent and was not reached here.
+
+State-4 TradeLogic initializes the same scratch deal's participants. Its
+`SetFromPlayer(recipient)` and `SetToPlayer(speaker)` are additional
+`callback_effects`, allowed only on that receiver, in state 4 and outside a
+response. `UI.IsAIRequestingConcessions()` reads the existing engine UI flag;
+the existing UI installer publishes it at idle and returned diplomacy. It
+does not fabricate a default or expose a setter. Wrong arguments, receivers,
+states and unsupported callback scopes retain explicit refusals.
+
+DiploTrade's nested original Tutorial callback additionally reads
+`Game.GetTutorialLevel`, `Game.IsStaticTutorialActive` and `Game.IsPaused`.
+These callback-only reads return the configured CL9 setting and two stored
+native flags. A separate raw/value pair covers them; CL12 does not invent a
+tutorial setting when the existing pre-load configuration was omitted.
+
+The formatter source's implicit `Localization::String(key)` argument resolves
+an uncomposed, form-free `TXT_KEY_` token before substitution, matching the
+existing char-pointer/Locale path. The nested civilization/leader vectors
+include the France message with **The Netherlands**, ordinary literal text
+and missing-key fallback. Composed Strings and grammatical forms preserve
+their previous paths. Five library-only vectors pass. The integrated DLL/client
+text test is NOT RUN because this changed object is not in the frozen gamecore.
+
+For this owner **Post-turn T128** input, loading restores an already-ended
+human turn. Open `CvPlayer::setTurnActive(false)` saves before deactivation;
+native `CvGame::update` / `updateMoves` / `CheckPlayerTurnDeactivate` continues
+that state, activates the following AI players and stops on diplomacy. The
+frame-only laboratory run omits the adapter's End Turn command and matches
+the ordinary driver's raw boundaries through T129, including standalone replay.
+Calling `civ5core_end_turn_interactive` immediately after this load is therefore
+the existing gameplay-equivalent continuation for this fixture. It is a client
+load-scheduler responsibility to make that call without waiting for user input,
+continue the same suspended operation after original answers, and stop at the
+returned human/mandatory-choice boundary. `civ5core_load_save` itself remains
+synchronous initialization and does not secretly launch an update loop.
+
+The ordinary driver has an additional adapter `sendTurnComplete` / interface-mode
+trace; byte-equal native state does not mean identical trace ordering or qualify
+an arbitrary mid-turn save. The laboratory `CIV5_CL12_RESUME_LAB=1` switch is
+not a client API. No general auto-end policy is introduced.
+The frame-only control still calls `UpdateTestEndTurn`; its traces establish
+that this call issued no automatic turn-completion message in the measured run.
+Direct inspection through the new turn-flag lab export remains NOT RUN because
+the frozen gamecore does not contain that export.
+
+The source emits `ui.PublishActivePlayerTurnEnd` during human deactivation.
+Original ActionInfoPanel's active-player-turn-end handler selects PLEASE WAIT;
+its dirty handler also waits when the active human is no longer turn-active.
+Retained A5 shows transient T128/NEXT TURN, then PLEASE WAIT/AI processing,
+then France without an End Turn input. C5h must route the actual event and state
+to the original HUD; setting a label alone does not implement this contract.
+No claim is made about the closed executable's internal scheduler implementation.
+
+CL12's private E area has a **40 GiB** cap, C >=30 GiB and E >=100 GiB write
+gates. Compile/link admission is 6144 MiB free commit, or 8192 MiB for the
+43-civ gamecore link; native process admission is 4096 MiB. With the CL12 task
+environment, cooperative in-process checks retain a 1024 MiB floor, with logged
+60-second waits. The frozen DLL additionally retains its inherited **6144 MiB**
+guards in both `civ5core_open` and `civ5core_load_save`. The runner waits before
+those calls; the lower task floors do not bypass this binary requirement.
+Twenty-seven attempts reached that open refusal before GameCore existed. Their
+raw FAIL receipts remain available, but verified empty command/state records
+and absence of engine outputs classify them as NOT RUN in the CL12 ledger.
+They do not replace the two earlier completed gameplay-comparison failures.
+Historical regressions use one native slot, prepared declared
+inputs, final source/binary receipts and explicit `--cl12` expectations. Missing
+inputs or incomplete verification remain named NOT RUN. No new VP patch is added.

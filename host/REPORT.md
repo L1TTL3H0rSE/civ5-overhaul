@@ -1,3 +1,94 @@
+# CL12
+
+**PARTIAL — ENGINE, 17 October 2026.** State-12 scratch ClearItems and the
+recipient's GetEspionageSpies are admitted. The final-package native probe
+`state12-04` and its standalone host replay exit 0: **12 raw before/after pairs,
+0 serialized bytes changed**, identical standalone values/files. The nonempty
+scratch fixture removes its one item. The owner spy table is empty; populated
+composition has source qualification, not runtime coverage. The audit also
+qualifies the actually reached NotificationPanel, scratch-participant,
+concessions and Tutorial continuations. Unsupported calls and invalid responses
+retain explicit, atomic refusals.
+
+Native execution of the original OnClose and OnBack bodies submits
+`diplomacy_choice 9 0` and `diplomacy_choice 16 0`, then reaches **T129,
+mandatory_choice, blocking_type 2**. This is separate from unchanged-client
+acceptance. Provisional P2 `cl12-native-05` completes both five-subscriber
+dispatches with zero pending callback failures and the first original Back command;
+Refuse fails its rendered-caption check because the active x2 font page is
+absent. Final-package FHD `cl12-native-06-fhd` completes state-12 dispatch but
+fails Back's response transaction after its click reaches the original handler.
+The nested LeaderHeadRoot/NotificationPanel update reaches the currently refused
+response-time UI.HasMadeProposal read, invalidating the response. The provisional
+run also logged these nested callback failures, although its command committed.
+This source-correlated engine boundary is not a missed-coordinate finding and
+requires separate qualification. It retains scale 2 and is not A5 scale-1
+parity. The existing C7d font recipe subsequently verifies all 60 stored x2
+pages against both asset manifests and selects them only in private profiles.
+The subsequent real M1 driver has 707/707 vectors and self-test exit 0, but its
+three-frame capture is still unqualified: the launch omitted CIV5_C7D=1 and
+waits at the legacy 6144 MiB shader gate. Future launches select the existing
+decision-113 policy; the running process is not patched or killed. **Client
+R129/H130 remain NOT RUN.** See the final evidence for the process disposition.
+
+The nested-text source fix and five library vectors produce the full France
+sentence with **The Netherlands** and preserve literal/missing-key behavior.
+The changed formatter object is **not linked into the delivered gamecore**;
+integrated native/Locale equality and delivered-message acceptance are NOT RUN.
+The frozen gamecore still emits the raw key.
+
+The Post-turn T128 frame-only control omits CONTROL_ENDTURN and records zero
+sendTurnComplete calls, versus one in the ordinary driver, in both attached
+core and standalone host. Their shared raw boundaries through both decisions
+and T129 match. UpdateTestEndTurn remains in the control, but sends no completion
+message in this run. This establishes the bounded C5h contract: immediately
+schedule the existing end_turn_interactive after this Post-turn load, without
+waiting for another user End Turn input; resume after original answers and
+route actual active-player-turn-end events/state to the original HUD's NEXT
+TURN → PLEASE WAIT → France sequence. load_save itself starts no hidden loop.
+Arbitrary mid-turn saves and the closed executable's internal scheduler are
+not qualified; direct turn-flag lab reads are also NOT RUN.
+
+The frozen package at `E:/civ5-cl12-20261017/host-out/cl12` contains six AMD64
+binaries, four matching PDBs, three import libraries, manifest, build.json and
+SHA256SUMS. civ5host64.exe is rebuilt. GameCore retains accepted CL11 bytes
+because its 8192 MiB link gate never admitted the rebuild; its matching PDB is
+unavailable. Separate unchanged CL11-line host/core/Lua/SQLite rebuilds are
+**not bit-identical** to the recorded CL11 identities. zlib is copied unchanged,
+not rebuilt. Build receipts identify retained objects and do not claim a fresh
+full VP compilation or infer that timestamp differences explain every byte.
+
+The closed one-slot final-bundle ledger records **5 PASS / 2 FAIL / 153
+NOT RUN**; all 78 prior CL11 PASS rows have inputs, but their acceptance is not
+preserved until freshly verified. The two failed attempts treated the new
+PID/time/free-commit journal as gameplay; the explicit CL12 comparator now
+retains its identities as diagnostics. They remain failed attempts until
+separate corrected executions pass. Only CL2 lacks seven declared baseline
+binaries; other NOT RUN rows reflect scheduling/admission limits. The queue
+yields before its first caller DLL load for foreground engine qualifications.
+The non-engine M1 waited concurrently. Its waiting Python parent and the older
+pre-load retry worker were held only before engine admission, leaving final-02
+as the sole eligible GameCore queue. Both holds released automatically after their
+admission deadlines, with ResumeThread previous count 1 in each receipt. No engine/client
+thread is suspended or process killed. Missing inputs, incomplete runs and provisional bundles never become PASS.
+
+Patch application is PASS, 12 x86 / 21 x64 tracked patches, with no new patch or
+vp-src change. Client/client-bevy sources, installed data, saves, fixtures and
+pins are unchanged. No original executable/Firaxis DLL or game/RenderDoc window
+was opened, inspected, patched or launched; no download, push or merge.
+The task's E storage stays below 40 GiB, with C >=30 GiB and E >=100 GiB gates.
+Compile/link admission is 6144 MiB, or 8192 for GameCore; native starts require
+4096 and running-engine checks 1024. The frozen core also retains inherited
+6144 MiB open/load_save guards. Twenty-seven attempts stopped at the open guard
+before GameCore loaded: their raw FAIL receipts are retained, while the CL12
+ledger classifies these proven unrun cases as NOT RUN. The runner again waits
+before these guarded calls. Logged waits and final physical usage are
+in [the bounded evidence](../stand/evidence/cl12-state12.json), with complete
+receipts under host/work/cl12. Identical completed raw outputs are hardlinked
+with preserved SHA256 values and paths. The final Ponytail review is the
+implementer's self-review, not independent review. [Exact contract](core/README.md#cl12),
+[source audit](cl12_probe/audit.md), [reproduction](cl12_probe/README.md).
+
 # C5g
 
 **PARTIAL - CL11, IMPLEMENTER 14a, 17 October 2026.** The first real France decision is visible through unchanged LeaderHeadRoot / DiscussionDialog, but complete delivery fails: **0/2 original answers, 0/5 actions; R129/H130 and full-script repeat NOT RUN**. No partial callback was answered.

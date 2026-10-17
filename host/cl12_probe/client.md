@@ -13,10 +13,31 @@ was `(16,4)`, but the original Refuse control failed the rendered-control check:
 its caption required the absent active `UI_4K/Fonts/TwCenMT22Shadow.dds`. This run
 therefore completed 1/2 answers and 0/5 actions. It used a provisional core;
 its result is not final-package M3 acceptance.
+The successful command count also does not mean every Back side callback
+completed: nested LeaderHeadRoot show and NotificationPanel event callbacks
+reported reentry errors in that provisional run.
 
 The final-package `cl12-native-06-fhd` completed all five state-12 subscribers but
-stopped at the original Back input check. The FHD physical option does not alter
-the unchanged client's hardcoded scale 2. This experiment is not A5 scale-1 parity.
+stopped during the original Back response. The control query found one eligible
+button, the click reached its original handler, and `pending_response` returned
+0 after nested LeaderHeadRoot/NotificationPanel callbacks failed. The last
+completed NotificationPanel text update precedes its line-1591
+`UI.HasMadeProposal` query. Source inspection identifies the current exclusion
+of active responses, whose caught refusal now invalidates the transaction.
+This is a source-correlated engine boundary, not a missed-coordinate finding.
+The FHD option still retains scale 2 and is not A5 scale-1 parity.
+
+The minimal native probe's original answer bodies do not reproduce this full
+nested show/hide chain. Its two answers cannot waive the unchanged-client
+failure. A new admission for response-time reads needs its own qualification;
+the staged-clear restriction and sticky failure checks are not relaxed to
+force a command through. `response_analysis.py` retains the bounded attempts,
+including nested failures, source identity and the directly inspected frames.
+The next engine qualification is the recipient-only proposal read from that
+state-12 original response chain, with unchanged state/values and retained
+atomic refusal tests. The state-4 chain after staged ClearItems is a separate
+scope and cannot inherit that permission. C5h must not skip these callbacks or
+substitute a direct command for the original button to bypass the remaining gap.
 
 Initial M1 had 706 PASS / 1 FAIL (`C2-SCALE.font-tier`), self-test exit 0. The
 standalone `m3-direct` runs deliberately retain that failed M1 gate as a separate
@@ -37,8 +58,28 @@ Its eventual status and any corrected launch are recorded in the final evidence.
 
 The regression queue can yield at `cl3-load-caller-dlls`, before loading any
 engine DLL. The pause receipt identifies that exact boundary. It does not
-suspend a running engine. A foreground qualification then uses the same single
-native slot; the queue resumes only after that qualification has closed.
+suspend a running engine. A foreground engine qualification uses the same
+single slot and must close before the queue resumes.
+
+The stuck M1 is different: live module inventories verify that it has no
+GameCore. `hold_client_driver.py` temporarily holds only its waiting Python
+parent (PID 2256/thread 32684), preventing that parent from launching M3. This
+lets one engine regression run while the non-engine M1 waits. Exact process,
+parent, command, creation-time, thread and module checks precede the hold;
+no client or engine thread is suspended and no process is killed. A finally
+block releases the same thread, automatically after the five-hour admission
+deadline or on an explicit private release receipt. The final evidence records
+the hold/release, rather than implying only one OS process existed.
+
+The inherited DLL also checks 6144 MiB inside both open and load_save. A lower
+Python admission floor alone cannot make those entry points usable. Twenty-seven
+final-02 attempts were refused before GameCore loaded; their original FAIL
+receipts remain intact and their proven lack of engine execution is NOT RUN in
+the derived ledger. The runner again waits before both internal guarded calls.
+The earlier retry-01 worker, still before its first DLL load, is held at its
+known Python main thread until its 10:20 UTC admission deadline expires. Pipe
+reader threads are not held. The original queue remains at its file admission
+pause, leaving only final-02 eligible to load GameCore.
 
 The bounded evidence distinguishes native original-handler success from the
 unchanged client's reached UI boundary. Standalone handler replay reached the
