@@ -114,6 +114,8 @@ def main():
         row['top_panel_clock_t128_m2'] = clock
         row['notifications_m3'] = notifications(checks / 'core/runs' / (step + '-m3') / 'client/out')
         evidence['builds'][step] = row
+    for receipt_path in sorted(OUT.glob('c5i-build-[0-9][0-9].json')):
+        step = receipt_path.stem[4:]
         for kind in ('accept', 'fresh'):
             path = OUT / ('c5i-m4-run-' + step + '-' + kind + '.json')
             if path.exists():
