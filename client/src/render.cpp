@@ -36,6 +36,9 @@ static void hr(HRESULT code, const char *what) {
     }
 }
 void memoryGate(const char *command) {
+    const char *c7d = getenv("CIV5_C7D");
+    // Run-4 policy: process launch is gated at 4096 MiB by the runner.
+    const int minimum = c7d && std::string(c7d) == "1" ? 1024 : 6144;
     for (;;) {
         FILE *pipe = _popen("powershell -NoProfile -Command \"(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })\"", "r");
         require(pipe != NULL, "shader memory gate could not start");
@@ -44,11 +47,13 @@ void memoryGate(const char *command) {
         for (size_t i = 0; buffer[i]; ++i) if (buffer[i] == ',') buffer[i] = '.';
         double free = atof(buffer); require(free > 0, "invalid free commit result");
         J gate = J::object(); gate["command"] = command; gate["time"] = (double)time(NULL);
-        gate["free_commit_mb"] = free; gate["wait_seconds"] = free >= 6144 ? 0 : 60;
+        gate["free_commit_mb"] = free; gate["minimum_mb"] = minimum;
+        gate["wait_seconds"] = free >= minimum || minimum == 1024 ? 0 : 60;
         FILE *log = fopen("client/out/memory-gates.jsonl", "ab"); require(log != NULL, "memory gate log");
         std::string row = gate.dump() + "\n"; fwrite(row.data(), 1, row.size(), log); fclose(log);
-        printf("MEMORY %s: %.0f MB free commit; %s\n", command, free, free >= 6144 ? "PASS" : "WAIT 60 s");
-        if (free >= 6144) return;
+        printf("MEMORY %s: %.0f MB free commit; %s\n", command, free, free >= minimum ? "PASS" : minimum == 1024 ? "CLOSE" : "WAIT 60 s");
+        if (free >= minimum) return;
+        require(minimum != 1024, "C7d free commit below 1024 MiB; close normally before restarting at 4096 MiB");
         Sleep(60000);
     }
 }
