@@ -40,6 +40,42 @@ static int progressRecord(lua_State *L) {
     if (!row["completed"].boolean()) row["error"] = std::string(lua_tostring(L, 4) ? lua_tostring(L, 4) : "non-string Lua error");
     host.effects["cl8_ai_handler_results"].add(row); return 0;
 }
+double m3Utc() {
+    FILETIME now; GetSystemTimeAsFileTime(&now);
+    ULARGE_INTEGER value; value.LowPart = now.dwLowDateTime; value.HighPart = now.dwHighDateTime;
+    return double(value.QuadPart-116444736000000000ULL)/1e7;
+}
+std::string m3EndTurnText(LuaHost &host) {
+    for (auto c = host.contexts.begin(); c != host.contexts.end(); ++c)
+        if (basename(c->first->source) == "actioninfopanel.xml" && c->first->controls.count("EndTurnText"))
+            return c->first->controls["EndTurnText"]->text;
+    return "";
+}
+// CL4: ui_drain_callbacks is the one copied drain that may reenter an in-progress
+// native operation. The engine's own human-deactivation publication goes to the
+// original listeners now; every other row waits for the idle pump, in order.
+void m3RouteTurnEnd(LuaHost &host) {
+    typedef const char *(__cdecl *Drain)(civ5core_handle);
+    Drain drain = (Drain)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_drain_callbacks");
+    require(drain != NULL, "CL4 callback drain export missing");
+    J &deferred = host.effects["cl4_deferred_callbacks"]; if (deferred.type == J::Null) deferred = J::array();
+    J &routed = host.effects["c5h_turn_end"]; if (routed.type == J::Null) routed = J::array();
+    for (;;) {
+        const char *raw = drain(host.coreHandle); require(raw != NULL, "CL4 callback drain failed in AI frame");
+        J rows = parseJson(std::string(raw)); require(rows.type == J::Array, "CL4 callback array required");
+        if (rows.a.empty()) return;
+        for (size_t i = 0; i < rows.a.size(); ++i) {
+            J row = rows[i]; row["ai_progress_index"] = (int)host.effects["cl8_ai_progress"].a.size(); row["utc"] = m3Utc();
+            if (row["name"].str() != "ui.PublishActivePlayerTurnEnd") { deferred.add(row); continue; }
+            row["deferred_before"] = (int)deferred.a.size(); row["end_turn_text_before"] = m3EndTurnText(host);
+            size_t first = host.calls.a.size();
+            host.dispatchEvent("Events.ActivePlayerTurnEnd", J::array());
+            row["listeners"] = J::array();
+            for (size_t c = first; c < host.calls.a.size(); ++c) if (host.calls[c]["api"].str() == "Lua.callback") row["listeners"].add(host.calls[c]);
+            row["end_turn_text_after"] = m3EndTurnText(host); routed.add(row);
+        }
+    }
+}
 static int progressDecode(lua_State *L) {
     LuaHost &host = *(LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     try {
@@ -47,6 +83,7 @@ static int progressDecode(lua_State *L) {
         J value = parseJson(luaL_checkstring(L, 1));
         require(value["active_players"].type == J::Array, "CL8 progress active_players array required");
         host.effects["cl8_ai_progress"].add(value);
+        m3RouteTurnEnd(host);
         host.push(L, value["active_players"]); return 1;
     } catch (const std::exception &e) { lua_pushstring(L, e.what()); }
     return lua_error(L);
@@ -71,7 +108,7 @@ static int progressDraw(lua_State *L) {
             renderer.screenshot(path);
             J &capture = host.effects["cl8_ai_frames"][name]; capture["path"] = path;
             capture["sha256"] = hash(readFile(path)); capture["physical"] = numbers(renderer.width, renderer.height);
-            capture["driver_delta_seconds"] = delta;
+            capture["driver_delta_seconds"] = delta; capture["utc"] = m3Utc(); capture["end_turn_text"] = m3EndTurnText(host);
             capture["active_players"] = host.effects["cl8_ai_progress"].a.back()["active_players"];
         }
         renderer.present();

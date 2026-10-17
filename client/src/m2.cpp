@@ -484,6 +484,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         std::string path = std::string(strategicView ? "client/out/sv-frame-" : "client/out/m2-frame-") + J(i+1).dump() + ".png";
         renderer.screenshot(path); renderer.present();
         J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;
+        frame["utc"] = m3Utc(); if (args.count("--m3")) frame["end_turn_text"] = m3EndTurnText(lua);
         frame["controls_path"]=controlsPath;frame["controls_sha256"]=hash(readFile(controlsPath));
         renderer.probe["frames"].add(frame);
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
@@ -498,16 +499,23 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         resume["frames"]["L128"] = renderer.probe["frames"].a.back();
         resume["scripted_resume_choices_not_submitted"] = profile["sv_resume_choices"];
         resume["real_game_reference"] = "NOT RUN";
-        lua.providerState["command_origin"] = "production loader: Post-T128 interactive resume";
+        // CL12: for this Post-turn save the load scheduler itself continues the ended
+        // human turn right after load; no input message is posted before the first decision.
+        lua.providerState["command_origin"] = "C5h load scheduler: CL12 post-load continuation, no posted input";
+        resume["scheduler"] = "CL12 post-load continuation contract"; resume["scheduled_utc"] = m3Utc();
         try {
             lua.coreCommand("end_turn", -1, -1, -1, "-");
             resume["status"] = "PASS";
         } catch (const std::exception &e) { resume["status"] = "BLOCKED"; resume["reason"] = e.what(); }
-        lua.providerState.o.erase("command_origin");
+        lua.providerState.o.erase("command_origin"); resume["returned_utc"] = m3Utc();
+        resume["turn_end_routing"] = lua.effects["c5h_turn_end"]; resume["end_turn_text_after"] = m3EndTurnText(lua);
         resume["commands"] = lua.effects["cl5_commands"];
         resume["raw_core_events"] = J::array(); resume["raw_ui_callbacks"] = J::array();
         const char *drains[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
         const char *streams[] = {"raw_core_events", "raw_ui_callbacks"};
+        // Rows deferred from AI frames precede the still-queued ones in the same raw record.
+        for (size_t i = 0; i < lua.effects["cl4_deferred_callbacks"].a.size(); ++i) resume["raw_ui_callbacks"].add(lua.effects["cl4_deferred_callbacks"][i]);
+        lua.effects["cl4_deferred_callbacks"] = J::array();
         for (int stream = 0; stream < 2 && lua.coreFailure.empty(); ++stream) {
             typedef const char *(__cdecl *Drain)(civ5core_handle);
             Drain drain = (Drain)GetProcAddress(GetModuleHandleA("civ5core64.dll"), drains[stream]);

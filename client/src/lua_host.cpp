@@ -1087,6 +1087,13 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
             n->texture = luaL_checkstring(L, at);
             if (n->type == "Grid" || n->type == "GridButton")
                 n->grid.attr["Texture"] = n->texture;
+            // C2-TEXTURE-02: a normalized window is relative to the bound texture; IconHookup
+            // sets the offset before the atlas. An unresolved name keeps failing at draw time.
+            else if (n->textureNormalized) {
+                bool resolved = true;
+                try { ui.vfs.texture(n->texture); } catch (const std::exception &) { resolved = false; }
+                if (resolved) ui.normalizeTexture(n);
+            }
             return 0;
         }
         if (method == "UnloadTexture") {

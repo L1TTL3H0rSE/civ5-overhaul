@@ -16,7 +16,10 @@ static Color vectorColor(lua_State *L, int at) {
 void UI::normalizeTexture(Node *n) {
     if (n->texture.empty()) return;
     Texture &t = vfs.texture(n->texture); require(t.w && t.h, "positive bound texture dimensions required");
-    n->normalizedExtent = Vec(n->textureExtent.x/t.w, n->textureExtent.y/t.h);
+    // C2-DEFAULTS-05: without SetTextureSizeVal the control Size is the source extent
+    // (the same window the unnormalized path samples); a never-set extent is not 0x0.
+    Vec extent = n->textureExtent.x > 0 || n->textureExtent.y > 0 ? n->textureExtent : n->size;
+    n->normalizedExtent = Vec(extent.x/t.w, extent.y/t.h);
     n->normalizedOrigin = Vec(n->textureOffset.x/t.w, n->textureOffset.y/t.h);
     n->textureNormalized = true;
 }

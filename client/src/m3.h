@@ -28,4 +28,7 @@ void m3DispatchPending(LuaHost &host);
 int m3PendingCallback(LuaHost &host, lua_State *state, int argc);
 void m3ContinueTurn(LuaHost &host);
 void m3InstallProgress(LuaHost &host, Renderer &renderer);
+double m3Utc();
+std::string m3EndTurnText(LuaHost &host);
+void m3RouteTurnEnd(LuaHost &host);
 }

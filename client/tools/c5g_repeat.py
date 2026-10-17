@@ -8,7 +8,7 @@ import sys
 import time
 
 from c4b_profile import OUT, REPO, identity
-from c5g_check import STORAGE, usage
+from c5g_check import BRANCH, STORAGE, TASK, usage
 from sv_gate import disk_gate
 from sv_storage import write
 
@@ -19,9 +19,9 @@ def main():
     parser.add_argument('repeat_name')
     args = parser.parse_args()
     assert all(s.replace('-', '').isalnum() for s in (args.checked_step, args.repeat_name))
-    assert REPO.name == 'civ5-c5g'
-    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == 'codex/C5g'
-    checked = OUT / ('c5g-' + args.checked_step + '.json')
+    assert REPO.name == 'civ5-' + TASK
+    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
+    checked = OUT / (TASK + '-' + args.checked_step + '.json')
     prior = json.loads(checked.read_text())
     assert prior['status'] in ('PASS', 'PARTIAL') and prior['m2']['count'] >= 119
     root = Path(prior['runtime_root']).resolve(strict=True)
@@ -29,8 +29,8 @@ def main():
     executable = identity(root / 'client/out/client.exe')
     assert executable['sha256'] == prior['executable']['sha256'] == identity(OUT / 'client.exe')['sha256']
     assert usage() + 1024**3 < 30 * 1024**3
-    destination = OUT / ('c5g-' + args.repeat_name + '.json')
-    log = OUT / ('c5g-' + args.repeat_name + '.log')
+    destination = OUT / (TASK + '-' + args.repeat_name + '.json')
+    log = OUT / (TASK + '-' + args.repeat_name + '.log')
     assert not destination.exists() and not log.exists()
     command = [sys.executable, 'client/tools/c4b_check.py', args.repeat_name, '--no-build',
                '--reuse-m1', args.checked_step, '--resume', '--m3']

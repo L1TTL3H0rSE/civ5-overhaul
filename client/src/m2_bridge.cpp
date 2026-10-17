@@ -429,7 +429,10 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
     }
     for (;;) {
-        J batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle));
+        J batch;
+        if (effects["cl4_deferred_callbacks"].type == J::Array && !effects["cl4_deferred_callbacks"].a.empty()) {
+            batch = effects["cl4_deferred_callbacks"]; effects["cl4_deferred_callbacks"] = J::array(); // AI-frame rows first, in order
+        } else batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle));
         require(batch.type == J::Array, "CL4 callback array required");
         if (batch.a.empty()) break;
         for (size_t i = 0; i < batch.a.size(); ++i) {

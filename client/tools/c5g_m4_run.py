@@ -8,7 +8,7 @@ import time
 
 from asset_inventory import GAME, MODS
 from c4b_profile import OUT, REPO, identity
-from c5g_check import usage
+from c5g_check import BRANCH, TASK, usage
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
@@ -48,8 +48,8 @@ def main():
     parser.add_argument('--storage-only', action='store_true', help='explicit diagnostic bypass of LoadScreen; never full load-flow acceptance')
     args = parser.parse_args()
     assert args.name.replace('-', '').isalnum()
-    assert REPO.name == 'civ5-c5g'
-    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == 'codex/C5g'
+    assert REPO.name == 'civ5-' + TASK
+    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
     assert usage() + 2 * 1024**3 < 30 * 1024**3, 'private storage reserve exhausted'
     root, out, profile = prepare_run('m4-' + args.name, 'sv-profile.json')
     for name in ('client.exe', 'r1_lua.dll', 'build.json'):
@@ -87,7 +87,7 @@ def main():
         receipt['ui_result'] = ui_result(out, args.scenario)
     except (OSError, ValueError, KeyError) as error:
         receipt['ui_result'] = dict(status='FAIL', error=str(error))
-    write(OUT / ('c5g-m4-run-' + args.name + '.json'), receipt)
+    write(OUT / (TASK + '-m4-run-' + args.name + '.json'), receipt)
     print(json.dumps(receipt, indent=2))
     assert result.returncode in (0, 2), str(log)
     assert receipt['ui_result']['status'] == 'PASS', receipt['ui_result']

@@ -40,6 +40,58 @@ One-slot final-bundle regressions: **66 PASS / 0 FAIL / 94 NOT RUN (93 by the ad
 11 x86 / 17 x64; build applied the 21 tracked x64 patches in order); no new
 patch, no vp-src/client edits. Evidence: `stand/evidence/cl13-response-window.json`.
 
+---
+
+# C5h
+
+**PARTIAL — IMPLEMENTER 14a, 17 October 2026, CL12 bundle, then CL13** (`civ5core64`
+bec12fd3…, frozen CL11 gamecore f57f1ae7…). The inputs were rebuilt from the
+surviving CL11 client runtime with C7d's private-save, Pak and x2-font recipe;
+C7d/C5g storage had been removed after their merges.
+
+- **Automatic continuation (CL12 contract): YES.** The loader's scheduler calls
+  `end_turn_interactive` right after the transient R1 HUD, with no posted input.
+  During AI frames the one reentrant copied drain delivers the engine's
+  `ui.PublishActivePlayerTurnEnd` to the original `Events.ActivePlayerTurnEnd`
+  listeners: ActionInfoPanel changes NEXT TURN → PLEASE WAIT at the second AI
+  callback, and TurnProcessing shows "Processing Turn For …". Other rows are
+  deferred, in order, to where the engine-queued rows would have gone. The run
+  stops on France (9,12), and all five subscribers complete.
+- **Answers: 0/2.** The original Back (VP DiscussionDialog.lua:783) enters
+  `pending_response` with `diplomacy_choice 9 0`. Inside it, LeaderHeadRoot.lua:485
+  show(false) and NotificationPanel's EUILeaderHeadRoot ribbon refresh hit the
+  engine refusal "core calls cannot reenter an engine operation" after the last
+  ribbon row. The response returns 0 and no command is consumed. The refused
+  native method is not named in our trace; CL12 correlates it to response-time
+  `UI.HasMadeProposal` (CL13). TradeLogic Refuse, R129 actions and H130: NOT RUN.
+- **Repeat:** a second run from the same input is equal up to the boundary
+  (pending legal/UI/observation, France frame, dispatch, refused request and
+  callbacks). R129/H130 equality: NOT RUN.
+- **C4u H03/H05:** normalized image windows had a never-set 0×0 source extent
+  (C2-DEFAULTS-05 says Size), and SetTexture did not renormalize against the newly
+  bound atlas (C2-TEXTURE-02). With both fixed, R2 shows all 14 leader portraits
+  with civ badges and the France badge, and R1′ shows the Rome/Antium/Cumae
+  production portraits, unit status pips and the processing civ icon.
+- **CL13 rerun (bundle appeared 15:10 UTC; civ5core64 e80edbea…, gamecore
+  5acc5e02…).** M1/P2/SV/M2/suites unchanged. Back now commits `diplomacy_choice 9 0`
+  (one sequence), the France text reads "The Netherlands", and the continuation
+  stops on the Venice (16,4) offer, which renders through the original TradeLogic.
+  Two client issues blocked Refuse. (a) The copied `CL8.LeavingLeaderViewMode`
+  was delivered in the answered-but-suspended window, where the engine refuses
+  `UI.SetLeaderHeadRootUp`, so LeaderHeadRoot never dequeued and hid DiploTrade's
+  parent. It is now delivered right after the continuation returns, before the next
+  leader message. (b) The driver's target prediction clipped to every ancestor,
+  while draw/`UI::mouse` clip only ScrollPanels; Refuse's stack sits below its parent
+  Grid. Then the original Refuse (TradeLogic.lua:517) enters `pending_response`
+  with `diplomacy_choice 16 0`, and the nested NotificationPanel ribbon refresh
+  (NotificationPanel.lua:1526) is refused: "a staged ClearItems refuses reads of
+  the uncleared scratch deal". **1/2 decisions, 0/5 actions; R129/H130 NOT RUN** —
+  next engine task.
+
+- **Kept:** M1 707/707 and self-test, P2 8f206612 ×3, SV 915/22/131, the seven
+  schema suites with their self-tests, M2 120/125 (gained context 1), and C7d
+  manual/quick/fresh equal on builds 01 and 03 with the owner listing unchanged.
+
 # CL12
 
 **PARTIAL — ENGINE, 17 October 2026.** State-12 scratch ClearItems and the
