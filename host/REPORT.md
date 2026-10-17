@@ -11,6 +11,8 @@ civ5host64 09310030…, gamecore/r1_lua unchanged; SHA256SUMS verified; CL13 cor
   pending a mandatory production choice (`blocking_type 2`, `notification_activate 321..`); the
   driver's R129 stage refreshes UI outside the response and is refused ("core calls cannot reenter
   an engine operation"). 0/5 actions, H130 NOT RUN. Venice's "Anything else?" panel stays up.
+  A CL14 repeat is equal through the answered Refuse and the T129 continuation; C7d accept/fresh
+  and manual/quick/fresh equality also pass on build 08.
 
 - **M3 boundary (unchanged, engine):** on all six builds the original Back commits
   `diplomacy_choice 9 0`; the continuation stops on the Venice (16,4) offer; the original
