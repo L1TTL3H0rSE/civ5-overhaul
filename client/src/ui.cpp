@@ -454,6 +454,8 @@ void UI::apply(Node *n, const Xml &source) {
         n->animationStartPause = (float)atof(x.get("Pause", "0").c_str());
         n->animationSpeed = (float)atof(x.get("Speed", "1").c_str());
         n->animationCycle = x.get("Cycle", "Once");
+        // Original TurnProcessing.xml uses this spelling of C4-ANIMATION-08.
+        if (n->animationCycle == "once") n->animationCycle = "Once";
         n->alphaStart = (float)atof(x.get("AlphaStart", "0").c_str());
         n->alphaEnd = (float)atof(x.get("AlphaEnd", "1").c_str());
     }
@@ -1107,6 +1109,15 @@ void UI::drawText(Renderer &r, Node *n, Vec origin, const Rect &clip, double opa
     }
 }
 void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, double opacity, bool popupPass, bool recordObservation) {
+    // C5e owns a separate leader application view. Its original foreground
+    // context (including the reparented CivPanel) replaces the ordinary HUD.
+    // The renderer's clear supplies the declared flat backdrop, without 3D.
+    if (n == root && !popupPass && leaderRoot && !popups.empty()) {
+        for (Node *owner = popups[0].first; owner; owner = owner->parent) if (owner == leaderRoot) {
+            collectDraw(popups[0].first, items, NULL, 1, true, recordObservation);
+            return;
+        }
+    }
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
     if (n->type == "WorldAnchor" && n->worldAnchor["culled"].boolean()) return;
@@ -1381,9 +1392,10 @@ J constants() {
         c["ButtonStates"][state[i]] = i;
     const char *popup[] = {"MainMenu",       "LegalScreen", "SinglePlayerScreen", "MultiplayerSelectScreen",
                            "ModsEULAScreen", "OtherMenu",   "OptionsMenu",        "Current",
-                           "Default"};
-    int prio[] = {0, 1, 2, 3, 4, 5, 55, 9999, 10000};
-    for (int i = 0; i < 9; ++i)
+                           "Default", "LeaderHead", "LeaderDiscuss", "LeaderTrade"};
+    // C5e popup_priorities: original leader contexts share the ordinary queue.
+    int prio[] = {0, 1, 2, 3, 4, 5, 55, 9999, 10000, 63, 64, 65};
+    for (int i = 0; i < sizeof(popup)/sizeof(*popup); ++i)
         c["PopupPriority"][popup[i]] = prio[i];
     const char *sys[] = {"ScreenResize", "ReloadUI", "ReprocessAnchoring", "BulkHideUI",
                          "BulkShowUI",   "UnloadUI", "RestoreUI"};

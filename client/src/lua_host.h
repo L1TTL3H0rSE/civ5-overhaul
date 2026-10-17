@@ -55,6 +55,9 @@ class LuaHost : public Hooks {
   public:
     UI &ui;
     lua_State *state;
+    // Non-null only inside the bounded native AI-progress callback. Nested UI
+    // listeners must stay on that coroutine and its native instruction budget.
+    lua_State *callbackThread;
     std::map<Node *, LuaContext> contexts;
     int managerRef;
     int instanceTableRoots;

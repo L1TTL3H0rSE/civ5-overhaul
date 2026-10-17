@@ -3,7 +3,10 @@
 #include "sv_session.h"
 #include "../../host/core/civ5core64.h"
 namespace c3 {
-static const char *privateRoot = "E:/civ5-c7d-20261016/saves";
+static const char *privateRoot() {
+    const char *c5g = getenv("CIV5_C5G");
+    return c5g && std::string(c5g) == "1" ? "E:/civ5-c5g-20261017/saves" : "E:/civ5-c7d-20261016/saves";
+}
 static std::string canonical(std::string path) {
     std::replace(path.begin(), path.end(), '\\', '/');
     require(path.find('\0') == std::string::npos && path.size() > 3 && path[1] == ':' && path[2] == '/' &&
@@ -45,12 +48,12 @@ void m4Name(const std::string &name) {
 }
 std::string m4Root(const J &profile) {
     std::string root=canonical(profile["private_saves"]["root"].str());
-    require(lower(root)==lower(privateRoot),"C7d private root differs from the owner's explicit root");
+    require(lower(root)==lower(privateRoot()),"private root differs from the owner's explicit task root");
     m4Path(root,root+"/manual/.root-check",false); return root;
 }
 std::string m4Path(const std::string &root, const std::string &path, bool existing) {
     std::string r=canonical(root), p=canonical(path);
-    require(lower(r)==lower(privateRoot) && lower(p).find(lower(r)+"/")==0,"private root containment refused");
+    require(lower(r)==lower(privateRoot()) && lower(p).find(lower(r)+"/")==0,"private root containment refused");
     ansi(r); std::string encoded=ansi(p);
     for(size_t at=3;;) {
         size_t slash=p.find('/',at); bool last=slash==std::string::npos;
@@ -236,6 +239,9 @@ void m4SelfTest() {
     for(unsigned i=0;i<sizeof(bad)/sizeof(*bad);++i) { bool refused=false;try{m4Name(bad[i]);}catch(...){refused=true;}require(refused,"C7d unsafe name accepted"); }
     m4Name("Rome T128"); m4Name("save.c5rt");
     const char *paths[]={"E:/elsewhere/x.c5rt","E:/civ5-c7d-20261016/saves/../x","E:/civ5-c7d-20261016/saves/manual/a:stream","\\\\.\\C:/x","E:relative"};
-    for(unsigned i=0;i<sizeof(paths)/sizeof(*paths);++i) { bool refused=false;try{m4Path(privateRoot,paths[i],false);}catch(...){refused=true;}require(refused,"C7d path escape accepted"); }
+    for(unsigned i=0;i<sizeof(paths)/sizeof(*paths);++i) { bool refused=false;try{m4Path(privateRoot(),paths[i],false);}catch(...){refused=true;}require(refused,"C7d path escape accepted"); }
+    const char *other = std::string(privateRoot()) == "E:/civ5-c7d-20261016/saves" ? "E:/civ5-c5g-20261017/saves" : "E:/civ5-c7d-20261016/saves";
+    bool refused=false;try{m4Path(other,std::string(other)+"/manual/foreign.c5rt",false);}catch(...){refused=true;}
+    require(refused,"private saves must not cross task roots");
 }
 }

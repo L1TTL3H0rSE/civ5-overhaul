@@ -2,6 +2,10 @@
 #include "lua_host.h"
 namespace c3 {
 void m3PopupSelfTest(UI &ui) {
+    J priorities = constants()["PopupPriority"], expected = jsonFile("client/spec/c5e-diplo.json")["popup_priorities"];
+    const char *leaders[] = {"LeaderHead", "LeaderDiscuss", "LeaderTrade"};
+    for (int i = 0; i < 3; ++i) require(priorities[leaders[i]].type == J::Number &&
+        priorities[leaders[i]].dump() == expected[leaders[i]].dump(), "C5e source leader priority missing or changed");
     struct QueueHooks : Hooks {
         UI &queue; J seen;
         QueueHooks(UI &u) : queue(u), seen(J::array()) {}
@@ -24,5 +28,36 @@ void m3PopupSelfTest(UI &ui) {
     queue.queue(b, 9); require(queue.popups.size() == 2 && hooks.seen.a.size() == before+2, "C5c lower requeue ignored");
     queue.dequeue(b); require(queue.popups.size() == 1 && queue.popups[0].first == a && !a->hidden, "C5c dequeue reveals next head");
     queue.popups.clear(); queue.hooks = NULL; queue.destroy(a); queue.destroy(b);
+    // The application transition suppresses the normal HUD, retains original
+    // leader children, and restores the HUD when the leader popup is removed.
+    queue.root = queue.create(parseXml("<Context ID='HUD'/>"));
+    queue.leaderRoot = queue.create(parseXml("<Context ID='LeaderRoot' Hidden='1'/>"));
+    Node *discussion = queue.create(parseXml("<Context ID='Discussion' Hidden='1'/>"), queue.leaderRoot);
+    Node *ribbon = queue.create(parseXml("<Container ID='CivPanel'/>"), discussion);
+    queue.queue(discussion, 64);
+    queue.queue(queue.leaderRoot, 63);
+    require(queue.popups[0].first == discussion && queue.leaderRoot->hidden,
+        "later original Root callback must not replace the higher-priority Discussion");
+    std::vector<DrawItem> leaderItems; queue.collectDraw(queue.root, leaderItems);
+    bool hudDrawn=false, discussionDrawn=false, ribbonDrawn=false;
+    for (size_t i=0;i<leaderItems.size();++i) {
+        hudDrawn |= leaderItems[i].node == queue.root;
+        discussionDrawn |= leaderItems[i].node == discussion;
+        ribbonDrawn |= leaderItems[i].node == ribbon;
+    }
+    require(!hudDrawn && discussionDrawn && ribbonDrawn, "leader application must retain its original panel/ribbon and suppress the HUD");
+    queue.dequeue(discussion);
+    queue.dequeue(queue.leaderRoot);
+    std::vector<DrawItem> hudItems; queue.collectDraw(queue.root, hudItems);
+    require(!hudItems.empty() && hudItems[0].node == queue.root, "leaving leader application restores the HUD");
+    Node *processing = queue.create(parseXml("<AlphaAnim ID='Processing' AlphaStart='0' AlphaEnd='1' Cycle='once'/>"),queue.root);
+    Node *title = queue.create(parseXml("<Label ID='ProcessingTitle' String='Processing turn'/>"),processing);
+    queue.resetAnimation(processing,true); queue.tick(processing,1.5);
+    require(processing->animationStopped && processing->alpha == 1 && processing->animationFailure.empty(),
+        "original lowercase once must retain the endpoint after a large real frame delta");
+    std::vector<DrawItem> processingItems; queue.collectDraw(processing,processingItems);
+    bool titleDrawn=false;
+    for (size_t i=0;i<processingItems.size();++i) titleDrawn |= processingItems[i].node==title && processingItems[i].opacity==1;
+    require(titleDrawn,"completed original processing fade must leave its label drawable");
 }
 }

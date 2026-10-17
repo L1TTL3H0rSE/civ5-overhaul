@@ -95,8 +95,7 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
         require(!record["xml"].a.empty() && !record["lua"].a.empty(),"C7c LoadScreen selected sources absent");
         profile["context_manifest"]["contexts"].add(record);
     }
-    const char *root="E:/civ5-c7d-20261016/saves";
-    profile["core"]["save"]["path"]=std::string(root)+"/imports/AutoSave_Post_0128 BC-0800.Civ5Save";
+    profile["core"]["save"]["path"]=m4Root(profile)+"/imports/AutoSave_Post_0128 BC-0800.Civ5Save";
     if(original.find("--m4")->second=="fresh") {
         J next=frontList(original,profile,physical);
         require(next["next"].type==J::Object,"fresh LoadMenu did not select a private checkpoint");

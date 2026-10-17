@@ -26,7 +26,7 @@ Node *luaControl(lua_State *L, int i) {
     return node;
 }
 LuaHost::LuaHost(UI &u)
-    : ui(u), state(luaL_newstate()), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
+    : ui(u), state(luaL_newstate()), callbackThread(NULL), managerRef(LUA_NOREF), calls(J::array()), executed(J::array()),
       data(NULL), closeRequested(false), sequence(0) {
     coreHandle = 0; frameworkReady = false;
     require(state != NULL, "Lua allocation");
@@ -384,6 +384,7 @@ void LuaHost::installCL8Providers() {
 void LuaHost::environment(Node *n) {
     if (contexts.count(n))
         return;
+    require(!callbackThread, "CL8 bounded AI progress cannot create another Lua context thread");
     LuaContext c;
     c.thread = lua_newthread(state);
     c.threadRef = luaL_ref(state, LUA_REGISTRYINDEX);
@@ -513,6 +514,7 @@ void LuaHost::environment(Node *n) {
     if (frameworkReady) registerCoreContext(n);
 }
 bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name) {
+    require(!callbackThread, "CL8 bounded AI progress cannot enter a chunk on another Lua thread");
     environment(n);
     J entry = J::object(); entry["context"] = n->instance; entry["source"] = name;
     entry["sequence"] = ui.vfs.profile["m2"].boolean() ? sequence++ : sequence;
@@ -538,6 +540,7 @@ bool LuaHost::execute(Node *n, const std::string &bytes, const std::string &name
     return true;
 }
 J LuaHost::evaluate(Node *n, const std::string &source) {
+    require(!callbackThread, "CL8 bounded AI progress cannot evaluate on another Lua thread");
     environment(n);
     lua_State *L = contexts[n].thread;
     int base = lua_gettop(L);
@@ -591,7 +594,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     if (!owner)
         owner = n;
     environment(owner);
-    lua_State *L = contexts[owner].thread;
+    lua_State *L = callbackThread ? callbackThread : contexts[owner].thread;
     int base = lua_gettop(L);
     lua_rawgeti(L, LUA_REGISTRYINDEX, ref);
     lua_pushvalue(L, -1); lua_Debug source;
@@ -764,7 +767,7 @@ void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first,
     for (std::map<Node *, std::vector<Subscription>>::const_iterator list = lists.begin(); list != lists.end(); ++list) {
         const std::vector<Subscription> &entries = list->second;
         for (size_t i = 0; i < entries.size(); ++i) {
-            Node *node = entries[i].node; lua_State *target = contexts[node].thread;
+            Node *node = entries[i].node; lua_State *target = callbackThread ? callbackThread : contexts[node].thread;
             int base = lua_gettop(target);
             J call = J::object(); call["api"] = "Lua.callback"; call["context"] = node->instance;
             call["phase"] = name; call["event"] = name; call["args"] = trace["args"];

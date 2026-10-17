@@ -1,5 +1,10 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C5g -->
+**C5g - PARTIAL, CL11, IMPLEMENTER 14a.** Original France DiscussionDialog shows Napoleon, FRIENDLY and Back over a flat backdrop with the right ribbon; original processing labels now render. Full dispatch still refuses native `Deal.ClearItems` and `GetEspionageSpies`: **0/2 answers, 0/5 actions; R129/H130 and full M3 repeat NOT RUN**. M1 707/707, self-test, exact P2 and all 1068 inherited SV outcomes are retained; M2 is 120/125, and C7d manual/quick/fresh load gates pass after the LoadScreen parent/owner fixes. [Evidence](../stand/evidence/c5g-m3.json), [limits](spec/c5g-open-questions.md).
+<!-- /C5g -->
+
+
 <!-- C7d -->
 **C7d run 4 — DONE for T128 idle persistence on frozen CL10.** Final client `d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436` passes original SaveMenu/LoadMenu, all three reload equality comparisons, refused-overwrite protection and private deletion; owner-folder listings are unchanged. M1 707/707, self-test, exact P2, SV 1068, M2 119/125, contract suites and C5f boundary are kept. Four P2 frames/previews were inspected. Menu icon/caption gaps remain documented. Played rounds, round autosave and the global quickload hotkey are NOT RUN. [Evidence](../stand/evidence/c7d-saveload.json), [limits](spec/c7d-open-questions.md).
 <!-- /C7d -->

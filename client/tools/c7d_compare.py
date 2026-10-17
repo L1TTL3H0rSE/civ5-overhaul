@@ -5,7 +5,11 @@ import json
 from pathlib import Path
 
 from c4b_profile import identity
-from c7d_check import STORAGE
+from sv_gate import C5G
+if C5G:
+    from c5g_check import STORAGE
+else:
+    from c7d_check import STORAGE
 from sv_storage import write
 
 

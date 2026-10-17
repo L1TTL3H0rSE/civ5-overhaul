@@ -194,6 +194,11 @@ class Core {
         lua.coreHandle = handle;
         lua.installCL6Providers();
         lua.installCL8Providers();
+        auto pendingOperations = (decltype(&civ5core_pending_lua_operations))GetProcAddress(library, "civ5core_pending_lua_operations");
+        require(pendingOperations != NULL, "pending Lua operation inventory missing");
+        const char *operations = pendingOperations(handle);
+        if (!operations) throw std::runtime_error(error());
+        lua.effects["pending_lua_operations"] = parseJson(std::string(operations));
         auto choices = (decltype(&civ5core_lua_install_choices))GetProcAddress(library, "civ5core_lua_install_choices");
         auto mods = (decltype(&civ5core_lua_install_mod_properties))GetProcAddress(library, "civ5core_lua_install_mod_properties");
         require(choices && mods, "CL9/CL10 attached providers missing");
@@ -274,9 +279,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // ledger and native game. Both shader and subsequent core-load gates remain.
     std::auto_ptr<Renderer> rendererOwner;
     if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    SvScene scene;
+    // Compile the strategic shaders at the same pre-load memory boundary as HUD
+    // shaders; retain every gate, including reloads, instead of lowering it.
+    if (rendererOwner.get() && args.count("--sv")) scene.initializeRenderer(*rendererOwner);
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
     core.bind(lua);
+    if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
     lua.initializeCoreFramework();
     c4pInstallArtInfo(lua);
     if(!args.count("--m4")) lua.checkCoreBridges();
@@ -361,11 +371,17 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.contextLoads[0]["status"] = "SOURCE FAILED"; ui.contextLoads[0]["error"] = e.what();
         writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n"); throw;
     }
-    ui.loadContext("InGame", NULL);
-    Node *loadScreen=NULL;
+    // The application owns this context identity. Original EUI_utilities uses
+    // its parent's GetID() to decide whether to load the shared EUI_context.
+    Xml inGame = parseXml("<Context ID='InGame' FileName='InGame'/>");
+    ui.loadContext("InGame", NULL, &inGame);
+    Node *loadScreen=NULL, *loadingView=NULL;
     if(args.count("--m4-screen") && profile["private_load"].boolean()) {
+        // LoadScreen is a front-end view: its original chunk deliberately clears
+        // MapModData and must not enter the InGame-only EUI singleton branch.
+        loadingView=ui.create(parseXml("<Container ID='LoadingView' Size='Full,Full'/>"),ui.root,ui.root,"LoadingView");
         Xml declaration=parseXml("<Context ID='LoadScreen' FileName='LoadScreen' Hidden='1'/>");
-        loadScreen=ui.loadContext("LoadScreen",ui.root,&declaration);
+        loadScreen=ui.loadContext("LoadScreen",loadingView,&declaration);
         const J &records=profile["context_manifest"]["contexts"];
         for(size_t i=0;i<records.a.size();++i) if(records[i]["request"].str()=="LoadScreen")
             for(auto f=records[i]["source_hashes"].o.begin();f!=records[i]["source_hashes"].o.end();++f)
@@ -376,6 +392,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     ui.initialize(ui.root);
     if (ui.leaderRoot) ui.initialize(ui.leaderRoot);
     diagnostics(ui, lua);
+    require(!loadScreen || !loadScreen->luaFailed, "original LoadScreen chunk failed; see m2-calls.json");
     J boundary = J::object(); boundary["schema"] = "C4-init-boundary-1";
     boundary["stage"] = "paired chunks completed; SequenceGameInitComplete not delivered";
     boundary["core_attached"] = lua.coreHandle != NULL;
@@ -409,9 +426,9 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         // Loading is the foreground view. Addins created during InGame init
         // must not intercept its visible Continue button from later siblings.
         auto &children=ui.root->children;
-        auto position=std::find(children.begin(),children.end(),loadScreen);
+        auto position=std::find(children.begin(),children.end(),loadingView);
         require(position!=children.end(),"private LoadScreen lost its presentation parent");
-        children.erase(position);children.push_back(loadScreen);
+        children.erase(position);children.push_back(loadingView);
         SvScene loading;
         try { m4Interact(ui,lua,*rendererOwner,loading,"continue"); }
         catch(...) {
@@ -425,7 +442,6 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
     diagnostics(ui, lua);
-    SvScene scene;
     if(args.count("--hud-legend")) {
         J &probe=lua.effects["c4m_legend_probe"];probe["scope"]="explicit source callback stimulus; UI-only, no colored world overlay or context-completion claim";probe["selection"]=7;
         try {

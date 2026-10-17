@@ -76,9 +76,14 @@ static int dispatch(lua_State *L) {
         array(host.effects["cl8_pending_messages"]); host.effects["cl8_pending_messages"].add(args);
         size_t first = host.calls.a.size();
         host.dispatchEvent("Events.AILeaderMessage", args);
+        std::string failure;
         for (size_t i = first; i < host.calls.a.size(); ++i)
-            if (host.calls[i]["api"].str() == "Lua.callback" && !host.calls[i]["completed"].boolean())
-                throw std::runtime_error("C5B-RESUME-UI: "+host.calls[i]["context"].str()+": "+host.calls[i]["diagnostic"].str());
+            if (host.calls[i]["api"].str() == "Lua.callback" && !host.calls[i]["completed"].boolean()) {
+                array(host.effects["cl8_pending_callback_failures"]);
+                host.effects["cl8_pending_callback_failures"].add(host.calls[i]);
+                if (failure.empty()) failure = "C5B-RESUME-UI: "+host.calls[i]["context"].str()+": "+host.calls[i]["diagnostic"].str();
+            }
+        require(failure.empty(), failure);
         return 0;
     } catch (const std::exception &e) { lua_pushstring(L, e.what()); }
     return lua_error(L);
