@@ -44,7 +44,10 @@ def native(name):
     return dict(run=cl3.info(WORK/name/'run.json'),status=run['status'],binaries=run['binaries'],input=run['input'],
         operations={k:run['operations'][k] for k in ('response_reads','after_staged_clear','callback_reads','callback_effects')},
         decisions=decisions,final=dict(turn=final['turn'],status=final['status'],decision_kind=final.get('decision_kind'),
-            blocking_type=final.get('blocking_type')),r129=run.get('r129'),standalone_replay={k:run['replay'][k] for k in ('status','final_raw_bytes_equal','seconds')})
+            blocking_type=final.get('blocking_type')),r129=dict({k:v for k,v in run['r129'].items() if k not in ('steps','choice_operations','legal_types')},
+            steps=[dict(step=x['step'],status=x['status'],error=x.get('error'),
+                reply={k:(x.get('value') or {}).get(k) for k in ('status','id','turn','phase','decision_kind','blocking_type')}
+                    if isinstance(x.get('value'),dict) else x.get('value')) for x in run['r129']['steps']]) if run.get('r129') else None,standalone_replay={k:run['replay'][k] for k in ('status','final_raw_bytes_equal','seconds')})
 
 
 def client(name):

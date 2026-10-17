@@ -9,11 +9,13 @@ from host.cl10_probe.regressions import result
 
 def classify_admission(report):
     """A refused open before GameCore exists is NOT RUN, retaining raw FAIL receipts."""
-    error='free system commit below 6144 MB; wait 60 seconds and retry'
+    errors=('free system commit below 6144 MB; wait 60 seconds and retry',
+        'free system commit below 4096 MB for native open/load; wait 60 seconds and retry')
     refused=0
     for row in report['results']:
         for attempt in row['attempts']:
-            if attempt['status']!='FAIL' or attempt.get('reason')!=error:continue
+            if attempt['status']!='FAIL' or attempt.get('reason') not in errors:continue
+            error=attempt['reason']
             runs=[Path(p['path']) for p in attempt['reports'] if Path(p['path']).name=='run.json']
             assert len(runs)==1
             run=cl3.read(runs[0]);core=runs[0].parent/'core'
@@ -29,7 +31,7 @@ def classify_admission(report):
                     and {p.name for p in core.iterdir()}=={'gameplay.db','localization.db'}):
                 continue  # Other failures keep the historical FAIL result.
             attempt.update(status='NOT RUN',historical_validator_status='FAIL',
-                reason='Frozen core refused open at its 6144 MiB admission guard, before loading GameCore',
+                reason='Core refused open at its own admission guard ('+error.split(';')[0]+'), before loading GameCore',
                 admission_refusal=dict(run=cl3.info(runs[0]),no_engine_outputs=True,
                     open_gate_without_load_gate=cl3.info(gate_path),
                     caller=cl3.info(ROOT/'host/cl3_probe/run.py'),
@@ -44,6 +46,21 @@ def classify_admission(report):
     report['admission_classification']='Raw FAIL receipts and historical validation are retained; only proven pre-GameCore refusals become NOT RUN. Completed gameplay failures are not relabeled.'
 
 
+def harness_not_run(report,batches):
+    """inherited.py's bundle-path assertion (CIV5_CL14_BUNDLE unset) fires before any native step: NOT RUN, raw FAIL kept."""
+    marker='assert Path(args.bundle).resolve()==BUNDLE.resolve()'
+    for row in report['results']:
+        if row['status']!='FAIL':continue
+        for batch in batches:
+            log=batch.parent/(row['name']+'.log');receipt=batch.parent/(row['name']+'-receipt.json')
+            if log.is_file() and receipt.is_file() and marker in log.read_text(errors='replace'):
+                if cl3.read(receipt).get('seconds',99)<5 and 'cl3-open-' not in log.read_text(errors='replace'):
+                    row.update(status='NOT RUN',historical_validator_status='FAIL',
+                        reason='Harness bundle-path assertion (CIV5_CL14_BUNDLE not set to the final bundle) before any native step',
+                        harness_log=cl3.info(log))
+    report['counts']={s:sum(r['status']==s for r in report['results']) for s in ('PASS','FAIL','NOT RUN')}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--batch',type=Path,action='append',required=True)
@@ -51,6 +68,7 @@ def main():
     ledger.result=result
     report=ledger.combine([p.resolve() for p in args.batch],WORK/'final-source-manifest.json')
     classify_admission(report)
+    harness_not_run(report,[p.resolve() for p in args.batch])
     prior=cl3.read(ROOT/'stand/evidence/cl13-response-window.json')['regressions']['rows']
     passed={r['name'] for r in prior if r['status']=='PASS'}
     assert len(passed)==66

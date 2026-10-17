@@ -100,6 +100,9 @@ def wait(name, log, minimum_mb=6144):
         free, room, available = sample()
         # Decision 118: the system-expandable Z: pagefile counts while physical memory remains.
         admitted = free >= minimum_mb or (free + room >= minimum_mb and available >= 4096)
+        if name.startswith(('cl3-open-', 'cl3-load-')) and os.environ.get('CIV5_CL13_ROOT'):
+            # The engine's own open/load check (kept) counts raw free commit only.
+            admitted = free >= minimum_mb
         row = dict(command=name, time=time.time(), free_commit_mb=free, expansion_room_mb=room,
                    available_physical_mb=available, minimum_mb=minimum_mb,
                    wait_seconds=0 if admitted else 60)
