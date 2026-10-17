@@ -148,6 +148,7 @@ void m3ContinueTurn(LuaHost &host) {
     require(host.providerState["core_owner_thread"].num() == GetCurrentThreadId(), "CL8 continuation opening thread required");
     // Deliver the engine's actual completion event, not an invented scene ack.
     const char *streams[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
+    bool leaving = false;
     array(host.effects["cl4_deferred_callbacks"]); array(host.effects["civ5core_ui_drain_callbacks"]);
     for (size_t i = 0; i < host.effects["cl4_deferred_callbacks"].a.size(); ++i)
         host.effects["civ5core_ui_drain_callbacks"].add(host.effects["cl4_deferred_callbacks"][i]);
@@ -157,8 +158,7 @@ void m3ContinueTurn(LuaHost &host) {
         array(host.effects[streams[stream]]);
         for (size_t i = 0; i < rows.a.size(); ++i) {
             host.effects[streams[stream]].add(rows[i]);
-            if (stream == 0 && rows[i]["name"].str() == "CL8.LeavingLeaderViewMode")
-                host.dispatchEvent("Events.LeavingLeaderViewMode", J::array());
+            if (stream == 0 && rows[i]["name"].str() == "CL8.LeavingLeaderViewMode") leaving = true;
         }
     }
     svDiskGate("CL8 same-turn continuation audit snapshots");
@@ -170,6 +170,18 @@ void m3ContinueTurn(LuaHost &host) {
     J reply = parseJson(std::string(value)); array(host.effects["cl8_continuations"]); host.effects["cl8_continuations"].add(reply);
     host.providerState["m3_pending"] = reply["status"].str() == "pending_decision";
     host.providerState["m3_pending_answered"] = false;
+    // The answered-but-suspended window refuses UI operations (CL13: LeaderHeadRoot's
+    // SetLeaderHeadRootUp -> "refused during a mandatory human choice"), so the copied
+    // engine event reaches its original listeners at the returned boundary, before
+    // the next leader message is dispatched. Native delivery timing: NOT VERIFIED.
+    if (leaving) {
+        J row = J::object(); row["event"] = "Events.LeavingLeaderViewMode"; row["delivered_after"] = reply["status"];
+        size_t first = host.calls.a.size();
+        host.dispatchEvent("Events.LeavingLeaderViewMode", J::array());
+        row["listeners"] = J::array();
+        for (size_t c = first; c < host.calls.a.size(); ++c) if (host.calls[c]["api"].str() == "Lua.callback") row["listeners"].add(host.calls[c]);
+        array(host.effects["c5h_leaving_leader"]); host.effects["c5h_leaving_leader"].add(row);
+    }
     require(host.providerState["m3_pending"].boolean() || reply["status"].str() == "ok", "CL8 continuation failed: "+reply.dump());
 }
 }

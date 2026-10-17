@@ -11,11 +11,25 @@ static J readCore(LuaHost &lua, const char *name) {
     require(value != NULL, std::string("C5b read failed: ") + name);
     return parseJson(std::string(value));
 }
-static Node *mouseTarget(Node *n, Vec point, Rect clip) {
+// Same clip rule as UI::mouse (and draw): only ScrollPanels clip their children,
+// so a source control offset outside its parent (TradeLogic's Refuse stack) is reachable.
+static Node *mouseTarget(Node *n, Vec point, Rect clip, Vec screen) {
     if (!n->visible()) return NULL;
-    Rect children = n->noClip ? clip : intersect(clip, n->rect);
+    Rect panel = clip;
+    if (n->type == "ScrollPanel") {
+        panel = intersect(clip, n->rect);
+        if (!flag(n->xml.get("FullClip"))) {
+            if (n->vertical) { panel.x = 0; panel.w = screen.x; }
+            else { panel.y = 0; panel.h = screen.y; }
+        }
+    }
     for (size_t i = n->children.size(); i > 0; --i) {
-        Node *target = mouseTarget(n->children[i-1], point, children);
+        Node *child = n->children[i-1];
+        if (n->type == "Stack" && (child->size.x == 0 || child->size.y == 0)) continue;
+        Rect children = clip;
+        if (n->type == "ScrollPanel") { if (!child->outsideX && !child->outsideY) children = panel; }
+        else if (n->type != "Stack" && child->noClip) children = Rect(0, 0, screen.x, screen.y);
+        Node *target = mouseTarget(child, point, children, screen);
         if (target) return target;
     }
     return hit(n->rect, point, clip) && ((n->button() && !n->disabled) || n->consumeButton) ? n : NULL;
@@ -38,15 +52,15 @@ void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context) {
     require(window != NULL, "C5b self-test window");
     Node *previous = ui.root; ui.root = context;
     try {
-        Vec point(20,20); require(mouseTarget(context, point, context->rect) == button, "C5b target routing");
+        Vec point(20,20); require(mouseTarget(context, point, context->rect, ui.screen) == button, "C5b target routing");
         postClick(window, Vec(point.x*ui.scale, point.y*ui.scale));
         MSG message; int delivered = 0;
         while (PeekMessageW(&message, window, WM_LBUTTONDOWN, WM_LBUTTONUP, PM_REMOVE)) { windowInput(ui, message); ++delivered; }
         require(delivered == 2 && lua.evaluate(context, "return input_count").num() == 1, "C5b posted click invokes exactly one Lua handler");
         button->hidden = true;
-        require(mouseTarget(context, point, context->rect) != button, "C5b hidden target refusal");
+        require(mouseTarget(context, point, context->rect, ui.screen) != button, "C5b hidden target refusal");
         button->hidden = false; button->disabled = true;
-        require(mouseTarget(context, point, context->rect) != button, "C5b disabled target refusal"); button->disabled = false;
+        require(mouseTarget(context, point, context->rect, ui.screen) != button, "C5b disabled target refusal"); button->disabled = false;
         bool refused = false; try { postClick(window, Vec(-1, 20)); } catch (const std::exception &) { refused = true; }
         require(refused, "C5b outside-window refusal");
     } catch (...) { ui.root = previous; DestroyWindow(window); throw; }
@@ -114,7 +128,7 @@ class M3Input {
             Vec point(n->rect.x+n->rect.w/2, n->rect.y+n->rect.h/2);
             if (!hit(n->rect, point, items[i].clip)) continue;
             Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
-            if (mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y)) == n) matches.insert(n);
+            if (mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y), ui.screen) == n) matches.insert(n);
         }
         J query = J::object(); query["context"] = context; query["id"] = id;
         query["void1"] = matchFirst ? J(first) : J(); query["void2"] = matchSecond ? J(second) : J();
