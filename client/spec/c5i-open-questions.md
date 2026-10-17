@@ -44,7 +44,12 @@ exact native control bounds remain a later measurement.
 `Modding.OpenSaveData` binds a fresh working copy (`run/client-save-data.db`) of the core's
 `Civ5SavedGameDatabase.db`, which the core writes from the loaded save beside its journal. Mods' SQL is
 admitted on that copy only; the core's file and every other store stay read-only. InfoAddictHooks now
-completes (Info Addict entry in the row). Writes do not flow back into a later core save (the core
+completes (Info Addict entry in the row and its "Check InfoAddict" button on the France and TradeLogic
+screens, at A5's lower-right position), and all six `Events.ActivePlayerTurnEnd` listeners, including
+Squads, complete in the AI frame. With Squads' store working, SquadNames.lua:120 replaces the original
+QuickSave callback by a bare `UI.QuickSave()`, so the GameMenu stays up after Quick Save; the C7d driver
+now continues from the open menu (`quick_menu_left_open`). Whether the original game also keeps it open
+with this mod set is inferred from source, NOT VERIFIED. Writes do not flow back into a later core save (the core
 re-embeds its own file), which is a known divergence from the original until an engine save-data
 contract exists.
 
@@ -64,7 +69,6 @@ time; A5's 23:54 and ours are NOT SYNCHRONIZED. Glyph-page/advance receipts were
 
 ## Q8. Visual differences from A5 (P2 previews vs A5 side-by-sides, qualitative)
 
-Now equal in structure: 11 action-row cells in A5 order, the two-row city ribbon, ribbon portraits,
+Now equal in structure: the "Check InfoAddict" button (G16), 11 action-row cells in A5 order, the two-row city ribbon, ribbon portraits,
 PLEASE WAIT, the France text and the TradeLogic screen. Still different: no world, minimap or leader
-scene (stage 3/4), no InfoAddict companion button on the France screen (G16, now reachable since
-Hooks completes but not verified), the clock, glyph metrics/stroke (H08), and A5 is scale-1 FHD.
+scene (stage 3/4), the clock, glyph metrics/stroke (H08), and A5 is scale-1 FHD.
