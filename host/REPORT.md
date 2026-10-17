@@ -1,9 +1,16 @@
 # C5i
 
-**PARTIAL — IMPLEMENTER 14a, 17 October 2026, CL13 bundle** (`civ5core64` e80edbea…,
+**PARTIAL — IMPLEMENTER 14a, 17–18 October 2026, CL13 then CL14** (`civ5core64` e80edbea…,
 gamecore 5acc5e02…, r1_lua 6811db72…, civ5host64 2ccc4575…). Inputs were rebuilt with C5h's
 recipe (`CIV5_C5H_BUNDLE=cl13 c5h_prepare.py`) into `E:\civ5-c5i-20261017`; CL14 had not appeared
-at `E:\civ5-bundles\cl14` during the session.
+at `E:\civ5-bundles\cl14` until 23:57; builds 07/08 then ran on CL14 (civ5core64 7bc2ce11…,
+civ5host64 09310030…, gamecore/r1_lua unchanged; SHA256SUMS verified; CL13 core set aside).
+
+- **CL14 (builds 07/08): 2/2 answers.** The original Refuse now commits `diplomacy_choice 16 0`
+  with all original callbacks complete. The continuation returns at T129 `human_active` but still
+  pending a mandatory production choice (`blocking_type 2`, `notification_activate 321..`); the
+  driver's R129 stage refreshes UI outside the response and is refused ("core calls cannot reenter
+  an engine operation"). 0/5 actions, H130 NOT RUN. Venice's "Anything else?" panel stays up.
 
 - **M3 boundary (unchanged, engine):** on all six builds the original Back commits
   `diplomacy_choice 9 0`; the continuation stops on the Venice (16,4) offer; the original

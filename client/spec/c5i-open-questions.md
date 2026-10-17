@@ -15,6 +15,20 @@ with "a staged ClearItems refuses reads of the uncleared scratch deal". No comma
 The T128-leader-2 frame hash (f0ac048c…) equals C5h build-06. Admitting the staged-cleared view is
 engine work (CL14). R129, the five actions and H130 are NOT RUN.
 
+## Q1b. CL14: both answers, then the R129 mandatory choice (next boundary)
+
+CL14 (`E:\civ5-bundles\cl14`, civ5core64 7bc2ce11…, civ5host64 09310030…, gamecore/r1_lua as CL13)
+appeared at 23:57. On builds 07/08 the original Refuse commits `1 3 128 diplomacy 0 -1
+diplomacy_choice 16 0 -` with every original callback complete (TradeLogic 517, DiploTrade 34, Tutorial,
+LeaderHeadRoot 485, NotificationPanel): **2/2 decisions**. The UI then shows Venice's "Anything else?"
+discussion panel while the continuation returns at T129 `human_active`, still pending (`m3_pending`),
+with `decision_kind mandatory_choice`, `blocking_type 2` and legal `notification_activate 321..324`,
+`unit_cycle`… The existing R129 stage assumes an idle human_active state; its UI refresh outside the
+response is refused ("core calls cannot reenter an engine operation"). Next client work: answer the
+production choice inside `pending_response` through the original notification → CityView → Library
+(and decide whether the original Goodbye on the leftover leader panel belongs to the script). Actions
+0/5, H130 NOT RUN.
+
 ## Q2. LuaEvents cross-context order (C2-EVENT-06)
 
 `LuaEvents.X(...)` used to group listeners by context address (`std::map<Node*>`), so NotificationPanel's

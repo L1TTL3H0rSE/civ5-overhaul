@@ -85,6 +85,13 @@ def main():
         bundle_files={Path(r['copy']['path']).name: r['copy']['sha256'] for r in prep['copies']
                       if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))},
         preparation=identity(OUT / 'c5h-preparation-cl13.json'), builds={}, c7d={}, frames={})
+    cl14 = OUT / 'c5h-preparation-cl14.json'
+    if cl14.exists():
+        prep14 = read(cl14)
+        evidence['cl14'] = dict(preparation=identity(cl14), sums=prep14['sums'], builds=['build-07', 'build-08'],
+            cl13_core_set_aside=str(STORAGE / 'cl13-core-aside'),
+            bundle_files={Path(r['copy']['path']).name: r['copy']['sha256'] for r in prep14['copies']
+                          if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))})
     target = REPO / 'stand/evidence/c5i-m3.json'
     old = read(target) if target.exists() else {}
     previous = old.get('builds', {})
@@ -112,6 +119,11 @@ def main():
             local_offset=str(datetime.datetime.now().astimezone().utcoffset()),
             comparison='NOT SYNCHRONIZED with A5 (A5 23:54); local wall clock HH:MM at frame time')
         row['top_panel_clock_t128_m2'] = clock
+        run = read(checks / ('m2-' + step + '-m3') / 'm3-ui-run.json')
+        row['continuations'] = [dict(id=c.get('id'), decision_kind=c.get('decision_kind'), blocking_type=c.get('blocking_type'),
+            error=c.get('error'), requests=[x['request'] for x in (c.get('legal') or {}).get('commands', [])][:8])
+            for c in run.get('continuations') or []]
+        row['r129_pending_decision'] = run.get('r129_pending_decision')
         row['notifications_m3'] = notifications(checks / 'core/runs' / (step + '-m3') / 'client/out')
         evidence['builds'][step] = row
     for receipt_path in sorted(OUT.glob('c5i-build-[0-9][0-9].json')):
