@@ -171,6 +171,34 @@ Mechanism proposals:
 - MEASURE-C4A-REGIONS: NOT READY. After a reachable accepted loaded state, resolve source/control instance raster support and clipping, seal physical geometry and hash it before comparison. Current file declares memberships, not usable rectangles.
 - MEASURE-C4A-COMPOSITE: mechanism BLOCKED. Separately qualify a reversible native UI-visibility route or authorized HUD-layer capture for an independent world plate. No plate was synthesized from a HUD image.
 
+---
+
+# C7d
+
+**Run 4: DONE for the requested T128 idle persistence slice — IMPLEMENTER 14a, codex/C7d, frozen CL10.** All acceptance below is measured in run 4 on client `d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436`. No played turn is credited.
+
+The launch binary `38b4097dfa58219af9542a3bcca31983d8d7c05644378161c2b7e6b117d66d84` was verified first. Its hard-coded 6144 MiB runtime shader gate required the authorized run-4 gate change in `render.cpp`, plus the 4096 MiB process-start check in `sv_gate.py`. The first reload then exposed a shared mouse-routing bug: visible LoadScreen Continue lay outside its ordinary Stack bounds and the click reached Minimap. `ui.cpp` now follows the existing draw clipping rules; its self-test covers visible out-of-stack input and a clipped ScrollPanel. Each native source change was rebuilt and requalified. The final link uses 117 verified source/object inputs, including `m4_input.cpp`: render and then UI were recompiled in two incremental builds; 116 verified objects were reused per build. Original full-build and incremental provenance are retained. No native source changed after the final baseline.
+
+**Same-binary baseline PASS.** `r4-baseline-02` preserves M1 **707/707**, self-test, three P2 frames `8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d`, SV **1068 = 915 PASS / 22 inherited FAIL / 131 NOT RUN**, ordinary M2 **119/125** (21 addins execute / 19 complete), and default/m4/c7c validators plus self-tests. C5f still stops at the first pending leader callback, `InfoTooltipInclude.lua:4482` / `GetOpinionTable`, with zero decisions/actions and observation hash `10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c`. The baseline aggregate's PARTIAL and SV command exit 1 reflect these inherited boundaries, not a new regression.
+
+| Step | Final-binary run and measured result |
+|---|---|
+| 2 | `r4-reload-02`: original SaveMenu publication; LoadMenu header/list/sort/filter; same-process LoadScreen/Continue; PID 26244, handles 1→2, both close successfully. `c7d-same-equality.json`: **equal=true**. |
+| 3 | `r4-fresh-01`: cold original LoadMenu selects the exact step-2 checkpoint, then LoadScreen/Continue; distinct PID 34400, clean close. `c7d-fresh-equality.json`: **equal=true**. |
+| 4 | `r4-accept-01`: original QuickSave and LoadMenu QuickSave-row reload; PID 29116, handles 1→2→3, all close successfully. `c7d-quick-equality.json`: **equal=true**. Cancelled/failed overwrite, confirmed sibling, invalid CON refusal and private delete pass. |
+| 5 | GameMenu, SaveMenu, LoadMenu and completed after-reload P2 frames, each 3834×2120, have 1917×1060 previews and direct visual inspection. Hashes are in evidence. |
+
+Equality covers exact observation, native UI state, game HUD values and every present hash-bound gameplay journal (the header exposes `city_damage.jsonl`). Raw HUD `CurrentTime` changes and excluded call traces remain recorded. Quick reload additionally records an empty `commands.jsonl` before versus absent after; CL9 explicitly excludes command/request ledgers from restored gameplay journals. No normalization, new tolerance, complete raw-journal equality or independent 25-name absence audit is claimed. Fresh and same-process receipts compare the same original manual publication; QuickSave uses the later generation-1 publication.
+
+The refused-overwrite old checkpoint remains byte-identical at SHA256 `770a6889fcc6b2dce887aee995b4ef46eae400ace7279e4d008f74b39e7c92b7`. Deletion removes the selected private checkpoint and its three companions, with no catalog reference left. No preexisting private content file changed or disappeared; only `manual/list.json` changed. Owner Saves (18 entries) and ModdedSaves (67) metadata listings are exactly equal before/after. This separate requested audit opens no owner save contents and is not an OS-wide access audit.
+
+Visual inspection: the three menus fit P2 and their main text/actions are readable. Selected LoadMenu metadata shows T128 and the expected Roman identity. The accepted after-reload image has no loading/modal dim layer and displays the strategic map and T128 HUD. Remaining gaps are empty portrait/setup icons, a green setup square, cold `TXT_KEY_ERA_1` / `TXT_KEY_ERA_0`, SaveMenu's selected-save `0 Turns` detail despite its T128 native header, and a black minimap. Decorative map art is not a checkpoint preview. The failed-overwrite frame visibly reports that the old entry was retained. Original-game pixel parity and native camera restoration are not claimed.
+
+Resources: actual gate waits **0**; compiler/linker 6144 MiB, native start 4096 MiB, running-client 1024 MiB. There were 4 compiler/linker, 8 start and 132 runtime memory checks. Minimum recorded free commit at these gates was 8125.80 / 7474.42 / 4039.21 MiB respectively; separate runtime samples reached 3001.19 MiB. No below-1024 unwind was exercised. Final resource snapshot stores **27637967829 bytes (25.74 GiB)** under the private root; C free 108.00 GiB and E free 404.92 GiB. Closed superseded artifacts were losslessly compressed with verified hashes. No own native process remains.
+
+Role boundary complied with: no host analysis, Firaxis EXE/DLL inspection, original-game launch, x86, Computer Use, RenderDoc/window control, Docker changes, downloads, `.env`, host-code changes or script-to-core calls. Input targets only our HWND. Frozen CL10 and the private imported save were reverified. Large outputs remain on private E:, no new D: artifacts; main checkout is read-only apart from the explicitly requested pipeline status. Local commits only, no push/merge. Final scope/Ponytail self-review is not independent review.
+
+M3/M4 played rounds, the private 2/20 completed-round autosave trigger, global quickload hotkey and additional hostile-input cases remain NOT RUN. [Evidence](../stand/evidence/c7d-saveload.json), [open questions](../client/spec/c7d-open-questions.md).
 
 # C5f
 

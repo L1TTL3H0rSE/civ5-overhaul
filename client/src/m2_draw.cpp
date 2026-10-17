@@ -18,13 +18,16 @@ std::string m2Ownership(Node *node) {
         "diplocorner.xml", "notificationpanel.xml", "unitpanel.xml", "ige_window.xml", "cityview.xml", "productionpopup.xml",
         "leaderheadroot.xml", "discussiondialog.xml", "diplotrade.xml", "discussleader.xml"};
     for (int i = 0; i < sizeof(screen)/sizeof(*screen); ++i) if (source == screen[i]) return "screen-hud";
+    const char *menus[] = {"gamemenu.xml", "savemenu.xml", "loadmenu.xml", "loadscreen.xml"};
+    for (int i = 0; i < sizeof(menus)/sizeof(*menus); ++i) if (source == menus[i]) return "screen-menu";
     const char *world[] = {"citybannermanager.xml", "unitflagmanager.xml", "yieldiconmanager.xml",
         "resourcemanager.xml", "plothelpmanager.xml", "plotpopup.xml"};
     for (int i = 0; i < sizeof(world)/sizeof(*world); ++i) if (source == world[i]) return "map-world";
     return "unresolved";
 }
 bool m2DrawIncluded(Node *node) {
-    if (m2Ownership(node) == "screen-hud") return true;
+    std::string ownership=m2Ownership(node);
+    if (ownership == "screen-hud" || ownership == "screen-menu") return true;
     for (Node *n = node; n; n = n->parent) if (n->type == "WorldAnchor")
         return n->worldAnchor["qualified"].boolean() && !n->worldAnchor["culled"].boolean() && !n->worldAnchor["render_in_world"].boolean();
     return false;

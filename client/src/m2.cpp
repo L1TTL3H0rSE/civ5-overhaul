@@ -1,5 +1,6 @@
 #include "m2.h"
 #include "m3.h"
+#include "m4.h"
 #include "sv_session.h"
 #include "sv_draw.h"
 #include "sv_path.h"
@@ -14,6 +15,7 @@ namespace c3 {
 void startCoreTrace(LuaHost &host);
 void m3CheckLocale(LuaHost &host);
 void c4pInstallArtInfo(LuaHost &host);
+void m4HumanReturn(LuaHost &host);
 void m2Trace(LuaHost &host, const std::string &stage, const J &value);
 J m2DrawManifest(UI &ui);
 static double seconds() {
@@ -45,20 +47,25 @@ class Core {
     J report;
     Core() : library(NULL), close(NULL), error(NULL), handle(0), attach(NULL), report(J::object()) {}
     ~Core() {
+        bool retained=false;
         if (handle && close) {
             int ok = close(handle);
             report["close_success"] = ok != 0;
             if (!ok) report["close_error"] = std::string(error());
-            try { writeText("client/out/m2-core.json", report.dump() + "\n"); }
-            catch (const std::exception &e) { fprintf(stderr, "core close report: %s\n", e.what()); }
-            if (!ok) return; // Keep native finalizers' code loaded after a refused close.
-        }
-        if (library) FreeLibrary(library);
+            retained=!ok;
+        } else report["no_live_handle_created"]=true;
+        try { writeText("client/out/m2-core.json", report.dump() + "\n"); }
+        catch (const std::exception &e) { fprintf(stderr, "core close report: %s\n", e.what()); }
+        // Keep native finalizers' code loaded after a refused close.
+        if (library && !retained) FreeLibrary(library);
     }
     void load(const J &profile, const std::string &save, const std::string &output) {
         const J &config = profile["core"];
         std::string bundle = config["bundle"].str();
-        requireOutputPath(bundle + "/civ5core64.dll"); requireOutputPath(save); requireOutputPath(output + "/.path-check");
+        requireOutputPath(bundle + "/civ5core64.dll");
+        if (profile["private_generation"].type == J::Number) m4Path(m4Root(profile), save, true);
+        else requireOutputPath(save);
+        requireOutputPath(output + "/.path-check");
         const J &files = config["bundle_files"];
         require(files.has("civ5core64.dll") && files.has("r1_lua.dll"), "frozen bundle identities required");
         for (auto it = files.o.begin(); it != files.o.end(); ++it)
@@ -117,6 +124,7 @@ class Core {
         double start = seconds();
         handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
         if (!handle) throw std::runtime_error(error());
+        if(profile.has("private_generation")) { std::ostringstream id;id<<handle;report["generation_handle"]=id.str(); }
         report["open_seconds"] = seconds() - start;
         const J &settings = config["tutorial_settings"];
         requireOutputPath(settings["path"].str());
@@ -125,13 +133,23 @@ class Core {
         require(tutorial != NULL, "CL9 tutorial settings service missing");
         if (!tutorial(handle, settings["path"].str().c_str())) throw std::runtime_error(error());
         report["tutorial_settings_before_load"] = settings;
+        if (profile.has("private_generation")) {
+            auto autosave = (decltype(&civ5core_enable_autosave_requests))GetProcAddress(library, "civ5core_enable_autosave_requests");
+            require(autosave != NULL, "CL9 autosave request service missing");
+            if (!autosave(handle)) throw std::runtime_error(error());
+            report["autosave_requests_enabled_before_load"] = true;
+        }
         svDiskGate("M2 core save load");
         memoryGate("M2 core save load");
         report["memory_before_load"] = processMemory();
         start = seconds();
         report["load_started"] = true;
         writeText("client/out/m2-core.json", report.dump() + "\n");
-        if (!loadSave(handle, save.c_str())) throw std::runtime_error(error());
+        if (profile["private_load"].boolean()) {
+            auto loadPrivate = (decltype(&civ5core_load_private))GetProcAddress(library, "civ5core_load_private");
+            require(loadPrivate != NULL, "CL9 private reload service missing");
+            if (!loadPrivate(handle, m4Root(profile).c_str(), m4Path(m4Root(profile), save, true).c_str())) throw std::runtime_error(error());
+        } else if (!loadSave(handle, save.c_str())) throw std::runtime_error(error());
         report["load_seconds"] = seconds() - start;
         report["memory_after_load"] = processMemory();
         report["load_success"] = true;
@@ -240,6 +258,7 @@ static void lifecycle(LuaHost &lua, const std::string &name) {
     }
 }
 int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
+    if (args.count("--m4") && !args.count("--m4-generation")) return runM4(args, profile, physical);
     require(!args.count("--sv-loaded") || (args.count("--sv") && !args.count("--m3") && !args.count("--sv-command-check") && !args.count("--sv-click-test") && !args.count("--sv-live")), "loaded T128 capture is read-only and strategic");
     require(!args.count("--hud-legend") || (args.find("--hud-legend")->second=="7" && !args.count("--sv") && !args.count("--m3") && !args.count("--m2-resume")), "legend probe is an explicit T128 UI-only unit-combat overlay");
     require(profile["m2"].boolean(), "--m2 requires client/out/m2-profile.json");
@@ -260,7 +279,13 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     core.bind(lua);
     lua.initializeCoreFramework();
     c4pInstallArtInfo(lua);
-    lua.checkCoreBridges();
+    if(!args.count("--m4")) lua.checkCoreBridges();
+    else {
+        J skipped=J::object();skipped["status"]="NOT RUN";
+        skipped["reason"]="Mutating CL4 selection qualification is excluded from persistence sessions; ordinary M2/M3 checks retain it.";
+        lua.effects["cl4_bridge_check"]=skipped;
+        writeText("client/out/m2-bridge-check.json",skipped.dump()+"\n");
+    }
     lua.providerState["loaded_state"] = parseJson("{\"loaded_game\":true,\"application_state\":9,\"selected_unit\":null,\"selected_city\":null,\"core_busy\":false,\"city_screen_up\":false}");
     // Client-owned capture state is distinct from the save and copied native gameplay state.
     lua.providerState["native_ui"] = parseJson("{\"popup_counter\":0,\"end_turn_counter\":0,\"cycle_selection_counter\":0,\"repeat_action_player\":-1,\"start_diplo_repeat_count\":0,\"offer_trade_repeat_count\":0,\"has_moved_unit\":false,\"no_selection_list_cycle\":false,\"force_discussion_mode_quit_on_back\":false,\"dont_show_popups\":false,\"city_screen_viewing_mode\":false,\"multiplayer_lobby_mode\":0,\"focused\":false,\"ctrl\":false,\"alt\":false,\"shift\":false,\"num_pointers\":0,\"mouse_pos\":[0,0],\"mouse_delta\":[0,0]}");
@@ -337,6 +362,15 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n"); throw;
     }
     ui.loadContext("InGame", NULL);
+    Node *loadScreen=NULL;
+    if(args.count("--m4-screen") && profile["private_load"].boolean()) {
+        Xml declaration=parseXml("<Context ID='LoadScreen' FileName='LoadScreen' Hidden='1'/>");
+        loadScreen=ui.loadContext("LoadScreen",ui.root,&declaration);
+        const J &records=profile["context_manifest"]["contexts"];
+        for(size_t i=0;i<records.a.size();++i) if(records[i]["request"].str()=="LoadScreen")
+            for(auto f=records[i]["source_hashes"].o.begin();f!=records[i]["source_hashes"].o.end();++f)
+                require(hash(v.read(f->first))==f->second.str(),"C7c LoadScreen DATA identity changed");
+    }
     if (args.count("--m3")) m3LoadDiplomacy(lua);
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
@@ -361,8 +395,32 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         boundary["panels"][panels[i]] = row;
     }
     writeText("client/out/m2-init-boundary.json", boundary.dump() + "\n");
+    if(loadScreen) {
+        size_t begin=lua.calls.a.size();ui.setHide(loadScreen,false);
+        for(size_t i=begin;i<lua.calls.a.size();++i) if(lua.calls[i]["api"].str()=="Lua.callback" && !lua.calls[i]["completed"].boolean()) {
+            m4Error(lua,lua.calls[i]["diagnostic"].str());SvScene loading;
+            m4Interact(ui,lua,*rendererOwner,loading,"screen-error");
+            writeText("client/out/c7d-loadscreen.json",jsonFile("client/out/m4-ui.json").dump()+"\n");
+            diagnostics(ui,lua);ui.destroy(ui.root);if(ui.tooltipContext) ui.destroy(ui.tooltipContext);return 2;
+        }
+    }
     lifecycle(lua, "Events.SequenceGameInitComplete");
-    lifecycle(lua, "Events.LoadScreenClose");
+    if(loadScreen) {
+        // Loading is the foreground view. Addins created during InGame init
+        // must not intercept its visible Continue button from later siblings.
+        auto &children=ui.root->children;
+        auto position=std::find(children.begin(),children.end(),loadScreen);
+        require(position!=children.end(),"private LoadScreen lost its presentation parent");
+        children.erase(position);children.push_back(loadScreen);
+        SvScene loading;
+        try { m4Interact(ui,lua,*rendererOwner,loading,"continue"); }
+        catch(...) {
+            writeText("client/out/c7d-loadscreen.json",jsonFile("client/out/m4-ui.json").dump()+"\n");
+            diagnostics(ui,lua);throw;
+        }
+        writeText("client/out/c7d-loadscreen.json",jsonFile("client/out/m4-ui.json").dump()+"\n");
+        ui.setHide(loadScreen,true);
+    } else lifecycle(lua, "Events.LoadScreenClose");
     lua.pumpCoreCallbacks(true);
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
@@ -381,7 +439,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     }
     if (strategicView) {
         require(args.count("--sv-camera"), "restored C6 camera UNKNOWN; provide explicit --sv-camera diagnostic stimulus");
-        J camera=jsonFile(args.find("--sv-camera")->second);
+        J camera=profile["private_restore"]["strategic"]["camera"];
+        if(camera.type!=J::Object) camera=jsonFile(args.find("--sv-camera")->second);
         require(camera["show_city_banners"].type==J::Bool,"explicit second strategic flag required; native producer UNKNOWN");
         lua.providerState["sv"]["show_city_banners"]=camera["show_city_banners"];
         lua.evaluate(ui.root,"ToggleStrategicView(); return nil");
@@ -456,14 +515,27 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (!lua.providerState["m3_pending"].boolean()) { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
         m3Interact(ui, lua, renderer); diagnostics(ui, lua);
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return 2;
+    } else if (args.count("--m4")) {
+        lua.providerState["m4_view"]["enabled"] = strategicView;
+        if (args.count("--sv-camera")) lua.providerState["m4_view"]["camera"] = profile["private_restore"]["strategic"]["camera"].type==J::Object ?
+            profile["private_restore"]["strategic"]["camera"] : jsonFile(args.find("--sv-camera")->second);
+        m4HumanReturn(lua);
+        try { m4Interact(ui, lua, renderer, scene, args.find("--m4")->second); }
+        catch(...) { diagnostics(ui,lua);throw; }
+        diagnostics(ui, lua);
     } else if (strategic.active()) {
         strategic.verifyReadOnly();
         svInteract(args,ui,lua,strategic,scene,renderer);
         strategic.verifyReadOnly();
     }
+    if (args.count("--m4") && lua.providerState["m4_load_request"].type==J::Object) {
+        // Clear the whole queue before any shutdown callback; never promote another old context.
+        ui.popups.clear();ui.modals.clear();ui.pendingModalRemoval.clear();ui.focus=NULL;
+    }
     ui.destroy(ui.root);
     if (ui.leaderRoot) ui.destroy(ui.leaderRoot);
     if (ui.tooltipContext) ui.destroy(ui.tooltipContext);
+    if (args.count("--m4")) m4PrepareReload(lua);
     return ui.missing.a.empty() && (!args.count("--m3") || lua.effects["m3_status"].str() == "PASS") ? 0 : 2;
 }
 }

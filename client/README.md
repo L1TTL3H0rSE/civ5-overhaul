@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C7d -->
+**C7d run 4 — DONE for T128 idle persistence on frozen CL10.** Final client `d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436` passes original SaveMenu/LoadMenu, all three reload equality comparisons, refused-overwrite protection and private deletion; owner-folder listings are unchanged. M1 707/707, self-test, exact P2, SV 1068, M2 119/125, contract suites and C5f boundary are kept. Four P2 frames/previews were inspected. Menu icon/caption gaps remain documented. Played rounds, round autosave and the global quickload hotkey are NOT RUN. [Evidence](../stand/evidence/c7d-saveload.json), [limits](spec/c7d-open-questions.md).
+<!-- /C7d -->
+
 **C5f — PARTIAL, frozen CL10, IMPLEMENTER 14a.** Tutorial settings are supplied from a private verified INI copy before load; CL4/CL6/CL8 and CL9/CL10 root installers run before contexts. M2 is **119/125** (was 117), IGE excluded; M1 707/707, self-test, exact P2 and SV 1068 outcomes are preserved. XML `: upper` is supported and AI listener failures are isolated and copied explicitly. The first original leader callback now reaches `GetOpinionTable`, which CL10 refuses while pending: **0/2 decisions, 0/5 actions; full UI M3 and R129/H130 parity NOT RUN**. See [evidence](../stand/evidence/c5f-m3.json) and [remaining contracts](spec/c5f-open-questions.md).
 
 <!-- C4t -->
