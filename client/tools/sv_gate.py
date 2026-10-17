@@ -73,7 +73,11 @@ def disk_gate(command):
                 'Get-Process client,civ5host64 -ErrorAction SilentlyContinue | Select-Object Id,Path | ConvertTo-Json -Compress'],
                 capture_output=True, text=True)
             assert not active.stderr.strip(), 'native process gate query failed: ' + active.stderr
-            if not active.stdout.strip():
+            rows = json.loads(active.stdout) if active.stdout.strip() else []
+            rows = rows if isinstance(rows, list) else [rows]
+            if C5H:  # one native core process of ours; other tasks' processes (CL13) are not ours to serialize
+                rows = [r for r in rows if str(r.get('Path') or '').lower().startswith(r'e:\civ5-c5h-20261017')]
+            if not rows:
                 break
             with (LOG.parent / 'native-process-waits.jsonl').open('a', encoding='utf-8') as log:
                 log.write(json.dumps(dict(time=time.time(), wait_seconds=60, active=active.stdout.strip())) + '\n')
