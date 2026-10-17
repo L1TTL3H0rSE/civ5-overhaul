@@ -1600,3 +1600,78 @@ They do not replace the two earlier completed gameplay-comparison failures.
 Historical regressions use one native slot, prepared declared
 inputs, final source/binary receipts and explicit `--cl12` expectations. Missing
 inputs or incomplete verification remain named NOT RUN. No new VP patch is added.
+
+## CL13
+
+CL13 completes the response window that CL12 left at the original Back. The
+public C signatures are unchanged; `civ5core_pending_lua_operations` gains the
+additive keys `response_reads` and `after_staged_clear`. The bounded
+[evidence](../../stand/evidence/cl13-response-window.json) indexes each run,
+raw pair, bundle identity, gate log and regression receipt.
+
+### Response-window reads
+
+The original answers execute their nested hide/show chains inside
+`civ5core_lua_pending_response`. State 12 is answered by VP DiscussionDialog
+`OnBack` (C5e): `UIManager:DequeuePopup` synchronously re-enters
+LeaderHeadRoot/NotificationPanel `UpdateCivListNow`, then `UI.RequestLeaveLeader`.
+State 4 is EUI TradeLogic `OnBack`: staged `ClearItems`,
+`Players[16]:DoTradeScreenClosed(true)`, `UI.SetOfferTradeRepeatCount(0)`,
+`DequeuePopup` (TradeLogic hide -> `TryDismissTutorial`, LeaderHeadRoot show ->
+`EUILeaderHeadRoot` -> `UpdateCivListNow`) and the follow-up leave.
+
+Enumerated from the installed sources and the CL12 trace, the reads reached in
+that window are: the 22 audited NotificationPanel `callback_reads`, recipient
+`Player.GetEspionageSpies`, `UI.HasMadeProposal`, `UI.IsAIRequestingConcessions`
+and the three Tutorial reads (`Game.GetTutorialLevel`, `IsStaticTutorialActive`,
+`IsPaused`), plus CL8 pure reads (`Players`/`Teams` iteration). Before CL13:
+
+- `UI.HasMadeProposal` and `UI.IsAIRequestingConcessions` excluded an active
+  response (CL12's measured stop at NotificationPanel.lua:1591). They are now
+  admitted there with the same recipient/arity rules as the pending window.
+- After a staged `ClearItems` every native call except the matching refusal
+  was refused, so the state-4 dequeue chain could not run. Now non-`Deal` CL8
+  reads, `callback_reads` and recipient `GetEspionageSpies` remain admitted after
+  the staged clear, provided no argument is the (still uncleared) scratch deal.
+  `Deal` receivers, cache reads, mutations, scratch arguments, second answers and
+  unrelated closes stay refused and invalidate the transaction atomically.
+
+`UI.ProposedDealExists` is not reached: its two NotificationPanel uses
+(lines 1255/1257) are in the civ-list tooltip handler, not in `UpdateCivListNow`;
+it stays idle-only. `Matchmaking.GetHostID`/`Network.IsPlayerHotJoining` are
+multiplayer branches; `CanMajorWithdrawProtection` is reached only under an
+active pledge (none in the owner save) and stays refused (it can dispatch a
+GameEvent). PreGame/Locale installers did not exclude responses and are unchanged.
+
+### Engine memory gates
+
+`civ5core_open` and `civ5core_load_save` previously refused below a flat
+6144 MiB free commit. They now apply decision 113: **4096 MB** to open/load a
+native engine. The refusal remains an explicit core error
+("free system commit below 4096 MB for native open/load; wait 60 seconds and
+retry") and is written to stderr; when `CIV5_ENGINE_MEMORY_LOG` names a file
+every check (phase, PID, time, free commit, CommitLimit, minimum, admitted) is
+appended there, never into the compared output directory. The 1024 MB floor
+inside a running process remains the cooperative running gate; no other flat
+6144 check exists in host/core. `host/memory_gate.py` waits 4096 before
+`cl3-open-*`/`cl3-load-*` under the CL13 profile; the CL12 profile keeps 6144
+for its frozen core.
+
+### Gamecore relink and delivered text
+
+`host/cl13_probe/prepare.py` copies the retained CL10 recipe/objects and the
+current open VP sources to `E:/civ5-cl13-20261017`, applying the 21 tracked x64
+patches in order; `refresh_aborts.py` drops CL10's obsolete
+`PushArgument(float)` abort thunk (as CL12). `build.py --name build-01` then
+compiles `db_x64`, `host`, `civ5core64`, `cl4_native`, `r1_closed_data` (CL12's
+nested-text fix) and links Lua, SQLite, the host exe, the core and the 43-civ
+`CvGameCore_Expansion2` link. All ten commands exit 0. The link gate is the
+brief's 6144 MB; it waited 57 logged minutes (free commit 541..4426 MB) and was
+admitted at 9.7 GB after the Z: pagefile expanded: CommitLimit 43,028 MB before,
+48,840 MB around the link (`commit-limit.jsonl`). Nothing was killed.
+
+`localization.py` on the final bundle compares the integrated native
+`Localization::String` export, attached `Locale.ConvertTextKey` and the five
+CL12 vectors: all equal. The unchanged client's France message (9,12) is
+"Your friendship with The Netherlands is an example to us all, ..." — byte-equal
+to the original's displayed sentence (CL12-NESTED-TEXT.01, retained A5 text).

@@ -111,5 +111,5 @@ def loaded_gamecore():
     kernel.GetModuleFileNameW.argtypes=[c.c_void_p,c.c_wchar_p,c.c_uint32]
     module=kernel.GetModuleHandleW('CvGameCore_Expansion2.dll');assert module
     path=c.create_unicode_buffer(32768);assert kernel.GetModuleFileNameW(module,path,len(path))
-    assert Path(path.value).resolve()==(BUNDLE/'CvGameCore_Expansion2.dll').resolve()
+    assert Path(path.value).resolve()==(BUNDLE/'CvGameCore_Expansion2.dll').resolve(),path.value
     return c.CDLL('CvGameCore_Expansion2.dll',handle=module)
