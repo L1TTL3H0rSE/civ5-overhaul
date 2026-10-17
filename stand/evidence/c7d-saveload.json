@@ -14,9 +14,9 @@
     "CIV5_R7_PERF": "0"
   },
   "reproduction": [
-    "Use the frozen CL10 bundle and private E: root; apply every resource gate and run one native process at a time.",
+    "Use frozen CL10 and the private E: root; native process start >=4096 MiB, running-client shader gate >=1024 MiB, C >=30 GiB / E >=100 GiB, private usage <30 GiB. One native core process at a time; record each 60-second wait.",
     "python -B client/tools/c7d_prepare.py (only initial fresh preparation; never overwrite an existing task root)",
-    "python -B client/build.py (full input list and SHA receipt required)",
+    "Verify the recorded final executable and 117 source hashes. Rebuild only if a source changes; compiler/linker gate 6144 MiB, then repeat the entire same-binary baseline.",
     "python -B client/tools/c7d_fonts.py (one-time private P2 profile deployment; all selected x2 DDS must match immutable manifest hashes)",
     "python -B client/tools/c7d_check.py <fresh-name> (complete same-binary baseline before M4 acceptance)",
     "python -B client/tools/c7d_run.py <fresh-name> --scenario reload",
@@ -26,7 +26,7 @@
     "python -B client/tools/c7d_previews.py <closed-private-output-directory> (view all four requested final-binary images)"
   ],
   "contract_qualification": "The default/m4/c7c commands and self-tests validate schemas/references. Runtime cases above name the actual T128 private profile and rule links; they do not claim all synthetic C7 fixtures or original native directory/encoder behavior executed.",
-  "status": "PARTIAL",
+  "status": "DONE",
   "acceptance": {
     "save_original_SaveMenu": "PASS",
     "LoadMenu_list_and_header": "PASS",
@@ -40,19 +40,248 @@
   },
   "requested_frames": {
     "GameMenu": {
-      "status": "NOT RUN"
+      "name": "GameMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-game-menu.png",
+        "bytes": 32516988,
+        "sha256": "298b410c05dd7c566c6aa06de2647a2b72cec2a69cdb4143ff6a353dbe3fdc03"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-game-menu.png",
+        "bytes": 1185579,
+        "sha256": "5f0373e1528e6890d4392fd577179023644a2f83021b4cdadb7a57ee8cedbb2d"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Original menu frame and all main labels are visible within P2 over the dimmed strategic map. Quick Save, Save and Load are readable. The leader medallion and five circular option icons are empty; this is not original-game pixel parity."
     },
     "SaveMenu": {
-      "status": "NOT RUN"
+      "name": "SaveMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-save-menu.png",
+        "bytes": 32516988,
+        "sha256": "acf4281f24c107a8bb6a150afe0d57b100bc4442c01b8de42dadd4513a11a7f9"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-save-menu.png",
+        "bytes": 1058357,
+        "sha256": "7819d9cc0808e81b7d5fa532f6b877f2fdbec0e08b4bb6a70bc5221cdcb21809"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Name edit, private save list, Back/Delete/Save and the original frame are readable and fit P2. The portrait and circular setup icons are empty; displayed private v2 entries replace the original save directory. The shown map art is decorative, not a saved-game map preview."
     },
     "LoadMenu": {
-      "status": "NOT RUN"
+      "name": "LoadMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-load-menu.png",
+        "bytes": 32516988,
+        "sha256": "6c4b90523532912ceb9af46c1a5f13f3e87f1b6b8f4808a21b75f09a8181b954"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-load-menu.png",
+        "bytes": 1103129,
+        "sha256": "01770f8043efc234192db5a4bf09a7ea3524a282b5305deed3f631d8c9e1fb05"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Selected private row C7d T128 26244 shows Roman Empire / Augustus Caesar, timestamp, 128 Turns, Classical/Ancient Era and Single Player. Sort by Name, Autosaves, Delete and Load Game are visible. Portrait and most option icons are empty; a solid green square remains among the setup icons. Decorative Roman map art is not a checkpoint map preview."
     },
     "after_reload": {
-      "status": "NOT RUN"
+      "name": "after_reload",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-frame-after-reload.png",
+        "bytes": 32516988,
+        "sha256": "f78c62eea44c6c966621ae4a4b85346cd67561fa6e2fc0e3352d65531578dbbf"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-preview-after-reload.png",
+        "bytes": 1719276,
+        "sha256": "07fe046b26c7a628ffb0fab77be1b5c83fe2320770e91b2c88308e926244ad4f"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Captured after successful original Continue, with no load/save modal or dim layer. Strategic terrain, borders/resources, city list and top HUD are visible: Turn 128, 800 BC, gold 62, happiness 96%. Black fog/unrendered surrounding area and black minimap remain; this is the diagnostic strategic camera, not proof of native camera restoration or original visual parity."
     }
   },
-  "visual_review": [],
+  "visual_review": [
+    {
+      "name": "GameMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-game-menu.png",
+        "bytes": 32516988,
+        "sha256": "298b410c05dd7c566c6aa06de2647a2b72cec2a69cdb4143ff6a353dbe3fdc03"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-game-menu.png",
+        "bytes": 1185579,
+        "sha256": "5f0373e1528e6890d4392fd577179023644a2f83021b4cdadb7a57ee8cedbb2d"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Original menu frame and all main labels are visible within P2 over the dimmed strategic map. Quick Save, Save and Load are readable. The leader medallion and five circular option icons are empty; this is not original-game pixel parity."
+    },
+    {
+      "name": "SaveMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-save-menu.png",
+        "bytes": 32516988,
+        "sha256": "acf4281f24c107a8bb6a150afe0d57b100bc4442c01b8de42dadd4513a11a7f9"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-save-menu.png",
+        "bytes": 1058357,
+        "sha256": "7819d9cc0808e81b7d5fa532f6b877f2fdbec0e08b4bb6a70bc5221cdcb21809"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Name edit, private save list, Back/Delete/Save and the original frame are readable and fit P2. The portrait and circular setup icons are empty; displayed private v2 entries replace the original save directory. The shown map art is decorative, not a saved-game map preview."
+    },
+    {
+      "name": "LoadMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-load-menu.png",
+        "bytes": 32516988,
+        "sha256": "6c4b90523532912ceb9af46c1a5f13f3e87f1b6b8f4808a21b75f09a8181b954"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-load-menu.png",
+        "bytes": 1103129,
+        "sha256": "01770f8043efc234192db5a4bf09a7ea3524a282b5305deed3f631d8c9e1fb05"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Selected private row C7d T128 26244 shows Roman Empire / Augustus Caesar, timestamp, 128 Turns, Classical/Ancient Era and Single Player. Sort by Name, Autosaves, Delete and Load Game are visible. Portrait and most option icons are empty; a solid green square remains among the setup icons. Decorative Roman map art is not a checkpoint map preview."
+    },
+    {
+      "name": "after_reload",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-frame-after-reload.png",
+        "bytes": 32516988,
+        "sha256": "f78c62eea44c6c966621ae4a4b85346cd67561fa6e2fc0e3352d65531578dbbf"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-preview-after-reload.png",
+        "bytes": 1719276,
+        "sha256": "07fe046b26c7a628ffb0fab77be1b5c83fe2320770e91b2c88308e926244ad4f"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Captured after successful original Continue, with no load/save modal or dim layer. Strategic terrain, borders/resources, city list and top HUD are visible: Turn 128, 800 BC, gold 62, happiness 96%. Black fog/unrendered surrounding area and black minimap remain; this is the diagnostic strategic camera, not proof of native camera restoration or original visual parity."
+    },
+    {
+      "name": "cold_LoadMenu",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\m4-frame-load-menu.png",
+        "bytes": 32516988,
+        "sha256": "2c5342b9502f9a21e40e81f0a7e1e3ee04dbb3558e9c707da9193a4939cc57c4"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\m4-preview-load-menu.png",
+        "bytes": 379239,
+        "sha256": "ef628822f505b7a31838eb3a8402bbe8c2a54efbb32067cd30ce5a9fcfbd87b6"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Fresh-process list selects the same private save before opening a core. Name, timestamp and 128 Turns are visible, but cold-era captions expose TXT_KEY_ERA_1 and TXT_KEY_ERA_0. Empty portrait/icons and green setup square remain; black background before the game is loaded."
+    },
+    {
+      "name": "overwrite_refused",
+      "status": "PASS",
+      "scope": "capture and direct visual inspection; not pixel parity",
+      "frame": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-overwrite-refused.png",
+        "bytes": 32516988,
+        "sha256": "f51505ea9b7f4af121a16cfbb71bc3ed847d5b807e8e7eb78129963b1cb3d734"
+      },
+      "preview": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-overwrite-refused.png",
+        "bytes": 1025342,
+        "sha256": "89d9ed139e52ce31d4ec4b81efbe298ec4b5e1529acdc7547428ba094d820898"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ],
+      "inspection": "Visible red banner reads Save/load failed: private list publication failed; old entry retained. The old selected private name remains in the list. SaveMenu detail says 0 Turns despite the verified native T128 header; this display discrepancy remains open. The banner is a client failure overlay, not claimed original-game artwork."
+    }
+  ],
   "limits": [
     "No played rounds. M4-P1 2/20 round trigger and ten rounds NOT RUN.",
     "Private dense file-list adaptation; original native zero-based enumeration remains UNKNOWN.",
@@ -73,7 +302,8 @@
     "1": "PASS: final d3d8d0ec binary baseline; 117 verified linked sources, including m4_input.cpp; source fixes in render.cpp and ui.cpp",
     "2": "PASS: r4-reload-02, equal=true, PID 26244, generations 1 -> 2, both close_success=true, original Continue callback completed",
     "3": "PASS: r4-fresh-01, original cold LoadMenu -> LoadScreen -> Continue, equal=true, fresh PID 34400, generation 1, close_success=true",
-    "4": "PASS: r4-accept-01, quick equal=true, PID 29116 generations 1 -> 2 -> 3 all close_success=true; failed/cancelled overwrite old hash unchanged; private delete absent; owner listings identical"
+    "4": "PASS: r4-accept-01, quick equal=true, PID 29116 generations 1 -> 2 -> 3 all close_success=true; failed/cancelled overwrite old hash unchanged; private delete absent; owner listings identical",
+    "5": "PASS: four required P2 frames and 1917x1060 previews directly inspected; identities and remaining visual discrepancies recorded; extra cold LoadMenu and refused-overwrite frames inspected"
   },
   "accepted_baseline": "r4-baseline-02",
   "step2_first_attempt": "FAIL on superseded 6bf8af9d binary: visible Continue click reached Minimap because shared mouse routing clipped ordinary MainStack bounds. Whole attempt retained; no equality credit.",
@@ -83,8 +313,86 @@
     "quick": "r4-accept-01"
   },
   "equality_scope": "Exact observation, UI state, game HUD values and every present native hash-bound journal (city_damage.jsonl). Raw CurrentTime differences retained. Excluded CL9 call/command ledgers differ: calls.jsonl, and for quick reload commands.jsonl empty before versus absent after. No normalization or independent 25-name absence audit.",
+  "final_verification": {
+    "receipt": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\final-verification.json",
+      "bytes": 2543,
+      "sha256": "5d6eb6fb2df3bb3dfd399cc681b06501c2970cceae24fa7d13effc710b0b0d7b"
+    },
+    "value": {
+      "time_utc": "2026-10-17T02:02:47.206372+00:00",
+      "client": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\client.exe",
+        "bytes": 12158976,
+        "sha256": "d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436"
+      },
+      "source_count": 117,
+      "all_source_hashes_equal": true,
+      "m4_input_included": true,
+      "inventory": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\compiled-inputs.json",
+        "bytes": 33686,
+        "sha256": "8e6da0c11ee7e6b23e7fc5e2b4434889a44a6b9fed128991b685700b3a785bbd"
+      },
+      "bundle": [
+        {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\civ5core64.dll",
+          "bytes": 1852416,
+          "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+        },
+        {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\CvGameCore_Expansion2.dll",
+          "bytes": 17369600,
+          "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+        },
+        {
+          "path": "E:\\civ5-cl10-20261016\\host-out\\cl10\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+        },
+        {
+          "path": "E:\\civ5-bundles\\cl10\\civ5core64.dll",
+          "bytes": 1852416,
+          "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+        },
+        {
+          "path": "E:\\civ5-bundles\\cl10\\CvGameCore_Expansion2.dll",
+          "bytes": 17369600,
+          "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+        },
+        {
+          "path": "E:\\civ5-bundles\\cl10\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+        },
+        {
+          "path": "E:\\civ5-c7d-20261016\\client-out\\core\\civ5core64.dll",
+          "bytes": 1852416,
+          "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+        },
+        {
+          "path": "E:\\civ5-c7d-20261016\\client-out\\core\\CvGameCore_Expansion2.dll",
+          "bytes": 17369600,
+          "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+        },
+        {
+          "path": "E:\\civ5-c7d-20261016\\client-out\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+        }
+      ],
+      "imports": [
+        {
+          "path": "E:\\civ5-c7d-20261016\\saves\\imports\\AutoSave_Post_0128 BC-0800.Civ5Save",
+          "bytes": 1842543,
+          "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+        }
+      ]
+    }
+  },
+  "self_review": "Final combined scope/Ponytail self-review: shared mouse clipping matches collectDraw; full and clipped hit cases covered; runtime acceptance on one unchanged binary; guards and all source hashes rechecked. No independent review claimed.",
   "run": "C7d run 4",
-  "updated_utc": "2026-10-17T02:00:20.807007+00:00",
+  "updated_utc": "2026-10-17T02:04:30.595544+00:00",
   "time_window_utc": {
     "start_utc": "2026-10-17T00:39:14Z",
     "deadline_utc": "2026-10-17T03:09:14Z"
@@ -4092,7 +4400,193 @@
           }
         }
       ],
-      "previews": []
+      "previews": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\c7d-previews.json",
+            "bytes": 6525,
+            "sha256": "7c9dba1354b6bb04921b7c3af773e32ceb082115d476200608279dcc05934880"
+          },
+          "value": [
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-after-save.png",
+                "bytes": 32516988,
+                "sha256": "5bc8b2aa1d764db077bbca6e8b9b153e3cf502f6a75f62e25586378b0df7e223"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-after-save.png",
+                "bytes": 1185617,
+                "sha256": "3d7fc030f57559a96ce3dfcdf8adbc0d5c4c1c683aad0b855f52200aea634d6d"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-game-menu.png",
+                "bytes": 32516988,
+                "sha256": "5bc8b2aa1d764db077bbca6e8b9b153e3cf502f6a75f62e25586378b0df7e223"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-game-menu.png",
+                "bytes": 1185617,
+                "sha256": "3d7fc030f57559a96ce3dfcdf8adbc0d5c4c1c683aad0b855f52200aea634d6d"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-hud.png",
+                "bytes": 32516988,
+                "sha256": "225448b3ef889282ebd3d4aba2394baa959a9e977275105b9562f3003b21781d"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-hud.png",
+                "bytes": 1715794,
+                "sha256": "c1bec15f7806d188e383e96537cddd964725dda9f9c246fddafce4640edb7390"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-invalid-name.png",
+                "bytes": 32516988,
+                "sha256": "0ef5637eb8e6b2e8791506f2801bea4e47bb35e5079260b5ee3e0f93353b5c35"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-invalid-name.png",
+                "bytes": 1001591,
+                "sha256": "62769ed17937037be6e2044a794eb7c2848983e086138e5ba805c35556fc7e79"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-load-auto-filter.png",
+                "bytes": 32516988,
+                "sha256": "d3048f1af4ccc9a05bfe1d53a4e5489ff9fd1ba08fdde4b19367905ab668d475"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-load-auto-filter.png",
+                "bytes": 1056658,
+                "sha256": "e46fb8f7d215873cdf60e786ae0d40045542fe124e67f97b62a927c1edfe1541"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-load-menu.png",
+                "bytes": 32516988,
+                "sha256": "7e60d41a1b44e64697c92ab0f9d067e685f23ed881972fce64196d11fd826189"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-load-menu.png",
+                "bytes": 1109656,
+                "sha256": "81fca3b9f710f2617264760d752c492551851fd3c533e620362244c45c6d2a45"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-overwrite-confirm.png",
+                "bytes": 32516988,
+                "sha256": "f5ff18f2d27e21a44e5eb1de42a99c083e5268872e4421d03fe62469d1f8194d"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-overwrite-confirm.png",
+                "bytes": 585886,
+                "sha256": "06eed713448e0c303daa749f4a95778ead28a4ba5ebc05a667e014e93db2e670"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-overwrite-refused.png",
+                "bytes": 32516988,
+                "sha256": "f51505ea9b7f4af121a16cfbb71bc3ed847d5b807e8e7eb78129963b1cb3d734"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-overwrite-refused.png",
+                "bytes": 1025342,
+                "sha256": "89d9ed139e52ce31d4ec4b81efbe298ec4b5e1529acdc7547428ba094d820898"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-quicksave.png",
+                "bytes": 32516988,
+                "sha256": "225448b3ef889282ebd3d4aba2394baa959a9e977275105b9562f3003b21781d"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-quicksave.png",
+                "bytes": 1715794,
+                "sha256": "c1bec15f7806d188e383e96537cddd964725dda9f9c246fddafce4640edb7390"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-save-menu.png",
+                "bytes": 32516988,
+                "sha256": "35ee513e22ca17ac778f3966b2fa259785bb36b5bbdcc04caa2ef7ed72912146"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-save-menu.png",
+                "bytes": 1063046,
+                "sha256": "9da10b87f4c2ee13a51e6fcef5f0fafa2aa9c18419022aa62b7796599f96fc87"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-frame-save-name.png",
+                "bytes": 32516988,
+                "sha256": "7e7304edca3b55e2b2fb06f88d095dbc277902996a0f3d979815861189c519f6"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-accept-01\\client\\out\\generation-0\\m4-preview-save-name.png",
+                "bytes": 1060591,
+                "sha256": "c3afcfd09232c95a2705192eceb04c0b1fee66d8e7c3a99c555a5b707c794675"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "receipt": {
@@ -4748,7 +5242,49 @@
           }
         }
       ],
-      "previews": []
+      "previews": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\c7d-previews.json",
+            "bytes": 1175,
+            "sha256": "d1ad0f3be8955567d75d88c093b5fd989863c5ea4fdd7332df908376eba5f892"
+          },
+          "value": [
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\m4-frame-load-auto-filter.png",
+                "bytes": 32516988,
+                "sha256": "54e8ae77517a788d2eeabc82557a39f7b6198646292dc5da0d5574e9ad961532"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\m4-preview-load-auto-filter.png",
+                "bytes": 329336,
+                "sha256": "084a10ba0cf54dcd122ab6271cf8ab741a95d9c4ed26f210ccadf65ab8f930c6"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\m4-frame-load-menu.png",
+                "bytes": 32516988,
+                "sha256": "2c5342b9502f9a21e40e81f0a7e1e3ee04dbb3558e9c707da9193a4939cc57c4"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-fresh-01\\client\\out\\frontend\\m4-preview-load-menu.png",
+                "bytes": 379239,
+                "sha256": "ef628822f505b7a31838eb3a8402bbe8c2a54efbb32067cd30ce5a9fcfbd87b6"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "receipt": {
@@ -7307,7 +7843,186 @@
           }
         }
       ],
-      "previews": []
+      "previews": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\c7d-previews.json",
+            "bytes": 1685,
+            "sha256": "9b53637633b50039e69eb9462a3cf55f966d65982052aed77cfb5231d055fc1c"
+          },
+          "value": [
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-frame-after-reload.png",
+                "bytes": 32516988,
+                "sha256": "f78c62eea44c6c966621ae4a4b85346cd67561fa6e2fc0e3352d65531578dbbf"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-preview-after-reload.png",
+                "bytes": 1719276,
+                "sha256": "07fe046b26c7a628ffb0fab77be1b5c83fe2320770e91b2c88308e926244ad4f"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-frame-hud.png",
+                "bytes": 32516988,
+                "sha256": "f78c62eea44c6c966621ae4a4b85346cd67561fa6e2fc0e3352d65531578dbbf"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-preview-hud.png",
+                "bytes": 1719276,
+                "sha256": "07fe046b26c7a628ffb0fab77be1b5c83fe2320770e91b2c88308e926244ad4f"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-frame-load-screen.png",
+                "bytes": 32516988,
+                "sha256": "55d41550a7d462d472557e1d8cd777e3ad82ddb000dabcf816389fb69c5eab8f"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-preview-load-screen.png",
+                "bytes": 180208,
+                "sha256": "7e6baabeb227a341c99101befce2b7929aa660e1e26b31dd1b37c233fb9f69e2"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            }
+          ]
+        },
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\c7d-previews.json",
+            "bytes": 4132,
+            "sha256": "9d78ebbc623cf11775e4d32f044d4058edc9bebe32cae054c03cf76272a5a7c6"
+          },
+          "value": [
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-after-save.png",
+                "bytes": 32516988,
+                "sha256": "298b410c05dd7c566c6aa06de2647a2b72cec2a69cdb4143ff6a353dbe3fdc03"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-after-save.png",
+                "bytes": 1185579,
+                "sha256": "5f0373e1528e6890d4392fd577179023644a2f83021b4cdadb7a57ee8cedbb2d"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-game-menu.png",
+                "bytes": 32516988,
+                "sha256": "298b410c05dd7c566c6aa06de2647a2b72cec2a69cdb4143ff6a353dbe3fdc03"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-game-menu.png",
+                "bytes": 1185579,
+                "sha256": "5f0373e1528e6890d4392fd577179023644a2f83021b4cdadb7a57ee8cedbb2d"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-hud.png",
+                "bytes": 32516988,
+                "sha256": "3fb68f1912cd297d589d00f92575ac47c2ae3658772cad4d4b72e8a7ddfb5363"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-hud.png",
+                "bytes": 1715744,
+                "sha256": "65a700afd7fb1b5a7e87fccf58bbf8a4fbc662fe7097c6ce69ae689e535b674e"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-load-auto-filter.png",
+                "bytes": 32516988,
+                "sha256": "52676dc640df89c12e5395bcac916c1cc4f81b51ac2e11d3635a31cea93decad"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-load-auto-filter.png",
+                "bytes": 1056609,
+                "sha256": "07ae7a0b2aec1a12bb7be6cc02ca98d5ef2516abea091763dc99b5b66b795cf8"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-load-menu.png",
+                "bytes": 32516988,
+                "sha256": "6c4b90523532912ceb9af46c1a5f13f3e87f1b6b8f4808a21b75f09a8181b954"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-load-menu.png",
+                "bytes": 1103129,
+                "sha256": "01770f8043efc234192db5a4bf09a7ea3524a282b5305deed3f631d8c9e1fb05"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-save-menu.png",
+                "bytes": 32516988,
+                "sha256": "acf4281f24c107a8bb6a150afe0d57b100bc4442c01b8de42dadd4513a11a7f9"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-save-menu.png",
+                "bytes": 1058357,
+                "sha256": "7819d9cc0808e81b7d5fa532f6b877f2fdbec0e08b4bb6a70bc5221cdcb21809"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            },
+            {
+              "frame": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-frame-save-name.png",
+                "bytes": 32516988,
+                "sha256": "b0f01579b8e753c859443126ce86704cb03bc3bcb1a24bd24a9550f27b780ca0"
+              },
+              "preview": {
+                "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-preview-save-name.png",
+                "bytes": 1055838,
+                "sha256": "e2c869a8ceac474f4d9f5cfe7e86a6c46a60b2afb28b9e1590bf243695bc2247"
+              },
+              "preview_size": [
+                1917,
+                1060
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "owner_listing_audit": {
@@ -7335,6 +8050,76 @@
         "after_sha256": "bffa88bb5cfa0ea2768cca032b6961a6d407d212b6828fcc7fa6eb98e9433883",
         "equal": true,
         "entries": 67
+      }
+    }
+  },
+  "resources": {
+    "receipt": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\resources.json",
+      "bytes": 1938,
+      "sha256": "f3d329c287cfe426fe9abcaf6f73b9dc05d48ca475dabd2154ba989985935c2c"
+    },
+    "value": {
+      "updated_utc": "2026-10-17T02:01:57.068112+00:00",
+      "start_filter_epoch": 1792197554.0,
+      "gates": {
+        "memory-gates": {
+          "checks": 144,
+          "waits": 0,
+          "requested_wait_seconds": 0,
+          "minimum_recorded_free_commit_mb": 4039.20703125,
+          "by_minimum_mb": {
+            "1024": {
+              "checks": 132,
+              "waits": 0,
+              "below_threshold": 0,
+              "minimum_recorded_free_commit_mb": 4039.20703125
+            },
+            "4096": {
+              "checks": 8,
+              "waits": 0,
+              "below_threshold": 0,
+              "minimum_recorded_free_commit_mb": 7474.41796875
+            },
+            "6144": {
+              "checks": 4,
+              "waits": 0,
+              "below_threshold": 0,
+              "minimum_recorded_free_commit_mb": 8125.796875
+            }
+          }
+        },
+        "disk-gates": {
+          "checks": 916,
+          "waits": 0,
+          "requested_wait_seconds": 0,
+          "minimum_recorded_free_c_gb": 107.36837387085,
+          "minimum_recorded_free_e_gb": 404.920986175537
+        },
+        "native-process-waits": {
+          "checks": 0,
+          "waits": 0,
+          "requested_wait_seconds": 0
+        }
+      },
+      "snapshot": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\r4-resource-gates.json",
+        "bytes": 307678,
+        "sha256": "4145d5a06dae86e1ee23cb059368b0c8722afa92625498585aeb561a4988c991"
+      },
+      "observations": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\observations.jsonl",
+        "bytes": 5600,
+        "sha256": "1a548783362a9e5ebf06ddc14b48aa4124ae2ec1b02b64a9bb004edf1b2613c6"
+      },
+      "minimum_sampled_free_commit_mb": 3001.1875,
+      "stored_bytes": 27637967829,
+      "free_c_gib": 108.00381851196289,
+      "free_e_gib": 404.9197006225586,
+      "mocked_test_excluded": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\gate-selfcheck.json",
+        "bytes": 236,
+        "sha256": "81572126883eec9db04bd6adf0a98cf8d42bf3bdc394aa0a8db399e309e81a27"
       }
     }
   },
@@ -7461,6 +8246,18 @@
       }
     }
   },
+  "process_disposition": {
+    "receipt": {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\process-disposition.json",
+      "bytes": 124,
+      "sha256": "37f4e6fdcca4701e3f658184328662473d9f0024b157723c6e3f8be3c22105ce"
+    },
+    "value": {
+      "own_native_processes": [],
+      "no_own_native_processes": true,
+      "time_utc": "2026-10-17T02:03:35.0296872+00:00"
+    }
+  },
   "compressed_attempts": [
     {
       "receipt": {
@@ -7477,6 +8274,38 @@
         "sha256": "00d07bbf3a863373423a174a2cd103a42eb672c1401f529d8af338ae50677ff5"
       },
       "files": 69
+    }
+  ],
+  "run4_offline_helpers": [
+    {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\audit.py",
+      "bytes": 1522,
+      "sha256": "e32b292381a64dbd5ee7852b7c133afb4dcdc1cb506df3b199c0c1b7575c6ae7"
+    },
+    {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\compare.py",
+      "bytes": 2391,
+      "sha256": "c623b0c1561df6d281a2363744412e60b44a2d55defdde04d4d83997c47ccc41"
+    },
+    {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\finish-step4.py",
+      "bytes": 3473,
+      "sha256": "8bfba522c46932d5a0e04ded02b8893bb8827d28fc0cd23d54010d7a5584ad72"
+    },
+    {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\finish-step5.py",
+      "bytes": 5884,
+      "sha256": "18a3572ad9c51a823074c9e6183602ede5b472c23208d98c9876c1b3f8bac047"
+    },
+    {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\resources.py",
+      "bytes": 2784,
+      "sha256": "5d364faec11dcaa8c4fc39cacd6ec251f308a0d519e01f71f530506f1b711398"
+    },
+    {
+      "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\report.py",
+      "bytes": 5179,
+      "sha256": "853de0b66d63badc6a2af72270c0f33b7cf10f869aa41c90760a0da35121762d"
     }
   ]
 }
