@@ -3,7 +3,7 @@
  "role": "IMPLEMENTER 14a",
  "branch": "codex/C5i",
  "bundle": "cl13",
- "generated_utc": "2026-10-17T21:30:27.694043+00:00",
+ "generated_utc": "2026-10-17T21:37:44.990649+00:00",
  "bundle_sums": {
   "path": "E:\\civ5-bundles\\cl13\\SHA256SUMS",
   "bytes": 1408,
@@ -8452,6 +8452,12 @@
    },
    "refuse_prefix": {
     "fields": {
+     "france_legal": true,
+     "france_ui": true,
+     "france_observation": true,
+     "france_frame": true,
+     "back_callbacks": true,
+     "response_refusals": true,
      "venice_legal": true,
      "venice_ui": true,
      "venice_observation": true,
@@ -8459,23 +8465,58 @@
      "answer_frame": true,
      "commands": true,
      "refuse_request": true,
-     "refuse_callbacks": true
+     "refuse_callbacks": true,
+     "refuse_answer_frame": true,
+     "continuations": true,
+     "final": true
     },
     "equal": true,
-    "scope": "Prefix to the engine-refused Refuse boundary (TradeLogic.lua:517 pending_response)."
+    "scope": "Prefix through the original Refuse (TradeLogic.lua:517) and, where reached, the following continuation."
+   }
+  },
+  "c5i-repeat-08": {
+   "receipt": {
+    "path": "E:\\civ5-c5i-20261017\\out\\c5i-repeat-08.json",
+    "bytes": 1348,
+    "sha256": "cef259a8efa51303a5f3d9dc0ac065e8bfe91bc45f4ba7facb4b984987e32ec0"
+   },
+   "checked": "build-08",
+   "prefix": "see refuse_prefix (no response refusals on this bundle)",
+   "refuse_prefix": {
+    "fields": {
+     "france_legal": true,
+     "france_ui": true,
+     "france_observation": true,
+     "france_frame": true,
+     "back_callbacks": true,
+     "response_refusals": true,
+     "venice_legal": true,
+     "venice_ui": true,
+     "venice_observation": true,
+     "venice_frame": true,
+     "answer_frame": true,
+     "commands": true,
+     "refuse_request": true,
+     "refuse_callbacks": true,
+     "refuse_answer_frame": true,
+     "continuations": true,
+     "final": true
+    },
+    "equal": true,
+    "scope": "Prefix through the original Refuse (TradeLogic.lua:517) and, where reached, the following continuation."
    }
   }
  },
  "gates": {
   "memory": {
-   "records": 257,
+   "records": 258,
    "waits": 0,
    "wait_seconds": 0,
    "minimum": 3975.046875,
    "minimum_c_gb": null
   },
   "disk": {
-   "records": 819,
+   "records": 832,
    "waits": 0,
    "wait_seconds": 0,
    "minimum": 383.416355133057,
@@ -8483,5 +8524,5 @@
   },
   "native_process_waits": 0
  },
- "storage_bytes": 18173808469
+ "storage_bytes": 20282074951
 }

@@ -66,6 +66,12 @@ def refuse_prefix(left, right):
     a, b = read(left), read(right)
     same = lambda f: f(a) == f(b)
     fields = dict(
+        france_legal=same(lambda r: r['checkpoints']['T128-leader-1']['legal']),
+        france_ui=same(lambda r: r['checkpoints']['T128-leader-1']['ui']),
+        france_observation=same(lambda r: r['checkpoints']['T128-leader-1']['observation_sha256']),
+        france_frame=same(lambda r: r['frames']['T128-leader-1']['sha256']),
+        back_callbacks=same(lambda r: [(c['context'], c['completed'], c.get('diagnostic')) for c in r['attempts'][0]['callbacks']]),
+        response_refusals=same(lambda r: [x.get('request') for x in r.get('response_refusals') or []]),
         venice_legal=same(lambda r: r['checkpoints']['T128-leader-2']['legal']),
         venice_ui=same(lambda r: r['checkpoints']['T128-leader-2']['ui']),
         venice_observation=same(lambda r: r['checkpoints']['T128-leader-2']['observation_sha256']),
@@ -73,9 +79,13 @@ def refuse_prefix(left, right):
         answer_frame=same(lambda r: r['frames']['T128-leader-1-answer']['sha256']),
         commands=same(lambda r: [x.get('request') for x in r.get('commands') or []]),
         refuse_request=same(lambda r: r['attempts'][1].get('pending_request')),
-        refuse_callbacks=same(lambda r: [(c['context'], c['completed'], c.get('diagnostic')) for c in r['attempts'][1]['callbacks']]))
+        refuse_callbacks=same(lambda r: [(c['context'], c['completed'], c.get('diagnostic')) for c in r['attempts'][1]['callbacks']]),
+        refuse_answer_frame=same(lambda r: r['frames'].get('T128-leader-2-answer', {}).get('sha256')),
+        continuations=same(lambda r: [(c.get('decision_kind'), c.get('blocking_type'), [x['request'] for x in (c.get('legal') or {}).get('commands', [])])
+                                      for c in r.get('continuations') or []]),
+        final=same(lambda r: (r['status'], r.get('reason'), r['decisions_completed'], r['actions_completed'])))
     return dict(fields=fields, equal=all(fields.values()),
-                scope='Prefix to the engine-refused Refuse boundary (TradeLogic.lua:517 pending_response).')
+                scope='Prefix through the original Refuse (TradeLogic.lua:517) and, where reached, the following continuation.')
 
 
 def main():
@@ -150,7 +160,8 @@ def main():
             evidence['repeat'][path.stem] = dict(old['repeat'][path.stem], run_storage='pruned after recording')
             continue
         evidence['repeat'][path.stem] = dict(receipt=identity(path), checked=step,
-            prefix=prefix(left, right) if right and right.exists() else 'NOT RUN',
+            prefix=(prefix(left, right) if read(left).get('response_refusals') else 'see refuse_prefix (no response refusals on this bundle)')
+                if right and right.exists() else 'NOT RUN',
             refuse_prefix=refuse_prefix(left, right) if right and right.exists() else 'NOT RUN')
     evidence['gates'] = dict(memory=gates('memory-gates.jsonl'), disk=gates('disk-gates.jsonl'))
     waits = OUT / 'native-process-waits.jsonl'
