@@ -12,7 +12,9 @@ from c4h_observe import summarize
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
-STORAGE = Path('E:/civ5-c5g-20261017')
+TASK = 'c5h' if REPO.name == 'civ5-c5h' else 'c5g'
+BRANCH = 'codex/C5' + TASK[-1]
+STORAGE = Path('E:/civ5-' + TASK + '-20261017')
 
 
 def read(path):
@@ -34,8 +36,8 @@ def main():
     parser.add_argument('--existing', action='store_true', help='reuse only this build completed M1/M2/SV gates')
     args = parser.parse_args()
     assert args.step.replace('-', '').isalnum()
-    assert REPO.name == 'civ5-c5g'
-    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == 'codex/C5g'
+    assert REPO.name == 'civ5-' + TASK
+    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
     if args.existing:
         root = (OUT / 'core/runs' / ('checks-' + args.step)).resolve()
         out = root / 'client/out'
@@ -60,7 +62,7 @@ def main():
         CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0', CIV5_STATE_DUMP='1')
     receipt = dict(step=args.step, runtime_root=str(root), executable=executable, build=identity(out / 'build.json'), commands=[], status='RUNNING',
         environment={k:v for k,v in env.items() if k in ('CIV5_R1_JOURNAL_SUMMARY','CIV5_R1_JOURNAL_PERSISTENT','CIV5_R7_PERF','CIV5_STATE_DUMP')})
-    destination = OUT / ('c5g-' + args.step + '.json')
+    destination = OUT / (TASK + '-' + args.step + '.json')
     if args.existing:
         old = read(destination)
         archive = destination.with_name(destination.stem + '-before-resume.json')
@@ -70,10 +72,10 @@ def main():
         receipt['commands'] = old['commands']
 
     def run(name, argv, allowed=(0,)):
-        assert usage() + (1 << 30) < 30 * 1024**3, 'C5g storage reserve exhausted; preserve all attempts'
+        assert usage() + (1 << 30) < 30 * 1024**3, 'storage reserve exhausted; preserve all attempts'
         disk_gate(name)
         started = time.time()
-        log = OUT / ('c5g-' + args.step + '-' + name + '.log')
+        log = OUT / (TASK + '-' + args.step + '-' + name + '.log')
         assert not log.exists(), 'fresh attempt name required: ' + str(log)
         with log.open('w', encoding='utf-8') as stream:
             result = subprocess.run(list(map(str, argv)), cwd=root, env=env, stdout=stream, stderr=subprocess.STDOUT)
@@ -107,13 +109,13 @@ def main():
                     [sys.executable, 'client/tools/contract_vectors.py'] + ([] if suite == 'default' else ['--suite', suite]) +
                     (['--self-test'] if self_test else []))
         observed = summarize(OUT / 'core/runs' / ('checks-' + args.step) / 'client/out' / ('m2-' + args.step))
-        write(directory / 'c5g-observed.json', observed)
+        write(directory / (TASK + '-observed.json'), observed)
         complete = sorted(r['manifest_id'] for r in observed['contexts']['ledger'] if r['complete'])
         prior = read(REPO / 'stand/evidence/c5f-m3.json')['checkpoints'][-1]['m2']['complete']
         receipt['m2'] = dict(complete=complete, count=len(complete), target=125,
             gained=sorted(set(complete)-set(prior)), lost=sorted(set(prior)-set(complete)),
             addins_executed=observed['addins']['executed'], addins_completed=observed['addins']['completed'],
-            ledger=identity(directory / 'c5g-observed.json'))
+            ledger=identity(directory / (TASK + '-observed.json')))
         receipt['frames'] = observed['frames']
         assert len(complete) >= 119 and observed['addins']['executed'] == 21
         name = args.step + '-m3'

@@ -12,6 +12,16 @@ C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
 C5F = Path(__file__).resolve().parents[2].name == 'civ5-c5f' or os.environ.get('CIV5_C5F') == '1'
 C7D = Path(__file__).resolve().parents[2].name == 'civ5-c7d' or os.environ.get('CIV5_C7D') == '1'
 C5G = Path(__file__).resolve().parents[2].name == 'civ5-c5g' or os.environ.get('CIV5_C5G') == '1'
+C5H = Path(__file__).resolve().parents[2].name == 'civ5-c5h' or os.environ.get('CIV5_C5H') == '1'
+if C5H:
+    # C7d phase gates inside the client; the frozen CL12 gamecore still needs 6144 MiB at load start.
+    os.environ['CIV5_C5H'] = os.environ['CIV5_C7D'] = '1'
+    os.environ.pop('CIV5_C5G', None)
+    os.environ.pop('CIV5_C5F', None)
+    C5G = C5F = False
+    C7D = True
+    os.environ['CIV5_CLIENT_RUNS_ROOT'] = 'E:/civ5-c5h-20261017/runs'
+    os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C5G:
     os.environ['CIV5_C5G'] = '1'
     os.environ.pop('CIV5_C7D', None)
@@ -19,7 +29,7 @@ if C5G:
     C7D = C5F = False
     os.environ['CIV5_CLIENT_RUNS_ROOT'] = 'E:/civ5-c5g-20261017/runs'
     os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
-if C7D:
+if C7D and not C5H:
     os.environ['CIV5_C7D'] = '1'
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c7d-20261016/runs')
     os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
@@ -32,7 +42,7 @@ if C4T:
     os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C4R:
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4r-20261016/runs')
-C4P = C5G or C7D or C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
+C4P = C5H or C5G or C7D or C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
 if C4P:
     # Inherited by the native gate, compiler and shader compiler subprocesses.
     os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'
@@ -70,7 +80,7 @@ def disk_gate(command):
             print('NATIVE CORE WAIT 60 s: ' + active.stdout.strip(), flush=True)
             time.sleep(60)
     if command == 'core' and (C7D or C5G):
-        minimum = 6144 if C5G else 4096
+        minimum = 6144 if C5G or C5H else 4096
         while True:
             probe = subprocess.run(['powershell', '-NoProfile', '-Command',
                 '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],

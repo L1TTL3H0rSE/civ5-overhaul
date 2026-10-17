@@ -8,18 +8,19 @@ from PIL import Image
 
 from c4b_profile import OUT, REPO, identity, write
 from sv_gate import disk_gate
+from c5g_check import STORAGE, TASK
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directories', nargs='+', type=Path)
     args = parser.parse_args()
-    target = REPO / 'host/work/astra/20261017-c5g'
-    assert target.resolve().is_relative_to(Path('E:/civ5-c5g-20261017'))
+    target = REPO / 'host/work/astra' / ('20261017-' + TASK)
+    assert target.resolve().is_relative_to(STORAGE)
     target.mkdir(parents=True, exist_ok=True)
     rows = []
     for directory in args.directories:
-        assert directory.resolve().is_relative_to(Path('E:/civ5-c5g-20261017'))
+        assert directory.resolve().is_relative_to(STORAGE)
         render = json.loads((directory / 'm2-render.json').read_text())
         frames = {'T128-HUD': render['frames'][-1]}
         if (directory / 'm3-ui-run.json').exists():
@@ -46,7 +47,7 @@ def main():
                 preview.verify()
             rows.append(dict(checkpoint=directory.name, phase=phase, source=before, preview=identity(destination),
                 physical=[3834,2120], preview_size=[1917,1060]))
-    write(OUT / ('c5g-frames-' + args.directories[-1].name + '.json'), rows)
+    write(OUT / (TASK + '-frames-' + args.directories[-1].name + '.json'), rows)
     print('Verified', len(rows), 'frame/preview identities; visual inspection is separate')
 
 
