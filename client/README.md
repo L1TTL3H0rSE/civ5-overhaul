@@ -1,5 +1,9 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+<!-- C5h -->
+**C5h - PARTIAL, CL12, IMPLEMENTER 14a.** The client's load scheduler continues the Post-turn T128 save with no posted input (CL12 contract); the engine's real `ui.PublishActivePlayerTurnEnd` reaches the original ActionInfoPanel during AI frames, so R1 NEXT TURN becomes PLEASE WAIT / "Processing Turn For ..." and stops on the France dialog, with a UTC phase timeline. Original Back reaches `pending_response`, which the engine refuses on nested LeaderHeadRoot/NotificationPanel response-window reads (CL13): **0/2 answers, 0/5 actions, R129/H130 NOT RUN**; the repeat is equal up to that boundary. Two image-UV fixes (C2-DEFAULTS-05 source extent, C2-TEXTURE-02 renormalization on SetTexture) restore the R2 leader ribbon portraits/badges, the France badge and city production portraits (C4u H03/H05). M1 707/707, exact P2, SV 1068 unchanged, M2 120/125, C7d manual/quick/fresh equal. [Evidence](../stand/evidence/c5h-m3.json), [limits](spec/c5h-open-questions.md).
+<!-- /C5h -->
+
 <!-- C5g -->
 **C5g - PARTIAL, CL11, IMPLEMENTER 14a.** Original France DiscussionDialog shows Napoleon, FRIENDLY and Back over a flat backdrop with the right ribbon; original processing labels now render. Full dispatch still refuses native `Deal.ClearItems` and `GetEspionageSpies`: **0/2 answers, 0/5 actions; R129/H130 and full M3 repeat NOT RUN**. M1 707/707, self-test, exact P2 and all 1068 inherited SV outcomes are retained; M2 is 120/125, and C7d manual/quick/fresh load gates pass after the LoadScreen parent/owner fixes. [Evidence](../stand/evidence/c5g-m3.json), [limits](spec/c5g-open-questions.md).
 <!-- /C5g -->

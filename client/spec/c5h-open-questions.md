@@ -36,3 +36,27 @@ original `Events.ActivePlayerTurnEnd` listeners at once and defers every other r
 (notifications need idle-only cache reads) to the place the queued rows would
 have gone. Turn end may therefore be delivered before earlier-queued notification
 rows. The exact native cross-buffer order remains NOT VERIFIED.
+
+## Q4. Squads addin listener on ActivePlayerTurnEnd
+
+Among the six original `Events.ActivePlayerTurnEnd` listeners reached during the
+AI frame, five complete (MPTurnPanel, ActionInfoPanel, InGame, NotificationPanel,
+CityView). The Squads for VP addin listener fails with
+`CL-C4G-DATABASE: save-data provider unavailable`. This is an existing
+provider gap and is not caused by the routing.
+
+## Q5. Remaining visual differences from A5 (P2 frames vs A5 side-by-sides)
+
+R1/R1′ and R2 now share A5's top panel numbers, leader ribbon portraits with badges
+and scores, minor rows, city production portraits, unit status pips, PLEASE WAIT and
+the processing banner. Still different: no world, minimap texture or 3D Napoleon scene
+(stage 3/4), no InfoAddict companion button on the France screen (G16), the raw
+Netherlands key (Q2), and A5 is scale-1 Full HD while ours is P2. Only a qualitative
+comparison is possible.
+
+## Q6. Remaining M3 script
+
+The TradeLogic (16,4) Refuse, the R129 production notification → CityView Library,
+three UnitPanel fortifies and End Turn → H130 are NOT RUN because they are behind
+Q1. Live Escape/stale/duplicate/wrong-speaker refusals need a working
+response and are NOT RUN. Pure self-tests do not substitute for them.

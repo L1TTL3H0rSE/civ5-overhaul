@@ -1,3 +1,38 @@
+# C5h
+
+**PARTIAL — IMPLEMENTER 14a, 17 October 2026, CL12 bundle** (`civ5core64`
+bec12fd3…, frozen CL11 gamecore f57f1ae7…). The inputs were rebuilt from the
+surviving CL11 client runtime with C7d's private-save, Pak and x2-font recipe;
+C7d/C5g storage had been removed after their merges.
+
+- **Automatic continuation (CL12 contract): YES.** The loader's scheduler calls
+  `end_turn_interactive` right after the transient R1 HUD, with no posted input.
+  During AI frames the one reentrant copied drain delivers the engine's
+  `ui.PublishActivePlayerTurnEnd` to the original `Events.ActivePlayerTurnEnd`
+  listeners: ActionInfoPanel changes NEXT TURN → PLEASE WAIT at the second AI
+  callback, and TurnProcessing shows "Processing Turn For …". Other rows are
+  deferred, in order, to where the engine-queued rows would have gone. The run
+  stops on France (9,12), and all five subscribers complete.
+- **Answers: 0/2.** The original Back (VP DiscussionDialog.lua:783) enters
+  `pending_response` with `diplomacy_choice 9 0`. Inside it, LeaderHeadRoot.lua:485
+  show(false) and NotificationPanel's EUILeaderHeadRoot ribbon refresh hit the
+  engine refusal "core calls cannot reenter an engine operation" after the last
+  ribbon row. The response returns 0 and no command is consumed. The refused
+  native method is not named in our trace; CL12 correlates it to response-time
+  `UI.HasMadeProposal` (CL13). TradeLogic Refuse, R129 actions and H130: NOT RUN.
+  No CL13 bundle appeared during the session.
+- **Repeat:** a second run from the same input is equal up to the boundary
+  (pending legal/UI/observation, France frame, dispatch, refused request and
+  callbacks). R129/H130 equality: NOT RUN.
+- **C4u H03/H05:** normalized image windows had a never-set 0×0 source extent
+  (C2-DEFAULTS-05 says Size), and SetTexture did not renormalize against the newly
+  bound atlas (C2-TEXTURE-02). With both fixed, R2 shows all 14 leader portraits
+  with civ badges and the France badge, and R1′ shows the Rome/Antium/Cumae
+  production portraits, unit status pips and the processing civ icon.
+- **Kept:** M1 707/707 and self-test, P2 8f206612 ×3, SV 915/22/131, the seven
+  schema suites with their self-tests, M2 120/125 (gained context 1), and C7d
+  manual/quick/fresh equal on builds 01 and 03 with the owner listing unchanged.
+
 # CL12
 
 **PARTIAL — ENGINE, 17 October 2026.** State-12 scratch ClearItems and the
