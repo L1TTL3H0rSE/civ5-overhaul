@@ -12,7 +12,11 @@ C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
 C5F = Path(__file__).resolve().parents[2].name == 'civ5-c5f' or os.environ.get('CIV5_C5F') == '1'
 C7D = Path(__file__).resolve().parents[2].name == 'civ5-c7d' or os.environ.get('CIV5_C7D') == '1'
 C5G = Path(__file__).resolve().parents[2].name == 'civ5-c5g' or os.environ.get('CIV5_C5G') == '1'
-C5H = Path(__file__).resolve().parents[2].name == 'civ5-c5h' or os.environ.get('CIV5_C5H') == '1'
+C5I = Path(__file__).resolve().parents[2].name == 'civ5-c5i' or os.environ.get('CIV5_C5I') == '1'
+C5H = C5I or Path(__file__).resolve().parents[2].name == 'civ5-c5h' or os.environ.get('CIV5_C5H') == '1'
+STORAGE_ROOT = 'E:/civ5-c5i-20261017' if C5I else 'E:/civ5-c5h-20261017'
+if C5I:
+    os.environ['CIV5_C5I'] = '1'
 if C5H:
     # C7d phase gates inside the client; the frozen CL12 gamecore still needs 6144 MiB at load start.
     os.environ['CIV5_C5H'] = os.environ['CIV5_C7D'] = '1'
@@ -20,7 +24,7 @@ if C5H:
     os.environ.pop('CIV5_C5F', None)
     C5G = C5F = False
     C7D = True
-    os.environ['CIV5_CLIENT_RUNS_ROOT'] = 'E:/civ5-c5h-20261017/runs'
+    os.environ['CIV5_CLIENT_RUNS_ROOT'] = STORAGE_ROOT + '/runs'
     os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C5G:
     os.environ['CIV5_C5G'] = '1'
@@ -66,6 +70,22 @@ def record(row):
             msvcrt.locking(log.fileno(), msvcrt.LK_UNLCK, 1)
 
 
+COMMIT = ("$m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory; "
+    "$z=(Get-CimInstance Win32_PageFileUsage | ? { $_.Name -like 'Z:*' }).AllocatedBaseSize; "
+    "'{0} {1} {2}' -f (($m.CommitLimit-$m.CommittedBytes)/1MB), [int]$z, $m.AvailableMBytes")
+
+
+def commit_gate(minimum):
+    """Decision 118: free commit, or free commit plus the unexpanded Z: pagefile with >= 4096 MB physical available."""
+    out = subprocess.run(['powershell', '-NoProfile', '-Command', COMMIT], capture_output=True, text=True, check=True).stdout
+    free, z, physical = (float(v.replace(',', '.')) for v in out.split())
+    assert free > 0 and physical > 0, 'invalid memory probe: ' + out
+    expandable = free + max(0.0, 49152 - z) if z else free
+    admitted = free >= minimum or (expandable >= minimum and physical >= 4096)
+    return dict(free_commit_mb=free, expandable_commit_mb=expandable, z_pagefile_allocated_mb=z,
+                available_physical_mb=physical, minimum_mb=minimum, wait_seconds=0 if admitted else 60)
+
+
 def disk_gate(command):
     if command == 'core' and os.environ.get('CIV5_C4T_SINGLE_CORE') == '1':
         while True:
@@ -76,7 +96,7 @@ def disk_gate(command):
             rows = json.loads(active.stdout) if active.stdout.strip() else []
             rows = rows if isinstance(rows, list) else [rows]
             if C5H:  # one native core process of ours; other tasks' processes (CL13) are not ours to serialize
-                rows = [r for r in rows if str(r.get('Path') or '').lower().startswith(r'e:\civ5-c5h-20261017')]
+                rows = [r for r in rows if str(r.get('Path') or '').lower().startswith(STORAGE_ROOT.lower().replace('/', chr(92)))]
             if not rows:
                 break
             with (LOG.parent / 'native-process-waits.jsonl').open('a', encoding='utf-8') as log:
@@ -84,18 +104,14 @@ def disk_gate(command):
             print('NATIVE CORE WAIT 60 s: ' + active.stdout.strip(), flush=True)
             time.sleep(60)
     if command == 'core' and (C7D or C5G):
-        minimum = 6144 if C5G or C5H else 4096
+        minimum = 4096 if C5I or not (C5G or C5H) else 6144
         while True:
-            probe = subprocess.run(['powershell', '-NoProfile', '-Command',
-                '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
-                capture_output=True, text=True, check=True)
-            free = float(probe.stdout.strip().replace(',', '.'))
-            assert free > 0, 'invalid free commit result'
-            wait = 0 if free >= minimum else 60
+            gate = commit_gate(minimum)
+            wait = gate['wait_seconds']
             with (LOG.parent / 'memory-gates.jsonl').open('a', encoding='utf-8') as log:
-                log.write(json.dumps(dict(command='native process start', time=time.time(),
-                    free_commit_mb=free, minimum_mb=minimum, wait_seconds=wait)) + '\n')
-            print(f'MEMORY core start: {free:.0f} MB free commit; ' + ('WAIT 60 s' if wait else 'PASS'), flush=True)
+                log.write(json.dumps(dict(command='native process start', time=time.time(), **gate)) + '\n')
+            print(f"MEMORY core start: {gate['free_commit_mb']:.0f} MB free commit, {gate['expandable_commit_mb']:.0f} with Z: "
+                  f"expansion, {gate['available_physical_mb']:.0f} MB physical; " + ('WAIT 60 s' if wait else 'PASS'), flush=True)
             if not wait:
                 break
             time.sleep(wait)

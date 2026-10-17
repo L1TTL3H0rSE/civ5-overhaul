@@ -41,19 +41,27 @@ void memoryGate(const char *command) {
     // Run-4 policy: process launch is gated at 4096 MiB by the runner.
     const int minimum = !(c5g && std::string(c5g) == "1") && c7d && std::string(c7d) == "1" ? 1024 : 6144;
     for (;;) {
-        FILE *pipe = _popen("powershell -NoProfile -Command \"(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })\"", "r");
+        // Decision 118: the system-expandable Z: pagefile counts when physical memory is available.
+        FILE *pipe = _popen("powershell -NoProfile -Command \"$m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory; "
+            "$z=(Get-CimInstance Win32_PageFileUsage | ? { $_.Name -like 'Z:*' }).AllocatedBaseSize; "
+            "'{0} {1} {2}' -f (($m.CommitLimit-$m.CommittedBytes)/1MB), [int]$z, $m.AvailableMBytes\"", "r");
         require(pipe != NULL, "shader memory gate could not start");
         char buffer[256] = {0}; bool read = fgets(buffer, sizeof(buffer), pipe) != NULL;
         int exit = _pclose(pipe); require(read && exit == 0, "shader memory gate query failed");
         for (size_t i = 0; buffer[i]; ++i) if (buffer[i] == ',') buffer[i] = '.';
-        double free = atof(buffer); require(free > 0, "invalid free commit result");
+        double free = 0, z = 0, physical = 0;
+        require(sscanf(buffer, "%lf %lf %lf", &free, &z, &physical) == 3 && free > 0, "invalid free commit result");
+        const double expandable = free + (z > 0 && z < 49152 ? 49152 - z : 0);
+        const bool admitted = free >= minimum || (expandable >= minimum && physical >= 4096);
         J gate = J::object(); gate["command"] = command; gate["time"] = (double)time(NULL);
-        gate["free_commit_mb"] = free; gate["minimum_mb"] = minimum;
-        gate["wait_seconds"] = free >= minimum || minimum == 1024 ? 0 : 60;
+        gate["free_commit_mb"] = free; gate["expandable_commit_mb"] = expandable; gate["available_physical_mb"] = physical;
+        gate["z_pagefile_allocated_mb"] = z; gate["minimum_mb"] = minimum;
+        gate["wait_seconds"] = admitted || minimum == 1024 ? 0 : 60;
         FILE *log = fopen("client/out/memory-gates.jsonl", "ab"); require(log != NULL, "memory gate log");
         std::string row = gate.dump() + "\n"; fwrite(row.data(), 1, row.size(), log); fclose(log);
-        printf("MEMORY %s: %.0f MB free commit; %s\n", command, free, free >= minimum ? "PASS" : minimum == 1024 ? "CLOSE" : "WAIT 60 s");
-        if (free >= minimum) return;
+        printf("MEMORY %s: %.0f MB free commit, %.0f with Z: expansion, %.0f MB physical; %s\n", command, free, expandable, physical,
+            admitted ? "PASS" : minimum == 1024 ? "CLOSE" : "WAIT 60 s");
+        if (admitted) return;
         require(minimum != 1024, "C7d free commit below 1024 MiB; close normally before restarting at 4096 MiB");
         Sleep(60000);
     }

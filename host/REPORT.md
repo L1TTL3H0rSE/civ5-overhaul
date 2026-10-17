@@ -43,6 +43,52 @@ CvGameCore_Expansion2.dll 5acc5e02..., r1_lua 6811db72... and r1_sqlite
 there is no relink. Memory gate decision 118 is in `host/memory_gate.py`.
 Regressions on the final bundle (one native slot): **20 PASS / 2 FAIL / 138 NOT RUN** (CL13's 66 PASS rows: 7 PASS, 0 FAIL, 59 NOT RUN; CL13's 94 NOT RUN rows: 13 PASS, 2 FAIL, 79 NOT RUN); FAIL: cl8-refusals (a pre-CL12 expectation that `pcall(UI.HasMadeProposal, 0)` refuses; since CL12/CL13 it is a listed callback read for the pending recipient, and CL14 does not touch it) and trade-accept-hostile (the engine's own open check refused at 4044 MB before GameCore loaded, after the Python gate admitted on pagefile room; the gate now also requires raw 4096 for open/load). All seven cl8-* and 13 trade-* rows ran. 15 cl9-choice rows stopped at the harness's bundle-path assertion (CIV5_CL14_BUNDLE unset) before any native step: NOT RUN, raw FAIL receipts kept.
 
+---
+
+# C5i
+
+**PARTIAL — IMPLEMENTER 14a, 17–18 October 2026, CL13 then CL14** (`civ5core64` e80edbea…,
+gamecore 5acc5e02…, r1_lua 6811db72…, civ5host64 2ccc4575…). Inputs were rebuilt with C5h's
+recipe (`CIV5_C5H_BUNDLE=cl13 c5h_prepare.py`) into `E:\civ5-c5i-20261017`; CL14 had not appeared
+at `E:\civ5-bundles\cl14` until 23:57; builds 07/08 then ran on CL14 (civ5core64 7bc2ce11…,
+civ5host64 09310030…, gamecore/r1_lua unchanged; SHA256SUMS verified; CL13 core set aside).
+
+- **CL14 (builds 07/08): 2/2 answers.** The original Refuse now commits `diplomacy_choice 16 0`
+  with all original callbacks complete. The continuation returns at T129 `human_active` but still
+  pending a mandatory production choice (`blocking_type 2`, `notification_activate 321..`); the
+  driver's R129 stage refreshes UI outside the response and is refused ("core calls cannot reenter
+  an engine operation"). 0/5 actions, H130 NOT RUN. Venice's "Anything else?" panel stays up.
+  A CL14 repeat is equal through the answered Refuse and the T129 continuation; C7d accept/fresh
+  and manual/quick/fresh equality also pass on build 08.
+
+- **M3 boundary (unchanged, engine):** on all six builds the original Back commits
+  `diplomacy_choice 9 0`; the continuation stops on the Venice (16,4) offer; the original
+  TradeLogic Refuse (TradeLogic.lua:517) enters `pending_response` with `diplomacy_choice 16 0`;
+  DiploTrade.lua:34 and Tutorial complete, then LeaderHeadRoot.lua:485 → NotificationPanel.lua:1526
+  is refused ("a staged ClearItems refuses reads of the uncleared scratch deal"). No command is
+  submitted. **1/2 answers, 0/5 actions, R129/H130 NOT RUN.**
+- **Repeat:** builds 03, 05 and 06 repeated from the same input are equal through the Refuse boundary
+  (build 04 was observed equal before its run storage was pruned; its row is NOT RUN in evidence)
+  (Back and Venice checkpoints, legal/UI/observation, France/answer/Venice frames, requests,
+  callbacks).
+- **C4u H07:** LuaEvents were dispatched grouped by context address, so NotificationPanel read the
+  shared gather table before the addins appended. Registration order plus the localized XML
+  `ToolTip` gives A5's 11 cells in A5 order at x 1422..1917 (P2 logical).
+- **C4u H06:** a Label extent change reflows its parent Stack; the city-ribbon rows go from −10
+  (overlap) to a +5 gap, centers 20 apart.
+- **C5h Q4:** `Modding.OpenSaveData` binds a working copy of the core's `Civ5SavedGameDatabase.db`;
+  mod SQL is admitted only there. InfoAddict Hooks and the Squads turn-end listener complete; the
+  "Check InfoAddict" button now appears on the France screen as in A5. Squads' QuickSave hook
+  leaves the GameMenu open, and the C7d driver continues from it.
+- **H04:** T128 notification cache is empty, NotificationPanel's rebroadcast returns, and no
+  Add/Remove rows arrive. **H08:** not changed; clock recorded NOT SYNCHRONIZED.
+- **C7d gates (build 06):** accept (3 generations), fresh-process LoadMenu/LoadScreen, manual,
+  quick and fresh equality true (observation/UI/HUD and hash-bound journals; CurrentTime differs as in
+  C7d), owner listing unchanged. Builds 03–05 failed accept on the store-write/QuickSave issues above.
+- **Kept:** M1 707/707 + self-test, P2 8f206612, SV 915/22/131, the seven suites with
+  self-tests, M2 120/125 (gained 1, none lost on the final build). Memory gates now apply
+  decision 118 (Z: expansion).
+
 # CL13
 
 **PARTIAL — ENGINE, 17 October 2026.** The original answer transactions of
@@ -133,6 +179,9 @@ C7d/C5g storage had been removed after their merges.
   the uncleared scratch deal". **1/2 decisions, 0/5 actions; R129/H130 NOT RUN** —
   next engine task.
 
+- **C7d gates (build 06):** accept (3 generations), fresh-process LoadMenu/LoadScreen, manual,
+  quick and fresh equality true (observation/UI/HUD and hash-bound journals; CurrentTime differs as in
+  C7d), owner listing unchanged. Builds 03–05 failed accept on the store-write/QuickSave issues above.
 - **Kept:** M1 707/707 and self-test, P2 8f206612 ×3, SV 915/22/131, the seven
   schema suites with their self-tests, M2 120/125 (gained context 1), and C7d
   manual/quick/fresh equal on builds 01 and 03 with the owner listing unchanged.

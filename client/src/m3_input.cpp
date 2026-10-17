@@ -214,6 +214,11 @@ class M3Input {
             while (lua.providerState["m3_pending"].boolean()) {
                 int index = (int)report["decisions_completed"].num();
                 J legal = readCore(lua, "civ5core_legal_commands");
+                // C5i/CL14: after both answers the continuation returns at T129 human_active with the
+                // mandatory production choice pending; that is R129, handled by the original notification.
+                if (index == 2 && legal["turn"].num() == 129 && legal["phase"].str() == "human_active") {
+                    report["r129_pending_decision"] = lua.providerState["m3_pending"]; break;
+                }
                 const int speakers[] = {9,16}, states[] = {12,4};
                 require(index < 2 && legal["turn"].num() == 128 && legal["diplomacy"]["from"].num() == speakers[index] &&
                         legal["diplomacy"]["state"].num() == states[index], "C5d unexpected decision: "+legal["diplomacy"].dump());

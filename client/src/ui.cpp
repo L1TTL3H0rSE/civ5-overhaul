@@ -558,6 +558,15 @@ void UI::apply(Node *n, const Xml &source) {
             n->assigned = true;
         }
     }
+    if (x.has("ToolTip")) {
+        // C5i H07: a declared ToolTip is the control's localized tooltip string (GetToolTipString/SortChildren).
+        // A key needing format arguments (set later by Lua) keeps its literal key; the reason stays on the node.
+        std::string key = x.get("ToolTip"), value;
+        try { value = locale.lookup(key, J::array()); } catch (const std::exception &e) { locale.diagnostic = e.what(); }
+        n->toolTipString = locale.diagnostic.empty() ? value : key;
+        if (!locale.diagnostic.empty()) n->xml.attr["C5iToolTipLocalization"] = "UNRESOLVED: " + locale.diagnostic;
+        n->toolTipEligible = !n->toolTipString.empty();
+    }
 }
 void UI::append(Node *n, const std::vector<Xml> &children, bool hoverOnly) {
     for (size_t i = 0; i < children.size(); ++i) {
@@ -778,10 +787,16 @@ void UI::layout(Node *n) {
 void UI::setText(Node *n, const std::string &text, bool localized) {
     n->text = localized ? localize(text, J::array(), n) : text;
     n->assigned = true;
+    const Vec before = n->size;
     calculate(n);
     // C7-MTAIL-01: standalone TextButton setters own the measured text bounds.
     if (n->type == "TextButton") n->size = n->run.size;
-    layout(n);
+    // C5i H06: a text extent change reflows its parent Stack (city-ribbon rows are never CalculateSize'd by the
+    // source, yet keep their 20-unit row separation). Inferred from source + A5; native trigger NOT VERIFIED.
+    if (n->parent && n->parent->type == "Stack" && (before.x != n->size.x || before.y != n->size.y)) {
+        calculate(n->parent);
+        layout(n->parent);
+    } else layout(n);
 }
 std::string UI::localize(const std::string &text, const J &args, Node *n) {
     std::string value = locale.lookup(text, args);

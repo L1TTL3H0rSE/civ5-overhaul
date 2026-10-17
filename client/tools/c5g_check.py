@@ -12,7 +12,7 @@ from c4h_observe import summarize
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
-TASK = 'c5h' if REPO.name == 'civ5-c5h' else 'c5g'
+TASK = REPO.name[5:] if REPO.name in ('civ5-c5h', 'civ5-c5i') else 'c5g'
 BRANCH = 'codex/C5' + TASK[-1]
 STORAGE = Path('E:/civ5-' + TASK + '-20261017')
 
