@@ -105,6 +105,7 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     if (coreFailure.empty()) coreFailure = m3ReplyFailure(reply, raw == NULL, result, type == "end_turn");
     if (coreFailure.empty()) {
         providerState["m3_pending"] = reply["status"].str() == "pending_decision";
+        providerState["m3_decision_kind"] = reply["decision_kind"];
         record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
         record["after_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
         if (providerState["command_input"].type != J::Null && !providerState["m3_pending"].boolean())
@@ -114,6 +115,9 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     effects["cl5_commands"].add(record);
     writeText("client/out/m3-commands.json", effects["cl5_commands"].dump() + "\n");
     require(coreFailure.empty(), coreFailure);
+    // C5j: End Turn may return the next turn's mandatory choice (H130); that is the boundary, not a failure.
+    if (type == "end_turn" && providerState["m3_pending"].boolean() && reply["decision_kind"].str() == "mandatory_choice" &&
+        providerState["c5j_end_turn_boundary"].boolean()) return reply;
     require(!providerState["m3_pending"].boolean(), "C5B-PENDING: native decision retained without an answer; original popup/read bridge required; ordinary Lua is idle-only on CL6");
     require(reply["status"].str() == "ok", "CL5 command refused: " + reply.dump());
     refreshCoreUI(); return reply;
@@ -331,6 +335,9 @@ void LuaHost::initializeCoreFramework() {
         closure(state, NULL, name); lua_setfield(state, -2, gameMethods[i]);
     }
     closure(state, NULL, "Game.CycleUnits"); lua_setfield(state, -2, "CycleUnits");
+    // C5j: CL9 wraps these natives for civ5core_lua_choice_response; keep them for answers inside it.
+    lua_pushliteral(state, "CityPushOrder"); lua_rawget(state, -2); require(lua_iscfunction(state, -1), "CL9 Game.CityPushOrder missing");
+    services["C5j.native.Game.CityPushOrder"] = luaL_ref(state, LUA_REGISTRYINDEX);
     closure(state, NULL, "Game.CityPushOrder"); lua_setfield(state, -2, "CityPushOrder");
     lua_pop(state, 1);
     lua_getglobal(state, "LuaTypes"); lua_getfield(state, -1, "Player");
@@ -339,6 +346,10 @@ void LuaHost::initializeCoreFramework() {
     lua_pop(state, 2);
     lua_getglobal(state, "UI");
     const char *clientSetters[] = {"SetInterfaceMode", "SetInterfaceModeValue", "SetCityScreenUp", "ActivateNotification", "RemoveNotification"};
+    for (int i = 3; i < 5; ++i) {
+        lua_pushstring(state, clientSetters[i]); lua_rawget(state, -2); require(lua_iscfunction(state, -1), "CL9 notification native missing");
+        services[std::string("C5j.native.UI.") + clientSetters[i]] = luaL_ref(state, LUA_REGISTRYINDEX);
+    }
     for (int i = 0; i < sizeof(clientSetters)/sizeof(*clientSetters); ++i) { closure(state, NULL, std::string("UI.") + clientSetters[i]); lua_setfield(state, -2, clientSetters[i]); }
     lua_pop(state, 1);
     lua_newtable(state); lua_setglobal(state, "Threads");
@@ -419,7 +430,12 @@ void LuaHost::syncCoreInput() {
 }
 void LuaHost::pumpCoreCallbacks(bool update) {
     if (!coreHandle) return;
-    syncCoreInput();
+    // C5j: a returned mandatory choice keeps the engine operation open; raw input and
+    // notification updates are idle operations there, the copied callback drain is not.
+    bool choice = providerState["m3_pending"].boolean() && providerState["m3_decision_kind"].str() == "mandatory_choice";
+    if (choice) update = false; else syncCoreInput();
+    std::string stage = "update";
+    try {
     if (update && !effects.has("cl4_initial_rebroadcast")) {
         accepted(bridge<decltype(&civ5core_ui_rebroadcast_notifications)>("civ5core_ui_rebroadcast_notifications")(coreHandle));
         effects["cl4_initial_rebroadcast"] = "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED";
@@ -432,7 +448,7 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         J batch;
         if (effects["cl4_deferred_callbacks"].type == J::Array && !effects["cl4_deferred_callbacks"].a.empty()) {
             batch = effects["cl4_deferred_callbacks"]; effects["cl4_deferred_callbacks"] = J::array(); // AI-frame rows first, in order
-        } else batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle));
+        } else { stage = "civ5core_ui_drain_callbacks"; batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle)); }
         require(batch.type == J::Array, "CL4 callback array required");
         if (batch.a.empty()) break;
         for (size_t i = 0; i < batch.a.size(); ++i) {
@@ -444,15 +460,19 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             if (name == "ui.AddNotification" || name == "ui.RemoveNotification") {
                 J args = notificationArgs(row);
                 bool add = name == "ui.AddNotification";
-                J current = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
+                // C5j: the cache read is refused inside a returned mandatory choice; the legal envelope names the player.
+                stage = choice ? "civ5core_legal_commands (player)" : "civ5core_ui_notifications (occurrence)";
+                J current = choice ? copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle)) :
+                    copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
                 if (args.a.back().num() != current["player"].num()) row["disposition"] = "filtered: another player's notification";
                 else {
                     // Copy each occurrence: a later Add/Remove can already have changed the native cache.
                     row["lua_event"] = add ? "Events.NotificationAdded" : "Events.NotificationRemoved";
                     row["lua_args"] = args; row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
-                    if (add) {
+                    if (add && choice) row["current_cache_push_count"] = "NOT RUN: cache push refused in a mandatory choice; copied occurrence payload delivered";
+                    if (add && !choice) {
                         int top = lua_gettop(state);
-                        int count = bridge<decltype(&civ5core_lua_push_notification)>("civ5core_lua_push_notification")(
+                        stage = "civ5core_lua_push_notification"; int count = bridge<decltype(&civ5core_lua_push_notification)>("civ5core_lua_push_notification")(
                             coreHandle, state, (int)args[0].num());
                         require(count == 0 || (count == 7 && lua_gettop(state) == top + 7), "CL4 seven-scalar push contract");
                         J pushed = J::array();
@@ -483,7 +503,11 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             effects["cl4_callbacks"].add(row);
         }
     }
-    effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
+    stage = "civ5core_ui_notifications (cache)"; if (!choice) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
     writeText("client/out/m2-bridges.json", effects.dump() + "\n");
+    } catch (const std::exception &e) {
+        if (!choice) throw;
+        throw std::runtime_error(std::string("C5j pending pump ") + stage + ": " + e.what());
+    }
 }
 }
