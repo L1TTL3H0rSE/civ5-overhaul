@@ -103,7 +103,7 @@ Statement::Statement(Database &db, const std::string &sql) : database(db), state
     try {
         require(rc == 0 && statement, "profile/schema error preparing SQL: " + sql);
         require(!tail || std::string(tail).find_first_not_of(" \t\r\n") == std::string::npos, "M1 SQL multiple statements forbidden");
-        require(((int(__cdecl *)(void *))GetProcAddress(db.library, "sqlite3_stmt_readonly"))(statement) != 0,
+        require(db.modWrites || ((int(__cdecl *)(void *))GetProcAddress(db.library, "sqlite3_stmt_readonly"))(statement) != 0,
                 "M1 SQL writes forbidden");
         int count = ((int(__cdecl *)(void *))GetProcAddress(db.library, "sqlite3_column_count"))(statement);
         for (int i = 0; i < count; ++i) {
