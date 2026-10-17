@@ -300,6 +300,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
             require(hash(readFile(copy)) == row["source_sha256"].str(), "save-data working copy mismatch");
             lua.providerState["save_data_provider"]["available"] = true;
             lua.providerState["save_data_provider"]["path"] = copy;
+            lua.providerState["save_data_provider"]["mod_writes"] = true;
             row["path"] = copy;
         } else row["status"] = "absent: provider stays unavailable";
         lua.effects["c5i_save_data"] = row;

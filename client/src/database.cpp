@@ -14,7 +14,7 @@ void requireOutputPath(const std::string &path) {
                     "writable database cannot traverse a reparse point");
         }
 }
-Database::Database(const std::string &path, bool write, bool create, const J &engine) : library(NULL), db(NULL) {
+Database::Database(const std::string &path, bool write, bool create, const J &engine) : library(NULL), db(NULL), modWrites(false) {
     if (write || create) requireOutputPath(path);
     wchar_t system[MAX_PATH];
     GetSystemDirectoryW(system, MAX_PATH);
@@ -95,7 +95,7 @@ J Database::query(const std::string &sql, const J &args) {
 Statement::Statement(Database &db, const std::string &sql) : database(db), statement(NULL), columns(J::object()) {
     size_t start = sql.find_first_not_of(" \t\r\n");
     std::string prefix = start == std::string::npos ? "" : lower(sql.substr(start));
-    require(prefix.find("select ") == 0 || prefix.find("select\n") == 0 || prefix.find("with ") == 0 ||
+    require(db.modWrites || prefix.find("select ") == 0 || prefix.find("select\n") == 0 || prefix.find("with ") == 0 ||
             prefix.find("pragma table_info(") == 0, "M1 read-only SQL: SELECT/WITH/table_info only");
     typedef int(__cdecl *Prepare)(void *, const char *, int, void **, const char **);
     const char *tail = NULL;

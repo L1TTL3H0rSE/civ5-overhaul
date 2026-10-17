@@ -67,6 +67,7 @@ int LuaHost::nativeApplicationCall(lua_State *L, Node *node, const std::string &
         if (!save["available"].boolean()) return 0;
         std::string path = save["path"].str(); requireOutputPath(path); Database *db = new Database(path, true);
         try { db->query("SELECT Name,Value FROM SimpleValues LIMIT 0"); } catch (...) { delete db; throw; }
+        db->modWrites = save["mod_writes"].boolean();
         pushStore(L, node, db); return 1;
     }
     if (name.substr(0, 12) == "NativeStore.") {

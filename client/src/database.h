@@ -10,6 +10,7 @@ class Database {
     Database &operator=(const Database &);
   public:
     explicit Database(const std::string &path, bool write = false, bool create = false, const J &engine = J());
+    bool modWrites; // C5i: the OpenSaveData working copy admits the mods' own SQL (writes stay in the copy)
     ~Database();
     J query(const std::string &sql, const J &args = J::array());
 };
