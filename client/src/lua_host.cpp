@@ -761,11 +761,12 @@ void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first,
     trace["sequence"] = sequence++; trace["args"] = J::array();
     for (int i = first; i <= lua_gettop(L); ++i) trace["args"].add(get(L, i));
     effects["events"].add(trace);
-    std::map<Node *, std::vector<Subscription>> lists;
+    // C5i H07: registration order across contexts (a shared gather table is read by the last-registered listener);
+    // grouping by Node* address ran NotificationPanel before the addins appended their entries.
+    std::vector<Subscription> entries;
     const std::vector<Subscription> &all = subscribers[name];
-    for (size_t i = 0; i < all.size(); ++i) if (!local || all[i].node == local) lists[all[i].node].push_back(all[i]);
-    for (std::map<Node *, std::vector<Subscription>>::const_iterator list = lists.begin(); list != lists.end(); ++list) {
-        const std::vector<Subscription> &entries = list->second;
+    for (size_t i = 0; i < all.size(); ++i) if (!local || all[i].node == local) entries.push_back(all[i]);
+    {
         for (size_t i = 0; i < entries.size(); ++i) {
             Node *node = entries[i].node; lua_State *target = callbackThread ? callbackThread : contexts[node].thread;
             int base = lua_gettop(target);
