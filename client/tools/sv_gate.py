@@ -11,6 +11,14 @@ C4R = Path(__file__).resolve().parents[2].name == 'civ5-c4r'
 C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
 C5F = Path(__file__).resolve().parents[2].name == 'civ5-c5f' or os.environ.get('CIV5_C5F') == '1'
 C7D = Path(__file__).resolve().parents[2].name == 'civ5-c7d' or os.environ.get('CIV5_C7D') == '1'
+C5G = Path(__file__).resolve().parents[2].name == 'civ5-c5g' or os.environ.get('CIV5_C5G') == '1'
+if C5G:
+    os.environ['CIV5_C5G'] = '1'
+    os.environ.pop('CIV5_C7D', None)
+    os.environ.pop('CIV5_C5F', None)
+    C7D = C5F = False
+    os.environ['CIV5_CLIENT_RUNS_ROOT'] = 'E:/civ5-c5g-20261017/runs'
+    os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C7D:
     os.environ['CIV5_C7D'] = '1'
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c7d-20261016/runs')
@@ -24,7 +32,7 @@ if C4T:
     os.environ['CIV5_C4T_SINGLE_CORE'] = '1'
 if C4R:
     os.environ.setdefault('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4r-20261016/runs')
-C4P = C7D or C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
+C4P = C5G or C7D or C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
 if C4P:
     # Inherited by the native gate, compiler and shader compiler subprocesses.
     os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'
@@ -61,17 +69,18 @@ def disk_gate(command):
                 log.write(json.dumps(dict(time=time.time(), wait_seconds=60, active=active.stdout.strip())) + '\n')
             print('NATIVE CORE WAIT 60 s: ' + active.stdout.strip(), flush=True)
             time.sleep(60)
-    if command == 'core' and C7D:
+    if command == 'core' and (C7D or C5G):
+        minimum = 6144 if C5G else 4096
         while True:
             probe = subprocess.run(['powershell', '-NoProfile', '-Command',
                 '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
                 capture_output=True, text=True, check=True)
             free = float(probe.stdout.strip().replace(',', '.'))
             assert free > 0, 'invalid free commit result'
-            wait = 0 if free >= 4096 else 60
+            wait = 0 if free >= minimum else 60
             with (LOG.parent / 'memory-gates.jsonl').open('a', encoding='utf-8') as log:
-                log.write(json.dumps(dict(command='C7d native process start', time=time.time(),
-                    free_commit_mb=free, minimum_mb=4096, wait_seconds=wait)) + '\n')
+                log.write(json.dumps(dict(command='native process start', time=time.time(),
+                    free_commit_mb=free, minimum_mb=minimum, wait_seconds=wait)) + '\n')
             print(f'MEMORY core start: {free:.0f} MB free commit; ' + ('WAIT 60 s' if wait else 'PASS'), flush=True)
             if not wait:
                 break

@@ -1,0 +1,598 @@
+{
+  "schema": "C5g-M3-1",
+  "status": "PARTIAL",
+  "branch": "codex/C5g",
+  "launch_head": "c925a97be8f42c5342310c96facf3bf1afd280e8",
+  "slice": "1 CL11 baseline",
+  "milestone": {
+    "decisions": 0,
+    "actions": 0,
+    "H130": "NOT RUN",
+    "repeatability": "NOT RUN",
+    "standalone_parity": "NOT RUN: E:/civ5-bundles/cl11/civ5host64.exe absent"
+  },
+  "preparation": {
+    "path": "E:\\civ5-c5g-20261017\\out\\c5g-preparation.json",
+    "bytes": 15389,
+    "sha256": "a7a04a1ee1b91260a2edf2caf1ae38c566f3b7789bf57753de4f6a5df52f5636"
+  },
+  "checkpoints": [
+    {
+      "step": "baseline-01",
+      "runtime_root": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01",
+      "executable": {
+        "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\client.exe",
+        "bytes": 12158976,
+        "sha256": "31d64e7afcce4ac3c6de355fcea59fb937c0353fddc1a5fe1713e0733d4bb887"
+      },
+      "build": {
+        "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\build.json",
+        "bytes": 265282,
+        "sha256": "3a54b3ce20cdf9898f53ff4458e9d1f609f8dcac3155c4aa0b777f27bb18df12"
+      },
+      "commands": [
+        {
+          "name": "m2",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "baseline-01",
+            "--no-build"
+          ],
+          "exit": 0,
+          "seconds": 355.37945318222046,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-m2.log",
+            "bytes": 975,
+            "sha256": "a6af6033cee51b7ab3d8fdc7431f44424e5034ef6ca682938972740a61cd44c4"
+          }
+        },
+        {
+          "name": "sv",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/run_sv_vectors.py"
+          ],
+          "exit": 1,
+          "seconds": 4.1394360065460205,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-sv.log",
+            "bytes": 873,
+            "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+          }
+        },
+        {
+          "name": "schema-default",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py"
+          ],
+          "exit": 0,
+          "seconds": 0.5649559497833252,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-default.log",
+            "bytes": 1653,
+            "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+          }
+        },
+        {
+          "name": "schema-default-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.0842597484588623,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-default-self.log",
+            "bytes": 85,
+            "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+          }
+        },
+        {
+          "name": "schema-c5e",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e"
+          ],
+          "exit": 0,
+          "seconds": 0.11537742614746094,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c5e.log",
+            "bytes": 209,
+            "sha256": "9e93b70dfe156b5d1f8dbff06f18cb3d09467a2660482b5f65448791b69c4454"
+          }
+        },
+        {
+          "name": "schema-c5e-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c5e",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07731175422668457,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c5e-self.log",
+            "bytes": 84,
+            "sha256": "6edc842dd5e7bf9d08e0782924cd359cc2f10ee20add52a2ea7aa6b07730e09e"
+          }
+        },
+        {
+          "name": "schema-c4o",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o"
+          ],
+          "exit": 0,
+          "seconds": 0.14357924461364746,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c4o.log",
+            "bytes": 256,
+            "sha256": "325df1b0aa26d0f6cfd112111d36b0d20d751603ee9c785c68bfa59ee41fd38b"
+          }
+        },
+        {
+          "name": "schema-c4o-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4o",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.08220529556274414,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c4o-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "schema-c7c",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c7c"
+          ],
+          "exit": 0,
+          "seconds": 0.14867234230041504,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c7c.log",
+            "bytes": 270,
+            "sha256": "ebfeec8902537004a7e4325a666913c7aa0e37e57ec5ed62e61e4b90c23306b7"
+          }
+        },
+        {
+          "name": "schema-c7c-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c7c",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07278847694396973,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c7c-self.log",
+            "bytes": 84,
+            "sha256": "49f4a5d73a88dcb4c70d3903d43ac3fa87a6d2c415a6882fe9c3bff7d1fa2470"
+          }
+        },
+        {
+          "name": "schema-c4q",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4q"
+          ],
+          "exit": 0,
+          "seconds": 0.14514780044555664,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c4q.log",
+            "bytes": 241,
+            "sha256": "b0533de860aee5ff27a87af3cee19c9f25d368a9555b05100e9a4a63b695a261"
+          }
+        },
+        {
+          "name": "schema-c4q-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4q",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07914328575134277,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c4q-self.log",
+            "bytes": 84,
+            "sha256": "348ac44b5f25d6fc2cabe199133096b5faac366726bd4f75ba534366c2a5292e"
+          }
+        },
+        {
+          "name": "schema-c4s",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4s"
+          ],
+          "exit": 0,
+          "seconds": 0.10535597801208496,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c4s.log",
+            "bytes": 152,
+            "sha256": "a6989b360fd377038b005a5329df5cd8fd3aec7996fd921c4acee6b2a8040c97"
+          }
+        },
+        {
+          "name": "schema-c4s-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "c4s",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07293510437011719,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-c4s-self.log",
+            "bytes": 84,
+            "sha256": "418d0df0525e2f4287a6aede28f4ce96d594e13e82aef63e64bb24cff081f47e"
+          }
+        },
+        {
+          "name": "schema-m4",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "m4"
+          ],
+          "exit": 0,
+          "seconds": 0.15192627906799316,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-m4.log",
+            "bytes": 275,
+            "sha256": "3fb31ec3617251711353611fa7a38097a20ec2aaf1e6d006a36699a5fa12532b"
+          }
+        },
+        {
+          "name": "schema-m4-self",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/contract_vectors.py",
+            "--suite",
+            "m4",
+            "--self-test"
+          ],
+          "exit": 0,
+          "seconds": 0.07046723365783691,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-schema-m4-self.log",
+            "bytes": 84,
+            "sha256": "12410c414217357678396df4103d7ea7be5855bf2e89e222586f95ecf2c277ad"
+          }
+        },
+        {
+          "name": "m3",
+          "argv": [
+            "C:\\Python313\\python.exe",
+            "client/tools/c4b_check.py",
+            "baseline-01-m3",
+            "--no-build",
+            "--reuse-m1",
+            "baseline-01",
+            "--resume",
+            "--m3"
+          ],
+          "exit": 0,
+          "seconds": 263.6796438694,
+          "log": {
+            "path": "E:\\civ5-c5g-20261017\\out\\c5g-baseline-01-m3.log",
+            "bytes": 942,
+            "sha256": "4936df7dbaae6d328c8720257a393d023fcf9c9b99a553bb229d9039276841c2"
+          }
+        }
+      ],
+      "status": "PARTIAL",
+      "environment": {
+        "CIV5_R1_JOURNAL_SUMMARY": "2",
+        "CIV5_R1_JOURNAL_PERSISTENT": "1",
+        "CIV5_R7_PERF": "0",
+        "CIV5_STATE_DUMP": "1"
+      },
+      "m1": {
+        "vectors": {
+          "total": 707,
+          "actual_outcomes": 707,
+          "PASS": 707,
+          "FAIL": 0
+        },
+        "self_test_exit": 0,
+        "frames": [
+          {
+            "file": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\c3g\\c4b-baseline-01\\menu.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1158873789837,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\c3g\\c4b-baseline-01\\menu-2.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1158890502904,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          },
+          {
+            "file": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\c3g\\c4b-baseline-01\\menu-3.png",
+            "qpc_frequency": 10000000,
+            "qpc_ticks": 1158905178467,
+            "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+          }
+        ],
+        "matches_c3f": true
+      },
+      "sv": {
+        "PASS": 915,
+        "FAIL": 22,
+        "NOT RUN": 131
+      },
+      "m2": {
+        "complete": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          105,
+          106,
+          107,
+          108,
+          109,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124
+        ],
+        "count": 119,
+        "target": 125,
+        "gained": [
+          1
+        ],
+        "lost": [
+          104
+        ],
+        "addins_executed": 21,
+        "addins_completed": 19,
+        "ledger": {
+          "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\m2-baseline-01\\c5g-observed.json",
+          "bytes": 1111084,
+          "sha256": "70af0bf224b06de456a1239f630f2c043c342ed660d6e2dc76eff32ca5cb0097"
+        }
+      },
+      "frames": [
+        {
+          "controls_path": "client/out/m2-controls-frame-1.json",
+          "controls_sha256": "89192da88a55d1894ac117a8cd87cbaf0d34ee6eba4892fe2a230bccb8fbffeb",
+          "path": "client/out/m2-frame-1.png",
+          "qpc_seconds": 116039.8012773,
+          "sha256": "8d22cf8eb3bec4a2687c01f23c382c0195eb62c7b54c195bf7cf077f361e697b"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-2.json",
+          "controls_sha256": "89192da88a55d1894ac117a8cd87cbaf0d34ee6eba4892fe2a230bccb8fbffeb",
+          "path": "client/out/m2-frame-2.png",
+          "qpc_seconds": 116051.105133,
+          "sha256": "8d22cf8eb3bec4a2687c01f23c382c0195eb62c7b54c195bf7cf077f361e697b"
+        },
+        {
+          "controls_path": "client/out/m2-controls-frame-3.json",
+          "controls_sha256": "89192da88a55d1894ac117a8cd87cbaf0d34ee6eba4892fe2a230bccb8fbffeb",
+          "path": "client/out/m2-frame-3.png",
+          "qpc_seconds": 116060.4588874,
+          "sha256": "8d22cf8eb3bec4a2687c01f23c382c0195eb62c7b54c195bf7cf077f361e697b"
+        }
+      ],
+      "m3": {
+        "status": "BLOCKED",
+        "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: ...Vox Populi/Core Files/Overrides/DiscussionDialog.lua:260: bad argument #2 to 'QueuePopup' (number expected, got nil)",
+        "decisions": 0,
+        "actions": 0,
+        "report": {
+          "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\m2-baseline-01-m3\\m3-ui-run.json",
+          "bytes": 556618,
+          "sha256": "d8be3b3e727efe625e58996971973bdb3a53d0b630933c7f459c9a259859a35e"
+        },
+        "pending_observation": {
+          "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\core\\runs\\baseline-01-m3\\client\\out\\run\\obs_step_1_p0.json",
+          "bytes": 399363,
+          "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+        }
+      },
+      "storage_bytes": 3611588219
+    }
+  ],
+  "frames": [
+    {
+      "checkpoint": "m2-baseline-01-m3",
+      "phase": "T128-HUD",
+      "source": {
+        "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\m2-baseline-01-m3\\m2-frame-3.png",
+        "bytes": 32516988,
+        "sha256": "098d0e461d77540ef2facac93155f49eba11ee126496c9e4572b861916bb7134"
+      },
+      "preview": {
+        "path": "E:\\civ5-c5g-20261017\\astra\\20261017-c5g\\m2-baseline-01-m3-T128-HUD-1917x1060.png",
+        "bytes": 336248,
+        "sha256": "4e1d3b8aaec1e15ecf8945222f428042d0bfea2aaacd32be8b4ce27ceaf5bc8a"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    },
+    {
+      "checkpoint": "m2-baseline-01-m3",
+      "phase": "T128-leader-1-failed",
+      "source": {
+        "path": "E:\\civ5-c5g-20261017\\runs\\core\\runs\\checks-baseline-01\\client\\out\\m2-baseline-01-m3\\m3-frame-T128-leader-1-failed.png",
+        "bytes": 32516988,
+        "sha256": "79a26f3d2f2321c136e725afffbe5b43e9edb4cef942500c30f2bdb38400c881"
+      },
+      "preview": {
+        "path": "E:\\civ5-c5g-20261017\\astra\\20261017-c5g\\m2-baseline-01-m3-T128-leader-1-failed-1917x1060.png",
+        "bytes": 339978,
+        "sha256": "d79979f5aa604a5218fbc7f55a82908f6551e66d21e8f669f490f5b6fac8fea6"
+      },
+      "physical": [
+        3834,
+        2120
+      ],
+      "preview_size": [
+        1917,
+        1060
+      ]
+    }
+  ],
+  "visual_review": {
+    "inspected": [
+      "A5 HUD side-by-side",
+      "A5 France side-by-side",
+      "baseline first pending failure preview"
+    ],
+    "baseline": "Right civilization ribbon is now present with scores/resources, but portraits are empty circles and several portrait areas have flat colored rectangles. The failed leader callback leaves the normal TopPanel/left ribbons/NEXT TURN HUD visible; no speech panel or Back button appears. A5 R2 hides that HUD and shows the bottom-center speech/title/FRIENDLY/Back with its right ribbon. World/minimap are black; city production uses green gears and overlapping labels. No 3D leader scene is implemented."
+  },
+  "c7d": {
+    "status": "NOT RUN on baseline build",
+    "reason": "Inherited exact C7d save-root guard refuses the new task root in GameMenu; next slice retains containment and selects only the explicitly authorized C5g root."
+  },
+  "role_boundary": "IMPLEMENTER 14a complied: no host/work/analysis read; no Firaxis EXE/DLL opened, inspected or disassembled; no original game, x86 engine or Computer Use; installed DATA only through existing own loaders; no .env. Main read-only except the requested C5g status file. No push/merge.",
+  "resources": {
+    "stored_bytes": 3612286537,
+    "disk_policy": "E >=100 GiB, C >=30 GiB; own E <30 GiB",
+    "memory_policy": "6144 MiB before each compiler/linker, shader compile and core load; 60-second recorded waits; no kills"
+  }
+}
