@@ -1,0 +1,242 @@
+{
+  "schema": "A6-r4-gpu-measurements-1",
+  "status": "BLOCKED",
+  "role": "ANALYST 14a; implementers receive client/spec only",
+  "report_utc": "2026-10-17T02:22:58.631791+00:00",
+  "budget": {
+    "start_utc": "2026-10-17T02:07:43Z",
+    "deadline_utc": "2026-10-17T06:07:43Z",
+    "branch": "codex/A6-r2",
+    "role": "ANALYST",
+    "first_action_note": "Tool discovery and required skill load preceded sky.list_windows; first native Computer Use call succeeded. Literal first-tool ordering not met.",
+    "pauses": 0
+  },
+  "profile": {
+    "desktop": [
+      1920,
+      1080
+    ],
+    "client": [
+      1914,
+      1051
+    ],
+    "dpi": 96,
+    "launcher_scale": 1,
+    "unpatched_scale1_branch": true,
+    "a4b_pixel_equality": "NOT APPLICABLE"
+  },
+  "capture_options": {
+    "hook_children": true,
+    "ref_all_resources": true,
+    "validation": false,
+    "callstacks": false,
+    "overlay_visible": true,
+    "trigger": "RenderDoc Python target control; no game input"
+  },
+  "required_m1_mods_captures": 0,
+  "native_game_captures": [
+    {
+      "id": "r4-native-a1_frame25314",
+      "capture_id": 0,
+      "frame": 25314,
+      "utc": "2026-10-17T02:11:54.900010+00:00",
+      "state": "ordinary main menu diagnostic; NOT required mods main menu",
+      "bytes": 352220360,
+      "sha256": "4b8520c5dc0e38383848732d4fd084dd18d3fa1310f9867ae2cfc46a2e6268d1",
+      "replayed": false
+    }
+  ],
+  "printwindow": {
+    "utc": "2026-10-17T02:12:17.192233+00:00",
+    "finished_utc": "2026-10-17T02:12:17.471213+00:00",
+    "method": "printwindow",
+    "sha256": "2e374a821e0f05183d3c82468651a7bbf9d1dd64ea300df283d3853f916de31d",
+    "client_rect": [
+      0,
+      0,
+      1914,
+      1051
+    ],
+    "dpi": 96
+  },
+  "pipeline": {
+    "resolved_groups": 0,
+    "total_groups": 12,
+    "unmeasured_groups": [
+      "draw-to-visible-role mapping",
+      "shader bytecode hashes",
+      "input layouts",
+      "vertex and UV values",
+      "constant buffer values",
+      "SRV formats and dimensions",
+      "decoded mip source matches",
+      "sampler states",
+      "blend and write masks",
+      "rasterizer viewport scissor MSAA",
+      "all pass RTV formats",
+      "swapchain and final composite to Present"
+    ]
+  },
+  "bc1": {
+    "native_resolution": "NO",
+    "r3_device_probe_reused": true,
+    "probe_rerun": false,
+    "references": [
+      {
+        "file": "r3-a6-gpu-measurements.json",
+        "bytes": 235142,
+        "sha256": "b344067580abeaa1350fdeadcf43c4f567b3e9f7eaadb1dba0491cd72c2c5f09"
+      },
+      {
+        "file": "r3-a6-gpu-measurements.md",
+        "bytes": 12123,
+        "sha256": "323fb071494aa1b1757245a7b7e6548888775af0b9b4ca6f1bd49d9d90aa4bdf"
+      },
+      {
+        "file": "r3-a6-bc1-vectors.json",
+        "bytes": 224315,
+        "sha256": "579731807c9d35fcb340e261878aea2300285fcede09ed906d291eff442bdb15"
+      }
+    ],
+    "reuse_validation": {
+      "utc": "2026-10-17T02:14:55.054699+00:00",
+      "status": "PASS",
+      "count": 48,
+      "mode": "revalidate existing r3 DATA vectors; no device probe executed",
+      "sha256": "579731807c9d35fcb340e261878aea2300285fcede09ed906d291eff442bdb15"
+    },
+    "live_adapter": {
+      "Name": "NVIDIA GeForce RTX 3060 Ti",
+      "DriverVersion": "32.0.16.1692",
+      "VideoModeDescription": "\u0426\u0432\u0435\u0442\u0430: 1920 x 1080 x 4294967296"
+    }
+  },
+  "sources": {
+    "identified": 0,
+    "actual_population": null,
+    "r3_candidate_corpus": "229 of 289 decoded candidates; no native winners inferred"
+  },
+  "clip": {
+    "real_menu_viewport_scissor": "NOT MEASURED",
+    "isolated_fixtures": "NOT RUN"
+  },
+  "part_b": {
+    "status": "NOT RUN",
+    "save_loaded": false,
+    "transient_hud": "NOT RUN",
+    "france_dialog": "NOT RUN",
+    "strategic_hotkey": "NOT RUN"
+  },
+  "part_c": {
+    "status": "NOT RUN",
+    "reason": "Parts A and B incomplete"
+  },
+  "blocker": {
+    "kind": "foreground_obstruction",
+    "observed_from_utc": "2026-10-17T02:10:10.900128+00:00",
+    "observed_until_utc": "2026-10-17T02:20:23.364302+00:00",
+    "seconds": 612.464174,
+    "foreground": "Chrome; existing Sunshine page",
+    "external_input_observed": false,
+    "external_input_pauses": 0,
+    "game_input_actions": 0,
+    "permission_question": "Permission to activate only the game requested asynchronously; no reply at report time"
+  },
+  "replay": {
+    "status": "NOT STARTED; free commit gate never passed",
+    "gate_samples": 9,
+    "min_free_commit_mib": 4788.64453125,
+    "last_free_commit_mib": 4853.87890625,
+    "guard_review": {
+      "syntax": "PASS",
+      "constant_buffer_max_bytes": 65536,
+      "texture_max_texels": 64000000,
+      "action_record_max_bytes": 4194304,
+      "cooperative_stop_file": true,
+      "external_private_commit_stop_bytes": 3221225472,
+      "replay_executed": false
+    }
+  },
+  "verification": {
+    "existing_suites": "PASS",
+    "counts": {
+      "c2": 1840,
+      "3d": 303,
+      "sv": 1068,
+      "m4": 191,
+      "c5c": 200,
+      "c4l": 222,
+      "c6h": 141,
+      "c5e": 112,
+      "c4o": 347,
+      "c7c": 277,
+      "c4q": 152,
+      "c4s": 141,
+      "c6i": 185
+    },
+    "total_vectors": 5179,
+    "self_tests": "13 suites PASS",
+    "c6i_arithmetic_cases": 58,
+    "reused_r3_vector_schema_count": 48,
+    "new_vectors": 0,
+    "native_rendering_acceptance": "NOT RUN"
+  },
+  "protected_files": {
+    "before": {
+      "config.ini": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+      "UserSettings.ini": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+      "GraphicsSettingsDX11.ini": "cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a",
+      "launch_scale1.pyw": "73f1a9fe3aded205a3e67f95d8c779fd8fad41f25cfc8d599bdc0641f5340c23",
+      "civ5_uiscale.pyw": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1",
+      "civ5_uiscale.ini": "951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51",
+      "civ5_uismooth.py": "6f5aaaa7ac417ee2900a9f3f66c83e73f620b7fc4de8575120412bd8756de7ed"
+    },
+    "current": {
+      "config.ini": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+      "UserSettings.ini": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+      "GraphicsSettingsDX11.ini": "cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a",
+      "launch_scale1.pyw": "73f1a9fe3aded205a3e67f95d8c779fd8fad41f25cfc8d599bdc0641f5340c23",
+      "civ5_uiscale.pyw": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1",
+      "civ5_uiscale.ini": "951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51",
+      "civ5_uismooth.py": "6f5aaaa7ac417ee2900a9f3f66c83e73f620b7fc4de8575120412bd8756de7ed"
+    },
+    "drift": {
+      "changed": [],
+      "new": [],
+      "deleted": []
+    },
+    "snapshot_utc": "2026-10-17T02:20:48.474421+00:00",
+    "after_game_exit": false
+  },
+  "saves": {
+    "manifest_sha256": "eceebe8d3b7d98c89041a74b8102c28257e867cbffefb21afcfd9f5f2f88ad15",
+    "before_count": 63,
+    "current_count": 63,
+    "baseline_drift_before": {
+      "changed": [],
+      "new": [],
+      "deleted": []
+    },
+    "baseline_drift_current": {
+      "changed": [],
+      "new": [],
+      "deleted": []
+    },
+    "run_drift": {
+      "changed": [],
+      "new": [],
+      "deleted": []
+    },
+    "input_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "restored_by_analyst": false
+  },
+  "procedural_limits": [
+    "Required literal first-tool list_windows ordering was missed: discovery and required skill read preceded successful native check.",
+    "Existing qrenderdoc Python_DebugEnabled=true briefly opened 127.0.0.1:5678 in the first standalone controller. It was shut down cooperatively, that tool preference disabled, and the new controller verified with no listener. No probe or helper ran under the capture hook; no firewall prompt was observed.",
+    "One qrenderdoc --help invocation opened its GUI process; the precisely identified own --help process was stopped.",
+    "The diagnostic bitblt triplet captured the covering Chrome content, not game evidence; it is excluded. The PrintWindow PNG was separately inspected and shows the ordinary game menu.",
+    "The game, scale-1 wrapper, capture parent and crash handlers remain running; normal exit is BLOCKED by the foreground rule. No game or concurrent-session process was killed.",
+    "Current protected-file audit is not an after-exit audit.",
+    "No shader, texture-source, clip or final-output rule was resolved; the ordinary menu is not substituted for the required mods state."
+  ]
+}
