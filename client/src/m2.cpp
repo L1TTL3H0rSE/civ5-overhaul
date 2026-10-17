@@ -287,6 +287,23 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     LuaHost lua(ui);
     core.bind(lua);
     if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
+    {
+        // C5i Q4/CL-C4G-DATABASE: Modding.OpenSaveData binds a fresh working COPY of the loaded save's embedded
+        // database (the core writes it beside its journal at load); the core's file is never opened for writing.
+        std::string source = args.find("--core-output")->second + "/Civ5SavedGameDatabase.db";
+        std::string copy = args.find("--core-output")->second + "/client-save-data.db";
+        J row = J::object(); row["source"] = source;
+        if (GetFileAttributesW(wide(source).c_str()) != INVALID_FILE_ATTRIBUTES) {
+            svDiskGate("C5i save-data working copy");
+            row["source_sha256"] = hash(readFile(source));
+            require(CopyFileW(wide(source).c_str(), wide(copy).c_str(), TRUE) != 0, "fresh save-data working copy required");
+            require(hash(readFile(copy)) == row["source_sha256"].str(), "save-data working copy mismatch");
+            lua.providerState["save_data_provider"]["available"] = true;
+            lua.providerState["save_data_provider"]["path"] = copy;
+            row["path"] = copy;
+        } else row["status"] = "absent: provider stays unavailable";
+        lua.effects["c5i_save_data"] = row;
+    }
     lua.initializeCoreFramework();
     c4pInstallArtInfo(lua);
     if(!args.count("--m4")) lua.checkCoreBridges();
