@@ -1675,3 +1675,20 @@ admitted at 9.7 GB after the Z: pagefile expanded: CommitLimit 43,028 MB before,
 CL12 vectors: all equal. The unchanged client's France message (9,12) is
 "Your friendship with The Netherlands is an example to us all, ..." — byte-equal
 to the original's displayed sentence (CL12-NESTED-TEXT.01, retained A5 text).
+
+### Bundle
+
+`finish.py` packages `E:/civ5-cl13-20261017/host-out/cl13` (Fable moves it to
+`E:/civ5-bundles/cl13`): six AMD64 binaries, five matching PDBs, four import
+libraries, the manifest, `build.json` (`completed: true`) and `SHA256SUMS` with
+bare file names. This is an incremental open-engine rebuild over hashed retained
+CL10 VP objects, not a fresh full VP compilation; zlib is copied.
+
+| File | SHA256 |
+| --- | --- |
+| civ5core64.dll | e80edbea8dfb53a6c646733d99a9ed3bbd62be84afb74aa4038637009de89a53 |
+| CvGameCore_Expansion2.dll | 5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c |
+| r1_lua.dll | 6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c |
+| r1_sqlite.dll | 2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76 |
+| zlib1.dll | cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443 |
+| civ5host64.exe | 2ccc457560f093168d168770b19eddf523728a8e8771dff7b411a23704677ad9 |
