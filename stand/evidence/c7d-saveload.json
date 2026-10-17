@@ -28,9 +28,9 @@
   "contract_qualification": "The default/m4/c7c commands and self-tests validate schemas/references. Runtime cases above name the actual T128 private profile and rule links; they do not claim all synthetic C7 fixtures or original native directory/encoder behavior executed.",
   "status": "PARTIAL",
   "acceptance": {
-    "save_original_SaveMenu": "NOT RUN",
-    "LoadMenu_list_and_header": "NOT RUN",
-    "same_process_reload_equal": "NOT RUN",
+    "save_original_SaveMenu": "PASS",
+    "LoadMenu_list_and_header": "PASS",
+    "same_process_reload_equal": "PASS",
     "fresh_process_load_equal": "NOT RUN",
     "quicksave_quickload_equal": "NOT RUN",
     "refused_overwrite_old_intact": "NOT RUN",
@@ -70,10 +70,17 @@
   },
   "baseline_guard_status": "PASS",
   "steps": {
-    "1": "PASS: necessary gate source change; requalified final binary; 117 linked inputs, render.cpp rebuilt, 116 verified objects reused"
+    "1": "PASS: final d3d8d0ec binary baseline; 117 verified linked sources, including m4_input.cpp; source fixes in render.cpp and ui.cpp",
+    "2": "PASS: r4-reload-02, equal=true, PID 26244, generations 1 -> 2, both close_success=true, original Continue callback completed"
   },
+  "accepted_baseline": "r4-baseline-02",
+  "step2_first_attempt": "FAIL on superseded 6bf8af9d binary: visible Continue click reached Minimap because shared mouse routing clipped ordinary MainStack bounds. Whole attempt retained; no equality credit.",
+  "accepted_runs": {
+    "same_process": "r4-reload-02"
+  },
+  "equality_scope": "Exact observation, UI state, game HUD values and every present native hash-bound journal; raw control CurrentTime and diagnostic calls.jsonl differences retained without normalization. Public header does not enumerate absent journal names; no independent 25-name absence audit.",
   "run": "C7d run 4",
-  "updated_utc": "2026-10-17T00:53:54.246082+00:00",
+  "updated_utc": "2026-10-17T01:32:36.945103+00:00",
   "time_window_utc": {
     "start_utc": "2026-10-17T00:39:14Z",
     "deadline_utc": "2026-10-17T03:09:14Z"
@@ -88,24 +95,24 @@
   "build": {
     "executable": {
       "path": "E:\\civ5-c7d-20261016\\client-out\\client.exe",
-      "bytes": 12144128,
-      "sha256": "6bf8af9d81558d4ca2e3702b381601ac39a018464e44ab35c5091ce3ba9d7d0f"
+      "bytes": 12158976,
+      "sha256": "d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436"
     },
     "receipt": {
       "path": "E:\\civ5-c7d-20261016\\client-out\\build.json",
-      "bytes": 259720,
-      "sha256": "6d650e53fce869cf1031511af9d5b7f85ccc7a051e4b41040ec85453030c7a8c"
+      "bytes": 259718,
+      "sha256": "4d83e49179aa4aec4423d1d5c4c9194af2bc92edb172823c39b1668d53e413a2"
     },
     "compiled_inputs": {
       "path": "E:\\civ5-c7d-20261016\\client-out\\r4-run\\compiled-inputs.json",
       "bytes": 33686,
-      "sha256": "69ca86fe163687d6826ebc8ef3f37adc9e81e646bd73b86f3c9eef579abe4ca1"
+      "sha256": "8e6da0c11ee7e6b23e7fc5e2b4434889a44a6b9fed128991b685700b3a785bbd"
     },
     "source_inputs": 117,
     "m4_input_included": true,
-    "reason": "Native 6144 MiB gate was hard-coded; run-4 1024 MiB runtime policy required render.cpp change.",
+    "reason": "Hard-coded native resource gate required render.cpp change; measured Continue click-through required shared mouse clipping fix in ui.cpp, with regression self-check.",
     "recompiled": [
-      "render"
+      "ui"
     ],
     "reused_verified_objects": 116
   },
@@ -499,9 +506,2959 @@
         },
         "storage_bytes": 18996578758
       }
+    },
+    {
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02.json",
+        "bytes": 9975,
+        "sha256": "3abc8be1872b97e80e78691ef19c18a28ea6f5d5aaa4298dfcc9a25b062b9faa"
+      },
+      "value": {
+        "step": "r4-baseline-02",
+        "runtime_root": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02",
+        "executable": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\client.exe",
+          "bytes": 12158976,
+          "sha256": "d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436"
+        },
+        "build": {
+          "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\build.json",
+          "bytes": 259718,
+          "sha256": "4d83e49179aa4aec4423d1d5c4c9194af2bc92edb172823c39b1668d53e413a2"
+        },
+        "commands": [
+          {
+            "name": "m2",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/c4b_check.py",
+              "r4-baseline-02",
+              "--no-build"
+            ],
+            "exit": 0,
+            "seconds": 345.7938394546509,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-m2.log",
+              "bytes": 1037,
+              "sha256": "ada3adcaf42ca12cbb9a41f12903a52c5412c11711bc1f4ef063abcf0cc4870d"
+            }
+          },
+          {
+            "name": "sv",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/run_sv_vectors.py"
+            ],
+            "exit": 1,
+            "seconds": 4.2773964405059814,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-sv.log",
+              "bytes": 873,
+              "sha256": "34f9b78e03b59c2eb3c6e7f97ae4dcf7aff8f96da30f1f32dc2ded3922611216"
+            }
+          },
+          {
+            "name": "schema-default",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/contract_vectors.py"
+            ],
+            "exit": 0,
+            "seconds": 0.6370890140533447,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-schema-default.log",
+              "bytes": 1653,
+              "sha256": "0b8a6c43fb7bdecaa34fa95335770dd2661bd6de33155bce63eff7fe4573dcd3"
+            }
+          },
+          {
+            "name": "schema-default-self",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/contract_vectors.py",
+              "--self-test"
+            ],
+            "exit": 0,
+            "seconds": 0.08498334884643555,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-schema-default-self.log",
+              "bytes": 85,
+              "sha256": "0e655477cd2766f76c40ffb4e8d20a169b150205ced781d5546698f632e2306a"
+            }
+          },
+          {
+            "name": "schema-m4",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/contract_vectors.py",
+              "--suite",
+              "m4"
+            ],
+            "exit": 0,
+            "seconds": 0.16256046295166016,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-schema-m4.log",
+              "bytes": 275,
+              "sha256": "3fb31ec3617251711353611fa7a38097a20ec2aaf1e6d006a36699a5fa12532b"
+            }
+          },
+          {
+            "name": "schema-m4-self",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/contract_vectors.py",
+              "--suite",
+              "m4",
+              "--self-test"
+            ],
+            "exit": 0,
+            "seconds": 0.07221674919128418,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-schema-m4-self.log",
+              "bytes": 84,
+              "sha256": "12410c414217357678396df4103d7ea7be5855bf2e89e222586f95ecf2c277ad"
+            }
+          },
+          {
+            "name": "schema-c7c",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/contract_vectors.py",
+              "--suite",
+              "c7c"
+            ],
+            "exit": 0,
+            "seconds": 0.15996360778808594,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-schema-c7c.log",
+              "bytes": 270,
+              "sha256": "ebfeec8902537004a7e4325a666913c7aa0e37e57ec5ed62e61e4b90c23306b7"
+            }
+          },
+          {
+            "name": "schema-c7c-self",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/contract_vectors.py",
+              "--suite",
+              "c7c",
+              "--self-test"
+            ],
+            "exit": 0,
+            "seconds": 0.07466340065002441,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-schema-c7c-self.log",
+              "bytes": 84,
+              "sha256": "49f4a5d73a88dcb4c70d3903d43ac3fa87a6d2c415a6882fe9c3bff7d1fa2470"
+            }
+          },
+          {
+            "name": "m3",
+            "argv": [
+              "C:\\Python313\\python.exe",
+              "client/tools/c4b_check.py",
+              "r4-baseline-02-m3",
+              "--no-build",
+              "--reuse-m1",
+              "r4-baseline-02",
+              "--resume",
+              "--m3"
+            ],
+            "exit": 0,
+            "seconds": 248.72008609771729,
+            "log": {
+              "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-r4-baseline-02-m3.log",
+              "bytes": 1004,
+              "sha256": "e77f05cfce8401ff79b5ebae0deaaa95beed3b123158007a8f85e975408ba43e"
+            }
+          }
+        ],
+        "status": "PARTIAL",
+        "environment": {
+          "CIV5_R1_JOURNAL_SUMMARY": "2",
+          "CIV5_R1_JOURNAL_PERSISTENT": "1",
+          "CIV5_R7_PERF": "0",
+          "CIV5_STATE_DUMP": "1"
+        },
+        "m1": {
+          "vectors": {
+            "total": 707,
+            "actual_outcomes": 707,
+            "PASS": 707,
+            "FAIL": 0
+          },
+          "self_test_exit": 0,
+          "frames": [
+            {
+              "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\c3g\\c4b-r4-baseline-02\\menu.png",
+              "qpc_frequency": 10000000,
+              "qpc_ticks": 1105854694947,
+              "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+            },
+            {
+              "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\c3g\\c4b-r4-baseline-02\\menu-2.png",
+              "qpc_frequency": 10000000,
+              "qpc_ticks": 1105871430669,
+              "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+            },
+            {
+              "file": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\c3g\\c4b-r4-baseline-02\\menu-3.png",
+              "qpc_frequency": 10000000,
+              "qpc_ticks": 1105886237680,
+              "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+            }
+          ],
+          "matches_c3f": true
+        },
+        "sv": {
+          "PASS": 915,
+          "FAIL": 22,
+          "NOT RUN": 131
+        },
+        "m2": {
+          "complete": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124
+          ],
+          "count": 119,
+          "target": 125,
+          "gained": [
+            16,
+            71,
+            104
+          ],
+          "lost": [
+            1
+          ],
+          "addins_executed": 21,
+          "addins_completed": 19,
+          "ledger": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\m2-r4-baseline-02\\c7d-observed.json",
+            "bytes": 1114542,
+            "sha256": "2ea538d2cb1cef164e07549432deee1cdfe882e0d6c63faf1b65ee7cc78a6ac2"
+          }
+        },
+        "frames": [
+          {
+            "controls_path": "client/out/m2-controls-frame-1.json",
+            "controls_sha256": "3d20f7e0c1ec0f617d6c28d834eac8a3de17c552070bc1df6b9f6c9cbc92dcac",
+            "path": "client/out/m2-frame-1.png",
+            "qpc_seconds": 110727.3931325,
+            "sha256": "d1042a326637ed0ab3df814570358844db8061137930499c59f92f83cbd4eed7"
+          },
+          {
+            "controls_path": "client/out/m2-controls-frame-2.json",
+            "controls_sha256": "3d20f7e0c1ec0f617d6c28d834eac8a3de17c552070bc1df6b9f6c9cbc92dcac",
+            "path": "client/out/m2-frame-2.png",
+            "qpc_seconds": 110738.8434356,
+            "sha256": "d1042a326637ed0ab3df814570358844db8061137930499c59f92f83cbd4eed7"
+          },
+          {
+            "controls_path": "client/out/m2-controls-frame-3.json",
+            "controls_sha256": "3d20f7e0c1ec0f617d6c28d834eac8a3de17c552070bc1df6b9f6c9cbc92dcac",
+            "path": "client/out/m2-frame-3.png",
+            "qpc_seconds": 110748.264609,
+            "sha256": "d1042a326637ed0ab3df814570358844db8061137930499c59f92f83cbd4eed7"
+          }
+        ],
+        "m3": {
+          "status": "BLOCKED",
+          "reason": "C5B-RESUME-UI: LeaderHeadRoot/DiscussionDialog: ...Core Files/Overrides/Includes/InfoTooltipInclude.lua:4482: CL8 operation refused while pending",
+          "decisions": 0,
+          "actions": 0,
+          "report": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\m2-r4-baseline-02-m3\\m3-ui-run.json",
+            "bytes": 556574,
+            "sha256": "5f8d396628315551eed2a302372bf010c24366252332e3c69d967d7a26832e0f"
+          },
+          "pending_observation": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-02\\client\\out\\core\\runs\\r4-baseline-02-m3\\client\\out\\run\\obs_step_1_p0.json",
+            "bytes": 399363,
+            "sha256": "10fcc5255c6bd088f603b55d442fd0e1fefc035d48950c218500c3d96d7f1b1c"
+          }
+        },
+        "storage_bytes": 19879307864
+      }
     }
   ],
-  "runs": [],
+  "runs": [
+    {
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run-r4-reload-01.json",
+        "bytes": 1559,
+        "sha256": "8cf71b12aee40040df9ec7be887b20a5dba720e3ccea71a33043319e998093bd"
+      },
+      "name": "r4-reload-01",
+      "scenario": "reload",
+      "command": [
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\client.exe",
+        "--m2",
+        "--sv",
+        "--sv-loaded",
+        "--m4",
+        "reload",
+        "--profile",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\sv-profile.json",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--physical",
+        "3834x2120",
+        "--m4-error-preview",
+        "--save",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "--core-output",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\run",
+        "--sv-camera",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\camera.json"
+      ],
+      "cwd": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01",
+      "executable": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\client.exe",
+        "bytes": 12144128,
+        "sha256": "6bf8af9d81558d4ca2e3702b381601ac39a018464e44ab35c5091ce3ba9d7d0f"
+      },
+      "exit": 2,
+      "seconds": 593.0471816062927,
+      "log": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\c7d-process.log",
+        "bytes": 190973,
+        "sha256": "cc70f6b609c94850d05c685500cdb7a8b2d843f6a9142d72a3b12ae1fa3aef41"
+      },
+      "storage_bytes": 21308939837,
+      "matches_final_binary": false,
+      "ui": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\failed-generation-1\\m4-ui.json",
+            "bytes": 4405,
+            "sha256": "50744fff23adebb8f48c543e789b66c0fdc81b318e94697627effbde55e69160"
+          },
+          "status": "FAIL",
+          "error": "original LoadScreen did not emit close",
+          "frames": {
+            "failure": {
+              "path": "client/out/m4-frame-failure.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "05e10710a8e33ad2e8cfa22cf4e336899833b90f24ce230eda7c92d4c4bc8956"
+            },
+            "load-screen": {
+              "path": "client/out/m4-frame-load-screen.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "55d41550a7d462d472557e1d8cd777e3ad82ddb000dabcf816389fb69c5eab8f"
+            }
+          },
+          "checkpoints": {},
+          "input": [
+            {
+              "source": "loadscreen.xml",
+              "control": "ActivateButton",
+              "physical": [
+                3330,
+                1974
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/WorldView/MiniMapPanel",
+                  "control": "Minimap",
+                  "phase": "callback",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+                  "handler_line": 96,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/YieldIconManager",
+                  "control": "YieldIconManager",
+                  "phase": "callback",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+                  "handler_line": 581,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/ResourceIconManager",
+                  "control": "ResourceIconManager",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/InGame/ResourceIconManager.lua",
+                  "handler_line": 153,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/WorldView/MiniMapPanel",
+                  "control": "MiniMapPanel",
+                  "phase": "callback",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+                  "handler_line": 607,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/WorldView/EnemyUnitPanel",
+                  "control": "EnemyUnitPanel",
+                  "phase": "callback",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+                  "handler_line": 1460,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/WorldView/EnemyUnitPanel",
+                  "control": "EnemyUnitPanel",
+                  "phase": "show",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+                  "handler_line": 1614,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/WorldView/UnitPanel",
+                  "control": null,
+                  "phase": "LuaEvents.EnemyPanelHide",
+                  "handler_source": null,
+                  "handler_line": null,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": null
+                }
+              ]
+            }
+          ],
+          "before_continue": {
+            "native": {
+              "active": 0,
+              "paused": 0
+            },
+            "options": [
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_DYNAMIC_TURNS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              },
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_SIMULTANEOUS_TURNS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              },
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_PITBOSS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              }
+            ],
+            "popup_suppression": true
+          }
+        },
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\generation-0\\m4-ui.json",
+            "bytes": 12374,
+            "sha256": "1453f88aab254bcca65e092a33a382551cdff57722cda005aace0a5d6defa347"
+          },
+          "status": "PASS",
+          "error": null,
+          "frames": {
+            "after-save": {
+              "path": "client/out/m4-frame-after-save.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "d8d7ae57e3dd594bfca19f597d50fa88a29dc02e077da9877fe2497e27f350f2"
+            },
+            "game-menu": {
+              "path": "client/out/m4-frame-game-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "d8d7ae57e3dd594bfca19f597d50fa88a29dc02e077da9877fe2497e27f350f2"
+            },
+            "hud": {
+              "path": "client/out/m4-frame-hud.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "79f3cbbbf3246d096e996e2b50d5ecb6b524a188b9a2bde236b46f50fbc916f7"
+            },
+            "load-auto-filter": {
+              "path": "client/out/m4-frame-load-auto-filter.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "00cd15f598faa11372397656b918a31ac2c5f345b8783637688ee66decbc9abb"
+            },
+            "load-menu": {
+              "path": "client/out/m4-frame-load-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "cb88e26a6f47eb56ba10521068ebd3ca493742e27b13976a1327c1293fd34d63"
+            },
+            "save-menu": {
+              "path": "client/out/m4-frame-save-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "3b805dbe84520cd6bd2ad28cc3014f0639433464d46e1a6f93e231ad2dafadd5"
+            },
+            "save-name": {
+              "path": "client/out/m4-frame-save-name.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "049189df0de0de120e8fcd87ce5c6b4fb717d26008cf8f119d5f449c85bf709d"
+            }
+          },
+          "checkpoints": {
+            "after-save": {
+              "sha256": "a67b4c30b998c7963046ae7a4fa8de13350b546e81ee8ec153acb9bcbd989a8f"
+            },
+            "before": {
+              "sha256": "d3cb6abd918cc000094b60f61027eea39e1c4b32dac96b065905f59dae1e2c85"
+            },
+            "before-save": {
+              "sha256": "d4711c02c15aaf7401894711cea0acc91734a2c210719b8a15d6a114ef4e5a83"
+            }
+          },
+          "input": [
+            {
+              "source": "toppanel.xml",
+              "control": "MenuButton",
+              "physical": [
+                3786,
+                28
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/TopPanel",
+                  "control": "MenuButton",
+                  "phase": "callback",
+                  "handler_source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+                  "handler_line": 951,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "gamemenu.xml",
+              "control": "SaveGameButton",
+              "physical": [
+                1918,
+                725
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "SaveGameButton",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 57,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu/SaveMenu",
+                  "control": "SaveMenu",
+                  "phase": "show",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+                  "handler_line": 639,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "savemenu.xml",
+              "control": "NameBox",
+              "physical": [
+                1406,
+                942
+              ],
+              "ordinal": 0,
+              "callbacks": []
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_RETURN",
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/SaveMenu",
+                  "control": "NameBox",
+                  "phase": "RegisterCallback",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+                  "handler_line": 101,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu/SaveMenu",
+                  "control": "SaveMenu",
+                  "phase": "show",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+                  "handler_line": 639,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 447,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                }
+              ]
+            },
+            {
+              "source": "gamemenu.xml",
+              "control": "LoadGameButton",
+              "physical": [
+                1918,
+                815
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "LoadGameButton",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 65,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 669,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "AutoCheck",
+              "physical": [
+                2746,
+                616
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "AutoCheck",
+                  "phase": "RegisterCheckHandler",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 91,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "AutoCheck",
+              "physical": [
+                2746,
+                616
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "AutoCheck",
+                  "phase": "RegisterCheckHandler",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 91,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "",
+              "physical": [
+                2292,
+                691
+              ],
+              "ordinal": 0,
+              "callbacks": []
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "Button",
+              "physical": [
+                2292,
+                796
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "Button",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 716,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "Button",
+              "physical": [
+                2298,
+                958
+              ],
+              "ordinal": 3,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "Button",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 210,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_RETURN",
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                },
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "Delete",
+              "physical": [
+                1918,
+                1650
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "Delete",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 118,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_ESCAPE",
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                },
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "StartButton",
+              "physical": [
+                2542,
+                1637
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "StartButton",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 30,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            }
+          ],
+          "generation": 0,
+          "save": {
+            "client_sha256": "e659c01082f213ed165f7632cd0ea680022cbaa7b04b950b1c63008611061257",
+            "kind": "manual",
+            "name": "C7d T128 30092",
+            "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd2bab938fc-758c-1.c5rt",
+            "sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67"
+          },
+          "load": {
+            "client_sha256": "e659c01082f213ed165f7632cd0ea680022cbaa7b04b950b1c63008611061257",
+            "kind": "manual",
+            "name": "C7d T128 30092",
+            "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd2bab938fc-758c-1.c5rt",
+            "sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67"
+          },
+          "original_name_sort_clicked": true,
+          "original_auto_filter_clicked": true,
+          "load_return_no_action": true,
+          "load_escape_confirmation": true
+        },
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\m4-ui.json",
+            "bytes": 2229,
+            "sha256": "62704464e6fadff9c5c1828316c4a0f18fdfc495552b6a7e57b9eaa8f4d2951c"
+          },
+          "status": "LOAD FAILED",
+          "error": "original LoadScreen did not emit close",
+          "frames": {
+            "load-error-menu": {
+              "path": "client/out/m4-frame-load-error-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "a793416b0cd80222b430b72e1a7c9c6951cfa4c02e76e897c9a3ebb1bf4efac2"
+            }
+          },
+          "checkpoints": {},
+          "input": [
+            {
+              "source": "loadmenu.xml",
+              "control": "AutoCheck",
+              "physical": [
+                2746,
+                616
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "LoadMenu",
+                  "control": "AutoCheck",
+                  "phase": "RegisterCheckHandler",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 91,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "AutoCheck",
+              "physical": [
+                2746,
+                616
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "LoadMenu",
+                  "control": "AutoCheck",
+                  "phase": "RegisterCheckHandler",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 91,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_ESCAPE",
+              "callbacks": [
+                {
+                  "context": "LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                },
+                {
+                  "context": "LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 669,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            }
+          ],
+          "recovery_controls_verified": true
+        }
+      ],
+      "cores": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\failed-generation-1\\m2-core.json",
+            "bytes": 6600,
+            "sha256": "7e852c7a33da249d36d045ba8f0c90ffdbda4d931fdb48546fbf58b423b01b41"
+          },
+          "close_success": true,
+          "core_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+          "gamecore_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+          "generation_handle": "2",
+          "load_seconds": 11.379492499996559,
+          "load_success": true,
+          "lua_sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b",
+          "pid": 30092,
+          "save_after": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+          "save_before": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+          "thread": 19052
+        },
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\generation-0\\m2-core.json",
+            "bytes": 6574,
+            "sha256": "6fffa7a5742a438462bf6e75b99c25269b13c2e5be1587a06b32016b341c50cd"
+          },
+          "close_success": true,
+          "core_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+          "gamecore_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+          "generation_handle": "1",
+          "load_seconds": 12.450821199992788,
+          "load_success": true,
+          "lua_sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b",
+          "pid": 30092,
+          "save_after": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+          "save_before": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+          "thread": 19052
+        }
+      ],
+      "reload_preparations": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\generation-0\\m4-next.json",
+            "bytes": 6319,
+            "sha256": "e111d625d8bcc2fd3b41251b73bc2346080942e3ab640c82d378c6117ef8de37"
+          },
+          "value": {
+            "client": {
+              "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+              "header": {
+                "ActivatedMods": [
+                  {
+                    "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                    "Version": 17
+                  },
+                  {
+                    "ModID": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+                    "Version": 22
+                  },
+                  {
+                    "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                    "Version": 151
+                  }
+                ],
+                "CivilizationName": "",
+                "CurrentEra": "ERA_CLASSICAL",
+                "Difficulty": "HANDICAP_IMMORTAL",
+                "GameSpeed": "GAMESPEED_EPIC",
+                "GameType": 0,
+                "LeaderName": "",
+                "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                "PlayerCivilization": "CIVILIZATION_ROME",
+                "PlayerColor": "PLAYERCOLOR_ROME",
+                "StartEra": "ERA_ANCIENT",
+                "TurnNumber": 128,
+                "WorldSize": "WORLDSIZE_HUGE"
+              },
+              "kind": "manual",
+              "name": "C7d T128 30092",
+              "native_header": {
+                "active_player": 0,
+                "bytes": 1833678,
+                "capabilities": {
+                  "cloud": false,
+                  "map_preview": false,
+                  "native_load_checked": false
+                },
+                "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+                "description": "",
+                "format": "c5rt",
+                "identity": {
+                  "checkpoint": "final",
+                  "commands_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\run\\commands.jsonl",
+                  "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                  "diagnostic_history": "host-events-v2",
+                  "dll_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "fixture_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+                  "host_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+                  "mods": "modded.db-sha256=91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4;gameplay-lua=unsupported;activated-registry-sha256=71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184",
+                  "native_state": "vp-r10-v2",
+                  "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "rules": "VP-5.4.6-43;dll-sha256=9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "runtime_sha256": "54171a307e16c9685f07706674161630dfdbfb347cd73b545b5679e046f0ad62",
+                  "runtime_version": "civ5-x64-save-v1",
+                  "text_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+                },
+                "layout": 2,
+                "metadata": {
+                  "ActivatedDLCJSON": "[\"0e3751a1-f840-4e1b-9706-519bf484e59d\",\"112c22b2-5308-42b6-b734-171ccab3037b\",\"293c1ee3-1176-44f6-ac1f-59663826de74\",\"4255f5f7-d3ab-4e55-acee-4670082040ed\",\"46eaeffc-7b1d-443d-bfc8-f825dfefb094\",\"6da07636-4123-4018-b643-6575b4ec336b\",\"7459ba32-5764-44ae-8e95-01ad0e0efd48\",\"8871e748-29a4-4910-8c57-8c99e32d0167\",\"b3030d39-c0d8-4bc7-91b1-7ad1caf585ab\",\"b685d5de-7cca-4e75-81b4-2f60754e6330\",\"bbb0d085-a0b1-4475-b007-3e549cf3adc3\",\"ea67aed5-5859-4875-bf3a-360fe9e55d1b\",\"ecf7c605-ba11-4cac-8d80-d71306aac471\"]",
+                  "ActivatedModsJSON": "[{\"ModID\":\"8411a7a8-dad3-4622-a18e-fcc18324c799\",\"Version\":17,\"Name\":\"(2) Vox Populi\"},{\"ModID\":\"aec5d10d-f00f-4fc7-b330-c3a1e86c91c3\",\"Version\":22,\"Name\":\"InfoAddict\"},{\"ModID\":\"d1b6328c-ff44-4b0d-aad7-c657f83610cd\",\"Version\":151,\"Name\":\"(1) Community Patch\"}]",
+                  "ActivePlayer": "0",
+                  "CivilizationName": "",
+                  "CurrentEra": "ERA_CLASSICAL",
+                  "Difficulty": "HANDICAP_IMMORTAL",
+                  "GameSpeed": "GAMESPEED_EPIC",
+                  "GameType": "0",
+                  "HumanProtocolPhase": "initial",
+                  "JournalFormat": "CL9JOURNALS1",
+                  "JournalGreetingSequence": "0",
+                  "JournalNativeUpdateSerial": "0",
+                  "JournalProductionRefundCount": "0",
+                  "JournalUnitMessageSequence": "0",
+                  "Layout": "2",
+                  "LeaderName": "",
+                  "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                  "PlayerCivilization": "CIVILIZATION_ROME",
+                  "PlayerColor": "PLAYERCOLOR_ROME",
+                  "Producer": "civ5core64.dll",
+                  "RegistrySupplied": "true",
+                  "StartEra": "ERA_ANCIENT",
+                  "TurnNumber": "128",
+                  "WorldSize": "WORLDSIZE_HUGE",
+                  "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+                  "journal.city_damage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "metadata_status": "hash-bound",
+                "modified_filetime": "134366723694460748",
+                "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd2bab938fc-758c-1.c5rt",
+                "turn": 128,
+                "validation": "header and file integrity; native payload not loaded"
+              },
+              "producer": {
+                "bundle_files": {
+                  "CvGameCore_Expansion2.dll": {
+                    "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+                  },
+                  "civ5core64.dll": {
+                    "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+                  },
+                  "civ5core64.lib": {
+                    "sha256": "6c78ad56a3a727094b9348f38dd4310b9eff508f1acb63548662b35c15cc1813"
+                  },
+                  "civ5host64.exe": {
+                    "sha256": "094a862e339f4d5a153d26501b1aa612eb1dbb272263d29723092c421b676329"
+                  },
+                  "host-amd64.manifest": {
+                    "sha256": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef"
+                  },
+                  "r1_lua.dll": {
+                    "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+                  },
+                  "r1_lua.lib": {
+                    "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+                  },
+                  "r1_sqlite.dll": {
+                    "sha256": "8c0e4040704ef0b9d324094d22238c9bb2cf5cc816b0d7cc8d5bb1f695a14d65"
+                  },
+                  "zlib1.dll": {
+                    "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+                  }
+                },
+                "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                "localization_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949",
+                "registry_sha256": "71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184"
+              },
+              "schema": "C7d-client-metadata-1",
+              "strategic": {
+                "camera": {
+                  "HD": true,
+                  "center_basis": "core capital grid, own diagnostic choice; MEASURE-C6-CAMERA remains open",
+                  "grid": false,
+                  "label": "declared test camera",
+                  "name": "C6c-declared-C6b-camera-v1",
+                  "overlay": "normal",
+                  "pan": [
+                    14669,
+                    16448
+                  ],
+                  "phaseU": 0,
+                  "provenance": "explicit diagnostic stimulus; restored native camera UNKNOWN",
+                  "renderer_viewport": [
+                    3834,
+                    2120
+                  ],
+                  "show_city_banners": false,
+                  "target": {
+                    "format": "RGBA8 UNORM",
+                    "samples": 1
+                  },
+                  "zoom": 1
+                },
+                "enabled": true
+              }
+            },
+            "client_contexts_closed": true,
+            "client_listeners_updates_cleared": true,
+            "next": {
+              "client_sha256": "e659c01082f213ed165f7632cd0ea680022cbaa7b04b950b1c63008611061257",
+              "kind": "manual",
+              "name": "C7d T128 30092",
+              "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd2bab938fc-758c-1.c5rt",
+              "sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67"
+            },
+            "order": [
+              "GameEvents",
+              "pending",
+              "AI_progress",
+              "city_selection",
+              "locale"
+            ],
+            "status": "ready_to_close_lua"
+          }
+        }
+      ],
+      "save_publications": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\generation-0\\m4-saves.json",
+            "bytes": 7201,
+            "sha256": "d8ca4c014574c60a9e75b563a25916d05c6ef05368733053125554d127046f5c"
+          },
+          "value": [
+            {
+              "active_player": 0,
+              "bytes": 1833678,
+              "capabilities": {
+                "cloud": false,
+                "map_preview": false,
+                "native_load_checked": false
+              },
+              "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+              "confirmed": false,
+              "description": "",
+              "format": "c5rt",
+              "header": {
+                "active_player": 0,
+                "bytes": 1833678,
+                "capabilities": {
+                  "cloud": false,
+                  "map_preview": false,
+                  "native_load_checked": false
+                },
+                "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+                "description": "",
+                "format": "c5rt",
+                "identity": {
+                  "checkpoint": "final",
+                  "commands_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\run\\commands.jsonl",
+                  "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                  "diagnostic_history": "host-events-v2",
+                  "dll_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "fixture_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+                  "host_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+                  "mods": "modded.db-sha256=91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4;gameplay-lua=unsupported;activated-registry-sha256=71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184",
+                  "native_state": "vp-r10-v2",
+                  "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "rules": "VP-5.4.6-43;dll-sha256=9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "runtime_sha256": "54171a307e16c9685f07706674161630dfdbfb347cd73b545b5679e046f0ad62",
+                  "runtime_version": "civ5-x64-save-v1",
+                  "text_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+                },
+                "layout": 2,
+                "metadata": {
+                  "ActivatedDLCJSON": "[\"0e3751a1-f840-4e1b-9706-519bf484e59d\",\"112c22b2-5308-42b6-b734-171ccab3037b\",\"293c1ee3-1176-44f6-ac1f-59663826de74\",\"4255f5f7-d3ab-4e55-acee-4670082040ed\",\"46eaeffc-7b1d-443d-bfc8-f825dfefb094\",\"6da07636-4123-4018-b643-6575b4ec336b\",\"7459ba32-5764-44ae-8e95-01ad0e0efd48\",\"8871e748-29a4-4910-8c57-8c99e32d0167\",\"b3030d39-c0d8-4bc7-91b1-7ad1caf585ab\",\"b685d5de-7cca-4e75-81b4-2f60754e6330\",\"bbb0d085-a0b1-4475-b007-3e549cf3adc3\",\"ea67aed5-5859-4875-bf3a-360fe9e55d1b\",\"ecf7c605-ba11-4cac-8d80-d71306aac471\"]",
+                  "ActivatedModsJSON": "[{\"ModID\":\"8411a7a8-dad3-4622-a18e-fcc18324c799\",\"Version\":17,\"Name\":\"(2) Vox Populi\"},{\"ModID\":\"aec5d10d-f00f-4fc7-b330-c3a1e86c91c3\",\"Version\":22,\"Name\":\"InfoAddict\"},{\"ModID\":\"d1b6328c-ff44-4b0d-aad7-c657f83610cd\",\"Version\":151,\"Name\":\"(1) Community Patch\"}]",
+                  "ActivePlayer": "0",
+                  "CivilizationName": "",
+                  "CurrentEra": "ERA_CLASSICAL",
+                  "Difficulty": "HANDICAP_IMMORTAL",
+                  "GameSpeed": "GAMESPEED_EPIC",
+                  "GameType": "0",
+                  "HumanProtocolPhase": "initial",
+                  "JournalFormat": "CL9JOURNALS1",
+                  "JournalGreetingSequence": "0",
+                  "JournalNativeUpdateSerial": "0",
+                  "JournalProductionRefundCount": "0",
+                  "JournalUnitMessageSequence": "0",
+                  "Layout": "2",
+                  "LeaderName": "",
+                  "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                  "PlayerCivilization": "CIVILIZATION_ROME",
+                  "PlayerColor": "PLAYERCOLOR_ROME",
+                  "Producer": "civ5core64.dll",
+                  "RegistrySupplied": "true",
+                  "StartEra": "ERA_ANCIENT",
+                  "TurnNumber": "128",
+                  "WorldSize": "WORLDSIZE_HUGE",
+                  "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+                  "journal.city_damage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "metadata_status": "hash-bound",
+                "modified_filetime": "134366723694460748",
+                "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd2bab938fc-758c-1.c5rt",
+                "turn": 128,
+                "validation": "header and file integrity; native payload not loaded"
+              },
+              "identity": {
+                "checkpoint": "final",
+                "commands_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\run\\commands.jsonl",
+                "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                "diagnostic_history": "host-events-v2",
+                "dll_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                "fixture_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+                "host_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+                "mods": "modded.db-sha256=91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4;gameplay-lua=unsupported;activated-registry-sha256=71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184",
+                "native_state": "vp-r10-v2",
+                "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                "rules": "VP-5.4.6-43;dll-sha256=9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                "runtime_sha256": "54171a307e16c9685f07706674161630dfdbfb347cd73b545b5679e046f0ad62",
+                "runtime_version": "civ5-x64-save-v1",
+                "text_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+              },
+              "layout": 2,
+              "metadata": {
+                "ActivatedDLCJSON": "[\"0e3751a1-f840-4e1b-9706-519bf484e59d\",\"112c22b2-5308-42b6-b734-171ccab3037b\",\"293c1ee3-1176-44f6-ac1f-59663826de74\",\"4255f5f7-d3ab-4e55-acee-4670082040ed\",\"46eaeffc-7b1d-443d-bfc8-f825dfefb094\",\"6da07636-4123-4018-b643-6575b4ec336b\",\"7459ba32-5764-44ae-8e95-01ad0e0efd48\",\"8871e748-29a4-4910-8c57-8c99e32d0167\",\"b3030d39-c0d8-4bc7-91b1-7ad1caf585ab\",\"b685d5de-7cca-4e75-81b4-2f60754e6330\",\"bbb0d085-a0b1-4475-b007-3e549cf3adc3\",\"ea67aed5-5859-4875-bf3a-360fe9e55d1b\",\"ecf7c605-ba11-4cac-8d80-d71306aac471\"]",
+                "ActivatedModsJSON": "[{\"ModID\":\"8411a7a8-dad3-4622-a18e-fcc18324c799\",\"Version\":17,\"Name\":\"(2) Vox Populi\"},{\"ModID\":\"aec5d10d-f00f-4fc7-b330-c3a1e86c91c3\",\"Version\":22,\"Name\":\"InfoAddict\"},{\"ModID\":\"d1b6328c-ff44-4b0d-aad7-c657f83610cd\",\"Version\":151,\"Name\":\"(1) Community Patch\"}]",
+                "ActivePlayer": "0",
+                "CivilizationName": "",
+                "CurrentEra": "ERA_CLASSICAL",
+                "Difficulty": "HANDICAP_IMMORTAL",
+                "GameSpeed": "GAMESPEED_EPIC",
+                "GameType": "0",
+                "HumanProtocolPhase": "initial",
+                "JournalFormat": "CL9JOURNALS1",
+                "JournalGreetingSequence": "0",
+                "JournalNativeUpdateSerial": "0",
+                "JournalProductionRefundCount": "0",
+                "JournalUnitMessageSequence": "0",
+                "Layout": "2",
+                "LeaderName": "",
+                "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                "PlayerCivilization": "CIVILIZATION_ROME",
+                "PlayerColor": "PLAYERCOLOR_ROME",
+                "Producer": "civ5core64.dll",
+                "RegistrySupplied": "true",
+                "StartEra": "ERA_ANCIENT",
+                "TurnNumber": "128",
+                "WorldSize": "WORLDSIZE_HUGE",
+                "checkpoint_sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67",
+                "journal.city_damage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "metadata_status": "hash-bound",
+              "modified_filetime": "134366723694460748",
+              "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd2bab938fc-758c-1.c5rt",
+              "published": {
+                "client_sha256": "e659c01082f213ed165f7632cd0ea680022cbaa7b04b950b1c63008611061257",
+                "kind": "manual",
+                "name": "C7d T128 30092",
+                "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd2bab938fc-758c-1.c5rt",
+                "sha256": "84cdc1e6fc8f2bafae9d715e7656fdf50bb1377dbeab5470abed0a8a222e0a67"
+              },
+              "turn": 128,
+              "validation": "header and file integrity; native payload not loaded"
+            }
+          ]
+        }
+      ],
+      "loadscreens": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\client\\out\\failed-generation-1\\c7d-loadscreen.json",
+            "bytes": 4405,
+            "sha256": "50744fff23adebb8f48c543e789b66c0fdc81b318e94697627effbde55e69160"
+          },
+          "status": "FAIL",
+          "error": "original LoadScreen did not emit close",
+          "before_continue": {
+            "native": {
+              "active": 0,
+              "paused": 0
+            },
+            "options": [
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_DYNAMIC_TURNS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              },
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_SIMULTANEOUS_TURNS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              },
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_PITBOSS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              }
+            ],
+            "popup_suppression": true
+          },
+          "input": [
+            {
+              "callbacks": [
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "control": "Minimap"
+                    },
+                    77,
+                    121
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/MiniMapPanel",
+                  "control": "Minimap",
+                  "control_source": "",
+                  "diagnostic": null,
+                  "enter_sequence": 480826,
+                  "exit_sequence": 480830,
+                  "handler_line": 96,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  ],
+                  "completed": true,
+                  "context": "InGame/YieldIconManager",
+                  "control": "YieldIconManager",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480833,
+                  "event": "Events.RequestYieldDisplay",
+                  "exit_sequence": 480837,
+                  "handler_line": 581,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  ],
+                  "completed": true,
+                  "context": "InGame/ResourceIconManager",
+                  "control": "ResourceIconManager",
+                  "control_source": "game/Assets/UI/InGame/ResourceIconManager.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480838,
+                  "event": "Events.RequestYieldDisplay",
+                  "exit_sequence": 480841,
+                  "handler_line": 153,
+                  "handler_source": "@game/Assets/UI/InGame/ResourceIconManager.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/MiniMapPanel",
+                  "control": "MiniMapPanel",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480842,
+                  "event": "Events.RequestYieldDisplay",
+                  "exit_sequence": 480847,
+                  "handler_line": 607,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    true
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/EnemyUnitPanel",
+                  "control": "EnemyUnitPanel",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480866,
+                  "event": "Events.WorldMouseOver",
+                  "exit_sequence": 480876,
+                  "handler_line": 1460,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    true
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/EnemyUnitPanel",
+                  "control": "EnemyUnitPanel",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480868,
+                  "exit_sequence": 480874,
+                  "handler_line": 1614,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+                  "phase": "show",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    true
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/UnitPanel",
+                  "diagnostic": null,
+                  "enter_sequence": 480871,
+                  "event": "LuaEvents.EnemyPanelHide",
+                  "exit_sequence": 480872,
+                  "phase": "LuaEvents.EnemyPanelHide"
+                }
+              ],
+              "control": "ActivateButton",
+              "ordinal": 0,
+              "physical": [
+                3330,
+                1974
+              ],
+              "rect": [
+                1515.3333435058594,
+                971,
+                300,
+                32
+              ],
+              "source": "loadscreen.xml"
+            }
+          ]
+        }
+      ],
+      "comparisons": [],
+      "previews": []
+    },
+    {
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\client-out\\c7d-run-r4-reload-02.json",
+        "bytes": 1559,
+        "sha256": "747f45674eab562c0f366ed5ef288c225ab8e9d99dff7e3b93291b870e690d7c"
+      },
+      "name": "r4-reload-02",
+      "scenario": "reload",
+      "command": [
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\client.exe",
+        "--m2",
+        "--sv",
+        "--sv-loaded",
+        "--m4",
+        "reload",
+        "--profile",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\sv-profile.json",
+        "--install",
+        "Z:\\SteamLibrary\\steamapps\\common\\Sid Meier's Civilization V",
+        "--mods",
+        "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS",
+        "--physical",
+        "3834x2120",
+        "--m4-error-preview",
+        "--save",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\core\\AutoSave_Post_0128 BC-0800.Civ5Save",
+        "--core-output",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\run",
+        "--sv-camera",
+        "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\camera.json"
+      ],
+      "cwd": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02",
+      "executable": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\client.exe",
+        "bytes": 12158976,
+        "sha256": "d3d8d0eceaa82eb7fcb6ebb4742c0b38674bc0138ac7f13f9d25dbc059400436"
+      },
+      "exit": 2,
+      "seconds": 669.2695643901825,
+      "log": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\c7d-process.log",
+        "bytes": 192292,
+        "sha256": "98c9e85248516a3a9ca6e7b95069cca688c7db67b192d855d52ef9c9aa3ebc54"
+      },
+      "storage_bytes": 22383413702,
+      "matches_final_binary": true,
+      "ui": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-ui.json",
+            "bytes": 12374,
+            "sha256": "ea94f37433f336b9cfa9dd029597ee1221403327a040c9f4e2b2bbcf7c70d197"
+          },
+          "status": "PASS",
+          "error": null,
+          "frames": {
+            "after-save": {
+              "path": "client/out/m4-frame-after-save.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "298b410c05dd7c566c6aa06de2647a2b72cec2a69cdb4143ff6a353dbe3fdc03"
+            },
+            "game-menu": {
+              "path": "client/out/m4-frame-game-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "298b410c05dd7c566c6aa06de2647a2b72cec2a69cdb4143ff6a353dbe3fdc03"
+            },
+            "hud": {
+              "path": "client/out/m4-frame-hud.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "3fb68f1912cd297d589d00f92575ac47c2ae3658772cad4d4b72e8a7ddfb5363"
+            },
+            "load-auto-filter": {
+              "path": "client/out/m4-frame-load-auto-filter.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "52676dc640df89c12e5395bcac916c1cc4f81b51ac2e11d3635a31cea93decad"
+            },
+            "load-menu": {
+              "path": "client/out/m4-frame-load-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "6c4b90523532912ceb9af46c1a5f13f3e87f1b6b8f4808a21b75f09a8181b954"
+            },
+            "save-menu": {
+              "path": "client/out/m4-frame-save-menu.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "acf4281f24c107a8bb6a150afe0d57b100bc4442c01b8de42dadd4513a11a7f9"
+            },
+            "save-name": {
+              "path": "client/out/m4-frame-save-name.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "b0f01579b8e753c859443126ce86704cb03bc3bcb1a24bd24a9550f27b780ca0"
+            }
+          },
+          "checkpoints": {
+            "after-save": {
+              "sha256": "bf38d20d2412d2893638c3135578c4a2519c70c50b8654625ea2e55bf85017c1"
+            },
+            "before": {
+              "sha256": "00d0e3b03c14452c37ace9a436c868c213ff2816673396ca59b8db6bd7029120"
+            },
+            "before-save": {
+              "sha256": "121036e5dd1977dff195a7046b5d3033229878244dfbf4d1da7ca858feb5a508"
+            }
+          },
+          "input": [
+            {
+              "source": "toppanel.xml",
+              "control": "MenuButton",
+              "physical": [
+                3786,
+                28
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/TopPanel",
+                  "control": "MenuButton",
+                  "phase": "callback",
+                  "handler_source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+                  "handler_line": 951,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "gamemenu.xml",
+              "control": "SaveGameButton",
+              "physical": [
+                1918,
+                725
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "SaveGameButton",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 57,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu/SaveMenu",
+                  "control": "SaveMenu",
+                  "phase": "show",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+                  "handler_line": 639,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "savemenu.xml",
+              "control": "NameBox",
+              "physical": [
+                1406,
+                942
+              ],
+              "ordinal": 0,
+              "callbacks": []
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_RETURN",
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/SaveMenu",
+                  "control": "NameBox",
+                  "phase": "RegisterCallback",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+                  "handler_line": 101,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu/SaveMenu",
+                  "control": "SaveMenu",
+                  "phase": "show",
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/SaveMenu.lua",
+                  "handler_line": 639,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 447,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                }
+              ]
+            },
+            {
+              "source": "gamemenu.xml",
+              "control": "LoadGameButton",
+              "physical": [
+                1918,
+                815
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "LoadGameButton",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 65,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu",
+                  "control": "GameMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+                  "handler_line": 140,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                },
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "show",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 669,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "AutoCheck",
+              "physical": [
+                2746,
+                616
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "AutoCheck",
+                  "phase": "RegisterCheckHandler",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 91,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "AutoCheck",
+              "physical": [
+                2746,
+                616
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "AutoCheck",
+                  "phase": "RegisterCheckHandler",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 91,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "",
+              "physical": [
+                2292,
+                691
+              ],
+              "ordinal": 0,
+              "callbacks": []
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "Button",
+              "physical": [
+                2292,
+                796
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "Button",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 716,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "Button",
+              "physical": [
+                2298,
+                894
+              ],
+              "ordinal": 2,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "Button",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 210,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_RETURN",
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                },
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "Delete",
+              "physical": [
+                1918,
+                1650
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "Delete",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 118,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            },
+            {
+              "source": "own HWND keyboard",
+              "control": "VK_ESCAPE",
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                },
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "LoadMenu",
+                  "phase": "input",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 653,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 1
+                }
+              ]
+            },
+            {
+              "source": "loadmenu.xml",
+              "control": "StartButton",
+              "physical": [
+                2542,
+                1637
+              ],
+              "ordinal": 0,
+              "callbacks": [
+                {
+                  "context": "InGame/GameMenu/LoadMenu",
+                  "control": "StartButton",
+                  "phase": "callback",
+                  "handler_source": "@game/Assets/UI/FrontEnd/LoadMenu.lua",
+                  "handler_line": 30,
+                  "completed": true,
+                  "diagnostic": null,
+                  "return_arity": 0
+                }
+              ]
+            }
+          ],
+          "generation": 0,
+          "save": {
+            "client_sha256": "049381a57d6fc42f0bc95b6ebb65c73c7c935ed79325fa440c9401b9e96f3cb4",
+            "kind": "manual",
+            "name": "C7d T128 26244",
+            "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd655375f49-6684-1.c5rt",
+            "sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09"
+          },
+          "load": {
+            "client_sha256": "049381a57d6fc42f0bc95b6ebb65c73c7c935ed79325fa440c9401b9e96f3cb4",
+            "kind": "manual",
+            "name": "C7d T128 26244",
+            "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd655375f49-6684-1.c5rt",
+            "sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09"
+          },
+          "original_name_sort_clicked": true,
+          "original_auto_filter_clicked": true,
+          "load_return_no_action": true,
+          "load_escape_confirmation": true
+        },
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-ui.json",
+            "bytes": 673,
+            "sha256": "31d37928e47d67886ca8f8a7df54f3c639a4faccf783165cd9043dca51c1419a"
+          },
+          "status": "PASS",
+          "error": null,
+          "frames": {
+            "after-reload": {
+              "path": "client/out/m4-frame-after-reload.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "f78c62eea44c6c966621ae4a4b85346cd67561fa6e2fc0e3352d65531578dbbf"
+            },
+            "hud": {
+              "path": "client/out/m4-frame-hud.png",
+              "physical": [
+                3834,
+                2120
+              ],
+              "sha256": "f78c62eea44c6c966621ae4a4b85346cd67561fa6e2fc0e3352d65531578dbbf"
+            }
+          },
+          "checkpoints": {
+            "before": {
+              "sha256": "986f4b7a6a88a9cf795a544c7ad6dbe1d970bcaa560c2fcd11cfa08ffc2de568"
+            }
+          },
+          "input": [],
+          "generation": 1
+        }
+      ],
+      "cores": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m2-core.json",
+            "bytes": 6574,
+            "sha256": "6457358965420a1c8d1fde5dbf33c59a5a50427d0309f658eba1e3ab44c4c2d2"
+          },
+          "close_success": true,
+          "core_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+          "gamecore_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+          "generation_handle": "1",
+          "load_seconds": 10.858313200005796,
+          "load_success": true,
+          "lua_sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b",
+          "pid": 26244,
+          "save_after": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+          "save_before": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+          "thread": 25312
+        },
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m2-core.json",
+            "bytes": 6600,
+            "sha256": "d08a6491b7f0c3eaf82aca482fc061fe038b7a38e9e958c3d841d0fe36ae8cb1"
+          },
+          "close_success": true,
+          "core_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+          "gamecore_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+          "generation_handle": "2",
+          "load_seconds": 13.244176799998968,
+          "load_success": true,
+          "lua_sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b",
+          "pid": 26244,
+          "save_after": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+          "save_before": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+          "thread": 25312
+        }
+      ],
+      "reload_preparations": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-next.json",
+            "bytes": 6319,
+            "sha256": "20ed8779b7dd47e93d48e7ac53dcaf7f30f442d99c806d6d353c2e295d6857b1"
+          },
+          "value": {
+            "client": {
+              "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+              "header": {
+                "ActivatedMods": [
+                  {
+                    "ModID": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+                    "Version": 17
+                  },
+                  {
+                    "ModID": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+                    "Version": 22
+                  },
+                  {
+                    "ModID": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+                    "Version": 151
+                  }
+                ],
+                "CivilizationName": "",
+                "CurrentEra": "ERA_CLASSICAL",
+                "Difficulty": "HANDICAP_IMMORTAL",
+                "GameSpeed": "GAMESPEED_EPIC",
+                "GameType": 0,
+                "LeaderName": "",
+                "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                "PlayerCivilization": "CIVILIZATION_ROME",
+                "PlayerColor": "PLAYERCOLOR_ROME",
+                "StartEra": "ERA_ANCIENT",
+                "TurnNumber": 128,
+                "WorldSize": "WORLDSIZE_HUGE"
+              },
+              "kind": "manual",
+              "name": "C7d T128 26244",
+              "native_header": {
+                "active_player": 0,
+                "bytes": 1833678,
+                "capabilities": {
+                  "cloud": false,
+                  "map_preview": false,
+                  "native_load_checked": false
+                },
+                "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+                "description": "",
+                "format": "c5rt",
+                "identity": {
+                  "checkpoint": "final",
+                  "commands_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\run\\commands.jsonl",
+                  "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                  "diagnostic_history": "host-events-v2",
+                  "dll_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "fixture_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+                  "host_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+                  "mods": "modded.db-sha256=91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4;gameplay-lua=unsupported;activated-registry-sha256=71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184",
+                  "native_state": "vp-r10-v2",
+                  "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "rules": "VP-5.4.6-43;dll-sha256=9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "runtime_sha256": "54171a307e16c9685f07706674161630dfdbfb347cd73b545b5679e046f0ad62",
+                  "runtime_version": "civ5-x64-save-v1",
+                  "text_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+                },
+                "layout": 2,
+                "metadata": {
+                  "ActivatedDLCJSON": "[\"0e3751a1-f840-4e1b-9706-519bf484e59d\",\"112c22b2-5308-42b6-b734-171ccab3037b\",\"293c1ee3-1176-44f6-ac1f-59663826de74\",\"4255f5f7-d3ab-4e55-acee-4670082040ed\",\"46eaeffc-7b1d-443d-bfc8-f825dfefb094\",\"6da07636-4123-4018-b643-6575b4ec336b\",\"7459ba32-5764-44ae-8e95-01ad0e0efd48\",\"8871e748-29a4-4910-8c57-8c99e32d0167\",\"b3030d39-c0d8-4bc7-91b1-7ad1caf585ab\",\"b685d5de-7cca-4e75-81b4-2f60754e6330\",\"bbb0d085-a0b1-4475-b007-3e549cf3adc3\",\"ea67aed5-5859-4875-bf3a-360fe9e55d1b\",\"ecf7c605-ba11-4cac-8d80-d71306aac471\"]",
+                  "ActivatedModsJSON": "[{\"ModID\":\"8411a7a8-dad3-4622-a18e-fcc18324c799\",\"Version\":17,\"Name\":\"(2) Vox Populi\"},{\"ModID\":\"aec5d10d-f00f-4fc7-b330-c3a1e86c91c3\",\"Version\":22,\"Name\":\"InfoAddict\"},{\"ModID\":\"d1b6328c-ff44-4b0d-aad7-c657f83610cd\",\"Version\":151,\"Name\":\"(1) Community Patch\"}]",
+                  "ActivePlayer": "0",
+                  "CivilizationName": "",
+                  "CurrentEra": "ERA_CLASSICAL",
+                  "Difficulty": "HANDICAP_IMMORTAL",
+                  "GameSpeed": "GAMESPEED_EPIC",
+                  "GameType": "0",
+                  "HumanProtocolPhase": "initial",
+                  "JournalFormat": "CL9JOURNALS1",
+                  "JournalGreetingSequence": "0",
+                  "JournalNativeUpdateSerial": "0",
+                  "JournalProductionRefundCount": "0",
+                  "JournalUnitMessageSequence": "0",
+                  "Layout": "2",
+                  "LeaderName": "",
+                  "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                  "PlayerCivilization": "CIVILIZATION_ROME",
+                  "PlayerColor": "PLAYERCOLOR_ROME",
+                  "Producer": "civ5core64.dll",
+                  "RegistrySupplied": "true",
+                  "StartEra": "ERA_ANCIENT",
+                  "TurnNumber": "128",
+                  "WorldSize": "WORLDSIZE_HUGE",
+                  "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+                  "journal.city_damage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "metadata_status": "hash-bound",
+                "modified_filetime": "134366739169685165",
+                "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd655375f49-6684-1.c5rt",
+                "turn": 128,
+                "validation": "header and file integrity; native payload not loaded"
+              },
+              "producer": {
+                "bundle_files": {
+                  "CvGameCore_Expansion2.dll": {
+                    "sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097"
+                  },
+                  "civ5core64.dll": {
+                    "sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826"
+                  },
+                  "civ5core64.lib": {
+                    "sha256": "6c78ad56a3a727094b9348f38dd4310b9eff508f1acb63548662b35c15cc1813"
+                  },
+                  "civ5host64.exe": {
+                    "sha256": "094a862e339f4d5a153d26501b1aa612eb1dbb272263d29723092c421b676329"
+                  },
+                  "host-amd64.manifest": {
+                    "sha256": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef"
+                  },
+                  "r1_lua.dll": {
+                    "sha256": "a97cb9f7047db619edc27d63360438b8f4dbd44a9930d7c17b3bf3e158ce288b"
+                  },
+                  "r1_lua.lib": {
+                    "sha256": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf"
+                  },
+                  "r1_sqlite.dll": {
+                    "sha256": "8c0e4040704ef0b9d324094d22238c9bb2cf5cc816b0d7cc8d5bb1f695a14d65"
+                  },
+                  "zlib1.dll": {
+                    "sha256": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+                  }
+                },
+                "database_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                "localization_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949",
+                "registry_sha256": "71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184"
+              },
+              "schema": "C7d-client-metadata-1",
+              "strategic": {
+                "camera": {
+                  "HD": true,
+                  "center_basis": "core capital grid, own diagnostic choice; MEASURE-C6-CAMERA remains open",
+                  "grid": false,
+                  "label": "declared test camera",
+                  "name": "C6c-declared-C6b-camera-v1",
+                  "overlay": "normal",
+                  "pan": [
+                    14669,
+                    16448
+                  ],
+                  "phaseU": 0,
+                  "provenance": "explicit diagnostic stimulus; restored native camera UNKNOWN",
+                  "renderer_viewport": [
+                    3834,
+                    2120
+                  ],
+                  "show_city_banners": false,
+                  "target": {
+                    "format": "RGBA8 UNORM",
+                    "samples": 1
+                  },
+                  "zoom": 1
+                },
+                "enabled": true
+              }
+            },
+            "client_contexts_closed": true,
+            "client_listeners_updates_cleared": true,
+            "next": {
+              "client_sha256": "049381a57d6fc42f0bc95b6ebb65c73c7c935ed79325fa440c9401b9e96f3cb4",
+              "kind": "manual",
+              "name": "C7d T128 26244",
+              "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd655375f49-6684-1.c5rt",
+              "sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09"
+            },
+            "order": [
+              "GameEvents",
+              "pending",
+              "AI_progress",
+              "city_selection",
+              "locale"
+            ],
+            "status": "ready_to_close_lua"
+          }
+        }
+      ],
+      "save_publications": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-saves.json",
+            "bytes": 7201,
+            "sha256": "65fcaafb2b0cd4f3068243f0b9ce33086ecb1ae4e916bc2cd56b3c235c98c60e"
+          },
+          "value": [
+            {
+              "active_player": 0,
+              "bytes": 1833678,
+              "capabilities": {
+                "cloud": false,
+                "map_preview": false,
+                "native_load_checked": false
+              },
+              "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+              "confirmed": false,
+              "description": "",
+              "format": "c5rt",
+              "header": {
+                "active_player": 0,
+                "bytes": 1833678,
+                "capabilities": {
+                  "cloud": false,
+                  "map_preview": false,
+                  "native_load_checked": false
+                },
+                "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+                "description": "",
+                "format": "c5rt",
+                "identity": {
+                  "checkpoint": "final",
+                  "commands_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\run\\commands.jsonl",
+                  "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                  "diagnostic_history": "host-events-v2",
+                  "dll_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "fixture_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+                  "host_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+                  "mods": "modded.db-sha256=91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4;gameplay-lua=unsupported;activated-registry-sha256=71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184",
+                  "native_state": "vp-r10-v2",
+                  "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                  "rules": "VP-5.4.6-43;dll-sha256=9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                  "runtime_sha256": "54171a307e16c9685f07706674161630dfdbfb347cd73b545b5679e046f0ad62",
+                  "runtime_version": "civ5-x64-save-v1",
+                  "text_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+                },
+                "layout": 2,
+                "metadata": {
+                  "ActivatedDLCJSON": "[\"0e3751a1-f840-4e1b-9706-519bf484e59d\",\"112c22b2-5308-42b6-b734-171ccab3037b\",\"293c1ee3-1176-44f6-ac1f-59663826de74\",\"4255f5f7-d3ab-4e55-acee-4670082040ed\",\"46eaeffc-7b1d-443d-bfc8-f825dfefb094\",\"6da07636-4123-4018-b643-6575b4ec336b\",\"7459ba32-5764-44ae-8e95-01ad0e0efd48\",\"8871e748-29a4-4910-8c57-8c99e32d0167\",\"b3030d39-c0d8-4bc7-91b1-7ad1caf585ab\",\"b685d5de-7cca-4e75-81b4-2f60754e6330\",\"bbb0d085-a0b1-4475-b007-3e549cf3adc3\",\"ea67aed5-5859-4875-bf3a-360fe9e55d1b\",\"ecf7c605-ba11-4cac-8d80-d71306aac471\"]",
+                  "ActivatedModsJSON": "[{\"ModID\":\"8411a7a8-dad3-4622-a18e-fcc18324c799\",\"Version\":17,\"Name\":\"(2) Vox Populi\"},{\"ModID\":\"aec5d10d-f00f-4fc7-b330-c3a1e86c91c3\",\"Version\":22,\"Name\":\"InfoAddict\"},{\"ModID\":\"d1b6328c-ff44-4b0d-aad7-c657f83610cd\",\"Version\":151,\"Name\":\"(1) Community Patch\"}]",
+                  "ActivePlayer": "0",
+                  "CivilizationName": "",
+                  "CurrentEra": "ERA_CLASSICAL",
+                  "Difficulty": "HANDICAP_IMMORTAL",
+                  "GameSpeed": "GAMESPEED_EPIC",
+                  "GameType": "0",
+                  "HumanProtocolPhase": "initial",
+                  "JournalFormat": "CL9JOURNALS1",
+                  "JournalGreetingSequence": "0",
+                  "JournalNativeUpdateSerial": "0",
+                  "JournalProductionRefundCount": "0",
+                  "JournalUnitMessageSequence": "0",
+                  "Layout": "2",
+                  "LeaderName": "",
+                  "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                  "PlayerCivilization": "CIVILIZATION_ROME",
+                  "PlayerColor": "PLAYERCOLOR_ROME",
+                  "Producer": "civ5core64.dll",
+                  "RegistrySupplied": "true",
+                  "StartEra": "ERA_ANCIENT",
+                  "TurnNumber": "128",
+                  "WorldSize": "WORLDSIZE_HUGE",
+                  "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+                  "journal.city_damage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "metadata_status": "hash-bound",
+                "modified_filetime": "134366739169685165",
+                "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd655375f49-6684-1.c5rt",
+                "turn": 128,
+                "validation": "header and file integrity; native payload not loaded"
+              },
+              "identity": {
+                "checkpoint": "final",
+                "commands_path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\run\\commands.jsonl",
+                "commands_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "db_sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+                "diagnostic_history": "host-events-v2",
+                "dll_sha256": "9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                "fixture_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+                "host_sha256": "2f251e2abc2d8309e97a59b93b33cc0edc07334f6eb643b5dc974c73cfd40826",
+                "mods": "modded.db-sha256=91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4;gameplay-lua=unsupported;activated-registry-sha256=71f906bc84bba9414f2a978214ea061081e2d3f8c6872925b2a52663d15c0184",
+                "native_state": "vp-r10-v2",
+                "parent_save_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                "rules": "VP-5.4.6-43;dll-sha256=9d318b8f5b02cfa5e4b9f0651c6c0773bb8e3ae3eb61e109698c7467a5ec0097",
+                "runtime_sha256": "54171a307e16c9685f07706674161630dfdbfb347cd73b545b5679e046f0ad62",
+                "runtime_version": "civ5-x64-save-v1",
+                "text_sha256": "8d4b61071fce13d8abd3f9eab610f3f741d5ad4c25ec04a44d632c2b9f89c949"
+              },
+              "layout": 2,
+              "metadata": {
+                "ActivatedDLCJSON": "[\"0e3751a1-f840-4e1b-9706-519bf484e59d\",\"112c22b2-5308-42b6-b734-171ccab3037b\",\"293c1ee3-1176-44f6-ac1f-59663826de74\",\"4255f5f7-d3ab-4e55-acee-4670082040ed\",\"46eaeffc-7b1d-443d-bfc8-f825dfefb094\",\"6da07636-4123-4018-b643-6575b4ec336b\",\"7459ba32-5764-44ae-8e95-01ad0e0efd48\",\"8871e748-29a4-4910-8c57-8c99e32d0167\",\"b3030d39-c0d8-4bc7-91b1-7ad1caf585ab\",\"b685d5de-7cca-4e75-81b4-2f60754e6330\",\"bbb0d085-a0b1-4475-b007-3e549cf3adc3\",\"ea67aed5-5859-4875-bf3a-360fe9e55d1b\",\"ecf7c605-ba11-4cac-8d80-d71306aac471\"]",
+                "ActivatedModsJSON": "[{\"ModID\":\"8411a7a8-dad3-4622-a18e-fcc18324c799\",\"Version\":17,\"Name\":\"(2) Vox Populi\"},{\"ModID\":\"aec5d10d-f00f-4fc7-b330-c3a1e86c91c3\",\"Version\":22,\"Name\":\"InfoAddict\"},{\"ModID\":\"d1b6328c-ff44-4b0d-aad7-c657f83610cd\",\"Version\":151,\"Name\":\"(1) Community Patch\"}]",
+                "ActivePlayer": "0",
+                "CivilizationName": "",
+                "CurrentEra": "ERA_CLASSICAL",
+                "Difficulty": "HANDICAP_IMMORTAL",
+                "GameSpeed": "GAMESPEED_EPIC",
+                "GameType": "0",
+                "HumanProtocolPhase": "initial",
+                "JournalFormat": "CL9JOURNALS1",
+                "JournalGreetingSequence": "0",
+                "JournalNativeUpdateSerial": "0",
+                "JournalProductionRefundCount": "0",
+                "JournalUnitMessageSequence": "0",
+                "Layout": "2",
+                "LeaderName": "",
+                "MapScript": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\Gedemon's YnAEMP v25\\EuroGiant.Civ5Map",
+                "PlayerCivilization": "CIVILIZATION_ROME",
+                "PlayerColor": "PLAYERCOLOR_ROME",
+                "Producer": "civ5core64.dll",
+                "RegistrySupplied": "true",
+                "StartEra": "ERA_ANCIENT",
+                "TurnNumber": "128",
+                "WorldSize": "WORLDSIZE_HUGE",
+                "checkpoint_sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09",
+                "journal.city_damage.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "metadata_status": "hash-bound",
+              "modified_filetime": "134366739169685165",
+              "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd655375f49-6684-1.c5rt",
+              "published": {
+                "client_sha256": "049381a57d6fc42f0bc95b6ebb65c73c7c935ed79325fa440c9401b9e96f3cb4",
+                "kind": "manual",
+                "name": "C7d T128 26244",
+                "path": "E:/civ5-c7d-20261016/saves/manual/1dd5dd655375f49-6684-1.c5rt",
+                "sha256": "122d4d0d9b606b0a6d0a4dbb9bb3ad3a55cb99b1dbe64089e27a9e4db2d0cc09"
+              },
+              "turn": 128,
+              "validation": "header and file integrity; native payload not loaded"
+            }
+          ]
+        }
+      ],
+      "loadscreens": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\c7d-loadscreen.json",
+            "bytes": 4795,
+            "sha256": "0d07f55da266664d68494a0581d874a49fd918bcfa10313eb987e9046d07a1f6"
+          },
+          "status": "PASS",
+          "error": null,
+          "before_continue": {
+            "native": {
+              "active": 0,
+              "paused": 0
+            },
+            "options": [
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_DYNAMIC_TURNS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              },
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_SIMULTANEOUS_TURNS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              },
+              {
+                "after": 0,
+                "before": 0,
+                "key": "GAMEOPTION_PITBOSS",
+                "native_game": false,
+                "route": "original LoadScreen PreGame.SetGameOption -> installed guarded native Game.SetOption -> PreGame/Game readback"
+              }
+            ],
+            "popup_suppression": true
+          },
+          "input": [
+            {
+              "callbacks": [
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "control": "ActivateButton"
+                    },
+                    149.66665649414062,
+                    16
+                  ],
+                  "completed": true,
+                  "context": "LoadScreen",
+                  "control": "ActivateButton",
+                  "control_source": "",
+                  "diagnostic": null,
+                  "enter_sequence": 480866,
+                  "exit_sequence": 480878,
+                  "handler_line": 102,
+                  "handler_source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LoadScreen.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  ],
+                  "completed": true,
+                  "context": "InGame/YieldIconManager",
+                  "control": "YieldIconManager",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480881,
+                  "event": "Events.RequestYieldDisplay",
+                  "exit_sequence": 480885,
+                  "handler_line": 581,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  ],
+                  "completed": true,
+                  "context": "InGame/ResourceIconManager",
+                  "control": "ResourceIconManager",
+                  "control_source": "game/Assets/UI/InGame/ResourceIconManager.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480886,
+                  "event": "Events.RequestYieldDisplay",
+                  "exit_sequence": 480889,
+                  "handler_line": 153,
+                  "handler_source": "@game/Assets/UI/InGame/ResourceIconManager.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    0,
+                    0,
+                    {
+                      "x": 0,
+                      "y": 0,
+                      "z": 0
+                    }
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/MiniMapPanel",
+                  "control": "MiniMapPanel",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480890,
+                  "event": "Events.RequestYieldDisplay",
+                  "exit_sequence": 480895,
+                  "handler_line": 607,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    true
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/EnemyUnitPanel",
+                  "control": "EnemyUnitPanel",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480914,
+                  "event": "Events.WorldMouseOver",
+                  "exit_sequence": 480924,
+                  "handler_line": 1460,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+                  "phase": "callback",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    true
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/EnemyUnitPanel",
+                  "control": "EnemyUnitPanel",
+                  "control_source": "mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.xml",
+                  "diagnostic": null,
+                  "enter_sequence": 480916,
+                  "exit_sequence": 480922,
+                  "handler_line": 1614,
+                  "handler_source": "@mods/(1) Community Patch/Core Files/Overrides/EnemyUnitPanel.lua",
+                  "phase": "show",
+                  "result": null,
+                  "results": [],
+                  "return_arity": 0
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [
+                    true
+                  ],
+                  "completed": true,
+                  "context": "InGame/WorldView/UnitPanel",
+                  "diagnostic": null,
+                  "enter_sequence": 480919,
+                  "event": "LuaEvents.EnemyPanelHide",
+                  "exit_sequence": 480920,
+                  "phase": "LuaEvents.EnemyPanelHide"
+                },
+                {
+                  "api": "Lua.callback",
+                  "args": [],
+                  "completed": false,
+                  "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+                  "control": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+                  "control_source": "mods/(4a) Squads for VP/UI/Squads.xml",
+                  "diagnostic": "CL-C4G-DATABASE: save-data provider unavailable",
+                  "enter_sequence": 480927,
+                  "event": "Events.LoadScreenClose",
+                  "exit_sequence": 480930,
+                  "handler_line": 35,
+                  "handler_source": "@mods/(4a) Squads for VP/UI/SquadNames.lua",
+                  "phase": "callback"
+                }
+              ],
+              "control": "ActivateButton",
+              "ordinal": 0,
+              "physical": [
+                3330,
+                1974
+              ],
+              "rect": [
+                1515.3333435058594,
+                971,
+                300,
+                32
+              ],
+              "source": "loadscreen.xml"
+            }
+          ]
+        }
+      ],
+      "comparisons": [
+        {
+          "receipt": {
+            "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\c7d-same-equality.json",
+            "bytes": 3221,
+            "sha256": "873b42682fc66429a0a048dac0c6b9f3863e17e5e2dc76c4506fbb750f994764"
+          },
+          "value": {
+            "reference": {
+              "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\generation-0\\m4-checkpoint-before-save.json",
+              "bytes": 467212,
+              "sha256": "121036e5dd1977dff195a7046b5d3033229878244dfbf4d1da7ca858feb5a508"
+            },
+            "target": {
+              "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-02\\client\\out\\m4-checkpoint-before.json",
+              "bytes": 467212,
+              "sha256": "986f4b7a6a88a9cf795a544c7ad6dbe1d970bcaa560c2fcd11cfa08ffc2de568"
+            },
+            "checkpoint_metadata": {
+              "path": "E:\\civ5-c7d-20261016\\saves\\manual\\1dd5dd655375f49-6684-1.c5rt.client.json",
+              "bytes": 5856,
+              "sha256": "049381a57d6fc42f0bc95b6ebb65c73c7c935ed79325fa440c9401b9e96f3cb4"
+            },
+            "fields": {
+              "observation": {
+                "equal": true,
+                "before_sha256": "5dc287958656fa5e260de119a5cad1566b7a08d211da1c4a4767ad1383f3c6c5",
+                "after_sha256": "5dc287958656fa5e260de119a5cad1566b7a08d211da1c4a4767ad1383f3c6c5",
+                "different_keys": []
+              },
+              "ui": {
+                "equal": true,
+                "before_sha256": "b80ebba39eb19ed48b272073b7972d78e5736838a2037637809149b32e9ada4f",
+                "after_sha256": "b80ebba39eb19ed48b272073b7972d78e5736838a2037637809149b32e9ada4f",
+                "different_keys": []
+              },
+              "hud": {
+                "equal": true,
+                "before_sha256": "1b8cd2f26bfbdb8489576a496f8ed4e3ea81179d1c4a06120f57db1b7309af97",
+                "after_sha256": "1b8cd2f26bfbdb8489576a496f8ed4e3ea81179d1c4a06120f57db1b7309af97",
+                "different_keys": []
+              },
+              "hud_controls": {
+                "equal": false,
+                "before_sha256": "7b2fbfb804ab913dfb931d5d1424db51fd616edfc1e1033dbbca41a046da75c7",
+                "after_sha256": "8c0f8b56597f1bf685474fef30df83a396dd973ef593d1295b40b1400c75dc9c",
+                "different_keys": [
+                  "CurrentTime"
+                ]
+              }
+            },
+            "hash_bound_present_journals": {
+              "city_damage.jsonl": {
+                "before": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "after": {
+                  "bytes": 0,
+                  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                },
+                "saved_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "equal": true
+              }
+            },
+            "all_journal_inventory_differences": {
+              "calls.jsonl": {
+                "before": {
+                  "bytes": 23656977,
+                  "sha256": "2565aff5355adc465f20aaeedb4c15967e9f8bb2e6ba90981ba989db9581f87f"
+                },
+                "after": {
+                  "bytes": 23806242,
+                  "sha256": "5831e1e8078921e7fd91a5d13a7646ad1dc2d0792a1c4627c3b451b909b06855"
+                }
+              }
+            },
+            "scope": "Exact exposed state and every hash-bound present journal. The public header does not enumerate absent journal names; no independent 25-name coverage claim.",
+            "equal": true,
+            "native_generations": [
+              {
+                "pid": 26244,
+                "generation_handle": "1",
+                "load_seconds": 10.858313200005796,
+                "close_success": true
+              },
+              {
+                "pid": 26244,
+                "generation_handle": "2",
+                "load_seconds": 13.244176799998968,
+                "close_success": true
+              }
+            ],
+            "route": "SaveMenu -> LoadMenu -> LoadScreen -> Continue; same process"
+          }
+        }
+      ],
+      "previews": []
+    }
+  ],
   "owner_listing_audit": {
     "scope": "Separate metadata-only before/after directory audit; no owner save contents opened.",
     "before": {
@@ -509,5 +3466,23 @@
       "bytes": 17315,
       "sha256": "c93fd355f6cc8bb7aff0d1505a20f8a9cd67db1c9edc076cb075ad4f2c183d85"
     }
-  }
+  },
+  "compressed_attempts": [
+    {
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\checks-r4-baseline-01\\c7d-compressed-artifacts.json",
+        "bytes": 77972,
+        "sha256": "dc692d21933620f297df7b227a2fdb6a909de6a7f6083c0282de2392d3f029ee"
+      },
+      "files": 124
+    },
+    {
+      "receipt": {
+        "path": "E:\\civ5-c7d-20261016\\runs\\core\\runs\\m4-r4-reload-01\\c7d-compressed-artifacts.json",
+        "bytes": 39407,
+        "sha256": "00d07bbf3a863373423a174a2cd103a42eb672c1401f529d8af338ae50677ff5"
+      },
+      "files": 69
+    }
+  ]
 }

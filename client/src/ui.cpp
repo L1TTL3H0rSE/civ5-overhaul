@@ -994,10 +994,25 @@ bool UI::input(Node *n, unsigned msg, int wp, int lp) {
 bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
     if (!n->visible())
         return false;
-    Rect childClip = n->noClip ? clip : intersect(clip, n->rect);
-    for (size_t i = n->children.size(); i > 0; --i)
-        if (mouse(n->children[i - 1], msg, p, childClip))
+    // Match draw traversal: ordinary containers do not clip their children.
+    Rect panelClip = clip;
+    if (n->type == "ScrollPanel") {
+        panelClip = intersect(clip, n->rect);
+        if (!flag(n->xml.get("FullClip"))) {
+            if (n->vertical) { panelClip.x = 0; panelClip.w = screen.x; }
+            else { panelClip.y = 0; panelClip.h = screen.y; }
+        }
+    }
+    for (size_t i = n->children.size(); i > 0; --i) {
+        Node *child = n->children[i - 1];
+        if (n->type == "Stack" && (child->size.x == 0 || child->size.y == 0)) continue;
+        Rect childClip = clip;
+        if (n->type == "ScrollPanel") {
+            if (!child->outsideX && !child->outsideY) childClip = panelClip;
+        } else if (n->type != "Stack" && child->noClip) childClip = Rect(0, 0, screen.x, screen.y);
+        if (mouse(child, msg, p, childClip))
             return true;
+    }
     bool inside = hit(n->rect, p, clip);
     if (msg == 512)
         n->hover = inside;
@@ -1410,6 +1425,26 @@ void uiSelfTest() {
         void cleanup(Node *) { ++cleanups; }
     } hooks;
     Vfs v("", "", "client/spec");
+    {
+        // LoadScreen Continue sits below its short MainStack, over the minimap.
+        UI clicks(v, 200, 200, 2, false);
+        clicks.root = new Node("Context"); clicks.root->rect = Rect(0, 0, 100, 100);
+        Node *background = new Node("Button"); background->parent = clicks.root;
+        background->rect = Rect(0, 0, 100, 100); clicks.root->children.push_back(background);
+        Node *stack = new Node("Stack"); stack->parent = clicks.root;
+        stack->rect = Rect(20, 20, 10, 10); clicks.root->children.push_back(stack);
+        Node *button = new Node("GridButton"); button->parent = stack;
+        button->rect = Rect(20, 70, 30, 20); button->size = Vec(30, 20); stack->children.push_back(button);
+        MSG message = {}; message.lParam = MAKELPARAM(60, 160); message.message = WM_LBUTTONDOWN;
+        windowInput(clicks, message);
+        require(button->armed && !background->armed, "visible out-of-stack Continue must receive the shared mouse input");
+        message.message = WM_LBUTTONUP; windowInput(clicks, message);
+        require(!button->armed, "Continue release clears the pressed state");
+        stack->type = "ScrollPanel"; stack->xml.attr["FullClip"] = "1";
+        message.message = WM_LBUTTONDOWN; windowInput(clicks, message);
+        require(!button->armed && background->armed, "scroll-clipped controls must not intercept the mouse");
+        message.message = WM_LBUTTONUP; windowInput(clicks, message);
+    }
     {
         UI capture(v,200,200,2,false);capture.root=new Node("Context");capture.root->source="TopPanel.xml";
         Node *label=new Node("Label");label->parent=label->owner=capture.root;label->assigned=true;capture.root->children.push_back(label);
