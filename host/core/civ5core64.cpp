@@ -56,6 +56,7 @@ void checkHandle(civ5core_handle id, bool allowPending = false, bool allowHook =
 void checkLoaded(civ5core_handle id, bool allowPending = false, bool allowHook = false) {
     checkHandle(id, allowPending, allowHook);
     requireCore(core->loaded && !core->failed && g.status != "fail", "operation requires a healthy loaded core; close after an error");
+    cl12RunningMemoryGate();
 }
 void ensureBoundary() {
     if (!core->boundary.empty()) return;

@@ -839,6 +839,7 @@ static void restoreSelection(const RuntimeSaveHistory& history) {
 #endif
 
 #include "tutorial_settings.h"
+#include "cl12_probe/memory.h"
 struct Engine : EngineStubs {
     bool tutorialConfigured;
     int tutorialLevel;
@@ -1326,6 +1327,7 @@ struct Engine : EngineStubs {
         greetingPlayer = player; ui.diploActive = true;
     }
     void update(ICvGame1* game) {
+        cl12RunningMemoryGate();
         ++g.nativeUpdateSerial; g.insideNativeUpdate = true;
         { CL9_SCOPE(NativeUpdate) game->Update(); }
         g.insideNativeUpdate = false;
