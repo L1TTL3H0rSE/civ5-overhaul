@@ -1,3 +1,48 @@
+# CL14
+
+**PARTIAL — ENGINE, 17 October 2026 (Claude Code, Opus 5.5).** The original TradeLogic
+Refuse now completes inside `civ5core_lua_pending_response`. The staged state-4
+`ClearItems` clears the UI scratch deal at the original point (TradeLogic
+`OnBack` clears before `DequeuePopup`). A `CreateDeal`+`CopyFrom` backup is
+restored on any refusal. The nested NotificationPanel `UpdateCivListNow` reads
+of the cleared deal (`IsPossibleToTradeItem` at 1526/1531/1543/1560) are
+admitted, and so is the minor-row `CanMajorBullyGold`
+(CityStateStatusHelper.lua:203). Variant choice: an eager clear can be measured
+as equal without re-deriving CvDeal rules, because the reads run on the real
+native object in the original state.
+
+Final-bundle native probe `state14-08` (exit 0): inside the answerless state-4
+response the scratch deal has 0 items. `IsPossibleToTradeItem(gold)` is true
+for all 13 met majors, against false for all 13 on the filled deal: without the
+clear the ribbon's gold column would differ. The raw pair (50,357,477-byte
+snapshots) has **0 changed bytes**, and the scratch dump after the refusal
+equals the dump before. Nine atomic refusals change 0 bytes each: ChangeGold,
+wrong recipient/arity, AddGoldTrade, a second ClearItems,
+GetTotalValueToMe(deal), wrong-speaker close, duplicate close and a second leave.
+The 12 CL12 window pairs and the state-12 response pair are again 0 bytes.
+Installed TradeLogic `OnBack` is **accepted: `diplomacy_choice 16 0`**, with the
+nested chain values inside the answer equal to those of the refused response.
+The run reaches T129 mandatory_choice (blocking_type 2), and the standalone
+replay is byte-equal. The native R129 tail admits everything on the path with
+no new admission: DoSelectCityAtPlot, the original CityView
+`Game.CityPushOrder(Library)` via the choice response, the continuation, three
+fortifies and End Turn. It reaches **T130**.
+
+Unchanged client (client.exe 877a0e5f..., built from this worktree, final core
+7bc2ce11): Back accepted (9 0), Refuse accepted (16 0), all ten leader-message
+subscribers complete. The continuation returns T129 mandatory_choice, where the
+client's own M3 loop stops ("C5d unexpected decision: null"; it expects only
+diplomacy decisions while `m3_pending`). Client R129 actions/H130: NOT reached
+(client work).
+
+Bundle `E:/civ5-cl14-20261017/host-out/cl14` (for `E:/civ5-bundles/cl14`):
+civ5core64.dll 7bc2ce11188a1ccc639576939c26e40f41959eab01a177ad519c5f23c8ae2568,
+civ5host64.exe 093100307f698ada080bcc92eed65d96c70a403a4a42fc67113fca415f9e405e.
+CvGameCore_Expansion2.dll 5acc5e02..., r1_lua 6811db72... and r1_sqlite
+2e6fcab7... are **reused from CL13 by hash**; their sources are unchanged, so
+there is no relink. Memory gate decision 118 is in `host/memory_gate.py`.
+Regressions on the final bundle (one native slot): **20 PASS / 2 FAIL / 138 NOT RUN** (CL13's 66 PASS rows: 7 PASS, 0 FAIL, 59 NOT RUN; CL13's 94 NOT RUN rows: 13 PASS, 2 FAIL, 79 NOT RUN); FAIL: cl8-refusals (a pre-CL12 expectation that `pcall(UI.HasMadeProposal, 0)` refuses; since CL12/CL13 it is a listed callback read for the pending recipient, and CL14 does not touch it) and trade-accept-hostile (the engine's own open check refused at 4044 MB before GameCore loaded, after the Python gate admitted on pagefile room; the gate now also requires raw 4096 for open/load). All seven cl8-* and 13 trade-* rows ran. 15 cl9-choice rows stopped at the harness's bundle-path assertion (CIV5_CL14_BUNDLE unset) before any native step: NOT RUN, raw FAIL receipts kept.
+
 # CL13
 
 **PARTIAL — ENGINE, 17 October 2026.** The original answer transactions of

@@ -222,6 +222,9 @@ CIV5CORE_API int civ5core_lua_dispatch_pending(civ5core_handle handle, lua_State
 // In this call, scratch ClearItems remains state-4 offer-refusal preparation only.
 // CL13: UI.HasMadeProposal(recipient) and UI.IsAIRequestingConcessions() are readable inside it
 // ("response_reads"); after a staged ClearItems, non-Deal reads that do not pass the scratch deal remain.
+// CL14: the staged ClearItems clears the scratch deal at the original point (before DequeuePopup);
+// pure reads of the cleared deal (receiver or argument) are admitted and a refused response
+// restores the scratch deal from a backup copy. Mutations and second answers stay refused.
 CIV5CORE_API int civ5core_lua_pending_response(civ5core_handle handle, lua_State* state, int callback_index);
 CIV5CORE_API const char* civ5core_pending_lua_operations(civ5core_handle handle);
 /* Connect the client's existing C4l GameEvents namespace to native synchronous

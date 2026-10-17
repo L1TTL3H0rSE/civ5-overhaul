@@ -2,6 +2,7 @@
 namespace {
 void cl8Answer(const char*,int,int);
 int cl8Integer(lua_State*,int);
+bool cl8ReadAllowed(const std::string&,const char*);
 bool cl8StageAnswer(const char* type,int choice,int giver) {
     Cl8PendingResponse& response=core->engine.response;
     if(!response.active) return false;
@@ -19,7 +20,33 @@ bool cl8StageClear(lua_State* L,const char* type,const char* name) {
     core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
     bool same=lua_rawequal(L,1,-1)!=0; lua_pop(L,1);
     requireCore(same,"ClearItems requires the pending scratch deal");
+    // CL14: TradeLogic OnBack clears before DequeuePopup, so the nested chain reads an empty
+    // scratch deal. Clear it for real at that point; a refused response restores this copy.
+    CvInterfacePtr<ICvGameDeals1> deals(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetGameDeals());
+    response.backup=deals->CreateDeal();
+    CvInterfacePtr<ICvDeal1> backup(deals->GetDeal(response.backup));
+    requireCore(backup.get()!=NULL,"scratch deal backup allocation failed");
+    backup->CopyFrom(scratch.get());
     response.clear=true; return true;
+}
+// Drop the backup; on refusal first copy it back over the eagerly cleared scratch deal.
+void cl14ReleaseBackup(unsigned& index,bool restore) {
+    if(index==UINT_MAX) return;
+    CvInterfacePtr<ICvGameDeals1> deals(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetGameDeals());
+    if(restore) {
+        CvInterfacePtr<ICvDeal1> backup(deals->GetDeal(index));
+        CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
+        if(backup.get() && scratch.get()) scratch->CopyFrom(backup.get());
+    }
+    deals->DestroyDeal(index); index=UINT_MAX;
+}
+// CL14: after the eager clear, pure Deal reads see the original's empty UI buffer.
+bool cl14ClearedDealRead(lua_State* L,const char* name) {
+    if(!cl8ReadAllowed("Deal",name) || lua_gettop(L)<1) return false;
+    CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
+    core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
+    bool same=lua_rawequal(L,1,-1)!=0; lua_pop(L,1);
+    return same;
 }
 bool cl8FollowupLeave() {
     Cl8PendingResponse& response=core->engine.response;
@@ -60,7 +87,7 @@ void cl8InstallResponseUi(lua_State* L) {
 }
 }
 extern "C" int civ5core_lua_pending_response(civ5core_handle id,lua_State* L,int callback) {
-    coreError.clear(); bool entered=false,rootUp=false;
+    coreError.clear(); bool entered=false,rootUp=false; unsigned backup=UINT_MAX;
     try {
         checkClientLua(id,L,true);
         requireCore(!core->engine.opinionRead,"CL11 pending response refused during opinion callbacks");
@@ -77,14 +104,19 @@ extern "C" int civ5core_lua_pending_response(civ5core_handle id,lua_State* L,int
         }
         Cl8PendingResponse response=core->engine.response;
         requireCore(!response.invalid && !response.type.empty(),"pending response was refused or did not select one answer");
-        core->engine.response=Cl8PendingResponse(); entered=false;
+        backup=response.backup; core->engine.response=Cl8PendingResponse(); entered=false;
         int sequence=core->sequence;
         cl8Answer(response.type.c_str(),response.choice,response.giver);
         requireCore(core->sequence==sequence+1,"pending response did not submit exactly once");
+        cl14ReleaseBackup(backup,false);
         if(response.repeatCount>=0) core->engine.ui.SetOfferTradeRepeatCount(response.repeatCount);
         return 1;
     } catch(const std::exception& error) {
-        if(entered) { core->engine.leaderRootUp=rootUp; core->engine.response=Cl8PendingResponse(); }
+        if(entered) {
+            backup=core->engine.response.backup;
+            core->engine.leaderRootUp=rootUp; core->engine.response=Cl8PendingResponse();
+        }
+        try { cl14ReleaseBackup(backup,true); } catch(const std::exception&) {}
         coreError=error.what(); return 0;
     }
 }

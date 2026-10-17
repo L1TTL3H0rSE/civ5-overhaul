@@ -1708,3 +1708,127 @@ Reproduce with `host/cl13_probe/{prepare,refresh_aborts,build,finish}.py`,
 `state13.py --name N`, `localization.py --name N`, `client.py layout|build|m3-direct`,
 `fonts.py`, `deploy_client.py`, `regressions.py`, `ledger.py`, `evidence.py`;
 set `CIV5_CL13_BUNDLE` to an absolute path (probes change directory).
+
+## CL14
+
+CL14 completes the state-4 answer that C5h's unchanged client reached on the
+CL13 bundle: the original EUI TradeLogic Refuse (`OnBack`, TradeLogic.lua:517)
+inside `civ5core_lua_pending_response`. Public C signatures are unchanged;
+`civ5core_pending_lua_operations` keeps its keys and only the
+`after_staged_clear` text grows. The bounded
+[evidence](../../stand/evidence/cl14-refuse-chain.json) indexes runs, raw pairs,
+identities, gate logs and the regression ledger.
+
+### Eager clear at the original point
+
+The original `OnBack` calls `g_Deal:ClearItems()` **before**
+`UIManager:DequeuePopup`, so the nested LeaderHeadRoot show(false) ->
+`LuaEvents.EUILeaderHeadRoot` -> NotificationPanel `UpdateCivListNow` chain
+always reads an empty UI scratch deal. CL8-CL13 staged that clear as a flag and
+refused every read of the still-filled deal, which stopped C5h at
+NotificationPanel.lua:1526. Two variants were possible: emulate an empty view
+for each Deal read, or perform the clear at the original point with an atomic
+undo. CL14 takes the second, because it can be measured as equal without
+re-deriving any CvDeal rule: the reads run on the real native object in exactly
+the original state.
+
+- The staged `ClearItems` (same preconditions as before: the exact scratch
+  receiver, no extra argument, state 4, no prior clear or answer) first copies
+  the scratch deal into a backup (`ICvGameDeals1::CreateDeal` +
+  `ICvDeal1::CopyFrom`; `CvDeal::operator=` copies every member), then runs the
+  native `ClearItems`.
+- A refused response (any refused call, Lua error, no answer, failed submit)
+  copies the backup back over the scratch deal; an accepted one drops it. The
+  deal counter and the deal list are not serialized (`CvGameDeals` writes neither),
+  and the native refusal command clears the scratch deal as well (`trade.h`), so
+  an accepted answer ends in the same state as before.
+- After the clear, pure CL8 `Deal` reads whose receiver is the scratch deal are
+  admitted, as are non-Deal reads that take it as an argument. The trace and the
+  installed sources give one Deal read in this chain: `Deal.IsPossibleToTradeItem`
+  at NotificationPanel.lua 1526 (gold), 1531 (GPT), 1543 and 1560 (resources,
+  both directions); line 1511 is commented out, and the `GetOtherPlayer`/iterator
+  uses (867-871) belong to the tooltip handler. The minor-civ rows then reach
+  `Player.CanMajorBullyGold` (CityStateStatusHelper.lua:203 via
+  `UpdateCityStateStatusIconBG`). This CL10 cache read is already admitted in the
+  state-12 response and the pending window; it is now admitted after the clear
+  too. The other cache reads in CityStateStatusHelper (`GetFriendshipChangePerTurnTimes100`,
+  `CanMajorStartProtection`, `GetMajorBullyValue`) are tooltip-only and stay
+  refused after the clear.
+- Unchanged: Deal mutations, a second `ClearItems`, cache reads that take the
+  deal (`GetTotalValueToMe`), wrong-speaker or duplicate `DoTradeScreenClosed`,
+  a second `RequestLeaveLeader` and every unlisted call refuse and invalidate the
+  transaction atomically. Nothing is submitted, and the scratch deal is restored.
+
+### Measurements
+
+The native probe `host/cl14_probe/state14.py` runs on the final bundle (attached
+core plus standalone replay) and keeps CL13's checks. For state 4 it adds the
+NotificationPanel scratch-deal reads and the minor-row `CanMajorBullyGold` to the
+in-response chain. On the final bundle (`state14-08`), inside the answerless
+response the deal reads `items=0`, `next=nil`. `IsPossibleToTradeItem(gold)`
+returns true for all 13 met majors, where the same read on the filled deal (two
+open-borders items and a GPT item) returns false for all 13. Without the clear,
+the ribbon's gold column would therefore differ from the original. The
+resource answers and `CanMajorBullyGold` are equal in both views. The raw pair changes 0 serialized bytes, and the scratch dump
+afterwards equals the dump before. Nine atomic refusals each change 0 bytes,
+leave the request log unchanged and restore the dump. Installed TradeLogic
+`OnBack` submits `1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -`, and the chain
+values inside the accepted answer equal those of the refused one. The run ends
+at T129 `pending_decision`/`mandatory_choice`, blocking_type 2, and the
+standalone host replay is byte-equal.
+
+### Bundle
+
+`host/cl14_probe/finish.py` packages `E:/civ5-cl14-20261017/host-out/cl14`.
+build-01 rebuilt `db_x64`, `host` and `civ5host64`; build-02 rebuilt `civ5core64`
+from the final sources. `CvGameCore_Expansion2`, `r1_lua` and `r1_sqlite` (DLL,
+PDB, import library) are CL13's, reused byte-for-byte by hash
+(`CvGameCore_Expansion2.dll` 5acc5e02...), because their sources are unchanged:
+there is no gamecore relink and so no 43-civ link gate. No VP patch was added.
+
+### Unchanged client and the R129 path
+
+The unchanged client built from this worktree (client.exe 877a0e5f..., CL13
+recipe `client.py layout|build|m3-direct`, P2 physical, C7d x2 fonts in private
+profiles) on build-02's core (`cl14-m3-02`): the original Back answer is accepted
+(`9 0`), and the original Refuse enters the response. The whole nested chain
+completes, and `civ5core_lua_pending_response` **accepts `16 0`**. The client's
+load scheduler continues, and the engine returns the contracted R129 boundary:
+T129 `pending_decision`, `mandatory_choice`, blocking_type 2, legal phase
+`human_active`. The client stops there with its own "C5d unexpected decision:
+null": its M3 loop accepts only the two diplomacy decisions while `m3_pending`
+is set, so the production notification, CityView, the fortifies and H130 are
+not reached through the client. This is client work (C5i/C5h). On build-01
+(`cl14-m3-01`) the same client stopped at CityStateStatusHelper.lua:203, which
+is what led to the `CanMajorBullyGold` admission.
+
+The native tail of `state14.py` covers the rest of the M3 script on the final
+bundle. `UI.DoSelectCityAtPlot(Rome)` makes the city screen come up. The original
+CityView `Game.CityPushOrder(city, 1, Library, ...)` goes through
+`civ5core_lua_choice_response` and submits
+`production_push 1 0 BUILDING_LIBRARY`. `end_turn_interactive` completes the
+suspended T128 operation (T129, `human_active`). Fortify 1002, 1003 and 1758 are
+accepted, and End Turn returns at **T130** (`pending_decision`/`mandatory_choice`,
+blocking_type 2). No new engine admission is needed on this path. The fortifies
+and End Turn use the core's legal commands, not the original UnitPanel or
+ActionInfoPanel Lua, because the client does not reach those controls. The live
+C5e refusal rules (Escape, stale, duplicate, wrong speaker) are measured natively
+only: duplicate close, wrong-speaker close, second clear and second leave refuse
+atomically. Live measurement in the client is NOT RUN, because its loop stops at
+R129.
+
+### Regressions and memory gate
+
+`regressions.py --workers 1` runs on the final bundle in this order: rows on
+the response/deal surface (`cl8-*`, `trade-*`), then CL13's other NOT RUN rows,
+then CL13's 66 PASS rows. `ledger.py` verifies the receipts against
+`final-source-manifest.json`: **20 PASS / 2 FAIL / 138 NOT RUN**. All seven `cl8-*` rows ran; six PASS and `cl8-refusals` FAILs. All 13 `trade-*` rows PASS except `trade-accept-hostile`, whose engine open refused at 4044 MB before GameCore loaded (admission, not gameplay; its rerun did not fit the budget). Also PASS: `cl5-cancel` and `cl3-t129`. Fifteen `cl9-choice-*` rows stopped at the harness's bundle-path assertion (`CIV5_CL14_BUNDLE` unset) after 0.2 s, before any native step; they are NOT RUN with their raw FAIL receipts kept. The rest are NOT RUN by budget.
+`cl8-refusals` fails on a pre-CL12 expectation. Its UI inventory expects
+`pcall(UI.HasMadeProposal, 0)` to refuse, but since CL12/CL13 that is a listed
+callback read for the pending recipient (`callback_reads`, `civ-list-reads.json`).
+CL14 does not touch it, and the row was NOT RUN in CL12 and CL13. Its
+expectation needs a CL12-profile allowance: editing the receipt's input after
+the run would invalidate the ledger, so the file is left unchanged here.
+`host/memory_gate.py` applies decision 118; open/load phases also require raw
+free commit >= 4096 because the engine's own check (unchanged) counts only that.
+

@@ -156,22 +156,18 @@ int cl8NativeCall(lua_State* L) {
                 "CL8 operation refused during a mandatory human choice");
         } else if(core->busy) {
             requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");
-            if(cl8StageClear(L,type,name)) return 0;
-            // CL13: after the staged clear only the refusal mutates; reads that cannot observe the
-            // uncleared scratch deal (no Deal receiver) remain available to the hide/show chain.
-            if(core->engine.response.active && core->engine.response.clear && strcmp(name,"DoTradeScreenClosed")) {
-                CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
-                core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
-                bool passed=false;
-                for(int i=lua_gettop(L)-1;i>=1 && !passed;--i) passed=lua_rawequal(L,i,-1)!=0;
-                lua_pop(L,1);
-                requireCore(!passed,"a staged ClearItems refuses reads of the uncleared scratch deal");
-            }
+            // CL14: a staged ClearItems now runs natively below (the original order), with a backup.
+            if(cl8StageClear(L,type,name)) goto admitted;
+            // After the clear only the refusal mutates; non-Deal reads and pure reads of the cleared
+            // scratch deal (receiver or argument) observe what the original's nested chain observes.
             if(core->engine.response.active && core->engine.response.clear)
                 requireCore((!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"))
-                    || (strcmp(type,"Deal") && (cl8ReadAllowed(type,name) || cl12CallbackRead(type,name)
-                        || (!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies")))),
-                    "a staged ClearItems permits only the matching offer-refusal call and non-deal reads");
+                    || (strcmp(type,"Deal") ? (cl8ReadAllowed(type,name) || cl12CallbackRead(type,name)
+                        || (!strcmp(type,"Player") && (!strcmp(name,"GetEspionageSpies")
+                            // CL14: CityStateStatusHelper.lua:203 (civ-list minor rows); a CL10 cache read
+                            // admitted in the state-12 response; no Deal receiver or argument.
+                            || !strcmp(name,"CanMajorBullyGold")))) : cl14ClearedDealRead(L,name)),
+                    "a staged ClearItems permits only the matching offer-refusal call and reads of the cleared scratch deal");
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             opinion=cl11OpinionRead(type,name);
             bool spies=!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies");
@@ -208,6 +204,7 @@ int cl8NativeCall(lua_State* L) {
         if(core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         coreError=error.what(); failed=true;
     }
+admitted:
     if(failed) return luaL_error(L,"%s",coreError.c_str());
     int count=lua_gettop(L);
     lua_pushvalue(L,lua_upvalueindex(2)); lua_insert(L,1);
@@ -353,7 +350,7 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
             while(names>>name) coreJson+=","+jstr(std::string(cl12CallbackReads[i].type)+"."+name);
         }
         coreJson+="],\"response_reads\":[\"UI.HasMadeProposal\",\"UI.IsAIRequestingConcessions\"],"
-            "\"after_staged_clear\":\"Player.DoTradeScreenClosed and non-Deal reads/callback_reads\"";
+            "\"after_staged_clear\":\"Player.DoTradeScreenClosed, non-Deal reads/callback_reads and pure reads of the eagerly cleared scratch deal; Player.CanMajorBullyGold\"";
         coreJson+=",\"callback_effects\":[{\"operation\":\"Deal.ClearItems\",\"state\":12,\"receiver\":\"UI scratch\"},"
             "{\"operation\":\"Deal.SetFromPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"recipient\"},"
             "{\"operation\":\"Deal.SetToPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"}],\"reads\":[";
