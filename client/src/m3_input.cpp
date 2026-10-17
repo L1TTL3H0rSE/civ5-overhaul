@@ -201,11 +201,57 @@ class M3Input {
         }
         save();
     }
+    // C5j live C5e refusals: the client's own answer gate on the live pending envelope;
+    // each must refuse with zero submitted commands and an unchanged native sequence.
+    void refusal(const std::string &kind, J stamp, const std::string &request) {
+        J before = readCore(lua, "civ5core_legal_commands"), row = J::object(), input = J::object();
+        size_t commands = lua.effects["cl5_commands"].a.size();
+        row["kind"] = kind; row["phase"] = before["phase"];
+        try {
+            // Duplicate: the answered decision's own envelope, rebuilt exactly as a new click would.
+            if (stamp.type == J::Null) stamp = m3PendingStamp(before, lua.coreHandle);
+            input["stamp"] = stamp; input["pending_request"] = request; row["input"] = input;
+            m3PendingRequest(before, input, lua.coreHandle, lua.providerState["last_command_request"].str()); row["refused"] = false; }
+        catch (const std::exception &e) { row["refused"] = true; row["error"] = e.what(); }
+        J after = readCore(lua, "civ5core_legal_commands");
+        row["commands_submitted"] = (int)(lua.effects["cl5_commands"].a.size()-commands);
+        row["sequence_unchanged"] = before["next_sequence"].dump() == after["next_sequence"].dump();
+        row["status"] = row["refused"].boolean() && row["commands_submitted"].num() == 0 && row["sequence_unchanged"].boolean() ? "PASS" : "FAIL";
+        report["live_refusals"].add(row); save();
+    }
+    std::string offered(const J &legal) {
+        for (size_t i = 0; i < legal["commands"].a.size(); ++i) {
+            const J &c = legal["commands"][i];
+            if (c["type"].str() == "diplomacy_choice" && c["x"].dump() == legal["diplomacy"]["from"].dump() && c["y"].num(-1) == 0) return c["request"].str();
+        }
+        return "";
+    }
+    // Escape posted to our own window: the focused original handler consumes it; nothing may be submitted.
+    void escape(const std::string &where) {
+        J before = readCore(lua, "civ5core_legal_commands"), row = J::object();
+        size_t commands = lua.effects["cl5_commands"].a.size(), calls = lua.calls.a.size();
+        row["kind"] = "escape"; row["where"] = where;
+        require(PostMessageW(renderer.window, WM_KEYDOWN, VK_ESCAPE, 0x00010001) && PostMessageW(renderer.window, WM_KEYUP, VK_ESCAPE, 0xC0010001), "C5j Escape enqueue");
+        MSG message; int delivered = 0;
+        while (PeekMessageW(&message, renderer.window, 0, 0, PM_REMOVE)) {
+            if (message.message == WM_KEYDOWN || message.message == WM_KEYUP) { ++delivered; windowInput(ui, message); }
+            TranslateMessage(&message); DispatchMessageW(&message);
+        }
+        lua.pump();
+        row["delivered"] = delivered; row["callbacks"] = J::array();
+        for (size_t i = calls; i < lua.calls.a.size(); ++i) if (lua.calls[i]["api"].str() == "Lua.callback") row["callbacks"].add(lua.calls[i]);
+        J after = readCore(lua, "civ5core_legal_commands");
+        row["commands_submitted"] = (int)(lua.effects["cl5_commands"].a.size()-commands);
+        row["sequence_unchanged"] = before["next_sequence"].dump() == after["next_sequence"].dump();
+        row["refused"] = row["commands_submitted"].num() == 0;
+        row["status"] = delivered == 2 && row["refused"].boolean() && row["sequence_unchanged"].boolean() ? "PASS" : "FAIL";
+        report["live_refusals"].add(row); save();
+    }
   public:
     M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
     void run() {
         report["schema"] = "C5d-original-controls-1"; report["status"] = "RUNNING"; report["actions_completed"] = 0;
-        report["decisions_completed"] = 0;
+        report["decisions_completed"] = 0; report["live_refusals"] = J::array();
         report["attempts"] = J::array(); report["input_path"] = "PostMessageW(own HWND) -> shared windowInput -> UI::mouse -> original registered Lua handler";
         report["real_game_reference"] = "NOT RUN"; report["native_cross_buffer_timing"] = "NOT VERIFIED";
         try {
@@ -230,9 +276,18 @@ class M3Input {
                 try { m3DispatchPending(lua); }
                 catch (...) { frame(phase+"-failed"); throw; }
                 frame(phase);
+                if (index == 0) {
+                    J live = readCore(lua, "civ5core_legal_commands"), stale = m3PendingStamp(live, lua.coreHandle), speaker = stale;
+                    stale["next_sequence"] = live["next_sequence"].num()-1; speaker["speaker"] = 16;
+                    refusal("stale", stale, offered(live)); refusal("wrong_speaker", speaker, offered(live));
+                }
                 click(phase+"-answer", find(index == 0 ? "discussiondialog.xml" : "diplotrade.xml",
                     index == 0 ? "BackButton" : "CancelButton",0,0,false,false), "diplomacy_choice", false);
                 report["decisions_completed"] = index+1; save();
+                if (index == 0) {
+                    // The answered France decision is still the suspended boundary: resend its own request.
+                    refusal("duplicate", J(), lua.providerState["last_command_request"].str());
+                }
                 m3ContinueTurn(lua);
             }
             bool choice = lua.providerState["m3_pending"].boolean() && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
@@ -247,6 +302,7 @@ class M3Input {
             leftover["leaving_leader_deliveries"] = lua.effects["c5h_leaving_leader"];
             report["leftover_leader"] = leftover; save();
             J initial = checkpoint("R129"); frame("R129");
+            if (choice && ui.leaderRoot && ui.leaderRoot->visible()) { escape("R129 leftover LeaderHeadRoot"); frame("R129-after-escape"); }
             require(initial["legal"]["turn"].num() == 129 && initial["legal"]["phase"].str() == "human_active", "C5b R129 checkpoint");
             const int rome = 1174;
             J ids = svRoot(lua, "return {library=GameInfo.Buildings.BUILDING_LIBRARY.ID,production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
