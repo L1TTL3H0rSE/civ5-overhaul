@@ -60,3 +60,39 @@ The TradeLogic (16,4) Refuse, the R129 production notification → CityView Libr
 three UnitPanel fortifies and End Turn → H130 are NOT RUN because they are behind
 Q1. Live Escape/stale/duplicate/wrong-speaker refusals need a working
 response and are NOT RUN. Pure self-tests do not substitute for them.
+
+## Q7. CL13: LeavingLeaderViewMode delivery window
+
+On the CL13 bundle (civ5core64 e80edbea…, gamecore 5acc5e02…) the Back answer
+commits (`diplomacy_choice 9 0`, one sequence), and the France text reads "The
+Netherlands". Between the answer and the continuation the engine reports phase
+`initial`, with no commands, and refuses UI operations there:
+`LeaderHeadRoot.lua:370 UI.SetLeaderHeadRootUp(false)` → "CL9 UI operation refused
+during a mandatory human choice". Its following `UIManager:DequeuePopup(ContextPtr)`
+was skipped, the stale LeaderHeadRoot head was hidden when DiploTrade queued at 65,
+and Refuse became unreachable. C5h now delivers the copied
+`CL8.LeavingLeaderViewMode` to its original listeners right after the continuation
+returns (pending or ok) and before the next leader message, which is the first window
+the engine admits. Native delivery timing remains NOT VERIFIED, and an engine admission
+of these UI calls in the answered window would be the closer equivalent.
+
+## Q8. Driver hit prediction vs input clipping
+
+TradeLogic's Refuse/Accept Stack is offset (C,B, -84) below its parent Grid. The
+draw path and `UI::mouse` clip children only for ScrollPanels, but the M3 driver's
+own target prediction clipped to every ancestor and found 0 Refuse matches. The
+prediction now uses the same rule as `UI::mouse`. Native hit clipping for ordinary
+containers is inherited from the C2 draw rule, not separately measured.
+
+## Q9. CL13: Refuse inside the response (next engine boundary)
+
+With Q7/Q8 resolved on the client side, the original Refuse (`TradeLogic.lua:517`,
+OnBack state 4) enters `pending_response` with `1 3 128 diplomacy 0 -1
+diplomacy_choice 16 0 -`. Inside the response, ClearItems is staged, and the
+original nested chain runs: DiploTrade show(true) and Tutorial dismiss complete, then
+LeaderHeadRoot show(false) → `LuaEvents.EUILeaderHeadRoot` → NotificationPanel's ribbon
+refresh (`NotificationPanel.lua:1526`) reads the scratch deal. The engine refuses
+with "a staged ClearItems refuses reads of the uncleared scratch deal" (CL8 rule).
+No command is submitted. In the original these reads see the cleared UI buffer.
+Admitting the staged-cleared view (or completing the clear before nested reads) is
+engine work. R129 actions and H130 remain NOT RUN.

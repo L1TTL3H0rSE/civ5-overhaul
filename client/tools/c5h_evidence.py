@@ -7,7 +7,7 @@ from c4b_profile import OUT, REPO, identity
 from c5g_check import STORAGE, usage
 
 RUNS = STORAGE / 'runs/core/runs'
-BUILDS = ('build-01', 'build-02', 'build-03')
+BUILDS = ('build-01', 'build-02', 'build-03', 'build-04', 'build-05', 'build-06')  # 04-06 on CL13
 
 
 def read(path):
@@ -54,6 +54,7 @@ def m3(step):
             scheduled_utc=utc(resume.get('scheduled_utc')), returned_utc=utc(resume.get('returned_utc')),
             posted_input_before_first_decision=0, end_turn_text_after=resume.get('end_turn_text_after')),
         turn_end_routing=routing, timeline=frames, dispatch=run.get('pending_dispatch'), attempts=attempts,
+        commands=[dict(request=x.get('request'), outcome=x.get('outcome'), origin=x.get('origin')) for x in run.get('commands') or []],
         response_refusals=[dict(request=r.get('request'), error=r.get('error'), outcome=r.get('outcome'))
                            for r in run.get('response_refusals') or []],
         ai_update_failures=len(run.get('ai_update_failures') or []), checkpoints=sorted(run.get('checkpoints', {})))
@@ -82,6 +83,12 @@ def main():
         bundle_sums=prep['sums'], bundle_files={Path(r['copy']['path']).name: r['copy']['sha256']
             for r in prep['copies'] if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))},
         preparation=identity(OUT / 'c5h-preparation.json'), builds={}, c7d={}, frames={})
+    cl13 = OUT / 'c5h-preparation-cl13.json'
+    if cl13.exists():
+        prep13 = read(cl13)
+        evidence['cl13'] = dict(preparation=identity(cl13), sums=prep13['sums'], builds=['build-04', 'build-05', 'build-06'],
+            bundle_files={Path(r['copy']['path']).name: r['copy']['sha256'] for r in prep13['copies']
+                          if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))})
     for step in BUILDS:
         receipt = read(OUT / ('c5h-' + step + '.json'))
         evidence['builds'][step] = dict(executable=receipt['executable'], status=receipt['status'], m1=receipt['m1'],

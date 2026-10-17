@@ -1,6 +1,6 @@
 # C5h
 
-**PARTIAL — IMPLEMENTER 14a, 17 October 2026, CL12 bundle** (`civ5core64`
+**PARTIAL — IMPLEMENTER 14a, 17 October 2026, CL12 bundle, then CL13** (`civ5core64`
 bec12fd3…, frozen CL11 gamecore f57f1ae7…). The inputs were rebuilt from the
 surviving CL11 client runtime with C7d's private-save, Pak and x2-font recipe;
 C7d/C5g storage had been removed after their merges.
@@ -20,7 +20,6 @@ C7d/C5g storage had been removed after their merges.
   ribbon row. The response returns 0 and no command is consumed. The refused
   native method is not named in our trace; CL12 correlates it to response-time
   `UI.HasMadeProposal` (CL13). TradeLogic Refuse, R129 actions and H130: NOT RUN.
-  No CL13 bundle appeared during the session.
 - **Repeat:** a second run from the same input is equal up to the boundary
   (pending legal/UI/observation, France frame, dispatch, refused request and
   callbacks). R129/H130 equality: NOT RUN.
@@ -29,6 +28,22 @@ C7d/C5g storage had been removed after their merges.
   bound atlas (C2-TEXTURE-02). With both fixed, R2 shows all 14 leader portraits
   with civ badges and the France badge, and R1′ shows the Rome/Antium/Cumae
   production portraits, unit status pips and the processing civ icon.
+- **CL13 rerun (bundle appeared 15:10 UTC; civ5core64 e80edbea…, gamecore
+  5acc5e02…).** M1/P2/SV/M2/suites unchanged. Back now commits `diplomacy_choice 9 0`
+  (one sequence), the France text reads "The Netherlands", and the continuation
+  stops on the Venice (16,4) offer, which renders through the original TradeLogic.
+  Two client issues blocked Refuse. (a) The copied `CL8.LeavingLeaderViewMode`
+  was delivered in the answered-but-suspended window, where the engine refuses
+  `UI.SetLeaderHeadRootUp`, so LeaderHeadRoot never dequeued and hid DiploTrade's
+  parent. It is now delivered right after the continuation returns, before the next
+  leader message. (b) The driver's target prediction clipped to every ancestor,
+  while draw/`UI::mouse` clip only ScrollPanels; Refuse's stack sits below its parent
+  Grid. Then the original Refuse (TradeLogic.lua:517) enters `pending_response`
+  with `diplomacy_choice 16 0`, and the nested NotificationPanel ribbon refresh
+  (NotificationPanel.lua:1526) is refused: "a staged ClearItems refuses reads of
+  the uncleared scratch deal". **1/2 decisions, 0/5 actions; R129/H130 NOT RUN** —
+  next engine task.
+
 - **Kept:** M1 707/707 and self-test, P2 8f206612 ×3, SV 915/22/131, the seven
   schema suites with their self-tests, M2 120/125 (gained context 1), and C7d
   manual/quick/fresh equal on builds 01 and 03 with the owner listing unchanged.
