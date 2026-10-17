@@ -44,6 +44,21 @@ def disk_wait(name, log):
         time.sleep(60)
 
 
+PAGEFILE_MAXIMUM_MB = 49152  # Z:\pagefile.sys system-managed maximum (decision 118).
+
+
+def sample():
+    """Free commit, Z: pagefile expansion room and available physical memory, in MB."""
+    script = ('$m=Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory;'
+              '$z=Get-CimInstance Win32_PageFileUsage | ? { $_.Name -like "Z:*" };'
+              '"{0} {1} {2}" -f (($m.CommitLimit-$m.CommittedBytes)/1MB),'
+              '($(if($z){$z.AllocatedBaseSize}else{' + str(PAGEFILE_MAXIMUM_MB) + '})),$m.AvailableMBytes')
+    out = subprocess.run(['powershell', '-NoProfile', '-Command', script],
+                         capture_output=True, text=True, check=True).stdout.split()
+    free, allocated, available = (float(v.replace(',', '.')) for v in out)
+    return free, max(0.0, PAGEFILE_MAXIMUM_MB - allocated), available
+
+
 def wait(name, log, minimum_mb=6144):
     log = Path(log)
     log.parent.mkdir(parents=True, exist_ok=True)
@@ -82,18 +97,19 @@ def wait(name, log, minimum_mb=6144):
             except ImportError:
                 import disk_gate
             disk_gate.wait(name, os.environ['CIV5_CL4_DISK_GATE_LOG'])
-        result = subprocess.run(['powershell', '-NoProfile', '-Command',
-            '(Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory | % { ($_.CommitLimit - $_.CommittedBytes)/1MB })'],
-            capture_output=True, text=True, check=True)
-        free = float(result.stdout.strip().replace(',', '.'))
-        row = dict(command=name, time=time.time(), free_commit_mb=free, minimum_mb=minimum_mb,
-                   wait_seconds=0 if free >= minimum_mb else 60)
+        free, room, available = sample()
+        # Decision 118: the system-expandable Z: pagefile counts while physical memory remains.
+        admitted = free >= minimum_mb or (free + room >= minimum_mb and available >= 4096)
+        row = dict(command=name, time=time.time(), free_commit_mb=free, expansion_room_mb=room,
+                   available_physical_mb=available, minimum_mb=minimum_mb,
+                   wait_seconds=0 if admitted else 60)
         if requested_minimum != minimum_mb:
             row['historical_requested_minimum_mb'] = requested_minimum
         with _log_lock, log.open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row) + '\n')
-        print(f'MEMORY {name}: {free:.1f} MB; ' + ('PASS' if free >= minimum_mb else 'WAIT 60 s'), flush=True)
-        if free >= minimum_mb:
+        print(f'MEMORY {name}: free {free:.1f} MB, expansion room {room:.1f} MB, available {available:.1f} MB; '
+              + ('PASS' if admitted else 'WAIT 60 s'), flush=True)
+        if admitted:
             check_deadline(name)
             return row
         time.sleep(60)
