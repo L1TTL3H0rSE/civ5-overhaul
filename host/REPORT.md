@@ -1,3 +1,51 @@
+# CL17
+
+**PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** CL17 is the engine side of the R129
+production answer: what EUI CityView needs, inside the returned mandatory choice, to build its
+selection list and to answer from the original Library button ([contract](core/README.md#cl17)).
+The C ABI is unchanged. Evidence: [cl17-cityview-list.json](../stand/evidence/cl17-cityview-list.json).
+
+1. **Why C5k's list was empty.** EUI CityView builds the list only from
+   `Events.SerialEventCityScreenDirty` (CityView.lua:2722). The core's request for it is
+   `ui.updateCityScreen`, published by `DoSelectCityAtPlot` together with ClearSelectionList,
+   selectCity, CityScreenChanged(up) and CityScreenEntered. The client retains that request and never
+   runs it. Delivered and ticked in the probe, the list chain made 4225 native calls, 103 distinct.
+   Two were refused: `Game.IsUnitRecommended` and `Game.IsBuildingRecommended` (the advisor marks,
+   1298). Their refusal aborted the update at the first item.
+   - Admitted as choice-window reads, with the advisor range checked; `IsProjectRecommended` is
+     admitted with them.
+   - Result: 0 refused, **0 bytes**, 18 buttons, Library at voids (1, 47).
+2. **The original click.** The Library button's `Mouse.eLClick` runs inside the choice response and
+   stages exactly `production_push 1 4 BUILDING_LIBRARY`. Its auto-close tail (ExitCityScreen ->
+   CityView's exit listener) needed three engine changes:
+   - `UI.ClearSelectedCities` is new. It is staged and applied only after the accepted answer.
+   - `UI.GetHeadSelectedUnit` was refused by the reentry check; it is now admitted as a read.
+   - `UI.GetLastSelectedUnit` is new, backed by the adapter's tracked last selection. It is nil here.
+
+   Then come resume, fortify ×3 and End Turn: probe `state17-08` reaches **T130** on the final binaries.
+3. **TopPanel at T129.** In the returned choice, CurrentTurn reads "Turn: 129" (775 BC). The End Turn
+   state is blocking type 2 (production) with notification 324. Nothing is refused and nothing was
+   admitted for it.
+4. **Contract.** `ui.updateCityScreen` maps to `SerialEventCityScreenDirty()`, followed by the context
+   update. For the type-16 popup, the fields are from vp-src: CvPopupInfo has no
+   Choice/Data4/Data5/Priority, so nil is the contract. Both are in [CONTRACT](CONTRACT.md); the exe
+   mapping is not established.
+5. **Unchanged client.** The client was built from this worktree (`cl17-m3-01`, final bundle). It
+   gets 2/2 decisions and the production notification, and CityView opens. It is then BLOCKED at
+   `C5B-CONTROL` (Button 1/47: 0 matches). The cause: `ui.updateCityScreen` is still "retained; city
+   renderer NOT RUN", and no list native was reached. The client work for C5l:
+   - deliver that request;
+   - provide `UI.SetCityScreenViewingMode`;
+   - dispatch the Lua-fired `SerialEventExitCityScreen` synchronously.
+
+   Library and H130 through the client: NO.
+
+Bundle `E:/civ5-cl17-20261018/host-out/cl17`: civ5core64 `a2cc6a3b…` and civ5host64 `aad40cd3…` are
+rebuilt (host.cpp includes the changed adapter header). Gamecore, Lua, SQLite and zlib are CL16's by
+hash. No VP patch.
+
+Regressions: **64 PASS / 3 FAIL / 93 NOT RUN** on the final bundle (one native slot, two batches: 14:16–16:06 and 16:06–17:15 local). Rows CL16 did not reach: 64 PASS, 3 FAIL, 46 NOT RUN; CL16's 47 PASS rows: 0 PASS, 0 FAIL, 47 NOT RUN (budget; cl2 missing inputs). The 3 FAIL rows had not been run since CL13, so this is their first run since then. `cl9-choice-research_free` and `cl9-readbacks` fail in their own allowed-native list check at `Game.GetResourceUsageType`. That read is in `cl12CallbackReads`, which `cl16WindowRead` admits in the choice window since CL16; it is not a CL17 change. The rows' expected lists predate that admission. `cl9-mandatory-checkpoint` fails with "Gameplay journal presence differs across continuation". The causes are NOT VERIFIED within the budget and need a re-run on cl16 to attribute.
+
 # CL16
 
 **PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** At the R129 production choice the
