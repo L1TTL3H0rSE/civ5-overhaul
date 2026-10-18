@@ -1,3 +1,84 @@
+# CL17 R129 production answer: the city-screen refresh request, the selection list, the popup fields
+
+CL17's [contract](core/README.md#cl17) is additive and the C ABI is unchanged. It adds two `UI`
+functions and two admitted reads.
+
+**`ui.updateCityScreen` (CL6 HUD callback stream).**
+
+- *When it is published.* The CL4/CL6 adapter publishes it on every `updateCityScreen(pOldCity)`.
+  That covers `UI.DoSelectCityAtPlot` / `selectCityFromCommand` (lua_bridge_adapters.h) and every
+  unblocked `civ5core_ui_set_city_screen` call. The payload is `pOldCity`: the head-selected city
+  before the call, or null.
+- *Measured vector.* At R129, the CHOOSEPRODUCTION handler's `DoSelectCityAtPlot(Rome)` publishes,
+  in order:
+  1. `ui.ClearSelectionList`
+  2. `ui.selectCity` {0,1174}
+  3. `CL6.CityScreenChanged` (`up` true)
+  4. `ui.updateCityScreen` (`pOldCity` null)
+  5. `CL8.CityScreenEntered`
+- *What the original does.* The DLL declares it as `ICvUserInterface2::updateCityScreen`
+  (ICvDLLUserInterface.h:84). The exe implements it, and that implementation was not inspected.
+  The installed Lua consumes the city-screen refresh only through `Events.SerialEventCityScreenDirty`:
+  EUI CityView.lua:2722 `UpdateCityView`, CP CityView.lua:1460, ProductionPopup.lua:938. The DLL's
+  `setDirty(CityScreen_DIRTY_BIT)` is the other city-screen refresh request; its exe mapping is likewise
+  not inspected.
+- *What the client must run.* Deliver `ui.updateCityScreen` in stream order as
+  `Events.SerialEventCityScreenDirty()` with no arguments, after `CL6.CityScreenChanged` has been
+  delivered as `SerialEventEnterCityScreen`. Then run the CityView context's update
+  (`ContextPtr:SetUpdate` -> `UpdateStuffNow`) on the next frame, still in the returned choice and
+  outside a response.
+- *Measured in the probe.* 4225 natives, 0 refused, raw pair 0 bytes. The selection list holds 18
+  buttons, including Library (voids 1, 47).
+- *Status.* The exe's exact mapping (event name, same-frame vs next-frame) is NOT established; this
+  is the interim contract, derived from the subscribers.
+
+**Choice-window reads.** `Game.IsUnitRecommended`, `Game.IsBuildingRecommended` and
+`Game.IsProjectRecommended` are admitted in the returned choice, outside a transaction. Their
+arguments must be (item, advisor), two numbers with an integer advisor in [0,4).
+
+**`UI.ClearSelectedCities()` (new).** It clears the engine's selected city. Inside a returned-choice
+response it is staged and applied only after the staged answer returns `ok`. At the returned boundary
+it applies directly; other busy states refuse it.
+
+**Other UI reads.**
+
+- `UI.GetHeadSelectedUnit` is now admitted in the choice window (it was refused by the reentry check).
+- `UI.GetLastSelectedUnit()` is new. It returns the last unit selected through the CL4 adapter in
+  this session, or nil before the first selection.
+
+**The original Library click** (CityView.lua:1178) runs inside `civ5core_lua_pending_response`. It
+stages exactly `production_push 1 4 BUILDING_LIBRARY`, then auto-closes through `ExitCityScreen`.
+The CityView exit listener inside that response reads `ClearSelectedCities`, `GetHeadSelectedUnit`,
+`GetLastSelectedUnit` and `SetCityScreenViewingMode`, and the response still returns 1. After that:
+resume, fortify ×3, End Turn -> T130.
+
+The client must supply three things:
+
+- `UI.SetCityScreenViewingMode` (exe presentation; the engine has no viewing mode).
+- Synchronous delivery of the Lua-fired `Events.SerialEventExitCityScreen` to its listeners. The C5k
+  client throws "UNKNOWN event producer semantics" for it.
+- The CL6 city-screen transition when its CityView closes. NOT measured here.
+
+**Popup fields for type 16** (from vp-src only).
+
+- `CvPopupInfo` (CvStructs.h:121-145) holds exactly `iData1..3`, `iFlags`, `bOption1/2`,
+  `eButtonPopupType` and `szText`. Constructor defaults are -1/-1/-1, 0, false, false, "".
+- BUTTONPOPUP_CHOOSEPRODUCTION (CvNotifications.cpp:803-826) sets:
+  - `Data1` = the city ID
+  - `Data2` = the finished order (`m_iGameDataIndex`)
+  - `Data3` = the finished item (`m_iExtraGameData`)
+  - `Option2` = false (not purchase mode)
+  - `Option1` = false and `iFlags` = 0, as defaults
+- Measured at R129: Type 16, Data1 1174, Data2 1, Data3 62, Option1 false, Option2 false, Flags 0,
+  Text "".
+- `Choice1..3`, `Data4`, `Data5` and `Priority` are not CvPopupInfo fields, so the DLL never supplies
+  them. What the exe puts into the Lua table is NOT established.
+- No installed type-16 consumer reads them: EUI CityView 2810-2826 reads Type and Data1..3. Data4/5
+  are read only by TechTree/SocialPolicyPopup, for popups that Lua itself creates. Leaving them nil
+  is the contract.
+- The engine payload's `iFlags` has no Lua field name in open sources, and no installed handler reads
+  a `Flags` field.
+
 # CL16 R129 window: the leave, the civ-list and TopPanel reads, GameplaySetActivePlayer at load
 
 CL16's [contract](core/README.md#cl16) is additive. In the returned T129 mandatory choice, outside an
