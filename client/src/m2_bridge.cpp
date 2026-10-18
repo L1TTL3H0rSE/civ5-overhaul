@@ -492,6 +492,27 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 row["lua_event"] = fields["up"].boolean() ? "Events.SerialEventEnterCityScreen" : "Events.SerialEventExitCityScreen";
                 row["lua_args"] = J::array(); row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
                 dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered";
+            } else if (name.size() > 24 && name.compare(name.size() - 24, 24, ".GameplaySetActivePlayer") == 0) {
+                // C5k: only an engine-published row reaches the original listeners (registration order);
+                // the client never originates this event. Payload values keep the engine's order.
+                J args = J::array();
+                for (size_t j = 0; j < row["payload"].a.size(); ++j) {
+                    const J &value = row["payload"][j].type == J::Object ? row["payload"][j]["value"] : row["payload"][j];
+                    require(value.type == J::Number, "C5k GameplaySetActivePlayer numeric payload"); args.add(value);
+                }
+                row["lua_event"] = "Events.GameplaySetActivePlayer"; row["lua_args"] = args;
+                row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
+                size_t first = calls.a.size();
+                try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
+                catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
+                row["callbacks"] = J::array();
+                for (size_t c = first; c < calls.a.size(); ++c) if (calls[c]["api"].str() == "Lua.callback") {
+                    J call = J::object(); const char *keys[] = {"context", "handler_source", "handler_line", "completed", "diagnostic"};
+                    for (int k = 0; k < 5; ++k) call[keys[k]] = calls[c][keys[k]];
+                    row["callbacks"].add(call);
+                }
+                if (effects["c5k_active_player"].type != J::Array) effects["c5k_active_player"] = J::array();
+                effects["c5k_active_player"].add(row);
             } else if (name == "ui.updateCityScreen") {
                 row["disposition"] = "native refresh request retained; city renderer NOT RUN";
                 if (!effects.has("cl6_city_refresh")) effects["cl6_city_refresh"] = J::array();
