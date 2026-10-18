@@ -6,6 +6,11 @@ bool cl9ChoiceWindow() {
         && g.diplomacyFrom<0 && GetCurrentFiber()==core->callerFiber
         && !core->engine.hooks.executing && !core->engine.progressExecuting;
 }
+// CL15: the returned mandatory choice outside an answer transaction. The client's
+// R129 refresh (UI read/input, notification cache/update, HUD state) runs here.
+bool cl15ChoiceIdle() {
+    return cl9ChoiceWindow() && !core->engine.choiceResponseActive && !core->engine.response.active;
+}
 void checkClientLua(civ5core_handle id, lua_State* L, bool pendingRead = false) {
     checkLoaded(id, pendingRead && core && core->engine.pendingLuaEnabled && core->turnFiber, pendingRead);
     requireCore(L && core->attached && core->attachmentReady, "CL4 requires attached client Lua");
@@ -90,7 +95,7 @@ extern "C" int civ5core_lua_install_ui(civ5core_handle id, lua_State* L) {
 extern "C" const char* civ5core_ui_read(civ5core_handle id) {
     coreError.clear();
     try {
-        checkLoaded(id);
+        checkLoaded(id,cl15ChoiceIdle());
         coreJson = "{\"scratch_deal\":";
         if (core->engine.ui.scratchDeal == UINT_MAX) coreJson += "null";
         else {

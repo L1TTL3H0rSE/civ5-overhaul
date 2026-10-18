@@ -174,7 +174,7 @@ extern "C" int civ5core_ui_select_plot(civ5core_handle id, int x, int y) {
 extern "C" int civ5core_ui_set_input(civ5core_handle id, const civ5core_ui_input* input) {
     coreError.clear();
     try {
-        checkUi(id);
+        checkUi(id,cl15ChoiceIdle());
         requireCore(input && input->size == sizeof *input, "invalid UI input size");
         requireCore(input->interface_mode >= 0 && input->interface_mode < NUM_INTERFACEMODE_TYPES, "invalid interface mode");
         const int flags[] = {input->focused, input->focused_widget, input->popup_up, input->city_screen_up, input->alt, input->shift, input->ctrl};

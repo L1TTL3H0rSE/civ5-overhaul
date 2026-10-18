@@ -86,10 +86,12 @@ void cl8InstallResponseUi(lua_State* L) {
     }
 }
 }
+int cl15PendingChoice(civ5core_handle,lua_State*,int);
 extern "C" int civ5core_lua_pending_response(civ5core_handle id,lua_State* L,int callback) {
     coreError.clear(); bool entered=false,rootUp=false; unsigned backup=UINT_MAX;
     try {
         checkClientLua(id,L,true);
+        if(core->engine.choiceLuaEnabled && cl9ChoiceWindow()) return cl15PendingChoice(id,L,callback);
         requireCore(!core->engine.opinionRead,"CL11 pending response refused during opinion callbacks");
         requireCore(core->engine.pendingLuaEnabled && core->turnFiber && core->pendingDiplomacy && g.diplomacyFrom>=0,
                     "pending response requires returned interactive diplomacy");

@@ -82,7 +82,7 @@ extern "C" int civ5core_ui_set_city_screen(civ5core_handle id, int up) {
 extern "C" const char* civ5core_hud_ui(civ5core_handle id) {
     coreError.clear();
     try {
-        checkHudUi(id);
+        checkHudUi(id,cl15ChoiceIdle());
         Cl4UserInterface& ui = core->engine.ui;
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         coreJson = "{\"city_screen_blocked\":" + cl3events::boolean(game->IsCityScreenBlocked())
