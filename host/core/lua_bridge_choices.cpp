@@ -243,7 +243,10 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         if(selectUnit>=0 && last.find("\"status\":\"ok\"")!=std::string::npos) {
             CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)selectPlayer));
             CvInterfacePtr<ICvUnit1> unit(owner->GetUnit(selectUnit));
-            if(unit && !unit->IsDelayedDeathExported()) {core->engine.ui.selectUnit(unit.get(),true,false,false);requireCore(g.status!="fail",g.errMsg.c_str());}
+            if(unit && !unit->IsDelayedDeathExported()) {
+                // CL19: the listener passes the unit alone (bClear false, C5P-SELECT-03).
+                core->engine.ui.selectKeepList=true;core->engine.ui.selectUnit(unit.get(),true,false,false);core->engine.ui.selectKeepList=false;
+                requireCore(g.status!="fail",g.errMsg.c_str());}
         }
         replies+=']';requireCore(!last.empty() && last[last.size()-1]=='}',"invalid choice command response");
         coreJson=last.substr(0,last.size()-1)+",\"choice_commands\":"+replies+",\"unsubmitted\":"+num((int)(requests.size()-submitted))+"}";return coreJson.c_str();
