@@ -31,13 +31,13 @@ def main():
     assert all(cl3.info(RUNTIME/Path(r['path']).relative_to(ROOT))['sha256']==r['sha256'] for r in before)
     env=dict(os.environ,CIV5_CLIENT_DISK_POLICY='C4p-E',CIV5_CLIENT_RUNS_ROOT=str(STORAGE/'client-runs'),
         CIV5_C4T_SINGLE_CORE='1',CIV5_CL15_CLIENT_RUN='1',CIV5_C7D='1',
-        PYTHONPATH=str(ROOT/'host/cl16_probe/admission'),PYTHONIOENCODING='utf-8',
+        PYTHONPATH=str(ROOT/'host/cl17_probe/admission'),PYTHONIOENCODING='utf-8',
         GIT_DIR=subprocess.check_output(['git','rev-parse','--absolute-git-dir'],cwd=ROOT,text=True).strip())
     env.pop('CIV5_C5G',None)  # Its historical gate overrides C7d's decision-113 phases.
     env.pop('CIV5_C5F',None)
     command=([os.sys.executable,'-B','client/build.py','--toolchain',str(ROOT.with_name('civ5')/'toolchain'),
         '--lua-include',str(WORK.resolve()/'vp-x64/ThirdPartyLibs/Lua51/include')]
-        if args.action=='build' else [os.sys.executable,'-B',str(ROOT/'host/cl16_probe/native_client.py'),'--name',args.name]
+        if args.action=='build' else [os.sys.executable,'-B',str(ROOT/'host/cl17_probe/native_client.py'),'--name',args.name]
         if args.action=='m3-direct' else [os.sys.executable,'-B','client/tools/c4b_check.py',args.name,'--no-build','--resume','--m3'])
     if args.reuse_m1: command+=['--reuse-m1',args.reuse_m1]
     if args.action=='m3-direct':command+=['--physical',args.physical]

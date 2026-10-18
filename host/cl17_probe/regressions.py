@@ -1,5 +1,5 @@
-"""One native slot, prepared inputs. CL16 order (cheapest first inside each tier): CL14's 20 PASS rows
-that CL15 never reached, then CL15's 48 PASS rows, then the NOT RUN remainder."""
+"""One native slot, prepared inputs. CL17 order (cheapest first inside each tier): the rows CL16 did not
+reach (prior PASS first), then CL16's 47 PASS rows."""
 import argparse
 import sys
 from common import ROOT,WORK,BUNDLE,cl3,configure
@@ -16,13 +16,16 @@ assert len(cl14_pass)==20 and len(harness)==15
 cl15=cl3.read(ROOT/'stand/evidence/cl15-r129-chains.json')['regressions']['rows']
 cl15_pass={r['name'] for r in cl15 if r['status']=='PASS'}
 assert len(cl15_pass)==48 and not cl14_pass&cl15_pass
+cl16=cl3.read(ROOT/'stand/evidence/cl16-r129-window.json')['regressions']['rows']
+cl16_pass={r['name'] for r in cl16 if r['status']=='PASS'}
+assert len(cl16)==160 and len(cl16_pass)==47
 
 
 def tasks(bundle,out,original):
     rows=previous.tasks(bundle,out,original)
     assert {r['name'] for r in rows}=={r['name'] for r in prior}
     for row in rows:
-        row['argv']=[a.replace('host/cl10_probe/inherited.py','host/cl16_probe/inherited.py') for a in row['argv']]
+        row['argv']=[a.replace('host/cl10_probe/inherited.py','host/cl17_probe/inherited.py') for a in row['argv']]
         if row['name'] in ('cl8-pending','cl8-original-handlers','cl8-ai-progress','cl8-refusals'):
             row['argv']+=['--cl11','--cl12']
     return rows
@@ -30,7 +33,8 @@ def tasks(bundle,out,original):
 
 def priority(row):
     name=row['name']
-    tier=0 if name in cl14_pass else 1 if name in cl15_pass else 2
+    # CL16 not reached: rows that passed in an earlier stage first, then the rest; CL16's PASS rows last.
+    tier=2 if name in cl16_pass else 0 if name in passed|cl14_pass|cl15_pass else 1
     return (tier,previous.priority(row),name)
 
 

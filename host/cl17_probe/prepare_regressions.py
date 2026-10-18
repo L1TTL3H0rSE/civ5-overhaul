@@ -5,7 +5,7 @@ from common import ROOT, STORAGE, WORK, cl3, configure, copy, disk_wait
 
 
 def main():
-    configure(); disk_wait('CL16 regression input preparation', WORK/'disk-gates.jsonl')
+    configure(); disk_wait('CL17 regression input preparation', WORK/'disk-gates.jsonl')
     report = dict(status='PASS', copies=[], missing=[])
     for family in ('cl3','cl4','cl5','cl6','cl7','cl8','cl9','r12','astra'):
         link = ROOT/'host/work'/family

@@ -1,4 +1,4 @@
-"""Verify finalized one-slot receipts against the frozen final CL16 bundle."""
+"""Verify finalized one-slot receipts against the frozen final CL17 bundle."""
 import argparse
 import json
 from pathlib import Path
@@ -56,7 +56,7 @@ def harness_not_run(report,batches):
             if log.is_file() and receipt.is_file() and marker in log.read_text(errors='replace'):
                 if cl3.read(receipt).get('seconds',99)<5 and 'cl3-open-' not in log.read_text(errors='replace'):
                     row.update(status='NOT RUN',historical_validator_status='FAIL',
-                        reason='Harness bundle-path assertion (CIV5_CL15_BUNDLE not set to the final bundle) before any native step',
+                        reason='Harness bundle-path assertion (CIV5_CL17_BUNDLE not set to the final bundle) before any native step',
                         harness_log=cl3.info(log))
     report['counts']={s:sum(r['status']==s for r in report['results']) for s in ('PASS','FAIL','NOT RUN')}
 
@@ -79,13 +79,13 @@ def main():
             if row['status']=='NOT RUN' and not row.get('attempts') and raw.get('reason'):
                 row['reason']=raw['reason']
             if raw.get('missing_inputs'):row['missing_inputs']=raw['missing_inputs']
-    from regressions import cl14_pass,cl15_pass
-    rest={r['name'] for r in report['results']}-cl14_pass-cl15_pass
-    for label,names in (('cl14_pass_cl15_not_reached',cl14_pass),('cl15_pass',cl15_pass),('remainder',rest)):
+    from regressions import cl16_pass
+    rest={r['name'] for r in report['results']}-cl16_pass
+    for label,names in (('cl16_not_reached',rest),('cl16_pass',cl16_pass)):
         report[label]=dict(total=len(names),counts={status:sum(r['name'] in names and r['status']==status
             for r in report['results']) for status in ('PASS','FAIL','NOT RUN')})
     target=WORK/(args.name+'.json');assert not target.exists();cl3.write(target,report)
-    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl14_pass_cl15_not_reached','cl15_pass','remainder')})
+    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl16_not_reached','cl16_pass')})
 
 
 if __name__=='__main__':main()
