@@ -1,0 +1,1510 @@
+{
+ "schema": 1,
+ "task": "C5p",
+ "exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+ "aliases": {
+  "EXE-C5P-QUEUE": "Shared queued event template of the exe's gameplay-event queue: per event type one message record {size, type id, header, body}; appended under a critical section into the current half of a double buffer; the Lua Events.X.Call route and the native producer use the same template (same size and type id). Delivery to Lua is through the per-type handler slot table (base + type*8). Immediate dispatch calls that slot directly.",
+  "EXE-C5P-REGISTRY": "Event-type registration sequence: one registrar per event pushes the Lua event name string and registers it for a numeric type id (e.g. ActivePlayerTurnStart=0x7c). Gives the authoritative type id -> Lua name map for the queued gameplay events.",
+  "EXE-C5P-UIVT": "The exe's internal user-interface vtable: same order as vp-src ICvDLLUserInterface.h CvDLLInterfaceIFaceBase (ICvUserInterface1 minus QueryInterface/Destroy). Cross-checked by the analyst names of slots 22 (ClearSelectionList), 25 (VisuallyDeselectUnit), 62/63 (isDirty/setDirty) and by isDirty/setDirty call shapes in the update routine. The ICvUserInterface2 adapter vtable has 152 slots: slot 150 is the AddPopup(type,int[],bool[]) overload, slot 151 PublishRemotePlayerTurnStart.",
+  "EXE-C5P-UTILVT": "The exe's ICvEngineUtility vtable (vp-src ICvDLLUtility.h order): slot 158 GameplayUnitShouldDimFlag, slot 205 PublishActivePlayer.",
+  "EXE-C5P-FLUSH": "The per-frame interface update routine: runs when the UI-busy flag is clear, returns early while the game is paused, drains deferred popups, runs the auto unit cycle, then tests and clears dirty bits in a fixed order, posting one event per handled bit.",
+  "EXE-C5P-LOADVIEW": "World-view graphics initialization (virtual slot 6 of the world view class): rebuilds plot visuals, posts GameplaySetActivePlayer, calls SetupGraphical for every player, then centers on the active player's capital."
+ },
+ "dirty_table": [
+  {
+   "bit": 0,
+   "name": "SelectionCamera_DIRTY_BIT",
+   "lua_event": null,
+   "note": "consumed by the update: lookAtSelectionPlot(false) when set and the active player's turn is active; lookAtSelectionPlot clears the bit"
+  },
+  {
+   "bit": 1,
+   "name": "Fog_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 2,
+   "name": "Waypoints_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 3,
+   "name": "PercentButtons_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 4,
+   "name": "MiscButtons_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 5,
+   "name": "PlotListButtons_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 6,
+   "name": "SelectionButtons_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 7,
+   "name": "CitizenButtons_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 8,
+   "name": "ResearchButtons_DIRTY_BIT",
+   "lua_event": "SerialEventResearchDirty",
+   "note": "type 0x68"
+  },
+  {
+   "bit": 9,
+   "name": "Event_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 10,
+   "name": "Center_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 11,
+   "name": "GameData_DIRTY_BIT",
+   "lua_event": "SerialEventGameDataDirty",
+   "note": "type 0x66"
+  },
+  {
+   "bit": 12,
+   "name": "Score_DIRTY_BIT",
+   "lua_event": "SerialEventScoreDirty",
+   "note": "type 0x6a, posted inside setDirty itself (not in the flush), see C5P-DIRTY-02"
+  },
+  {
+   "bit": 13,
+   "name": "TurnTimer_DIRTY_BIT",
+   "lua_event": "SerialEventTurnTimerDirty",
+   "note": "type 0x67"
+  },
+  {
+   "bit": 14,
+   "name": "Help_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 15,
+   "name": "MinimapSection_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 16,
+   "name": "SelectionSound_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 17,
+   "name": "Cursor_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 18,
+   "name": "CityInfo_DIRTY_BIT",
+   "lua_event": "SerialEventCityInfoDirty",
+   "note": "type 0x61 dispatched IMMEDIATELY (synchronous) and only while the queue is empty; whenever bit 18 is dirty bit 21 is cleared in the same pass"
+  },
+  {
+   "bit": 19,
+   "name": "UnitInfo_DIRTY_BIT",
+   "lua_event": "SerialEventUnitInfoDirty",
+   "note": "type 0x65"
+  },
+  {
+   "bit": 20,
+   "name": "Popup_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 21,
+   "name": "CityScreen_DIRTY_BIT",
+   "lua_event": "SerialEventCityScreenDirty",
+   "note": "type 0x60; suppressed (bit cleared) when bit 18 was dirty in the same pass"
+  },
+  {
+   "bit": 22,
+   "name": "InfoPane_DIRTY_BIT",
+   "lua_event": "SerialEventInfoPaneDirty",
+   "note": "type 0x64"
+  },
+  {
+   "bit": 23,
+   "name": "HighlightPlot_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 24,
+   "name": "ColoredPlots_DIRTY_BIT",
+   "lua_event": "SerialEventCityHexHighlightDirty",
+   "note": "type 0x62 (name by registry order)"
+  },
+  {
+   "bit": 25,
+   "name": "BlockadedPlots_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 26,
+   "name": "Financial_Screen_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 27,
+   "name": "Foreign_Screen_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 28,
+   "name": "Soundtrack_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 29,
+   "name": "Domestic_Advisor_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 30,
+   "name": "Advanced_Start_DIRTY_BIT",
+   "lua_event": null,
+   "note": ""
+  },
+  {
+   "bit": 31,
+   "name": "NationalBorders_DIRTY_BIT",
+   "lua_event": null,
+   "note": "consumed natively: UpdateAllCountryBorders (slot 105); no Lua event"
+  },
+  {
+   "bit": 32,
+   "name": "Policies_DIRTY_BIT",
+   "lua_event": "EventPoliciesDirty",
+   "note": "type 0x63 (name by registry order)"
+  },
+  {
+   "bit": 33,
+   "name": "PlotData_DIRTY_BIT",
+   "lua_event": null,
+   "note": "consumed natively: plot-data object refresh; no Lua event"
+  },
+  {
+   "bit": 34,
+   "name": "EspionageScreen_DIRTY_BIT",
+   "lua_event": "SerialEventEspionageScreenDirty",
+   "note": "type 0x6b"
+  },
+  {
+   "bit": 35,
+   "name": "LeagueScreen_DIRTY_BIT",
+   "lua_event": "SerialEventLeagueScreenDirty",
+   "note": "type 0x6c"
+  },
+  {
+   "bit": 36,
+   "name": "GreatWorksScreen_DIRTY_BIT",
+   "lua_event": "SerialEventGreatWorksScreenDirty",
+   "note": "type 0x6d"
+  }
+ ],
+ "flush_order_bits": [
+  31,
+  18,
+  21,
+  22,
+  19,
+  8,
+  11,
+  13,
+  24,
+  32,
+  33,
+  34,
+  35,
+  36
+ ],
+ "rows": [
+  {
+   "id": "C5P-TURN-01",
+   "area": "turn",
+   "callback": "ICvUserInterface1::PublishActivePlayerTurnStart()",
+   "status": "BINARY",
+   "lua_event": "Events.ActivePlayerTurnStart",
+   "args": [],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none in the exe (the DLL decides who is active)",
+   "evidence": [
+    "EXE-C5P-UIVT slot 45",
+    "EXE-C5P-REGISTRY type 0x7c",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "The slot body allocates one type-0x7c record with the same template as the Lua Call route and commits it; no other work. Delivery is queued (EXE-C5P-QUEUE).",
+   "interim": "CL17/C5m resume row PublishActivePlayerTurnStart: deliver as Events.ActivePlayerTurnStart() in stream order (NEW mapping)"
+  },
+  {
+   "id": "C5P-TURN-02",
+   "area": "turn",
+   "callback": "ICvUserInterface1::PublishActivePlayerTurnEnd()",
+   "status": "BINARY",
+   "lua_event": "Events.ActivePlayerTurnEnd",
+   "args": [],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT slot 46",
+    "EXE-C5P-REGISTRY type 0x7d",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "One type-0x7d record, committed; queued (EXE-C5P-QUEUE)."
+  },
+  {
+   "id": "C5P-TURN-03",
+   "area": "turn",
+   "callback": "ICvUserInterface2::PublishRemotePlayerTurnStart()",
+   "status": "BINARY",
+   "lua_event": "Events.RemotePlayerTurnStart",
+   "args": [],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT adapter slot 151",
+    "EXE-C5P-REGISTRY type 0x7e",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "Adapter slot 151 (MSVC places the AddPopup overload at 150) posts one type-0x7e record; queued (EXE-C5P-QUEUE)."
+  },
+  {
+   "id": "C5P-TURN-04",
+   "area": "turn",
+   "callback": "ICvUserInterface1::PublishRemotePlayerTurnEnd()",
+   "status": "BINARY",
+   "lua_event": "Events.RemotePlayerTurnEnd",
+   "args": [],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT slot 47",
+    "EXE-C5P-REGISTRY type 0x7f",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "One type-0x7f record; queued (EXE-C5P-QUEUE)."
+  },
+  {
+   "id": "C5P-TURN-05",
+   "area": "turn",
+   "callback": "ICvUserInterface1::PublishPlayerTurnStatus(eStatus, ePlayer, pszTag)",
+   "status": "BINARY",
+   "lua_event": "Events.AIProcessingStartedForPlayer (status 0) / Events.AIProcessingEndedForPlayer (status 1)",
+   "args": [
+    {
+     "name": "player",
+     "type": "integer",
+     "value": "ePlayer as passed"
+    },
+    {
+     "name": "tag",
+     "type": "string",
+     "value": "pszTag truncated to 63 bytes; empty when NULL"
+    }
+   ],
+   "multiplicity": "1 per call for status 0/1/2; 0 for any other status",
+   "conditions": "no player filter, no human/AI test in the exe; status 2 (TURN_STEP) posts a third record type 0x25",
+   "evidence": [
+    "EXE-C5P-UIVT slot 48",
+    "EXE-C5P-QUEUE types 0x23/0x24 equal to the Lua Call templates of the two AIProcessing events"
+   ],
+   "control_flow": "Switch on eStatus: 0 -> type-0x23 record, 1 -> type-0x24 record, 2 -> type-0x25 record; any other value returns. The player id is stored, then the tag is copied with strncpy(...,63) when non-NULL. queued (EXE-C5P-QUEUE)."
+  },
+  {
+   "id": "C5P-TURN-06",
+   "area": "turn",
+   "callback": "PublishPlayerTurnStatus(TURN_STEP=2, ...)",
+   "status": "UNKNOWN",
+   "lua_event": "type 0x25 record (Lua name not bound)",
+   "args": [
+    {
+     "name": "player",
+     "type": "integer"
+    },
+    {
+     "name": "tag",
+     "type": "string"
+    }
+   ],
+   "multiplicity": "1 per call",
+   "conditions": "status == 2",
+   "evidence": [
+    "EXE-C5P-UIVT slot 48"
+   ],
+   "control_flow": "Same shape as status 0/1. The registry pass did not bind type 0x25 to a name; the Lua list places AIProcessingStepChanged next to the two AIProcessing events.",
+   "boundary": "registrar for type 0x25 not decompiled; do not deliver under a guessed name"
+  },
+  {
+   "id": "C5P-ENDTURN-01",
+   "area": "endturn",
+   "callback": "ICvUserInterface1::SetEndTurnBlockingChanged(ePrev, eNew)",
+   "status": "BINARY",
+   "lua_event": "Events.EndTurnBlockingChanged",
+   "args": [
+    {
+     "name": "previous",
+     "type": "integer",
+     "value": "ePrevBlockingType as passed"
+    },
+    {
+     "name": "current",
+     "type": "integer",
+     "value": "eNewBlockingType as passed"
+    }
+   ],
+   "multiplicity": "exactly 1 per call, no deduplication (prev == new still posts)",
+   "conditions": "none in the exe",
+   "evidence": [
+    "EXE-C5P-UIVT slot 81",
+    "EXE-C5P-REGISTRY type 0x6e",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "The slot allocates a type-0x6e record, stores (prev, new) in argument order, commits. queued (EXE-C5P-QUEUE).",
+   "interim": "C5m resume rows SetEndTurnBlockingChanged x2: deliver each as EndTurnBlockingChanged(prev, cur) (NEW mapping; Q05)"
+  },
+  {
+   "id": "C5P-ENDTURN-02",
+   "area": "endturn",
+   "callback": "ICvUserInterface1::UpdateEndTurn() and PublishEndTurnDirty()",
+   "status": "BINARY",
+   "lua_event": "Events.SerialEventEndTurnDirty",
+   "args": [],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none; both slots share one body",
+   "evidence": [
+    "EXE-C5P-UIVT slots 80 and 130 point at the same body",
+    "EXE-C5P-REGISTRY type 0x69",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "Posts one type-0x69 record. setCanEndTurn (slot 89) also calls this body.",
+   "interim": "C5m resume rows UpdateEndTurn x2: deliver each as SerialEventEndTurnDirty() (NEW mapping)"
+  },
+  {
+   "id": "C5P-DIRTY-01",
+   "area": "dirty",
+   "callback": "ICvUserInterface1::setDirty(eBit, bValue) -> per-frame flush",
+   "status": "BINARY",
+   "lua_event": "see dirty_table",
+   "args": [],
+   "multiplicity": "at most 1 event per handled bit per flush (coalescing: any number of setDirty(bit,true) before the flush give one event)",
+   "conditions": "flush runs once per interface update while the UI-busy flag is clear and the game is not paused",
+   "evidence": [
+    "EXE-C5P-UIVT slots 62/63",
+    "EXE-C5P-FLUSH",
+    "EXE-C5P-REGISTRY",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "setDirty on the core-owning (UI) thread sets/clears bit eBit in the live set. The flush tests each handled bit in FLUSH order, posts its event, then calls setDirty(bit,false). setDirty(bit,false) before the flush cancels the event. Bits with no handler stay set until the game-turn change pass (C5P-DIRTY-03). All posts are queued except CityInfo (immediate).",
+   "interim": "C5m resume rows: 22 ui.setDirty -> map each through dirty_table at the next flush (replaces CL17 'deliver SerialEventGameDataDirty' probe guess)"
+  },
+  {
+   "id": "C5P-DIRTY-02",
+   "area": "dirty",
+   "callback": "setDirty(Score_DIRTY_BIT=12, any)",
+   "status": "BINARY",
+   "lua_event": "Events.SerialEventScoreDirty",
+   "args": [],
+   "multiplicity": "exactly 1 per setDirty(12, *) call on the UI thread, for true AND false",
+   "conditions": "only when the calling thread is the UI thread",
+   "evidence": [
+    "EXE-C5P-UIVT slot 63",
+    "EXE-C5P-REGISTRY type 0x6a"
+   ],
+   "control_flow": "Before touching the bit set, setDirty compares eBit with 12 and, if equal, posts a type-0x6a record. Bit 12 is never consumed by the flush."
+  },
+  {
+   "id": "C5P-DIRTY-03",
+   "area": "dirty",
+   "callback": "flush: game-turn change pass",
+   "status": "BINARY",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "0 events",
+   "conditions": "when the game turn differs from the turn stored at the previous flush",
+   "evidence": [
+    "EXE-C5P-FLUSH",
+    "vp-src ICvGame1 GetGameTurn slot used for the comparison"
+   ],
+   "control_flow": "After the handled bits the flush compares CvGame::GetGameTurn with its stored value; on change it clears every still-set bit 0..36 (setDirty(b,false)) without posting, then stores the new turn."
+  },
+  {
+   "id": "C5P-DIRTY-04",
+   "area": "dirty",
+   "callback": "setDirty from a non-UI thread (e.g. during the AI round on the core thread)",
+   "status": "UNKNOWN",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "unknown",
+   "conditions": "calling thread != UI thread",
+   "evidence": [
+    "EXE-C5P-UIVT slot 63"
+   ],
+   "control_flow": "The call writes a second (pending) bit set instead of the live set and never posts ScoreDirty.",
+   "boundary": "the merge point of the pending set into the live set was not located (no static reference outside setDirty)"
+  },
+  {
+   "id": "C5P-DIRTY-05",
+   "area": "dirty",
+   "callback": "makeInterfaceDirty()",
+   "status": "BINARY",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "0 direct events",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT slot 64",
+    "vp-src CvEnums.h InterfaceDirtyBits numbering"
+   ],
+   "control_flow": "Sets bits 3,4,5,6,7,8,9,10,11,12,13,14,21,22,19,15 to true in that order (bit 12 therefore posts ScoreDirty immediately); the rest arrive at the next flush."
+  },
+  {
+   "id": "C5P-DIRTY-06",
+   "area": "dirty",
+   "callback": "SetSpecificCityInfoDirty(pCity, eUpdateType)",
+   "status": "UNKNOWN",
+   "lua_event": "Events.SpecificCityInfoDirty",
+   "args": [
+    {
+     "name": "player",
+     "type": "integer",
+     "value": "pCity owner"
+    },
+    {
+     "name": "city",
+     "type": "integer",
+     "value": "pCity id"
+    },
+    {
+     "name": "updateType",
+     "type": "integer",
+     "value": "not resolved"
+    }
+   ],
+   "multiplicity": "1 per call with non-NULL city",
+   "conditions": "pCity != NULL",
+   "evidence": [
+    "EXE-C5P-UIVT slot 108",
+    "EXE-C5P-REGISTRY type 0x6f"
+   ],
+   "control_flow": "Posts one type-0x6f record with owner and id.",
+   "boundary": "the decompiled body does not show where eUpdateType lands; third field UNKNOWN"
+  },
+  {
+   "id": "C5P-SELECT-01",
+   "area": "select",
+   "callback": "ICvUserInterface1::setCycleSelectionCounter(n) / getCycleSelectionCounter()",
+   "status": "BINARY",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "0 events",
+   "conditions": "stores n only when the active player's IsTurnActive() is true or a second game predicate is true",
+   "evidence": [
+    "EXE-C5P-UIVT slots 52/53/54",
+    "vp-src ICvPlayer1 IsTurnActive slot read by the setter"
+   ],
+   "control_flow": "getCycleSelectionCounter returns the stored int; changeCycleSelectionCounter(d) = set(get()+d).",
+   "interim": "C5m resume row setCycleSelectionCounter: no Lua event; it arms the auto cycle (C5P-SELECT-02)"
+  },
+  {
+   "id": "C5P-SELECT-02",
+   "area": "select",
+   "callback": "auto unit cycle in the per-frame interface update",
+   "status": "BINARY",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "at most one CvGame::UpdateSelectionList call per arming",
+   "conditions": "runs only when: not isFocused, not isCityScreenUp, not isDiploOrPopupWaiting, interface mode != PLACE_UNIT(15), not isCitySelection, and an event-queue predicate is false",
+   "evidence": [
+    "EXE-C5P-FLUSH",
+    "EXE-C5P-UIVT slots 52..56,70,76,9,83,33",
+    "vp-src ICvGame1 slots UpdateSelectionList/UpdateTestEndTurn"
+   ],
+   "control_flow": "Each update: if counter <= 0 -> CvGame::UpdateTestEndTurn(). Else, unless setNoSelectionListCycle(true) is in force: counter -= 1; when it reaches 0 -> SetSelectedUnitRevealingNewPlots(false), CvGame::UpdateSelectionList() (DLL; the head unit is chosen by the DLL: ReadyToSelect head kept, else original plot, selection plot, then cycleUnits(true)), and if still no head unit while the active player HasBusyUnit -> counter = 1 (retry next frame). Then if SelectionCamera dirty and the active player's turn is active -> lookAtSelectionPlot(false). With counter = 1 (CvPlayer turn activation) the DLL call happens on the FIRST qualifying update after arming."
+  },
+  {
+   "id": "C5P-SELECT-03",
+   "area": "select",
+   "callback": "UI.SelectUnit(unit[,bClear[,bToggle[,bSound]]]) -> ICvUserInterface1::selectUnit",
+   "status": "BINARY",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "0 Lua events from the exe",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT slot 12",
+    "UI-C5-SELECTION (C5-SELECT-02)"
+   ],
+   "control_flow": "The Lua bridge calls internal slot 12 with (unit, toboolean(arg2), optint(arg3,0)!=0, optint(arg4,0)!=0); omitted flags are false/false/false. Slot 12 calls setNoSelectionListCycle(false) then forwards all four values unchanged to CvGame::SelectUnit (DLL). Neither slot 12 nor InsertIntoSelectionList posts UnitSelectionChanged; InsertIntoSelectionList resets the cycle counter to 0 and may set CityInfo dirty.",
+   "interim": "C5m Q8: UI.SelectUnit with omitted flags == selectUnit(unit,false,false,false) (CONFIRMS C5-SELECT-02, adds the DLL forwarding)"
+  },
+  {
+   "id": "C5P-SELECT-04",
+   "area": "select",
+   "callback": "ICvUserInterface1::VisuallyDeselectUnit(pUnit)",
+   "status": "BINARY",
+   "lua_event": "Events.UnitSelectionChanged",
+   "args": [
+    {
+     "name": "player",
+     "type": "integer",
+     "value": "pUnit->GetOwner()"
+    },
+    {
+     "name": "unit",
+     "type": "integer",
+     "value": "pUnit->GetID()"
+    },
+    {
+     "name": "hexX",
+     "type": "integer",
+     "value": "grid->hex transform of (GetX,GetY)"
+    },
+    {
+     "name": "hexY",
+     "type": "integer"
+    },
+    {
+     "name": "hexZ",
+     "type": "integer"
+    },
+    {
+     "name": "selected",
+     "type": "boolean",
+     "value": false
+    },
+    {
+     "name": "editable",
+     "type": "boolean",
+     "value": false
+    }
+   ],
+   "multiplicity": "1 per call",
+   "conditions": "pUnit != NULL and pUnit->IsSelected()",
+   "evidence": [
+    "EXE-C5P-UIVT slot 25",
+    "EXE-C5P-REGISTRY type 0x5c",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "Builds the 5-int/2-bool payload in Lua order and posts it queued."
+  },
+  {
+   "id": "C5P-SELECT-05",
+   "area": "select",
+   "callback": "ICvUserInterface1::ClearSelectionList()",
+   "status": "BINARY",
+   "lua_event": "Events.UnitSelectionCleared",
+   "args": [],
+   "multiplicity": "1 per call when the list was non-empty, else 0",
+   "conditions": "selection list non-empty",
+   "evidence": [
+    "EXE-C5P-UIVT slot 22",
+    "EXE-C5P-REGISTRY type 0x5d"
+   ],
+   "control_flow": "Calls the game's per-player cleanup, then if non-empty posts type 0x5d (queued) plus a second-queue record type 0x61 (name not bound); empties the list; makeSelectionListDirty(); setCycleSelectionCounter(1)."
+  },
+  {
+   "id": "C5P-SELECT-06",
+   "area": "select",
+   "callback": "ICvUserInterface1::setInterfaceMode(eNew)",
+   "status": "BINARY",
+   "lua_event": "Events.InterfaceModeChanged",
+   "args": [
+    {
+     "name": "old",
+     "type": "integer",
+     "value": "previous mode"
+    },
+    {
+     "name": "new",
+     "type": "integer",
+     "value": "eNew"
+    }
+   ],
+   "multiplicity": "1 per call that changes the mode; 0 otherwise",
+   "conditions": "eNew != current. If eNew == current and current != INTERFACEMODE_SELECTION(1), the call re-enters setInterfaceMode(1) instead",
+   "evidence": [
+    "EXE-C5P-UIVT slot 82",
+    "second event queue type 0x9f equal to the Lua InterfaceModeChanged template"
+   ],
+   "control_flow": "On change: store, post (old,new) to the SECOND queue (not the gameplay queue), then setDirty true for bits 10,14,6,17,23,24,18 and reset an internal mode value to -1. Cross-queue order relative to gameplay-queue events is UNKNOWN (C5P-QUEUE-02).",
+   "interim": "C5m resume row setInterfaceMode: InterfaceModeChanged(old,new) only if the mode changes (NEW mapping)"
+  },
+  {
+   "id": "C5P-SELECT-07",
+   "area": "select",
+   "callback": "ICvEngineUtility::GameplayUnitShouldDimFlag(pUnit, bDim)",
+   "status": "BINARY",
+   "lua_event": "Events.UnitShouldDimFlag",
+   "args": [
+    {
+     "name": "player",
+     "type": "integer",
+     "value": "pUnit->GetOwner()"
+    },
+    {
+     "name": "unit",
+     "type": "integer",
+     "value": "pUnit->GetID()"
+    },
+    {
+     "name": "dimmed",
+     "type": "boolean",
+     "value": "bDim"
+    }
+   ],
+   "multiplicity": "1 per call",
+   "conditions": "pUnit != NULL and CvGame::IsFinalInitialized()",
+   "evidence": [
+    "EXE-C5P-UTILVT slot 158",
+    "EXE-C5P-REGISTRY type 0x53",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "Posts one type-0x53 record through the Lua template; queued (EXE-C5P-QUEUE). Argument order follows the installed listener (playerID, unitID, isDimmed); the push routine itself was not re-decompiled.",
+   "interim": "C5m resume row engine.GameplayUnitShouldDimFlag: deliver as UnitShouldDimFlag(owner, unit, dim) (NEW mapping)"
+  },
+  {
+   "id": "C5P-SELECT-08",
+   "area": "select",
+   "callback": "world-view mouse handler (internal modes)",
+   "status": "BINARY",
+   "lua_event": "Events.UnitSelectionChanged",
+   "args": [
+    {
+     "name": "player",
+     "type": "integer",
+     "value": -1
+    },
+    {
+     "name": "unit",
+     "type": "integer",
+     "value": -1
+    },
+    {
+     "name": "hexX",
+     "type": "integer"
+    },
+    {
+     "name": "hexY",
+     "type": "integer"
+    },
+    {
+     "name": "hexZ",
+     "type": "integer"
+    },
+    {
+     "name": "selected",
+     "type": "boolean",
+     "value": true
+    },
+    {
+     "name": "editable",
+     "type": "boolean",
+     "value": false
+    }
+   ],
+   "multiplicity": "1 per qualifying button-down",
+   "conditions": "WM_LBUTTONDOWN/WM_RBUTTONDOWN in internal world-view modes with a non-empty editor list",
+   "evidence": [
+    "EXE-C5P-REGISTRY type 0x5c",
+    "EXE-C5P-QUEUE template equal to the Lua UnitSelectionChanged Call (size 0x70)"
+   ],
+   "control_flow": "Not part of the SP turn flow; listed so the implementer does not treat (-1,-1,...,true) records as a bug."
+  },
+  {
+   "id": "C5P-LOAD-01",
+   "area": "load",
+   "callback": "world-view graphics initialization (load)",
+   "status": "BINARY",
+   "lua_event": "Events.GameplaySetActivePlayer",
+   "args": [
+    {
+     "name": "active",
+     "type": "integer",
+     "value": "CvGame::GetActivePlayer()"
+    },
+    {
+     "name": "previous",
+     "type": "integer",
+     "value": -1
+    }
+   ],
+   "multiplicity": "exactly 1 per world-view graphics initialization",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-LOADVIEW",
+    "EXE-C5P-REGISTRY type 0x83",
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "Order inside the routine: plot-by-plot world visual events -> interface refresh -> GameplaySetActivePlayer(active,-1) -> a selection-list refresh -> a world FOW-state record -> SetupGraphical for players 0..63 (the DLL's unit/city creation callbacks follow from here) -> plot rebuild -> camera to the active player's capital. So the event is queued BEFORE every SetupGraphical-produced unit/city event of the load.",
+   "interim": "CL16 interim [0,-1]: CONFIRMED (payload active,-1; owner save active=0)"
+  },
+  {
+   "id": "C5P-LOAD-02",
+   "area": "load",
+   "callback": "relation of C5P-LOAD-01 to SequenceGameInitComplete / LoadScreenClose / context shows",
+   "status": "UNKNOWN",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "unknown",
+   "conditions": "",
+   "evidence": [
+    "EXE-C5P-LOADVIEW"
+   ],
+   "control_flow": "The routine is reached only through a virtual call of the world view; its static caller and the state step that invokes it were not resolved. No native queued producer of LoadScreenClose exists (its queue template and immediate slot are referenced only by its own Lua Call/CallImmediate and registration); no native producer of SequenceGameInitComplete was found by template search.",
+   "boundary": "virtual dispatch of the world-view init; keep CL16's client order (after context creation, before the rebroadcast) as interim"
+  },
+  {
+   "id": "C5P-LOAD-03",
+   "area": "load",
+   "callback": "ICvEngineUtility::PublishActivePlayer(eNew, eOld)",
+   "status": "BINARY",
+   "lua_event": "Events.GameplaySetActivePlayer",
+   "args": [
+    {
+     "name": "active",
+     "type": "integer",
+     "value": "eNew"
+    },
+    {
+     "name": "previous",
+     "type": "integer",
+     "value": "eOld"
+    }
+   ],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none in the exe (the DLL only calls it when the player changes and graphics are initialized)",
+   "evidence": [
+    "EXE-C5P-UTILVT slot 205",
+    "EXE-C5P-REGISTRY type 0x83"
+   ],
+   "control_flow": "Fills {eNew, eOld} and posts through the Lua template."
+  },
+  {
+   "id": "C5P-CITY-01",
+   "area": "city",
+   "callback": "ICvUserInterface1::updateCityScreen(pOldCity)",
+   "status": "BINARY",
+   "lua_event": "no direct event; SerialEventCityScreenDirty via bit 21 at the next flush",
+   "args": [],
+   "multiplicity": "0 direct events; ScoreDirty 1 (immediate, bit 12); at the next flush CityScreenDirty/GameDataDirty/UnitInfoDirty/ResearchDirty/CityHexHighlightDirty once each (unless coalesced)",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT slot 37",
+    "EXE-C5P-FLUSH"
+   ],
+   "control_flow": "Reads getHeadSelectedCity, then setDirty(true) for bits 2,1,3,4,7,8,11,14,12,19,21,24, refreshes the plot-data object, calls setInterfaceMode(1) when a head city exists, then a city-screen helper. The Lua refresh therefore arrives at the next flush, together with the other dirties, never as a same-call event.",
+   "interim": "CL17 interim (SerialEventCityScreenDirty right after the Enter mapping): CORRECTED in timing — deliver at the next flush via bit 21, with the companion dirties; name and zero arity CONFIRMED"
+  },
+  {
+   "id": "C5P-POPUP-01",
+   "area": "popup",
+   "callback": "ICvUserInterface1::AddPopup(const CvPopupInfo&)",
+   "status": "BINARY",
+   "lua_event": "Events.SerialEventGameMessagePopup",
+   "args": [
+    {
+     "name": "Type",
+     "type": "integer",
+     "value": "eButtonPopupType"
+    },
+    {
+     "name": "Data1",
+     "type": "integer",
+     "value": "iData1"
+    },
+    {
+     "name": "Data2",
+     "type": "integer",
+     "value": "iData2"
+    },
+    {
+     "name": "Data3",
+     "type": "integer",
+     "value": "iData3"
+    },
+    {
+     "name": "Data4",
+     "type": "integer",
+     "value": "iFlags"
+    },
+    {
+     "name": "Data5",
+     "type": "integer",
+     "value": 0
+    },
+    {
+     "name": "Option1",
+     "type": "boolean",
+     "value": "bOption1"
+    },
+    {
+     "name": "Option2",
+     "type": "boolean",
+     "value": "bOption2"
+    },
+    {
+     "name": "Text",
+     "type": "string",
+     "value": "szText (<= 511 bytes)"
+    },
+    {
+     "name": "Priority",
+     "type": "integer",
+     "value": 10000
+    },
+    {
+     "name": "Choice1",
+     "type": "string",
+     "value": "not written by this path"
+    },
+    {
+     "name": "Choice2",
+     "type": "string",
+     "value": "not written by this path"
+    },
+    {
+     "name": "Choice3",
+     "type": "string",
+     "value": "not written by this path"
+    }
+   ],
+   "multiplicity": "1 per call (deferred while IsDontShowPopups)",
+   "conditions": "if IsDontShowPopups() the converted popup is held in a deferred list and posted at the start of a later flush",
+   "evidence": [
+    "EXE-C5P-UIVT slot 43",
+    "EXE-C5P-REGISTRY type 0x9b",
+    "UI-C5-POPUP (C5-POPUP-01 table shape)"
+   ],
+   "control_flow": "The CvPopupInfo is converted to {type, int[4]={iData1,iData2,iData3,iFlags}, bool[2]={bOption1,bOption2}, text}. The record allocator initializes Priority to 10000 and both array counts to 0; the post copies the arrays (capped at 20). The Lua table reads Data5 from int[4] only when count >= 5, else 0.",
+   "interim": "CL17 popup type 16 fields: Data1..3 CONFIRMED; Data4 = iFlags (CORRECTS 'leave nil'); Data5 = 0; Priority = 10000; Choice1..3 UNKNOWN content"
+  },
+  {
+   "id": "C5P-POPUP-02",
+   "area": "popup",
+   "callback": "ICvUserInterface2::AddPopup(iType, nInts, pInts, nBools, pBools)",
+   "status": "BINARY",
+   "lua_event": "Events.SerialEventGameMessagePopup",
+   "args": [
+    {
+     "name": "Data1..Data5",
+     "type": "integer",
+     "value": "pInts[0..4], 0 where nInts is shorter"
+    },
+    {
+     "name": "Option1/2",
+     "type": "boolean",
+     "value": "pBools[0..1], false where shorter"
+    },
+    {
+     "name": "Priority",
+     "type": "integer",
+     "value": 10000
+    }
+   ],
+   "multiplicity": "1 per call (deferred as above)",
+   "conditions": "as C5P-POPUP-01",
+   "evidence": [
+    "EXE-C5P-UIVT adapter slot 150",
+    "EXE-C5P-REGISTRY type 0x9b"
+   ],
+   "control_flow": "Same post routine as C5P-POPUP-01 after converting the arrays (each capped at 20)."
+  },
+  {
+   "id": "C5P-POPUP-03",
+   "area": "popup",
+   "callback": "AddPopup Choice1..3 content",
+   "status": "UNKNOWN",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "",
+   "conditions": "",
+   "evidence": [
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "Neither AddPopup path writes the three choice strings and the allocator does not initialize them.",
+   "boundary": "buffer reuse state of the queue memory; expected empty, not proven"
+  },
+  {
+   "id": "C5P-NOTIFY-01",
+   "area": "notify",
+   "callback": "ICvUserInterface1::RemoveNotification(iID, ePlayer)",
+   "status": "BINARY",
+   "lua_event": "Events.NotificationRemoved",
+   "args": [
+    {
+     "name": "id",
+     "type": "integer",
+     "value": "iID"
+    },
+    {
+     "name": "player",
+     "type": "integer",
+     "value": "ePlayer"
+    }
+   ],
+   "multiplicity": "exactly 1 per call",
+   "conditions": "none",
+   "evidence": [
+    "EXE-C5P-UIVT slot 50",
+    "EXE-C5P-REGISTRY type 0x7a"
+   ],
+   "control_flow": "Stores (iID, ePlayer) in order and posts.",
+   "interim": "C5m Q6 client fix (iID, ePlayer) -> NotificationRemoved(id, player): CONFIRMED"
+  },
+  {
+   "id": "C5P-QUEUE-01",
+   "area": "queue",
+   "callback": "gameplay event queue ordering",
+   "status": "BINARY",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "",
+   "conditions": "",
+   "evidence": [
+    "EXE-C5P-QUEUE",
+    "EXE-C5P-FLUSH"
+   ],
+   "control_flow": "Every row above except InterfaceModeChanged posts into one queue; records are appended under one lock into the current buffer half, so their relative order is the posting order. Publish*/SetEndTurnBlockingChanged/UpdateEndTurn/RemoveNotification/AddPopup/ScoreDirty post at call time; all other dirty events post during the next interface flush, i.e. AFTER every callback the DLL made before that frame's flush. CityInfoDirty is dispatched synchronously only when this queue is empty, so it never overtakes queued records."
+  },
+  {
+   "id": "C5P-QUEUE-02",
+   "area": "queue",
+   "callback": "queue drain point and cross-queue order",
+   "status": "UNKNOWN",
+   "lua_event": null,
+   "args": [],
+   "multiplicity": "",
+   "conditions": "",
+   "evidence": [
+    "EXE-C5P-QUEUE"
+   ],
+   "control_flow": "The routine that swaps the buffer halves and calls the per-type slots, and the order between the gameplay queue and the second queue (InterfaceModeChanged, LoadScreenClose), were not located.",
+   "boundary": "the drain reaches the handler table only by computed index; no static reference found"
+  }
+ ],
+ "vectors": [
+  {
+   "id": "c5p.turn.start",
+   "rows": [
+    "C5P-TURN-01"
+   ],
+   "event": "Events.ActivePlayerTurnStart",
+   "arity": 0,
+   "payload": {},
+   "order": "one event per ui.PublishActivePlayerTurnStart record, at its stream position"
+  },
+  {
+   "id": "c5p.turn.end",
+   "rows": [
+    "C5P-TURN-02"
+   ],
+   "event": "Events.ActivePlayerTurnEnd",
+   "arity": 0,
+   "payload": {},
+   "order": "one per ui.PublishActivePlayerTurnEnd record"
+  },
+  {
+   "id": "c5p.turn.remote-start",
+   "rows": [
+    "C5P-TURN-03"
+   ],
+   "event": "Events.RemotePlayerTurnStart",
+   "arity": 0,
+   "payload": {},
+   "order": "one per record"
+  },
+  {
+   "id": "c5p.turn.remote-end",
+   "rows": [
+    "C5P-TURN-04"
+   ],
+   "event": "Events.RemotePlayerTurnEnd",
+   "arity": 0,
+   "payload": {},
+   "order": "one per record"
+  },
+  {
+   "id": "c5p.turn.status-start",
+   "rows": [
+    "C5P-TURN-05"
+   ],
+   "event": "Events.AIProcessingStartedForPlayer",
+   "arity": 2,
+   "payload": {
+    "arg1": "== ePlayer",
+    "arg2": "string, len <= 63, == pszTag prefix or ''"
+   },
+   "order": "one per PublishPlayerTurnStatus(0,...)"
+  },
+  {
+   "id": "c5p.turn.status-end",
+   "rows": [
+    "C5P-TURN-05"
+   ],
+   "event": "Events.AIProcessingEndedForPlayer",
+   "arity": 2,
+   "payload": {
+    "arg1": "== ePlayer",
+    "arg2": "string, len <= 63"
+   },
+   "order": "one per PublishPlayerTurnStatus(1,...)"
+  },
+  {
+   "id": "c5p.turn.status-other",
+   "rows": [
+    "C5P-TURN-05"
+   ],
+   "event": null,
+   "arity": 0,
+   "payload": {
+    "status": "not in {0,1,2}"
+   },
+   "order": "no event"
+  },
+  {
+   "id": "c5p.endturn.blocking",
+   "rows": [
+    "C5P-ENDTURN-01"
+   ],
+   "event": "Events.EndTurnBlockingChanged",
+   "arity": 2,
+   "payload": {
+    "arg1": "== ePrevBlockingType",
+    "arg2": "== eNewBlockingType",
+    "dedupe": "none: (2,2) still delivered"
+   },
+   "order": "one per record, in order"
+  },
+  {
+   "id": "c5p.endturn.dirty",
+   "rows": [
+    "C5P-ENDTURN-02"
+   ],
+   "event": "Events.SerialEventEndTurnDirty",
+   "arity": 0,
+   "payload": {},
+   "order": "one per ui.UpdateEndTurn record; T129 resume: 2 records -> 2 events"
+  },
+  {
+   "id": "c5p.dirty.gamedata",
+   "rows": [
+    "C5P-DIRTY-01"
+   ],
+   "event": "Events.SerialEventGameDataDirty",
+   "arity": 0,
+   "payload": {
+    "bit": 11
+   },
+   "order": "n>=1 setDirty(11,true) before a flush -> exactly 1 event at that flush"
+  },
+  {
+   "id": "c5p.dirty.cancel",
+   "rows": [
+    "C5P-DIRTY-01"
+   ],
+   "event": null,
+   "arity": 0,
+   "payload": {
+    "sequence": "setDirty(11,true); setDirty(11,false); flush"
+   },
+   "order": "no event"
+  },
+  {
+   "id": "c5p.dirty.cityscreen-suppressed",
+   "rows": [
+    "C5P-DIRTY-01"
+   ],
+   "event": "Events.SerialEventCityInfoDirty",
+   "arity": 0,
+   "payload": {
+    "bits": [
+     18,
+     21
+    ]
+   },
+   "order": "both dirty in one flush -> CityInfoDirty only (synchronous), no CityScreenDirty"
+  },
+  {
+   "id": "c5p.dirty.order",
+   "rows": [
+    "C5P-DIRTY-01"
+   ],
+   "event": "dirty events",
+   "arity": 0,
+   "payload": {
+    "flush_order_bits": [
+     31,
+     18,
+     21,
+     22,
+     19,
+     8,
+     11,
+     13,
+     24,
+     32,
+     33,
+     34,
+     35,
+     36
+    ]
+   },
+   "order": "events of one flush appear in this bit order"
+  },
+  {
+   "id": "c5p.dirty.nolua",
+   "rows": [
+    "C5P-DIRTY-01"
+   ],
+   "event": null,
+   "arity": 0,
+   "payload": {
+    "bits_without_lua_event": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     14,
+     15,
+     16,
+     17,
+     20,
+     23,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     33
+    ]
+   },
+   "order": "never produce a Lua event"
+  },
+  {
+   "id": "c5p.dirty.score",
+   "rows": [
+    "C5P-DIRTY-02"
+   ],
+   "event": "Events.SerialEventScoreDirty",
+   "arity": 0,
+   "payload": {
+    "bit": 12,
+    "value": "true or false"
+   },
+   "order": "at the setDirty call (UI thread), not at the flush"
+  },
+  {
+   "id": "c5p.dirty.turnchange",
+   "rows": [
+    "C5P-DIRTY-03"
+   ],
+   "event": null,
+   "arity": 0,
+   "payload": {},
+   "order": "unflushed bits are dropped silently when the game turn changes"
+  },
+  {
+   "id": "c5p.dirty.makeall",
+   "rows": [
+    "C5P-DIRTY-05"
+   ],
+   "event": "Events.SerialEventScoreDirty",
+   "arity": 0,
+   "payload": {
+    "bits_set": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     21,
+     22,
+     19,
+     15
+    ]
+   },
+   "order": "ScoreDirty immediately; others at next flush"
+  },
+  {
+   "id": "c5p.select.counter",
+   "rows": [
+    "C5P-SELECT-01"
+   ],
+   "event": null,
+   "arity": 0,
+   "payload": {},
+   "order": "setCycleSelectionCounter never produces a Lua event"
+  },
+  {
+   "id": "c5p.select.autocycle",
+   "rows": [
+    "C5P-SELECT-02"
+   ],
+   "event": "CvGame::UpdateSelectionList (core call, not a Lua event)",
+   "arity": 0,
+   "payload": {
+    "counter_before": 1,
+    "blocked_by": [
+     "isFocused",
+     "isCityScreenUp",
+     "isDiploOrPopupWaiting",
+     "mode==15",
+     "isCitySelection"
+    ]
+   },
+   "order": "first unblocked update after arming -> exactly one UpdateSelectionList; a still-empty head with a busy unit re-arms 1"
+  },
+  {
+   "id": "c5p.select.selectunit",
+   "rows": [
+    "C5P-SELECT-03"
+   ],
+   "event": "CvGame::SelectUnit (core call)",
+   "arity": 4,
+   "payload": {
+    "UI.SelectUnit(u)": "(u,false,false,false)",
+    "UI.SelectUnit(u,true,1,0)": "(u,true,true,false)"
+   },
+   "order": "no exe-origin UnitSelectionChanged"
+  },
+  {
+   "id": "c5p.select.deselect",
+   "rows": [
+    "C5P-SELECT-04"
+   ],
+   "event": "Events.UnitSelectionChanged",
+   "arity": 7,
+   "payload": {
+    "arg1": "owner",
+    "arg2": "unit id",
+    "arg6": false,
+    "arg7": false
+   },
+   "order": "one per VisuallyDeselectUnit of a selected unit"
+  },
+  {
+   "id": "c5p.select.clear",
+   "rows": [
+    "C5P-SELECT-05"
+   ],
+   "event": "Events.UnitSelectionCleared",
+   "arity": 0,
+   "payload": {
+    "list": "non-empty"
+   },
+   "order": "then the cycle counter is 1"
+  },
+  {
+   "id": "c5p.select.mode",
+   "rows": [
+    "C5P-SELECT-06"
+   ],
+   "event": "Events.InterfaceModeChanged",
+   "arity": 2,
+   "payload": {
+    "arg1": "old",
+    "arg2": "new",
+    "old != new": true
+   },
+   "order": "no event when unchanged"
+  },
+  {
+   "id": "c5p.select.dim",
+   "rows": [
+    "C5P-SELECT-07"
+   ],
+   "event": "Events.UnitShouldDimFlag",
+   "arity": 3,
+   "payload": {
+    "arg1": "owner",
+    "arg2": "unit id",
+    "arg3": "boolean bDim"
+   },
+   "order": "one per call after final initialization"
+  },
+  {
+   "id": "c5p.select.worldclick",
+   "rows": [
+    "C5P-SELECT-08"
+   ],
+   "event": "Events.UnitSelectionChanged",
+   "arity": 7,
+   "payload": {
+    "arg1": -1,
+    "arg2": -1,
+    "arg6": true,
+    "arg7": false
+   },
+   "order": "never produced by the SP turn flow; accept and deliver if present"
+  },
+  {
+   "id": "c5p.load.active",
+   "rows": [
+    "C5P-LOAD-01"
+   ],
+   "event": "Events.GameplaySetActivePlayer",
+   "arity": 2,
+   "payload": {
+    "arg1": "Game.GetActivePlayer() (owner save: 0)",
+    "arg2": -1
+   },
+   "order": "exactly once per load; before any SetupGraphical unit/city event"
+  },
+  {
+   "id": "c5p.load.publish",
+   "rows": [
+    "C5P-LOAD-03"
+   ],
+   "event": "Events.GameplaySetActivePlayer",
+   "arity": 2,
+   "payload": {
+    "arg1": "eNew",
+    "arg2": "eOld"
+   },
+   "order": "one per PublishActivePlayer"
+  },
+  {
+   "id": "c5p.city.update",
+   "rows": [
+    "C5P-CITY-01"
+   ],
+   "event": "Events.SerialEventCityScreenDirty",
+   "arity": 0,
+   "payload": {
+    "companions": [
+     "SerialEventScoreDirty (immediate)",
+     "SerialEventGameDataDirty",
+     "SerialEventUnitInfoDirty",
+     "SerialEventResearchDirty",
+     "SerialEventCityHexHighlightDirty"
+    ]
+   },
+   "order": "CityScreenDirty at the flush after ui.updateCityScreen, not inside the same callback"
+  },
+  {
+   "id": "c5p.popup.cvpopupinfo",
+   "rows": [
+    "C5P-POPUP-01"
+   ],
+   "event": "Events.SerialEventGameMessagePopup",
+   "arity": 1,
+   "payload": {
+    "Type": 16,
+    "Data1": 1174,
+    "Data2": 1,
+    "Data3": 62,
+    "Data4": 0,
+    "Data5": 0,
+    "Option1": false,
+    "Option2": false,
+    "Text": "",
+    "Priority": 10000
+   },
+   "order": "R129 CHOOSEPRODUCTION record (iFlags 0) -> this table"
+  },
+  {
+   "id": "c5p.popup.arrays",
+   "rows": [
+    "C5P-POPUP-02"
+   ],
+   "event": "Events.SerialEventGameMessagePopup",
+   "arity": 1,
+   "payload": {
+    "input": {
+     "ints": [
+      7,
+      8
+     ],
+     "bools": [
+      true
+     ]
+    },
+    "Data1": 7,
+    "Data2": 8,
+    "Data3": 0,
+    "Data4": 0,
+    "Data5": 0,
+    "Option1": true,
+    "Option2": false,
+    "Priority": 10000
+   },
+   "order": "one table"
+  },
+  {
+   "id": "c5p.notify.remove",
+   "rows": [
+    "C5P-NOTIFY-01"
+   ],
+   "event": "Events.NotificationRemoved",
+   "arity": 2,
+   "payload": {
+    "arg1": "iID",
+    "arg2": "ePlayer"
+   },
+   "order": "one per record"
+  },
+  {
+   "id": "c5p.queue.order",
+   "rows": [
+    "C5P-QUEUE-01"
+   ],
+   "event": "all queued events",
+   "arity": 0,
+   "payload": {},
+   "order": "delivery order == posting order; flush-posted dirties after the frame's earlier callbacks"
+  }
+ ],
+ "counts": {
+  "rows": 32,
+  "binary": 26,
+  "unknown": 6,
+  "vectors": 32
+ }
+}
