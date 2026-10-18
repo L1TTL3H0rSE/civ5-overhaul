@@ -96,7 +96,24 @@ turn-change drop; class against CL18's transport column):
 | 35 | `LeagueScreen_DIRTY_BIT` | `SerialEventLeagueScreenDirty` | `Events.SerialEventLeagueScreenDirty()` | flush position 13 | BINARY |
 | 36 | `GreatWorksScreen_DIRTY_BIT` | `SerialEventGreatWorksScreenDirty` | `Events.SerialEventGreatWorksScreenDirty()` | flush position 14 | BINARY |
 
-@@MEASURED@@
+**Measured** (probe state19-06 and its equal repeat state19-07, final core `802c7421`; every raw pair 0 bytes):
+
+| Frame | Stream | Delivered (direct, then flush) | Natives / refused | Result |
+|---|---|---|---|---|
+| load (T128 idle) | — | flush: `CityInfoDirty` | 0 refused | — |
+| R129 (returned choice, 6,180 records) | 2,905 `setDirty`, 1,805 dim flags, 321 `SetSpecificCityInfoDirty`, 82 status | `ActivePlayerTurnEnd`, 41+41 `AIProcessingStarted/EndedForPlayer`, `ActivePlayerTurnStart`, `EndTurnBlockingChanged(-1,2)`, 86 `EndTurnDirty`, 9 `ScoreDirty` (setDirty 12), 1,805 `UnitShouldDimFlag`, 321 `SpecificCityInfoDirty`; flush 18, 19, 11, 13, 24, 35, 36 (21 suppressed by 18; turn change dropped 2, 4, 6, 12, 14; camera request) | 4,490 / **0** (CL18: 1) | TopPanel `Turn: 129`; End Turn `CHOOSE PRODUCTION` |
+| city select (returned choice) | ClearSelectionList, selectCity, CL6 up, updateCityScreen + its 12 bits | `ScoreDirty`; flush 21, 19, 8, 11, 24 (CityScreenDirty from bit 21, no direct event) | 0 refused | the selection list holds 18 buttons incl. Library |
+| Library response | — | — | 0 refused | `production_push 1 4 BUILDING_LIBRARY` ok; `civ5core_ui_set_city_screen(0)` after it (the exe's close on SerialEventExitCityScreen) |
+| resume (idle T129) | 24 records | `SpecificCityInfoDirty`, `NotificationRemoved(324,0)`, `EndTurnBlockingChanged(2,3)`, `EndTurnDirty`, `ScoreDirty`; cycle frame: counter 1 → 0, `UpdateSelectionList` (AutoUnitCycle 0: no head); flush 18, 19, 8, 11, 24 (21 suppressed) | 4,023 / 0 | no head unit; End Turn `A UNIT NEEDS ORDERS` |
+| End Turn click → select 1002 | setNoSelectionListCycle, selectUnit, counter 0, 6/19 | flush `UnitInfoDirty`; cycle frame `UpdateTestEndTurn` | 4,272 / 0 | UnitPanel shows 1002, Fortify enabled |
+| Fortify 1002 | changeCycleSelectionCounter 2+1 | `UnitInfoDirty`; 3 idle frames, the 3rd runs `UpdateSelectionList` | 4,271 / 0 | `1 7 129 human_active 0 1002 fortify -1 -1 -` |
+| CycleLeft → 1758, Fortify; CycleLeft → 1003, Fortify | ClearSelectionList (non-empty), selectUnit | `UnitSelectionCleared`, `UnitInfoDirty` | 4,273, 4,272, 4,305 / 0 | `unit_cycle 1 0`, fortify `1 9 … 1758`, `unit_cycle 1 0`, fortify `1 11 … 1003` |
+| last fortified | SetEndTurnBlockingChanged(3,-1), UpdateEndTurn, setCanEndTurn | `EndTurnDirty` ×2, `EndTurnBlockingChanged`, `UnitInfoDirty` | 4,316 / 0 | End Turn `NEXT TURN` |
+| End Turn click | — | `Game.DoControl(CONTROL_ENDTURN)` | 11 / 0 | **T130** (`mandatory_choice`, blocking 2) |
+
+Popup type 16 delivered as `{Type 16, Data1 1174, Data2 1, Data3 62, Data4 0 (iFlags), Data5 0, Option1/2 false,
+Text "", Priority 10000}` (C5P-POPUP-01). One command per action: 5 commands after the Library (3 fortify, 2
+`unit_cycle`), as CL18.
 
 # CL18 resume-time callbacks: the interim resume contract (every row INTERIM; superseded by the CL19 table above)
 

@@ -56,6 +56,7 @@ def main():
         dev_runs={n:cl3.info(WORK/n/'run.json') if (WORK/n/'run.json').is_file() else 'no run.json (process ended in an unsupported engine stub)'
             for n in sorted(p.name for p in WORK.glob('state19-*') if p.name not in (args.probe,args.repeat,args.variant))})
     if args.repeat:report['repeat']=probe(args.repeat)
+    if args.repeat:report['repeat_comparison']=cl3.read(WORK/f'repeat-{args.probe}-{args.repeat}.json')
     if args.variant:report['q7_variant']=probe(args.variant)
     native=WORK/(args.client+'-native.json')
     if native.is_file():
