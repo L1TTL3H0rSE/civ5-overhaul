@@ -1,8 +1,10 @@
 # C5j open questions (IMPLEMENTER 14a, CL14 bundle)
 
 Bundle `E:\civ5-bundles\cl14` (civ5core64 7bc2ce11…, civ5host64 09310030…, CvGameCore_Expansion2
-5acc5e02…, r1_lua 6811db72…), SHA256SUMS verified by `c5h_prepare.py`. No cl15 bundle had appeared
-when this file was written (checked every 30 minutes; times in the status file).
+5acc5e02…, r1_lua 6811db72…), SHA256SUMS verified by `c5h_prepare.py`. The cl15 bundle appeared at 06:02.
+Its SHA256SUMS verified (all 17 files), and only civ5core64 changed (9f3ac812…). The cl14 core and profile
+receipts are in `E:\civ5-c5j-20261018\cl14-core-aside`. On cl15 (dev-07, build-04) Q1, Q2 and Q4 are unchanged:
+LeaderHeadRoot.lua:370 is refused again, and RandomVCPopup still occludes the production button.
 
 ## Q1. Leftover leader panel after the committed Refuse (engine boundary, for CL15)
 

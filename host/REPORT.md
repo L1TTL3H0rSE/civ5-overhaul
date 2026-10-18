@@ -2,7 +2,8 @@
 
 **PARTIAL — IMPLEMENTER 14a, 18 October 2026 (Claude Code, Opus 5.5), CL14 bundle** (`civ5core64`
 7bc2ce11…, civ5host64 09310030…, gamecore 5acc5e02…, r1_lua 6811db72…; SHA256SUMS verified; no
-cl15 bundle appeared during the session). Inputs were rebuilt with C5i's recipe
+cl15 bundle had appeared before 06:02; cl15 is
+treated in the last bullet). Inputs were rebuilt with C5i's recipe
 (`CIV5_C5H_BUNDLE=cl14 c5h_prepare.py`) into `E:\civ5-c5j-20261018`.
 
 - **Reproduction (build 01):** C5i build 08 exactly: Back `diplomacy_choice 9 0`, Refuse
@@ -36,6 +37,10 @@ cl15 bundle appeared during the session). Inputs were rebuilt with C5i's recipe
   and state hashes, the R129 frame, the leftover-panel record, refusals and the final boundary. The
   Refuse prefix is equal field by field.
 - **Not reached:** R129 answer, 0/5 actions, H130. **H08** is not changed (Q6).
+- **CL15 (appeared 06:02):** SHA256SUMS verified; only civ5core64 changed (9f3ac812…). The cl14 core is
+  set aside. On cl15 the same exe (build 04) reaches the same R129 boundary: LeaderHeadRoot.lua:370
+  is still refused, RandomVCPopup still occludes, and the live refusals are 4/4. M1/SV/M2 and the
+  suites are kept; C7d results are in evidence. CL15 did not target these admissions (Q1/Q2/Q4).
 - **Kept:** M1 707/707 + self-test, P2 8f206612, SV 915/22/131, the seven suites with self-tests,
   M2 120/125 (gained 1, none lost), C7d accept (3 generations) and fresh PASS with manual/quick/fresh
   equal (CurrentTime only), owner listing unchanged. These gates ran on build 02 (5818643…) and again on the final

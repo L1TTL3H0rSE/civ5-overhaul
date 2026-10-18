@@ -57,6 +57,13 @@ def main():
         bundle_files={Path(r['copy']['path']).name: r['copy']['sha256'] for r in prep['copies']
                       if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))},
         preparation=identity(OUT / 'c5h-preparation-cl14.json'), builds={}, dev={}, c7d={}, frames={}, repeat={})
+    cl15 = OUT / 'c5h-preparation-cl15.json'
+    if cl15.exists():
+        prep15 = read(cl15)
+        evidence['cl15'] = dict(preparation=identity(cl15), sums=prep15['sums'], builds=['build-04'], dev=['dev-07'],
+            cl14_core_and_receipts_set_aside=str(STORAGE / 'cl14-core-aside'),
+            bundle_files={Path(r['copy']['path']).name: r['copy']['sha256'] for r in prep15['copies']
+                          if '\\core\\' in r['copy']['path'] and r['copy']['path'].endswith(('.dll', '.exe'))})
     target = REPO / 'stand/evidence/c5j-m3.json'
     old = read(target) if target.exists() else {}
     for receipt_path in sorted(OUT.glob('c5j-build-[0-9][0-9].json')):
