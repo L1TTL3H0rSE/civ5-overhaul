@@ -1063,7 +1063,9 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
                 }
                 return 0;
             }
-            std::string s = luaL_checkstring(L, at);
+            // C4-HANDLES-17: SetText converts a nil string to empty (C5l: CityView.lua:2376 CityTaskButton, no task).
+            const char *raw = method == "SetText" && lua_isnil(L, at) ? "" : luaL_checkstring(L, at);
+            std::string s = raw;
             if (method == "LocalizeAndSetText") s = localizedText(*this, L, n, at);
             ui.setText(n, s);
             return 0;

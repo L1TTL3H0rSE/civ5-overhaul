@@ -4,7 +4,8 @@
 #include "../../host/core/civ5core64.h"
 namespace c3 {
 static const char *privateRoot() {
-    const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K");
+    const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K"), *c5l = getenv("CIV5_C5L");
+    if (c5l && std::string(c5l) == "1") return "E:/civ5-c5l-20261018/saves";
     if (c5k && std::string(c5k) == "1") return "E:/civ5-c5k-20261018/saves";
     if (c5j && std::string(c5j) == "1") return "E:/civ5-c5j-20261018/saves";
     if (c5i && std::string(c5i) == "1") return "E:/civ5-c5i-20261017/saves";
