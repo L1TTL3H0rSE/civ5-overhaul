@@ -630,12 +630,78 @@ def validate_c4v(spec, self_test_only=False):
     print(f"PASS: C4v {rows} C4-TEXT rows, {vectors} vectors. Schema/references only; client NOT RUN.")
 
 
+def a6_check(doc, source_plots):
+    """r5 stopped before capture: validate the report, never qualify unknown Z."""
+    require(doc.get("schema") == "A6-r5-world-measurements-1" and
+            doc.get("status") == "BLOCKED" and doc.get("game_launched") is False,
+            "A6 r5 blocked preflight header")
+    finite_tree(doc)
+    phases = [f"B{i}" for i in range(1, 7)] + [f"C{i}" for i in range(1, 6)] + ["A"]
+    require(doc["phases"] == dict.fromkeys(phases, "NOT RUN"), "A6 phase claim without capture")
+    for key in ("captures", "height_resources", "measured_vectors", "resolved_rules"):
+        require(doc[key] == [], "A6 unsupported " + key)
+    for key in ("camera", "rome_banner", "strategic_view"):
+        require(doc[key] is None, "A6 unobserved " + key)
+    require(doc["raster"] == {"dimensions": None, "format": None,
+                             "decoded_raw16_sha256": None, "plot_count": 0}, "A6 missing raster")
+    require(doc["repeatability"] == {"result": "NOT RUN", "load1_sha256": None,
+                                    "load2_sha256": None}, "A6 unmeasured repeatability")
+    plots = doc["seven_plots"]
+    expected = {tuple(p["grid"]): p for p in source_plots}
+    require(len(plots) == len(expected) == 7 and
+            {tuple(p["grid"]) for p in plots} == set(expected), "A6 seven plot identities")
+    require(doc["analytical_xy_tolerance"] == 0.003, "A6 analytical tolerance")
+    for plot in plots:
+        source = expected[tuple(plot["grid"])]
+        require(plot["xy"] == source["world"][:2] and
+                plot["height_index_model"] == source["height_index_model"], "A6 model source drift")
+        require(all(plot[k] is None for k in ("raw16", "z", "capture_id")) and
+                plot["provenance"] == "NOT MEASURED" and plot["height_kind"] == "UNRESOLVED",
+                "A6 invented plot measurement")
+
+
+def validate_a6(spec, self_test_only=False):
+    path = spec / "r5-a6-world-measurements.json"
+    require(path.stat().st_size <= LIMIT, "A6 json exceeds 1 MiB")
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    source = json.loads((spec / "c6j-height.json").read_text(encoding="utf-8"))["seven_plots"]
+    a6_check(doc, source)
+    if self_test_only:
+        mutations = (
+            lambda d: d["seven_plots"][0].update(z=12),
+            lambda d: d["seven_plots"][0].update(raw16=15423),
+            lambda d: d["seven_plots"][0].update(provenance="MEASURED"),
+            lambda d: d["seven_plots"][0].update(xy=[0, 0]),
+            lambda d: d["seven_plots"].pop(),
+            lambda d: d["captures"].append({"id": "invented"}),
+            lambda d: d["resolved_rules"].append("C6-WORLD-09"),
+            lambda d: d["phases"].update(B3="RUN"),
+            lambda d: d["raster"].update(plot_count=19588),
+            lambda d: d["repeatability"].update(result="EQUAL"),
+            lambda d: d.update(camera={"near": 50}),
+        )
+        for mutate in mutations:
+            bad = copy.deepcopy(doc)
+            mutate(bad)
+            try:
+                a6_check(bad, source)
+            except ValueError:
+                continue
+            raise AssertionError("A6 unsupported measurement accepted")
+        print(f"PASS: A6 {len(mutations)} corrupted reports rejected; no measured vectors.")
+        return
+    print("PASS: A6 r5 blocked-report integrity; 7 null heights, 0 measured vectors; native NOT RUN.")
+
+
 def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6"), default="c2")
     args = parser.parse_args()
+    if args.suite == "a6":
+        validate_a6(Path(__file__).resolve().parents[1] / "spec", args.self_test)
+        return
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
         COMPUTATION = FAMILIES.copy()

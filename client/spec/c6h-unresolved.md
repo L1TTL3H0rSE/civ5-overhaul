@@ -102,3 +102,13 @@ completion and no native pixel PASS. C4l's recorded rows 2/6 retain their earlie
 dispositions; their downstream world calls and row 7 remain dependent on the
 qualified loaded provider. All original vector bodies and historical outcomes
 remain intact.
+
+## A6 r5 measurement addendum
+
+19 October 2026, ANALYST 14a: [r5 report](r5-a6-world-measurements.md),
+[C5o handoff](r5-a6-handoff.md). BLOCKED at the mandatory native Computer Use
+inventory gate before game launch. No height, basis, camera or projection was
+measured; all seven loaded heights stay null and decision 130 remains in force.
+No existing rule changes. This run has no Lua console (`EnableTuner=0`; configuration
+unchanged); the authorized next measurement route is a RenderDoc world capture
+when native Windows Computer Use is available. Foreground activation is authorized.

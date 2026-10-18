@@ -115,3 +115,16 @@ plot centres; any other XY (off-centre anchors, picking against terrain) still n
 raster and stays unresolved. Basis (C6-WORLD-10): the same sweep gives native binary32 x/y for
 every plot; (0,0), (1,0), (0,1) and the negative-row/edge cases fall out of it, and three
 non-collinear samples fix the affine transform's native bits for this machine's d3dx9_42.dll.
+
+## A6 r5 measurement addendum
+
+19 October 2026, ANALYST 14a: [r5 report and provenance](r5-a6-world-measurements.md),
+[C5o handoff](r5-a6-handoff.md). BLOCKED before B1: native Computer Use APIs were
+disabled and the required window inventory call was unavailable. No loaded raster
+or vertex positions, seven-plot Z values (0/7), camera or repeatability were measured.
+All C6-WORLDZ-01…15 rules retain their existing classification and text. In
+particular, 15423 identifies an uncovered sample only after its resource/mapping
+is established; it is not a value for a named plot. Decision 130 stays in force.
+The Lua sweep above is unavailable in this profile (`EnableTuner=0`, no ini change).
+The approved equivalent is RenderDoc extraction from the original's idle world,
+followed by the same-save second-load comparison; neither load ran in r5.

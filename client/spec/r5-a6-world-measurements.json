@@ -1,0 +1,55 @@
+{
+  "schema": "A6-r5-world-measurements-1",
+  "status": "BLOCKED",
+  "role": "ANALYST 14a; implementers receive client/spec only",
+  "start_utc": "2026-10-18T22:15:59Z",
+  "deadline_utc": "2026-10-19T02:45:59Z",
+  "base_commit": "4bfd7f5a11999bee36f5d8634d2f249be4463369",
+  "blocker": {
+    "phase": "mandatory Computer Use preflight, before B1",
+    "tool": "cua_repl",
+    "native_apis_enabled": false,
+    "inventory_error": "cua.listWindows is not a function",
+    "standalone_list_windows_or_node_repl_available": false,
+    "action": "Stopped before game launch under brief-r2 failed-Computer-Use rule",
+    "first_action_deviation": "Discovery, clock and required skill reads preceded the failed native-window inventory"
+  },
+  "file_identities": {
+    "provenance": "SHA256 of installed files read in r5; no loaded frame",
+    "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "library_sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a"
+  },
+  "game_launched": false,
+  "game_exit": "NOT APPLICABLE: not launched",
+  "captures": [],
+  "height_resources": [],
+  "measured_vectors": [],
+  "resolved_rules": [],
+  "phases": {
+    "B1": "NOT RUN", "B2": "NOT RUN", "B3": "NOT RUN",
+    "B4": "NOT RUN", "B5": "NOT RUN", "B6": "NOT RUN",
+    "C1": "NOT RUN", "C2": "NOT RUN", "C3": "NOT RUN",
+    "C4": "NOT RUN", "C5": "NOT RUN", "A": "NOT RUN"
+  },
+  "seven_plot_source": "c6j-height.json: seven_plots; analytical XY and model indices only",
+  "analytical_xy_tolerance": 0.003,
+  "seven_plots": [
+    {"name":"Rome","grid":[65,33],"xy":[-1120.07080078125,-1440.9263916015625],"height_index_model":[4319,2240],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"},
+    {"name":"east","grid":[66,33],"xy":[-1056.07177734375,-1440.9256591796875],"height_index_model":[4383,2240],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"},
+    {"name":"northeast forest","grid":[66,34],"xy":[-1088.07080078125,-1385.5008544921875],"height_index_model":[4351,2304],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"},
+    {"name":"northwest hill","grid":[65,34],"xy":[-1152.0693359375,-1385.501708984375],"height_index_model":[4287,2304],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"},
+    {"name":"west","grid":[64,33],"xy":[-1184.0693359375,-1440.92724609375],"height_index_model":[4255,2240],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"},
+    {"name":"southwest coast","grid":[65,32],"xy":[-1152.07080078125,-1496.35205078125],"height_index_model":[4287,2176],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"},
+    {"name":"southeast coast","grid":[66,32],"xy":[-1088.07177734375,-1496.3514404296875],"height_index_model":[4351,2176],"raw16":null,"z":null,"capture_id":null,"provenance":"NOT MEASURED","height_kind":"UNRESOLVED"}
+  ],
+  "raster": {"dimensions":null,"format":null,"decoded_raw16_sha256":null,"plot_count":0},
+  "camera": null,
+  "rome_banner": null,
+  "repeatability": {"result":"NOT RUN","load1_sha256":null,"load2_sha256":null},
+  "strategic_view": null,
+  "c6i": "NOT RUN: C5 not reached",
+  "c5p_queue_drain": "UNKNOWN; outside this run's measurement scope",
+  "waits": [],
+  "qualification": "No MEASURED height/camera rule or native conformance vector; a6 validates blocked-report integrity only"
+}
