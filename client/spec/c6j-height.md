@@ -115,3 +115,17 @@ plot centres; any other XY (off-centre anchors, picking against terrain) still n
 raster and stays unresolved. Basis (C6-WORLD-10): the same sweep gives native binary32 x/y for
 every plot; (0,0), (1,0), (0,1) and the negative-row/edge cases fall out of it, and three
 non-collinear samples fix the affine transform's native bits for this machine's d3dx9_42.dll.
+
+## A6 r5 measurement addendum
+
+19 October 2026, **run 5c PARTIAL**, ANALYST 14a: [report](r5-a6-world-measurements.md),
+[C5o / C6k handoff](r5-a6-handoff.md). Both approved RenderDoc routes crashed
+with ref-all OFF; their dialogs were closed through OK and exit codes recorded.
+The intervening unhooked load completed Back/REFUSE, two D1 dumps, one idle PNG,
+the strategic-view round trip and normal exit without saving. Its idle state
+was T129 / 775 BC, not T128. Dumps remain private and unanalysed beyond module
+listing. No GPU captures, raster, seven-plot Z (0/7), loaded basis, camera,
+projection or repeatability measurement resulted. All preceding rules and
+classifications stay unchanged; decision 130 / UNRESOLVED-Z remains in force.
+Neither 12, 15423 nor a decoded piece value substitutes for a named plot.
+EnableTuner=0 and INIs are unchanged. This replaces only the prior run-5 addendum.

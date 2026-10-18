@@ -1,0 +1,851 @@
+{
+  "schema": "A6-r5-world-measurements-1",
+  "run": "5c",
+  "status": "PARTIAL",
+  "role": "ANALYST 14a; implementers receive client/spec only",
+  "start_utc": "2026-10-18T22:49:30Z",
+  "deadline_utc": "2026-10-19T03:19:30Z",
+  "base_commit": "8e1e06c59d9234f9c9dcd5bc044a9850207eddb4",
+  "computer_use": {
+    "tool": "mcp__node_repl__js",
+    "package": "@oai/sky",
+    "gate": "PASS",
+    "initial_windows": 2
+  },
+  "prior_run_5b": {
+    "game_already_absent": true,
+    "exit_code": null,
+    "dialog_closed_this_run": false
+  },
+  "capture_options": {
+    "ref_all_resources": false,
+    "soft_memory_limit": 0,
+    "allow_fullscreen": true,
+    "callstacks": false,
+    "hook_children": true,
+    "verify_buffer_access": false,
+    "api_validation": false
+  },
+  "profile": {
+    "desktop": [
+      1920,
+      1080
+    ],
+    "client": [
+      1914,
+      1051
+    ],
+    "dpi": 96,
+    "scale": 1,
+    "direct_route": "Same actual Full-HD client; wrapper bypassed only for attempt 3"
+  },
+  "file_identities": {
+    "provenance": "Installed file hashes and selected save verified in run 5c",
+    "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "library_sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "route": "RenderDoc -> scale-1 wrapper -> game",
+      "renderdoc": true,
+      "game_pid": 34268,
+      "start_utc": "2026-10-18T22:50:55.8819445Z",
+      "exit_code": -529697949,
+      "exit_hex": "E06D7363",
+      "exit_observed_utc": "2026-10-18T22:55:04.2269772+00:00",
+      "elapsed_observed_seconds": 248.3466222,
+      "outcome": "CRASH",
+      "crash": {
+        "memory_total_committed_k": 3820512,
+        "capture_count": 0,
+        "memory_total_reserved_k": 319264,
+        "pid": 34268,
+        "close_click_utc": "2026-10-18T22:55:03.411Z",
+        "button": "OK",
+        "exception": "0xe06d7363 (Unknown Exception)",
+        "exit_code": -529697949,
+        "continue_click_utc": "2026-10-18T22:54:33.570Z",
+        "exit_hex": "E06D7363",
+        "load_click_utc": "2026-10-18T22:53:29.999Z",
+        "launchers_absent_utc": "2026-10-18T22:55:18Z",
+        "attempt": 1,
+        "timing": "After Continue and first visible T128 HUD, before first capture-trigger at 22:54:34.652562Z",
+        "exit_utc": "2026-10-18T22:55:04.2269772Z",
+        "crash_dialog_time_local": "2026-10-19 01:54:33",
+        "memory_total_free_k": 54400,
+        "capture_requests": 2,
+        "largest_free_block_k": 1024
+      },
+      "gpu_captures": 0
+    },
+    {
+      "attempt": 2,
+      "route": "Unhooked scale-1 wrapper -> game",
+      "renderdoc": false,
+      "game_pid": 31892,
+      "start_utc": "2026-10-18T22:55:29.3452086Z",
+      "exit_code": 0,
+      "exit_hex": "00000000",
+      "exit_observed_utc": "2026-10-18T23:10:47.1598574+00:00",
+      "elapsed_observed_seconds": 917.8151554,
+      "outcome": "NORMAL_EXIT_WITHOUT_SAVE",
+      "crash": null,
+      "gpu_captures": 0
+    },
+    {
+      "attempt": 3,
+      "route": "x86 renderdoccmd -> game; SteamAppId=SteamGameId=8930",
+      "renderdoc": true,
+      "game_pid": 30692,
+      "start_utc": "2026-10-18T23:11:15.6486499Z",
+      "exit_code": -1073741819,
+      "exit_hex": "C0000005",
+      "exit_observed_utc": "2026-10-18T23:16:47.2259438+00:00",
+      "elapsed_observed_seconds": 331.5777846,
+      "outcome": "CRASH",
+      "crash": {
+        "attempt": 3,
+        "pid": 30692,
+        "exception": "0xc0000005 (Access Violation)",
+        "reported_fault_module": "renderdoc.dll",
+        "dialog_title": "Game Crash",
+        "crash_dialog_time_local": "2026-10-19 02:16:04",
+        "load_click_utc": "2026-10-18T23:15:27.834Z",
+        "continue_clicked": false,
+        "timing": "During load, before Continue and any capture request",
+        "close_click_utc": "2026-10-18T23:16:46.336Z",
+        "button": "OK",
+        "exit_code": -1073741819,
+        "exit_hex": "C0000005",
+        "exit_utc": "2026-10-18T23:16:47.2259438Z",
+        "memory_total_committed_k": 3802456,
+        "memory_total_reserved_k": 337064,
+        "memory_total_free_k": 54656,
+        "largest_free_block_k": 572,
+        "capture_requests": 0,
+        "capture_count": 0,
+        "screenshot_sha256": "b793e4ae6f66582cdad993f1703e0e7d1a4335b339f70b5809a178afb5ac9781"
+      },
+      "gpu_captures": 0
+    }
+  ],
+  "game_launched": true,
+  "game_exit": "ALL_EXITED; attempt 2 normal, attempts 1 and 3 crash",
+  "crash_dialogs_closed": 2,
+  "captures": [],
+  "height_resources": [],
+  "measured_vectors": [],
+  "resolved_rules": [],
+  "phases": {
+    "B1": "ATTEMPTED: two RenderDoc load crashes; zero GPU frames",
+    "B2": "OBSERVED UNHOOKED: France; no GPU capture",
+    "B3": "PARTIAL UNHOOKED: Back, REFUSE, T129 idle PNG and two D1 dumps",
+    "B4": "OBSERVED UNHOOKED: F10 strategic and 3D return; no GPU capture",
+    "B5": "RUN UNHOOKED: Yes to exit without saving; exit 0",
+    "B6": "NOT RUN",
+    "C1": "NOT RUN",
+    "C2": "NOT RUN",
+    "C3": "NOT RUN",
+    "C4": "NOT RUN",
+    "C5": "NOT RUN",
+    "A": "NOT RUN"
+  },
+  "idle_observation": {
+    "attempt": 2,
+    "turn": 129,
+    "date": "775 BC",
+    "button": "CHOOSE PRODUCTION",
+    "rome_banner_visible": true,
+    "end_turn_clicked": false,
+    "qualification": "Observed after permitted Back and REFUSE; not an idle T128 measurement"
+  },
+  "idle_png": {
+    "file": "r5c-a2-idle-hud-1.png",
+    "size": 4468127,
+    "sha256": "23ae776e190e24afd6212701a7884ccac4837b0cb5eb704f5d9cf082dcf145cf",
+    "utc": "2026-10-18T23:01:06.585861+00:00",
+    "dimensions": [
+      1914,
+      1051
+    ],
+    "method": "PrintWindow",
+    "cursor_included": false
+  },
+  "d1_dumps": [
+    {
+      "file": "r5c-T128-idle-1.dmp",
+      "size": 2976301356,
+      "sha256": "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412",
+      "module_names": [
+        "AUDIOSES.DLL",
+        "AVRT.dll",
+        "AcGenral.DLL",
+        "COMCTL32.dll",
+        "COMDLG32.dll",
+        "CRYPT32.dll",
+        "CRYPTBASE.dll",
+        "CSERHelper.dll",
+        "CivilizationV_DX11.exe",
+        "CoreMessaging.dll",
+        "CoreUIComponents.dll",
+        "CvGameCore_Expansion2.dll",
+        "CvGameDatabaseWin32Final Release.dll",
+        "CvLocalizationWin32Final Release.dll",
+        "D3DIM700.DLL",
+        "DCIMAN32.dll",
+        "DDRAW.dll",
+        "DEVOBJ.dll",
+        "DEVRTL.dll",
+        "GDI32.dll",
+        "IMM32.DLL",
+        "IPHLPAPI.DLL",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "LINKINFO.dll",
+        "MFPlat.DLL",
+        "MMDevAPI.DLL",
+        "MPR.dll",
+        "MSACM32.dll",
+        "MSASN1.dll",
+        "MSCTF.dll",
+        "MSIMG32.dll",
+        "MSVCP90.dll",
+        "MSVCR90.dll",
+        "Microsoft.Internal.WarpPal.dll",
+        "MpOav.dll",
+        "NvMemMapStorage.dll",
+        "OLEAUT32.dll",
+        "Oleacc.dll",
+        "PROPSYS.dll",
+        "PSAPI.DLL",
+        "RPCRT4.dll",
+        "RTWorkQ.DLL",
+        "ResampleDmo.DLL",
+        "SETUPAPI.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "SPINF.dll",
+        "Secur32.dll",
+        "SspiCli.dll",
+        "UMPDC.dll",
+        "USER32.dll",
+        "USERENV.dll",
+        "UxTheme.dll",
+        "VERSION.dll",
+        "WINHTTP.dll",
+        "WINMM.dll",
+        "WINSPOOL.DRV",
+        "WINSTA.dll",
+        "WINTRUST.dll",
+        "WMADMOD.DLL",
+        "WMASF.DLL",
+        "WMVCore.DLL",
+        "WS2_32.dll",
+        "Windows.UI.dll",
+        "Wtsapi32.dll",
+        "advapi32.dll",
+        "amsi.dll",
+        "apphelp.dll",
+        "bcrypt.dll",
+        "bcryptPrimitives.dll",
+        "binkawin.asi",
+        "cfgmgr32.dll",
+        "clbcatq.dll",
+        "combase.dll",
+        "cryptnet.dll",
+        "cryptsp.dll",
+        "cscapi.dll",
+        "d3d11.dll",
+        "d3d9.dll",
+        "d3dx11_42.dll",
+        "d3dx9_42.dll",
+        "dbgcore.DLL",
+        "dbghelp.dll",
+        "dcomp.dll",
+        "devenum.dll",
+        "directxdatabasehelper.dll",
+        "drvstore.dll",
+        "dsound.dll",
+        "dwmapi.dll",
+        "dxcore.dll",
+        "dxgi.dll",
+        "gameoverlayrenderer.dll",
+        "gdi32full.dll",
+        "gdiplus.dll",
+        "gpapi.dll",
+        "iertutil.dll",
+        "imagehlp.dll",
+        "kernel.appcore.dll",
+        "lua51_Win32.dll",
+        "mfperfhelper.dll",
+        "midimap.dll",
+        "mlang.dll",
+        "msacm32.drv",
+        "msdmo.dll",
+        "mss32.dll",
+        "mssdolby.flt",
+        "mssds3d.flt",
+        "mssdsp.flt",
+        "msseax.flt",
+        "mssmp3.asi",
+        "mssogg.asi",
+        "msssrs.flt",
+        "mssvoice.asi",
+        "msvcp_win.dll",
+        "msvcrt.dll",
+        "mswsock.dll",
+        "netutils.dll",
+        "ntdll.dll",
+        "ntmarta.dll",
+        "ntshrui.dll",
+        "nvapi.dll",
+        "nvapi_impl.dll",
+        "nvd3dum.dll",
+        "nvgpucomp32.dll",
+        "nvldumd.dll",
+        "nvppe.dll",
+        "nvspcap.dll",
+        "nvwgf2um.dll",
+        "ole32.dll",
+        "powrprof.dll",
+        "profapi.dll",
+        "qasf.dll",
+        "quartz.dll",
+        "resourcepolicyclient.dll",
+        "rsaenh.dll",
+        "samcli.dll",
+        "sechost.dll",
+        "shcore.dll",
+        "srvcli.dll",
+        "steam.dll",
+        "steam_api.dll",
+        "steamclient.dll",
+        "textinputframework.dll",
+        "threadpoolwinrt.dll",
+        "tier0_s.dll",
+        "ucrtbase.dll",
+        "uiautomationcore.dll",
+        "urlmon.dll",
+        "virtdisk.dll",
+        "vstdlib_s.dll",
+        "wdmaud.drv",
+        "wdmaud2.drv",
+        "win32u.dll",
+        "windows.staterepositorycore.dll",
+        "windows.storage.dll",
+        "winmmbase.dll",
+        "wintypes.dll",
+        "wldp.dll",
+        "wmvdecod.dll",
+        "wow64.dll",
+        "wow64base.dll",
+        "wow64con.dll",
+        "wow64cpu.dll",
+        "wow64win.dll",
+        "zlib1.dll"
+      ]
+    },
+    {
+      "file": "r5c-T128-idle-2.dmp",
+      "size": 2977609132,
+      "sha256": "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82",
+      "module_names": [
+        "AUDIOSES.DLL",
+        "AVRT.dll",
+        "AcGenral.DLL",
+        "COMCTL32.dll",
+        "COMDLG32.dll",
+        "CRYPT32.dll",
+        "CRYPTBASE.dll",
+        "CSERHelper.dll",
+        "CivilizationV_DX11.exe",
+        "CoreMessaging.dll",
+        "CoreUIComponents.dll",
+        "CvGameCore_Expansion2.dll",
+        "CvGameDatabaseWin32Final Release.dll",
+        "CvLocalizationWin32Final Release.dll",
+        "D3DIM700.DLL",
+        "DCIMAN32.dll",
+        "DDRAW.dll",
+        "DEVOBJ.dll",
+        "DEVRTL.dll",
+        "GDI32.dll",
+        "IMM32.DLL",
+        "IPHLPAPI.DLL",
+        "KERNEL32.DLL",
+        "KERNELBASE.dll",
+        "LINKINFO.dll",
+        "MFPlat.DLL",
+        "MMDevAPI.DLL",
+        "MPR.dll",
+        "MSACM32.dll",
+        "MSASN1.dll",
+        "MSCTF.dll",
+        "MSIMG32.dll",
+        "MSVCP90.dll",
+        "MSVCR90.dll",
+        "Microsoft.Internal.WarpPal.dll",
+        "MpOav.dll",
+        "NvMemMapStorage.dll",
+        "OLEAUT32.dll",
+        "Oleacc.dll",
+        "PROPSYS.dll",
+        "PSAPI.DLL",
+        "RPCRT4.dll",
+        "RTWorkQ.DLL",
+        "ResampleDmo.DLL",
+        "SETUPAPI.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "SPINF.dll",
+        "Secur32.dll",
+        "SspiCli.dll",
+        "UMPDC.dll",
+        "USER32.dll",
+        "USERENV.dll",
+        "UxTheme.dll",
+        "VERSION.dll",
+        "WINHTTP.dll",
+        "WINMM.dll",
+        "WINSPOOL.DRV",
+        "WINSTA.dll",
+        "WINTRUST.dll",
+        "WMADMOD.DLL",
+        "WMASF.DLL",
+        "WMVCore.DLL",
+        "WS2_32.dll",
+        "Windows.UI.dll",
+        "Wtsapi32.dll",
+        "advapi32.dll",
+        "amsi.dll",
+        "apphelp.dll",
+        "bcrypt.dll",
+        "bcryptPrimitives.dll",
+        "binkawin.asi",
+        "cfgmgr32.dll",
+        "clbcatq.dll",
+        "combase.dll",
+        "cryptnet.dll",
+        "cryptsp.dll",
+        "cscapi.dll",
+        "d3d11.dll",
+        "d3d9.dll",
+        "d3dx11_42.dll",
+        "d3dx9_42.dll",
+        "dbgcore.DLL",
+        "dbghelp.dll",
+        "dcomp.dll",
+        "devenum.dll",
+        "directxdatabasehelper.dll",
+        "drvstore.dll",
+        "dsound.dll",
+        "dwmapi.dll",
+        "dxcore.dll",
+        "dxgi.dll",
+        "gameoverlayrenderer.dll",
+        "gdi32full.dll",
+        "gdiplus.dll",
+        "gpapi.dll",
+        "iertutil.dll",
+        "imagehlp.dll",
+        "kernel.appcore.dll",
+        "lua51_Win32.dll",
+        "mfperfhelper.dll",
+        "midimap.dll",
+        "mlang.dll",
+        "msacm32.drv",
+        "msdmo.dll",
+        "mss32.dll",
+        "mssdolby.flt",
+        "mssds3d.flt",
+        "mssdsp.flt",
+        "msseax.flt",
+        "mssmp3.asi",
+        "mssogg.asi",
+        "msssrs.flt",
+        "mssvoice.asi",
+        "msvcp_win.dll",
+        "msvcrt.dll",
+        "mswsock.dll",
+        "netutils.dll",
+        "ntdll.dll",
+        "ntmarta.dll",
+        "ntshrui.dll",
+        "nvapi.dll",
+        "nvapi_impl.dll",
+        "nvd3dum.dll",
+        "nvgpucomp32.dll",
+        "nvldumd.dll",
+        "nvppe.dll",
+        "nvspcap.dll",
+        "nvwgf2um.dll",
+        "ole32.dll",
+        "powrprof.dll",
+        "profapi.dll",
+        "qasf.dll",
+        "quartz.dll",
+        "resourcepolicyclient.dll",
+        "rsaenh.dll",
+        "samcli.dll",
+        "sechost.dll",
+        "shcore.dll",
+        "srvcli.dll",
+        "steam.dll",
+        "steam_api.dll",
+        "steamclient.dll",
+        "textinputframework.dll",
+        "threadpoolwinrt.dll",
+        "tier0_s.dll",
+        "ucrtbase.dll",
+        "uiautomationcore.dll",
+        "urlmon.dll",
+        "virtdisk.dll",
+        "vstdlib_s.dll",
+        "wdmaud.drv",
+        "wdmaud2.drv",
+        "win32u.dll",
+        "windows.staterepositorycore.dll",
+        "windows.storage.dll",
+        "winmmbase.dll",
+        "wintypes.dll",
+        "wldp.dll",
+        "wmvdecod.dll",
+        "wow64.dll",
+        "wow64base.dll",
+        "wow64con.dll",
+        "wow64cpu.dll",
+        "wow64win.dll",
+        "zlib1.dll"
+      ]
+    }
+  ],
+  "d1_qualification": "Unhooked fallback; requested T128 filenames retain actual T129 idle state. Not analysed beyond module listing; no raster or code extracted.",
+  "seven_plot_source": "c6j-height.json: seven_plots; analytical XY and model indices only",
+  "analytical_xy_tolerance": 0.003,
+  "seven_plots": [
+    {
+      "name": "Rome",
+      "grid": [
+        65,
+        33
+      ],
+      "xy": [
+        -1120.07080078125,
+        -1440.9263916015625
+      ],
+      "height_index_model": [
+        4319,
+        2240
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    },
+    {
+      "name": "east",
+      "grid": [
+        66,
+        33
+      ],
+      "xy": [
+        -1056.07177734375,
+        -1440.9256591796875
+      ],
+      "height_index_model": [
+        4383,
+        2240
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    },
+    {
+      "name": "northeast forest",
+      "grid": [
+        66,
+        34
+      ],
+      "xy": [
+        -1088.07080078125,
+        -1385.5008544921875
+      ],
+      "height_index_model": [
+        4351,
+        2304
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    },
+    {
+      "name": "northwest hill",
+      "grid": [
+        65,
+        34
+      ],
+      "xy": [
+        -1152.0693359375,
+        -1385.501708984375
+      ],
+      "height_index_model": [
+        4287,
+        2304
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    },
+    {
+      "name": "west",
+      "grid": [
+        64,
+        33
+      ],
+      "xy": [
+        -1184.0693359375,
+        -1440.92724609375
+      ],
+      "height_index_model": [
+        4255,
+        2240
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    },
+    {
+      "name": "southwest coast",
+      "grid": [
+        65,
+        32
+      ],
+      "xy": [
+        -1152.07080078125,
+        -1496.35205078125
+      ],
+      "height_index_model": [
+        4287,
+        2176
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    },
+    {
+      "name": "southeast coast",
+      "grid": [
+        66,
+        32
+      ],
+      "xy": [
+        -1088.07177734375,
+        -1496.3514404296875
+      ],
+      "height_index_model": [
+        4351,
+        2176
+      ],
+      "raw16": null,
+      "z": null,
+      "capture_id": null,
+      "provenance": "NOT MEASURED",
+      "height_kind": "UNRESOLVED"
+    }
+  ],
+  "raster": {
+    "dimensions": null,
+    "format": null,
+    "decoded_raw16_sha256": null,
+    "plot_count": 0
+  },
+  "camera": null,
+  "rome_banner": null,
+  "repeatability": {
+    "result": "NOT RUN",
+    "load1_sha256": null,
+    "load2_sha256": null
+  },
+  "strategic_view": null,
+  "c6i": "NOT RUN: no GPU capture",
+  "c5p_queue_drain": "UNKNOWN; outside this run's measurement scope",
+  "waits": [
+    {
+      "utc": "2026-10-18T23:01:07.4485404+00:00",
+      "label": "D1-1",
+      "free_commit_mib": 2612.953125,
+      "wait_seconds": 60
+    },
+    {
+      "utc": "2026-10-18T23:02:07.8651299+00:00",
+      "label": "D1-1",
+      "free_commit_mib": 2648.9453125,
+      "wait_seconds": 60
+    },
+    {
+      "utc": "2026-10-18T23:03:08.1991383+00:00",
+      "label": "D1-1",
+      "free_commit_mib": 2454.08984375,
+      "wait_seconds": 60
+    },
+    {
+      "utc": "2026-10-18T23:04:08.5193044+00:00",
+      "label": "D1-1",
+      "free_commit_mib": 2323.38671875,
+      "wait_seconds": 60
+    },
+    {
+      "utc": "2026-10-18T23:05:08.8747017+00:00",
+      "label": "D1-1",
+      "free_commit_mib": 2275.29296875,
+      "wait_seconds": 60
+    },
+    {
+      "utc": "2026-10-18T23:06:09.2063012+00:00",
+      "label": "D1-1",
+      "free_commit_mib": 2412.41796875,
+      "wait_seconds": 60
+    }
+  ],
+  "integrity": {
+    "before_utc": "2026-10-18T22:50:46.149670+00:00",
+    "after_utc": "2026-10-18T23:17:11.038741+00:00",
+    "post_exit_audit": true,
+    "live_saves": 63,
+    "saves_drift": {
+      "changed": [
+        {
+          "path": "auto/AutoSave_0128 BC-0800.Civ5Save",
+          "before": "c6ba4b7e2503b02181f6975af140d4bc10ac2929a2cbb64105d6088f8dcf000c",
+          "after": "5e9dc08e7bf2f62de51db7a03997665ba85857e80f2460558fd3136fe3684f72"
+        },
+        {
+          "path": "auto/AutoSave_Post_0128 BC-0800.Civ5Save",
+          "before": "678a87a39670b0649c15af0e8959c117857123affbdf6745523334d5d53325a9",
+          "after": "631fdb692e2adc37f443503e950ce3b4e6a999f50184472ae2da6d3f8da01306"
+        }
+      ],
+      "new": [],
+      "deleted": []
+    },
+    "protected_file_drift": [],
+    "protected_sha256": {
+      "config.ini": "22de2b1e0f3f4693eb68907b2b38dcd3d04ea9db821b5239578eda10a80ecb4d",
+      "UserSettings.ini": "251e8ba822d061f2e3f8b97d3a4ef47ec784d859b73f45c10e4b3082cf2cb40f",
+      "GraphicsSettingsDX11.ini": "cf51ef42dfd71a0dd1cf4bb2e04b03edddae3a7226c963826ba9e279c5ad8f6a",
+      "launch_scale1.pyw": "73f1a9fe3aded205a3e67f95d8c779fd8fad41f25cfc8d599bdc0641f5340c23",
+      "civ5_uiscale.pyw": "60103076304bad87de558c9985447b2e0a76786b89eb4d0367b0e659fea019e1",
+      "civ5_uiscale.ini": "951dca6e6e797edf4ea6caa306157d0caaf26998311403a5fde6ad00a20f1b51",
+      "civ5_uismooth.py": "6f5aaaa7ac417ee2900a9f3f66c83e73f620b7fc4de8575120412bd8756de7ed"
+    },
+    "restored_files": 0,
+    "external_input_pauses": 0,
+    "firewall_prompts": 0,
+    "qrenderdoc_debug_enabled": false,
+    "helper_listeners_observed": 0,
+    "replays": 0,
+    "device_probes": 0
+  },
+  "logs_changes": {
+    "attempt_1": {
+      "attempt": "a1",
+      "folder": "Logs",
+      "changes": [
+        {
+          "name": "init_host.log",
+          "before_size": 42,
+          "after_size": 0
+        }
+      ]
+    },
+    "attempt_3": {
+      "folder": "Logs",
+      "changes": [
+        {
+          "name": "APP.log",
+          "before_size": 39,
+          "after_size": 39
+        },
+        {
+          "name": "CustomMods.log",
+          "before_size": 42869,
+          "after_size": 42699
+        },
+        {
+          "name": "Database.log",
+          "before_size": 2269,
+          "after_size": 2269
+        },
+        {
+          "name": "Localization.log",
+          "before_size": 5929,
+          "after_size": 5929
+        },
+        {
+          "name": "Lua.log",
+          "before_size": 35853,
+          "after_size": 33949
+        },
+        {
+          "name": "SteamCloud.log",
+          "before_size": 646,
+          "after_size": 646
+        },
+        {
+          "name": "achievements_debug.log",
+          "before_size": 33587,
+          "after_size": 33587
+        },
+        {
+          "name": "init_host.log",
+          "before_size": 42,
+          "after_size": 42
+        },
+        {
+          "name": "modding.log",
+          "before_size": 88,
+          "after_size": 88
+        },
+        {
+          "name": "net_message_debug.log",
+          "before_size": 91091,
+          "after_size": 569
+        },
+        {
+          "name": "stopwatch.log",
+          "before_size": 50621,
+          "after_size": 50621
+        },
+        {
+          "name": "system_init.log",
+          "before_size": 3991,
+          "after_size": 3852
+        },
+        {
+          "name": "xml-perf.log",
+          "before_size": 8101,
+          "after_size": 8101
+        },
+        {
+          "name": "xml.log",
+          "before_size": 3769,
+          "after_size": 3769
+        }
+      ]
+    }
+  },
+  "qualification": "a6 validates partial-result evidence only; zero MEASURED height/camera vectors. No native world contract is qualified."
+}

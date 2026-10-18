@@ -1,3 +1,43 @@
+# A6 r5
+
+**Run 5c PARTIAL — ANALYST 14a, 19 October 2026.** Native Computer Use and D3D11
+attachment worked. RenderDoc ref-all OFF did not prevent load crashes: wrapper
+route exited `0xE06D7363`, direct x86 fallback `0xC0000005`. Two crash dialogs
+were closed with their own OK buttons; all related processes ended. The prior
+run-5b game was already absent and its exit code remains unknown.
+
+- The authorized unhooked fallback completed France Back / Venice REFUSE and
+  reached T129 / 775 BC with Rome visible. Two full-memory D1 dumps and one
+  PrintWindow PNG were obtained; raw data and module bases stay private on E:.
+  No dump analysis beyond module listing. F10 strategic/3D round trip followed,
+  then Yes to the explicit exit-without-saving dialog; game exit code 0.
+- Zero GPU captures, 0/7 measured heights, 0 raster samples, no camera/banner/SV
+  capture or repeat. B6, C1–C5 and Part A NOT RUN after the final allowed crash.
+  No further restart, workaround, replay or device probe. Prior r3 BC1 reused.
+- [Report](../client/spec/r5-a6-world-measurements.md), matching JSON and
+  [C5o/C6k/CL19+ handoff](../client/spec/r5-a6-handoff.md) replaced in place;
+  C6h/C6j addenda and this section replace their run-5/5b text. Earlier rules
+  remain unchanged. Decision 130 and C5p queue-drain UNKNOWN remain in force.
+- All 17 suites and self-tests PASS; 5,285 inherited vectors. `a6` rejects 23
+  corrupt reports, validates two D1 artifact identities and preserves null Z.
+  Zero measured vectors, no native world conformance or context completion;
+  requested measured-vector replacement has no qualifying source yet.
+- Post-exit audit: 63 saves; two game-written automatic saves changed, no new
+  or deleted saves. Reference save and protected INI/launcher/wrapper hashes
+  unchanged. Nothing restored. Crash Logs inspected only by names/sizes/times.
+- Six 60-second memory-gate waits preceded D1-1; all launch/dump/disk gates
+  subsequently passed. No external-input pause, firewall prompt or helper
+  listener. qrenderdoc debug remains false; helpers outside the game hook.
+  ChatGPT/concurrent client/probe processes and other windows left untouched.
+- Start 22:49:30 UTC on 18 October / 01:49:30 Moscow on 19 October; deadline
+  03:19:30 UTC. Authorized fallback exhausted, not budget exhaustion. All run
+  data stays on E:, below 40 GB. No pixels, textures, shaders, dump contents or
+  addresses enter git. Prior r4 status remains preserved.
+
+Local commits on codex/A6-r2 only; no push/merge.
+
+---
+
 # C4v
 
 **DONE (analyst; 2 rows UNKNOWN with static boundaries) — ANALYST 14a (Claude Code, Opus 5.5), client track, area
