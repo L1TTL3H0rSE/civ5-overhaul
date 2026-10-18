@@ -115,8 +115,10 @@ def play_round(core,out,report,target):
 
 
 def journal_offsets(directory):
+    # CL18: running-memory-gates.jsonl is the CL13 decision-113 admission telemetry (PID, wall time, free commit; written
+    # at most once a minute), not game state; CL12 excludes it the same way (host/cl3_probe/run.py diagnostics).
     return {p.name:p.stat().st_size for p in directory.glob('*.jsonl')
-            if p.name not in ('calls.jsonl','commands.jsonl','core_requests.jsonl','perf.jsonl')}
+            if p.name not in ('calls.jsonl','commands.jsonl','core_requests.jsonl','perf.jsonl','running-memory-gates.jsonl')}
 
 
 def journal_tail(directory,before,target):
@@ -133,7 +135,7 @@ def journal_tail(directory,before,target):
 
 
 def compare_journals(expected,actual):
-    assert set(expected)==set(actual), 'Gameplay journal presence differs across continuation'
+    assert set(expected)==set(actual), 'Gameplay journal presence differs across continuation: only expected %s, only actual %s'%(sorted(set(expected)-set(actual)),sorted(set(actual)-set(expected)))
     result={}
     for name in sorted(set(expected)|set(actual)):
         left=Path(expected[name]['path']).read_bytes()
