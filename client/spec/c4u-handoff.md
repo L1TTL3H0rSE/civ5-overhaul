@@ -184,6 +184,18 @@ Exit gate: source-correct metrics/content, and a stated synchronized time
 input or explicit NOT SYNCHRONIZED comparison. Do not claim full RGB PASS
 while clock, animation or compositor inputs differ.
 
+**C4v contract (analyst, 19 Oct).** [C4-TEXT](contracts/C4-TEXT.md),
+[c4v-text.md](c4v-text.md), suite `--suite c4v`. The exe's ggxml loader, glyph
+quad/UV, chop line step `trunc((asc+desc)×1.2f)` and per-glyph advance sum
+match the client (no kerning, `fudgeadv`/`originx` unread). At scale 1 the
+1x pages come from `UITextures.fpk` (owner's UI_4K/Fonts is empty); P2 keeps
+x2 — compare A5 only against a scale-1 render with 1x pages. At 1914×1051 the
+C4q stack rules reproduce A5's Turn/Date/clock ink exactly (vectors
+`c4v.top.*`). The clock is EUI `os.date('%H:%M')` (owner DB Clock=1), local
+time via MSVCR90 `_localtime64`; TwCenMT16 digits are proportional, so the
+clock width (37..40) shifts the whole right cluster: SYNCHRONIZED only at
+equal local minutes. Rows that move P2: 0.
+
 ## H09 — carry InfoAddict into the leader screen (G16)
 
 Deliver LoadScreenClose to Hooks, resolve the original DiscussionDialog parent
