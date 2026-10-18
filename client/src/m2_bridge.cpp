@@ -16,6 +16,12 @@ static void accepted(int result) {
 static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
 int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name) {
     if (!host.coreHandle) return -1;
+    if (name == "UI.LookAt" || name == "UI.LookAtSelectionPlot") {
+        // CL18: camera requests of the map line (client-provided). The M3 HUD has no map camera: recorded, move NOT RUN.
+        J row = J::object(); row["api"] = name; row["argc"] = lua_gettop(L); row["camera_move"] = "NOT RUN: no map camera in the M3 HUD";
+        if (host.effects["c5n_camera_requests"].type != J::Array) host.effects["c5n_camera_requests"] = J::array();
+        host.effects["c5n_camera_requests"].add(row); return 0;
+    }
     const char *key = name == "Network.GetSynchRandSeed" ? "sync_seed" :
         name == "Network.GetMapRandSeed" ? "map_seed" : name == "getEndTurnTimerLength" ? "end_turn_timer_length" : NULL;
     if (!key && name != "Matchmaking.GetPlayerList") return -1;
@@ -156,7 +162,27 @@ J notificationArgs(const J &row) {
 // C5n: resume rows are delivered ONLY from this table, transcribed from a bundle's CONTRACT (CL18 INTERIM).
 // Entry: {"callback": engine name, "match": {payload field: value, all equal}, "event": Lua event,
 // "args": [payload field names in Lua argument order], "source": contract row}. Unmatched rows stay NOT RUN.
-static const char *const RESUME_CONTRACT = "[]";
+// CL18 INTERIM resume contract (host/CONTRACT.md "CL18", core 005f3b0d): the direct rows. setDirty, setInterfaceMode,
+// the cycle counter and native selection changes are frame rules (pumpCoreCallbacks), not table rows.
+static const char *const RESUME_CONTRACT = "["
+    "{\"callback\":\"ui.PublishActivePlayerTurnStart\",\"match\":{},\"event\":\"Events.ActivePlayerTurnStart\",\"args\":[],\"source\":\"CL18\"},"
+    "{\"callback\":\"ui.PublishActivePlayerTurnEnd\",\"match\":{},\"event\":\"Events.ActivePlayerTurnEnd\",\"args\":[],\"source\":\"CL18\"},"
+    "{\"callback\":\"ui.SetEndTurnBlockingChanged\",\"match\":{},\"event\":\"Events.EndTurnBlockingChanged\",\"args\":[\"ePrevBlockingType\",\"eNewBlockingType\"],\"source\":\"CL18\"},"
+    "{\"callback\":\"ui.UpdateEndTurn\",\"match\":{},\"event\":\"Events.SerialEventEndTurnDirty\",\"args\":[],\"source\":\"CL18\"},"
+    "{\"callback\":\"ui.PublishEndTurnDirty\",\"match\":{},\"event\":\"Events.SerialEventEndTurnDirty\",\"args\":[],\"source\":\"CL18\"},"
+    "{\"callback\":\"engine.GameplayUnitShouldDimFlag\",\"match\":{},\"event\":\"Events.UnitShouldDimFlag\",\"args\":[\"pThisUnit.player\",\"pThisUnit.id\",\"bDim\"],\"source\":\"CL18\"}"
+    "]";
+// CL18 dirty-bit transports (CvEnums.h InterfaceDirtyBits declaration order); other bits have no installed subscriber.
+static const char *dirtyTransport(int bit) {
+    switch (bit) {
+        case 8: return "Events.SerialEventResearchDirty"; case 11: return "Events.SerialEventGameDataDirty";
+        case 12: return "Events.SerialEventScoreDirty"; case 13: return "Events.SerialEventTurnTimerDirty";
+        case 18: return "Events.SerialEventCityInfoDirty"; case 19: return "Events.SerialEventUnitInfoDirty";
+        case 21: return "Events.SerialEventCityScreenDirty"; case 34: return "Events.SerialEventEspionageScreenDirty";
+        case 35: return "Events.SerialEventLeagueScreenDirty"; case 36: return "Events.SerialEventGreatWorksScreenDirty";
+    }
+    return NULL;
+}
 static J payloadFields(const J &row) {
     J fields = J::object();
     for (size_t i = 0; i < row["payload"].a.size(); ++i) fields[row["payload"][i]["name"].str()] = row["payload"][i]["value"];
@@ -172,6 +198,20 @@ static const J *resumeEntry(const J &table, const J &row) {
         if (match) return &entry;
     }
     return NULL;
+}
+void LuaHost::deliverResumeRow(J &row, const std::string &event, const J &args) {
+    row["lua_event"] = event; row["lua_args"] = args; row["listeners"] = (int)subscribers[event].size();
+    size_t first = calls.a.size();
+    try { dispatchEvent(event, args); row["disposition"] = "delivered"; }
+    catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
+    row["callbacks"] = J::array();  // per-listener receipt: completed/failed with handler file:line
+    for (size_t c = first; c < calls.a.size(); ++c) if (calls[c]["api"].str() == "Lua.callback") {
+        J call = J::object(); const char *keys[] = {"context", "handler_source", "handler_line", "completed", "diagnostic"};
+        for (int k = 0; k < 5; ++k) call[keys[k]] = calls[c][keys[k]];
+        row["callbacks"].add(call);
+    }
+    if (effects["c5n_resume_rows"].type != J::Array) effects["c5n_resume_rows"] = J::array();
+    effects["c5n_resume_rows"].add(row);
 }
 void resumeContractSelfTest() {
     require(resumeContract().type == J::Array, "C5n resume contract table shape");
@@ -499,6 +539,9 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         svDiskGate("CL4 notification update audit snapshots");
         accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
     }
+    std::vector<int> dirty;  // CL18: this frame's pending true bits, in first-set order
+    if (providerState["c5n_interface_mode"].type != J::Number)
+        providerState["c5n_interface_mode"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle))["interface_mode"];
     for (;;) {
         J batch;
         if (effects["cl4_deferred_callbacks"].type == J::Array && !effects["cl4_deferred_callbacks"].a.empty()) {
@@ -575,25 +618,52 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             } else if (const J *entry = resumeEntry(resumeContract(), row)) {
                 J fields = payloadFields(row), args = J::array();
                 for (size_t a = 0; a < (*entry)["args"].a.size(); ++a) {
-                    require(fields.has((*entry)["args"][a].str()), "C5n contract payload field missing: " + (*entry)["args"][a].str());
-                    args.add(fields[(*entry)["args"][a].str()]);
+                    std::string path = (*entry)["args"][a].str(); size_t dot = path.find('.');
+                    std::string field = path.substr(0, dot);
+                    require(fields.has(field) && (dot == std::string::npos || fields[field].has(path.substr(dot+1))), "C5n contract payload field missing: " + path);
+                    args.add(dot == std::string::npos ? fields[field] : fields[field][path.substr(dot+1)]);
                 }
-                row["contract"] = *entry; row["lua_event"] = (*entry)["event"]; row["lua_args"] = args;
-                row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
-                size_t first = calls.a.size();
-                try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
-                catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
-                row["callbacks"] = J::array();  // per-listener receipt: completed/failed with handler file:line
-                for (size_t c = first; c < calls.a.size(); ++c) if (calls[c]["api"].str() == "Lua.callback") {
-                    J call = J::object(); const char *keys[] = {"context", "handler_source", "handler_line", "completed", "diagnostic"};
-                    for (int k = 0; k < 5; ++k) call[keys[k]] = calls[c][keys[k]];
-                    row["callbacks"].add(call);
-                }
-                if (!effects.has("c5n_resume_rows")) effects["c5n_resume_rows"] = J::array();
-                effects["c5n_resume_rows"].add(row);
+                row["contract"] = *entry; deliverResumeRow(row, (*entry)["event"].str(), args);
+            } else if (name == "ui.setDirty") {
+                J fields = payloadFields(row); int bit = (int)fields["e"].num(-1);
+                require(fields["e"].type == J::Number && fields["b"].type == J::Bool, "CL18 setDirty payload (e, b)");
+                std::vector<int>::iterator at = std::find(dirty.begin(), dirty.end(), bit);
+                if (fields["b"].boolean()) { if (at == dirty.end()) dirty.push_back(bit); row["disposition"] = dirtyTransport(bit) ? "coalesced (CL18)" : "no transport (CL18)"; }
+                else { if (at != dirty.end()) dirty.erase(at); row["disposition"] = "cancels a pending true (CL18)"; }
+            } else if (name == "ui.selectUnit" || name == "ui.ClearSelectionList") {
+                if (std::find(dirty.begin(), dirty.end(), 19) == dirty.end()) dirty.push_back(19);
+                row["disposition"] = "native selection change: UnitInfo dirty (CL18)";
+            } else if (name == "ui.setInterfaceMode") {
+                J fields = payloadFields(row); require(fields["m"].type == J::Number, "CL18 setInterfaceMode payload");
+                J old = providerState["c5n_interface_mode"]; providerState["c5n_interface_mode"] = fields["m"];
+                if (old.type == J::Number && old.num() != fields["m"].num()) {
+                    J args = J::array(); args.add(old); args.add(fields["m"]); deliverResumeRow(row, "Events.InterfaceModeChanged", args);
+                } else row["disposition"] = "mode unchanged: nothing (CL18)";
+            } else if (name == "ui.setCycleSelectionCounter" || name == "ui.changeCycleSelectionCounter") {
+                row["disposition"] = "consumed by civ5core_ui_cycle_frame at idle (CL18)";
             }
             effects["cl4_callbacks"].add(row);
         }
+    }
+    for (size_t i = 0; i < dirty.size(); ++i) if (dirtyTransport(dirty[i])) {
+        J row = J::object(); row["name"] = "ui.setDirty (frame)"; row["bit"] = dirty[i]; row["client_sequence"] = sequence++;
+        deliverResumeRow(row, dirtyTransport(dirty[i]), J::array());
+    }
+    if (!choice) {
+        // CL18: one cycle frame per idle frame with the user's AutoUnitCycle; what it publishes is the next frame.
+        typedef const char *(__cdecl *Cycle)(civ5core_handle, int);
+        Cycle cycle = (Cycle)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_cycle_frame");
+        J row = J::object();
+        if (!cycle) row["disposition"] = "NOT RUN: civ5core_ui_cycle_frame absent from this core";
+        else {
+            // The same value OptionsManager.GetAutoUnitCycle() answers the installed Lua (options.cpp, owner UserSettings).
+            J option = providerState[providerState.has("current_options") ? "current_options" : "committed_options"]["GetAutoUnitCycle"];
+            require(option.type == J::Bool || option.type == J::Number, "CL18 AutoUnitCycle option read");
+            int automatic = option.type == J::Bool ? (option.boolean() ? 1 : 0) : (option.num() != 0 ? 1 : 0);
+            stage = "civ5core_ui_cycle_frame"; row = copied(cycle(coreHandle, automatic)); row["auto_unit_cycle_option"] = option;
+        }
+        if (effects["c5n_cycle_frames"].type != J::Array) effects["c5n_cycle_frames"] = J::array();
+        if (effects["c5n_cycle_frames"].a.size() < 64) effects["c5n_cycle_frames"].add(row);
     }
     stage = "civ5core_ui_notifications (cache)"; if (!choice) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
     writeText("client/out/m2-bridges.json", effects.dump() + "\n");

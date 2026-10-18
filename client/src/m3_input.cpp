@@ -200,12 +200,16 @@ class M3Input {
                 row["callbacks"][0]["context"].str() == control->instance, "C5b clicked handler identity changed");
             row["commands"] = J::array();
             for (size_t i = commands; i < lua.effects["cl5_commands"].a.size(); ++i) row["commands"].add(lua.effects["cl5_commands"][i]);
+            require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
+            if (expected.empty()) require(row["commands"].a.empty(), "C5n selection click submitted a command: " + row["commands"].dump());
+            else {
             require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
             require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
-            require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
             bool boundary = expected == "end_turn" && lua.providerState["c5j_end_turn_boundary"].boolean() &&
                 row["commands"][0]["outcome"].str() == "pending_decision" && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
             require(row["commands"][0]["outcome"].str() == "ok" || boundary, "C5b command rejected, errored, or awaiting an unexpected mandatory choice");
+            }
+            row["camera_requests"] = lua.effects["c5n_camera_requests"];
             if (action) report["actions_completed"] = report["actions_completed"].num()+1;
             lua.providerState.o.erase("command_input");
             if (!diplomacy) { lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
@@ -456,7 +460,10 @@ class M3Input {
                     remaining.erase(head); report["after_fortify_"+J(head).dump()] = idleDry((int)census["fortify"].num()); save(); continue;
                 }
                 require(cycles++ < census["units"].a.size()+1, "C5b canonical unit unavailable through original cycle controls");
-                click("cycle-"+J((int)cycles).dump(), find("unitpanel.xml","CycleLeft",0,0,false,false), "unit_cycle", false);
+                // CL18: with AutoUnitCycle 0 nothing is head-selected at T129 idle; the original first selection is the
+                // End Turn button (blocking UNITS -> Actions.SelectUnit(GetFirstReadyUnit())), which submits nothing.
+                if (head == -1) click("select-first-"+J((int)cycles).dump(), find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "", false);
+                else click("cycle-"+J((int)cycles).dump(), find("unitpanel.xml","CycleLeft",0,0,false,false), "unit_cycle", false);
             }
             lua.providerState["c5j_end_turn_boundary"] = true;
             click("end-turn", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "end_turn", true);

@@ -131,6 +131,7 @@ class LuaHost : public Hooks {
     void registerCoreContext(Node *node);
     void syncCoreInput();
     void pumpCoreCallbacks(bool update);
+    void deliverResumeRow(J &row, const std::string &event, const J &args);
     void checkCoreBridges();
     void installCL6Providers();
     void installCL8Providers();
