@@ -153,6 +153,34 @@ J notificationArgs(const J &row) {
     }
     return args;
 }
+// C5n: resume rows are delivered ONLY from this table, transcribed from a bundle's CONTRACT (CL18 INTERIM).
+// Entry: {"callback": engine name, "match": {payload field: value, all equal}, "event": Lua event,
+// "args": [payload field names in Lua argument order], "source": contract row}. Unmatched rows stay NOT RUN.
+static const char *const RESUME_CONTRACT = "[]";
+static J payloadFields(const J &row) {
+    J fields = J::object();
+    for (size_t i = 0; i < row["payload"].a.size(); ++i) fields[row["payload"][i]["name"].str()] = row["payload"][i]["value"];
+    return fields;
+}
+static const J &resumeContract() { static const J table = parseJson(RESUME_CONTRACT); return table; }
+static const J *resumeEntry(const J &table, const J &row) {
+    J fields = payloadFields(row);
+    for (size_t i = 0; i < table.a.size(); ++i) {
+        const J &entry = table[i]; bool match = entry["callback"].str() == row["name"].str();
+        for (auto f = entry["match"].o.begin(); match && f != entry["match"].o.end(); ++f)
+            match = fields.has(f->first) && fields[f->first].dump() == f->second.dump();
+        if (match) return &entry;
+    }
+    return NULL;
+}
+void resumeContractSelfTest() {
+    require(resumeContract().type == J::Array, "C5n resume contract table shape");
+    J table = parseJson("[{\"callback\":\"ui.setDirty\",\"match\":{\"e\":3,\"b\":true},\"event\":\"Events.X\",\"args\":[]}]");
+    J row = parseJson("{\"name\":\"ui.setDirty\",\"payload\":[{\"name\":\"e\",\"value\":3},{\"name\":\"b\",\"value\":true}]}");
+    require(resumeEntry(table, row) == &table[0], "C5n contract row match");
+    row["payload"][1]["value"] = false; require(!resumeEntry(table, row), "C5n contract match is exact");
+    row["name"] = "ui.UpdateEndTurn"; require(!resumeEntry(table, row), "C5n contract callback name");
+}
 static J rootRead(LuaHost &host, const char *code) {
     lua_State *L = host.state; int top = lua_gettop(L);
     int rc = luaL_loadstring(L, code);
@@ -544,6 +572,25 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             } else if (name == "CL4.RequestMinimapBroadcast") {
                 row["disposition"] = "pending renderer; no texture event";
                 effects["cl4_minimap"].add(row);
+            } else if (const J *entry = resumeEntry(resumeContract(), row)) {
+                J fields = payloadFields(row), args = J::array();
+                for (size_t a = 0; a < (*entry)["args"].a.size(); ++a) {
+                    require(fields.has((*entry)["args"][a].str()), "C5n contract payload field missing: " + (*entry)["args"][a].str());
+                    args.add(fields[(*entry)["args"][a].str()]);
+                }
+                row["contract"] = *entry; row["lua_event"] = (*entry)["event"]; row["lua_args"] = args;
+                row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
+                size_t first = calls.a.size();
+                try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
+                catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
+                row["callbacks"] = J::array();  // per-listener receipt: completed/failed with handler file:line
+                for (size_t c = first; c < calls.a.size(); ++c) if (calls[c]["api"].str() == "Lua.callback") {
+                    J call = J::object(); const char *keys[] = {"context", "handler_source", "handler_line", "completed", "diagnostic"};
+                    for (int k = 0; k < 5; ++k) call[keys[k]] = calls[c][keys[k]];
+                    row["callbacks"].add(call);
+                }
+                if (!effects.has("c5n_resume_rows")) effects["c5n_resume_rows"] = J::array();
+                effects["c5n_resume_rows"].add(row);
             }
             effects["cl4_callbacks"].add(row);
         }

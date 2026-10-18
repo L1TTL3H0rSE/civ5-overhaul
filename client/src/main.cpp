@@ -4,7 +4,7 @@
 #include "m4.h"
 #include "sv.h"
 using namespace c3;
-namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); }
+namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); }
 static Vec physicalSize(const std::string &value) {
     unsigned w = 0, h = 0;
     char extra;
@@ -31,6 +31,7 @@ int main(int argc, char **argv) {
             m3CommandSelfTest();
             m3ProviderSelfTest();
             m3ProgressSelfTest();
+            resumeContractSelfTest();
             modEnableSelfTest();
             clientModSelectionSelfTest();
             Vfs v(args.count("--install") ? args["--install"] : "", args.count("--mods") ? args["--mods"] : "", "client/spec", profile);
