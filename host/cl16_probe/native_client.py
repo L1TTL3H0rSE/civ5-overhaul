@@ -23,11 +23,14 @@ def main():
         '--core-output',str(core_out),'--m2-resume','--m3']
     gate('CL14 isolated unchanged client M3',4096);began=time.time()
     with (out/'native.log').open('wb') as log:
-        child=subprocess.run(command,cwd=runtime,stdout=log,stderr=subprocess.STDOUT)
+        # CL16: the client's own acceptance environment (client/tools/c5j_dev.py, c7d_check.py): its R129
+        # checkpoint reads the core's state_step dump.
+        env=dict(os.environ,CIV5_R1_JOURNAL_SUMMARY='2',CIV5_R1_JOURNAL_PERSISTENT='1',CIV5_R7_PERF='0',CIV5_STATE_DUMP='1')
+        child=subprocess.run(command,cwd=runtime,stdout=log,stderr=subprocess.STDOUT,env=env)
     assert cl3.info(before['path'])==before
     cl3.write(WORK/(args.name+'-native.json'),dict(exit=child.returncode,seconds=time.time()-began,
         command=command,cwd=str(runtime),out=str(out),input=before,unchanged=True,physical=args.physical,
-        scope='M3 measurement only. M1 remains 706 PASS / 1 FAIL: missing installed UI_4K/Fonts/TwCenMT22.dds; no fake M1 checkpoint.'))
+        environment='CIV5_R1_JOURNAL_SUMMARY=2 CIV5_R1_JOURNAL_PERSISTENT=1 CIV5_R7_PERF=0 CIV5_STATE_DUMP=1',scope='M3 measurement only. M1 remains 706 PASS / 1 FAIL: missing installed UI_4K/Fonts/TwCenMT22.dds; no fake M1 checkpoint.'))
     return child.returncode
 
 
