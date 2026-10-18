@@ -798,6 +798,16 @@
    переключается на cl17 и продолжает (бюджет до 20:21). Следующая задача движка — после статуса C5m: три FAIL регрессий CL17 и остаток
    NOT RUN, плюс то, что C5m назовёт на пути Library → fortify → End Turn.
 
+132. (18 октября, 18:48) **C5m принята (§8ct); запущены на Opus 5.5 параллельно CL18 и C5n.** CL18 (движок, 5 ч): временный контракт
+   возврата хода по vp-src и установленным потребителям (как CL16/CL17 — exe не вскрывается, строки INTERIM до замера при владельце):
+   PublishActivePlayerTurnStart → ActivePlayerTurnStart, SetEndTurnBlockingChanged → EndTurnBlockingChanged(prev, cur), UpdateEndTurn →
+   SerialEventEndTurnDirty, полная таблица setDirty(бит) → SerialEvent*Dirty, setInterfaceMode → InterfaceModeChanged, setCycleSelectionCounter
+   → оригинальный автоцикл юнитов (какой из 1002/1003/1758 первый, семантика UI.SelectUnit/UnitSelectionChanged, флаги C5-SELECT-02);
+   проба через установленный Lua до H130; допуск Unit.MovesLeft в ответе Library (Q7 CL17); три FAIL регрессий CL17; пакет cl18. C5n
+   (клиент, cl17 → cl18, 6 ч): диспетчер строк возврата по таблице контракта (пустой до CL18, ничего не выдумывать), пути UnitPanel/
+   End Turn по исходникам, на cl18 — доставка, головной юнит, fortify ×3, End Turn → H130 дважды, TopPanel. **Лимиты плана:** неделя 52 %,
+   Fable 59 % при 3 д 7 ч до сброса (пара сессий ≈ 6 %); при приближении к 85 % по неделе — одна сессия за раз, приоритет движку.
+
 ### 1. Что сохраняем и что перестаём требовать
 
 Обязательно (наш контракт, не legacy): целостность состояния и сохранений, владение памятью; команды только
@@ -2489,6 +2499,29 @@ cl9-mandatory-checkpoint — различие присутствия журна�
 **Пакет `E:\civ5-bundles\cl17`** (civ5core64 a2cc6a3b…, civ5host64 aad40cd3… пересобран из-за общего заголовка, остальное от cl16 по хэшу).
 **Моя приёмка:** конфликт REPORT совмещён; host 67, stand 148, bench 65, play 31 — OK; патчи 11/17; 13 наборов векторов PASS; worktree и
 каталог удалены.
+
+### 8ct. C5m слита (18 октября, вечер, PARTIAL): Library отвечена через оригинальный CityView, ход возвращён в T129
+
+Реализатор на Opus 5.5, 4,5 ч, сборка 01 на cl16, с 17:22 — cl17. **Правило 130 реализовано:** `c6WorldTuple` при полном базисе и без растра
+возвращает вычисленные XY, Z = null, w = 1 (без базиса по-прежнему отказ); GridToWorld/HexToWorld отдают NaN; стоки SetWorldPosition(Val)/
+SetHexPosition хранят XY, Z null, не проецируют, поддерево якоря ничего не рисует; трассы пишут «UNRESOLVED-Z». Замерено: 66 якорей-
+сентинелов и 0 нарисованных под ними узлов (308 нарисовано в других местах), 0 сентинелов в аргументах нативов движка, ветвлений по Z,
+влияющих на игру, нет (перепись; CP PathHelpManager.lua:74–77 ставит Z = 15 для нераскрытых плотов — оригинальный код, не достигнут).
+Класс ведомости UNRESOLVED-Z: контекст 7 (CityBannerManager, 97 потреблений) никогда не «complete», M2 120/125 как у C5l; аддин 139
+CameraView использует только XY. **На cl17:** `ui.updateCityScreen` доставляется в порядке потока как `Events.SerialEventCityScreenDirty()`,
+Lua-событие SerialEventExitCityScreen — синхронно; полезная нагрузка `ui.RemoveNotification` читается по именам движка (iID, ePlayer).
+**Список построен** (юнитов 10, зданий 6, чудо 1; Library voids 1,47), **оригинальный клик Library** (CityView.lua:1178, физический клик
+270,1942) → `1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY`, ответ ok; флаги 4 = `not CtrlKeyDown()` при ctrl/alt/shift
+false — равны оригиналу. **Продолжение:** end_turn_interactive → T129 human_active, контрольная точка простоя — ход 129, 775 BC, золото 76:
+**1/5 действий.** Повтор равен в R129, Library и T129-простое (кадры отличаются только областью часов); шлюзы C7d PASS и равны; живые
+отказы 4/4. **Остановка:** при возврате движок публикует PublishActivePlayerTurnStart, SetEndTurnBlockingChanged ×2, UpdateEndTurn ×2,
+setCycleSelectionCounter, setInterfaceMode, GameplayUnitShouldDimFlag и 22 setDirty, а клиент не доставляет ничего — их отображение в
+Lua-события относится к Q05/Q06/Q08 и C5-DIRTY-05; без головного юнита UnitPanel скрыт, ActionInfoPanel — PLEASE WAIT, TopPanel — «Turn:
+128». Fortify ×3, End Turn, H130, TopPanel — NOT RUN. Для CL17/CL18: в ответе Library слушатель выхода CityView (2764–2765) зовёт
+Unit.MovesLeft у ненулевого UI.GetLastSelectedUnit — отказ (ответ всё равно ok). Визуально: CityView рисует Рим, доходы, правый список
+зданий и заполненный левый список (Archer…Worker, Forge, Granary, Library — 9 ходов, 114 золота), «FINISHED: Great Library»; без
+гекс-оверлеев; у A5 эталона CityView нет. **Моя приёмка:** слияние без конфликтов; host 67, stand 148, bench 65, play 31 — OK; патчи
+11/17; 13 наборов векторов PASS; worktree и каталог удалены.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
 
