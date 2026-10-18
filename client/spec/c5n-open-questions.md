@@ -1,7 +1,7 @@
-# C5n open questions (IMPLEMENTER 14a; CL17 bundle, waiting for CL18)
+# C5n open questions (IMPLEMENTER 14a; CL17, then CL18 from 23:29)
 
-Bundle `E:\civ5-bundles\cl17` (civ5core64 a2cc6a3b…, SHA256SUMS 17/17), deployed by `c5h_prepare.py`
-(CIV5_C5H_BUNDLE=cl17). C5m Q8 (selection at idle T129), Q5 (TopPanel) and Q7 (`Unit.MovesLeft`) are the
+Bundle `E:\civ5-bundles\cl17` (civ5core64 a2cc6a3b…, SHA256SUMS 17/17), then `cl18` (civ5core64 005f3b0d…,
+17/17), each deployed by `c5h_prepare.py` (CIV5_C5H_BUNDLE=cl17/cl18). Q1–Q6 were written on cl17; Q7–Q10 on cl18. C5m Q8 (selection at idle T129), Q5 (TopPanel) and Q7 (`Unit.MovesLeft`) are the
 starting point. C5m Q1–Q4 and Q6 are unchanged.
 
 ## Q1. Resume rows at T129 — undelivered, positions recorded (needs the CL18 table)
@@ -80,3 +80,69 @@ EUI TopPanel refreshes on `SerialEventGameDataDirty`, `TurnTimerDirty`, `CityInf
 `ImprovementCreated` (3202–3205). It sets `Controls.CurrentTurn` (522) and `CurrentDate` (850). The T129
 `setDirty` rows (bits 11/12 by `CvEnums.h` position: GameData/Score) have no contracted Lua name on cl17, so
 TopPanel still says Turn 128. Delivery waits for the CL18 table.
+
+## Q6. H08 (C4u) — recorded only, no glyph change
+
+Slice 5 applied while the client waited for CL18. As in C5k Q6, nothing was changed: the top-panel values
+equal A5's, the remaining differences are icon glyphs and badge-count placement, not typography, and a
+glyph/metric change would move P2. P2 stays 8f206612 ×3. CurrentTime is the local wall clock. The build-01
+T129-idle frame reads 19:24 (local, UTC+3, frame UTC in the run report) and A5 23:54, so the times are
+**NOT SYNCHRONIZED**.
+
+## Q7. CL18 delivered on the client (slice 3)
+
+The CL18 table (host/CONTRACT.md "CL18", every row INTERIM) is transcribed, with nothing added:
+
+- Direct rows, in stream order, through `RESUME_CONTRACT`: `ActivePlayerTurnStart`, `ActivePlayerTurnEnd`,
+  `EndTurnBlockingChanged(ePrev, eNew)`, `SerialEventEndTurnDirty` (for both `UpdateEndTurn` and
+  `PublishEndTurnDirty`), and `UnitShouldDimFlag(owner, unitID, bDim)`.
+- Frame rules in `pumpCoreCallbacks`. One frame is one pump, which drains until `[]`.
+  - `setDirty(bit, true)` is coalesced once per bit, in first-set order, after the direct events, through the
+    10 transported bits; `false` cancels a pending `true`.
+  - `selectUnit`/`ClearSelectionList` set UnitInfo dirty.
+  - `setInterfaceMode` delivers `InterfaceModeChanged(old, m)` only when the mode changes. It was always 1, so it
+    was never delivered.
+  - The counter rows are consumed by `civ5core_ui_cycle_frame`, called once per idle frame with the owner's
+    AutoUnitCycle (false, from the same option store `OptionsManager.GetAutoUnitCycle()` reads).
+- `UI.LookAt`/`UI.LookAtSelectionPlot` are recorded as map-line camera requests. The M3 HUD has no map camera,
+  so the camera move is **NOT RUN**.
+- The first selection is the original End Turn button, as CL18 says: blocking UNITS →
+  `Actions.SelectUnit(GetFirstReadyUnit())`. The script expects zero commands from that click.
+
+## Q8. The canonical script on cl18 (dev03, exe a01ef22b = build-02 sources)
+
+T129 idle: TopPanel `Turn: 129`, End Turn `A UNIT NEEDS ORDERS`, no head unit (AutoUnitCycle 0). Then, through the
+original controls:
+
+1. End Turn → `UI.SelectUnit(1002)` (0 commands).
+2. Fortify → `1 7 129 human_active 0 1002 fortify -1 -1 -` `ok`.
+3. CycleLeft → `unit_cycle 1 0` → 1758; Fortify `1 9 … 1758 fortify` `ok`.
+4. CycleLeft → `unit_cycle 1 0` → 1003; Fortify `1 11 … 1003 fortify` `ok`. End Turn reads `NEXT TURN`.
+5. End Turn → `EndTurnsForReadyUnits(true)` has no linked candidate and submits no `end_ready_units`. Then
+   `Game.DoControl(CONTROL_ENDTURN)` → `1 12 129 human_active 0 -1 end_turn -1 -1 -` → `pending_decision`, the T130
+   mandatory choice. **H130 reached.**
+
+The command order is CL18's measured order. The Worker 1628 is not ready (CL18), so it never enters the cycle.
+
+## Q9. Callback failures left on the M3 path (C5b final audit) — for CL19 / client
+
+The run's final audit (unchanged C5b rule) still finds original-context callback failures, so the run status stays
+BLOCKED even though all five actions and H130 completed:
+
+- **54 × NotificationPanel.lua:1403** (`update`): refused inside an AI-progress callback. These are the T128→T129
+  AI frames; the engine admission is a CL8 question.
+- **3 × UnitPanel.lua:486** (`update`): the ribbon's `Player.GetUnitByID`, refused in the returned choice. CL18
+  measured the same refusal; the ribbon refreshes again at T129 idle.
+- **CityView.lua:2731** (`SerialEventEnterCityScreen`): `Network.SendUpdateCityCitizens` has no client provider
+  (C4-PROTOCOLS-01).
+- **CityView.lua:2766** (`SerialEventExitCityScreen`): `UI.SelectUnit` refused by the window. The client delivers
+  the Lua-fired exit synchronously, but after the Library response has returned. CL18 asks for it inside the
+  response, where the selection would be staged (state18-05). This is not done (NOT RUN). The outcome is the same:
+  the End Turn button selects 1002.
+- `UnitShouldDimFlag`: UnitMemberOverlay.lua:567 refuses in the returned choice for the R129-frame rows. Each row's
+  receipt records it.
+
+## Q10. TopPanel (C5m Q5, answered on cl18)
+
+With the R129 frame delivered (GameData/Score/TurnTimer dirty), TopPanel reads `Turn: 129`. At T129 idle and after
+each fortify, End Turn reads `A UNIT NEEDS ORDERS`, then `NEXT TURN` after the third fortify.

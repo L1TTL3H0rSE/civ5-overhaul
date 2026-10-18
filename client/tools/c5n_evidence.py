@@ -48,15 +48,22 @@ def resume_rows(out):
     start = next((i for i, r in enumerate(rows) if r['name'] == 'ui.doTurn'), None)
     if start is None:
         return None
-    result = []
+    result, counted = [], {}
     for r in rows[start:]:
         if r['name'].startswith('engine.Gameplay') and r['name'] != 'engine.GameplayUnitShouldDimFlag':
             continue  # world presentation rows (FX, minimap, embark) are outside the resume contract
         payload = {p['name']: p['value'] for p in r.get('payload') or []}
+        callbacks = sorted({(c.get('context', '')[-40:], c.get('handler_line'), c.get('completed')) for c in r.get('callbacks', [])})
+        if r['name'] in ('engine.GameplayUnitShouldDimFlag', 'ui.setDirty'):  # bounded: counted per outcome, first/last seq
+            key = (r['name'], payload.get('e'), r.get('disposition'), str(callbacks))
+            row = counted.setdefault(key, dict(name=r['name'], bit=payload.get('e'), disposition=r.get('disposition'),
+                                               lua_event=r.get('lua_event'), callbacks=callbacks, count=0, first_seq=r.get('seq')))
+            row['count'] += 1
+            row['last_seq'] = r.get('seq')
+            continue
         result.append(dict(seq=r.get('seq'), name=r['name'], payload=payload if len(str(payload)) < 200 else 'bounded',
-            disposition=r.get('disposition'), lua_event=r.get('lua_event'),
-            callbacks=[(c.get('context', '')[-40:], c.get('handler_line'), c.get('completed')) for c in r.get('callbacks', [])]))
-    return result
+            disposition=r.get('disposition'), lua_event=r.get('lua_event'), callbacks=callbacks))
+    return dict(rows=result[:400], rows_total=len(result), counted=list(counted.values())[:200])
 
 
 def main():

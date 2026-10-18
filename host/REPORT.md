@@ -1,3 +1,59 @@
+# C5n
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL17 then CL18 (from 23:29), 18–19 October 2026.**
+Final build-02: exe a01ef22b…, commit 6cedd28, core cl18 005f3b0d. Build-01 (f495d0af…, cl17) is recorded too.
+
+- **Reproduction (cl17).** dev00 reproduces C5m build-02 and stops at CycleLeft with no head unit. The T129 rows
+  (activation 6216–6269, notification/CityView 6270–6283, resume 6284–6287) are listed with their stream positions,
+  all NOT RUN.
+- **Preparation (cl17, build-01).** The dispatcher delivers named events with payloads only from the contract table,
+  which was empty on cl17. Each delivered row gets a receipt: listeners, handler file:line, completed or failed. An
+  idle dry run records the head unit, UnitPanel, TopPanel, End Turn text and the CycleLeft/Fortify/EndTurn
+  candidates. The End Turn handler (CP ActionInfoPanel 536–576) was traced from the sources. Gates: M1 707/707, P2,
+  SV, suites, M2 120/125, C7d accept/fresh PASS and manual/quick/fresh equal, repeat-01 equal at R129/Library/T129.
+- **CL18 (verified 17/17; cl17 set aside).** The client side follows the INTERIM contract:
+  - direct rows in stream order;
+  - dirty bits coalesced per frame through the 37-bit table;
+  - a native selection change marks UnitInfo dirty;
+  - `InterfaceModeChanged` is delivered only on a change (never seen);
+  - `civ5core_ui_cycle_frame` runs once per idle frame with AutoUnitCycle = false;
+  - `UI.LookAt`/`LookAtSelectionPlot` are recorded camera requests (move NOT RUN).
+- **Actions (build-02 gate M3).** T129 idle: TopPanel `Turn: 129`, End Turn `A UNIT NEEDS ORDERS`, no head unit.
+  - End Turn button → `UI.SelectUnit(1002)`, 0 commands.
+  - Fortify `1 7 … 1002 fortify` ok.
+  - CycleLeft `unit_cycle 1 0` → 1758; Fortify `1 9` ok.
+  - CycleLeft → 1003; Fortify `1 11` ok. End Turn now reads `NEXT TURN`.
+  - End Turn: `EndTurnsForReadyUnits(true)` has no candidate, so there is no `end_ready_units`. It submits
+    `1 12 129 human_active 0 -1 end_turn -1 -1 -` → `pending_decision`, and **H130** is the T130 mandatory choice
+    (`CHOOSE PRODUCTION`, 750 BC).
+  - **5/5 actions**, one command per action. Live refusals 4/4.
+- **Stop.** The unchanged C5b final audit finds 59 original callback failures, so the run status is BLOCKED (spec Q9):
+  - 54 × NotificationPanel.lua:1403, refused inside an AI-progress callback;
+  - 3 × UnitPanel.lua:486, refused in the returned choice;
+  - CityView 2731 `Network.SendUpdateCityCitizens` (no provider);
+  - CityView 2766 `UI.SelectUnit`: the exit listener runs after the response, not inside it as CL18 requires.
+- **Gates (build-02).** M1 707/707, self-test, P2 8f206612 ×3, SV 915/22/131, 7 suites + self-tests, M2 120/125
+  (gained [1], lost []). C7d accept (3 generations) and fresh PASS, owner listing unchanged; manual/quick/fresh equal
+  (CurrentTime only). Memory 253 gate records / 0 waits (min 9810 MB); disk 535 / 0 waits; storage 15 GB after pruning.
+- **Repeat (repeat-02).** Equal at R129, every intermediate checkpoint (notification, Library, T129-idle,
+  select-first, each fortify/cycle, end-turn) and H130:
+  - observation, legal, state hash, commands and refusals are equal;
+  - core requests are equal without pid;
+  - calls.jsonl differs only in Localization lines;
+  - frames differ in the clock.
+- **Frames** (P2 → 1917×1060, host/work/astra/20261018-c5n), source/preview sha256 prefixes: T129-idle
+  226a94a7/7fa763ba; select-first dc960ae0/da937da3; fortify-1002 e780f09d/2c521cdb; cycle-2 035c285c/62f26a16;
+  fortify-1758 e25e4b70/613d0fb8; cycle-3 16baaa74/d81b5106; fortify-1003 f0396b79/314cabc2; end-turn = H130
+  4caae3d7/539a7b0a.
+- **By eye.**
+  - After the selection, UnitPanel shows WARRIOR with CycleLeft/Right, 2/2 moves and the action row.
+  - H130 shows Turn 130 750 BC, CHOOSE PRODUCTION, the production notification, and Pathfinder as the last
+    selection.
+  - Against A5 (HUD only, no T129/T130 reference) the top panel, ribbon and civ list sit as before. The world,
+    minimap and unit flags are absent as in C5m.
+
+[Evidence](../stand/evidence/c5n-m3.json) · [open questions](../client/spec/c5n-open-questions.md)
+
 # C5m
 
 **PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL16 then CL17 (from 17:22), 18 October 2026.**
