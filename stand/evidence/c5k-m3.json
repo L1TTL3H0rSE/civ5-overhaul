@@ -1,0 +1,1729 @@
+{
+ "task": "C5k",
+ "role": "IMPLEMENTER 14a",
+ "branch": "codex/C5k",
+ "generated_utc": "2026-10-18T05:03:02.028600+00:00",
+ "bundles": {
+  "cl15": {
+   "preparation": {
+    "path": "E:\\civ5-c5k-20261018\\out\\c5h-preparation-cl15.json",
+    "bytes": 15950,
+    "sha256": "90ec6360ca809bf1714ef0332bb7189194f984ce21beed191449cffe48837750"
+   },
+   "sums": {
+    "path": "E:\\civ5-bundles\\cl15\\SHA256SUMS",
+    "bytes": 1408,
+    "sha256": "b7fdaf4aa643ad6eb75b62a02cac094ccc7a5afb2d57a3f4fa665e1ed9c49d86"
+   },
+   "files": {
+    "civ5core64.dll": "9f3ac8125765246b8035d86599bc8fa493897d70882f8a472138a06194b28153",
+    "CvGameCore_Expansion2.dll": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c",
+    "r1_lua.dll": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c",
+    "r1_sqlite.dll": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76",
+    "zlib1.dll": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+    "civ5host64.exe": "093100307f698ada080bcc92eed65d96c70a403a4a42fc67113fca415f9e405e"
+   }
+  }
+ },
+ "builds": {
+  "build-01": {
+   "executable": {
+    "path": "E:\\civ5-c5k-20261018\\runs\\core\\runs\\checks-build-01\\client\\out\\client.exe",
+    "bytes": 12571136,
+    "sha256": "c731c18c600250029ba5c5c91eb3a2944810ed7d10895d7ded0ca0763ebbda78"
+   },
+   "status": "PARTIAL",
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5k-20261018\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 2083227370503,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5k-20261018\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 2083245596530,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5k-20261018\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 2083261292442,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   },
+   "schema": {
+    "schema-default": 0,
+    "schema-default-self": 0,
+    "schema-c5e": 0,
+    "schema-c5e-self": 0,
+    "schema-c4o": 0,
+    "schema-c4o-self": 0,
+    "schema-c7c": 0,
+    "schema-c7c-self": 0,
+    "schema-c4q": 0,
+    "schema-c4q-self": 0,
+    "schema-c4s": 0,
+    "schema-c4s-self": 0,
+    "schema-m4": 0,
+    "schema-m4-self": 0
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5k-20261018\\out\\c5k-build-01.json",
+    "bytes": 14673,
+    "sha256": "a506b5e577bf4e91c86a915c184fc70cc87b16dc4ba1fa5bd2e31e90bd313715"
+   },
+   "stage": {
+    "r129_decision_kind": "mandatory_choice",
+    "leftover_leader": {
+     "leader_root_visible": true,
+     "popups": [
+      "LeaderHeadRoot"
+     ],
+     "leaving_deliveries": [
+      {
+       "after": "pending_decision",
+       "listeners": [
+        {
+         "context": "LeaderHeadRoot/DiscussionDialog",
+         "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+         "line": 1674,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot/DiploTrade",
+         "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+         "line": 26,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+         "line": 367,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+         "line": 485,
+         "phase": "show",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+         "line": 1889,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        }
+       ]
+      },
+      {
+       "after": "pending_decision",
+       "listeners": [
+        {
+         "context": "LeaderHeadRoot/DiscussionDialog",
+         "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+         "line": 1674,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot/DiploTrade",
+         "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+         "line": 26,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+         "line": 367,
+         "phase": "callback",
+         "completed": false,
+         "diagnostic": "... VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua:370: CL9 UI operation refused during a mandatory human choice"
+        },
+        {
+         "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+         "line": 1889,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        }
+       ]
+      }
+     ]
+    },
+    "live_refusals": [
+     {
+      "kind": "stale",
+      "status": "PASS",
+      "phase": "diplomacy",
+      "error": "C5d stale generation/speaker/state/sequence input refused",
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": null,
+      "callbacks": []
+     },
+     {
+      "kind": "wrong_speaker",
+      "status": "PASS",
+      "phase": "diplomacy",
+      "error": "C5d stale generation/speaker/state/sequence input refused",
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": null,
+      "callbacks": []
+     },
+     {
+      "kind": "duplicate",
+      "status": "PASS",
+      "phase": "initial",
+      "error": "C5d original leader input requires current diplomacy",
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": null,
+      "callbacks": []
+     },
+     {
+      "kind": "escape",
+      "status": "PASS",
+      "phase": null,
+      "error": null,
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": "R129 leftover LeaderHeadRoot",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 516,
+        "phase": "input",
+        "completed": false,
+        "diagnostic": "... VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua:361: CL9 UI operation refused during a mandatory human choice"
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(5) Modpack Maker for VP\\ModpackMaker",
+        "source": "@mods/(5) Modpack Maker for VP/ModpackMaker.lua",
+        "line": 330,
+        "phase": "input",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "production_notification": 324,
+    "choice_ids": {
+     "library": 47,
+     "production_type": 1996573794
+    },
+    "notifications_delivered": [
+     {
+      "args": [
+       323,
+       1607439517,
+       "Rome can no longer work on Great Library. The lost [ICON_PRODUCTION] is converted into 97[ICON_CULTURE]!",
+       "Rome can no longer work on Great Library!",
+       62,
+       1174,
+       0
+      ],
+      "disposition": "delivered",
+      "push": "NOT RUN: cache push refused in a mandatory choice; copied occurrence payload delivered"
+     },
+     {
+      "args": [
+       324,
+       1996573794,
+       "Rome is ready for a new construction project.",
+       "Rome is ready for a new construction project.",
+       1,
+       62,
+       0
+      ],
+      "disposition": "delivered",
+      "push": "NOT RUN: cache push refused in a mandatory choice; copied occurrence payload delivered"
+     }
+    ],
+    "choice_operations": {
+     "path": "E:\\civ5-c5k-20261018\\runs\\core\\runs\\checks-build-01\\client\\out\\m2-build-01-m3\\m3-choice-operations.json",
+     "bytes": 12336,
+     "sha256": "aa1d7ae6584b3755bb69d60c0ab92ac121b2bc3f45592a3e952898f3d44e1b01"
+    },
+    "choice_operation_counts": {
+     "reads": 402,
+     "cache_reads": 11,
+     "answers": 19,
+     "ui": 7,
+     "optional": 12
+    },
+    "choice_ui_operations": [
+     "UI.GetHeadSelectedCity",
+     "UI.DoSelectCityAtPlot",
+     "UI.IsCityScreenUp",
+     "UI.SetCityScreenUp",
+     "UI.IsPopupUp",
+     "UI.incTurnTimerSemaphore",
+     "UI.decTurnTimerSemaphore"
+    ],
+    "last_control_query": {
+     "context": "notificationpanel.xml",
+     "id": "",
+     "rejected": [
+      {
+       "id": "OuterStack",
+       "rect": [
+        1829,
+        652,
+        88,
+        168
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "BigStack",
+       "rect": [
+        1829,
+        732,
+        88,
+        88
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "Production",
+       "rect": [
+        1829,
+        732,
+        88,
+        88
+       ],
+       "why": "occluded by InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/New UI/RandomVCPopup/ (receiver InGame)"
+      },
+      {
+       "id": "",
+       "rect": [
+        1809,
+        712,
+        128,
+        128
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "",
+       "rect": [
+        1809,
+        712,
+        128,
+        128
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "ProductionCount",
+       "rect": [
+        1873,
+        770,
+        0,
+        13
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "ProductionCount",
+       "rect": [
+        1873,
+        770,
+        0,
+        13
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "SmallScrollPanel",
+       "rect": [
+        1837,
+        652,
+        80,
+        80
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "SmallStack",
+       "rect": [
+        1843,
+        652,
+        80,
+        80
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "Container",
+       "rect": [
+        1843,
+        660,
+        80,
+        80
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "CivPanel",
+       "rect": [
+        1917,
+        73,
+        0,
+        0
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "CivScrollPanel",
+       "rect": [
+        1779,
+        73,
+        120,
+        579
+       ],
+       "why": "void1 0"
+      }
+     ],
+     "rendered_enabled_unoccluded_matches": 0,
+     "void1": 324,
+     "void2": null
+    },
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "mandatory_choice": false,
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": [
+       "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+      ]
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "mandatory_choice": false,
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": [
+       "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -"
+      ]
+     }
+    ],
+    "checkpoints": {
+     "R129": {
+      "turn": 129,
+      "phase": "human_active",
+      "next_sequence": 4,
+      "observation_sha256": "a8235d07eb9e9164321435a119ca89ea8f67bae7e20e4a9163c356b5ad2b03d5",
+      "state_sha256": "b45766e92c714e55eeb631f40a27346a1cb45695cb4342eab03cdffb67ee52dc"
+     },
+     "T128-leader-1": {
+      "turn": 128,
+      "phase": "diplomacy",
+      "next_sequence": 2,
+      "observation_sha256": "11959d62fc716c34bf026f87521a5492a0a2e883214380280c50c53a11c02cd9",
+      "state_sha256": null
+     },
+     "T128-leader-1-answer": {
+      "turn": 128,
+      "phase": "initial",
+      "next_sequence": 3,
+      "observation_sha256": "14c692723028be5d885b2e5a52cf287495d83de922a88c8477f822db68193e31",
+      "state_sha256": null
+     },
+     "T128-leader-2": {
+      "turn": 128,
+      "phase": "diplomacy",
+      "next_sequence": 3,
+      "observation_sha256": "89e7ed602f78d65318dc624fe7fb778695f4c33bfbaa6a72b7db27c96cbfa4b5",
+      "state_sha256": null
+     },
+     "T128-leader-2-answer": {
+      "turn": 128,
+      "phase": "initial",
+      "next_sequence": 4,
+      "observation_sha256": "14c692723028be5d885b2e5a52cf287495d83de922a88c8477f822db68193e31",
+      "state_sha256": null
+     }
+    },
+    "frames": {
+     "R129": "330991a81266e08e443b3175d5a0160415e95c0f7dc25728a58e4fbaf8035c4d",
+     "R129-after-escape": "d1a88ba05d244eb7968d79614c8cab5005dadfd186fd6bcdb1be0ce462b614f2",
+     "T128-leader-1": "bb784089a3d5ba4f7c496f0b87dbdb5d1a96728e6219a55b506b2e3f4bc524f6",
+     "T128-leader-1-answer": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+     "T128-leader-2": "705ad7d394b7b1c2571ae07e1f9513244dfaedcb7c079ddbfe3846a880bd9c2c",
+     "T128-leader-2-answer": "8b6a1a749ddf0efb5d7ca2708f79e265a2e721bc57d6fd019b2112d87ce73de1",
+     "progress-1": "9e8c9a36558909458abbdd47d1ef1b79438839fbf29b3a467a07c9f782f18e60",
+     "progress-10": "6bcf4c4d8b4ed5e9395f11f7f3ac7343ca3474822ba1332bac67874a18b5681a",
+     "progress-11": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+     "progress-12": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+     "progress-13": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+     "progress-14": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+     "progress-15": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+     "progress-16": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+     "progress-2": "7c801f375805c41d4a5125f3e24d526b80cec8f98a28bf20f7bbdb93ade23658",
+     "progress-3": "8a3219171e6827c0cd6e24e626fcf53d0d87acdeb905b1fa6b3750e6cdc7ee59",
+     "progress-4": "f73f233b5805e57aa4f63175cca8037e71721b74f7ac9f5d152c405b1e2c7e2b",
+     "progress-5": "656ccdf28fbbc8513a10a198afc42e14b449c362c3acce5ad058f8257e442ef6",
+     "progress-6": "36d3e95a11e80d7fd39bb1b05b91de636f648066786c4b745c04426429bc819d",
+     "progress-7": "fd06da79455efb629a77539ddd5ad2ba609e3cfadfa2c33cb64ed6461be748d5",
+     "progress-8": "3c20275d6f2f582a38f213b895bd3fc014d71ddb45bf4dc16bc6e0d99511cf5f",
+     "progress-9": "63e68277c48860eec4fd8cb436dccf6031b037b5badc2223147e6cf387a8e5f2"
+    },
+    "status": "BLOCKED",
+    "reason": "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: {\"context\":\"notificationpanel.xml\",\"id\":\"\",\"rejected\":[{\"id\":\"OuterStack\",\"rect\":[1829,652,88,168],\"why\":\"void1 0\"},{\"id\":\"BigStack\",\"rect\":[1829,732,88,88],\"why\":\"void1 0\"},{\"id\":\"Production\",\"rect\":[1829,732,88,88],\"why\":\"occluded by InGame/C:\\\\Users\\\\Maks\\\\Documents\\\\My Games\\\\Sid Meier's Civilization 5\\\\MODS\\\\(2) Vox Populi\\\\Core Files/New UI/RandomVCPopup/ (receiver InGame)\"},{\"id\":\"\",\"rect\":[1809,712,128,128],\"why\":\"void1 0\"},{\"id\":\"\",\"rect\":[1809,712,128,128],\"why\":\"void1 0\"},{\"id\":\"ProductionCount\",\"rect\":[1873,770,0,13],\"why\":\"void1 0\"},{\"id\":\"ProductionCount\",\"rect\":[1873,770,0,13],\"why\":\"void1 0\"},{\"id\":\"SmallScrollPanel\",\"rect\":[1837,652,80,80],\"why\":\"void1 0\"},{\"id\":\"SmallStack\",\"rect\":[1843,652,80,80],\"why\":\"void1 0\"},{\"id\":\"Container\",\"rect\":[1843,660,80,80],\"why\":\"void1 0\"},{\"id\":\"CivPanel\",\"rect\":[1917,73,0,0],\"why\":\"void1 0\"},{\"id\":\"CivScrollPanel\",\"rect\":[1779,73,120,579],\"why\":\"void1 0\"}],\"rendered_enabled_unoccluded_matches\":0,\"void1\":324,\"void2\":null}",
+    "decisions": 2,
+    "actions": 0,
+    "dry_run": {
+     "end_turn": {
+      "matches": 0,
+      "void1": null,
+      "void2": null,
+      "rejected": [
+       {
+        "id": "EndTurnButton",
+        "rect": [
+         1581,
+         824,
+         320,
+         36
+        ],
+        "why": "occluded by InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/New UI/RandomVCPopup/ (receiver InGame)"
+       }
+      ]
+     },
+     "fortify": {
+      "matches": 0,
+      "void1": 465,
+      "void2": null,
+      "rejected": []
+     },
+     "fortify_action": 465,
+     "gameplay_set_active_player_deliveries": null,
+     "library": {
+      "matches": 0,
+      "void1": 1,
+      "void2": 47,
+      "rejected": []
+     },
+     "production_notification": {
+      "matches": 0,
+      "void1": 324,
+      "void2": null,
+      "rejected": [
+       {
+        "id": "Production",
+        "rect": [
+         1829,
+         732,
+         88,
+         88
+        ],
+        "why": "occluded by InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/New UI/RandomVCPopup/ (receiver InGame)"
+       }
+      ]
+     },
+     "random_vc_popup": [
+      {
+       "hidden": false,
+       "instance": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/New UI/RandomVCPopup",
+       "visible": true
+      }
+     ],
+     "unit_cycle": {
+      "matches": 0,
+      "void1": null,
+      "void2": null,
+      "rejected": []
+     }
+    },
+    "gameplay_set_active_player_listeners": [
+     {
+      "context": "InGame/CivilopediaScreen",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/CivilopediaScreen.lua",
+      "line": 9790
+     },
+     {
+      "context": "InGame/YieldIconManager",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/YieldIconManager.lua",
+      "line": 598
+     },
+     {
+      "context": "InGame/ResourceIconManager",
+      "source": "@game/Assets/UI/InGame/ResourceIconManager.lua",
+      "line": 183
+     },
+     {
+      "context": "InGame/GenericWorldAnchor",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/GenericWorldAnchor.lua",
+      "line": 305
+     },
+     {
+      "context": "InGame/UnitFlagManager",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/UnitFlagManager.lua",
+      "line": 1200
+     },
+     {
+      "context": "InGame/WorldView/MPTurnPanel",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/MPTurnPanel.lua",
+      "line": 334
+     },
+     {
+      "context": "InGame/WorldView/MiniMapPanel",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/MiniMapPanel.lua",
+      "line": 664
+     },
+     {
+      "context": "InGame/WorldView/MPList",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/MPList.lua",
+      "line": 571
+     },
+     {
+      "context": "InGame/WorldView/InfoCorner/UnitList",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/UnitList.lua",
+      "line": 74
+     },
+     {
+      "context": "InGame/WorldView/InfoCorner/CityList",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/CityList.lua",
+      "line": 67
+     },
+     {
+      "context": "InGame/WorldView/InfoCorner/ResourceList",
+      "source": "@game/Assets/UI/InGame/ResourceList.lua",
+      "line": 53
+     },
+     {
+      "context": "InGame/WorldView/InfoCorner/GPList",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/GPList.lua",
+      "line": 61
+     },
+     {
+      "context": "InGame/WorldView/InfoCorner/TechPanel",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/TechPanel.lua",
+      "line": 161
+     },
+     {
+      "context": "InGame/WorldView/InfoCorner",
+      "source": "@game/Assets/UI/InGame/InfoCorner.lua",
+      "line": 74
+     },
+     {
+      "context": "InGame/WorldView/DiploCorner/SimpleDiplo",
+      "source": "@game/Assets/DLC/UI_bc1/Improvements/SimpleDiploTrade.lua",
+      "line": 19
+     },
+     {
+      "context": "InGame/WorldView/DiploCorner",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/DiploCorner.lua",
+      "line": 546
+     },
+     {
+      "context": "InGame/WorldView",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+      "line": 1205
+     },
+     {
+      "context": "InGame/WorldView",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/WorldView.lua",
+      "line": 1252
+     },
+     {
+      "context": "InGame/GenericPopup",
+      "source": "@game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 20
+     },
+     {
+      "context": "InGame/GenericPopup",
+      "source": "@game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 20
+     },
+     {
+      "context": "InGame/GenericPopup",
+      "source": "@game/Assets/UI/InGame/Popups/GenericPopup.lua",
+      "line": 20
+     },
+     {
+      "context": "InGame/TextPopup",
+      "source": "@game/Assets/UI/InGame/Popups/TextPopup.lua",
+      "line": 49
+     },
+     {
+      "context": "InGame/SocialPolicyPopup",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/SocialPolicyPopup.lua",
+      "line": 1224
+     },
+     {
+      "context": "InGame/NotificationLogPopup",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/NotificationLogPopup.lua",
+      "line": 179
+     },
+     {
+      "context": "InGame/WhosWinningPopup",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/WhosWinningPopup.lua",
+      "line": 491
+     },
+     {
+      "context": "InGame/NewEraPopup",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/NewEraPopup.lua",
+      "line": 34
+     },
+     {
+      "context": "InGame/GoodyHutPopup",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/GoodyHutPopup.lua",
+      "line": 46
+     },
+     {
+      "context": "InGame/BarbarianCampPopup",
+      "source": "@game/Assets/UI/InGame/Popups/BarbarianCampPopup.lua",
+      "line": 28
+     },
+     {
+      "context": "InGame/GoldenAgePopup",
+      "source": "@game/Assets/UI/InGame/Popups/GoldenAgePopup.lua",
+      "line": 28
+     },
+     {
+      "context": "InGame/GreatPersonRewardPopup",
+      "source": "@game/Assets/UI/InGame/Popups/GreatPersonRewardPopup.lua",
+      "line": 41
+     },
+     {
+      "context": "InGame/CityStateDiploPopup",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/CityStateDiploPopup.lua",
+      "line": 936
+     },
+     {
+      "context": "InGame/DiploVotePopup",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/DiploVotePopup.lua",
+      "line": 116
+     },
+     {
+      "context": "InGame/VoteResultsPopup",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/VoteResultsPopup.lua",
+      "line": 315
+     },
+     {
+      "context": "InGame/TechAwardPopup",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/TechAwardPopup.lua",
+      "line": 53
+     },
+     {
+      "context": "InGame/WonderPopup",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/WonderPopup.lua",
+      "line": 115
+     },
+     {
+      "context": "InGame/AdvisorInfoPopup",
+      "source": "@game/Assets/UI/InGame/Popups/AdvisorInfoPopup.lua",
+      "line": 180
+     },
+     {
+      "context": "InGame/AdvisorCounselPopup",
+      "source": "@game/Assets/UI/InGame/Popups/AdvisorCounselPopup.lua",
+      "line": 238
+     },
+     {
+      "context": "InGame/AdvisorModal",
+      "source": "@game/Assets/UI/InGame/Popups/AdvisorModal.lua",
+      "line": 87
+     },
+     {
+      "context": "InGame/EconomicOverview",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/EconomicOverview.lua",
+      "line": 32
+     },
+     {
+      "context": "InGame/DiploOverview",
+      "source": "@game/Assets/UI/InGame/Popups/DiploOverview.lua",
+      "line": 83
+     },
+     {
+      "context": "InGame/MilitaryOverview",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/MilitaryOverview.lua",
+      "line": 76
+     },
+     {
+      "context": "InGame/EndGameMenu/EndGameDemographics",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+      "line": 518
+     },
+     {
+      "context": "InGame/Demographics",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/Demographics.lua",
+      "line": 518
+     },
+     {
+      "context": "InGame/VictoryProgress",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/VictoryProgress.lua",
+      "line": 42
+     },
+     {
+      "context": "InGame/ChooseFreeItem",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFreeItem.lua",
+      "line": 194
+     },
+     {
+      "context": "InGame/ChoosePantheon",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/ChoosePantheonPopup.lua",
+      "line": 40
+     },
+     {
+      "context": "InGame/ChooseReligion",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/ChooseReligionPopup.lua",
+      "line": 611
+     },
+     {
+      "context": "InGame/EspionageOverview",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/EspionageOverview.lua",
+      "line": 280
+     },
+     {
+      "context": "InGame/ReligionOverview",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/ReligionOverview.lua",
+      "line": 1069
+     },
+     {
+      "context": "InGame/ChooseMayaBonus",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/ChooseMayaBonus.lua",
+      "line": 183
+     },
+     {
+      "context": "InGame/ChooseFaithGreatPerson",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseFaithGreatPerson.lua",
+      "line": 193
+     },
+     {
+      "context": "InGame/SetUnitName",
+      "source": "@game/Assets/UI/InGame/Popups/SetUnitName.lua",
+      "line": 9
+     },
+     {
+      "context": "InGame/SetCityName",
+      "source": "@game/Assets/UI/InGame/Popups/SetCityName.lua",
+      "line": 9
+     },
+     {
+      "context": "InGame/LeagueOverviewPopup",
+      "source": "@mods/(2) Vox Populi/Core Files/Overrides/LeagueOverview.lua",
+      "line": 118
+     },
+     {
+      "context": "InGame/GreatWorkSplash",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/GreatWorkPopup.lua",
+      "line": 49
+     },
+     {
+      "context": "InGame/LeagueProjectPopup",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/LeagueProjectPopup.lua",
+      "line": 153
+     },
+     {
+      "context": "InGame/ChooseGoodyHutRewardPopup",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/ChooseGoodyHutReward.lua",
+      "line": 152
+     },
+     {
+      "context": "InGame/LeagueSplash",
+      "source": "@game/Assets/DLC/Expansion2/UI/InGame/Popups/LeagueSplash.lua",
+      "line": 61
+     },
+     {
+      "context": "InGame/GameMenu",
+      "source": "@game/Assets/UI/InGame/Menus/GameMenu.lua",
+      "line": 489
+     },
+     {
+      "context": "InGame/PlayerChange",
+      "source": "@game/Assets/UI/InGame/PlayerChange.lua",
+      "line": 188
+     },
+     {
+      "context": "InGame",
+      "source": "@mods/(1) Community Patch/Core Files/Overrides/InGame.lua",
+      "line": 939
+     },
+     {
+      "context": "S\\(1) Community Patch\\Core Files/New UI/EventChoicePopupCity",
+      "source": "@mods/(1) Community Patch/Core Files/New UI/EventChoicePopupCity.lua",
+      "line": 282
+     },
+     {
+      "context": " 5\\MODS\\(1) Community Patch\\Core Files/New UI/CityEventPopup",
+      "source": "@mods/(1) Community Patch/Core Files/New UI/CityEventPopup.lua",
+      "line": 201
+     },
+     {
+      "context": "S\\(1) Community Patch\\Core Files/New UI/EspionageChoicePopup",
+      "source": "@mods/(1) Community Patch/Core Files/New UI/EspionageChoicePopup.lua",
+      "line": 295
+     },
+     {
+      "context": "tion 5\\MODS\\(1) Community Patch\\Core Files/New UI/EventPopup",
+      "source": "@mods/(1) Community Patch/Core Files/New UI/EventPopup.lua",
+      "line": 113
+     },
+     {
+      "context": "\\MODS\\(1) Community Patch\\Core Files/New UI/EventChoicePopup",
+      "source": "@mods/(1) Community Patch/Core Files/New UI/EventChoicePopup.lua",
+      "line": 268
+     },
+     {
+      "context": "n 5\\MODS\\(1) Community Patch\\Core Files/New UI/EventOverview",
+      "source": "@mods/(1) Community Patch/Core Files/New UI/EventOverview.lua",
+      "line": 161
+     },
+     {
+      "context": "zation 5\\MODS\\(2) Vox Populi\\Core Files/New UI/RandomVCPopup",
+      "source": "@mods/(2) Vox Populi/Core Files/New UI/RandomVCPopup.lua",
+      "line": 97
+     },
+     {
+      "context": "Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+      "source": "@mods/(4a) Squads for VP/UI/Squads.lua",
+      "line": 1028
+     },
+     {
+      "context": "InGame/CityBannerManager",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/CityBannerManager.lua",
+      "line": 1739
+     },
+     {
+      "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+      "line": 1666
+     },
+     {
+      "context": "InGame/WorldView/UnitPanel",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua",
+      "line": 2318
+     },
+     {
+      "context": "InGame/CityView",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/CityView.lua",
+      "line": 2795
+     },
+     {
+      "context": "InGame/TechTree",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTechTree/TechTree.lua",
+      "line": 755
+     },
+     {
+      "context": "InGame/TopPanel",
+      "source": "@mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.lua",
+      "line": 3124
+     }
+    ],
+    "production_answer": null,
+    "r129_continuation": null
+   }
+  }
+ },
+ "dev": {
+  "dev01": {
+   "executable": "d64d83b67d776c7ba4dac7ddd200e39996ca601bd54fccfa822912a51cc43c78",
+   "exit": 2,
+   "seconds": 461,
+   "receipt": {
+    "path": "E:\\civ5-c5k-20261018\\out\\c5j-dev-dev01.json",
+    "bytes": 1938,
+    "sha256": "c6d29cd703b9d679c8b05b493b70b5c99908a4d46261320005ef1d9d5f50e1bd"
+   },
+   "stage": {
+    "r129_decision_kind": "mandatory_choice",
+    "leftover_leader": {
+     "leader_root_visible": true,
+     "popups": [
+      "LeaderHeadRoot"
+     ],
+     "leaving_deliveries": [
+      {
+       "after": "pending_decision",
+       "listeners": [
+        {
+         "context": "LeaderHeadRoot/DiscussionDialog",
+         "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+         "line": 1674,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot/DiploTrade",
+         "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+         "line": 26,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+         "line": 367,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+         "line": 485,
+         "phase": "show",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+         "line": 1889,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        }
+       ]
+      },
+      {
+       "after": "pending_decision",
+       "listeners": [
+        {
+         "context": "LeaderHeadRoot/DiscussionDialog",
+         "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+         "line": 1674,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot/DiploTrade",
+         "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+         "line": 26,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        },
+        {
+         "context": "LeaderHeadRoot",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+         "line": 367,
+         "phase": "callback",
+         "completed": false,
+         "diagnostic": "... VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua:370: CL9 UI operation refused during a mandatory human choice"
+        },
+        {
+         "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+         "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/NotificationPanel.lua",
+         "line": 1889,
+         "phase": "callback",
+         "completed": true,
+         "diagnostic": null
+        }
+       ]
+      }
+     ]
+    },
+    "live_refusals": [
+     {
+      "kind": "stale",
+      "status": "PASS",
+      "phase": "diplomacy",
+      "error": "C5d stale generation/speaker/state/sequence input refused",
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": null,
+      "callbacks": []
+     },
+     {
+      "kind": "wrong_speaker",
+      "status": "PASS",
+      "phase": "diplomacy",
+      "error": "C5d stale generation/speaker/state/sequence input refused",
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": null,
+      "callbacks": []
+     },
+     {
+      "kind": "duplicate",
+      "status": "PASS",
+      "phase": "initial",
+      "error": "C5d original leader input requires current diplomacy",
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": null,
+      "callbacks": []
+     },
+     {
+      "kind": "escape",
+      "status": "PASS",
+      "phase": null,
+      "error": null,
+      "commands_submitted": 0,
+      "sequence_unchanged": true,
+      "where": "R129 leftover LeaderHeadRoot",
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 516,
+        "phase": "input",
+        "completed": false,
+        "diagnostic": "... VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua:361: CL9 UI operation refused during a mandatory human choice"
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(5) Modpack Maker for VP\\ModpackMaker",
+        "source": "@mods/(5) Modpack Maker for VP/ModpackMaker.lua",
+        "line": 330,
+        "phase": "input",
+        "completed": true,
+        "diagnostic": null
+       }
+      ]
+     }
+    ],
+    "production_notification": 324,
+    "choice_ids": {
+     "library": 47,
+     "production_type": 1996573794
+    },
+    "notifications_delivered": [
+     {
+      "args": [
+       323,
+       1607439517,
+       "Rome can no longer work on Great Library. The lost [ICON_PRODUCTION] is converted into 97[ICON_CULTURE]!",
+       "Rome can no longer work on Great Library!",
+       62,
+       1174,
+       0
+      ],
+      "disposition": "delivered",
+      "push": "NOT RUN: cache push refused in a mandatory choice; copied occurrence payload delivered"
+     },
+     {
+      "args": [
+       324,
+       1996573794,
+       "Rome is ready for a new construction project.",
+       "Rome is ready for a new construction project.",
+       1,
+       62,
+       0
+      ],
+      "disposition": "delivered",
+      "push": "NOT RUN: cache push refused in a mandatory choice; copied occurrence payload delivered"
+     }
+    ],
+    "choice_operations": {
+     "path": "E:\\civ5-c5k-20261018\\runs\\core\\runs\\dev01\\client\\out\\m3-choice-operations.json",
+     "bytes": 12336,
+     "sha256": "aa1d7ae6584b3755bb69d60c0ab92ac121b2bc3f45592a3e952898f3d44e1b01"
+    },
+    "choice_operation_counts": {
+     "reads": 402,
+     "cache_reads": 11,
+     "answers": 19,
+     "ui": 7,
+     "optional": 12
+    },
+    "choice_ui_operations": [
+     "UI.GetHeadSelectedCity",
+     "UI.DoSelectCityAtPlot",
+     "UI.IsCityScreenUp",
+     "UI.SetCityScreenUp",
+     "UI.IsPopupUp",
+     "UI.incTurnTimerSemaphore",
+     "UI.decTurnTimerSemaphore"
+    ],
+    "last_control_query": {
+     "context": "notificationpanel.xml",
+     "id": "",
+     "rejected": [
+      {
+       "id": "OuterStack",
+       "rect": [
+        1829,
+        652,
+        88,
+        168
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "BigStack",
+       "rect": [
+        1829,
+        732,
+        88,
+        88
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "Production",
+       "rect": [
+        1829,
+        732,
+        88,
+        88
+       ],
+       "why": "occluded by InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(2) Vox Populi\\Core Files/New UI/RandomVCPopup/ (receiver InGame)"
+      },
+      {
+       "id": "",
+       "rect": [
+        1809,
+        712,
+        128,
+        128
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "",
+       "rect": [
+        1809,
+        712,
+        128,
+        128
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "ProductionCount",
+       "rect": [
+        1873,
+        770,
+        0,
+        13
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "ProductionCount",
+       "rect": [
+        1873,
+        770,
+        0,
+        13
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "SmallScrollPanel",
+       "rect": [
+        1837,
+        652,
+        80,
+        80
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "SmallStack",
+       "rect": [
+        1843,
+        652,
+        80,
+        80
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "Container",
+       "rect": [
+        1843,
+        660,
+        80,
+        80
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "CivPanel",
+       "rect": [
+        1917,
+        73,
+        0,
+        0
+       ],
+       "why": "void1 0"
+      },
+      {
+       "id": "CivScrollPanel",
+       "rect": [
+        1779,
+        73,
+        120,
+        579
+       ],
+       "why": "void1 0"
+      }
+     ],
+     "rendered_enabled_unoccluded_matches": 0,
+     "void1": 324,
+     "void2": null
+    },
+    "attempts": [
+     {
+      "step": "T128-leader-1-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "BackButton",
+      "context": "LeaderHeadRoot/DiscussionDialog",
+      "mandatory_choice": false,
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 783,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiscussionDialog",
+        "source": "@mods/(2) Vox Populi/Core Files/Overrides/DiscussionDialog.lua",
+        "line": 801,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": [
+       "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+      ]
+     },
+     {
+      "step": "T128-leader-2-answer",
+      "status": "PASS",
+      "reason": null,
+      "control": "CancelButton",
+      "context": "LeaderHeadRoot/DiploTrade",
+      "mandatory_choice": false,
+      "callbacks": [
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua",
+        "line": 517,
+        "phase": "callback",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot/DiploTrade",
+        "source": "@game/Assets/DLC/UI_bc1/Improvements/DiploTrade.lua",
+        "line": 34,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/Tutorial",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.TryDismissTutorial",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "LeaderHeadRoot",
+        "source": "@mods/(3a) VP - EUI Compatibility Files/LUA/LeaderHeadRoot.lua",
+        "line": 485,
+        "phase": "show",
+        "completed": true,
+        "diagnostic": null
+       },
+       {
+        "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+        "source": null,
+        "line": null,
+        "phase": "LuaEvents.EUILeaderHeadRoot",
+        "completed": true,
+        "diagnostic": null
+       }
+      ],
+      "commands": [
+       "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -"
+      ]
+     }
+    ],
+    "checkpoints": {
+     "R129": {
+      "turn": 129,
+      "phase": "human_active",
+      "next_sequence": 4,
+      "observation_sha256": "a8235d07eb9e9164321435a119ca89ea8f67bae7e20e4a9163c356b5ad2b03d5",
+      "state_sha256": "b45766e92c714e55eeb631f40a27346a1cb45695cb4342eab03cdffb67ee52dc"
+     },
+     "T128-leader-1": {
+      "turn": 128,
+      "phase": "diplomacy",
+      "next_sequence": 2,
+      "observation_sha256": "11959d62fc716c34bf026f87521a5492a0a2e883214380280c50c53a11c02cd9",
+      "state_sha256": null
+     },
+     "T128-leader-1-answer": {
+      "turn": 128,
+      "phase": "initial",
+      "next_sequence": 3,
+      "observation_sha256": "14c692723028be5d885b2e5a52cf287495d83de922a88c8477f822db68193e31",
+      "state_sha256": null
+     },
+     "T128-leader-2": {
+      "turn": 128,
+      "phase": "diplomacy",
+      "next_sequence": 3,
+      "observation_sha256": "89e7ed602f78d65318dc624fe7fb778695f4c33bfbaa6a72b7db27c96cbfa4b5",
+      "state_sha256": null
+     },
+     "T128-leader-2-answer": {
+      "turn": 128,
+      "phase": "initial",
+      "next_sequence": 4,
+      "observation_sha256": "14c692723028be5d885b2e5a52cf287495d83de922a88c8477f822db68193e31",
+      "state_sha256": null
+     }
+    },
+    "frames": {
+     "R129": "330991a81266e08e443b3175d5a0160415e95c0f7dc25728a58e4fbaf8035c4d",
+     "R129-after-escape": "5eda2e3b8cc1d43a9576d07d4ebd71b7c4d09110d99f6c4f80cc4105c09622b5",
+     "T128-leader-1": "bb784089a3d5ba4f7c496f0b87dbdb5d1a96728e6219a55b506b2e3f4bc524f6",
+     "T128-leader-1-answer": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+     "T128-leader-2": "705ad7d394b7b1c2571ae07e1f9513244dfaedcb7c079ddbfe3846a880bd9c2c",
+     "T128-leader-2-answer": "8b6a1a749ddf0efb5d7ca2708f79e265a2e721bc57d6fd019b2112d87ce73de1",
+     "progress-1": "7bea41554257f76550c2d422bf320242e5b0d7a034410ba9195185d453645433",
+     "progress-10": "c383806fb650e1743b763a552c91aba06f3e8d7c1a566c57a9f5c9f4c100cd16",
+     "progress-11": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+     "progress-12": "cf80632992c8d83fd7d71ef13e34d7ccb439ad6ad002b1f700cbbe1796da9286",
+     "progress-13": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+     "progress-14": "4462991cc1ba67025bf0283e400f69a5df1d7db7ce7cbd52c5a9e77f8a0d6689",
+     "progress-15": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+     "progress-16": "dbf261ba2d85e329846acc43f73284e3517fd037c4422266991a6634cbf256b6",
+     "progress-2": "ef3033505f845cf3ef401508b7d9ef5a85c7159fae27f8500ce64f912ec7bafe",
+     "progress-3": "ddf4fd55285910040216add3c7d0bd74320281ff621efc1e5a6b6f0daa235a99",
+     "progress-4": "13e18a44c1381df202ffec6d7f400917a32fb33da7f1bf699a2dabfbc5a5ca45",
+     "progress-5": "1ae240050c1701737e6c93b35ab91c1cc02aafce84ea36de2d6d00780c6ad7ff",
+     "progress-6": "e7c893f912db870ab83bd787e027c114f485190c0093e0fa030d7b1222dca4c6",
+     "progress-7": "053a51dae5ad09ec86bd83613f922edebe9ee1729e5293c06e18eec206a0714f",
+     "progress-8": "6e4149a2eccf7e4774a413e5714fa01cee20f49c45c53426497a6b761423212a",
+     "progress-9": "67b88d5defe5a4a9674ae265b1d8b8df6b0c2d7f88db9dc5c7077ee2cd2af60f"
+    },
+    "status": "BLOCKED",
+    "reason": "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: {\"context\":\"notificationpanel.xml\",\"id\":\"\",\"rejected\":[{\"id\":\"OuterStack\",\"rect\":[1829,652,88,168],\"why\":\"void1 0\"},{\"id\":\"BigStack\",\"rect\":[1829,732,88,88],\"why\":\"void1 0\"},{\"id\":\"Production\",\"rect\":[1829,732,88,88],\"why\":\"occluded by InGame/C:\\\\Users\\\\Maks\\\\Documents\\\\My Games\\\\Sid Meier's Civilization 5\\\\MODS\\\\(2) Vox Populi\\\\Core Files/New UI/RandomVCPopup/ (receiver InGame)\"},{\"id\":\"\",\"rect\":[1809,712,128,128],\"why\":\"void1 0\"},{\"id\":\"\",\"rect\":[1809,712,128,128],\"why\":\"void1 0\"},{\"id\":\"ProductionCount\",\"rect\":[1873,770,0,13],\"why\":\"void1 0\"},{\"id\":\"ProductionCount\",\"rect\":[1873,770,0,13],\"why\":\"void1 0\"},{\"id\":\"SmallScrollPanel\",\"rect\":[1837,652,80,80],\"why\":\"void1 0\"},{\"id\":\"SmallStack\",\"rect\":[1843,652,80,80],\"why\":\"void1 0\"},{\"id\":\"Container\",\"rect\":[1843,660,80,80],\"why\":\"void1 0\"},{\"id\":\"CivPanel\",\"rect\":[1917,73,0,0],\"why\":\"void1 0\"},{\"id\":\"CivScrollPanel\",\"rect\":[1779,73,120,579],\"why\":\"void1 0\"}],\"rendered_enabled_unoccluded_matches\":0,\"void1\":324,\"void2\":null}",
+    "decisions": 2,
+    "actions": 0,
+    "dry_run": {},
+    "gameplay_set_active_player_listeners": [],
+    "production_answer": null,
+    "r129_continuation": null
+   }
+  }
+ },
+ "c7d": {
+  "build-01": {
+   "accept": {
+    "exit": 2,
+    "seconds": 1349,
+    "ui_result": {
+     "status": "PASS",
+     "generations": [
+      {
+       "generation": 0,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      },
+      {
+       "generation": 1,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      },
+      {
+       "generation": 2,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      }
+     ],
+     "final_status": "PASS",
+     "error": null
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5k-20261018\\out\\c5k-m4-run-build-01-accept.json",
+     "bytes": 2729,
+     "sha256": "63d1695b535ac0ccd86663ce5ca01694cebc5c545a8f5c45c3fe24752b4b6c41"
+    }
+   },
+   "fresh": {
+    "exit": 2,
+    "seconds": 329,
+    "ui_result": {
+     "status": "PASS",
+     "generations": [
+      {
+       "generation": 0,
+       "status": "PASS",
+       "failure": "",
+       "closed": true
+      }
+     ],
+     "final_status": "PASS",
+     "error": null
+    },
+    "owner_listing_equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5k-20261018\\out\\c5k-m4-run-build-01-fresh.json",
+     "bytes": 2475,
+     "sha256": "2e148c3048c9f05b44f2f892cdbbbc10342bc121807059e567898cb93c61be2b"
+    }
+   },
+   "fresh-equality": {
+    "equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5k-20261018\\out\\c5k-m4-build-01-fresh-equality.json",
+     "bytes": 3025,
+     "sha256": "12e6d40a1e52be23f6ad2b8da5cc90e090a33e992dec00c27f2ee7dc572ad2bb"
+    }
+   },
+   "manual-equality": {
+    "equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5k-20261018\\out\\c5k-m4-build-01-manual-equality.json",
+     "bytes": 3040,
+     "sha256": "96d0fd64372a764c37bb0846aab146081d6b8e63c69461cf9f9deff8b046b51a"
+    }
+   },
+   "quick-equality": {
+    "equal": true,
+    "receipt": {
+     "path": "E:\\civ5-c5k-20261018\\out\\c5k-m4-build-01-quick-equality.json",
+     "bytes": 3030,
+     "sha256": "a75d5cec3c129812244a38322014fba6883ea70d8909e33f120940e2e86b456b"
+    }
+   }
+  }
+ },
+ "frames": {
+  "build-01": [
+   {
+    "phase": "T128-HUD",
+    "source_sha256": "0d428f79f9d122a0d62ca96f46292776bf4f45e6d48a909d0e5d73d44b7cd7a3",
+    "preview": "m2-build-01-m3-T128-HUD-1917x1060.png",
+    "preview_sha256": "e21968ccf84d4a8d12a998a50bd42267f925c0d56c1a518d5273fc4b9510a254"
+   },
+   {
+    "phase": "R129",
+    "source_sha256": "330991a81266e08e443b3175d5a0160415e95c0f7dc25728a58e4fbaf8035c4d",
+    "preview": "m2-build-01-m3-R129-1917x1060.png",
+    "preview_sha256": "bb762f71fc67acf72ffb90baa3212c6c50a150af3493aabf55ac93a4cfa150c2"
+   },
+   {
+    "phase": "R129-after-escape",
+    "source_sha256": "d1a88ba05d244eb7968d79614c8cab5005dadfd186fd6bcdb1be0ce462b614f2",
+    "preview": "m2-build-01-m3-R129-after-escape-1917x1060.png",
+    "preview_sha256": "b0c2c4a85e32cd373379e2b55584f509bbca54d29fb4678b48c1bcb3ab4a873e"
+   },
+   {
+    "phase": "T128-leader-1",
+    "source_sha256": "bb784089a3d5ba4f7c496f0b87dbdb5d1a96728e6219a55b506b2e3f4bc524f6",
+    "preview": "m2-build-01-m3-T128-leader-1-1917x1060.png",
+    "preview_sha256": "07949da284b9e9a3ac387b77aec65ce02b93a117e62e167b732fc5cd54d9af2b"
+   },
+   {
+    "phase": "T128-leader-1-answer",
+    "source_sha256": "9b672c812a8f52f4d422175965b5d1e09e7fb3714d9ac675e4cbf52e6f3d8426",
+    "preview": "m2-build-01-m3-T128-leader-1-answer-1917x1060.png",
+    "preview_sha256": "9125a979d8a5a741b110d351e78a345765d2627041bb0dd6b2ee74a54d274aed"
+   },
+   {
+    "phase": "T128-leader-2",
+    "source_sha256": "705ad7d394b7b1c2571ae07e1f9513244dfaedcb7c079ddbfe3846a880bd9c2c",
+    "preview": "m2-build-01-m3-T128-leader-2-1917x1060.png",
+    "preview_sha256": "98ee3c0c09a6fce36bb7f4e719261714175be3eab5dd7c824efa001170df0072"
+   },
+   {
+    "phase": "T128-leader-2-answer",
+    "source_sha256": "8b6a1a749ddf0efb5d7ca2708f79e265a2e721bc57d6fd019b2112d87ce73de1",
+    "preview": "m2-build-01-m3-T128-leader-2-answer-1917x1060.png",
+    "preview_sha256": "3309b57751813e2752a41f77f6473a88c7b438979496b790d3336f4308980949"
+   }
+  ]
+ },
+ "repeat": {},
+ "gates": {
+  "memory": {
+   "records": 124,
+   "waits": 0,
+   "wait_seconds": 0,
+   "minimum": 9152.9453125,
+   "minimum_c_gb": null
+  },
+  "disk": {
+   "records": 250,
+   "waits": 0,
+   "wait_seconds": 0,
+   "minimum": 413.616344451904,
+   "minimum_c_gb": 109.681804656982
+  },
+  "native_process_waits": 0
+ },
+ "storage_bytes": 11129135195,
+ "storage_root": "E:\\civ5-c5k-20261018"
+}

@@ -1,0 +1,45 @@
+# C5k open questions (IMPLEMENTER 14a, CL15 bundle; CL16 pending)
+
+Bundle `E:\civ5-bundles\cl15` (civ5core64 9f3ac812…, civ5host64 09310030…, CvGameCore_Expansion2
+5acc5e02…, r1_lua 6811db72…), SHA256SUMS verified by `c5h_prepare.py` (CIV5_C5H_BUNDLE=cl15).
+C5j's Q1, Q2, Q4 and Q5 are engine work for CL16 and unchanged on cl15 (dev01, build-01):
+LeaderHeadRoot.lua:370 is refused in the returned mandatory choice and RandomVCPopup occludes the
+production button (`occluded by InGame/.../RandomVCPopup/ (receiver InGame)`).
+
+## Q1. Leave path when CL16 admits `UI.SetLeaderHeadRootUp(false)`
+
+Client side is ready and unchanged: the copied `CL8.LeavingLeaderViewMode` reaches the five original
+listeners at the returned boundary in registration order (DiscussionDialog.lua:1674, DiploTrade.lua:26,
+LeaderHeadRoot.lua:367, LeaderHeadRoot.lua:485, NotificationPanel.lua:1889). When line 370 returns,
+line 372 `UIManager:DequeuePopup(ContextPtr)` runs in the client's popup queue, which hides the
+leader root and reveals the HUD (popup self-test `leaving leader application restores the HUD`).
+No client-side hiding and no invented event. NOT RUN until CL16.
+
+## Q2. Load-time `GameplaySetActivePlayer`
+
+The client never originates it. A row published by the engine whose name ends in
+`.GameplaySetActivePlayer` (payload values in the engine's order, either `{name,value}` rows or bare
+numbers) is delivered as `Events.GameplaySetActivePlayer` to every registered listener in
+registration order, and recorded (`c5k_active_player`, callbacks with source:line). The listener
+census at R129 is in the run report (`r129_control_dry_run.gameplay_set_active_player_listeners`);
+RandomVCPopup's listener is RandomVCPopup.lua:97 (`OnActivePlayerChanged` → `SetHide(true)`).
+**For CL16:** the row's stream (ui callbacks vs. core events) and name are UNKNOWN to the client; if
+CL16 publishes it on `civ5core_drain_events`, the load path needs the same mapping there.
+
+## Q3. Production answer
+
+The installed handler is EUI's CityView (`(3a) VP - EUI Compatibility Files/LUA/CityView.lua`):
+`handleBuildOrder` (1111) default branch → `doCityPushOrder(city, order, item, Alt, Shift, Ctrl)`
+(1132) → `Game.CityPushOrder(city, order, item, bAlt, bShift, not bCtrl)` (1091). With the posted
+unmodified click (Alt/Shift/Ctrl all false, read back from the actual key state) the third boolean
+is true, so CONTRACT's flags are 4: `production_push 1 4 BUILDING_LIBRARY`, equal to CL15's probe
+value. The client checks the submitted request's order/flags against this and records both
+(`production_answer`). NOT RUN until the click is reachable.
+
+## Q4. Escape refusal after a completed leave
+
+C5j's fourth live refusal was Escape on the leftover LeaderHeadRoot. With the leave completed
+the focused original handler is InGame's: Escape queues GameMenu (InGame.lua:85-86); GameMenu's own
+handler closes it (GameMenu.lua:450). The driver posts both and requires 0 commands and an unchanged
+sequence for each. Whether GameMenu's ShowHide reads are admitted in the mandatory choice is
+UNKNOWN until CL16.
