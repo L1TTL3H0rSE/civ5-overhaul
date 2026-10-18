@@ -1832,3 +1832,114 @@ the run would invalidate the ledger, so the file is left unchanged here.
 `host/memory_gate.py` applies decision 118; open/load phases also require raw
 free commit >= 4096 because the engine's own check (unchanged) counts only that.
 
+
+## CL15
+
+CL15 is the engine side of R129: the mandatory production choice that the
+T128 continuation returns at T129 (`pending_decision`, `mandatory_choice`,
+blocking_type 2), answered through the **original** Lua chains the client runs.
+Public signatures are unchanged; every change turns an existing refusal into an
+admission inside the returned mandatory-choice window only. The bounded
+[evidence](../../stand/evidence/cl15-r129-chains.json) indexes the probe, raw
+pairs, commands, the unchanged-client run, the bundle and the regression ledger.
+
+### Admissions in the returned mandatory choice
+
+The window is `cl9ChoiceWindow()` (suspended turn fiber, no diplomacy pending,
+caller fiber, no hook/progress) **and** no answer transaction active
+(`cl15ChoiceIdle`). Before CL15 these ABI calls refused there with "core calls
+cannot reenter an engine operation" — the stop C5i build 08 measured at the
+client's R129 refresh:
+
+- `civ5core_ui_read`, `civ5core_hud_ui`, `civ5core_ui_notifications`,
+  `civ5core_notification_can_dismiss`, `civ5core_lua_push_notification` (reads);
+- `civ5core_ui_set_input` (adapter input snapshot, not save state),
+  `civ5core_ui_rebroadcast_notifications` (schedules) and
+  `civ5core_ui_update_notifications` (native notification update + audit
+  boundary, as at idle).
+
+During pending diplomacy and inside any response they still refuse.
+
+`civ5core_lua_pending_response` now also accepts a returned mandatory choice:
+it runs the original handler as a CL9 choice transaction that must stage
+**exactly one** original answer call, submits it and returns 1 when the reply
+is `ok` (0 and nothing submitted for a refused handler, no answer or more than
+one answer). `civ5core_lua_choice_response` keeps its multi-call meaning.
+`civ5core_end_turn_interactive` still resumes the suspended operation after the
+answer (unchanged).
+
+CL9's choice-window UI list gains the CityView reads `UI.AltKeyDown`,
+`ShiftKeyDown`, `CtrlKeyDown` (handleBuildOrder's key state, inside the answer)
+and `UI.GetUnitPortraitIcon`, `GetHeadSelectedUnit` (the refresh; the client's
+presentation functions). The CL9 Plot reads gain `GetWorkingCity`
+(UpdateWorkingHexesNow; `CvLuaPlot::lGetWorkingCity` returns
+`getEffectiveOwningCity()`, a getter — the source comment says getWorkingCity).
+
+### The original chains, measured
+
+`host/cl15_probe/state15.py` answers T128 as CL14 (installed DiscussionDialog
+Back, TradeLogic Refuse), then `r129.py` drives the installed files through
+`harness.lua`: the core's real guarded natives (every call traced at R129),
+GameInfo/`DB.Query`/`GameDefines` over the private `modded.db` copy, include
+resolution from `client/spec/vfs-winners.json`, and inert presentation
+stand-ins (Controls, ContextPtr, instance managers, UIManager sizes). CityView
+loads at idle like the client's contexts and its `SequenceGameInitComplete`
+body runs then. Final probe `state15-19` on the final core (9f3ac812…):
+
+| Step | Original code | Commands | Raw bytes changed |
+|---|---|---|---|
+| R129 refresh ABI (10 calls) | client refresh/pump | 0 | 0 each |
+| Rome notification | NotificationPanel `GenericLeftClick` in `pending_response` | `notification_activate 324` | — (command) |
+| CHOOSEPRODUCTION popup (`ui.AddPopup`, type 16, Data1 1174) | CityView `SerialEventGameMessagePopup` → `UI.DoSelectCityAtPlot` | `city_select 65 33` | 0 (5 natives) |
+| Enter city screen | CityView `SerialEventEnterCityScreen` | 0 | 0 |
+| Refresh | CityView `UpdateCityViewNow` (+ `UpdateWorkingHexesNow`) | 0 | 0 (783 natives, 73 names, 0 refused) |
+| Library | CityView `handleBuildOrder` → `doCityPushOrder` → `Game.CityPushOrder` in `pending_response` | `production_push 1 4 BUILDING_LIBRARY` | — (command) |
+| Resume | `end_turn_interactive` | — | T129 `human_active` |
+| Fortify ×3 | UnitPanel predicate `Game.CanHandleAction(MISSION_FORTIFY)` | `fortify 1002/1003/1758` | — |
+| End Turn | ActionInfoPanel predicate `Game.CanDoControl(CONTROL_ENDTURN)` | `end_turn` | **T130** |
+
+`y=4` in the production command is the registry default (no modifier): the
+original passes `not CtrlKeyDown()` as the sixth argument. Limits: the census
+stops at CityView.lua:1917 inside the hex world-anchor presentation of the
+harness (inert `HexToWorld`), after the production list and buildings; the
+EnterCityScreen handler stops at `Network.SendUpdateCityCitizens`, which the
+probe root does not provide. That message is a gameplay command
+(`ResponseUpdateCityCitizens` → `DoVerifyWorkingPlots`, citizen reallocation),
+not a read; CL9 refuses Network operations in the choice window and CL15 keeps
+that. At idle T129 every native keeps its idle behaviour (CL8), so the UnitPanel
+and ActionInfoPanel reads need no admission; the client maps their
+`Game.HandleAction`/`Game.DoControl` to the commands (m3_actions.cpp), which the
+probe mirrors with the same predicates and legal commands.
+
+### Goodbye on the leftover Venice panel
+
+The original TradeLogic Refuse already leaves the leader screen: its
+`UI.RequestLeaveLeader` is the admitted follow-up leave of the response, and the
+engine emits `CL8.LeavingLeaderViewMode` with `leaderRootUp=false`. The
+"Anything else?" panel is therefore not part of the original sequence. The
+installed LeaderHeadRoot `OnClose` (Goodbye) at T129 refuses at
+`UI.RequestLeaveLeader` ("CL8 UI answer requires returned interactive
+diplomacy"): **0 commands, 0 changed bytes**. The client should not click it;
+it should hide the panel on the leave event it already receives.
+
+### Unchanged client
+
+Built from this worktree (`client.py layout|build|m3-direct`, C7d x2 fonts in
+private profiles, P2 physical) on build-05's core: both answers are accepted
+(`9 0`, `16 0`), the continuation returns T129, and the client's
+`refreshCoreUI`/`pumpCoreCallbacks` at R129 now complete (C5i's
+"cannot reenter" stop is gone). It stops at its own R129 checkpoint, which reads
+`state_step_3.bin`: the client environment does not enable binary state dumps.
+Notification, CityView, fortifies and H130 are therefore not reached through the
+client (client work: C5j).
+
+### Bundle and regressions
+
+`host/cl15_probe/finish.py` packages `E:/civ5-cl15-20261018/host-out/cl15`
+(for `E:/civ5-bundles/cl15`): civ5core64.dll
+9f3ac8125765246b8035d86599bc8fa493897d70882f8a472138a06194b28153 (build-05;
+build-03 rebuilt `db_x64`, which the core link needs). `civ5host64.exe`
+(09310030…), `CvGameCore_Expansion2` (5acc5e02…), `r1_lua`, `r1_sqlite` and
+`zlib1` are CL14's, reused by hash: host.cpp includes none of the changed core
+files, and the gamecore sources are unchanged. No VP patch is added.
+Regressions: **48 PASS / 0 FAIL / 112 NOT RUN** on the final bundle (one native slot, two batches): cl8-refusals PASS (CL12-profile allowance for `UI.HasMadeProposal`), trade-accept-hostile PASS, all 15 cl9-choice rows CL14 skipped PASS; CL13's 66 PASS rows: 31 PASS, 0 FAIL, 35 NOT RUN; CL13's 94 NOT RUN rows: 17 PASS, 0 FAIL, 77 NOT RUN (111 by budget, cl2 missing inputs). Batch 1 was stopped at 05:35 local by the agent shell's 2-hour background limit (its in-flight row cl7-case-city_liberate is NOT RUN there and PASS in batch 2).

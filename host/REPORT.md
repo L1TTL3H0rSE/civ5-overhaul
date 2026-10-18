@@ -1,3 +1,45 @@
+# CL15
+
+**PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** R129 through the
+original Lua. At the T129 mandatory production choice the client's refresh ABI
+calls (`ui_read`, `hud_ui`, notification cache/update/push, `ui_set_input`) were
+refused ("core calls cannot reenter an engine operation", C5i build 08); they
+are now admitted in the returned choice window outside a transaction (10 raw
+pairs, **0 changed bytes**). `civ5core_lua_pending_response` now answers a
+returned mandatory choice with exactly one staged original call. CityView's
+choice-window reads add the key state, `GetUnitPortraitIcon`,
+`GetHeadSelectedUnit` and `Plot.GetWorkingCity` (each found refused by the probe
+or the source, then admitted).
+
+Final-bundle native probe `state15-19` (core 9f3ac812…, exit 0, **PASS**): the
+installed NotificationPanel `GenericLeftClick` submits exactly
+`notification_activate 324`; the native activation queues `ui.AddPopup`
+(BUTTONPOPUP_CHOOSEPRODUCTION, Data1 1174); the installed CityView popup handler
+calls `UI.DoSelectCityAtPlot` (`city_select 65 33`, city screen up); CityView's
+full `UpdateCityViewNow` runs 783 native calls (73 names) with **0 refusals and
+0 changed bytes**; the installed `handleBuildOrder` submits exactly
+`production_push 1 4 BUILDING_LIBRARY` inside `pending_response`; the resume
+reaches T129 `human_active`; fortify 1002/1003/1758 (UnitPanel predicate
+`Game.CanHandleAction(MISSION_FORTIFY)` true) and End Turn
+(`Game.CanDoControl(CONTROL_ENDTURN)` true) reach **T130** (`mandatory_choice`,
+blocking_type 2). Goodbye (LeaderHeadRoot `OnClose`) after the committed Refuse:
+refused at `UI.RequestLeaveLeader`, **0 commands, 0 bytes** — the Refuse already
+left the leader view; the client should not click it.
+
+Unchanged client (built from this worktree, build-05 core): `9 0` and `16 0`
+accepted, the continuation returns T129 and the R129 refresh now completes; it
+stops at its own R129 checkpoint reading `state_step_3.bin` (binary state dumps
+are not enabled in the client environment). Client notification/CityView/
+fortify/H130: NOT reached (client work).
+
+Bundle `E:/civ5-cl15-20261018/host-out/cl15` (for `E:/civ5-bundles/cl15`):
+civ5core64.dll 9f3ac8125765246b8035d86599bc8fa493897d70882f8a472138a06194b28153;
+civ5host64.exe 09310030…, CvGameCore_Expansion2.dll 5acc5e02…, r1_lua 6811db72…,
+r1_sqlite 2e6fcab7…, zlib1 cb7ab378… reused from CL14 by hash. Regressions:
+**48 PASS / 0 FAIL / 112 NOT RUN** on the final bundle (one native slot, two batches): cl8-refusals PASS (CL12-profile allowance for `UI.HasMadeProposal`), trade-accept-hostile PASS, all 15 cl9-choice rows CL14 skipped PASS; CL13's 66 PASS rows: 31 PASS, 0 FAIL, 35 NOT RUN; CL13's 94 NOT RUN rows: 17 PASS, 0 FAIL, 77 NOT RUN (111 by budget, cl2 missing inputs). Batch 1 was stopped at 05:35 local by the agent shell's 2-hour background limit (its in-flight row cl7-case-city_liberate is NOT RUN there and PASS in batch 2).
+
+---
+
 # CL14
 
 **PARTIAL — ENGINE, 17 October 2026 (Claude Code, Opus 5.5).** The original TradeLogic

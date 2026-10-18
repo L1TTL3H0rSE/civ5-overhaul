@@ -1,3 +1,25 @@
+# CL15 R129 through the original chains: returned mandatory-choice admissions
+
+CL15's [contract](core/README.md#cl15) admits what the original R129 chains read
+in the returned T129 mandatory production choice. Outside any answer
+transaction in that window, `civ5core_ui_read`, `civ5core_hud_ui`,
+`civ5core_ui_notifications`, `civ5core_notification_can_dismiss`,
+`civ5core_lua_push_notification`, `civ5core_ui_set_input`,
+`civ5core_ui_rebroadcast_notifications` and `civ5core_ui_update_notifications`
+are admitted (each raw pair 0 bytes); pending diplomacy and responses keep the
+old refusals. `civ5core_lua_pending_response` in a returned mandatory choice runs
+the original handler as a CL9 choice transaction that must stage exactly one
+answer call (NotificationPanel `GenericLeftClick` -> `notification_activate`,
+CityView `handleBuildOrder` -> `production_push`); 1 = submitted and `ok`.
+`civ5core_lua_choice_response` keeps its multi-call meaning; resume with
+`civ5core_end_turn_interactive` as before. The CL9 choice-window UI list adds
+`AltKeyDown`, `ShiftKeyDown`, `CtrlKeyDown`, `GetUnitPortraitIcon` and
+`GetHeadSelectedUnit`; the CL9 Plot reads add `GetWorkingCity`.
+`Network.SendUpdateCityCitizens` (citizen reallocation) and the Goodbye's
+`UI.RequestLeaveLeader` after the committed Refuse stay refused (0 commands,
+0 bytes). The CL15 bundle reuses CL14's gamecore, Lua, SQLite, zlib and host exe
+byte-for-byte; no VP patch is added.
+
 # CL14 state-4 Refuse: eager scratch clear inside the response
 
 CL14's [contract](core/README.md#cl14) completes the original TradeLogic Refuse
