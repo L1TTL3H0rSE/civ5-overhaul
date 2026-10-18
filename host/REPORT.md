@@ -1,32 +1,39 @@
 # A6 r5
 
-**BLOCKED — ANALYST 14a, 19 October 2026.** Mandatory Computer Use inventory unavailable:
-`cua.listWindows is not a function`, with native APIs disabled in this session. Stopped
-before game launch as brief-r2 requires. The r5 permission to foreground the game is
-accepted; no permission question or foreground obstruction caused this run's stop.
+**Run 5b BLOCKED — ANALYST 14a, 19 October 2026.** Native Computer Use succeeded
+(node_repl / @oai/sky, two initial windows). The approved scale-1 wrapper launched
+the original and RenderDoc confirmed D3D11, 1914x1051 client, DPI 96. Game Crash /
+0xC0000005 appeared at 01:41:21 Moscow during T128 load completion, before Continue
+or any GPU capture. Crash cause is unresolved; no restart or workaround.
 
-- B1-B6, C1-C5 and Part A NOT RUN; 0 idle frames, 0/7 measured Z, 0/19,588 samples,
-  no camera/banner or strategic frame; repeat NOT RUN. No native rules resolved.
-- [World report](../client/spec/r5-a6-world-measurements.md), matching JSON and
-  [C5o/CL19+ handoff](../client/spec/r5-a6-handoff.md); append-only C6h/C6j addenda.
-  Decision 130 remains in force. C5p queue-drain UNKNOWN is untouched.
-- New isolated `a6` suite: blocked-report integrity only, zero measured vectors;
-  11 corrupted reports rejected. All 16 inherited suites (5,285 vectors) plus `a6`
-  and all 17 self-tests PASS. No native conformance claim.
-- Both read-only audits: 63 saves match Fable's baseline; no changed/new/deleted saves.
-  config.ini, UserSettings.ini, GraphicsSettingsDX11.ini, wrapper, launcher, scale ini
-  and smoothing helper retain identical hashes. No restore. qrenderdoc debug stays false.
-- No game/launcher/RenderDoc/replay/probe launched; ChatGPT remains running.
-  No external-input or memory waits. Validation gates: 34/34 pass, minimum free commit
-  9,734.64 MiB. E: owned data 723,601,481 bytes at audit, far below 40 GB; disk gates pass.
-  Prior r4 status preserved on E: (SHA256 663c60d260e9c818f8fc1f179982880c9b5ab41f9fc751f2a18143170e9e32c4).
-- First action 22:15:59 UTC on 18 October (01:15:59 Moscow on 19 October); 4.5-hour
-  budget not exhausted. Ordering deviation: discovery, clock and skill reads preceded
-  the failed native inventory attempt. All run logs stay on E:; no private pixels,
-  shaders, textures, addresses or binary-analysis artifacts enter git.
+- B1 load attempted, capture blocked; B2-B6, C1-C5 and Part A NOT RUN. Zero idle
+  frames, 0/7 measured Z, 0/19,588 samples, no camera/banner/SV; repeat NOT RUN.
+- [Report](../client/spec/r5-a6-world-measurements.md), matching JSON and
+  [C5o/CL19+ handoff](../client/spec/r5-a6-handoff.md) replaced in place, as did
+  the C6h/C6j run-5 addenda. Decision 130 and C5p queue-drain UNKNOWN stay intact.
+- All 16 inherited suites / 5,285 vectors plus `a6`, and all 17 self-tests PASS.
+  `a6` checks crash evidence and rejects 15 corrupt reports: zero measured vectors,
+  no native conformance or context completion. Measured-vector replacement could
+  not be performed because there is no capture.
+- All 63 saves match the baseline; protected ini/launcher/wrapper hashes unchanged
+  at the crash-state audit. No restore. This is not a post-exit audit. The game
+  created its own crash log/minidump; dump contents were not read.
+- The game remains in its crash dialog; launcher/renderdoccmd remain with it.
+  No dismissal, kill or normal exit. Exit code unavailable. The standalone
+  qrenderdoc controller shut down cooperatively. Debug remains false; no observed
+  helper listener, firewall prompt, external-input pause, replay or device probe.
+- One title-bar parking click followed crash appearance before screenshot
+  recognition: the metadata guard checked PID/tick but missed the new modal.
+  No world or dialog control clicked; input stopped on recognition. Report retains
+  this deviation and the requirement to check newly appeared modals.
+- Launch free commit 12,884.375 MiB; all 34 validation gates passed (minimum
+  6,628.734375 MiB). No memory/disk waits. Run data stays on E:, below 40 GB;
+  no pixels, textures, shaders or addresses enter git. Prior r4 status preserved.
+- First action 22:36:41 UTC on 18 October / 01:36:41 Moscow on 19 October;
+  deadline 03:06:41 UTC. Hard crash stop, not budget exhaustion.
 
-Local commits only on codex/A6-r2; no push/merge. Resume requires functioning native
-Windows Computer Use. No ini, Steam, security or permission change is requested.
+Local commits on codex/A6-r2 only; no push/merge. This supersedes the run-5
+Computer Use blocker; a later run needs a scoped disposition of the game crash.
 
 ---
 
