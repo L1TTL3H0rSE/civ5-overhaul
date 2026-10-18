@@ -118,13 +118,12 @@ non-collinear samples fix the affine transform's native bits for this machine's 
 
 ## A6 r5 measurement addendum
 
-19 October 2026, ANALYST 14a: [r5 report and provenance](r5-a6-world-measurements.md),
-[C5o handoff](r5-a6-handoff.md). BLOCKED before B1: native Computer Use APIs were
-disabled and the required window inventory call was unavailable. No loaded raster
-or vertex positions, seven-plot Z values (0/7), camera or repeatability were measured.
-All C6-WORLDZ-01…15 rules retain their existing classification and text. In
-particular, 15423 identifies an uncovered sample only after its resource/mapping
-is established; it is not a value for a named plot. Decision 130 stays in force.
-The Lua sweep above is unavailable in this profile (`EnableTuner=0`, no ini change).
-The approved equivalent is RenderDoc extraction from the original's idle world,
-followed by the same-save second-load comparison; neither load ran in r5.
+19 October 2026, **run 5b**, ANALYST 14a: [report](r5-a6-world-measurements.md),
+[C5o handoff](r5-a6-handoff.md). Computer Use and the approved D3D11 attachment
+succeeded. The original raised Game Crash / 0xC0000005 during T128 load completion,
+before Continue Your Journey or any GPU capture. No retry, workaround or kill.
+No raster, seven-plot Z (0/7), loaded basis, camera, projection or repeatability
+was measured. All earlier rule text and classifications stay unchanged; decision
+130 / UNRESOLVED-Z remains in force. Neither 12, 15423 nor a decoded piece value
+can substitute for a named plot. Lua sweep remains unavailable (EnableTuner=0,
+ini unchanged). This replaces the run-5 tool-gate paragraph, not the rules above.

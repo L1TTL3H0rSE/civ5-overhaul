@@ -1,11 +1,13 @@
 # A6 r5 → C5o / CL19+ handoff
 
-**BLOCKED before game launch.** [Report](r5-a6-world-measurements.md) and
-[JSON](r5-a6-world-measurements.json) contain zero new native measurements.
-The required native Computer Use inventory API is unavailable in this session;
-foreground permission is already granted. Resume capture work only in a session
-with functioning native Windows Computer Use, using the authorized r5 route and
-gates. No further owner approval or configuration change is implied.
+**Run 5b BLOCKED during T128 load, before first GPU capture.**
+[Report](r5-a6-world-measurements.md) and [JSON](r5-a6-world-measurements.json)
+contain zero new native world measurements. Computer Use is working and the
+approved scale-1 route attached D3D11. At 01:41:21 Moscow the original raised
+Game Crash / 0xC0000005; no Continue, Back or Refuse was clicked. The game remains
+in that dialog. No restart or workaround is authorized after this run's crash
+stop; a subsequent run needs a separately scoped disposition of the crash.
+Foreground permission and tool availability are no longer the blockers.
 
 For C5o, keep decision 130 exactly: a complete loaded basis supplies C6h analytical
 XY and w=1; missing composed height remains null internally and NaN in Lua,
@@ -35,5 +37,5 @@ off. Engine analysts may use qualified future captures by hash; implementers
 receive `client/spec` contracts and values only, never private capture resources.
 
 C5p queue-drain timing stays UNKNOWN. B1 visual transitions cannot establish it.
-Capture priorities on resumption: B1–B5 → C1/C2/C3 → B6 repeat if budget permits →
+If a later run is authorized, capture priorities: B1–B5 → C1/C2/C3 → B6 repeat if budget permits →
 C4/C5; Part A only with at least 60 minutes remaining under the brief's ordering.

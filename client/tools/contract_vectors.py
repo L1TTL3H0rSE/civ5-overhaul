@@ -631,13 +631,20 @@ def validate_c4v(spec, self_test_only=False):
 
 
 def a6_check(doc, source_plots):
-    """r5 stopped before capture: validate the report, never qualify unknown Z."""
+    """Run 5b crashed before capture: validate evidence, never qualify unknown Z."""
     require(doc.get("schema") == "A6-r5-world-measurements-1" and
-            doc.get("status") == "BLOCKED" and doc.get("game_launched") is False,
-            "A6 r5 blocked preflight header")
+            doc.get("status") == "BLOCKED" and doc.get("run") == "5b" and
+            doc.get("game_launched") is True, "A6 run 5b crash header")
+    require(doc["computer_use"]["gate"] == "PASS" and
+            doc["blocker"]["kind"] == "GAME_CRASH" and
+            doc["blocker"]["exception"] == "0xC0000005 (Access Violation)" and
+            doc["blocker"]["exit_code"] is None and
+            doc["game_exit"] == "RUNNING_CRASH_DIALOG", "A6 observed crash disposition")
     finite_tree(doc)
     phases = [f"B{i}" for i in range(1, 7)] + [f"C{i}" for i in range(1, 6)] + ["A"]
-    require(doc["phases"] == dict.fromkeys(phases, "NOT RUN"), "A6 phase claim without capture")
+    expected_phases = dict.fromkeys(phases, "NOT RUN")
+    expected_phases["B1"] = "BLOCKED: load crash before capture"
+    require(doc["phases"] == expected_phases, "A6 phase claim without capture")
     for key in ("captures", "height_resources", "measured_vectors", "resolved_rules"):
         require(doc[key] == [], "A6 unsupported " + key)
     for key in ("camera", "rome_banner", "strategic_view"):
@@ -679,6 +686,10 @@ def validate_a6(spec, self_test_only=False):
             lambda d: d["raster"].update(plot_count=19588),
             lambda d: d["repeatability"].update(result="EQUAL"),
             lambda d: d.update(camera={"near": 50}),
+            lambda d: d.update(game_launched=False),
+            lambda d: d["computer_use"].update(gate="BLOCKED"),
+            lambda d: d["blocker"].update(exit_code=0),
+            lambda d: d.update(game_exit="NORMAL"),
         )
         for mutate in mutations:
             bad = copy.deepcopy(doc)
@@ -690,7 +701,7 @@ def validate_a6(spec, self_test_only=False):
             raise AssertionError("A6 unsupported measurement accepted")
         print(f"PASS: A6 {len(mutations)} corrupted reports rejected; no measured vectors.")
         return
-    print("PASS: A6 r5 blocked-report integrity; 7 null heights, 0 measured vectors; native NOT RUN.")
+    print("PASS: A6 run 5b crash-report integrity; 7 null heights, 0 measured vectors; native world NOT MEASURED.")
 
 
 def main():

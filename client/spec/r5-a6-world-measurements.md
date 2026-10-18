@@ -1,29 +1,62 @@
-# A6 r5 world measurements — BLOCKED
+# A6 r5 world measurements — run 5b BLOCKED
 
-ANALYST 14a, 19 October 2026. **No game launch, no r5 capture, no measured Z (0/7),
-no raster table, camera or strategic frame.** Machine-readable record:
-[r5-a6-world-measurements.json](r5-a6-world-measurements.json). C5o handoff:
-[r5-a6-handoff.md](r5-a6-handoff.md).
+ANALYST 14a, 19 October 2026. **Computer Use and D3D11 attachment succeeded; the
+original game crashed during T128 load completion, before the first GPU capture.**
+Seven measured heights: **0/7**. Raster, camera, banner and strategic view remain
+unmeasured. This replaces the run-5 preflight failure in place; file names retain
+`r5-`. [JSON](r5-a6-world-measurements.json), [C5o handoff](r5-a6-handoff.md).
 
-The mandatory Computer Use gate failed before B1: this session's `cua_repl` has
-native APIs disabled, `cua.getState()` returned no native apps, and
-`cua.listWindows()` returned **`cua.listWindows is not a function`**. There is no
-separate `list_windows`/`node_repl` tool in the available inventory. The bundled
-computer-use skill was read; its standalone Sky session entry point is unavailable.
-No alternate UI automation or helper protocol was attempted. Brief-r2 explicitly
-requires immediate BLOCKED on this gate failure. The r5 foreground permission is
-understood and did not cause this stop; no further permission is needed.
+## Run and stop evidence
 
-First action: 2026-10-18 22:15:59 UTC / 19 October 01:15:59 Moscow. The 4.5-hour
-deadline was 02:45:59 UTC / 05:45:59 Moscow. Stop was due to the gate, not budget.
-Deviation: discovery, clock and required skill reads preceded the failed native
-window-inventory call; no game action preceded it. No external-input pauses,
-firewall prompts, gate waits, launches, replays, probes or listening sockets.
+First action: tool inventory inspection at 22:36:41 UTC on 18 October / 01:36:41
+Moscow on 19 October. `mcp__node_repl__js` was present; the skill's `@oai/sky`
+import and `sky.list_windows()` succeeded (two windows). No cua fallback needed.
+The deadline was 03:06:41 UTC / 06:06:41 Moscow. The crash stop, not budget, ended
+capture work. No external-input pause, firewall prompt or memory/disk wait.
+
+The approved scale-1 wrapper started `CivilizationV_DX11.exe` at
+22:38:04.997570 UTC under RenderDoc with child hooking and reference-all-resources
+ON, validation and callstacks OFF. Target control and overlay confirmed D3D11.
+Desktop 1920x1080; client 1914x1051, origin (3,26), DPI 96. The game was activated
+without moving, resizing, minimizing or closing other windows. The launch gate
+passed at 12,884.375 MiB free commit. The standalone qrenderdoc controller had
+Python_DebugEnabled=false and no observed listening socket; no probe ran.
+
+Route: Mods -> Next -> Single Player -> Load Game -> verified
+`m2ref-T128-613bc25e`. Load was clicked between 22:40:39 and 22:40:44.143163 UTC.
+The loading screen then exposed a faint world behind it and the
+**Continue Your Journey** button, with a **Game Crash** modal in front. Continue
+was never clicked; France, Back, Venice and Refuse were not reached. No capture
+was triggered and no run-5b RDC exists. This is not an idle HUD frame.
+
+The crash dialog reports **0xC0000005 (Access Violation)** at local
+**01:41:21**, approximately 196 seconds after game start. The first read-only
+window sample containing the modal is 22:41:26.479576 UTC; the first screenshot
+showing it is 22:41:27.941033 UTC. Its saved PNG SHA256 is
+`884b96b1f5f26a16ea505133bdec7faf38da4c5a4d25c8176bf67263cecbd080` (private E:).
+The game's own minidump was created; its contents were not read. Exception code
+is not process exit code: the game remains in its crash dialog, so exit code and
+exit timing are unavailable. Normal exit **NO**. No crash dismissal, kill,
+restart, option change or alternative launch was attempted. The standalone
+target controller shut down cooperatively at 22:42:02.100847 UTC; launcher and
+renderdoccmd remain associated with the resident game.
+
+The dialog reports 51,336 KiB total free virtual address space and a largest
+free block of 1,228 KiB. These are diagnostic observations, **not a proven crash
+cause**. System free commit at 22:42:02 was 7,143.76 MiB. No claim that system
+commit exhaustion or RenderDoc caused the access violation follows.
+
+Procedural note: the last pre-input metadata sample already listed Game Crash,
+but the automated guard checked process identity and last-input tick only. One
+click on the game's title bar parked the pointer outside the client before the
+returned screenshot was inspected. No world or crash-dialog control was clicked.
+All further input stopped when the crash was recognized. Future guards must
+reject a newly appeared modal before acting on a prior screenshot.
 
 ## C1 — seven plot centres
 
-All raw16 and binary32 Z values are **null / NOT MEASURED**. These indices and XY
-are inherited analytical targets from C6j, not observations from a GPU resource.
+All raw16 and binary32 Z values are **null / NOT MEASURED**. These are inherited
+C6j analytical targets; no GPU resource was identified.
 
 | Plot | Grid | Model raster index | raw16 | Z |
 |---|---|---|---|---|
@@ -35,47 +68,45 @@ are inherited analytical targets from C6j, not observations from a GPU resource.
 | southwest coast | 65,32 | 4287,2176 | null | null |
 | southeast coast | 66,32 | 4351,2176 | null | null |
 
-The derivation chain stops before resource identification: no capture → no
-resource/texel/vertex → no composed raw16 → no measured Z. C6h's analytical XY
-tolerance remains 0.003; it is not an uncertainty bound on an observed height.
-Neither terrain/seabed nor visual water Z was observed. The hover plane Z=12 and
-uncovered-sample raw16=15423 cannot populate any named plot.
+No capture -> no resource/texel/vertex -> no composed raw16 -> no measured Z.
+The analytical XY tolerance remains 0.003; no measured-height uncertainty can
+be assigned. Terrain/seabed, visual water and the hover plane remain distinct.
+Neither 12 nor 15423 nor a piece height may fill a named plot.
 
 ## C2 — raster
 
-NOT RUN. Dimensions, format and decoded raw16 hash are null; 0/19,588 samples.
-There is no full table or systematic sample to deliver. No resource, shader,
-vertex, constant-buffer, SRV, sampler or RTV states were observed.
+NOT RUN; 0/19,588 samples, no full table or systematic sample. Dimensions,
+format and decoded hash remain null. No shader, input layout, buffer, constants,
+SRV, sampler or RTV state was extracted. No replay process was started.
 
 ## C3 — camera and Rome banner
 
-NOT RUN. View, projection, viewport, near/far/FOV, banner UI coordinates and world
-anchor are unknown. No comparison with C1 is possible. The source models and
-constructor defaults are not a loaded native camera measurement.
+NOT RUN. View, projection, near/far/FOV and banner anchor remain unknown.
+The observed client rectangle is not a captured renderer viewport or camera.
+No C1 comparison or loaded basis precision measurement is available.
 
 ## C4 — repeatability
 
-**NOT RUN.** Neither load took place; B6 was skipped because the initial gate
-failed, not because fewer than 60 minutes remained. No resource hashes to compare.
+**NOT RUN.** The first load crashed before B1 capture; B6 was prohibited by the
+crash stop, not skipped for lack of 60 minutes. No resource hashes to compare.
 
 ## C5 — strategic view and twelve C6i proposals
 
-NOT RUN. No strategic frame, decoded texture hashes, geometry, layer ordering or
-camera. No `3d/r5-a6-c6i-measurements.md` is emitted because C5 was not reached.
-Part A is also NOT RUN under the mandatory stop. The r3 BC1 probe is unchanged
-and was not rerun; it does not qualify terrain or the native main-menu pipeline.
+NOT RUN. No strategic-view toggle or frame. No r5 C6i file because C5 was not
+reached. Part A NOT RUN. The r3 BC1 probe is unchanged and was not rerun.
 
-## Provenance and acceptance
+## Integrity and acceptance
 
-Save, exe and compiled-library file hashes were checked during r5 and match C6j;
-the full hashes are in the JSON. This proves file identity, not a loaded state.
-No rules are resolved, no new MEASURED vectors exist, and no context is completed.
-The isolated `a6` suite checks this blocked report and rejects invented heights,
-captures and resolution claims. Its PASS is report integrity only. All 16
-inherited suite inventories remain intact; validation results are in the status.
+Before launch and at the 22:42:36 UTC crash-state snapshot, all 63 saves match
+Fable's manifest and every protected ini/launcher/wrapper hash is identical.
+This is not an after-exit audit. The game created its own crash log/minidump;
+nothing was restored or changed by the analyst. Save/exe/library identities in
+the JSON were verified in this run. Tuner remains disabled; no Lua sweep.
 
-C6h/C6j receive append-only addenda. C5p's load/turn producer findings remain
-unchanged; the queue drain point stays UNKNOWN and is outside this capture task.
-The only launch route for a later enabled session remains the approved Full-HD
-scale-1 wrapper, with child hooking and resource references enabled. `EnableTuner`
-and all configuration files remain unchanged; a Lua sweep is unavailable here.
+No rules resolved, no context completed, zero measured vectors. The `a6` suite
+continues to check report integrity because no measurements exist; it now
+requires successful Computer Use plus the actual load crash and rejects invented
+measurements. It cannot honestly be replaced by measured vectors in this run.
+All inherited suites remain intact; current validation results are in the status.
+C6h/C6j run-5 addenda are replaced in place, leaving earlier rule text unchanged.
+C5p's queue drain remains UNKNOWN and outside this task.
