@@ -1,39 +1,40 @@
 # A6 r5
 
-**Run 5b BLOCKED — ANALYST 14a, 19 October 2026.** Native Computer Use succeeded
-(node_repl / @oai/sky, two initial windows). The approved scale-1 wrapper launched
-the original and RenderDoc confirmed D3D11, 1914x1051 client, DPI 96. Game Crash /
-0xC0000005 appeared at 01:41:21 Moscow during T128 load completion, before Continue
-or any GPU capture. Crash cause is unresolved; no restart or workaround.
+**Run 5c PARTIAL — ANALYST 14a, 19 October 2026.** Native Computer Use and D3D11
+attachment worked. RenderDoc ref-all OFF did not prevent load crashes: wrapper
+route exited `0xE06D7363`, direct x86 fallback `0xC0000005`. Two crash dialogs
+were closed with their own OK buttons; all related processes ended. The prior
+run-5b game was already absent and its exit code remains unknown.
 
-- B1 load attempted, capture blocked; B2-B6, C1-C5 and Part A NOT RUN. Zero idle
-  frames, 0/7 measured Z, 0/19,588 samples, no camera/banner/SV; repeat NOT RUN.
+- The authorized unhooked fallback completed France Back / Venice REFUSE and
+  reached T129 / 775 BC with Rome visible. Two full-memory D1 dumps and one
+  PrintWindow PNG were obtained; raw data and module bases stay private on E:.
+  No dump analysis beyond module listing. F10 strategic/3D round trip followed,
+  then Yes to the explicit exit-without-saving dialog; game exit code 0.
+- Zero GPU captures, 0/7 measured heights, 0 raster samples, no camera/banner/SV
+  capture or repeat. B6, C1–C5 and Part A NOT RUN after the final allowed crash.
+  No further restart, workaround, replay or device probe. Prior r3 BC1 reused.
 - [Report](../client/spec/r5-a6-world-measurements.md), matching JSON and
-  [C5o/CL19+ handoff](../client/spec/r5-a6-handoff.md) replaced in place, as did
-  the C6h/C6j run-5 addenda. Decision 130 and C5p queue-drain UNKNOWN stay intact.
-- All 16 inherited suites / 5,285 vectors plus `a6`, and all 17 self-tests PASS.
-  `a6` checks crash evidence and rejects 15 corrupt reports: zero measured vectors,
-  no native conformance or context completion. Measured-vector replacement could
-  not be performed because there is no capture.
-- All 63 saves match the baseline; protected ini/launcher/wrapper hashes unchanged
-  at the crash-state audit. No restore. This is not a post-exit audit. The game
-  created its own crash log/minidump; dump contents were not read.
-- The game remains in its crash dialog; launcher/renderdoccmd remain with it.
-  No dismissal, kill or normal exit. Exit code unavailable. The standalone
-  qrenderdoc controller shut down cooperatively. Debug remains false; no observed
-  helper listener, firewall prompt, external-input pause, replay or device probe.
-- One title-bar parking click followed crash appearance before screenshot
-  recognition: the metadata guard checked PID/tick but missed the new modal.
-  No world or dialog control clicked; input stopped on recognition. Report retains
-  this deviation and the requirement to check newly appeared modals.
-- Launch free commit 12,884.375 MiB; all 34 validation gates passed (minimum
-  6,628.734375 MiB). No memory/disk waits. Run data stays on E:, below 40 GB;
-  no pixels, textures, shaders or addresses enter git. Prior r4 status preserved.
-- First action 22:36:41 UTC on 18 October / 01:36:41 Moscow on 19 October;
-  deadline 03:06:41 UTC. Hard crash stop, not budget exhaustion.
+  [C5o/C6k/CL19+ handoff](../client/spec/r5-a6-handoff.md) replaced in place;
+  C6h/C6j addenda and this section replace their run-5/5b text. Earlier rules
+  remain unchanged. Decision 130 and C5p queue-drain UNKNOWN remain in force.
+- All 17 suites and self-tests PASS; 5,285 inherited vectors. `a6` rejects 23
+  corrupt reports, validates two D1 artifact identities and preserves null Z.
+  Zero measured vectors, no native world conformance or context completion;
+  requested measured-vector replacement has no qualifying source yet.
+- Post-exit audit: 63 saves; two game-written automatic saves changed, no new
+  or deleted saves. Reference save and protected INI/launcher/wrapper hashes
+  unchanged. Nothing restored. Crash Logs inspected only by names/sizes/times.
+- Six 60-second memory-gate waits preceded D1-1; all launch/dump/disk gates
+  subsequently passed. No external-input pause, firewall prompt or helper
+  listener. qrenderdoc debug remains false; helpers outside the game hook.
+  ChatGPT/concurrent client/probe processes and other windows left untouched.
+- Start 22:49:30 UTC on 18 October / 01:49:30 Moscow on 19 October; deadline
+  03:19:30 UTC. Authorized fallback exhausted, not budget exhaustion. All run
+  data stays on E:, below 40 GB. No pixels, textures, shaders, dump contents or
+  addresses enter git. Prior r4 status remains preserved.
 
-Local commits on codex/A6-r2 only; no push/merge. This supersedes the run-5
-Computer Use blocker; a later run needs a scoped disposition of the game crash.
+Local commits on codex/A6-r2 only; no push/merge.
 
 ---
 
