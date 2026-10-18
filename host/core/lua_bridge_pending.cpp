@@ -58,6 +58,9 @@ const Cl8ReadList cl16WindowReads[] = {
     // CvLuaPlayer::lGetUnitByID pushes CvPlayer::getUnit(id), a getter. IsObserver: EUI TopPanel OnAIPlayerChanged
     // (TopPanel.lua:3183), the AIProcessingStartedForPlayer listener (C5P-TURN-05) in the same frame; CvPlayer::isObserver.
     {"Player"," GetUnitByID IsObserver "},
+    // CL19: the ribbon's updateSmallUnitIcons (UnitPanel.lua:415-481) on each ribbon unit; CvUnit/CvPlot const getters.
+    {"Unit"," GetMaxHitPoints MovesLeft MaxMoves IsCombatUnit IsOutOfAttacks GetDamage GetBuildType GetPlot IsEmbarked IsAutomated IsWork IsTrade GetActivityType IsEverFortifyable "},
+    {"Plot"," GetBuildProgress GetBuildTime GetBuildTurnsLeft "},
     {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
 };
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
