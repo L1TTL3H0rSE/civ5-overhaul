@@ -96,3 +96,11 @@ c4p/c7d receipts set aside in `E:\civ5-c5k-20261018\cl15-core-aside`). On it:
 - TopPanel still shows Turn 128 and End Turn PLEASE WAIT at R129 (C5j Q5) — NOT re-measured.
 - The popup table sets only Type, Data1..3, Option1/2, Text; Choice1..3, Data4/5, Priority defaults
   are UNKNOWN (m3-turn-event-flow Q09) and left nil.
+
+## Q8. M2 ledger on CL16 (build-02, exe 97e67331): 119/125, lost InfoCorner
+
+Delivering the load's `GameplaySetActivePlayer` runs InfoCorner's original listener, which fails at
+`game/Assets/UI/InGame/InfoCorner.lua:61: attempt to index field 'PDButton' (a nil value)`, so manifest 23
+(InGame/WorldView/InfoCorner) is no longer complete (gained 1, lost 23). Whether `PDButton` is absent from
+the loaded InfoCorner.xml or missing in the client's control construction is NOT VERIFIED; the brief's
+M2 ≥ 120 gate is therefore NOT met on the final exe (it is met on build-01/cl15, 120/125).
