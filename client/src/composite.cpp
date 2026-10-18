@@ -103,6 +103,16 @@ void UI::composite(Node *n) {
         require(button && !button->children.empty() && grid && scroll && stack, "UNKNOWN malformed PullDown sections");
         n->displayButton = embedded(n, button->children[0], button->children[0].tag);
         n->displayButton->size = n->size; n->displayButton->selectionOwner = n;
+        // C5l: IDs under ButtonData are the owner's controls (InfoCorner.lua:61 Controls.PDButton/PDImage/PDAlpha).
+        if (!instanceConstruction && n->owner) {
+            std::vector<Node *> todo(1, n->displayButton);
+            while (!todo.empty()) {
+                Node *c = todo.back(); todo.pop_back();
+                if (!c->id.empty()) n->owner->controls[c->id] = c;
+                todo.insert(todo.end(), c->children.begin(), c->children.end());
+                todo.insert(todo.end(), c->chrome.begin(), c->chrome.end());
+            }
+        }
         n->popup = embedded(n, *grid, "Grid"); n->popup->hidden = true;
         n->popupPadding = pair(grid->get("Padding", "0,0"), screen);
         Xml scrollXml = *scroll; scrollXml.tag = "ScrollPanel";
