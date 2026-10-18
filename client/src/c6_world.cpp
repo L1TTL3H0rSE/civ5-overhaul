@@ -80,6 +80,9 @@ J c6Height(int x,int y,const J &raster,int mode,int stride,const J &sample,doubl
     J out=J::object();out["sample_index"]=numbers(x,y);out["in_raster"]=inside;out["z"]=z;out["w"]=1;return out;
 }
 J c6WorldTuple(const J &basis,const J &cube,const J &terrain) {
+    // Decision 130: a loaded basis without the composed raster answers its computed XY and an explicitly
+    // unresolved Z (null here, NaN in Lua); no height is substituted (c6h-unresolved.md stays in force).
+    if(terrain["raster"].a.size()!=2 && basis.has("basis")) { J xy=c6WorldXY(basis,cube),out=numbers(xy[0].num(),xy[1].num());out.add(J());out.add(1);return out; }
     require(terrain["raster"].a.size()==2,"MEASURE-C6H-HEIGHT: loaded composed raster unavailable");J xy=c6WorldXY(basis,cube);int index[2];
     for(int i=0;i<2;++i) index[i]=integer(f32(f32(basis["origin"][i].num()+xy[i].num())/basis["scales"][i].num()));
     // The terrain service supplies its composed sample by raster coordinate, not plot type.

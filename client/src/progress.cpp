@@ -30,6 +30,13 @@ J progressExtents(const std::string &type, const std::string &direction, Vec siz
 }
 void UI::setPercent(Node *n, double value, bool next) {
     require(n->type == "Bar" || n->type == "TextureBar" || n->type == "Meter", "SetPercent receiver type");
+    // C5m: a finite value whose float32 narrowing overflows is UNKNOWN (C4-PROGRESS-10, C4-STEXTUREBAR-17).
+    // The control keeps no invented percent and draws nothing until a qualified value arrives.
+    if (_finite(value) && !_finite((float)value)) {
+        n->percentUnknown = true; n->renderObservation["progress_unknown"] = value;
+        issue("Control.SetPercent", "UNKNOWN overflowing progress input (C4-PROGRESS-10); control not drawn", n); return;
+    }
+    if (!next) n->percentUnknown = false;
     if (next) { n->nextPercent = progressPercent(value); n->nextPercentAssigned = true; }
     else { n->percent = progressPercent(value); n->percentAssigned = true; }
     if (n->type == "TextureBar") {

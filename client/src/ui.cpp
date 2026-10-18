@@ -257,7 +257,7 @@ Node::Node(const std::string &tag)
       anchorX('L'), anchorY('T'), alpha(1), padding(0), wrap(-1), truncate(-1), leading(0), void1(0),
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
-    percent = nextPercent = 0; percentAssigned = nextPercentAssigned = false;
+    percent = nextPercent = 0; percentAssigned = nextPercentAssigned = percentUnknown = false;
     progressDirection = "Right"; progressReady = false;
     progressShadowColor = Color(1, 1, 1, .5); progressHistory = J::array();
     ownedByParent = true; modal = focused = trackingRight = trackingMiddle = false;
@@ -1135,7 +1135,8 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
     }
     if (!n->alive || n->hidden || (n->hoverOnly && (!n->parent || !n->parent->hover)))
         return;
-    if (n->type == "WorldAnchor" && n->worldAnchor["culled"].boolean()) return;
+    if (n->type == "WorldAnchor" && (n->worldAnchor["culled"].boolean() || n->worldAnchor["unresolved_z"].boolean())) return;
+    if (n->percentUnknown) return;
     opacity = n->type == "TextureBar" || n->type == "Bar" || (n->parent && n->parent->type == "Bar")
         ? (double)((float)opacity * (float)n->alpha) : opacity * n->alpha;
     if (recordObservation) {

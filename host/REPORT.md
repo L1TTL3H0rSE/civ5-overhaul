@@ -1,3 +1,41 @@
+# C5m
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL16 then CL17 (from 17:22), 18 October 2026.**
+Final build-02: exe 772b8bc6…, commit 28fbb09, core cl17 a2cc6a3b. Build-01 (14cb3b2e…, cl16) is recorded too.
+
+- **Reproduction (cl16).** dev00 stops as C5l did: CameraView.lua:129, CityBannerManager.lua:998 and
+  CityView.lua:1823 refuse with MEASURE-C6H-HEIGHT, and there is no Library button.
+- **Decision 130.** `HexToWorld`/`GridToWorld` return the computed c6h XY and an explicitly unresolved Z
+  (null; NaN in Lua; `w` = 1). Nothing is substituted. Sinks that receive it keep XY, are not projected and draw
+  nothing: 66 sentinel anchors, 0 nodes drawn under them. The sentinel reaches no engine native, and no consumer
+  branches on Z. New ledger class **UNRESOLVED-Z** (per context, file:line). M2 stays **120/125** on both builds:
+  CityBannerManager (7) is UNRESOLVED-Z with 97 counts; CameraView (addin 139) is issued 3 and stops later.
+- **CityView on cl16.** It passes `UpdateWorkingHexesNow`. A nil highlight color (1843) and an overflowing Meter
+  percent (1371) are kept UNKNOWN: null payload, nothing drawn. The list builder then hits the engine's refusal
+  of `Game.IsUnitRecommended` (1298).
+- **CL17 (verified 17/17; cl16 set aside).** The client delivers `ui.updateCityScreen` as
+  `SerialEventCityScreenDirty()` and the Lua-fired `SerialEventExitCityScreen` synchronously, and reads
+  `ui.RemoveNotification` by its engine names (`iID`, `ePlayer`).
+  - The list builds: units 10, buildings 6, wonders 1.
+  - The original Library button (voids 1, 47; CityView.lua:1178) submits exactly
+    `1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY` → `ok`. Flags equal the plain click's.
+  - The continuation resumes `ok` to T129 idle (775 BC). **1/5 actions.**
+- **Stop.** The fortifies need a selected unit, and there is no live original selection control. No unit is
+  head-selected, so UnitPanel is hidden, and ActionInfoPanel still says PLEASE WAIT. The engine's
+  `PublishActivePlayerTurnStart`, `SetEndTurnBlockingChanged`, `UpdateEndTurn` and `setDirty` callbacks have
+  only Q-gated Lua mappings (Q05/Q06/Q08). Fortify ×3, End Turn and H130: NOT RUN.
+- **For CL17.** `UI.GetLastSelectedUnit` is non-nil in the client session, so `Unit.MovesLeft`
+  (CityView.lua:2765) is refused inside the Library response. The answer is unaffected.
+- **TopPanel.** NOT RUN: CL17 names no `ui.setDirty` mapping. At T129 idle it shows Turn 128.
+- **Gates (build-02).** M1 707/707, self-test, P2 8f206612 ×3, SV 915/22/131, 7 suites + self-tests. C7d
+  accept (3 generations) and fresh PASS, owner listing unchanged, manual/quick/fresh equal (CurrentTime only).
+  Live refusals 4/4.
+- **Repeat (repeat-02).** Equal at R129, Library and T129-idle: observation, legal, UI, HUD, state at R129,
+  commands and refusals. Core requests are equal without pid; calls differ only in Localization. Frames differ
+  only in the clock area. H130 NOT RUN.
+
+[Evidence](../stand/evidence/c5m-m3.json) · [open questions](../client/spec/c5m-open-questions.md)
+
 # C5l
 
 **PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL16, 18 October 2026.** Continues C5k on bundle cl16

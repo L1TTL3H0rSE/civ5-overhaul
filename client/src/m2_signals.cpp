@@ -70,7 +70,12 @@ static J convertedPayload(LuaHost &host, lua_State *L, const std::string &event,
     } else if (name == "SerialEventCameraSetCenterAndZoom") args.add(vector(L, first, 3));
     else if (name == "SerialEventHexHighlight") {
         J hex = vector(L, first, 2); hex["x"] = (int)hex["x"].num(); hex["y"] = (int)hex["y"].num(); hex["z"] = -hex["x"].num() - hex["y"].num();
-        args.add(hex); args.add(lua_toboolean(L, first + 1) != 0); args.add(vector(L, first + 2, 4)); request["style"] = nativeString(L, first + 3, 127);
+        args.add(hex); args.add(lua_toboolean(L, first + 1) != 0);
+        // C5m: the unchanged EUI style-only form passes a nil color (CityView.lua:1843); C4-SIGNALS-20 defines only
+        // the table color, so a nil color stays an UNKNOWN (null) payload, never an invented color.
+        if (lua_isnil(L, first + 2)) { args.add(J()); request["color"] = "UNKNOWN nil color (C4-SIGNALS-20 table case only)"; host.ui.issue(event, request["color"].str()); }
+        else args.add(vector(L, first + 2, 4));
+        request["style"] = nativeString(L, first + 3, 127);
     } else if (name == "SerialEventGameMessagePopup" || name == "SerialEventGameMessagePopupShown") {
         J popup = fields(L, first, "Text Choice1 Choice2 Choice3", "Type Data1 Data2 Data3 Data4 Data5", "Option1 Option2");
         lua_getfield(L, first, "Priority"); popup["Priority"] = lua_isnil(L, -1) ? 10000 : (int)lua_tointeger(L, -1); lua_pop(L, 1); args.add(popup);

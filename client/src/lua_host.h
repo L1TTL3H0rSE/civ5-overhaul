@@ -86,6 +86,8 @@ class LuaHost : public Hooks {
     explicit LuaHost(UI &ui);
     ~LuaHost();
     void push(lua_State *L, const J &value);
+    // Decision 130 ledger: an unresolved world Z issued by a provider or consumed by a world-position sink.
+    void unresolvedZ(lua_State *L, Node *context, const std::string &api, const std::string &stage);
     J get(lua_State *L, int index, int depth = 0);
     J typed(lua_State *L, int index);
     static bool menuProvider(const std::string &name);
@@ -98,7 +100,7 @@ class LuaHost : public Hooks {
     void svEnvironment(lua_State *L, Node *node);
     bool svEvent(lua_State *L, Node *node, const std::string &event, const std::string &method);
     int loadedCall(lua_State *L, Node *node, const std::string &name);
-    int hudProviderCall(lua_State *L, const std::string &name);
+    int hudProviderCall(lua_State *L, Node *node, const std::string &name);
     int environmentCall(lua_State *L, const std::string &name);
     static bool localeProvider(const std::string &name);
     int localeCall(lua_State *L, const std::string &name);

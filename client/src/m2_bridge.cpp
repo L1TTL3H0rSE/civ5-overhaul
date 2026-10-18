@@ -138,6 +138,8 @@ J notificationArgs(const J &row) {
     const char *keys[] = {"id", "type", "text", "summary", "data", "extra", "player"};
     J fields = J::object(), args = J::array();
     for (size_t i = 0; i < row["payload"].a.size(); ++i) fields[row["payload"][i]["name"].str()] = row["payload"][i]["value"];
+    // C5m: the engine names ui.RemoveNotification's payload after ICvUserInterface2::RemoveNotification(int iID, PlayerTypes ePlayer).
+    if (row["name"].str() == "ui.RemoveNotification" && !fields.has("id")) { fields["id"] = fields["iID"]; fields["player"] = fields["ePlayer"]; }
     require(fields["id"].type == J::Number && fields["player"].type == J::Number, "CL4 notification ID/player payload contract");
     if (row["name"].str() == "ui.AddNotification") {
         for (int i = 0; i < 7; ++i) {
@@ -531,7 +533,12 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 try { dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered"; }
                 catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
             } else if (name == "ui.updateCityScreen") {
-                row["disposition"] = "native refresh request retained; city renderer NOT RUN";
+                // CL17 interim contract: in stream order (after CL6.CityScreenChanged), deliver the refresh request as
+                // Events.SerialEventCityScreenDirty() with no arguments; CityView's own context update runs next frame.
+                row["lua_event"] = "Events.SerialEventCityScreenDirty"; row["lua_args"] = J::array();
+                row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
+                try { dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered"; }
+                catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
                 if (!effects.has("cl6_city_refresh")) effects["cl6_city_refresh"] = J::array();
                 effects["cl6_city_refresh"].add(row);
             } else if (name == "CL4.RequestMinimapBroadcast") {

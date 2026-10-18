@@ -85,6 +85,17 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
                 else position.add((float)lua_tonumber(L, i + 2));
             }
         }
+        // Decision 130: an unresolved Z (null from the provider, NaN through Lua) is never a number;
+        // the anchor keeps its XY, is not projected and renders nothing.
+        bool unresolved = false;
+        for (size_t i = 0; i < position.a.size(); ++i) if (position[i].type == J::Null || position[i].num() != position[i].num()) { position[i] = J(); unresolved = true; }
+        if (unresolved) {
+            Node *owner = n; while (owner && !host.contexts.count(owner)) owner = owner->parent;
+            host.unresolvedZ(L, owner, method, "consumed");
+            n->renderObservation["world_position"] = position; n->renderObservation["unresolved_z"] = true;
+            n->worldAnchor = J::object(); n->worldAnchor["qualified"] = false; n->worldAnchor["unresolved_z"] = true; n->worldAnchor["world_position"] = position;
+            return 0;
+        }
         n->renderObservation["world_position"] = position;
         n->worldAnchor["world_position"] = position;
         n->renderObservation["projection_requested"] = method != "SetHexPosition";
