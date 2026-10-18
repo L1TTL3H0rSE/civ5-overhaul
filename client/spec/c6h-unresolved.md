@@ -105,12 +105,14 @@ remain intact.
 
 ## A6 r5 measurement addendum
 
-19 October 2026, **run 5b**, ANALYST 14a: [report](r5-a6-world-measurements.md),
-[C5o handoff](r5-a6-handoff.md). Computer Use and the approved D3D11 attachment
-succeeded. The original raised Game Crash / 0xC0000005 during T128 load completion,
-before Continue Your Journey or any GPU capture. No retry, workaround or kill.
-No raster, seven-plot Z (0/7), loaded basis, camera, projection or repeatability
-was measured. All earlier rule text and classifications stay unchanged; decision
-130 / UNRESOLVED-Z remains in force. Neither 12, 15423 nor a decoded piece value
-can substitute for a named plot. Lua sweep remains unavailable (EnableTuner=0,
-ini unchanged). This replaces the run-5 tool-gate paragraph, not the rules above.
+19 October 2026, **run 5c PARTIAL**, ANALYST 14a: [report](r5-a6-world-measurements.md),
+[C5o / C6k handoff](r5-a6-handoff.md). Both approved RenderDoc routes crashed
+with ref-all OFF; their dialogs were closed through OK and exit codes recorded.
+The intervening unhooked load completed Back/REFUSE, two D1 dumps, one idle PNG,
+the strategic-view round trip and normal exit without saving. Its idle state
+was T129 / 775 BC, not T128. Dumps remain private and unanalysed beyond module
+listing. No GPU captures, raster, seven-plot Z (0/7), loaded basis, camera,
+projection or repeatability measurement resulted. All preceding rules and
+classifications stay unchanged; decision 130 / UNRESOLVED-Z remains in force.
+Neither 12, 15423 nor a decoded piece value substitutes for a named plot.
+EnableTuner=0 and INIs are unchanged. This replaces only the prior run-5 addendum.

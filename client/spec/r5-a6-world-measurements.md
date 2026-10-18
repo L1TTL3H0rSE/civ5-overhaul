@@ -1,62 +1,102 @@
-# A6 r5 world measurements — run 5b BLOCKED
+# A6 r5 world measurements — run 5c PARTIAL
 
-ANALYST 14a, 19 October 2026. **Computer Use and D3D11 attachment succeeded; the
-original game crashed during T128 load completion, before the first GPU capture.**
-Seven measured heights: **0/7**. Raster, camera, banner and strategic view remain
-unmeasured. This replaces the run-5 preflight failure in place; file names retain
-`r5-`. [JSON](r5-a6-world-measurements.json), [C5o handoff](r5-a6-handoff.md).
+ANALYST 14a, 19 October 2026. **Two full-memory dumps and one idle PrintWindow
+PNG obtained through the authorized unhooked fallback. Both RenderDoc routes
+crashed during load completion; zero GPU captures, 0/7 measured heights.**
+The idle state was **T129 / 775 BC**, after Back and REFUSE, not idle T128.
+This replaces run 5/5b in place. [JSON](r5-a6-world-measurements.json),
+[C5o / C6k handoff](r5-a6-handoff.md).
 
-## Run and stop evidence
+## Run, options and attempts
 
-First action: tool inventory inspection at 22:36:41 UTC on 18 October / 01:36:41
-Moscow on 19 October. `mcp__node_repl__js` was present; the skill's `@oai/sky`
-import and `sky.list_windows()` succeeded (two windows). No cua fallback needed.
-The deadline was 03:06:41 UTC / 06:06:41 Moscow. The crash stop, not budget, ended
-capture work. No external-input pause, firewall prompt or memory/disk wait.
+First action 2026-10-18 22:49:30 UTC (19 October 01:49:30 Moscow); deadline
+2026-10-19 03:19:30 UTC. Native Computer Use gate passed: node_repl + @oai/sky,
+two initial windows. The run-5b game and launchers were already absent, so no
+old dialog was available to close; its exit code remains unknown. The live
+63-save manifest matched the baseline before this run.
 
-The approved scale-1 wrapper started `CivilizationV_DX11.exe` at
-22:38:04.997570 UTC under RenderDoc with child hooking and reference-all-resources
-ON, validation and callstacks OFF. Target control and overlay confirmed D3D11.
-Desktop 1920x1080; client 1914x1051, origin (3,26), DPI 96. The game was activated
-without moving, resizing, minimizing or closing other windows. The launch gate
-passed at 12,884.375 MiB free commit. The standalone qrenderdoc controller had
-Python_DebugEnabled=false and no observed listening socket; no probe ran.
+RenderDoc: **Ref All Resources OFF; API validation OFF; callstacks OFF;
+verify buffer access OFF; hook children ON; allow fullscreen ON; soft memory
+limit 0.** These are CLI defaults except explicit hook-children; no ref-all flag.
+D3D11 overlay and target control confirmed attachment in attempts 1 and 3.
+Desktop 1920×1080; actual game client 1914×1051, DPI 96, scale 1. The direct
+fallback bypassed the wrapper but retained this actual profile. A4b P2 pixel
+equality is inapplicable. Controller/helpers ran separately, outside the hook;
+Python_DebugEnabled remained false, no helper listener was observed.
 
-Route: Mods -> Next -> Single Player -> Load Game -> verified
-`m2ref-T128-613bc25e`. Load was clicked between 22:40:39 and 22:40:44.143163 UTC.
-The loading screen then exposed a faint world behind it and the
-**Continue Your Journey** button, with a **Game Crash** modal in front. Continue
-was never clicked; France, Back, Venice and Refuse were not reached. No capture
-was triggered and no run-5b RDC exists. This is not an idle HUD frame.
+| Attempt | Route | Game start UTC | Result and observed exit UTC | Exit code |
+|---|---|---|---|---|
+| 1 | RenderDoc → scale-1 wrapper → game | 22:50:55.882 | Crash; 22:55:04.227 | `0xE06D7363` / -529697949 |
+| 2 | Unhooked scale-1 wrapper → game | 22:55:29.345 | Normal exit without saving; 23:10:47.160 | `0` |
+| 3 | Direct x86 renderdoccmd, SteamAppId/SteamGameId=8930 | 23:11:15.649 | Crash; 23:16:47.226 | `0xC0000005` / -1073741819 |
 
-The crash dialog reports **0xC0000005 (Access Violation)** at local
-**01:41:21**, approximately 196 seconds after game start. The first read-only
-window sample containing the modal is 22:41:26.479576 UTC; the first screenshot
-showing it is 22:41:27.941033 UTC. Its saved PNG SHA256 is
-`884b96b1f5f26a16ea505133bdec7faf38da4c5a4d25c8176bf67263cecbd080` (private E:).
-The game's own minidump was created; its contents were not read. Exception code
-is not process exit code: the game remains in its crash dialog, so exit code and
-exit timing are unavailable. Normal exit **NO**. No crash dismissal, kill,
-restart, option change or alternative launch was attempted. The standalone
-target controller shut down cooperatively at 22:42:02.100847 UTC; launcher and
-renderdoccmd remain associated with the resident game.
+Attempt 1: Load Game 22:53:29.999 UTC; Continue Your Journey
+22:54:33.570. A transient T128 HUD/world was visible. Game Crash reports
+**0xe06d7363 (Unknown Exception)** at 01:54:33 Moscow. Two B1 capture requests
+were sent at 22:54:34.652562 and 22:54:36.651940 UTC; no capture completed.
+The dialog time precedes the first request. Its own **OK** button was clicked
+at 22:55:03.411 UTC. The process exited 248.347 seconds after start. All
+associated launchers/controllers were absent by 22:55:18; no kill.
 
-The dialog reports 51,336 KiB total free virtual address space and a largest
-free block of 1,228 KiB. These are diagnostic observations, **not a proven crash
-cause**. System free commit at 22:42:02 was 7,143.76 MiB. No claim that system
-commit exhaustion or RenderDoc caused the access violation follows.
+Attempt 3: Load Game 23:15:27.834 UTC; **Game Crash / 0xc0000005 (Access
+Violation)** at 02:16:04 Moscow, still Loading, before Continue or a capture
+request. The dialog names `renderdoc.dll` as the fault module. Its own **OK**
+button was clicked 23:16:46.336 UTC. Exit followed after 331.578 seconds from
+start; renderdoccmd returned 0 and the standalone controller disconnected.
+Both dialogs were closed: **2**. Run-5b's absent dialog is not counted.
 
-Procedural note: the last pre-input metadata sample already listed Game Crash,
-but the automated guard checked process identity and last-input tick only. One
-click on the game's title bar parked the pointer outside the client before the
-returned screenshot was inspected. No world or crash-dialog control was clicked.
-All further input stopped when the crash was recognized. Future guards must
-reject a newly appeared modal before acting on a prior screenshot.
+Dialog free virtual address space / largest free block: attempt 1 54,400 /
+1,024 KiB; attempt 3 54,656 / 572 KiB. These observations support investigating
+32-bit address-space pressure but do not prove the root cause. System free
+commit is a separate quantity. Crash screenshots remain private; hashes:
+attempt 1 `5d81b00c1a83d6b43af4760b4fb9ddc39c20075de106be6c4cd67f4591be2759`;
+attempt 3 `b793e4ae6f66582cdad993f1703e0e7d1a4335b339f70b5809a178afb5ac9781`.
+
+## Unhooked B3/B4/B5 and D1
+
+Attempt 2: Load Game 22:58:10.098; Continue Your Journey 22:59:09.563;
+France **Back** 22:59:41.802; Venice **REFUSE** 23:00:23.104 UTC. The game
+then settled without further gameplay input at T129 / 775 BC with the Rome
+banner and CHOOSE PRODUCTION visible. No End Turn, world click, unit order,
+notification, production choice or save was issued. This observed phase is
+not relabelled as T128. No UI transition establishes C5p queue-drain timing.
+
+Idle PrintWindow PNG: `r5c-a2-idle-hud-1.png`, 4,468,127 bytes,
+1914×1051, cursorless; 23:01:06.585861–23:01:06.916991 UTC;
+SHA256 `23ae776e190e24afd6212701a7884ccac4837b0cb5eb704f5d9cf082dcf145cf`. It confirms the idle visual state and is not
+a GPU capture, terrain-height measurement or camera measurement.
+
+D1 used the independent Python ctypes MiniDumpWriteDump helper with
+FullMemory | HandleData | ThreadInfo. Two successful dumps are 17.420 seconds
+apart measured from first completion to second start (80.144 seconds between
+starts). Requested `T128` filenames are retained, but both represent the
+observed T129 idle state. No GPU captures occurred between the fallback pair.
+
+| Private artifact | Bytes | SHA256 |
+|---|---:|---|
+| r5c-T128-idle-1.dmp | 2,976,301,356 | `196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412` |
+| r5c-T128-idle-2.dmp | 2,977,609,132 | `7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82` |
+
+Full module lists/base addresses, game PID, dump timestamps and sampled
+main-thread state are recorded in the adjacent private JSON files and the
+status file. The listed modules include `CivilizationV_DX11.exe`,
+`CvGameCore_Expansion2.dll`, `d3dx9_42.dll`; no separately named terrain/granny
+DLL was found. That does not establish how those components are linked.
+Only artifact hashes/sizes and module names from D1 enter git. No raster,
+decrypted code, camera getter or event queue was extracted or analysed.
+
+F10 entered strategic view at 23:09:48.426 and returned to 3D at 23:10:01.862
+UTC, with the required settling waits. These were visible UI observations,
+not strategic/3D GPU captures. B5 used Escape → EXIT TO WINDOWS; **Yes** was
+clicked at 23:10:40.398 to: “This will close Civilization V without saving
+your game. Are you sure you want to do this?” Exit code 0 confirmed.
 
 ## C1 — seven plot centres
 
-All raw16 and binary32 Z values are **null / NOT MEASURED**. These are inherited
-C6j analytical targets; no GPU resource was identified.
+No captured resource → no qualified texel/vertex → no raw16 → no measured Z.
+All values remain **null / NOT MEASURED**; no height uncertainty can be assigned.
+C6j analytical target indices and C6h XY tolerance 0.003 are inherited, not new
+measurements. Terrain/seabed, visual water and hover-plane Z remain distinct.
 
 | Plot | Grid | Model raster index | raw16 | Z |
 |---|---|---|---|---|
@@ -68,45 +108,67 @@ C6j analytical targets; no GPU resource was identified.
 | southwest coast | 65,32 | 4287,2176 | null | null |
 | southeast coast | 66,32 | 4351,2176 | null | null |
 
-No capture -> no resource/texel/vertex -> no composed raw16 -> no measured Z.
-The analytical XY tolerance remains 0.003; no measured-height uncertainty can
-be assigned. Terrain/seabed, visual water and the hover plane remain distinct.
-Neither 12 nor 15423 nor a piece height may fill a named plot.
+## C2–C5 and Part A
 
-## C2 — raster
+C2: 0/19,588 samples, no raster dimensions/format/decoded hash/table; no terrain
+draw/shader/input-layout/buffer/constants/SRV/sampler/RTV extraction. C3: no view,
+projection, near/far/FOV or Rome banner anchor. C4: **NOT RUN**; the two memory
+dumps are not a second-load height-resource repeatability comparison. B6 did
+not run after both permitted RenderDoc routes failed. C5: no strategic GPU
+analysis or twelve C6i proposal measurements. No C6i report was fabricated.
+Part A: **NOT RUN**, despite budget remaining: the authorized fallback was
+exhausted and another restart was not permitted. Reuse prior r3 BC1 results;
+no device probe or replay was run. C5p queue-drain UNKNOWN stays unchanged.
 
-NOT RUN; 0/19,588 samples, no full table or systematic sample. Dimensions,
-format and decoded hash remain null. No shader, input layout, buffer, constants,
-SRV, sampler or RTV state was extracted. No replay process was started.
+## Gates and integrity
 
-## C3 — camera and Rome banner
+Launch free commit: 12,378.332 / 11,608.023 / 8,176.859 MiB. D1-1 waited six
+60-second intervals from 23:01:07.448 to 23:07:09.529 UTC: free commit
+2,612.953; 2,648.945; 2,454.090; 2,323.387; 2,275.293; 2,412.418 MiB.
+The gate then passed at 6,885.063 MiB; D1-2 passed at 6,463.910 MiB.
+Immediate helper checks also passed. No process was killed or settings changed
+to free memory. Disk gates C: ≥30 GiB / E: ≥100 GiB passed; owned E: data
+remains below 40 GB. External-input pauses 0; firewall prompts 0; STOP absent
+at executed phase boundaries. Concurrent clients/probes and ChatGPT were left
+untouched. All original-game/capture/launcher processes have ended.
 
-NOT RUN. View, projection, near/far/FOV and banner anchor remain unknown.
-The observed client rectangle is not a captured renderer viewport or camera.
-No C1 comparison or loaded basis precision measurement is available.
+Post-exit manifest at 2026-10-18T23:17:11.038741+00:00: 63 files, two automatic saves
+changed during the unhooked load, no additions/deletions. Nothing restored:
 
-## C4 — repeatability
+- `auto/AutoSave_0128 BC-0800.Civ5Save`: `c6ba4b7e2503b02181f6975af140d4bc10ac2929a2cbb64105d6088f8dcf000c` → `5e9dc08e7bf2f62de51db7a03997665ba85857e80f2460558fd3136fe3684f72`.
+- `auto/AutoSave_Post_0128 BC-0800.Civ5Save`: `678a87a39670b0649c15af0e8959c117857123affbdf6745523334d5d53325a9` → `631fdb692e2adc37f443503e950ce3b4e6a999f50184472ae2da6d3f8da01306`.
 
-**NOT RUN.** The first load crashed before B1 capture; B6 was prohibited by the
-crash stop, not skipped for lack of 60 minutes. No resource hashes to compare.
+The reference save retains SHA256
+`613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`. config.ini, UserSettings.ini,
+GraphicsSettingsDX11.ini, launcher INI/scripts and scale-1 wrapper are
+byte-identical before/after; hashes are in JSON. The game created its own
+crash artifacts; their contents were not read. Logs were inspected by names,
+sizes and timestamps only: attempt 1 `Logs/init_host.log` 42 → 0 bytes;
+attempt 3 changed entries (same size may have a newer timestamp):
 
-## C5 — strategic view and twelve C6i proposals
+- `Logs/APP.log`: 39 → 39 bytes.
+- `Logs/CustomMods.log`: 42869 → 42699 bytes.
+- `Logs/Database.log`: 2269 → 2269 bytes.
+- `Logs/Localization.log`: 5929 → 5929 bytes.
+- `Logs/Lua.log`: 35853 → 33949 bytes.
+- `Logs/SteamCloud.log`: 646 → 646 bytes.
+- `Logs/achievements_debug.log`: 33587 → 33587 bytes.
+- `Logs/init_host.log`: 42 → 42 bytes.
+- `Logs/modding.log`: 88 → 88 bytes.
+- `Logs/net_message_debug.log`: 91091 → 569 bytes.
+- `Logs/stopwatch.log`: 50621 → 50621 bytes.
+- `Logs/system_init.log`: 3991 → 3852 bytes.
+- `Logs/xml-perf.log`: 8101 → 8101 bytes.
+- `Logs/xml.log`: 3769 → 3769 bytes.
 
-NOT RUN. No strategic-view toggle or frame. No r5 C6i file because C5 was not
-reached. Part A NOT RUN. The r3 BC1 probe is unchanged and was not rerun.
+## Qualification and validation
 
-## Integrity and acceptance
-
-Before launch and at the 22:42:36 UTC crash-state snapshot, all 63 saves match
-Fable's manifest and every protected ini/launcher/wrapper hash is identical.
-This is not an after-exit audit. The game created its own crash log/minidump;
-nothing was restored or changed by the analyst. Save/exe/library identities in
-the JSON were verified in this run. Tuner remains disabled; no Lua sweep.
-
-No rules resolved, no context completed, zero measured vectors. The `a6` suite
-continues to check report integrity because no measurements exist; it now
-requires successful Computer Use plus the actual load crash and rejects invented
-measurements. It cannot honestly be replaced by measured vectors in this run.
-All inherited suites remain intact; current validation results are in the status.
-C6h/C6j run-5 addenda are replaced in place, leaving earlier rule text unchanged.
-C5p's queue drain remains UNKNOWN and outside this task.
+Decision 130 / UNRESOLVED-Z stays in force. **Zero new measured world vectors
+and zero resolved rules.** The requested measured-vector replacement is not
+possible without a qualifying source. The isolated `a6` suite instead guards
+this partial-result evidence, the two artifact identities and the null heights;
+its PASS must not be called native conformance. All inherited suites remain
+present. All 17 suites and all 17 self-tests PASS (5,285 inherited vectors); a6 rejects
+23 corrupt reports. The first a6 check rejected legitimate .drv/.asi/.flt module
+filenames; its name allowlist was corrected before the full passing run. No game pixels, textures, shaders, code or addresses
+enter git; data and helpers stay on E:. Local commits only, no push/merge.

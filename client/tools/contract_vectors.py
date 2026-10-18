@@ -631,19 +631,52 @@ def validate_c4v(spec, self_test_only=False):
 
 
 def a6_check(doc, source_plots):
-    """Run 5b crashed before capture: validate evidence, never qualify unknown Z."""
+    """Run 5c obtained private dumps, not a qualified world-height source."""
     require(doc.get("schema") == "A6-r5-world-measurements-1" and
-            doc.get("status") == "BLOCKED" and doc.get("run") == "5b" and
-            doc.get("game_launched") is True, "A6 run 5b crash header")
+            doc.get("status") == "PARTIAL" and doc.get("run") == "5c" and
+            doc.get("game_launched") is True, "A6 run 5c partial header")
     require(doc["computer_use"]["gate"] == "PASS" and
-            doc["blocker"]["kind"] == "GAME_CRASH" and
-            doc["blocker"]["exception"] == "0xC0000005 (Access Violation)" and
-            doc["blocker"]["exit_code"] is None and
-            doc["game_exit"] == "RUNNING_CRASH_DIALOG", "A6 observed crash disposition")
+            doc["crash_dialogs_closed"] == 2 and
+            doc["game_exit"] == "ALL_EXITED; attempt 2 normal, attempts 1 and 3 crash",
+            "A6 observed game disposition")
     finite_tree(doc)
-    phases = [f"B{i}" for i in range(1, 7)] + [f"C{i}" for i in range(1, 6)] + ["A"]
-    expected_phases = dict.fromkeys(phases, "NOT RUN")
-    expected_phases["B1"] = "BLOCKED: load crash before capture"
+    require(doc["capture_options"] == {
+        "ref_all_resources": False, "soft_memory_limit": 0, "allow_fullscreen": True,
+        "callstacks": False, "hook_children": True, "verify_buffer_access": False,
+        "api_validation": False}, "A6 capture options")
+    attempts = doc["attempts"]
+    require([(a["attempt"], a["renderdoc"], a["exit_code"], a["gpu_captures"])
+             for a in attempts] == [(1, True, -529697949, 0), (2, False, 0, 0),
+                                   (3, True, -1073741819, 0)], "A6 attempt outcomes")
+    require([a["crash"]["button"] if a["crash"] else None for a in attempts] ==
+            ["OK", None, "OK"], "A6 own-button crash closure")
+    require(doc["idle_observation"]["turn"] == 129 and
+            doc["idle_observation"]["date"] == "775 BC" and
+            doc["idle_observation"]["end_turn_clicked"] is False,
+            "A6 idle state must not be relabelled T128")
+    require(doc["idle_png"]["sha256"] ==
+            "23ae776e190e24afd6212701a7884ccac4837b0cb5eb704f5d9cf082dcf145cf",
+            "A6 idle PNG identity")
+    dumps = doc["d1_dumps"]
+    require([(d["file"], d["size"], d["sha256"]) for d in dumps] == [
+        ("r5c-T128-idle-1.dmp", 2976301356,
+         "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412"),
+        ("r5c-T128-idle-2.dmp", 2977609132,
+         "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82")],
+        "A6 D1 artifact identities")
+    for dump in dumps:
+        require(set(dump) == {"file", "size", "sha256", "module_names"} and
+                all(re.fullmatch(r"[\w .()-]+\.(dll|exe|drv|asi|flt)", n, re.IGNORECASE)
+                    for n in dump["module_names"]), "A6 private dump metadata leaked")
+        require({"CivilizationV_DX11.exe", "CvGameCore_Expansion2.dll", "d3dx9_42.dll"}
+                <= set(dump["module_names"]), "A6 required module names")
+    expected_phases = {
+        "B1": "ATTEMPTED: two RenderDoc load crashes; zero GPU frames",
+        "B2": "OBSERVED UNHOOKED: France; no GPU capture",
+        "B3": "PARTIAL UNHOOKED: Back, REFUSE, T129 idle PNG and two D1 dumps",
+        "B4": "OBSERVED UNHOOKED: F10 strategic and 3D return; no GPU capture",
+        "B5": "RUN UNHOOKED: Yes to exit without saving; exit 0", "B6": "NOT RUN",
+        **{f"C{i}": "NOT RUN" for i in range(1, 6)}, "A": "NOT RUN"}
     require(doc["phases"] == expected_phases, "A6 phase claim without capture")
     for key in ("captures", "height_resources", "measured_vectors", "resolved_rules"):
         require(doc[key] == [], "A6 unsupported " + key)
@@ -688,8 +721,16 @@ def validate_a6(spec, self_test_only=False):
             lambda d: d.update(camera={"near": 50}),
             lambda d: d.update(game_launched=False),
             lambda d: d["computer_use"].update(gate="BLOCKED"),
-            lambda d: d["blocker"].update(exit_code=0),
+            lambda d: d["attempts"][0].update(exit_code=0),
             lambda d: d.update(game_exit="NORMAL"),
+            lambda d: d["idle_observation"].update(turn=128),
+            lambda d: d["d1_dumps"][0].update(size=1),
+            lambda d: d["d1_dumps"][1].update(sha256="0" * 64),
+            lambda d: d["d1_dumps"][0].update(base="private address"),
+            lambda d: d["d1_dumps"][0]["module_names"].append("module.dll+offset"),
+            lambda d: d["capture_options"].update(ref_all_resources=True),
+            lambda d: d["attempts"][1].update(renderdoc=True),
+            lambda d: d.update(crash_dialogs_closed=1),
         )
         for mutate in mutations:
             bad = copy.deepcopy(doc)
@@ -701,7 +742,8 @@ def validate_a6(spec, self_test_only=False):
             raise AssertionError("A6 unsupported measurement accepted")
         print(f"PASS: A6 {len(mutations)} corrupted reports rejected; no measured vectors.")
         return
-    print("PASS: A6 run 5b crash-report integrity; 7 null heights, 0 measured vectors; native world NOT MEASURED.")
+    print("PASS: A6 run 5c partial-result integrity; 2 D1 artifacts, 7 null heights, "
+          "0 measured vectors; native world NOT MEASURED.")
 
 
 def main():
