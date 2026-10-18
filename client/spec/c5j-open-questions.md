@@ -50,3 +50,37 @@ C5j keeps the CL9 natives and calls them only while a choice response is in flig
 during a returned mandatory choice runs inside `civ5core_lua_choice_response`. Its `choice_commands` become the
 command rows, and End Turn accepts a returned T130 mandatory choice as the H130 boundary. The
 notification → `UI.DoSelectCityAtPlot` → CityView → Library chain is NOT RUN because of Q1.
+
+## Q4. A visible VP popup addin takes every HUD click below y=30 (second R129 blocker)
+
+Measured in dev-06, after the Escape probe dequeued LeaderHeadRoot. The production button
+(`notificationpanel.xml` `Production`, void1 324, rect [1829,732,88,88], drawn) is "occluded by"
+VP's InGameUIAddin `RandomVCPopup` (receiver InGame). That context is loaded through InGame.lua's
+`g_uiAddins` → `ContextPtr:LoadNewContext` (CP InGame.lua:1328-1346). It has no Hidden attribute and
+gets ShowHide(isHide=false, isInit=true) at init. Its root uses `Style="BGBlock_ClearTopBar"`
+(Assets/UI/Styles.xml): a full-screen child Box at y=30 with `Color="0,0,0,200" ConsumeMouse="1"`.
+The client does not draw it (its ownership is "unresolved", outside the M2 draw allowlist), but
+`UI::mouse` routes clicks to it. The source has exactly one hide path besides its own popup
+dequeue: `OnActivePlayerChanged` → `ContextPtr:SetHide(true)` on `Events.GameplaySetActivePlayer`
+(RandomVCPopup.lua:97-102). A5's native T128 frame shows the HUD neither dimmed nor blocked, so in
+the original this context is hidden by then. Neither the engine nor the client delivers
+`GameplaySetActivePlayer` at load: m2-event-sequence.md lists its first-load values, multiplicity
+and order as UNKNOWN. The client must not invent the event or a hide rule. **CL15 / analyst:** the
+first-load `GameplaySetActivePlayer` producer (exe/DLL) and its payload, or a contract for the
+initial visibility of LoadNewContext addins. Until then every HUD click below y=30 at T129
+(notification, UnitPanel, End Turn) reaches this context. Earlier tasks never clicked the InGame HUD
+below y=30: leader screens are queued popups, and C7d's menu button sits at y<30.
+
+## Q5. Top panel inside the mandatory choice
+
+At R129 TopPanel still reads Turn 128 and the End Turn button says PLEASE WAIT. Its per-frame update
+(TopPanel.lua:3142) indexes `Players[...]`, which the engine refuses outside a response ("core calls
+cannot reenter an engine operation"). So the original update never refreshes in this state. Native
+shows the T129 values and the production prompt here. This needs the same CL15 admission as Q2.
+
+## Q6. H08 (typography, top-panel spacing, time)
+
+Not changed. The exit gate needs source-correct glyph metrics against a reference at 1x/FHD, and
+A5 only provides scale-1 FHD captures of different phases. CurrentTime remains the local wall clock
+`HH:MM` at frame time, local zone, frame UTC in evidence: **NOT SYNCHRONIZED** with A5 (23:54).
+Any glyph change would also move the M1 P2 baseline (8f206612…), which C5j must keep.
