@@ -1,3 +1,36 @@
+# C5m
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL16 (cl17 never appeared), 18 October 2026.** Decision 130 on
+bundle cl16 (core 312bc742…). Build-01 (exe 14cb3b2e…, commit 6e94e67):
+
+- **Reproduction.** dev00 (C5l sources) stops as C5l did: CameraView.lua:129, CityBannerManager.lua:998 and
+  CityView.lua:1823 refuse with MEASURE-C6H-HEIGHT, and there is no Library button.
+- **Unresolved Z (decision 130).** `HexToWorld`/`GridToWorld` return the computed c6h XY and an explicitly
+  unresolved Z (null; NaN in Lua; `w` = 1). Nothing is substituted. World-position sinks that receive it keep
+  XY, are not projected and draw nothing: 66 such anchors, 0 nodes drawn under them. The sentinel reaches no
+  engine native, and no consumer branches on Z. New ledger class **UNRESOLVED-Z**: per-context counts with
+  file:line. M2 stays **120/125**; CityBannerManager (7) is UNRESOLVED-Z (97 counts), and CameraView (addin 139)
+  is issued 3 and stops later at CPK.Util.Timer.
+- **CityView now** passes `UpdateWorkingHexesNow` (HexToWorld 1823 ×14, 1913 ×37; 16 buy-plot anchors draw
+  nothing). Two client gaps stay UNKNOWN and are not invented: a nil `SerialEventHexHighlight` color
+  (CityView.lua:1843; null payload) and the Meter `SetPercents(2e100, …)` float32 overflow (1371; the control
+  draws nothing).
+- **Stop (engine, for CL17).** The list builder runs, but its first advisor read refuses in the returned mandatory
+  choice: CityView.lua:1298 `Game.IsUnitRecommended(81, 1)`, "CL8 operation refused during a mandatory human
+  choice". It is not in CL16's `cl16WindowRead` list (CL15 measured this refresh inside `pending_response`).
+  UnitButtonStack holds 1 row and BuildingButtonStack is empty, so there is no Library button. Library,
+  `production_push`, fortify ×3, End Turn and H130 are NOT RUN (0/5).
+- **TopPanel.** NOT RUN: no CL17 contract for the `ui.setDirty` mapping, and T129 was not reached. R129 still
+  shows Turn 128.
+- **Gates.** M1 707/707, self-test, P2 8f206612 ×3, SV 915/22/131, 7 suites + self-tests. C7d accept (3
+  generations) and fresh PASS, owner listing unchanged, manual/quick/fresh equal (CurrentTime only).
+  Live refusals 4/4.
+- **Repeat.** repeat-01 is equal at R129: observation, legal, state, commands, refusals and the Refuse prefix;
+  core requests are equal without pid. 134 calls lines differ, all Localization. The frame differs only in the
+  clock-anchored top-right stack. H130 NOT RUN.
+
+[Evidence](../stand/evidence/c5m-m3.json) · [open questions](../client/spec/c5m-open-questions.md)
+
 # C5l
 
 **PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL16, 18 October 2026.** Continues C5k on bundle cl16
