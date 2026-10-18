@@ -116,3 +116,23 @@ selection/mode/focus, dirty source and resulting refresh, popup type/queue
 position/semaphore delta, explicit human command/reply and autosave filename
 hash. Redact hidden AI state from player-visible diagnostics. A screenshot-only
 run leaves event fields UNKNOWN.
+
+## C5p closure of Q05 / Q06 / Q08 (BINARY, static analysis of the exe)
+
+ANALYST C5p. Full rows, evidence aliases and vectors: `c5p-event-producers.md` / `.json`
+(`contract_vectors.py --suite c5p`). Addresses stay private; the rows cite vtable slots and event type ids.
+
+| Gate | Closure | Status |
+|---|---|---|
+| Q06 turn start/end | PublishActivePlayerTurnStart/End, PublishRemotePlayerTurnStart/End each post exactly one zero-argument event of the same name to the gameplay queue at call time, with no exe-side filtering. | BINARY (C5P-TURN-01..04) |
+| Q06 player status | PublishPlayerTurnStatus status 0 → AIProcessingStartedForPlayer(player, tag≤63), 1 → AIProcessingEndedForPlayer(player, tag); 2 posts an unbound type; others nothing. No human/AI filter in the exe — any privacy filtering is TurnProcessing.lua's. | BINARY; status 2 name UNKNOWN (C5P-TURN-05/06) |
+| Q05 blocker | SetEndTurnBlockingChanged(prev,new) → EndTurnBlockingChanged(prev,new) once per call, no dedupe; UpdateEndTurn and PublishEndTurnDirty share one body → SerialEventEndTurnDirty() once per call. | BINARY (C5P-ENDTURN-01/02) |
+| Q08 dirty | Complete 37-bit table: 12 bits post a Lua event at the next interface flush (fixed bit order), Score posts inside setDirty, CityInfo is synchronous only while the queue is empty and suppresses CityScreen in the same pass, 21 bits have no Lua transport; false cancels, repeats coalesce, turn change drops. | BINARY (C5P-DIRTY-01..03,05); non-UI-thread merge UNKNOWN (C5P-DIRTY-04) |
+| Q06 flush order | All rows share one FIFO gameplay queue: call-time posts keep CL3 stream order; flush-posted dirties follow every callback made before that frame's flush. InterfaceModeChanged uses a second queue. | BINARY (C5P-QUEUE-01); drain point and cross-queue order UNKNOWN (C5P-QUEUE-02) |
+| Q02/Q05 selection | setCycleSelectionCounter arms the auto cycle; the first unblocked interface update calls CvGame::UpdateSelectionList (DLL rule picks the head). The exe emits no UnitSelectionChanged(true) for selectUnit; UI.SelectUnit omitted flags are false. | BINARY (C5P-SELECT-01..07); gating predicate UNKNOWN (C5-SELECT-08) |
+
+T129 resume rows (C5m impl-status) map as: PublishActivePlayerTurnStart → ActivePlayerTurnStart();
+SetEndTurnBlockingChanged ×2 → EndTurnBlockingChanged(prev,cur) ×2; UpdateEndTurn ×2 → SerialEventEndTurnDirty() ×2;
+setCycleSelectionCounter → no event, arms UpdateSelectionList on the next unblocked update; setInterfaceMode →
+InterfaceModeChanged(old,new) iff changed; GameplayUnitShouldDimFlag → UnitShouldDimFlag(owner,unit,dim);
+22 setDirty → the dirty table at the next flush (one event per distinct handled bit).

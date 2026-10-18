@@ -11,6 +11,7 @@ event schedule.
 
 | Step/edge | Provenance | Meaning |
 |---|---|---|
+| World-view graphics init → GameplaySetActivePlayer(active,-1) → SetupGraphical(players 0..63) unit/city events → camera to capital | BINARY: C5P-LOAD-01 (c5p-event-producers.md) | One load emission, queued; its place relative to SequenceGameInitComplete is UNKNOWN |
 | Core environment ready before in-game Lua reads Game/Players/Map | CORPUS: CvLuaSupport.cpp:50-83; BINARY: existing C2-GAMECORE-exposure | Registration/exposure prerequisite; no fabricated menu Game table |
 | Child controls and eager contexts → paired Lua → init show/hide | BINARY: existing C2-LOAD-02, C2-LIFETIME | Hidden does not defer; explicit DeferLoad does |
 | Each EUI panel chunk subscribes → its SequenceGameInitComplete callback | CORPUS: TopPanel.lua:12; NotificationPanel.lua:11; UnitPanel.lua:10 | All three large initialization bodies wait for delivery; their cross-context delivery order is UNKNOWN |
@@ -40,7 +41,7 @@ below is normative. Extra arguments may be ignored by a Lua function.
 |---|---|---|
 | SequenceGameInitComplete | EUI callbacks consume no arguments | BINARY UI-C4A-INIT-EVENT: zero-payload bridge; ordinary Call queues, CallImmediate dispatches synchronously; producer timing/cross-context order UNKNOWN |
 | LoadScreenClose | Native delivery consumes no payload | BINARY UI-C4A-LOADSCREEN-EVENT: zero arguments, Call queued / CallImmediate synchronous; order relative to first HUD frame and init event UNKNOWN |
-| GameplaySetActivePlayer | Active and previous player IDs consumed by InfoCorner/MiniMap; EUI may query Game.GetActivePlayer instead | UNKNOWN exact first-load values, multiplicity and engine delivery order |
+| GameplaySetActivePlayer | Active and previous player IDs consumed by InfoCorner/MiniMap; EUI may query Game.GetActivePlayer instead | BINARY C5P-LOAD-01: first load posts exactly one (Game.GetActivePlayer(), -1) from the world-view graphics initialization, queued before every player's SetupGraphical unit/city events (CL16 interim [0,-1] CONFIRMED). Later changes: PublishActivePlayer(new,old) → (new,old) (C5P-LOAD-03). Order relative to SequenceGameInitComplete/LoadScreenClose/context shows UNKNOWN (C5P-LOAD-02, virtual dispatch); LoadScreenClose has no native queued producer |
 | SerialEventGameDataDirty / SerialEventTurnTimerDirty / SerialEventCityInfoDirty / SerialEventScoreDirty | Used as refresh triggers; several consumers ignore arguments | UNKNOWN first-load emissions and arities; do not assume zero because callback has no parameters |
 | SerialEventEndTurnDirty / EndTurnBlockingChanged / ActivePlayerTurnEnd / RemotePlayerTurnEnd | Refresh/blocking state consumers in ActionInfoPanel | UNKNOWN loaded-save timing and payloads |
 | NotificationAdded | Seven arguments consumed as ID/type/tooltip/summary/game value/extra data/player ID | BINARY UI-C4A-NOTIFICATION-EVENT: number, number, string, string, number, number, number; signed numeric fields; no X/Y Lua arguments. Actual producer field population/string truncation and loaded values/order UNKNOWN. Lua-origin Call/CallImmediate raise an error directing to UI.AddNotification |
