@@ -200,12 +200,16 @@ class M3Input {
                 row["callbacks"][0]["context"].str() == control->instance, "C5b clicked handler identity changed");
             row["commands"] = J::array();
             for (size_t i = commands; i < lua.effects["cl5_commands"].a.size(); ++i) row["commands"].add(lua.effects["cl5_commands"][i]);
+            require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
+            if (expected.empty()) require(row["commands"].a.empty(), "C5n selection click submitted a command: " + row["commands"].dump());
+            else {
             require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
             require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
-            require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
             bool boundary = expected == "end_turn" && lua.providerState["c5j_end_turn_boundary"].boolean() &&
                 row["commands"][0]["outcome"].str() == "pending_decision" && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
             require(row["commands"][0]["outcome"].str() == "ok" || boundary, "C5b command rejected, errored, or awaiting an unexpected mandatory choice");
+            }
+            row["camera_requests"] = lua.effects["c5n_camera_requests"];
             if (action) report["actions_completed"] = report["actions_completed"].num()+1;
             lua.providerState.o.erase("command_input");
             if (!diplomacy) { lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
@@ -276,6 +280,29 @@ class M3Input {
             rows.add(row);
         }
         return rows;
+    }
+    // C5n: one context control's visible text/state (first loaded instance of that XML).
+    J control(const std::string &xml, const std::string &id) {
+        for (auto c = lua.contexts.begin(); c != lua.contexts.end(); ++c)
+            if (basename(c->first->source) == xml && c->first->controls.count(id)) {
+                Node *n = c->first->controls[id]; J row = J::object();
+                row["text"] = n->text; row["visible"] = n->visible(); row["hidden"] = n->hidden; row["disabled"] = n->disabled; return row;
+            }
+        return J();
+    }
+    // C5n: the idle HUD state the canonical script needs next (dry run: no input posted, candidates named).
+    J idleDry(int fortify) {
+        J dry = J::object();
+        dry["head_unit"] = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return u and {id=u:GetID(),owner=u:GetOwner(),x=u:GetX(),y=u:GetY()} or false");
+        dry["ui_state_selection"] = readCore(lua, "civ5core_ui_state")["selection"];
+        dry["unit_panel"] = control("unitpanel.xml", "Panel"); dry["unit_actions"] = control("unitpanel.xml", "Actions");
+        dry["top_panel_turn"] = control("toppanel.xml", "CurrentTurn"); dry["top_panel_date"] = control("toppanel.xml", "CurrentDate");
+        dry["end_turn_text"] = m3EndTurnText(lua);
+        dry["unit_cycle"] = query("unitpanel.xml","CycleLeft",0,0,false,false);
+        dry["fortify"] = query("unitpanel.xml","UnitActionButton",fortify,0,true,false);
+        dry["end_turn"] = query("actioninfopanel.xml","EndTurnButton",0,0,false,false);
+        dry["resume_rows"] = lua.effects["c5n_resume_rows"];
+        return dry;
     }
   public:
     M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
@@ -413,7 +440,7 @@ class M3Input {
             J idle = checkpoint("T129-idle"); frame("T129-idle");
             require(idle["legal"]["turn"].num() == 129 && idle["legal"]["phase"].str() == "human_active", "C5j T129 idle checkpoint");
             J census = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; local c=assert(p:GetCapitalCity()); local us={}; for u in p:Units() do us[#us+1]={id=u:GetID(),owner=u:GetOwner(),x=u:GetX(),y=u:GetY(),type=GameInfo.Units[u:GetUnitType()].Type} end; local a; for id,v in pairs(GameInfoActions) do if v.Type=='MISSION_FORTIFY' then assert(not a); a=id end end; return {capital=c:GetID(),capital_name=c:GetName(),capital_x=c:GetX(),capital_y=c:GetY(),units=us,fortify=assert(a)}");
-            report["native_census"] = census; save();
+            report["native_census"] = census; report["t129_idle_dry_run"] = idleDry((int)census["fortify"].num()); save();
             require(census["capital"].num() == rome, "C5b CL0/CL5 Rome binding changed");
             const int units[] = {1002,1003,1758};
             const char *types[] = {"UNIT_WARRIOR", "UNIT_SHOSHONE_PATHFINDER", "UNIT_WARRIOR"};
@@ -423,12 +450,20 @@ class M3Input {
                     if (census["units"][u]["id"].num() == units[i] && census["units"][u]["type"].str() == types[i] &&
                         census["units"][u]["owner"].num() == initial["legal"]["player"].num()) bound = true;
                 require(bound, "C5b recorded owned unit absent");
-                size_t cycles = 0;
-                while (readCore(lua,"civ5core_ui_state")["selection"]["unit"].num(-1) != units[i]) {
-                    require(cycles++ < census["units"].a.size()+1, "C5b canonical unit unavailable through original cycle controls");
-                    click("cycle-"+J(units[i]).dump()+"-"+J((int)cycles).dump(), find("unitpanel.xml","CycleLeft",0,0,false,false), "unit_cycle", false);
+            }
+            // C5n: fortify each canonical unit when the original selection (automatic cycle, then CycleLeft) presents it.
+            std::set<int> remaining(units, units+3); size_t cycles = 0;
+            while (!remaining.empty()) {
+                int head = (int)readCore(lua,"civ5core_ui_state")["selection"]["unit"].num(-1);
+                if (remaining.count(head)) {
+                    click("fortify-"+J(head).dump(), find("unitpanel.xml","UnitActionButton",(int)census["fortify"].num(),0,true,false), "fortify", true);
+                    remaining.erase(head); report["after_fortify_"+J(head).dump()] = idleDry((int)census["fortify"].num()); save(); continue;
                 }
-                click("fortify-"+J(units[i]).dump(), find("unitpanel.xml","UnitActionButton",(int)census["fortify"].num(),0,true,false), "fortify", true);
+                require(cycles++ < census["units"].a.size()+1, "C5b canonical unit unavailable through original cycle controls");
+                // CL18: with AutoUnitCycle 0 nothing is head-selected at T129 idle; the original first selection is the
+                // End Turn button (blocking UNITS -> Actions.SelectUnit(GetFirstReadyUnit())), which submits nothing.
+                if (head == -1) click("select-first-"+J((int)cycles).dump(), find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "", false);
+                else click("cycle-"+J((int)cycles).dump(), find("unitpanel.xml","CycleLeft",0,0,false,false), "unit_cycle", false);
             }
             lua.providerState["c5j_end_turn_boundary"] = true;
             click("end-turn", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "end_turn", true);
