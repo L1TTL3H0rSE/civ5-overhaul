@@ -58,5 +58,53 @@ REA decompiles and C6i's Ghidra exports (same exe hash) were reused there as not
 - **To close Z:** one owner-present `GridToWorld` sweep over all 19,588 plots, repeated after a second load;
   z → raw16 is exact (C6-WORLDZ-15).
 
+---
+
+# CL18
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 18 October 2026, branch codex/CL18 from 65f41eb.**
+The final bundle is `E:\civ5-cl18-20261018\host-out\cl18`: civ5core64 `005f3b0d`. civ5host64 `aad40cd3`,
+CvGameCore_Expansion2 `5acc5e02`, r1_lua `6811db72`, r1_sqlite and zlib1 are CL17's, by hash. No VP patch, no gamecore
+relink.
+
+- **Interim resume contract** (host/CONTRACT.md top, every row INTERIM, from vp-src and the installed consumers):
+  - `PublishActivePlayerTurnStart` → `ActivePlayerTurnStart()`;
+  - `SetEndTurnBlockingChanged(prev, new)` → `EndTurnBlockingChanged(prev, new)`;
+  - `UpdateEndTurn`/`PublishEndTurnDirty` → `SerialEventEndTurnDirty()`;
+  - `setDirty(bit, true)` → one coalesced transport per bit per frame. The complete 37-bit table has 10 bits with
+    a transport; `false` cancels;
+  - `setInterfaceMode` → `InterfaceModeChanged(old, new)` only on a change;
+  - `GameplayUnitShouldDimFlag` → `UnitShouldDimFlag(owner, id, dim)`;
+  - a native selection change → `SerialEventUnitInfoDirty`, after which UnitPanel emits `UnitSelectionChanged` itself;
+  - the cycle counter → the new idle ABI `civ5core_ui_cycle_frame` (the DLL's `UpdateSelectionList` with the
+    user's AutoUnitCycle).
+- **The frames.** C5m's "resume" callbacks are two native frames:
+  - The **R129 frame** (6,180 records, more than one 4096-record pull) already holds the T129 activation:
+    `PublishActivePlayerTurnStart`, `setCycleSelectionCounter(1)`, `SetEndTurnBlockingChanged(-1, 2)`.
+  - The **resume frame** (9 records) holds `SetEndTurnBlockingChanged(2, 3)`, `UpdateEndTurn` and 5 dirties.
+- **Head unit.** The owner's `AutoUnitCycle = 0` turns both the DLL's and ActionInfoPanel's auto-selection off. At T129
+  idle there is no head unit, which is the original state. The first selection is the original End Turn button
+  (`A UNIT NEEDS ORDERS` → `GetFirstReadyUnit`), which selects **1002**. UnitPanel CycleLeft then selects 1758, then
+  1003. With AutoUnitCycle on, ActionInfoPanel would pick 1002 and the DLL's `findUnit(0,0)` would pick 1003.
+- **Probe `state18-04`** (final core): Library `production_push 1 4 BUILDING_LIBRARY`, then resume, then
+  **fortify 3/3**. Each fortify is the original click, one command, through the original controls. **End Turn →
+  T130 YES.** **TopPanel `Turn: 129` YES**, both at R129 and at idle. Every raw pair is 0 bytes. The only refusal is
+  UnitPanel's ribbon `Player.GetUnitByID` at R129 (window).
+- **Engine.** Besides the ABI, there are three changes:
+  - `UI.SelectUnit` follows C5-SELECT-02 (the unit alone = replacement);
+  - `IsProcessingGameCoreMessages` returns false (it was an unsupported stub, and the End Turn click ended the
+    process);
+  - `window_reads` in `civ5core_choice_lua_operations`.
+- **Q7 ADMITTED.** `Unit.MovesLeft` is admitted in the choice window. The exit listener's `UI.SelectUnit` inside
+  the response is staged and applied after `ok`. Measured in `state18-05` (`--last-selected`): 1002 is head-selected
+  at T129, then T130.
+- **Unchanged client** `cl18-m3-01` (exe `6e9cf757`). It reaches 2/2 answers, the notification, the Library and T129
+  idle, then stops BLOCKED at C5B-CONTROL CycleLeft (no head unit; it delivers no contract rows). Its exit listener
+  passes `MovesLeft` but runs after the response, so `SelectUnit` refuses there. This is client work (C5n).
+- **Regressions:** **50 PASS / 0 FAIL / 110 NOT RUN** on the final bundle (one native slot, batches cl18-batch-1 and cl18-batch-2b, each within 110 minutes). CL17's 3 FAIL rows: 3 PASS, 0 FAIL. CL17's 93 unreached rows: 47 PASS, 0 FAIL, 46 NOT RUN. CL17's 64 PASS rows: 0 PASS, 0 FAIL, 64 NOT RUN (budget; cl2 missing inputs). The CL17 FAIL causes were stale expectations. The cl9-choice and cl9-readbacks refusal inventories did not know the CL16 window reads (`window_reads`, additive) or the CL15–CL17 returned-choice ABI/UI admissions. cl9-mandatory-checkpoint compared the CL13 `running-memory-gates.jsonl` admission telemetry as a gameplay journal; CL12 already excludes it the same way.
+- **Gates.** Memory: 784 gate records, 0 waits, minimum free commit 5940 MB. Disk: 1693 records, 0 waits, minimum E 388.1 GB, C 109.3 GB. Nothing was killed; Docker untouched; nothing written to C: (besides the worktree) or D:.
+
+[Evidence](../stand/evidence/cl18-resume-callbacks.json) · [contract](CONTRACT.md) · [README](core/README.md#cl18)
+
 # C5m
 

@@ -8,6 +8,9 @@ const Cl8ReadList cl9Reads[]={
     {"City"," GetCityUnhappinessBreakdown GetUnhappinessAggregated GetYieldRateTooltip GetYieldRateTimes100 GetProductionTurnsLeft GetUnitProductionTurnsLeft GetBuildingProductionTurnsLeft GetProjectProductionTurnsLeft Plot GetOwner IsPuppet IsRazing IsResistance GetProduction GetProductionNameKey GetProductionUnit GetProductionBuilding GetProductionProject GetProductionProcess GetProductionNeeded GetOrderQueueLength GetOrderFromQueue CanTrain CanConstruct CanCreate CanMaintain IsCanPurchase GetUnitPurchaseCost GetBuildingPurchaseCost IsCityEventChoiceValid GetDisabledTooltip GetScaledEventChoiceValue CanTrainTooltip CanConstructTooltip CanCreateTooltip GetPurchaseUnitTooltip GetPurchaseBuildingTooltip GetFaithPurchaseUnitTooltip GetFaithPurchaseBuildingTooltip GetProductionTimes100 GetOverflowProduction GetTotalOverflowProductionTimes100 GetFeatureProduction GetBuildingInvestment GetBaseYieldRateModifier GetFood GetFoodTurnsLeft GrowthThreshold GetLocalHappiness GetResistanceTurns GetRazingTurns GetDamage GetMaxHitPoints GetTeam GetNameKey GetNumCityPlots GetCityIndexPlot FoodConsumptionSpecialistTimes100 GetBuildingGreatWork GetBuildingYieldRateTimes100 GetBuyablePlotList GetCultureRateModifier GetEventGPPFromSpecialists GetFocusType GetGameTurnFounded GetJONSCultureStoredTimes100 GetJONSCultureThreshold GetNumForcedSpecialistsInBuilding GetNumForcedWorkingPlots GetNumFreeBuilding GetNumHiddenBuildings GetNumSpecialistsAllowedByBuilding GetNumSpecialistsInBuilding GetPlotsBoostedByBuilding GetReligionBuildingClassHappiness GetRemainingFreeSpecialists GetResourceDemanded GetSappedTurns GetSellBuildingRefund GetSpecialistCount GetSpecialistGreatPersonProgressTimes100 GetSpecialistRate GetSpecialistUpgradeThreshold GetSpecialistYield GetSpecialistYieldChange GetStrengthValue GetThemingBonus GetThemingTooltip GetTotalBaseBuildingMaintenance GetWeLoveTheKingDayCounter IsBuildingHidden IsBuildingSellable IsCanAddSpecialistToBuilding IsCapital IsForcedAvoidGrowth IsForcedWorkingPlot IsHasBuilding IsIgnoreCityForHappiness IsNoAutoAssignSpecialists IsNoOccupiedUnhappiness IsOccupied IsPlotBlockaded IsProductionAutomated IsProductionProcess IsThemingBonusPossible IsWorkingPlot IsBlockaded CanBuyPlotAt CanWork GetNumWorldWonders GetBuyPlotCost "},
     // CL15: GetWorkingCity, CityView UpdateWorkingHexesNow (CvPlot::getWorkingCity, a pure getter).
     {"Plot"," GetX GetY GetPlotCity GetOwner GetWorkingCity "},
+    // CL18 (CL17 Q7): CityView's exit listener (CityView.lua:2765) reads the last selected unit's moves inside the
+    // Library response; CvLuaUnit::lMovesLeft returns CvUnit::movesLeft(), a getter.
+    {"Unit"," MovesLeft "},
     {"League"," IsMember CanVote CanPropose GetRemainingVotesForMember GetRemainingProposalsForMember GetActiveResolutions GetInactiveResolutions GetEnactProposals GetRepealProposals GetMemberDetails GetHostMember GetName GetResolutionDetails CanProposeEnact CanProposeRepeal GetChoicesForDecision GetTextForChoice GetSpentVotesForMember GetEnactProposalsOnHold GetRepealProposalsOnHold GetResolutionName IsInSession IsInSpecialSession GetTurnsUntilSession GetTurnsUntilVictorySession GetCurrentEffectsSummary CanChangeCustomName CanProposeEnactAnyChoice CalculateStartingVotesForMember "}
 };
 bool cl9ReadAllowed(const std::string& type,const char* name) {
@@ -83,7 +86,9 @@ int cl9UiCall(lua_State* L) {
             // leave after an accepted answer (LeaderHeadRoot OnLeavingLeader:370, OnClose:361)
             // at the returned boundary. The engine already left (leaderRootUp false), so clearing it changes nothing.
             bool leave=(!strcmp(name,"HasMadeProposal") && cl15ChoiceIdle()) || !strcmp(name,"GetLeaderHeadRootUp") || (!strcmp(name,"SetLeaderHeadRootUp") && cl15ChoiceIdle()
-                && lua_gettop(L)==1 && lua_isboolean(L,1) && !lua_toboolean(L,1) && !core->engine.leaderRootUp);
+                && lua_gettop(L)==1 && lua_isboolean(L,1) && !lua_toboolean(L,1) && !core->engine.leaderRootUp)
+                // CL18 (CL17 Q7): the CityView exit listener's re-selection inside the answer; uiSelectUnit stages it.
+                || (!strcmp(name,"SelectUnit") && core->engine.choiceResponseActive);
             requireCore(leave || strstr(cl9UiNames,(" "+std::string(name)+" ").c_str())!=NULL,"CL9 UI operation refused during a mandatory human choice");
             requireCore(!core->engine.choiceResponseActive || strcmp(name,"DoSelectCityAtPlot"),"city selection must precede the answer handler");
         }
@@ -214,7 +219,7 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         requireCore(!core->engine.choiceResponseActive && !core->engine.response.active,"nested choice response refused");
         requireCore(lua_isfunction(L,callback)!=0,"choice callback must be a function");
-        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceRequests.clear();entered=true;
+        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=-1;core->engine.choiceRequests.clear();entered=true;
         lua_pushvalue(L,callback);
         if(lua_pcall(L,0,0,0)) {std::string error=lua_tostring(L,-1)?lua_tostring(L,-1):"choice handler failed";lua_pop(L,1);throw std::runtime_error(error);}
         requireCore(!core->engine.choiceResponseInvalid && !core->engine.choiceRequests.empty(),"choice response was refused or did not select an answer");
@@ -233,11 +238,18 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         // CL17: the staged ClearSelectedCities follows an accepted answer only.
         bool clear=core->engine.choiceClearCities;core->engine.choiceClearCities=false;
         if(clear && last.find("\"status\":\"ok\"")!=std::string::npos) core->engine.ui.clearSelectedCities();
+        // CL18 (CL17 Q7): so does the CityView exit listener's re-selection of the last unit (CityView.lua:2762-2767).
+        int selectPlayer=core->engine.choiceSelectPlayer,selectUnit=core->engine.choiceSelectUnit;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=-1;
+        if(selectUnit>=0 && last.find("\"status\":\"ok\"")!=std::string::npos) {
+            CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)selectPlayer));
+            CvInterfacePtr<ICvUnit1> unit(owner->GetUnit(selectUnit));
+            if(unit && !unit->IsDelayedDeathExported()) {core->engine.ui.selectUnit(unit.get(),true,false,false);requireCore(g.status!="fail",g.errMsg.c_str());}
+        }
         replies+=']';requireCore(!last.empty() && last[last.size()-1]=='}',"invalid choice command response");
         coreJson=last.substr(0,last.size()-1)+",\"choice_commands\":"+replies+",\"unsubmitted\":"+num((int)(requests.size()-submitted))+"}";return coreJson.c_str();
     } catch(const std::exception& error) {
         if(entered) {core->engine.choiceResponseActive=false;core->engine.choiceRequests.clear();}
-        if(core) core->engine.choiceClearCities=false;
+        if(core) {core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=-1;}
         coreError=error.what();return NULL;
     }
 }
@@ -265,6 +277,16 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
         }
         coreJson+="],\"cache_reads\":[\"Player.GetTotalValueToMe\",\"Player.GetTotalValueToMeNormal\",\"Player.IsTradeItemValuedImpossible\",\"Deal.GetRenewDealMessage\",\"Player.GetUnhappinessForecast\",\"Game.SetAdvisorRecommenderCity\",\"Player.CanMajorBullyGold\",\"Player.GetMajorBullyValue\",\"Player.CanMajorStartProtection\",\"Player.CountAggressiveMilitaryScore\",\"Player.GetFriendshipChangePerTurnTimes100\"],\"answers\":[\"Game.CityPushOrder\",\"Player.DoEventChoice\",\"City.DoCityEventChoice\",\"UI.ActivateNotification\",\"UI.RemoveNotification\"";
         for(unsigned i=0;i<sizeof cl9NetworkNames/sizeof *cl9NetworkNames;++i) coreJson+=","+jstr(std::string("Network.")+cl9NetworkNames[i]);
-        coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\",\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"]}";return coreJson.c_str();
+        coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\",\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"]";
+        // CL18 (additive): the reads cl16WindowRead admits in the returned choice outside a transaction (CL16/CL17),
+        // listed so refusal inventories know them; the receiver/argument-checked ones refuse other forms.
+        coreJson+=",\"window_reads\":[\"Player.GetEspionageSpies\",\"Game.IsUnitRecommended\",\"Game.IsBuildingRecommended\",\"Game.IsProjectRecommended\"";
+        for(int group=0;group<2;++group) {
+            const Cl8ReadList* rows=group?cl16WindowReads:cl12CallbackReads;unsigned count=group?sizeof cl16WindowReads/sizeof *cl16WindowReads:sizeof cl12CallbackReads/sizeof *cl12CallbackReads;
+            for(unsigned i=0;i<count;++i) {std::istringstream names(rows[i].names);std::string name;
+                while(names>>name) coreJson+=","+jstr(std::string(rows[i].type)+"."+name);
+            }
+        }
+        coreJson+="]}";return coreJson.c_str();
     } catch(const std::exception& error) {coreError=error.what();return NULL;}
 }

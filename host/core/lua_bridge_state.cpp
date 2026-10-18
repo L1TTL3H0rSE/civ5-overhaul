@@ -80,11 +80,19 @@ int uiStateQuery(lua_State* L) {
 int uiSelectUnit(lua_State* L) {
     int player = -1, unitID = -1;
     bool failed = false;
-    // Only the shared host's replacement selection has a qualified effect path.
-    if (!lua_toboolean(L, 2) || luaL_optint(L, 3, 0) || luaL_optint(L, 4, 0))
-        return luaL_error(L, "CL4 SelectUnit requires (unit,true,0,0); other selection modes need player_v1 support");
+    bool staged = false;
+    // Only the shared host's replacement selection has a qualified effect path. CL18: C5-SELECT-02 converts
+    // argument 2 with Lua boolean conversion and defaults 3/4 (toggle, sound) to 0. The installed callers
+    // pass the unit alone (CP ActionInfoPanel Actions.SelectUnit, EUI CityView exit listener 2766), i.e.
+    // bClear false; this engine's selection list holds at most one unit, so that is the same replacement
+    // (interim: group selection is not measured). Toggle and sound modes still refuse.
+    if (luaL_optint(L, 3, 0) || luaL_optint(L, 4, 0))
+        return luaL_error(L, "CL4 SelectUnit requires (unit[,clear],0,0); toggle/sound modes need player_v1 support");
     try {
-        checkClientLua(bridgeHandle(L), L);
+        // CL18 (CL17 Q7): inside a returned-choice response the selection is staged and applied only after
+        // the staged answer returns ok (as ClearSelectedCities), and only when no unit is head-selected.
+        staged = cl9ChoiceWindow() && core->engine.choiceResponseActive;
+        checkClientLua(bridgeHandle(L), L, staged);
         requireCore(lua_istable(L, 1) != 0, "SelectUnit requires a native Unit");
         requireCore(lua_getmetatable(L, 1) != 0, "SelectUnit requires a native Unit metatable");
         lua_getglobal(L, "LuaTypes"); lua_getfield(L, -1, "Unit");
@@ -93,8 +101,18 @@ int uiSelectUnit(lua_State* L) {
         CvInterfacePtr<ICvUnit1> unit(core->context->GetScriptSystemUtility()->GetCvUnitInstance(L, 1, false));
         requireCore(unit.get() != NULL, "SelectUnit requires a live native Unit");
         player = unit->GetOwner(); unitID = unit->GetID();
-    } catch (const std::exception& error) { coreError = error.what(); failed = true; }
+        if (staged) {
+            CvInterfacePtr<ICvUnit1> head(core->engine.ui.GetHeadSelectedUnit());
+            requireCore(!head && player == core->player && !unit->IsDelayedDeathExported(),
+                "CL18 SelectUnit inside a choice response requires no head unit and a live unit of the active human");
+            core->engine.choiceSelectPlayer = player; core->engine.choiceSelectUnit = unitID;
+        }
+    } catch (const std::exception& error) {
+        if (staged && core) core->engine.choiceResponseInvalid = true;
+        coreError = error.what(); failed = true;
+    }
     if (failed) return luaL_error(L, "%s", coreError.c_str());
+    if (staged) return 0;
     if (!civ5core_ui_select_unit(bridgeHandle(L), player, unitID)) return luaL_error(L, "%s", civ5core_last_error());
     return 0;
 }
@@ -178,6 +196,34 @@ extern "C" int civ5core_ui_select_unit(civ5core_handle id, int player, int unitI
         requireCore(g.status != "fail", g.errMsg.c_str());
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+// CL18: one native frame of the exe's selection-cycle counter (ICvUserInterface2 get/set/change
+// CycleSelectionCounter). The DLL sets the counter to ask for an automatic selection (CvPlayer.cpp:34053 at
+// turn activation with nothing selected, CvGame.cpp:1035, CvUnit/CvUnitMission after moves). Interim
+// contract (the exe is not inspected): the client calls this once per frame while the counter is positive;
+// the frame that brings it to 0 calls ICvGame1::UpdateSelectionList (CvDllGame.cpp:500 ->
+// CvGame::updateSelectionList), which returns at once unless the user's AutoUnitCycle option (passed here)
+// is on, and otherwise cycles to CvMap::findUnit(0,0,active,ready) through CvGame::selectUnit. Idle only.
+extern "C" const char* civ5core_ui_cycle_frame(civ5core_handle id, int auto_unit_cycle) {
+    coreError.clear();
+    try {
+        checkUi(id);
+        requireCore(auto_unit_cycle == 0 || auto_unit_cycle == 1, "AutoUnitCycle option must be 0 or 1");
+        Cl4UserInterface& ui = core->engine.ui;
+        int before = ui.cycle; bool updated = false;
+        if (ui.cycle > 0 && --ui.cycle == 0) {
+            CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+            ui.autoUnitCycle = auto_unit_cycle;
+            try { game->UpdateSelectionList(); } catch (...) { ui.autoUnitCycle = -1; throw; }
+            ui.autoUnitCycle = -1; updated = true;
+            requireCore(g.status != "fail", g.errMsg.c_str());
+        }
+        CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit());
+        coreJson = "{\"counter_before\":" + num(before) + ",\"counter_after\":" + num(ui.cycle)
+            + ",\"update_selection_list\":" + cl3events::boolean(updated) + ",\"auto_unit_cycle\":" + num(auto_unit_cycle)
+            + ",\"head_unit\":" + cl3events::unit(unit.get()) + "}";
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
 extern "C" int civ5core_ui_select_city(civ5core_handle id, int player, int cityID) {
     coreError.clear();

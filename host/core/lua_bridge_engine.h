@@ -46,10 +46,11 @@ struct Cl4Engine : Engine {
     bool pendingLuaEnabled, leaderRootUp;
     bool choiceLuaEnabled, choiceResponseActive, choiceResponseInvalid, choiceClearCities;
     std::vector<std::string> choiceRequests;
+    int choiceSelectPlayer, choiceSelectUnit;  // CL18: a UI.SelectUnit staged inside a choice response
     bool progressExecuting, opinionRead;
     int progressRef;
     std::deque<Cl8LeaderMessage> leaderMessages;
-    Cl4Engine() : frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), choiceClearCities(false), progressExecuting(false), opinionRead(false), progressRef(LUA_NOREF) {}
+    Cl4Engine() : frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), choiceClearCities(false), choiceSelectPlayer(-1), choiceSelectUnit(-1), progressExecuting(false), opinionRead(false), progressRef(LUA_NOREF) {}
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message,
                                          LeaderheadAnimationTypes animation, int data) override {
         Engine::GameplayDiplomacyAILeaderMessage(player, state, message, animation, data);
@@ -59,6 +60,10 @@ struct Cl4Engine : Engine {
     ICvEngineScriptSystem1* GetScriptSystem() override {
         return frameworkActive ? &framework : hooks.root ? &hooks : Engine::GetScriptSystem();
     }
+    // CL18: CvLuaGame::lIsProcessingMessages (CP ActionInfoPanel OnEndTurnLeftClicked). This engine applies game-core
+    // messages synchronously inside civ5core_submit/end_turn; attached client Lua that reaches the native outside the
+    // guarded busy states therefore never runs while one is applied (interim; the exe's message queue is not inspected).
+    bool IsProcessingGameCoreMessages() override { return ui.clientUiEnabled ? false : Engine::IsProcessingGameCoreMessages(); }
     bool altKey() override { return ui.clientUiEnabled ? ui.alt : Engine::altKey(); }
     bool shiftKey() override { return ui.clientUiEnabled ? ui.shift : Engine::shiftKey(); }
     bool ctrlKey() override { return ui.clientUiEnabled ? ui.ctrl : Engine::ctrlKey(); }

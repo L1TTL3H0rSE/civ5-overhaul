@@ -68,7 +68,10 @@ def main():
         assert core.json('turn_timer')==before
         report['ui_refusals']=core.execute('''local allowed={GetHeadSelectedCity=true,DoSelectCityAtPlot=true,
           IsCityScreenUp=true,SetCityScreenUp=true,IsPopupUp=true,incTurnTimerSemaphore=true,decTurnTimerSemaphore=true,
-          ActivateNotification=true,RemoveNotification=true}
+          ActivateNotification=true,RemoveNotification=true,
+          -- CL18: the CL15-CL17 choice-window UI admissions (cl9UiNames, CL16 leave/proposal reads).
+          AltKeyDown=true,ShiftKeyDown=true,CtrlKeyDown=true,GetUnitPortraitIcon=true,GetHeadSelectedUnit=true,
+          ClearSelectedCities=true,GetLastSelectedUnit=true,HasMadeProposal=true,GetLeaderHeadRootUp=true,SetLeaderHeadRootUp=true}
           local names={};for name,f in pairs(UI) do if type(f)=='function' and not allowed[name] then
             local ok,err=pcall(f);assert(not ok and err:find('CL9 UI operation refused',1,true),name..': '..tostring(err))
             names[#names+1]=name end end;table.sort(names);return names''',1)[0]
@@ -111,15 +114,28 @@ def main():
             'art_data','mod_registry','hud_ui','lua_disconnect_gameevents')]
         refused += [('lua_install_'+name,(core.state,)) for name in
             ('ui','hud_ui','pending','locale','pregame','city_select','choices')]
+        # CL18: the returned-choice admissions since CL13 succeed here (CL15: the R129 refresh ABI; CL17: the head unit).
+        admitted={'ui_read','hud_ui','ui_notifications','notification_can_dismiss','lua_push_notification',
+            'ui_rebroadcast_notifications','ui_update_notifications','lua_push_head_unit'}
+        report['abi_window_admissions']=[]
         before=core.json('observe');legal=core.json('legal_commands')
+        for name,arguments in [r for r in refused if r[0] in admitted]:
+            top=core.lua.lua_gettop(core.state);value=getattr(core.dll,'civ5core_'+name)(core.handle,*arguments)
+            core.lua.lua_settop(core.state,top)
+            error=core.dll.civ5core_last_error().decode() if value in (None,0,-1) else ''
+            # Admitted by the window guard; a lookup that is not a current notification still fails on its argument.
+            assert not any(word in error for word in ('refused','reenter','requires')),(name,value,error)
+            report['abi_window_admissions'].append(dict(name=name,admitted=True,argument_error=error or None))
+        refused=[r for r in refused if r[0] not in admitted]
         for name,arguments in refused:
             value=getattr(core.dll,'civ5core_'+name)(core.handle,*arguments)
             assert value is None or value==(-1 if name in ('notification_can_dismiss','lua_dispatch_pending') else 0),(name,value)
             error=core.dll.civ5core_last_error().decode();assert error,name
             report['abi_refusals'].append(dict(name=name,error=error))
-        state=Input();state.size=c.sizeof(Input)
-        assert not core.dll.civ5core_ui_set_input(core.handle,c.byref(state))
-        report['abi_refusals'].append(dict(name='ui_set_input',error=core.dll.civ5core_last_error().decode()))
+        # CL18: civ5core_ui_set_input is admitted in the returned choice since CL15 (adapter input, not save state).
+        state=Input();state.size=c.sizeof(Input);state.mode=1
+        assert core.dll.civ5core_ui_set_input(core.handle,c.byref(state)),core.dll.civ5core_last_error()
+        report['abi_window_admissions'].append(dict(name='ui_set_input',admitted=True))
         assert core.json('observe')==before and core.json('legal_commands')==legal
         # A client C callback can attempt reentry even if its Lua caller catches
         # the failure. It must invalidate the entire staged original handler.

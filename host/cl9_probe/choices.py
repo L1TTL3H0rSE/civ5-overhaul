@@ -154,7 +154,8 @@ def action_for(case,legal,observation=None):
 
 
 def refusal_inventory(client,operations,cl10=False):
-    allowed={name:True for name in operations['reads']+operations['answers']}
+    # CL18: the CL16/CL17 returned-choice window reads (civ5core_choice_lua_operations window_reads, additive).
+    allowed={name:True for name in operations['reads']+operations['answers']+operations.get('window_reads',[])}
     if cl10:
         from host.cl8_probe.pending import cl10_cache_reads
         allowed.update({name:True for name in cl10_cache_reads(client.json('pending_lua_operations'))})

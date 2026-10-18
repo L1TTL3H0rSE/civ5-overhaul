@@ -2182,3 +2182,125 @@ is not loaded in the probe.
 - No VP patch.
 - CvGameCore_Expansion2, r1_lua, r1_sqlite and zlib1 are reused from cl16 by hash. civ5host64 is
   rebuilt because host.cpp includes `core/lua_bridge_adapters.h`.
+
+## CL18
+
+CL18 is the engine side of the resume after the R129 production answer: what the client must deliver so that the
+original UnitPanel and ActionInfoPanel come alive at idle T129, and the CL17 leftovers. Every change is additive.
+The bounded [evidence](../../stand/evidence/cl18-resume-callbacks.json) indexes the probe rows, raw pairs, bundle,
+unchanged-client run and regression ledger. The interim resume contract is in [CONTRACT](../CONTRACT.md); every row
+is INTERIM until an owner-present measurement.
+
+### Where the callbacks are
+
+C5m saw these callbacks "at the resume": `PublishActivePlayerTurnStart`, `SetEndTurnBlockingChanged` ×2,
+`UpdateEndTurn` ×2, `setCycleSelectionCounter`, `setInterfaceMode`, `GameplayUnitShouldDimFlag` and 22 `setDirty`.
+They belong to two native frames:
+
+- **The R129 frame.** The T129 activation runs before the production prompt returns. The returned T129 choice
+  therefore already holds the T128 end, the AI turns and the activation: `PublishActivePlayerTurnEnd`,
+  `setCycleSelectionCounter(1)`, `PublishActivePlayerTurnStart`, `SetEndTurnBlockingChanged(-1, 2)` and
+  `UpdateEndTurn`, plus 2,905 `setDirty`, 1,805 `GameplayUnitShouldDimFlag`, 82 `PublishEndTurnDirty`, and so on
+  (6,180 records, 2 of them the `CL8.LeavingLeaderViewMode` that CL16 delivers itself). `civ5core_ui_drain_callbacks` returns at most 4096 records per call, so the activation sits at the
+  end of a second pull. CL15–CL17's probe pulled once.
+- **The resume frame.** The Library answer's tail and `end_turn_interactive` publish `setDirty` 14, 6, 21, 5, 18,
+  `SetSpecificCityInfoDirty`, `RemoveNotification(324, 0)`, `SetEndTurnBlockingChanged(2, 3)` and `UpdateEndTurn`.
+
+### Selection at T129: the owner's AutoUnitCycle is off
+
+The DLL requests the automatic selection with `setCycleSelectionCounter(1)` (CvPlayer.cpp:34053). The exe answers
+it on a later frame through `ICvGame1::UpdateSelectionList` (CvDllGame.cpp:500 -> `CvGame::updateSelectionList`).
+That function returns at once unless `DoAutoUnitCycle()`, the user's AutoUnitCycle option, is on.
+`civ5core_ui_cycle_frame(handle, auto_unit_cycle)` (new, idle only) is one such frame. It decrements a positive
+counter, and on reaching 0 runs the DLL function with `DoAutoUnitCycle` and `getOriginalPlotIndex` (-1) answered.
+Outside that frame they stay unsupported.
+
+The owner's UserSettings.ini has `AutoUnitCycle = 0`. CP ActionInfoPanel's `OnEndTurnBlockingChanged` returns at
+`OptionsManager.GetAutoUnitCycle()` too. So no unit is head-selected at T129 idle, which is what C5m saw; it is the
+original state, not a missing callback. What C5m lacked was the delivery: with the frames delivered, TopPanel reads
+`Turn: 129` and End Turn reads `A UNIT NEEDS ORDERS`. The original first selection is then the End Turn button:
+`Actions.SelectUnit(player:GetFirstReadyUnit(), true)`, which selects **1002**. UnitPanel `CycleLeft` (`unit_cycle 1 0`,
+CvUnitCycler) then selects **1758**, then **1003**.
+
+### Engine changes
+
+- **`civ5core_ui_cycle_frame`** (above).
+- **`UI.SelectUnit` per C5-SELECT-02.** Argument 2 is a Lua boolean conversion; the installed callers pass the unit
+  alone. It is admitted as the replacement selection: the selection list holds at most one unit (interim). Toggle
+  and sound still refuse.
+- **`IsProcessingGameCoreMessages`** answers `false` for the attached client. `Game.IsProcessingMessages()` is the
+  first read of the End Turn click. It was an unsupported engine stub, and the first probe ended inside it.
+- **CL17 Q7.** `Unit.MovesLeft` joins the CL9 choice reads. The CityView exit listener's `UI.SelectUnit` inside the
+  Library response is staged and applied after an `ok` answer, only when nothing is head-selected (cl9UiCall admits
+  `SelectUnit` inside a response only).
+- **`civ5core_choice_lua_operations`** gains `window_reads` (additive), listing the `cl16WindowRead` names.
+
+There is no gamecore relink, no VP patch, and civ5host64 is CL17's (host.cpp includes the changed adapter header only
+under `CIV5_CORE_LIBRARY`).
+
+### Measured
+
+Probe `state18-04` ran on the final core (`005f3b0d`), with host `aad40cd3`, gamecore `5acc5e02` and r1_lua `6811db72`.
+Every raw pair was 0 bytes (all 51 steps).
+
+- **R129 frame** (6,180 records), delivered in the returned choice after the leave: 4,266 natives, 1 refused,
+  `Player.GetUnitByID`. EUI UnitPanel's ribbon `updateItem` (UnitPanel.lua:486) reads units, which the choice window
+  does not admit, so the ribbon refresh waits for T129 idle. TopPanel reads `Turn: 129`; End Turn reads `CHOOSE
+  PRODUCTION`.
+- **Library.** The click submits `1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY` (`ok`). The
+  resume returns `ok` at T129.
+- **Resume frame** (9 records): 3,980 natives, 0 refused. No unit is head-selected; End Turn reads `A UNIT NEEDS
+  ORDERS`.
+- **Original controls.** In order:
+  1. The End Turn button selects 1002; Fortify submits `1 7 ... 1002 fortify -1 -1 -`.
+  2. CycleLeft (`1 8 ... unit_cycle 1 0 -`) selects 1758; Fortify submits `1 9 ... 1758 fortify`.
+  3. CycleLeft (`1 10`) selects 1003; Fortify submits `1 11 ... 1003 fortify`.
+  4. End Turn now reads `NEXT TURN`. Its `Game.DoControl(CONTROL_ENDTURN)` reaches **T130** (`mandatory_choice`,
+     blocking 2).
+- **Commands.** Each fortify click submits exactly one command, the per-unit tuple CL14/CL15 recorded
+  (`<unit> fortify -1 -1 -`). The order follows the original cycle (1002, 1758, 1003), with two `unit_cycle`
+  commands in between.
+- **UnitPanel at T129.** Each frame made 4,271–4,311 native calls, 0 refused.
+
+**CL17 Q7, `state18-05` (`--last-selected`).** The variant reproduces the client's load-time bridge selection: it
+selects 1002 and clears it, so `UI.GetLastSelectedUnit()` is 1002. Inside the Library response, CityView's exit
+listener calls, in order, `ClearSelectedCities`, `GetHeadSelectedUnit` (nil), `GetLastSelectedUnit` (1002),
+`MovesLeft` (admitted, > 0), `SelectUnit` (staged) and `LookAtSelectionPlot` (camera). The response returns 1 with
+its one command. The selection is applied after the `ok` answer: the resume frame ends with `ui.selectUnit(1002)`.
+At T129 idle 1002 is head-selected and UnitPanel shows its Fortify action. The run then goes Fortify 1002,
+CycleLeft 1758, CycleLeft 1003 (the same 5 commands), End Turn, and reaches T130. Every pair is 0 bytes.
+
+**Unchanged client `cl18-m3-01`** (exe `6e9cf757`, built from this worktree, i.e. C5m's sources; final bundle; P2
+3834x2120; exit 2, 703 s). It answers both T128 decisions, then the production notification, then the Library
+(`production_push 1 4 BUILDING_LIBRARY`, `ok`), and the continuation reaches T129 idle. It then reports **BLOCKED
+C5B-CONTROL** `unitpanel.xml CycleLeft`: 0 rendered, enabled matches.
+
+The block is expected. The client delivers none of the contract rows yet, and at T129 the original has no head unit
+(AutoUnitCycle 0). The original next control is the End Turn button, not CycleLeft.
+
+In its Library tail, CityView's exit listener now gets `MovesLeft` = 120 (admitted; before CL18 it was refused). It
+then stops at `UI.SelectUnit` with the *window* refusal ("CL9 UI operation refused during a mandatory human
+choice"), which means the client ran that listener after the response had returned. Inside the response, as the
+CL17 contract requires for the Lua-fired `SerialEventExitCityScreen`, the selection is staged (`state18-05`).
+
+Client work (C5n):
+
+1. Deliver the frames per the CL18 contract.
+2. Call `civ5core_ui_cycle_frame` once per idle frame with the owner's AutoUnitCycle.
+3. Dispatch the Lua-fired exit event inside the response.
+4. Provide `UI.LookAt` and `UI.LookAtSelectionPlot` (the client reports "provider unavailable for UI.LookAt").
+5. Use the End Turn button for the first selection.
+
+### Regressions
+
+**50 PASS / 0 FAIL / 110 NOT RUN** on the final bundle (one native slot, batches cl18-batch-1 and cl18-batch-2b, each within 110 minutes). CL17's 3 FAIL rows: 3 PASS, 0 FAIL. CL17's 93 unreached rows: 47 PASS, 0 FAIL, 46 NOT RUN. CL17's 64 PASS rows: 0 PASS, 0 FAIL, 64 NOT RUN (budget; cl2 missing inputs). The CL17 FAIL causes were stale expectations. The cl9-choice and cl9-readbacks refusal inventories did not know the CL16 window reads (`window_reads`, additive) or the CL15–CL17 returned-choice ABI/UI admissions. cl9-mandatory-checkpoint compared the CL13 `running-memory-gates.jsonl` admission telemetry as a gameplay journal; CL12 already excludes it the same way.
+
+Memory: 784 gate records, 0 waits, minimum free commit 5940 MB. Disk: 1693 records, 0 waits, minimum E 388.1 GB, C 109.3 GB. Nothing was killed; Docker untouched; nothing written to C: (besides the worktree) or D:.
+
+### Reproduction
+
+Run `prepare.py`, then `reuse_cl17.py`. Build with `build.py --name N --jobs 2 db_x64 civ5core64 civ5core64-link-final`.
+Run the probe with `state18.py --name N [--last-selected]`, with `CIV5_CL18_BUNDLE` set to an absolute path. For the
+client, run `client.py layout`, `prepare_client.py`, `client.py build`, `fonts.py`, `deploy_client.py` and
+`client.py m3-direct`. Regressions use `regressions.py --workers 1 --bundle host/out/cl18 --out host/work/cl8/<batch>
+--deadline-utc ...`, then `ledger.py`.

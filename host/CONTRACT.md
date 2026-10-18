@@ -1,3 +1,159 @@
+# CL18 resume-time callbacks: the interim resume contract (every row INTERIM)
+
+CL18's [contract](core/README.md#cl18) is additive: one new ABI (`civ5core_ui_cycle_frame`), one engine answer
+(`IsProcessingGameCoreMessages`), the C5-SELECT-02 form of `UI.SelectUnit`, one read (`Unit.MovesLeft`) and an
+additive `window_reads` field in `civ5core_choice_lua_operations`. The table names, for each engine callback the
+client must deliver around the R129 production answer, the Lua event, payload, order and multiplicity. It is derived
+from vp-src (ICvDLLUserInterface.h, CvEnums.h `InterfaceDirtyBits`, the CvGame/CvPlayer/CvUnit producers) and the
+installed consumers (CP ActionInfoPanel and InGame; EUI UnitPanel, TopPanel, NotificationPanel, CityView,
+UnitFlagManager, CityBannerManager). The exe is not inspected, so **every row is INTERIM until an owner-present
+measurement**, as CL16's GameplaySetActivePlayer and CL17's updateCityScreen.
+
+**The native frame.** One native frame is one drain of `civ5core_ui_drain_callbacks` **repeated until it returns
+`[]`** at a returned or idle boundary (a call returns at most 4096 records; the R129 frame holds about 6,000, and
+the T129 activation is at its end). The client delivers, in this order:
+
+1. the direct events below, in stream order;
+2. the frame's dirty transports, coalesced;
+3. one update tick of every loaded context (`ContextPtr:SetUpdate`).
+
+At **idle** the client then calls `civ5core_ui_cycle_frame` once per frame. The call is a no-op that returns
+`counter_after` 0 when nothing is pending; whatever it publishes is delivered as the next frame. The
+R129 frame (the T128 end, the AI turns and the T129 activation, published before the choice returned) is delivered
+in the returned T129 choice after the CL16 leave; `CL8.LeavingLeaderViewMode` keeps its own C5h delivery. No cycle
+frame runs there: the ABI is idle-only, so the counter waits for T129 idle.
+
+| Stream record (`ui`/`engine`) | Lua delivery | Payload | Order / multiplicity |
+|---|---|---|---|
+| `ui.PublishActivePlayerTurnStart` | `Events.ActivePlayerTurnStart()` | none | stream order, once per record |
+| `ui.PublishActivePlayerTurnEnd` | `Events.ActivePlayerTurnEnd()` | none | stream order, once per record |
+| `ui.SetEndTurnBlockingChanged(ePrev, eNew)` | `Events.EndTurnBlockingChanged(ePrev, eNew)` | two integers, engine order | stream order, every record (CvPlayer.cpp:34370-34410 does not deduplicate) |
+| `ui.UpdateEndTurn`, `ui.PublishEndTurnDirty` | `Events.SerialEventEndTurnDirty()` | none | stream order, every record (ActionInfoPanel handles each one, C5-DIRTY-04) |
+| `ui.setDirty(bit, true)` | the bit's transport (table below) | none | once per bit per frame, after the direct events, in first-set order |
+| `ui.setDirty(bit, false)` | nothing | â€” | cancels a pending `true` of that bit in the same frame |
+| `ui.setInterfaceMode(m)` | `Events.InterfaceModeChanged(old, m)` when `m` differs from the current mode | two integers | stream order; nothing when equal (measured: always equal, mode 1) |
+| `ui.setCycleSelectionCounter(n)`, `ui.changeCycleSelectionCounter(d)` | no Lua event; the counter is consumed by `civ5core_ui_cycle_frame(handle, AutoUnitCycle)`, called once per idle frame | the user option, 0 or 1 | see Selection |
+| `ui.selectUnit`, `ui.ClearSelectionList` (a native selection change) | no direct event; marks `UnitInfo_DIRTY_BIT` in the frame, so `Events.SerialEventUnitInfoDirty()` | â€” | coalesced with the dirties |
+| `engine.GameplayUnitShouldDimFlag(pThisUnit, bDim)` | `Events.UnitShouldDimFlag(owner, unitID, bDim)` (UnitFlagManager.lua:1077) | three values | stream order, every record |
+| `ui.RemoveNotification(iID, ePlayer)` | `Events.NotificationRemoved(iID, ePlayer)` (C5m names) | two integers | stream order |
+| `ui.updateCityScreen` | `Events.SerialEventCityScreenDirty()` | none | CL17 rule |
+| everything else (`PublishPlayerTurnStatus` (Q06), `SetSpecificCityInfoDirty`, `AddNotification` (C4 rule), `Gameplay*` visuals, `TradeVisuals_*`, `UpdateCountryBorder`, `setCanEndTurn`, `setHasMovedUnit`, `RemoveFromSelectionList`, `doTurn`, `PublishNewGameTurn`, ...) | not part of this contract | â€” | retained |
+
+**Dirty bits.** The complete table follows (CvEnums.h:992-1032; declaration order is the value). A bit has a
+transport when an installed Lua file subscribes to the event of that name. Repeated `true` records of one bit in a
+frame coalesce to one delivery; the installed consumers coalesce again on their own (C5-DIRTY-01 TopPanel,
+-02 UnitPanel, -03 NotificationPanel).
+
+| Bit | `InterfaceDirtyBits` | Lua transport |
+|---|---|---|
+| 0 | `SelectionCamera_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 1 | `Fog_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 2 | `Waypoints_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 3 | `PercentButtons_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 4 | `MiscButtons_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 5 | `PlotListButtons_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 6 | `SelectionButtons_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 7 | `CitizenButtons_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 8 | `ResearchButtons_DIRTY_BIT` | `Events.SerialEventResearchDirty()` (name match only; set with PercentButtons at CvPlayer.cpp:34432-34433) |
+| 9 | `Event_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 10 | `Center_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 11 | `GameData_DIRTY_BIT` | `Events.SerialEventGameDataDirty()` |
+| 12 | `Score_DIRTY_BIT` | `Events.SerialEventScoreDirty()` |
+| 13 | `TurnTimer_DIRTY_BIT` | `Events.SerialEventTurnTimerDirty()` |
+| 14 | `Help_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 15 | `MinimapSection_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 16 | `SelectionSound_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 17 | `Cursor_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 18 | `CityInfo_DIRTY_BIT` | `Events.SerialEventCityInfoDirty()` |
+| 19 | `UnitInfo_DIRTY_BIT` | `Events.SerialEventUnitInfoDirty()` |
+| 20 | `Popup_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 21 | `CityScreen_DIRTY_BIT` | `Events.SerialEventCityScreenDirty()` (CL17 delivers `ui.updateCityScreen` the same way) |
+| 22 | `InfoPane_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 23 | `HighlightPlot_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 24 | `ColoredPlots_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 25 | `BlockadedPlots_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 26 | `Financial_Screen_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 27 | `Foreign_Screen_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 28 | `Soundtrack_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 29 | `Domestic_Advisor_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 30 | `Advanced_Start_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 31 | `NationalBorders_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 32 | `Policies_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 33 | `PlotData_DIRTY_BIT` | none (no installed Lua subscriber) |
+| 34 | `EspionageScreen_DIRTY_BIT` | `Events.SerialEventEspionageScreenDirty()` |
+| 35 | `LeagueScreen_DIRTY_BIT` | `Events.SerialEventLeagueScreenDirty()` |
+| 36 | `GreatWorksScreen_DIRTY_BIT` | `Events.SerialEventGreatWorksScreenDirty()` |
+
+**Selection: setCycleSelectionCounter and the first head unit.** The DLL asks for an automatic selection by setting
+the exe's cycle counter (CvPlayer.cpp:34053 at turn activation with nothing selected; CvUnitMission after a mission).
+Interim: the exe counts the counter down once per frame and, when it reaches 0, calls
+`ICvGame1::UpdateSelectionList` (CvDllGame.cpp:500 -> `CvGame::updateSelectionList`, CvGame.cpp:2004).
+`civ5core_ui_cycle_frame(handle, auto_unit_cycle)` is that frame. It is idle only: it decrements a positive counter,
+and on reaching 0 runs the DLL function with `DoAutoUnitCycle` answered by the user's **AutoUnitCycle** option.
+
+The owner profile has `AutoUnitCycle = 0` (UserSettings.ini). So `updateSelectionList` returns at its first line, and
+CP ActionInfoPanel's `OnEndTurnBlockingChanged` returns at `OptionsManager.GetAutoUnitCycle()`. **At T129 idle no unit
+is head-selected** (measured): UnitPanel shows no unit and the End Turn button reads `A UNIT NEEDS ORDERS`
+(blocking 3, ENDTURN_BLOCKING_UNITS). The first selection is then the player's, through the original End Turn button
+(ActionInfoPanel `OnEndTurnLeftClicked`):
+
+- `EndTurnsForReadyUnits(true)` runs for linked units only (there are none);
+- then `Actions.SelectUnit(player:GetFirstReadyUnit(), true)`, which is `UI.LookAt(plot, 0)`, `UI.SelectUnit(unit)`
+  and `Events.GameplayFX`.
+
+`CvPlayer::GetFirstReadyUnit` returns the first unit of the player's unit list that is ReadyToMove, not delayed-death
+and not TurnProcessed: **1002**. The list order is 1002, 1003, 1628 (not ready), 1758. After 1002's fortify, UnitPanel
+`CycleLeft` (`Game.CycleUnits(true, true, false)`, the `unit_cycle 1 0` command, CvUnitCycler) selects **1758**, and
+after its fortify, **1003**.
+
+With AutoUnitCycle = 1 two rules would apply. ActionInfoPanel's listener would select 1002 (the first standby unit in
+`Player:Units()`) before the counter expires. The DLL's own rule (`CvMap::findUnit(0,0)`, the nearest ready unit to
+plot 0,0) would pick 1003 (distance 45 against 83 and 84), but only if nothing were selected by then.
+
+What Lua sees:
+
+- **`UI.SelectUnit(unit[, clear[, toggle, sound]])`** follows C5-SELECT-02: argument 2 by Lua boolean conversion, 3/4
+  integers defaulting to 0. The installed callers pass the unit alone (bClear false). This engine's selection list
+  holds at most one unit, so that is the replacement selection (interim; group selection is not measured). Toggle or
+  sound non-zero still refuse.
+- **A native selection change** is delivered as `SerialEventUnitInfoDirty` (above). EUI UnitPanel's update then emits
+  the Lua-origin `Events.UnitSelectionChanged` itself (UnitPanel.lua:2003-2013, C5-SELECT-05):
+  `(player, unitID, hexX, hexY, 0, true, false)` for the new head unit and `(player, oldID, 0, 0, 0, false, false)`
+  for the previous one. The client must not add a native copy.
+- **`UI.LookAt` and `UI.LookAtSelectionPlot`** are camera requests of the map line (client-provided).
+- The DLL path `CvGame::selectUnit` (`unit_cycle`, `UpdateSelectionList`) also calls `IncrementFirstTimeSelected`. The
+  Lua `UI.SelectUnit` path selects through the CL4 adapter only, as `civ5core_ui_select_unit` always has.
+
+**`Game.IsProcessingMessages()`** (CvLuaGame.cpp:3311 -> `IsProcessingGameCoreMessages`, read first by the End Turn
+click) answers `false` for the attached client. This engine applies game-core messages synchronously inside
+`civ5core_submit`/`end_turn`, so client Lua never runs while one is applied (interim). Before CL18 the call was an
+unsupported engine stub, which ends the native process.
+
+**CL17 Q7.** Inside the Library response, the CityView exit listener (CityView.lua:2762-2767) may now read
+`unit:MovesLeft()` on `UI.GetLastSelectedUnit()`. The read is admitted with the CL9 choice reads (`CvLuaUnit::lMovesLeft`,
+a getter). The listener's `UI.SelectUnit(unit)` is **staged**, like CL17's `ClearSelectedCities`: it is applied after
+the staged answer returns `ok`, and only when no unit is head-selected and the unit is alive and the active human's. A
+refused or failed response selects nothing.
+
+**Measured** (probe state18; installed contexts CityView, LeaderHeadRoot, NotificationPanel, TopPanel, RandomVCPopup,
+ActionInfoPanel and UnitPanel; every raw pair 0 bytes):
+
+| Frame | Records | Delivered | Natives / refused | Bytes | Result |
+|---|---|---|---|---|---|
+| R129 (returned choice, after the leave) | 6,180 in two pulls (the activation in the second) | `ActivePlayerTurnEnd`, `ActivePlayerTurnStart`, `EndTurnBlockingChanged(-1, 2)`, 83 `SerialEventEndTurnDirty`, 1,805 `UnitShouldDimFlag` (no subscriber loaded), and once each `GameData`, `CityInfo`, `CityScreen`, `UnitInfo`, `Score`, `TurnTimer`, `LeagueScreen`, `GreatWorksScreen` dirty | 4,266 / 1 (`Player.GetUnitByID`, the UnitPanel ribbon, UnitPanel.lua:486) | 0 | TopPanel `Turn: 129`; End Turn `CHOOSE PRODUCTION` (blocking 2) |
+| resume (Library tail + `end_turn_interactive`) | 9 | `NotificationRemoved(324, 0)`, `EndTurnBlockingChanged(2, 3)`, `SerialEventEndTurnDirty`, `CityScreen` and `CityInfo` dirty | 3,980 / 0 | 0 | no head unit; End Turn `A UNIT NEEDS ORDERS` (blocking 3) |
+| End Turn click | — | `UI.SelectUnit(1002)` (GetFirstReadyUnit), `UI.LookAt` | 19 / 0 | 0 | head 1002 |
+| select | `ui.selectUnit` | `SerialEventUnitInfoDirty` | 4,272 / 0 | 0 | UnitPanel shows 1002: CycleLeft shown, 9 action buttons, Fortify enabled |
+| Fortify click | — | `Game.HandleAction(465)`, CanHandleAction true | 4 / 0 | 0 | `1 7 129 human_active 0 1002 fortify -1 -1 -` ok |
+| fortified | `changeCycleSelectionCounter` 2+1, `setInterfaceMode(1)` | `SerialEventUnitInfoDirty` | 4,271 / 0 | 0 | 4 cycle frames; the 4th runs UpdateSelectionList (AutoUnitCycle 0: no change) |
+| CycleLeft, select, Fortify, fortified (twice) | `ClearSelectionList`, `selectUnit` | `SerialEventUnitInfoDirty` | 4,273 and 4,305 / 0 | 0 | `unit_cycle 1 0` -> 1758, fortify `1 9 ...`; `unit_cycle 1 0` -> 1003, fortify `1 11 ...` |
+| last fortified | `SetEndTurnBlockingChanged(3, -1)`, `UpdateEndTurn` | `EndTurnBlockingChanged`, `SerialEventEndTurnDirty`, `SerialEventUnitInfoDirty` | 4,311 / 0 | 0 | End Turn `NEXT TURN` |
+| End Turn click | — | `EndTurnsForReadyUnits(true)` (no linked candidate), `Game.DoControl(13)`, CanDoControl true | 11 / 0 | 0 | `end_turn` -> **T130** (`mandatory_choice`, blocking 2) |
+
+The leftover counter of the activation (`setCycleSelectionCounter(1)` in the R129 frame) cannot run at R129 (the ABI
+is idle-only); the probe ran cycle frames after the frames that requested one, so it expired after the first
+fortify. With AutoUnitCycle 0 the outcome is the same either way.
+
 # CL17 R129 production answer: the city-screen refresh request, the selection list, the popup fields
 
 CL17's [contract](core/README.md#cl17) is additive and the C ABI is unchanged. It adds two `UI`
