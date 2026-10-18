@@ -80,6 +80,7 @@ int uiStateQuery(lua_State* L) {
 int uiSelectUnit(lua_State* L) {
     int player = -1, unitID = -1;
     bool failed = false;
+    bool staged = false;
     // Only the shared host's replacement selection has a qualified effect path. CL18: C5-SELECT-02 converts
     // argument 2 with Lua boolean conversion and defaults 3/4 (toggle, sound) to 0. The installed callers
     // pass the unit alone (CP ActionInfoPanel Actions.SelectUnit, EUI CityView exit listener 2766), i.e.
@@ -88,7 +89,10 @@ int uiSelectUnit(lua_State* L) {
     if (luaL_optint(L, 3, 0) || luaL_optint(L, 4, 0))
         return luaL_error(L, "CL4 SelectUnit requires (unit[,clear],0,0); toggle/sound modes need player_v1 support");
     try {
-        checkClientLua(bridgeHandle(L), L);
+        // CL18 (CL17 Q7): inside a returned-choice response the selection is staged and applied only after
+        // the staged answer returns ok (as ClearSelectedCities), and only when no unit is head-selected.
+        staged = cl9ChoiceWindow() && core->engine.choiceResponseActive;
+        checkClientLua(bridgeHandle(L), L, staged);
         requireCore(lua_istable(L, 1) != 0, "SelectUnit requires a native Unit");
         requireCore(lua_getmetatable(L, 1) != 0, "SelectUnit requires a native Unit metatable");
         lua_getglobal(L, "LuaTypes"); lua_getfield(L, -1, "Unit");
@@ -97,8 +101,18 @@ int uiSelectUnit(lua_State* L) {
         CvInterfacePtr<ICvUnit1> unit(core->context->GetScriptSystemUtility()->GetCvUnitInstance(L, 1, false));
         requireCore(unit.get() != NULL, "SelectUnit requires a live native Unit");
         player = unit->GetOwner(); unitID = unit->GetID();
-    } catch (const std::exception& error) { coreError = error.what(); failed = true; }
+        if (staged) {
+            CvInterfacePtr<ICvUnit1> head(core->engine.ui.GetHeadSelectedUnit());
+            requireCore(!head && player == core->player && !unit->IsDelayedDeathExported(),
+                "CL18 SelectUnit inside a choice response requires no head unit and a live unit of the active human");
+            core->engine.choiceSelectPlayer = player; core->engine.choiceSelectUnit = unitID;
+        }
+    } catch (const std::exception& error) {
+        if (staged && core) core->engine.choiceResponseInvalid = true;
+        coreError = error.what(); failed = true;
+    }
     if (failed) return luaL_error(L, "%s", coreError.c_str());
+    if (staged) return 0;
     if (!civ5core_ui_select_unit(bridgeHandle(L), player, unitID)) return luaL_error(L, "%s", civ5core_last_error());
     return 0;
 }
