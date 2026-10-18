@@ -1565,14 +1565,14 @@
         {
           "id": "C6-WORLD-09",
           "provenance": "UNKNOWN",
-          "evidence": "MEASURE-C6H-HEIGHT",
-          "behavior": "Obtain the composed height raster samples for Rome and its six named neighbours, including piece identities/placement/blending and effective water-surface parameter. Reproduce the two coast, one hill and one forest cases; no passing vector may assign source-piece centre values to them."
+          "evidence": "MEASURE-C6J-HEIGHT; c6j-height.md stages H1–H11",
+          "behavior": "Composed Z for Rome and its six named neighbours. C6j settles seed (mapRandomSeed 386486090), compiled library v20 and its decode, accumulation, normalization/store and raster read (C6-WORLDZ-01…08, 15); the piece placement/selection/rotation/order stage is behind a protected stub, so all seven Z stay null. Close at plot centres with the GridToWorld sweep in c6j-height.md (z→raw16 is exact by C6-WORLDZ-15); no passing vector may assign a source-piece value, 12, 15423 or 0 to a loaded plot."
         },
         {
           "id": "C6-WORLD-10",
           "provenance": "UNKNOWN",
-          "evidence": "MEASURE-C6H-BASIS; A6-C6C-BASE; C6-CAMERA-04",
-          "behavior": "Capture native three-point world tuples and the actual strategic calibration pairs in one loaded owner frame. Check finite-precision boundaries, orientation and world/artwork calibration. The present analytic XY basis narrows this gap but does not certify native float bits or replace componentwise C6 calibration with an invented exact-hex ratio."
+          "evidence": "MEASURE-C6J-BASIS; c6j-height.md rows B1–B6; A6-C6C-BASE; C6-CAMERA-04",
+          "behavior": "Mode selection (IsWrapX ? 1 : 0), the no-wrap translation (−1,−2,3) and the exe-native XY/index tail are now BINARY (C6-WORLDZ-12/13). The matrix bits come from imported d3dx9_42.dll calls (C6-WORLDZ-14), so (0,0), (1,0), (0,1), negative-row/edge native bits and strategic calibration pairs still need one loaded owner frame; keep the 0.003 tolerance and componentwise C6 calibration."
         }
       ]
     },
@@ -1683,5 +1683,52 @@
   ],
   "vector_count": 141,
   "rule_count": 25,
-  "resolved_rule_count": 20
+  "resolved_rule_count": 20,
+  "c6j_continuation": {
+    "contract": "c6j-height.md",
+    "manifest": "c6j-height.json",
+    "vectors": "contract-vectors/c6j-worldz.json",
+    "suite": "c6j",
+    "status": "PARTIAL",
+    "summary": {
+      "height_stages_settled": 6,
+      "height_stages_total": 11,
+      "plots_with_derived_z": 0,
+      "plots_total": 7,
+      "boundary_stage": "H6",
+      "basis_rows_settled": 2,
+      "basis_rows_total": 6,
+      "protected_boundaries": [
+        "0x574c00 (H6, height-blend dispatcher)",
+        "0x5266b0 (terrain initialization, after blend; not followed)",
+        "C6h camera getters 0x4d3ac0 and 0x6f6e00 (float-getter stubs; unchanged)"
+      ],
+      "external_boundary": "d3dx9_42.dll (B3)"
+    },
+    "owner_profile": {
+      "map": [
+        166,
+        118
+      ],
+      "wrap_x": false,
+      "basis_mode": 0,
+      "padded": [
+        170,
+        122
+      ],
+      "raster": [
+        10880,
+        7808
+      ],
+      "mapRandomSeed": 386486090,
+      "library": "compiled, version 20, 299 pieces"
+    },
+    "loaded_height_unchanged": "All seven computed.named_plots loaded_height values remain null (decision 130).",
+    "hashes": {
+      "stages": "139cbcd2cd508d01d36125a8dfe5c5fa427bdd95442251fdef1c83a736338d51",
+      "basis_rows": "dc1ac0ae7c54cf18de3e078756988c4a868f13778bf2ae635eec25921b8da029",
+      "seven_plots": "42efa5b89aa6a26e830764aa48fa834a4c3c23158168876e0b8f3f2dbc8cfa4e",
+      "constants": "bf32650d997dc4f69888d6fd192cdeb7b2307ba2610bae9f43c95b005d26e4ab"
+    }
+  }
 }
