@@ -1314,6 +1314,11 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         if (luaEvent) { dispatchLuaEvent(L, event, method == "__call" ? 2 : 1); return 0; }
         if (svEvent(L, n, event, method)) return 0;
         require(event != "Events.NotificationAdded", "Use UI.AddNotification to produce NotificationAdded");
+        // CL17: the Lua-fired SerialEventExitCityScreen (CityView ExitCityScreen) reaches its listeners synchronously.
+        if (event == "Events.SerialEventExitCityScreen") {
+            J trace = J::object(); trace["event"] = event; trace["stage"] = "synchronous Lua producer (CL17)"; trace["sequence"] = sequence++;
+            effects["events"].add(trace); dispatchEvent(event, J::array()); return 0;
+        }
         bool emptyPayload = event == "Events.SequenceGameInitComplete" || event == "Events.LoadScreenClose";
         require(emptyPayload || event == "Events.SystemUpdateUI", "UNKNOWN event producer semantics " + event);
         J a = J::array();
