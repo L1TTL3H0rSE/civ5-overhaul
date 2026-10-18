@@ -566,11 +566,75 @@ def validate_c6j(spec):
           "Schema/references only; native terrain NOT RUN.")
 
 
+# C4v addendum: isolated text/font suite; inherited suites and inventories unchanged.
+C4V_STATUS = {"BINARY", "DATA", "CORPUS", "UNKNOWN"}
+
+
+def c4v_check(doc, table):
+    """C4v rows (C4-TEXT) and their vectors: schema, hashes and cross-references only."""
+    require(doc.get("schema") == 1 and doc.get("task") == "C4v", "C4v header")
+    for key in ("exe_sha256", "lua_dll_sha256"):
+        require(re.fullmatch(r"[0-9a-f]{64}", doc.get(key, "")), "C4v " + key)
+    rows = {r["id"]: r for r in doc["rows"]}
+    require(len(rows) == len(doc["rows"]) and rows, "C4v duplicate/empty rows")
+    require(table == {k: r["status"] for k, r in rows.items()}, "C4v contract table differs from JSON rows")
+    aliases = set(doc["aliases"])
+    for r in doc["rows"]:
+        require(r["status"] in C4V_STATUS, r["id"] + ": status")
+        require(r["evidence"] and all(isinstance(e, str) and e for e in r["evidence"]), r["id"] + ": evidence")
+        require(isinstance(r["rule"], str) and r["rule"].strip() and type(r["moves_p2"]) is bool, r["id"] + ": rule/moves_p2")
+        if r["status"] == "UNKNOWN":
+            require(r.get("boundary", "").strip(), r["id"] + ": UNKNOWN needs a boundary")
+        if r["status"] == "BINARY":
+            require(len(r["evidence"]) >= 2 and any(e.split()[0] in aliases for e in r["evidence"]), r["id"] + ": BINARY needs an alias and two derivations")
+    for name, font in doc["fonts"].items():
+        require(re.fullmatch(r"[0-9a-f]{64}", font["sha256"]) and font["records"] > 0, name + ": font identity")
+    require(doc["pages"]["entries"] and all(re.fullmatch(r"[0-9a-f]{64}", p["sha256"]) for p in doc["pages"]["entries"].values()), "C4v page hashes")
+    ids, covered = set(), set()
+    for v in doc["vectors"]:
+        require(v["id"] not in ids and v["id"].startswith("c4v."), v["id"] + ": vector id")
+        ids.add(v["id"])
+        require(v["rows"] and set(v["rows"]) <= set(rows), v["id"] + ": unknown row")
+        require(all(rows[x]["status"] != "UNKNOWN" for x in v["rows"]), v["id"] + ": vector on UNKNOWN row")
+        require(isinstance(v["input"], dict) and isinstance(v["expected"], dict) and v["expected"], v["id"] + ": shape")
+        covered |= set(v["rows"])
+    require({k for k, r in rows.items() if r["status"] != "UNKNOWN"} <= covered, "C4v settled row without vector")
+    c = doc["counts"]
+    require(c == {"rows": len(rows), **{s.lower(): sum(r["status"] == s for r in rows.values()) for s in ("BINARY", "DATA", "CORPUS", "UNKNOWN")},
+                  "vectors": len(doc["vectors"]), "moves_p2": sum(r["moves_p2"] for r in rows.values())}, "C4v counts")
+    require(not re.search(r"(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}|host[/\\]+work[/\\]+analysis", json.dumps(doc)), "C4v private address/reference")
+    return len(rows), len(doc["vectors"])
+
+
+def validate_c4v(spec, self_test_only=False):
+    path = spec / "c4v-text.json"
+    require(path.stat().st_size <= LIMIT, "C4v json exceeds 1 MiB")
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    table = dict(re.findall(r"^\| (C4-TEXT-\d+) \| (BINARY|DATA|CORPUS|UNKNOWN) \|", (spec / "contracts/C4-TEXT.md").read_text(encoding="utf-8"), re.M))
+    if self_test_only:
+        unknown = next(r for r in doc["rows"] if r["status"] == "UNKNOWN")
+        for mutate in (lambda d: d["rows"][0].update(status="GUESS"), lambda d: d["vectors"][0].update(rows=["C4-TEXT-99"]),
+                       lambda d: d["counts"].update(rows=0), lambda d: d["rows"][d["rows"].index(unknown)].update(boundary=""),
+                       lambda d: d["vectors"][0].update(rows=[unknown["id"]]), lambda d: d["fonts"][next(iter(d["fonts"]))].update(sha256="0"),
+                       lambda d: d["aliases"].update(X="see 0x00504030")):
+            bad = copy.deepcopy(doc)
+            mutate(bad)
+            try:
+                c4v_check(bad, table)
+            except ValueError:
+                continue
+            raise AssertionError("C4v bad document accepted")
+        print("PASS: C4v 7 corrupted documents rejected.")
+        return
+    rows, vectors = c4v_check(doc, table)
+    print(f"PASS: C4v {rows} C4-TEXT rows, {vectors} vectors. Schema/references only; client NOT RUN.")
+
+
 def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -622,6 +686,9 @@ def main():
         FAMILIES = set(C6I_FILES.values())
         COMPUTATION = FAMILIES.copy()
         RULE_ROW = RULE_ROW.replace("C[245]-[A-Z]+", "(?:C[245]-[A-Z]+|C6-[A-Z]+3D)")
+    if args.suite == "c4v":
+        validate_c4v(Path(__file__).resolve().parents[1] / "spec", args.self_test)
+        return
     if args.suite == "c5p":
         validate_c5p(Path(__file__).resolve().parents[1] / "spec", args.self_test)
         return

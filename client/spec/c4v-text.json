@@ -1,0 +1,3736 @@
+{
+ "schema": 1,
+ "task": "C4v",
+ "exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+ "lua_dll_sha256": "f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35",
+ "aliases": {
+  "EXE-C4V-FONTLOAD": "The exe's ggxml font loader (anchor strings 'Could not load font xml file', 'No font padding specified', 'No font ascent specified'): appends '.ggxml' to the font name, then reads glyphs@spacing (required), glyphs@descent (required), glyphs@ascent (required), glyphs@ascadj (optional), textures@height and textures@width (required), then every texture, style and glyph element in document order.",
+  "EXE-C4V-GLYPH": "The per-glyph record builder called by EXE-C4V-FONTLOAD with (spacing, texture height, texture width): reads ch, u, v, width, height, a, b, c, originy (originx is not read); stores a float advance a+b+c, a padded quad and padded normalized UVs; ch 32 has width, height and padding forced to 0.",
+  "EXE-C4V-LINESTEP": "The font line-step accessor: integer (ascent+descent) loaded on the x87 stack, multiplied by the single-precision constant 1.2f (1.2000000476837158), stored with the FPU control word rounding field forced to chop (truncate), then the control word is restored.",
+  "EXE-C4V-MEASURE": "The literal width routine of the text control: decodes the string one code point at a time; when the control's password flag is set every code point becomes '*' (42); a code point absent from the bitmap font becomes 32; sums each glyph's float advance converted in the current (round-to-nearest) FPU mode. A separate control field selects a non-bitmap glyph provider (system font/IME path), not traced.",
+  "EXE-C4V-STYLE": "Font texture and style loaders: a texture reads name, src, allowcolor (alloweffects and inuse are not read) and pairs '<src>-index' through a DDS header marker; a style requires a name (may be empty, else 'Font style must have a name') and up to three layer elements whose 'tex' must name a loaded texture ('Layer texture not found'); no per-layer offset or color attribute is read.",
+  "EXE-C4V-KERN": "The exe carries a '.kern' extension string beside the font loader strings, but no instruction references it in the analysed program; no kerning table is read on the ggxml path. No *.kern file exists in the installation.",
+  "LUA-C4V-OSDATE": "lua51_Win32.dll (sha256 f58ceffe...0e35) os.date: a format beginning with '!' uses _gmtime64, otherwise _localtime64 (MSVCR90); '*t' returns a table; other formats are expanded one conversion at a time by MSVCR90 strftime into a 200-byte buffer.",
+  "PE-C4V-LOCALE": "PE import census: among CivilizationV_DX11.exe, lua51_Win32.dll, CvGameCoreDLLFinal Release.dll, CvLocalizationWin32Final Release.dll and CvGameDatabaseWin32Final Release.dll only lua51_Win32.dll imports MSVCR90 setlocale (for Lua os.setlocale); the exe imports _configthreadlocale but not setlocale.",
+  "SRC-C4V-EUI-TOPPANEL": "mods/(3a) VP - EUI Compatibility Files/ImprovedTopPanel/TopPanel.xml (sha256 adcbbfe06c57...) and TopPanel.lua (sha256 1161b88fe32a...) as frozen in the M2 profile (the winning TopPanel).",
+  "DATA-C4V-EUIOPTS": "user/ModUserData/Enhanced User Interface Options-1.db sha256 5f5e021f9e9b583f34df0f369ecf6962108953d0e4362436964e24b6658f53cb (equals the M2 profile's m2_userdata_inputs copy), read-only immutable: SimpleValues Clock=1; ClockMode, AlarmTime, AlarmIsOn absent.",
+  "A5-C4V-EARLY1": "stand/evidence/a5-m2-reference.json artifact r6-load2-early-1.png sha256 e8a15a97a16089c049731d484fdc3828ac6b9f173b032a02ac610818ca95975e: 1914x1051 client, scale 1, DPI 96, PrintWindow at 2026-10-16T20:54:53.353Z; owner log timezone UTC+03:00."
+ },
+ "rows": [
+  {
+   "id": "C4-TEXT-01",
+   "area": "glyph",
+   "status": "BINARY",
+   "evidence": [
+    "EXE-C4V-FONTLOAD",
+    "C2-TEXT-02",
+    "all six TwCenMT carry every required field"
+   ],
+   "rule": "A font is <name>.ggxml. Required: glyphs@spacing, @ascent, @descent, textures@width/@height, at least one texture, style and glyph. baseline = ascent - (ascadj if present else 2); the line-height basis is ascent+descent, taken before the ascadj subtraction. glyphs@fudgeadv, @count, @height, glyph@originx and texture@alloweffects/@inuse are not read: a client must not use them for layout. A missing required field is a load error, not a default.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-02",
+   "area": "glyph",
+   "status": "BINARY",
+   "evidence": [
+    "EXE-C4V-GLYPH",
+    "C2-TEXT-03",
+    "C4-GLYPHS-03"
+   ],
+   "rule": "Glyph record: advance = float(a+b+c). With spacing s, metric texture W x H and baseline B: quad x0=a-s, x1=a+width+s, y0=B-originy-s, y1=B+height-originy+s; UV u0=(u-s)/W, v0=(v-s)/H, u1=(u+width+s)/W, v1=(v+height+s)/H. Only for ch 32 are width, height and s forced to 0 (no ink, no padding); other zero-size glyphs (U+00A0 in all six fonts) keep a padded 2s x 2s quad.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-03",
+   "area": "glyph",
+   "status": "BINARY",
+   "evidence": [
+    "EXE-C4V-LINESTEP",
+    "C2-TEXT-02",
+    "C4-QTEXT-02 line steps 19,21,27"
+   ],
+   "rule": "Line step = trunc((ascent+descent) x 1.2f) with x87 chop. For integer bases 0..199 this equals int(base*1.2) in IEEE double, so the client's existing double formula is exact. TwCenMT14/16/18/20/22/24 line steps are 19/21/25/27/30/32.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-04",
+   "area": "glyph",
+   "status": "BINARY",
+   "evidence": [
+    "EXE-C4V-MEASURE",
+    "EXE-C4V-KERN",
+    "C2-TEXT-02/03"
+   ],
+   "rule": "Literal width = sum over decoded code points of round(advance); advances are integral, so this is the sum of a+b+c. Password controls measure '*' per code point. A code point absent from the font measures and draws as the space glyph. No pair kerning on this path.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-05",
+   "area": "glyph",
+   "status": "BINARY",
+   "evidence": [
+    "EXE-C4V-STYLE",
+    "C4-GLYPHS-01",
+    "ggxml styles of the six fonts"
+   ],
+   "rule": "A style is up to three layer textures named in the ggxml style, all drawn with the same glyph quad/UV; Shadow/Stroke/Soft looks are baked into the layer pages, not produced by an offset or a shader. Named style lookup per C4-GLYPHS-01; layer i takes palette color i (C4l rich text).",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-06",
+   "area": "glyph",
+   "status": "DATA",
+   "evidence": [
+    "game-ui:Fonts/Tw Cent MT/TwCenMT{14..24}.ggxml via the hashed Corpus",
+    "C4-TEXT-04"
+   ],
+   "rule": "The six TwCenMT ggxml (hashes, metrics, ASCII advances in fonts) each hold 195 records: ASCII 32-126 and U+00A0-U+00FF. There is no Cyrillic: a Russian string measures and draws as spaces (TwCenMT16 space = 4 per code point). TwCenMT16 digit advances are 9,9,9,8,9,8,9,8,8,9 for 0..9 and ':' is 4: digits are not tabular.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-07",
+   "area": "glyph",
+   "status": "DATA",
+   "evidence": [
+    "C2-SCALE-05/06",
+    "directory listing Assets/DLC/UI_4K/Fonts",
+    "UITextures.fpk entry hashes"
+   ],
+   "rule": "Page tier: at launcher scale S the tier is ceil(S) (C2-SCALE-05). At scale 1 the owner's Assets/DLC/UI_4K/Fonts holds no TwCenMT page (only OptionsMenu.lua/xml), so the 1x pages come from Resource/DX9/UITextures.fpk (30 pages + 30 index files, hashes in pages). P2 (scale 2) uses the x2 set (C7d). Metrics never change with the tier; only the sampled page does. A FHD comparison must render with the 1x pages; a P2/x2 client frame against A5's 1x frame compares different pages.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-08",
+   "area": "label",
+   "status": "BINARY",
+   "evidence": [
+    "EXE-C4V-MEASURE",
+    "EXE-C4V-LINESTEP",
+    "C2-TEXT-02/04/06/11",
+    "C4-QTEXT-01"
+   ],
+   "rule": "Label/TextButton extent: width = largest line advance (C4-TEXT-04), height = baseline + (lines-1) x (line step + LeadingOffset) (C2-TEXT-02); TextButton SetText copies that size to the control and reanchors (C4-QTEXT-01); a size change reflows its Stack at the next CalculateSize/ReprocessAnchoring (C4-QSTACK). Inline icons advance a+b+c of the icon font and do not change the line height (C4-GLYPHS-03/04). Truncation appends three '.' glyphs measured in the label font (C2-TEXT-06/11, e.g. the 120-unit city-name limit); wrapping per C2-TEXT-05/12/13. Glyph padding never enters the extent.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-09",
+   "area": "label",
+   "status": "UNKNOWN",
+   "evidence": [
+    "EXE-C4V-MEASURE",
+    "C2-TEXT-26"
+   ],
+   "rule": "ReduceOnTruncate, the non-bitmap (system font/IME) glyph provider, and whether the padded U+00A0 quad samples visible texels are not established.",
+   "moves_p2": false,
+   "boundary": "Static: ReduceOnTruncate is parsed by the text attribute parser but its consumer in the layout rebuild was not followed; the system-font provider branch was not followed. Measurement: render TwCenMT16 'A<U+00A0>A' and a TruncateWidth label with ReduceOnTruncate=1 at scale 1 and record control size and pixels."
+  },
+  {
+   "id": "C4-TEXT-10",
+   "area": "toppanel",
+   "status": "CORPUS",
+   "evidence": [
+    "SRC-C4V-EUI-TOPPANEL TopPanel.xml:2,38,110,117",
+    "TopPanel.lua:932-937",
+    "C4-QSTACK-06"
+   ],
+   "rule": "The winning TopPanel is EUI ImprovedTopPanel: Context Font TwCenMT16, FontStyle Base. TopPanelInfoStack L,T offset (4,6) growth Right padding 0; TopPanelDiploStack R,T offset (0,6) growth Left padding 10; CurrentTime is a TextButton, Hidden=1 in XML, shown only by the clock option (C4-TEXT-14). UpdateTopPanelNow calls CalculateSize on both stacks, then ReprocessAnchoring on both, then sets TopPanelBarL/R width to stack width + 15.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-11",
+   "area": "toppanel",
+   "status": "DATA",
+   "evidence": [
+    "c4q-data.json layout_scenarios",
+    "A5-C4V-EARLY1",
+    "C4-QSTACK-03/04/05"
+   ],
+   "rule": "At the A5 viewport 1914x1051 (scale 1) with the T128 texts of C4q and clock '23:54', C4-QSTACK-03..05 give the rects in vectors c4v.top.info/c4v.top.diplo. InfoStack is viewport-independent (width 611, bar 626); every DiploStack child is 3 units left of the C4q 1917 scenario plus the clock-width difference (23:54 = 38 vs 05:41 = 39): CurrentTime [1790,6,38,12], CurrentDate [1732,6,48,12], CurrentTurn [1662,6,60,12], MenuButton [1876,0,28,28]. Predicted text ink matches A5 early-1 for CurrentTurn and CurrentDate exactly and CurrentTime with x0 +1 (antialiased edge); five TwCenMT14 Stroke counters agree within the +/-2 x, +/-1 y search window.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-12",
+   "area": "toppanel",
+   "status": "DATA",
+   "evidence": [
+    "C4-TEXT-06",
+    "C4-QSTACK-03",
+    "C4-TEXT-11"
+   ],
+   "rule": "The clock width varies with the time: width('HH:MM') in TwCenMT16 ranges 37 ('03:33') to 40 ('00:00'). Every DiploStack child after CurrentTime in child order (CurrentDate ... GpIcon) and the stack/bar width shift by the same amount. Right-cluster positions are comparable only between frames whose clock strings have equal width.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-13",
+   "area": "toppanel",
+   "status": "UNKNOWN",
+   "evidence": [
+    "C4-QSTACK-08",
+    "A5-C4V-EARLY1"
+   ],
+   "rule": "Pixel placement of the image/button children (FaithIcon, resource images, GpIcon, InstantYieldsIcon) and of inline icons at FHD is not checked here; no native control-bound receipt exists.",
+   "moves_p2": false,
+   "boundary": "A5 early-1 is a transient R1 frame (NEXT TURN before the AI resumes); there is no native control-tree or bounds dump. Needs an authorized native measurement (control offset/size log or a settled idle capture); not obtainable statically."
+  },
+  {
+   "id": "C4-TEXT-14",
+   "area": "clock",
+   "status": "CORPUS",
+   "evidence": [
+    "SRC-C4V-EUI-TOPPANEL TopPanel.lua:108-109,188-190,3109-3114,3141-3157,3208",
+    "C2-TIME (SetUpdate cadence)"
+   ],
+   "rule": "CurrentTime is shown iff the EUI option Clock == 1; its format is g_clockFormats[ClockMode or 1] of {'%H:%M','%I:%M %p','%X','%c'}. ContextPtr:SetUpdate calls CurrentTime:SetText(os.date(format)) on every TopPanel update tick (no minute timer); the alarm uses os.time. Options are re-read on GameOptionsChanged and SetActivePlayer.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-15",
+   "area": "clock",
+   "status": "DATA",
+   "evidence": [
+    "DATA-C4V-EUIOPTS",
+    "C4-TEXT-14"
+   ],
+   "rule": "The owner's option DB has Clock=1 and no ClockMode, so the native format is '%H:%M' (24-hour, zero-padded) and CurrentTime is visible.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-16",
+   "area": "clock",
+   "status": "BINARY",
+   "evidence": [
+    "LUA-C4V-OSDATE",
+    "PE-C4V-LOCALE",
+    "c5j_source census: no 'setlocale' in any frozen .lua"
+   ],
+   "rule": "os.date('%H:%M') is local time: MSVCR90 _localtime64 (zone from TZ if set, else the Windows time zone, per the Microsoft CRT documentation), expanded by strftime in the C locale (nothing calls setlocale: only lua51 imports it and no frozen Lua source calls os.setlocale). '%H:%M' is locale-independent anyway.",
+   "moves_p2": false
+  },
+  {
+   "id": "C4-TEXT-17",
+   "area": "clock",
+   "status": "DATA",
+   "evidence": [
+    "A5-C4V-EARLY1",
+    "a5-m2-reference.json loads[0].first_captured_hud",
+    "C4-TEXT-16"
+   ],
+   "rule": "A5 corroborates local time: load 1 first HUD at 20:46:58Z showed 23:46; load 2 early-1 at 20:54:53Z shows 23:54; owner log zone UTC+03:00. Acceptance: the clock is SYNCHRONIZED only when the client frame's local wall-clock minute (same zone) equals the native capture's minute; otherwise record NOT SYNCHRONIZED with both strings, their widths (C4-TEXT-12) and frame UTC. Never pin, mask or fix the clock string.",
+   "moves_p2": false
+  }
+ ],
+ "fonts": {
+  "TwCenMT14": {
+   "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT14.ggxml",
+   "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b",
+   "declared": {
+    "spacing": 6,
+    "ascent": 12,
+    "descent": 4,
+    "ascadj": "2",
+    "fudgeadv": "0",
+    "count": "195",
+    "height": "14"
+   },
+   "texture_extent": [
+    512,
+    512
+   ],
+   "styles": [
+    "",
+    "Base",
+    "Shadow",
+    "Stroke",
+    "Soft",
+    "SoftShadow"
+   ],
+   "textures": [
+    {
+     "name": "",
+     "src": "TwCenMT14.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT14Base",
+     "src": "TwCenMT14Base.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT14Shadow",
+     "src": "TwCenMT14Shadow.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT14Stroke",
+     "src": "TwCenMT14Stroke.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT14Soft",
+     "src": "TwCenMT14Soft.dds",
+     "allowcolor": "1"
+    }
+   ],
+   "records": 195,
+   "non_ascii_first_last": [
+    160,
+    345
+   ],
+   "ascii_advances": {
+    " ": 4,
+    "!": 3,
+    "\"": 5,
+    "#": 10,
+    "$": 8,
+    "%": 12,
+    "&": 9,
+    "'": 3,
+    "(": 4,
+    ")": 4,
+    "*": 7,
+    "+": 9,
+    ",": 3,
+    "-": 5,
+    ".": 3,
+    "/": 7,
+    "0": 8,
+    "1": 7,
+    "2": 8,
+    "3": 8,
+    "4": 8,
+    "5": 8,
+    "6": 8,
+    "7": 7,
+    "8": 8,
+    "9": 8,
+    ":": 3,
+    ";": 4,
+    "<": 9,
+    "=": 9,
+    ">": 9,
+    "?": 5,
+    "@": 15,
+    "A": 8,
+    "B": 7,
+    "C": 8,
+    "D": 8,
+    "E": 6,
+    "F": 6,
+    "G": 12,
+    "H": 8,
+    "I": 3,
+    "J": 5,
+    "K": 8,
+    "L": 5,
+    "M": 11,
+    "N": 9,
+    "O": 11,
+    "P": 7,
+    "Q": 11,
+    "R": 7,
+    "S": 7,
+    "T": 5,
+    "U": 9,
+    "V": 8,
+    "W": 14,
+    "X": 8,
+    "Y": 7,
+    "Z": 8,
+    "[": 4,
+    "\\": 7,
+    "]": 4,
+    "^": 7,
+    "_": 7,
+    "`": 5,
+    "a": 8,
+    "b": 8,
+    "c": 6,
+    "d": 8,
+    "e": 8,
+    "f": 4,
+    "g": 8,
+    "h": 7,
+    "i": 4,
+    "j": 3,
+    "k": 6,
+    "l": 3,
+    "m": 9,
+    "n": 7,
+    "o": 7,
+    "p": 8,
+    "q": 8,
+    "r": 5,
+    "s": 5,
+    "t": 3,
+    "u": 7,
+    "v": 6,
+    "w": 9,
+    "x": 7,
+    "y": 7,
+    "z": 5,
+    "{": 5,
+    "|": 7,
+    "}": 5,
+    "~": 9
+   }
+  },
+  "TwCenMT16": {
+   "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT16.ggxml",
+   "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04",
+   "declared": {
+    "spacing": 6,
+    "ascent": 14,
+    "descent": 4,
+    "ascadj": "2",
+    "fudgeadv": "0",
+    "count": "195",
+    "height": "16"
+   },
+   "texture_extent": [
+    512,
+    512
+   ],
+   "styles": [
+    "",
+    "Base",
+    "Soft",
+    "Shadow",
+    "Stroke",
+    "SoftShadow"
+   ],
+   "textures": [
+    {
+     "name": "",
+     "src": "TwCenMT16.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT16Base",
+     "src": "TwCenMT16Base.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT16Soft",
+     "src": "TwCenMT16Soft.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT16Shadow",
+     "src": "TwCenMT16Shadow.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT16Stroke",
+     "src": "TwCenMT16Stroke.dds",
+     "allowcolor": "1"
+    }
+   ],
+   "records": 195,
+   "non_ascii_first_last": [
+    160,
+    345
+   ],
+   "ascii_advances": {
+    " ": 4,
+    "!": 3,
+    "\"": 6,
+    "#": 11,
+    "$": 9,
+    "%": 14,
+    "&": 11,
+    "'": 3,
+    "(": 4,
+    ")": 4,
+    "*": 8,
+    "+": 11,
+    ",": 4,
+    "-": 6,
+    ".": 4,
+    "/": 8,
+    "0": 9,
+    "1": 9,
+    "2": 9,
+    "3": 8,
+    "4": 9,
+    "5": 8,
+    "6": 9,
+    "7": 8,
+    "8": 8,
+    "9": 9,
+    ":": 4,
+    ";": 4,
+    "<": 10,
+    "=": 11,
+    ">": 10,
+    "?": 6,
+    "@": 16,
+    "A": 10,
+    "B": 8,
+    "C": 10,
+    "D": 10,
+    "E": 7,
+    "F": 7,
+    "G": 13,
+    "H": 9,
+    "I": 3,
+    "J": 7,
+    "K": 8,
+    "L": 6,
+    "M": 12,
+    "N": 10,
+    "O": 13,
+    "P": 8,
+    "Q": 13,
+    "R": 7,
+    "S": 8,
+    "T": 7,
+    "U": 9,
+    "V": 10,
+    "W": 16,
+    "X": 9,
+    "Y": 9,
+    "Z": 9,
+    "[": 4,
+    "\\": 8,
+    "]": 4,
+    "^": 8,
+    "_": 8,
+    "`": 5,
+    "a": 9,
+    "b": 9,
+    "c": 7,
+    "d": 9,
+    "e": 9,
+    "f": 5,
+    "g": 9,
+    "h": 7,
+    "i": 4,
+    "j": 4,
+    "k": 7,
+    "l": 3,
+    "m": 11,
+    "n": 7,
+    "o": 9,
+    "p": 9,
+    "q": 9,
+    "r": 5,
+    "s": 6,
+    "t": 4,
+    "u": 7,
+    "v": 7,
+    "w": 11,
+    "x": 8,
+    "y": 8,
+    "z": 7,
+    "{": 6,
+    "|": 9,
+    "}": 6,
+    "~": 10
+   }
+  },
+  "TwCenMT18": {
+   "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT18.ggxml",
+   "sha256": "8bcd4627341b7a06c49097cf7711fcc56c83f980861f10be18034a3515425429",
+   "declared": {
+    "spacing": 6,
+    "ascent": 16,
+    "descent": 5,
+    "ascadj": "4",
+    "fudgeadv": "0",
+    "count": "195",
+    "height": "18"
+   },
+   "texture_extent": [
+    512,
+    512
+   ],
+   "styles": [
+    "",
+    "Base",
+    "Shadow",
+    "Stroke",
+    "Soft",
+    "SoftShadow"
+   ],
+   "textures": [
+    {
+     "name": "",
+     "src": "TwCenMT18.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT18Base",
+     "src": "TwCenMT18Base.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT18Shadow",
+     "src": "TwCenMT18Shadow.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT18Stroke",
+     "src": "TwCenMT18Stroke.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT18 Soft",
+     "src": "TwCenMT18 Soft.dds",
+     "allowcolor": "1"
+    }
+   ],
+   "records": 195,
+   "non_ascii_first_last": [
+    160,
+    345
+   ],
+   "ascii_advances": {
+    " ": 5,
+    "!": 3,
+    "\"": 6,
+    "#": 12,
+    "$": 9,
+    "%": 15,
+    "&": 12,
+    "'": 3,
+    "(": 5,
+    ")": 5,
+    "*": 9,
+    "+": 11,
+    ",": 4,
+    "-": 6,
+    ".": 4,
+    "/": 9,
+    "0": 10,
+    "1": 9,
+    "2": 9,
+    "3": 9,
+    "4": 10,
+    "5": 9,
+    "6": 9,
+    "7": 9,
+    "8": 9,
+    "9": 9,
+    ":": 4,
+    ";": 5,
+    "<": 11,
+    "=": 11,
+    ">": 11,
+    "?": 7,
+    "@": 18,
+    "A": 11,
+    "B": 9,
+    "C": 10,
+    "D": 10,
+    "E": 7,
+    "F": 7,
+    "G": 14,
+    "H": 11,
+    "I": 3,
+    "J": 7,
+    "K": 9,
+    "L": 7,
+    "M": 14,
+    "N": 11,
+    "O": 14,
+    "P": 9,
+    "Q": 14,
+    "R": 9,
+    "S": 9,
+    "T": 8,
+    "U": 10,
+    "V": 11,
+    "W": 18,
+    "X": 10,
+    "Y": 9,
+    "Z": 9,
+    "[": 5,
+    "\\": 9,
+    "]": 5,
+    "^": 8,
+    "_": 9,
+    "`": 6,
+    "a": 9,
+    "b": 10,
+    "c": 7,
+    "d": 9,
+    "e": 9,
+    "f": 7,
+    "g": 9,
+    "h": 8,
+    "i": 4,
+    "j": 4,
+    "k": 7,
+    "l": 4,
+    "m": 11,
+    "n": 8,
+    "o": 9,
+    "p": 10,
+    "q": 9,
+    "r": 6,
+    "s": 6,
+    "t": 4,
+    "u": 8,
+    "v": 8,
+    "w": 12,
+    "x": 9,
+    "y": 9,
+    "z": 8,
+    "{": 6,
+    "|": 9,
+    "}": 6,
+    "~": 11
+   }
+  },
+  "TwCenMT20": {
+   "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT20.ggxml",
+   "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16",
+   "declared": {
+    "spacing": 6,
+    "ascent": 18,
+    "descent": 5,
+    "ascadj": "5",
+    "fudgeadv": "0",
+    "count": "195",
+    "height": "20"
+   },
+   "texture_extent": [
+    512,
+    512
+   ],
+   "styles": [
+    "",
+    "Base",
+    "Stroke",
+    "Shadow",
+    "Soft",
+    "SoftShadow"
+   ],
+   "textures": [
+    {
+     "name": "",
+     "src": "TwCenMT20.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT20Stroke",
+     "src": "TwCenMT20Stroke.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT20Shadow",
+     "src": "TwCenMT20Shadow.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT20Base",
+     "src": "TwCenMT20Base.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT20Soft",
+     "src": "TwCenMT20Soft.dds",
+     "allowcolor": "1"
+    }
+   ],
+   "records": 195,
+   "non_ascii_first_last": [
+    160,
+    345
+   ],
+   "ascii_advances": {
+    " ": 5,
+    "!": 4,
+    "\"": 7,
+    "#": 13,
+    "$": 11,
+    "%": 17,
+    "&": 13,
+    "'": 3,
+    "(": 5,
+    ")": 6,
+    "*": 9,
+    "+": 12,
+    ",": 4,
+    "-": 6,
+    ".": 5,
+    "/": 10,
+    "0": 11,
+    "1": 11,
+    "2": 11,
+    "3": 10,
+    "4": 11,
+    "5": 11,
+    "6": 11,
+    "7": 10,
+    "8": 11,
+    "9": 11,
+    ":": 5,
+    ";": 6,
+    "<": 12,
+    "=": 12,
+    ">": 12,
+    "?": 8,
+    "@": 20,
+    "A": 12,
+    "B": 10,
+    "C": 12,
+    "D": 12,
+    "E": 8,
+    "F": 8,
+    "G": 15,
+    "H": 11,
+    "I": 4,
+    "J": 7,
+    "K": 10,
+    "L": 8,
+    "M": 15,
+    "N": 13,
+    "O": 16,
+    "P": 10,
+    "Q": 16,
+    "R": 10,
+    "S": 9,
+    "T": 9,
+    "U": 12,
+    "V": 12,
+    "W": 20,
+    "X": 11,
+    "Y": 11,
+    "Z": 10,
+    "[": 5,
+    "\\": 10,
+    "]": 6,
+    "^": 9,
+    "_": 10,
+    "`": 7,
+    "a": 11,
+    "b": 11,
+    "c": 7,
+    "d": 11,
+    "e": 10,
+    "f": 7,
+    "g": 11,
+    "h": 9,
+    "i": 5,
+    "j": 5,
+    "k": 9,
+    "l": 4,
+    "m": 14,
+    "n": 9,
+    "o": 10,
+    "p": 11,
+    "q": 11,
+    "r": 6,
+    "s": 7,
+    "t": 5,
+    "u": 9,
+    "v": 9,
+    "w": 13,
+    "x": 10,
+    "y": 10,
+    "z": 8,
+    "{": 7,
+    "|": 11,
+    "}": 7,
+    "~": 12
+   }
+  },
+  "TwCenMT22": {
+   "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT22.ggxml",
+   "sha256": "cc34055436e177b365a51aba2616e9cfe7b8127a2c3f5b24fa55f47daa711b36",
+   "declared": {
+    "spacing": 6,
+    "ascent": 19,
+    "descent": 6,
+    "ascadj": "4",
+    "fudgeadv": "0",
+    "count": "195",
+    "height": "22"
+   },
+   "texture_extent": [
+    512,
+    512
+   ],
+   "styles": [
+    "",
+    "Base",
+    "Shadow",
+    "Stroke",
+    "Soft",
+    "SoftShadow"
+   ],
+   "textures": [
+    {
+     "name": "",
+     "src": "TwCenMT22.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT22Base",
+     "src": "TwCenMT22Base.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT22Shadow",
+     "src": "TwCenMT22Shadow.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT22Soft",
+     "src": "TwCenMT22Soft.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT22Stroke",
+     "src": "TwCenMT22Stroke.dds",
+     "allowcolor": "1"
+    }
+   ],
+   "records": 195,
+   "non_ascii_first_last": [
+    160,
+    345
+   ],
+   "ascii_advances": {
+    " ": 6,
+    "!": 4,
+    "\"": 8,
+    "#": 15,
+    "$": 11,
+    "%": 18,
+    "&": 15,
+    "'": 4,
+    "(": 6,
+    ")": 6,
+    "*": 9,
+    "+": 13,
+    ",": 5,
+    "-": 7,
+    ".": 5,
+    "/": 11,
+    "0": 12,
+    "1": 12,
+    "2": 12,
+    "3": 12,
+    "4": 12,
+    "5": 11,
+    "6": 12,
+    "7": 12,
+    "8": 11,
+    "9": 12,
+    ":": 5,
+    ";": 6,
+    "<": 13,
+    "=": 13,
+    ">": 13,
+    "?": 9,
+    "@": 22,
+    "A": 13,
+    "B": 11,
+    "C": 13,
+    "D": 12,
+    "E": 9,
+    "F": 9,
+    "G": 17,
+    "H": 13,
+    "I": 4,
+    "J": 9,
+    "K": 11,
+    "L": 9,
+    "M": 17,
+    "N": 14,
+    "O": 17,
+    "P": 11,
+    "Q": 17,
+    "R": 11,
+    "S": 11,
+    "T": 10,
+    "U": 12,
+    "V": 13,
+    "W": 22,
+    "X": 12,
+    "Y": 12,
+    "Z": 11,
+    "[": 6,
+    "\\": 11,
+    "]": 6,
+    "^": 10,
+    "_": 11,
+    "`": 7,
+    "a": 12,
+    "b": 11,
+    "c": 9,
+    "d": 12,
+    "e": 11,
+    "f": 8,
+    "g": 12,
+    "h": 10,
+    "i": 5,
+    "j": 5,
+    "k": 9,
+    "l": 4,
+    "m": 14,
+    "n": 10,
+    "o": 11,
+    "p": 11,
+    "q": 12,
+    "r": 7,
+    "s": 7,
+    "t": 5,
+    "u": 10,
+    "v": 9,
+    "w": 14,
+    "x": 11,
+    "y": 11,
+    "z": 10,
+    "{": 8,
+    "|": 12,
+    "}": 7,
+    "~": 13
+   }
+  },
+  "TwCenMT24": {
+   "path": "game/Assets/UI/Fonts/Tw Cent MT/TwCenMT24.ggxml",
+   "sha256": "637041b2ed571fe70fc45681fc148385b5eaebe76166a69cfd4287197d5f0a59",
+   "declared": {
+    "spacing": 6,
+    "ascent": 21,
+    "descent": 6,
+    "ascadj": "4",
+    "fudgeadv": "0",
+    "count": "195",
+    "height": "24"
+   },
+   "texture_extent": [
+    512,
+    512
+   ],
+   "styles": [
+    "",
+    "Stroke",
+    "Base",
+    "Shadow",
+    "Soft",
+    "SoftShadow"
+   ],
+   "textures": [
+    {
+     "name": "",
+     "src": "TwCenMT24.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT24Stroke",
+     "src": "TwCenMT24Stroke.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT24Base",
+     "src": "TwCenMT24Base.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT24Shadow",
+     "src": "TwCenMT24Shadow.dds",
+     "allowcolor": "1"
+    },
+    {
+     "name": "TwCenMT24Soft",
+     "src": "TwCenMT24Soft.dds",
+     "allowcolor": "1"
+    }
+   ],
+   "records": 195,
+   "non_ascii_first_last": [
+    160,
+    345
+   ],
+   "ascii_advances": {
+    " ": 7,
+    "!": 5,
+    "\"": 8,
+    "#": 16,
+    "$": 12,
+    "%": 21,
+    "&": 16,
+    "'": 4,
+    "(": 6,
+    ")": 6,
+    "*": 11,
+    "+": 17,
+    ",": 5,
+    "-": 7,
+    ".": 5,
+    "/": 12,
+    "0": 13,
+    "1": 14,
+    "2": 14,
+    "3": 13,
+    "4": 13,
+    "5": 13,
+    "6": 13,
+    "7": 14,
+    "8": 12,
+    "9": 13,
+    ":": 5,
+    ";": 6,
+    "<": 17,
+    "=": 17,
+    ">": 17,
+    "?": 9,
+    "@": 24,
+    "A": 15,
+    "B": 12,
+    "C": 15,
+    "D": 15,
+    "E": 10,
+    "F": 10,
+    "G": 18,
+    "H": 15,
+    "I": 6,
+    "J": 9,
+    "K": 14,
+    "L": 9,
+    "M": 19,
+    "N": 16,
+    "O": 18,
+    "P": 12,
+    "Q": 18,
+    "R": 12,
+    "S": 12,
+    "T": 11,
+    "U": 14,
+    "V": 15,
+    "W": 24,
+    "X": 13,
+    "Y": 14,
+    "Z": 12,
+    "[": 7,
+    "\\": 12,
+    "]": 7,
+    "^": 11,
+    "_": 12,
+    "`": 8,
+    "a": 13,
+    "b": 13,
+    "c": 10,
+    "d": 13,
+    "e": 12,
+    "f": 9,
+    "g": 13,
+    "h": 10,
+    "i": 5,
+    "j": 5,
+    "k": 10,
+    "l": 6,
+    "m": 16,
+    "n": 10,
+    "o": 12,
+    "p": 13,
+    "q": 13,
+    "r": 8,
+    "s": 8,
+    "t": 6,
+    "u": 10,
+    "v": 11,
+    "w": 16,
+    "x": 12,
+    "y": 12,
+    "z": 11,
+    "{": 8,
+    "|": 14,
+    "}": 8,
+    "~": 17
+   }
+  }
+ },
+ "pages": {
+  "fpk": {
+   "path": "game/Resource/DX9/UITextures.fpk",
+   "sha256": "4d80faba3cd32ae6584444d6bddfda5ba479671a48bafbd7d259a94b2ab17a82"
+  },
+  "entries": {
+   "twcenmt14-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "cb2e87ab3a4c6ce3d31e437496a5d5301b1187de2e5270ea438a53263e372e11",
+    "bytes": 8320,
+    "stored": [
+     64,
+     64
+    ]
+   },
+   "twcenmt14.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "5d1cb4cad38d311c0a74a6ff1d030177a6f6ae6de0683c648725565765ab44c9",
+    "bytes": 39488,
+    "stored": [
+     328,
+     120
+    ]
+   },
+   "twcenmt14base-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "3e4b2252518148240da734872239d7a6f5c8b5e5737e60787be72639c9473b43",
+    "bytes": 8320,
+    "stored": [
+     64,
+     64
+    ]
+   },
+   "twcenmt14base.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "edfa1f90d9fe6511943e0a79140d603b4023ca4cc7f8530c99304a6a8bfbece2",
+    "bytes": 39488,
+    "stored": [
+     328,
+     120
+    ]
+   },
+   "twcenmt14shadow-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "fe01ef3d4b1dca158a9a3e0135d914c737517fd0ea2ebf107fb759fec9c987be",
+    "bytes": 8320,
+    "stored": [
+     64,
+     64
+    ]
+   },
+   "twcenmt14shadow.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "500c42ed0ec80d561656807242fc4d5332e9ff620489067d2c651f3e09d04b22",
+    "bytes": 45184,
+    "stored": [
+     256,
+     176
+    ]
+   },
+   "twcenmt14soft-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "8f32330780d4f975ed4fef5f25c6cb57217ad734b5891fffaedea053501fff42",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt14soft.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "17c5cba17690ca8f6ec070c83a0d906856d1d71d159a19db34759154d2878446",
+    "bytes": 35008,
+    "stored": [
+     436,
+     80
+    ]
+   },
+   "twcenmt14stroke-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "cdac99b9e78cdf5c7133b3562b78e311656ea678c67bbbb004600151f02094ce",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt14stroke.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "04155df5831f98a69ab5f08b6f63e11a088e658ee24f93152243164b822cc933",
+    "bytes": 28208,
+    "stored": [
+     180,
+     156
+    ]
+   },
+   "twcenmt16-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "5167c89297e154eb7a3b85f3c6021d4a44e86c123f78f945775fe385ed00c030",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt16.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "a0da72ec9a0b161539f5c7ee3abc3c64f20ed2df9192f89416e6d0f9ffe1725b",
+    "bytes": 20672,
+    "stored": [
+     428,
+     48
+    ]
+   },
+   "twcenmt16base-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "1e81fc9cdc6461f06e8441bf03520fb1706c2f1ae83d068138b5d416c29516c2",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt16base.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "fd892f4eb98130d0af825fb43c98a55bbdf17a411e422e8f01481e74cd5b0c85",
+    "bytes": 20672,
+    "stored": [
+     428,
+     48
+    ]
+   },
+   "twcenmt16shadow-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "f5204dc38d71fffb2eacdf3f6109c9b873bb57099afef152d6aeabf8a4cff2fa",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt16shadow.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "2eb7153e02f737a5d4383d9d5d48369478bea5484c19c9234f2d818c5c3acf62",
+    "bytes": 24176,
+    "stored": [
+     668,
+     36
+    ]
+   },
+   "twcenmt16soft-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "47723def6c6eaa9ab771847cce6712bb16cc7b6ebe7e64b4da7a42ddcd422614",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt16soft.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "337a4634c24eba4489e19cd3754f876b5d146a464091f9019779af477fe500ae",
+    "bytes": 41120,
+    "stored": [
+     244,
+     168
+    ]
+   },
+   "twcenmt16stroke-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "11cea652797d261388e39d32dd9f4fabbedabf685b2cb4530d3d8a747924f26e",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt16stroke.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "d879d49f21f5d330603d5d91a622d192d5bfcf908954cfeaf3473bfb63a5f15e",
+    "bytes": 25440,
+    "stored": [
+     452,
+     56
+    ]
+   },
+   "twcenmt18 soft-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "cadb92318bede481a96f072c2372f68d2a318679124c290cfa1483b16a23bf13",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt18 soft.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "0af887f4850e76d747a57aeed28146a56e32d239d215b24a0d078e3ba5c44edd",
+    "bytes": 48672,
+    "stored": [
+     296,
+     164
+    ]
+   },
+   "twcenmt18-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "b3a13cfbd664847112480901672706fe98fa64dfb1b9f618a55d492e3131a167",
+    "bytes": 8320,
+    "stored": [
+     64,
+     64
+    ]
+   },
+   "twcenmt18.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "89f99b7ec54e046f866a79bbd7d613e359d2b9aaf066cea30070f254edd76bb7",
+    "bytes": 45120,
+    "stored": [
+     296,
+     152
+    ]
+   },
+   "twcenmt18base-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "ae6a22f0ff8d1859d44f28166ea750185a132b0f2e64ce099b7885273e42f8b9",
+    "bytes": 8320,
+    "stored": [
+     64,
+     64
+    ]
+   },
+   "twcenmt18base.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "efd99d545bb3bab474ac1e1adc4d747e14e5078db84f0e8f745f6c0141e35333",
+    "bytes": 45120,
+    "stored": [
+     296,
+     152
+    ]
+   },
+   "twcenmt18shadow-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "b4eae9f8d65e183c73867a0d57a100d1bbc6f99b92e4312f79da3fb53123803e",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt18shadow.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "96db47321411171984a89228655f09dad934b9385a4e0d4815932cb2187338ad",
+    "bytes": 24096,
+    "stored": [
+     428,
+     56
+    ]
+   },
+   "twcenmt18stroke-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "55045e2e71e494c47122082626c652bcc8c0b9648efa3c2359b0d1ddaca01529",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt18stroke.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "75ef9e0b03c3d1ae6a40dd8cbe04694df0379f4282a21e833695058e2eeed370",
+    "bytes": 31376,
+    "stored": [
+     252,
+     124
+    ]
+   },
+   "twcenmt20-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "ab5c9474b6e8546cc0cf1a29d6d72e23f6bd5cbd328d15c07733d5b844e5a935",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt20.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "a68aa1b1e3400143804dbd20a7fd5575516688f56ec3874d586c4ed50e1fe92a",
+    "bytes": 22832,
+    "stored": [
+     172,
+     132
+    ]
+   },
+   "twcenmt20base-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "1b1ab883c13f44509c50c28ccc259d4ff2f7daa27419d2cb92106ee176748574",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt20base.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "76e293494ef82dfcc71eb2c158280063d9b040d7fa7ecfb70d68d5783ed38f5d",
+    "bytes": 22832,
+    "stored": [
+     172,
+     132
+    ]
+   },
+   "twcenmt20shadow-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "26121f54a14646ebcc88b764e0ae21b4ce3ba5d7ad7cd518423a96faa935ae0c",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt20shadow.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "3ee37058bd201b1c9742a128da83f939a4db3c0480773af5e45af73ec877af0f",
+    "bytes": 26752,
+    "stored": [
+     208,
+     128
+    ]
+   },
+   "twcenmt20soft-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "1dd7c4f0634c2684a62b9a5270623cf92e61594f68039b922723db677019537f",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt20soft.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "f721547f6df28398cec2487fa7b9887294e5dbfae96fecadb4864b2c8e88d575",
+    "bytes": 60240,
+    "stored": [
+     884,
+     68
+    ]
+   },
+   "twcenmt20stroke-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "c47b6dc9e084ec283a86c001c4896c42b1211d60ea4a3b1ae785685eb4986fd2",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt20stroke.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "8a85756311f92d8061cf0372f2c7d5e0cc235446b760d5abf04af230dbf91df4",
+    "bytes": 28208,
+    "stored": [
+     180,
+     156
+    ]
+   },
+   "twcenmt22-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "49af45493e6ff7b249c37c24a588c1951f0a7d46e249f25f3fe0aea2dc73e4cf",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt22.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "be21aa0268b56f923944b3379082b013915269cc04095fcacbbf1a6379e89ee6",
+    "bytes": 25424,
+    "stored": [
+     204,
+     124
+    ]
+   },
+   "twcenmt22base-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "5216a465361454353fd5c239de8363d9687768478bfa5422b0a1ecc9fd6c8bba",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt22base.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "9e6ffd255e9c5e4328ba1b3d8b3002feb4a0a1a3b7ebf7f2a7500c9791f8e908",
+    "bytes": 25424,
+    "stored": [
+     204,
+     124
+    ]
+   },
+   "twcenmt22shadow-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "2e85c94a653039c677511b88401750aac94939cf9e67f8f4d0f5801917743479",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt22shadow.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "dc13de308848e2bc0d28d6eb25c206979c01278e5582f8cc66cf110d9c397d72",
+    "bytes": 30304,
+    "stored": [
+     184,
+     164
+    ]
+   },
+   "twcenmt22soft-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "332bae2b7e64abfaa790713a5a2636c338c73fa37a343b28fdc59df8119cfb26",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt22soft.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "ca0df525e586e53a6623b15ab01a1567819b494d139fcda50a157726912bae46",
+    "bytes": 71760,
+    "stored": [
+     484,
+     148
+    ]
+   },
+   "twcenmt22stroke-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "37628bd36755411eac1f78a6d9262989f8f836225ca39f3f8b11a6bb954f82e2",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt22stroke.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "312ed3dbdb192ed67c5d773a8fc27289ce27cf510a0988e993671cef74cd9fcd",
+    "bytes": 37248,
+    "stored": [
+     232,
+     160
+    ]
+   },
+   "twcenmt24-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "efa836517cdb75a2769dc8ae045e39975f8f25820b728304bc52445c99fa9a20",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt24.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "21bff3911a219346a4381700dadb02690fe81d34d2c2561049df54063062bd82",
+    "bytes": 30272,
+    "stored": [
+     628,
+     48
+    ]
+   },
+   "twcenmt24base-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "c0d73b343a4df38c276b35d9578d2a593d06b371362ab76b246cba90e3e0d49c",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt24base.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "f8988636e942d45b72d16f4d68ac032e73e84a8fc306f29bf1f5140d230e7808",
+    "bytes": 30272,
+    "stored": [
+     628,
+     48
+    ]
+   },
+   "twcenmt24shadow-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "5c34925837926ec3cd2b8b7d9478e00cd18938b74c54d021ee7ddef748c80f1c",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt24shadow.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "0ff809161638916a9a182f31f97b0a98c9e470b09c7f3b5ff43398564b83d191",
+    "bytes": 34128,
+    "stored": [
+     340,
+     100
+    ]
+   },
+   "twcenmt24soft-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "d589d536111ffc024c76f30918d23953afe90dd6e29658cafa5723098194d009",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt24soft.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "64a2ec3b6db7ad67a8db6dc3696ce810013db69f137fd314282ed80ff893c09a",
+    "bytes": 73488,
+    "stored": [
+     524,
+     140
+    ]
+   },
+   "twcenmt24stroke-index.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "9c024dbeb714cdbd238c502e81931ee29ce0841d2441965ee7b4a4d81006ac31",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "twcenmt24stroke.dds": {
+    "tier": "1x UITextures.fpk",
+    "sha256": "440bd635f62c8ee77d72a481ba4c72d27fe4eba2e67324681e8c0964f92de211",
+    "bytes": 36192,
+    "stored": [
+     196,
+     184
+    ]
+   },
+   "x2/TwCenMT14-index.dds": {
+    "tier": "x2",
+    "sha256": "c852bb21020e6fec403e54ccbfbfef27d4f642d4d9f2b9707d94cfcad3fdfb08",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT14.dds": {
+    "tier": "x2",
+    "sha256": "2e167e589209679c1df8738c781087d6ca4f9ebeda38362fb7e12889eb8a89a3",
+    "bytes": 80768,
+    "stored": [
+     288,
+     280
+    ]
+   },
+   "x2/TwCenMT14Base-index.dds": {
+    "tier": "x2",
+    "sha256": "98d4b5374c3438e257b7d8813fe49b3c1b62f3c513e866f775c9629f54925b2a",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT14Base.dds": {
+    "tier": "x2",
+    "sha256": "3ca4617bbd5c8d27be1787aadfb6c38c37189e2cf588a45d0b5dbd10446880ca",
+    "bytes": 80768,
+    "stored": [
+     288,
+     280
+    ]
+   },
+   "x2/TwCenMT14Shadow-index.dds": {
+    "tier": "x2",
+    "sha256": "6f44ea0a6d544b99b6532ee1f6af74fb3c01b43c17cb78e664ba6f3c849195a2",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT14Shadow.dds": {
+    "tier": "x2",
+    "sha256": "fdfb40389749f47acf59b66957224e293a747bea7ed3d6c814bff92777ccfd0c",
+    "bytes": 118464,
+    "stored": [
+     344,
+     344
+    ]
+   },
+   "x2/TwCenMT14Soft-index.dds": {
+    "tier": "x2",
+    "sha256": "2ad1aff3165494a08b943da9fefe635c0815e5b3e3fadf5267f7204e49798d41",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT14Soft.dds": {
+    "tier": "x2",
+    "sha256": "b3d4ade5048b95974b5f0cc5766740ef225b4307d93869b3e8d5d3178bb70972",
+    "bytes": 169856,
+    "stored": [
+     416,
+     408
+    ]
+   },
+   "x2/TwCenMT14Stroke-index.dds": {
+    "tier": "x2",
+    "sha256": "c711f8787d41418046b8fe84b4aa0fa9f62fedbf4badb22e1edf182e4d300d79",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT14Stroke.dds": {
+    "tier": "x2",
+    "sha256": "799103eaf23f08153995e58f064c2c34afef78e5082a1d85aff5f87219f7c45a",
+    "bytes": 160128,
+    "stored": [
+     400,
+     400
+    ]
+   },
+   "x2/TwCenMT16-index.dds": {
+    "tier": "x2",
+    "sha256": "55c6cf1f8d8e742e929f5f2297432df68d9e26ef82e3f443928d38b740a625dd",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT16.dds": {
+    "tier": "x2",
+    "sha256": "3e8bbc3f52af67e36ac534a66d979e5727eda75b667fcb2a07f4ee8fa3df7a99",
+    "bytes": 90112,
+    "stored": [
+     304,
+     296
+    ]
+   },
+   "x2/TwCenMT16Base-index.dds": {
+    "tier": "x2",
+    "sha256": "79ed2d1d410f059a6da52a8c3424d81a2867184775a69b5c8d185a8981851af0",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT16Base.dds": {
+    "tier": "x2",
+    "sha256": "8222953cd52287465155fd4a7f88a5e937c847dff9deccc978d33b0c403625ba",
+    "bytes": 90112,
+    "stored": [
+     304,
+     296
+    ]
+   },
+   "x2/TwCenMT16Shadow-index.dds": {
+    "tier": "x2",
+    "sha256": "46751b38b535ed7093f5e097ec82cc2932c531633dace13ff3445f895a4ae14e",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT16Shadow.dds": {
+    "tier": "x2",
+    "sha256": "d27782b02c0546e74345e2159c801bee0aa43e0c2e8c44b8d54459e4125a05e6",
+    "bytes": 118464,
+    "stored": [
+     344,
+     344
+    ]
+   },
+   "x2/TwCenMT16Soft-index.dds": {
+    "tier": "x2",
+    "sha256": "98dcb3fd1fee27c3ea7340f3e1ef8fec7e52ea3a53e35aca8d252861fe12c198",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT16Soft.dds": {
+    "tier": "x2",
+    "sha256": "8d92ff8a8138038f3170d9f24aa301aa3ec59e97fc8982e9d9d7b69f0c0a190f",
+    "bytes": 204416,
+    "stored": [
+     456,
+     448
+    ]
+   },
+   "x2/TwCenMT16Stroke-index.dds": {
+    "tier": "x2",
+    "sha256": "9ccb0bd088d50346c1ef5bb567831075929b1643814946d14b9fcf6f24535bb7",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT16Stroke.dds": {
+    "tier": "x2",
+    "sha256": "5b0632dcb2a5fd21ae9087326a55bdb6b19265ff7f22ca721a7a9f3b8205978d",
+    "bytes": 141504,
+    "stored": [
+     376,
+     376
+    ]
+   },
+   "x2/TwCenMT18 Soft-index.dds": {
+    "tier": "x2",
+    "sha256": "acd39af2e358c85ade03819663117a55a87027eecf8187169cbd959a89a35298",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT18 Soft.dds": {
+    "tier": "x2",
+    "sha256": "12dba3244adf1b8cc20556fca6a2825edc6adee6eb31de6d0b4b2f936b8b5366",
+    "bytes": 222912,
+    "stored": [
+     472,
+     472
+    ]
+   },
+   "x2/TwCenMT18-index.dds": {
+    "tier": "x2",
+    "sha256": "9fe26d978bc134192799a8b2d4e49de1fcdf80f6ec38bb6373edf63adef8e1cf",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT18.dds": {
+    "tier": "x2",
+    "sha256": "5a8fd76f1dbc0bb0c078d620d5abedbf26261709bc2b1cb62f93ba35efa26795",
+    "bytes": 97472,
+    "stored": [
+     312,
+     312
+    ]
+   },
+   "x2/TwCenMT18Base-index.dds": {
+    "tier": "x2",
+    "sha256": "abc95bdd6030f828f5ae54f859f8f8648df0fbd319b6b5bbc17e05a851c7b4c0",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT18Base.dds": {
+    "tier": "x2",
+    "sha256": "a5a93f4b3c35a61206cfbb3e7de2af6c4b4cf7bf12dd0cc145f7393453147085",
+    "bytes": 97472,
+    "stored": [
+     312,
+     312
+    ]
+   },
+   "x2/TwCenMT18Shadow-index.dds": {
+    "tier": "x2",
+    "sha256": "b3d15541a6ffeffe0e14e5c0412557b6dec4fd5e1c57485d4ca89de4613c29bd",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT18Shadow.dds": {
+    "tier": "x2",
+    "sha256": "16e7a563cd95761cc3ecafc09e5226c151ac3dec229eb2592723aa25751f2c02",
+    "bytes": 138496,
+    "stored": [
+     376,
+     368
+    ]
+   },
+   "x2/TwCenMT18Stroke-index.dds": {
+    "tier": "x2",
+    "sha256": "7b57d50718a13eaea6c4211e15a0d2f4277bb4568918ee45d8690b5bccd6cf9a",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT18Stroke.dds": {
+    "tier": "x2",
+    "sha256": "34e87d11fb56c60a8d10f6d6f9c8f83c49bbb1c5ac5ed7a8c2591973fefa146a",
+    "bytes": 173184,
+    "stored": [
+     416,
+     416
+    ]
+   },
+   "x2/TwCenMT20-index.dds": {
+    "tier": "x2",
+    "sha256": "09f1243fe18758e460b8b66360d013c8e26cdc6118cad43ee98c43ad04627e22",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT20.dds": {
+    "tier": "x2",
+    "sha256": "1f6828a22f1079fe4b870ad014f5ee3a92ac1c873a2a2b54a52a4371b3990f3a",
+    "bytes": 99968,
+    "stored": [
+     320,
+     312
+    ]
+   },
+   "x2/TwCenMT20Base-index.dds": {
+    "tier": "x2",
+    "sha256": "f5982a0465318792bcbac14952e3928354c58d10fa2b79d4dbcbacb010b6cc85",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT20Base.dds": {
+    "tier": "x2",
+    "sha256": "bcef7edcea8b5d36b3fb73d915a514e4524791224b455b05a4995755cd609f02",
+    "bytes": 99968,
+    "stored": [
+     320,
+     312
+    ]
+   },
+   "x2/TwCenMT20Shadow-index.dds": {
+    "tier": "x2",
+    "sha256": "80427f5f76b80e8206e1faff4b981692f6720fd89938356a02fb498ff04330df",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT20Shadow.dds": {
+    "tier": "x2",
+    "sha256": "409c0256a3fd5fc3d083809ac34cda37d1074a71e708cfc57349e230d5d3aa68",
+    "bytes": 132608,
+    "stored": [
+     368,
+     360
+    ]
+   },
+   "x2/TwCenMT20Soft-index.dds": {
+    "tier": "x2",
+    "sha256": "c61c1c86a26efe33fa12acee1f8ca2427401455bf3b76b210ab3e632b61fadf7",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT20Soft.dds": {
+    "tier": "x2",
+    "sha256": "dd78719b2628e6a3dd313cce71dd848883d66b65609abd8ec8cf608cffe60b6e",
+    "bytes": 270528,
+    "stored": [
+     520,
+     520
+    ]
+   },
+   "x2/TwCenMT20Stroke-index.dds": {
+    "tier": "x2",
+    "sha256": "b9b74a8935ee54459ae5ef92ae737786862f749d82008c46883abfcf25f39752",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT20Stroke.dds": {
+    "tier": "x2",
+    "sha256": "b0f937f133624944613debd1604f1da9261c41d32fce6eded7c1b0da6cfc0fda",
+    "bytes": 166592,
+    "stored": [
+     408,
+     408
+    ]
+   },
+   "x2/TwCenMT22-index.dds": {
+    "tier": "x2",
+    "sha256": "cfd6aadacf739e524e4280a8c90752afe79aa7a95f4fc72839119c422ce3ae92",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT22.dds": {
+    "tier": "x2",
+    "sha256": "5a1cca39873b302688a9f364bb1ecdab5a9eaffaee88c2a0e476a78ea537d42c",
+    "bytes": 118464,
+    "stored": [
+     344,
+     344
+    ]
+   },
+   "x2/TwCenMT22Base-index.dds": {
+    "tier": "x2",
+    "sha256": "bc8037b495e99ee52111d74ca0111d8db7b7f4bc1fac4e12f25c77ce58be18ec",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT22Base.dds": {
+    "tier": "x2",
+    "sha256": "71c9d715a38ae81cb6a5313c43fca39299063b4bdcf3b72dc21c408cb52229dc",
+    "bytes": 118464,
+    "stored": [
+     344,
+     344
+    ]
+   },
+   "x2/TwCenMT22Shadow-index.dds": {
+    "tier": "x2",
+    "sha256": "9a5ebb99b7a1f6ffc14267f6e601f7298411e503dc7744620d2f07365abee305",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT22Shadow.dds": {
+    "tier": "x2",
+    "sha256": "ee9cfa03ab9ff46b3cab538de39090e1e800519c8a1bc54000c20f7fddf0ee42",
+    "bytes": 173184,
+    "stored": [
+     416,
+     416
+    ]
+   },
+   "x2/TwCenMT22Soft-index.dds": {
+    "tier": "x2",
+    "sha256": "5bf0233db8908fd0e7f035eecca1c7aa7ca50833bccdc562072a4007371a96bb",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT22Soft.dds": {
+    "tier": "x2",
+    "sha256": "28d64a737c8aef0220dab612e07627c1830b9637893c4a00bfa50b8f55a7c3c0",
+    "bytes": 318208,
+    "stored": [
+     568,
+     560
+    ]
+   },
+   "x2/TwCenMT22Stroke-index.dds": {
+    "tier": "x2",
+    "sha256": "59eab3547cb69a259c105fe19757cb708e123b0fb96743680f02b980b728def1",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT22Stroke.dds": {
+    "tier": "x2",
+    "sha256": "e1c39d5b7e89b6e689a7598037580adc04a4485a0a2eeeff1b9e08eb332eed49",
+    "bytes": 226688,
+    "stored": [
+     480,
+     472
+    ]
+   },
+   "x2/TwCenMT24-index.dds": {
+    "tier": "x2",
+    "sha256": "9e70461b644389148e0f9284ac1b0c356f8755aba2fa9ca41c06526e242f7c59",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT24.dds": {
+    "tier": "x2",
+    "sha256": "f3a66efb9215b768d3c94ebfc5b4cd7298731b31227fdc2fb7be69d411fe7d68",
+    "bytes": 135552,
+    "stored": [
+     368,
+     368
+    ]
+   },
+   "x2/TwCenMT24Base-index.dds": {
+    "tier": "x2",
+    "sha256": "1168ee5e37939980a78ce9b73aca87bed41a9b564ca9667114ea7a68c02f69a8",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT24Base.dds": {
+    "tier": "x2",
+    "sha256": "2cc84c8ab96699ef9a02948d7457589e34aabe48dced5d582dcf8c1874a8a851",
+    "bytes": 135552,
+    "stored": [
+     368,
+     368
+    ]
+   },
+   "x2/TwCenMT24Shadow-index.dds": {
+    "tier": "x2",
+    "sha256": "6984d3fd5c9227427e212bacb0ea55d7f19d3813043f503a0aa977f36ceb85a9",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT24Shadow.dds": {
+    "tier": "x2",
+    "sha256": "edd648c7229cc33b3b654ba31fc56ff1cdfbaeadd8a4a62a36ee7abe8c611789",
+    "bytes": 169856,
+    "stored": [
+     416,
+     408
+    ]
+   },
+   "x2/TwCenMT24Soft-index.dds": {
+    "tier": "x2",
+    "sha256": "0e00bb907e84b3dedb9e16c7ea07ef6831411cb18fcfb6e5cf9dfc765c583777",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT24Soft.dds": {
+    "tier": "x2",
+    "sha256": "1c9a2a2862c66f82d9fa9feaf0cd25c50de014c829ec6e7798a48c5e40369bf5",
+    "bytes": 331904,
+    "stored": [
+     576,
+     576
+    ]
+   },
+   "x2/TwCenMT24Stroke-index.dds": {
+    "tier": "x2",
+    "sha256": "eb15832d6cbbdcd1aec657c985b7abefe37f8c1bde3dbc9c0b077e8ca6dcc71f",
+    "bytes": 32896,
+    "stored": [
+     128,
+     128
+    ]
+   },
+   "x2/TwCenMT24Stroke.dds": {
+    "tier": "x2",
+    "sha256": "e9cf8d36465c557889a552daf1451253978b152b36df0724fd599444cc315c59",
+    "bytes": 226688,
+    "stored": [
+     480,
+     472
+    ]
+   },
+   "x3/TwCenMT14-index.dds": {
+    "tier": "x3",
+    "sha256": "2ada3dca84152337d02ae87124fefb1fae6a7e3a6e56954317cde11503e1fa54",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT14.dds": {
+    "tier": "x3",
+    "sha256": "2602e79739279f07f6cf49ff8ccefc33c4b55b0bbd85c329a9ccfc6efaaf12d4",
+    "bytes": 135552,
+    "stored": [
+     368,
+     368
+    ]
+   },
+   "x3/TwCenMT14Base-index.dds": {
+    "tier": "x3",
+    "sha256": "b8336ba85d7c1e5dba674ff270de25a437b91bd5aaffb76e20b6a40aa9201ebc",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT14Base.dds": {
+    "tier": "x3",
+    "sha256": "0fe8730014e91353d37b6a17c53bbcbc15fca117f11525fa6ec703fd8d50a6da",
+    "bytes": 135552,
+    "stored": [
+     368,
+     368
+    ]
+   },
+   "x3/TwCenMT14Shadow-index.dds": {
+    "tier": "x3",
+    "sha256": "e7722e2837c4cd8535772ac251999465f2d32b4087a7de0cf1e68799bd75d38d",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT14Shadow.dds": {
+    "tier": "x3",
+    "sha256": "3aaf798e9c52435f5d4059476925654c1d3596acbbfdd01d135bc04921bb0b5c",
+    "bytes": 200832,
+    "stored": [
+     448,
+     448
+    ]
+   },
+   "x3/TwCenMT14Soft-index.dds": {
+    "tier": "x3",
+    "sha256": "b7f185cec10a6a758e26c9a914d8afa5b910133e0e114ab7154178be61520ebf",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT14Soft.dds": {
+    "tier": "x3",
+    "sha256": "d7a22cd3fd1f95b9bac7ff22312ed63e6cc3a9f90babd403274617f53fc8bc85",
+    "bytes": 322752,
+    "stored": [
+     568,
+     568
+    ]
+   },
+   "x3/TwCenMT14Stroke-index.dds": {
+    "tier": "x3",
+    "sha256": "f1c97a7d51ff9716760ad4f82b258a09f9e8f59252ed7ea5bda8a919277c7e55",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT14Stroke.dds": {
+    "tier": "x3",
+    "sha256": "dc84d0e21e39c156af72aa2f82ee820b100bdfa9d9cd22182134415c9ffbe586",
+    "bytes": 274688,
+    "stored": [
+     528,
+     520
+    ]
+   },
+   "x3/TwCenMT16-index.dds": {
+    "tier": "x3",
+    "sha256": "45ed7b4809c26a4c3bcdea06e0ae10cd54cfd088fab39b495f08849bc539f8ce",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT16.dds": {
+    "tier": "x3",
+    "sha256": "78f2ae8835310834316042469f18639001959fab68dfe5bd5d5a1d2504c7c878",
+    "bytes": 150656,
+    "stored": [
+     392,
+     384
+    ]
+   },
+   "x3/TwCenMT16Base-index.dds": {
+    "tier": "x3",
+    "sha256": "6ecd6444b26c854bfeb564cde1e02baa1f5a6e544b038115e56a2a654991b00f",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT16Base.dds": {
+    "tier": "x3",
+    "sha256": "0b29a6ee302a953a7074002bed6ac71d94fa7808d30c77ff8b926d32c8ca0abf",
+    "bytes": 150656,
+    "stored": [
+     392,
+     384
+    ]
+   },
+   "x3/TwCenMT16Shadow-index.dds": {
+    "tier": "x3",
+    "sha256": "82c52df451a395e39b0bb6c0011df8916bc93ae50de8d4750d21cf36e1454527",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT16Shadow.dds": {
+    "tier": "x3",
+    "sha256": "bf22b55d9e915aa18a7b9659119170c4c45650efd801f8eff93e0b568bab5481",
+    "bytes": 219136,
+    "stored": [
+     472,
+     464
+    ]
+   },
+   "x3/TwCenMT16Soft-index.dds": {
+    "tier": "x3",
+    "sha256": "4035e7682053e5059e5e792c35f6557fcf1dd071f471881b75a9689bf70979b5",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT16Soft.dds": {
+    "tier": "x3",
+    "sha256": "f69b5696b19c157634efc5c2e436393a1c822203c7bea9c7e6b5073b368f6e4e",
+    "bytes": 430464,
+    "stored": [
+     656,
+     656
+    ]
+   },
+   "x3/TwCenMT16Stroke-index.dds": {
+    "tier": "x3",
+    "sha256": "a1a2e69d4b6e10cc6c31c24fc54b000908bcad3c67336ad109233e88d0a00126",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT16Stroke.dds": {
+    "tier": "x3",
+    "sha256": "7fe15b009fee7031a4db3690f607128ecb09d534694f1fb58ae001945c8a4d19",
+    "bytes": 291712,
+    "stored": [
+     544,
+     536
+    ]
+   },
+   "x3/TwCenMT18 Soft-index.dds": {
+    "tier": "x3",
+    "sha256": "066634f1fe5d0eb2c4c19f2158dc8459e8f5f0fb07fab545e9b4c527871f23cf",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT18 Soft.dds": {
+    "tier": "x3",
+    "sha256": "aa371cf88326c278f231a898fed424f0dc832d72fbf88843f7915cfc005dd8e2",
+    "bytes": 462528,
+    "stored": [
+     680,
+     680
+    ]
+   },
+   "x3/TwCenMT18-index.dds": {
+    "tier": "x3",
+    "sha256": "120ff4cfac64e2259dc8bb560f7674b0a966cce288f1925f72b7ac02f2acb00f",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT18.dds": {
+    "tier": "x3",
+    "sha256": "9caba95730223ca9cb0eb87744fe68d9a5ede797e220158365a7dfe8eda0b59d",
+    "bytes": 163328,
+    "stored": [
+     408,
+     400
+    ]
+   },
+   "x3/TwCenMT18Base-index.dds": {
+    "tier": "x3",
+    "sha256": "98ffd382f1e1ef8acc9ffde6b73b1d590a33bf2b60bd735b4d4d1040ab24f0eb",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT18Base.dds": {
+    "tier": "x3",
+    "sha256": "126f91145199c3f161bd35a742c44e5d899c91c92ad8cf94ea137f790dde2d2d",
+    "bytes": 163328,
+    "stored": [
+     408,
+     400
+    ]
+   },
+   "x3/TwCenMT18Shadow-index.dds": {
+    "tier": "x3",
+    "sha256": "83e9cd65678b36f32bc5063fcf1224904638f5305f8d534f6e9cb733911be471",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT18Shadow.dds": {
+    "tier": "x3",
+    "sha256": "9273f443f070683d20c6c2dd6eeac1bdfe20b0d0573960ccd9eaa0ae1d4bb86c",
+    "bytes": 246144,
+    "stored": [
+     496,
+     496
+    ]
+   },
+   "x3/TwCenMT18Stroke-index.dds": {
+    "tier": "x3",
+    "sha256": "59fc42bf5dc8738f18c546484f73ce7228566f327c8fc34f0f5c6dedf2a817d4",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT18Stroke.dds": {
+    "tier": "x3",
+    "sha256": "90f437431ccbfab6461900b24d03e737dc0645244c64f61dce31b86073bb2a61",
+    "bytes": 313728,
+    "stored": [
+     560,
+     560
+    ]
+   },
+   "x3/TwCenMT20-index.dds": {
+    "tier": "x3",
+    "sha256": "935486a7c42ef70eba06726c1a83836a7c743496a7cb038dcbae3aaa75f335a6",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT20.dds": {
+    "tier": "x3",
+    "sha256": "c21de082b0364cec9b121d3e0ce92257c65dadfcacb79dfe9d8b6c789a1c2674",
+    "bytes": 153792,
+    "stored": [
+     392,
+     392
+    ]
+   },
+   "x3/TwCenMT20Base-index.dds": {
+    "tier": "x3",
+    "sha256": "6ff5d1c71d84c492256689370df582a56b750709cf0ce7508a385ed445c3e467",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT20Base.dds": {
+    "tier": "x3",
+    "sha256": "9a6e967892d1fd3384c86caed1630d27c35890ea4fa3fde69507562bc6311eb9",
+    "bytes": 153792,
+    "stored": [
+     392,
+     392
+    ]
+   },
+   "x3/TwCenMT20Shadow-index.dds": {
+    "tier": "x3",
+    "sha256": "3b34c9903cc03577516372dc1dfe433f6fe6935b2bb0cd46f98718ebd736f4c5",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT20Shadow.dds": {
+    "tier": "x3",
+    "sha256": "8306f2b881895cc893b00aa2633a30a98270a570d0f216ec5fd8209678bf5e92",
+    "bytes": 234368,
+    "stored": [
+     488,
+     480
+    ]
+   },
+   "x3/TwCenMT20Soft-index.dds": {
+    "tier": "x3",
+    "sha256": "c4996bc0c1f41445e210ed964da1510ccaea67fd56f7394b0aefe264f8ebb8c4",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT20Soft.dds": {
+    "tier": "x3",
+    "sha256": "0a17c437a32e3f143d8b00717fa2479a2306c379804829b8dd98e95235eda7d7",
+    "bytes": 547712,
+    "stored": [
+     744,
+     736
+    ]
+   },
+   "x3/TwCenMT20Stroke-index.dds": {
+    "tier": "x3",
+    "sha256": "a0e0561190fb6b61cec10932e1ae3f8859e28fff1cc465fd9dfb49db224f3a7d",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT20Stroke.dds": {
+    "tier": "x3",
+    "sha256": "3e968ee1f8cf708a2e1e47628f65c0028793a30f58e86684574e79d06df47705",
+    "bytes": 309248,
+    "stored": [
+     560,
+     552
+    ]
+   },
+   "x3/TwCenMT22-index.dds": {
+    "tier": "x3",
+    "sha256": "8c75db83e52c06e3c33c02ef148a536e44a9922bc3e19ebf131321699adf4812",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT22.dds": {
+    "tier": "x3",
+    "sha256": "44cfbb58d6a29137efa98a11edd4e9eed8d93866847b369a6a15384b8ca4518b",
+    "bytes": 215424,
+    "stored": [
+     464,
+     464
+    ]
+   },
+   "x3/TwCenMT22Base-index.dds": {
+    "tier": "x3",
+    "sha256": "0356bb03c262631e3a19c18c509f5c69849849204490711e9b39f79638b01f7c",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT22Base.dds": {
+    "tier": "x3",
+    "sha256": "bb841222073657c9c6be4cf90465e3f6d37bff223875786e2b27dc4c9d2181f3",
+    "bytes": 215424,
+    "stored": [
+     464,
+     464
+    ]
+   },
+   "x3/TwCenMT22Shadow-index.dds": {
+    "tier": "x3",
+    "sha256": "310eb9e770fde8f43bc64b29a449fc14bd1871c7830477928cb3e5701342a103",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT22Shadow.dds": {
+    "tier": "x3",
+    "sha256": "4f1e00164a64e4b758adf83f8d815c1d2b49693661c11e35cf70321eb7363703",
+    "bytes": 304832,
+    "stored": [
+     552,
+     552
+    ]
+   },
+   "x3/TwCenMT22Soft-index.dds": {
+    "tier": "x3",
+    "sha256": "62abf8a8635b98f906537ff79c29dc57f88b5c8749b8005a5e8b8270929173d4",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT22Soft.dds": {
+    "tier": "x3",
+    "sha256": "852a28b95fe1bbacd74f8e24a2681af36269a2773bf263a5b0241a1643573fb9",
+    "bytes": 679104,
+    "stored": [
+     824,
+     824
+    ]
+   },
+   "x3/TwCenMT22Stroke-index.dds": {
+    "tier": "x3",
+    "sha256": "327723e16a127789819c29662e55451233d1a678c96840a479359e0b7de5227c",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT22Stroke.dds": {
+    "tier": "x3",
+    "sha256": "019f6e0994137c1c5ae80009c5199b72416e8b456cd79e509ab4af2eff2007e9",
+    "bytes": 379584,
+    "stored": [
+     616,
+     616
+    ]
+   },
+   "x3/TwCenMT24-index.dds": {
+    "tier": "x3",
+    "sha256": "59b1830cc136dcee19bef553abda7308165f60911650132a230edaf11fdb32b2",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT24.dds": {
+    "tier": "x3",
+    "sha256": "1c6aec899560f5962533868579e7eacc3d8fc7a4e6052d9ca29b08d0c7948839",
+    "bytes": 222912,
+    "stored": [
+     472,
+     472
+    ]
+   },
+   "x3/TwCenMT24Base-index.dds": {
+    "tier": "x3",
+    "sha256": "24115a0e72090ac42277f5e30a197a04e4833f0e1fdd554b6d378ed9e0e24528",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT24Base.dds": {
+    "tier": "x3",
+    "sha256": "c4551382f28d451a9c76abae89e57205bdd95192996b818cafb73bc806b72c2d",
+    "bytes": 222912,
+    "stored": [
+     472,
+     472
+    ]
+   },
+   "x3/TwCenMT24Shadow-index.dds": {
+    "tier": "x3",
+    "sha256": "a05a808771b8262415f00dfa4eef4af275f45be3c285847e666b80cc20ca0595",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT24Shadow.dds": {
+    "tier": "x3",
+    "sha256": "5a93df157e4a81ed19f66c24a912f3407927c9803aaa77f64fbbebd969797f85",
+    "bytes": 318208,
+    "stored": [
+     568,
+     560
+    ]
+   },
+   "x3/TwCenMT24Soft-index.dds": {
+    "tier": "x3",
+    "sha256": "34f68991cef67c64da88603e13636a9492bd4f6b7baaf37e98b97cd11f568c2d",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT24Soft.dds": {
+    "tier": "x3",
+    "sha256": "d61e0f02eeac4d6183a9826593e475f64cd72f63a37f378be7da14bd6b46e7a1",
+    "bytes": 712448,
+    "stored": [
+     848,
+     840
+    ]
+   },
+   "x3/TwCenMT24Stroke-index.dds": {
+    "tier": "x3",
+    "sha256": "f627a40a8c90881ff180af44bbcdd27f1d2aed5044aebe9d79b9e503cc945d8e",
+    "bytes": 73856,
+    "stored": [
+     192,
+     192
+    ]
+   },
+   "x3/TwCenMT24Stroke.dds": {
+    "tier": "x3",
+    "sha256": "4b3a70e4ebf966f288ff43bef2f60b7d80bb802c10a86f9e623ea9adb65a556f",
+    "bytes": 394496,
+    "stored": [
+     632,
+     624
+    ]
+   }
+  }
+ },
+ "vectors": [
+  {
+   "id": "c4v.font.TwCenMT14",
+   "rows": [
+    "C4-TEXT-01",
+    "C4-TEXT-03",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT14",
+    "sha256": "a274d7a427925c9a89591fb01e33bb0d1bc65c433f25aa58f0a52de8696f197b"
+   },
+   "expected": {
+    "baseline": 10,
+    "line_basis": 16,
+    "line_step": 19,
+    "spacing": 6,
+    "texture_extent": [
+     512,
+     512
+    ],
+    "records": 195
+   }
+  },
+  {
+   "id": "c4v.font.TwCenMT16",
+   "rows": [
+    "C4-TEXT-01",
+    "C4-TEXT-03",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "sha256": "fbfc8d6a16508dad67dd4f676a36cdb4b3c8be8268ae97d74bc84f775108ee04"
+   },
+   "expected": {
+    "baseline": 12,
+    "line_basis": 18,
+    "line_step": 21,
+    "spacing": 6,
+    "texture_extent": [
+     512,
+     512
+    ],
+    "records": 195
+   }
+  },
+  {
+   "id": "c4v.font.TwCenMT18",
+   "rows": [
+    "C4-TEXT-01",
+    "C4-TEXT-03",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT18",
+    "sha256": "8bcd4627341b7a06c49097cf7711fcc56c83f980861f10be18034a3515425429"
+   },
+   "expected": {
+    "baseline": 12,
+    "line_basis": 21,
+    "line_step": 25,
+    "spacing": 6,
+    "texture_extent": [
+     512,
+     512
+    ],
+    "records": 195
+   }
+  },
+  {
+   "id": "c4v.font.TwCenMT20",
+   "rows": [
+    "C4-TEXT-01",
+    "C4-TEXT-03",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT20",
+    "sha256": "dd54569d3f320f7bcd355d5c0870e073d3afc073e89ce26c3788c07ea4a0eb16"
+   },
+   "expected": {
+    "baseline": 13,
+    "line_basis": 23,
+    "line_step": 27,
+    "spacing": 6,
+    "texture_extent": [
+     512,
+     512
+    ],
+    "records": 195
+   }
+  },
+  {
+   "id": "c4v.font.TwCenMT22",
+   "rows": [
+    "C4-TEXT-01",
+    "C4-TEXT-03",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT22",
+    "sha256": "cc34055436e177b365a51aba2616e9cfe7b8127a2c3f5b24fa55f47daa711b36"
+   },
+   "expected": {
+    "baseline": 15,
+    "line_basis": 25,
+    "line_step": 30,
+    "spacing": 6,
+    "texture_extent": [
+     512,
+     512
+    ],
+    "records": 195
+   }
+  },
+  {
+   "id": "c4v.font.TwCenMT24",
+   "rows": [
+    "C4-TEXT-01",
+    "C4-TEXT-03",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT24",
+    "sha256": "637041b2ed571fe70fc45681fc148385b5eaebe76166a69cfd4287197d5f0a59"
+   },
+   "expected": {
+    "baseline": 17,
+    "line_basis": 27,
+    "line_step": 32,
+    "spacing": 6,
+    "texture_extent": [
+     512,
+     512
+    ],
+    "records": 195
+   }
+  },
+  {
+   "id": "c4v.glyph.plus16",
+   "rows": [
+    "C4-TEXT-02"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "ch": 43,
+    "u": 314,
+    "v": 6,
+    "width": 9,
+    "height": 9,
+    "a": 1,
+    "b": 10,
+    "c": 0,
+    "originy": 10
+   },
+   "expected": {
+    "advance": 11,
+    "quad": [
+     -5,
+     -4,
+     16,
+     17
+    ],
+    "uv": [
+     0.6015625,
+     0.0,
+     0.642578125,
+     0.041015625
+    ]
+   }
+  },
+  {
+   "id": "c4v.glyph.space16",
+   "rows": [
+    "C4-TEXT-02"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "ch": 32
+   },
+   "expected": {
+    "advance": 4,
+    "quad": [
+     0,
+     12,
+     0,
+     12
+    ],
+    "ink": false
+   }
+  },
+  {
+   "id": "c4v.linestep.float",
+   "rows": [
+    "C4-TEXT-03"
+   ],
+   "input": {
+    "bases": [
+     0,
+     199
+    ]
+   },
+   "expected": {
+    "double_equals_float_chop": true
+   }
+  },
+  {
+   "id": "c4v.measure.Turn_128",
+   "rows": [
+    "C4-TEXT-04",
+    "C4-TEXT-08"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "text": "Turn: 128"
+   },
+   "expected": {
+    "size": [
+     60,
+     12
+    ]
+   }
+  },
+  {
+   "id": "c4v.measure.800_BC",
+   "rows": [
+    "C4-TEXT-04",
+    "C4-TEXT-08"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "text": "800 BC"
+   },
+   "expected": {
+    "size": [
+     48,
+     12
+    ]
+   }
+  },
+  {
+   "id": "c4v.measure.2354",
+   "rows": [
+    "C4-TEXT-04",
+    "C4-TEXT-08"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "text": "23:54"
+   },
+   "expected": {
+    "size": [
+     38,
+     12
+    ]
+   }
+  },
+  {
+   "id": "c4v.measure.cyrillic",
+   "rows": [
+    "C4-TEXT-04",
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "text": "Привет"
+   },
+   "expected": {
+    "size": [
+     24,
+     12
+    ],
+    "drawn_as": "six space glyphs"
+   }
+  },
+  {
+   "id": "c4v.measure.password",
+   "rows": [
+    "C4-TEXT-04"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "text": "abc",
+    "password": true
+   },
+   "expected": {
+    "width": 24
+   }
+  },
+  {
+   "id": "c4v.measure.nokern",
+   "rows": [
+    "C4-TEXT-04"
+   ],
+   "input": {
+    "font": "TwCenMT22",
+    "text": "AV"
+   },
+   "expected": {
+    "width": 26
+   }
+  },
+  {
+   "id": "c4v.style.stroke16",
+   "rows": [
+    "C4-TEXT-05"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "style": "Stroke"
+   },
+   "expected": {
+    "layers": [
+     "TwCenMT16Base",
+     "TwCenMT16Stroke"
+    ],
+    "layer_offsets": null
+   }
+  },
+  {
+   "id": "c4v.data.digits16",
+   "rows": [
+    "C4-TEXT-06"
+   ],
+   "input": {
+    "font": "TwCenMT16"
+   },
+   "expected": {
+    "digit_advances": [
+     9,
+     9,
+     9,
+     8,
+     9,
+     8,
+     9,
+     8,
+     8,
+     9
+    ],
+    "colon": 4,
+    "cyrillic_records": 0,
+    "repertoire": "ASCII 32-126 + U+00A0-U+00FF"
+   }
+  },
+  {
+   "id": "c4v.pages.TwCenMT16",
+   "rows": [
+    "C4-TEXT-07"
+   ],
+   "input": {
+    "font": "TwCenMT16",
+    "page": "TwCenMT16.dds"
+   },
+   "expected": {
+    "tier1": "a0da72ec9a0b161539f5c7ee3abc3c64f20ed2df9192f89416e6d0f9ffe1725b",
+    "x2": "3e8bbc3f52af67e36ac534a66d979e5727eda75b667fcb2a07f4ee8fa3df7a99",
+    "x3": "78f2ae8835310834316042469f18639001959fab68dfe5bd5d5a1d2504c7c878",
+    "scale1_active_fonts_dir": [
+     "OptionsMenu.lua",
+     "OptionsMenu.xml"
+    ]
+   }
+  },
+  {
+   "id": "c4v.label.date",
+   "rows": [
+    "C4-TEXT-08"
+   ],
+   "input": {
+    "control": "CurrentDate",
+    "font": "TwCenMT16",
+    "text": "800 BC"
+   },
+   "expected": {
+    "control_size": [
+     48,
+     12
+    ]
+   }
+  },
+  {
+   "id": "c4v.top.info",
+   "rows": [
+    "C4-TEXT-10",
+    "C4-TEXT-11"
+   ],
+   "input": {
+    "viewport": [
+     1914,
+     1051
+    ],
+    "scale": 1
+   },
+   "expected": {
+    "stack_width": 611.0,
+    "bar_width": 626.0,
+    "rects": {
+     "SciencePerTurn": [
+      4.0,
+      6.0,
+      55,
+      12
+     ],
+     "ScienceTurns": [
+      59.0,
+      15.0,
+      7,
+      10
+     ],
+     "ScienceBox": [
+      66.0,
+      0.0,
+      6,
+      30
+     ],
+     "anonymous-4": [
+      72.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "CultureString": [
+      82.0,
+      6.0,
+      51,
+      12
+     ],
+     "CultureTurns": [
+      133.0,
+      15.0,
+      16,
+      10
+     ],
+     "CultureBox": [
+      149.0,
+      0.0,
+      6,
+      30
+     ],
+     "anonymous-8": [
+      155.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "FaithString": [
+      165.0,
+      6.0,
+      51,
+      12
+     ],
+     "FaithIcon": [
+      209.0,
+      -11,
+      45,
+      45
+     ],
+     "FaithTurns": [
+      242.0,
+      15,
+      16,
+      10
+     ],
+     "FaithBox": [
+      258.0,
+      0.0,
+      6,
+      30
+     ],
+     "anonymous-13": [
+      264.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "GoldPerTurn": [
+      274.0,
+      6.0,
+      69,
+      12
+     ],
+     "anonymous-15": [
+      343.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "HappinessString": [
+      353.0,
+      6.0,
+      109,
+      12
+     ],
+     "anonymous-17": [
+      462.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "GoldenAgeString": [
+      472.0,
+      6.0,
+      22,
+      12
+     ],
+     "HappyTurns": [
+      494.0,
+      15.0,
+      24,
+      10
+     ],
+     "HappyBox": [
+      518.0,
+      0.0,
+      6,
+      30
+     ],
+     "anonymous-21": [
+      524.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "UnitSupplyString": [
+      534.0,
+      6.0,
+      67,
+      12
+     ],
+     "anonymous-26": [
+      601.0,
+      6.0,
+      10.0,
+      1.0
+     ],
+     "anonymous-27": [
+      611.0,
+      6.0,
+      4,
+      12
+     ]
+    }
+   }
+  },
+  {
+   "id": "c4v.top.diplo",
+   "rows": [
+    "C4-TEXT-10",
+    "C4-TEXT-11"
+   ],
+   "input": {
+    "viewport": [
+     1914,
+     1051
+    ],
+    "scale": 1,
+    "clock": "23:54"
+   },
+   "expected": {
+    "stack_width": 610.0,
+    "bar_width": 625.0,
+    "rects": {
+     "MenuButton": [
+      1876.0,
+      0.0,
+      28,
+      28
+     ],
+     "CivilopediaButton": [
+      1838.0,
+      0.0,
+      28,
+      28
+     ],
+     "CurrentTime": [
+      1790.0,
+      6.0,
+      38,
+      12
+     ],
+     "CurrentDate": [
+      1732.0,
+      6.0,
+      48,
+      12
+     ],
+     "CurrentTurn": [
+      1662.0,
+      6.0,
+      60,
+      12
+     ],
+     "InternationalTradeRoutes": [
+      1600.0,
+      6.0,
+      52,
+      12
+     ],
+     "LuxuryResources": [
+      1568.0,
+      6.0,
+      22,
+      12
+     ],
+     "ResourceImage-0": [
+      1519.0,
+      -7,
+      45,
+      45
+     ],
+     "ResourceImage-1": [
+      1482.0,
+      -7,
+      45,
+      45
+     ],
+     "ResourceImage-2": [
+      1445.0,
+      -7,
+      45,
+      45
+     ],
+     "anonymous-8": [
+      1452.0,
+      6.0,
+      1.0,
+      1.0
+     ],
+     "TourismString": [
+      1396.0,
+      6.0,
+      46,
+      12
+     ],
+     "InstantYieldsIcon": [
+      1364.0,
+      6.0,
+      22,
+      12
+     ],
+     "GpBox": [
+      1348.0,
+      0.0,
+      6,
+      30
+     ],
+     "GpTurns": [
+      1325.0,
+      15.0,
+      22,
+      10
+     ],
+     "GpIcon": [
+      1299.0,
+      -2,
+      30,
+      30
+     ]
+    }
+   }
+  },
+  {
+   "id": "c4v.top.a5check",
+   "rows": [
+    "C4-TEXT-11"
+   ],
+   "input": {
+    "png_sha256": "e8a15a97a16089c049731d484fdc3828ac6b9f173b032a02ac610818ca95975e",
+    "threshold": "max(R,G,B)>110"
+   },
+   "expected": {
+    "rows": [
+     {
+      "id": "CurrentTime",
+      "text": "23:54",
+      "predicted_ink": [
+       1791,
+       7,
+       1827,
+       18
+      ],
+      "a5_ink": [
+       1792,
+       7,
+       1827,
+       18
+      ],
+      "delta": [
+       1,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "CurrentDate",
+      "text": "800 BC",
+      "predicted_ink": [
+       1732,
+       7,
+       1780,
+       18
+      ],
+      "a5_ink": [
+       1732,
+       7,
+       1780,
+       18
+      ],
+      "delta": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "CurrentTurn",
+      "text": "Turn: 128",
+      "predicted_ink": [
+       1662,
+       7,
+       1722,
+       18
+      ],
+      "a5_ink": [
+       1662,
+       7,
+       1722,
+       18
+      ],
+      "delta": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "ScienceTurns",
+      "text": "7",
+      "predicted_ink": [
+       59,
+       16,
+       67,
+       26
+      ],
+      "a5_ink": [
+       59,
+       16,
+       69,
+       27
+      ],
+      "delta": [
+       0,
+       0,
+       2,
+       1
+      ]
+     },
+     {
+      "id": "CultureTurns",
+      "text": "36",
+      "predicted_ink": [
+       134,
+       15,
+       148,
+       25
+      ],
+      "a5_ink": [
+       134,
+       16,
+       147,
+       25
+      ],
+      "delta": [
+       0,
+       1,
+       -1,
+       0
+      ]
+     },
+     {
+      "id": "FaithTurns",
+      "text": "30",
+      "predicted_ink": [
+       243,
+       16,
+       257,
+       25
+      ],
+      "a5_ink": [
+       243,
+       16,
+       257,
+       25
+      ],
+      "delta": [
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     {
+      "id": "HappyTurns",
+      "text": "290",
+      "predicted_ink": [
+       494,
+       16,
+       517,
+       26
+      ],
+      "a5_ink": [
+       495,
+       16,
+       517,
+       25
+      ],
+      "delta": [
+       1,
+       0,
+       0,
+       -1
+      ]
+     },
+     {
+      "id": "GpTurns",
+      "text": "187",
+      "predicted_ink": [
+       1326,
+       16,
+       1348,
+       26
+      ],
+      "a5_ink": [
+       1326,
+       16,
+       1350,
+       27
+      ],
+      "delta": [
+       0,
+       0,
+       2,
+       1
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4v.clock.widths",
+   "rows": [
+    "C4-TEXT-12"
+   ],
+   "input": {
+    "font": "TwCenMT16"
+   },
+   "expected": {
+    "width": {
+     "23:54": 38,
+     "23:46": 39,
+     "05:41": 39,
+     "00:00": 40,
+     "03:33": 37,
+     "11:11": 40
+    },
+    "range": [
+     37,
+     40
+    ],
+    "current_date_x": {
+     "23:54": 1732.0,
+     "23:46": 1731.0,
+     "05:41": 1731.0,
+     "00:00": 1730.0
+    }
+   }
+  },
+  {
+   "id": "c4v.clock.option",
+   "rows": [
+    "C4-TEXT-14",
+    "C4-TEXT-15"
+   ],
+   "input": {
+    "cases": [
+     {
+      "Clock": 1
+     },
+     {
+      "Clock": 1,
+      "ClockMode": 2
+     },
+     {
+      "Clock": 1,
+      "ClockMode": 3
+     },
+     {
+      "Clock": 0
+     },
+     {}
+    ]
+   },
+   "expected": {
+    "format": [
+     "%H:%M",
+     "%I:%M %p",
+     "%X",
+     null,
+     null
+    ],
+    "current_time_hidden": [
+     false,
+     false,
+     false,
+     true,
+     true
+    ]
+   }
+  },
+  {
+   "id": "c4v.clock.osdate",
+   "rows": [
+    "C4-TEXT-16",
+    "C4-TEXT-17"
+   ],
+   "input": {
+    "utc": [
+     "2026-10-16T20:46:58Z",
+     "2026-10-16T20:54:53Z"
+    ],
+    "tz": "UTC+03:00",
+    "format": "%H:%M"
+   },
+   "expected": {
+    "text": [
+     "23:46",
+     "23:54"
+    ],
+    "bang_format_gives_utc": [
+     "20:46",
+     "20:54"
+    ]
+   }
+  }
+ ],
+ "counts": {
+  "rows": 17,
+  "binary": 7,
+  "data": 6,
+  "corpus": 2,
+  "unknown": 2,
+  "vectors": 25,
+  "moves_p2": 0
+ }
+}
