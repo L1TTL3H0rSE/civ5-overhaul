@@ -758,6 +758,10 @@
    чтений, долг регрессий (ожидание cl8-refusals под профиль CL12, trade-accept-hostile, cl9-choice-* с заданным пакетом, остаток
    NOT RUN по бюджету), пакет cl15 только при изменении ядра.
 
+126. (18 октября, 06:10) **CL15 принята (§8cn), пакет выложен в `E:\civ5-bundles\cl15`;** C5j (идёт, бюджет до 07:10) сама подхватила
+   его и гонит финальный прогон на нём: у неё уже R129 внутри возвращённого выбора через оригинальные клики, накачка обратных вызовов без
+   вызовов ядра, живые отказы C5e 4/4, повтор равен до R129, граница End Turn → H130. После C5j — приёмка и следующий шаг по её статусу.
+
 ### 1. Что сохраняем и что перестаём требовать
 
 Обязательно (наш контракт, не legacy): целостность состояния и сохранений, владение памятью; команды только
@@ -2336,6 +2340,31 @@ World Congress, 45×45, x 1422..1917); H06 — стеки городской л�
 H08 не сделан (часы «HH:MM» локальные, NOT SYNCHRONIZED с A5). M1 707/707, P2 8f206612, SV 915/22/131, M2 120/125, память 0 ожиданий.
 **Моя приёмка:** конфликты REPORT/HANDOFF совмещены; host 67, stand 148, bench 65, play 31 — OK; патчи 11/17; 13 наборов векторов PASS;
 worktree и каталог (18 внутренних junction'ов отвязаны) удалены.
+
+### 8cn. CL15 слита (18 октября, утро, PARTIAL): оригинальные цепочки R129 допущены, проба проходит ход до T130, долг регрессий закрыт
+
+Движок на Opus 5.5, 4,9 ч. **15 допусков в окне возвращённого обязательного выбора** (только там; ожидающая дипломатия и ответы сохраняют
+старые отказы): 8 вызовов ABI, которые делает обновление/накачка R129 клиента и которые вне транзакции отказывали «core calls cannot reenter
+an engine operation» (ui_read, hud_ui, ui_notifications, notification_can_dismiss, lua_push_notification, ui_set_input,
+ui_rebroadcast_notifications, ui_update_notifications); `civ5core_lua_pending_response` в возвращённом выборе теперь ведёт транзакцию
+выбора CL9 (ровно один оригинальный ответ); из списка UI CL9 — Alt/Shift/CtrlKeyDown (handleBuildOrder), GetUnitPortraitIcon
+(CityView.lua:2183), GetHeadSelectedUnit (по имени, не достигнут); чтение Plot GetWorkingCity (UpdateWorkingHexesNow). **Проба state15-19
+на установленных Lua-файлах поверх настоящих охраняемых нативов:** NotificationPanel GenericLeftClick в ответе → ровно `notification_activate
+324`; ui.AddPopup (тип 16) → обработчик CityView вызывает UI.DoSelectCityAtPlot → `city_select 65 33` (5 нативов, 0 байт);
+UpdateCityViewNow + гексы — 783 натива, 73 имени, 0 отказов, 0 байт; handleBuildOrder → ровно `production_push 1 4 BUILDING_LIBRARY`
+(y=4 — умолчание реестра; оригинал передаёт `not CtrlKeyDown()`); end_turn_interactive → T129 human_active; fortify 1002/1003/1758 и End
+Turn по оригинальным предикатам (CanHandleAction/CanDoControl true) → **T130**; 10 пар ABI — 0 байт; одна команда на действие (10 строк
+запросов с T128). **Goodbye квалифицирован:** оригинальный OnClose LeaderHeadRoot на T129 отказывает в UI.RequestLeaveLeader (0 команд, 0
+байт); собственный leave отказа уже выдал `CL8.LeavingLeaderViewMode` — клиент не кликает Goodbye, а прячет панель по этому событию.
+Неизменённый клиент: оба ответа приняты, обновление R129 допущено (остановка C5i исчезла), стоит на собственной контрольной точке,
+читающей `state_step_3.bin` (дампов в среде нет) — зона C5j. Ограничения пробы: инертное представление вместо Controls/UIManager/HexToWorld,
+перепись до CityView.lua:1917, EnterCityScreen упирается в Network.SendUpdateCityCitizens (игровое сообщение, назван, не допущен), тела
+UnitPanel/ActionInfoPanel не исполняются нативно (зеркало m3_actions.cpp). **Регрессии 48 PASS / 0 FAIL / 112 NOT RUN:** cl8-refusals PASS
+(допуск HasMadeProposal под --cl12), trade-accept-hostile PASS (1525 с), все 15 cl9-choice PASS; из 66 PASS CL13 — 31 PASS / 35 NOT RUN
+по бюджету; инцидент — первая партия оборвана двухчасовым лимитом фоновой оболочки агента (строка в полёте NOT RUN, вторая партия
+добрала 6 строк PASS). **Пакет `E:\civ5-bundles\cl15`** (civ5core64 9f3ac812…, остальное от cl14 по хэшу). Память 188 проверок, 0 ожиданий
+(минимум 8585 МБ — после решения 124). **Моя приёмка:** слияние без конфликтов; host 67, stand 148, bench 65, play 31 — OK; патчи 11/17;
+13 наборов векторов PASS; worktree и каталог удалены.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
 
