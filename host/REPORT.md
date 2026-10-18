@@ -1,3 +1,31 @@
+# C4v
+
+**DONE (analyst; 2 rows UNKNOWN with static boundaries) — ANALYST 14a (Claude Code, Opus 5.5), client track, area
+text layout and fonts (C4u H08), 19 October 2026.** No code in client/src or host/**; contracts, vectors and handoff only.
+
+- **Source.** CivilizationV_DX11.exe sha256 `5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf`
+  (read-only); lua51_Win32.dll sha256 `f58ceffeb317e42b7691d823b0db4da63da0b988d2b381ccec9c3c18a58c0e35` (read-only).
+  Ghidra 11.0.3 headless: C5p's fully analysed project (same exe hash) copied to `E:/civ5-c4v-20261019/analysis/c4v`;
+  5 script batches on it plus one small read-only import of the Lua DLL. Every JVM start passed the memory/disk gate
+  (free commit ≥ 6144 MB, free physical ≥ 7200 MB, C: ≥ 30 GB, E: ≥ 100 GB; -Xmx3G/2G; 6/6 admitted, 0 refused).
+  No downloads. Game not launched, nothing patched, no CEG/DRM path followed (0 protected stubs hit). E: use 317 MB.
+- **Method.** Anchor strings of the font loader ('No font padding specified', 'ascadj', '.kern') → loader, glyph record,
+  texture/style loaders, line-step accessor (asm checked for the FPU control word), literal width routine. DATA through
+  the hashed Corpus (six TwCenMT ggxml; 60 1x pages in UITextures.fpk via fpk_probe; 60 x2, 60 x3), EUI TopPanel via
+  c5j_source (hashes = frozen M2 profile), owner EUI option DB read immutable. Top-panel rects from C4-QSTACK-03..05
+  (self-check: reproduces C4q's 1917 scenario exactly), then checked against A5 r6-load2-early-1 pixels.
+- **Results.** `client/spec/c4v-text.md/.json`, `contracts/C4-TEXT.md`: 17 rows, BINARY 7 / DATA 6 / CORPUS 2 /
+  UNKNOWN 2; 25 vectors; suite `--suite c4v` PASS and self-test 7/7 corrupted documents rejected; all 15 inherited
+  suites and self-tests PASS unchanged. Key facts: loader fields and defaults; float advance, padded quad/UV, space
+  without padding; line step `trunc((asc+desc)×1.2f)` chop (client formula exact for 0..199); no kerning; ≤3 baked
+  style layers; ASCII + Latin-1 only; proportional digits; scale-1 pages = UITextures.fpk; FHD top-panel bounds match
+  A5 (Turn/Date/clock exact); clock = EUI `%H:%M`, local time, per update tick, width 37..40 shifts the right cluster.
+- **P2.** Rows that move M1 P2 `8f206612…`: 0.
+- **Limits / UNKNOWN.** ReduceOnTruncate, the system-font/IME provider and the U+00A0 padded quad; native bounds of
+  top-panel images/icons (A5 is a transient R1 frame). See `client/spec/c4v-open-questions.md`.
+
+---
+
 # C5p
 
 **DONE (analyst; 6 rows UNKNOWN with static boundaries) — ANALYST 14a (Claude Code, Opus 5.5), client track, area
