@@ -475,11 +475,67 @@ def validate_c6i(spec):
           "Catalog hashes/references and schema checked; native rendering NOT RUN.")
 
 
+C5P_STATUS = {"BINARY", "UNKNOWN"}
+
+
+def c5p_check(doc):
+    """C5p isolated suite: producer rows and their implementer vectors (schema only)."""
+    require(doc.get("schema") == 1 and doc.get("task") == "C5p", "C5p header")
+    require(re.fullmatch(r"[0-9a-f]{64}", doc.get("exe_sha256", "")), "C5p exe identity")
+    rows = {r["id"]: r for r in doc["rows"]}
+    require(len(rows) == len(doc["rows"]), "C5p duplicate row")
+    for r in doc["rows"]:
+        require(r["status"] in C5P_STATUS, r["id"] + ": status")
+        require(r["evidence"] and all(isinstance(e, str) and e for e in r["evidence"]), r["id"] + ": evidence")
+        require(isinstance(r["control_flow"], str) and r["control_flow"].strip(), r["id"] + ": control flow")
+        if r["status"] == "UNKNOWN":
+            require(r.get("boundary", "").strip(), r["id"] + ": UNKNOWN needs a boundary")
+        else:
+            require(len(r["evidence"]) >= 2, r["id"] + ": BINARY needs two derivations")
+    bits = [d["bit"] for d in doc["dirty_table"]]
+    require(bits == list(range(37)), "C5p dirty table must cover InterfaceDirtyBits 0..36")
+    require(set(doc["flush_order_bits"]) <= set(bits), "C5p flush order bits")
+    covered = set()
+    for v in doc["vectors"]:
+        require(v["rows"] and set(v["rows"]) <= set(rows), v["id"] + ": unknown row")
+        require(all(rows[x]["status"] == "BINARY" for x in v["rows"]), v["id"] + ": vector on UNKNOWN row")
+        require(type(v["arity"]) is int and v["arity"] >= 0 and isinstance(v["order"], str) and v["order"], v["id"] + ": shape")
+        covered |= set(v["rows"])
+    require({k for k, r in rows.items() if r["status"] == "BINARY"} <= covered, "C5p BINARY row without vector")
+    c = doc["counts"]
+    require(c == {"rows": len(rows), "binary": sum(r["status"] == "BINARY" for r in rows.values()),
+                  "unknown": sum(r["status"] == "UNKNOWN" for r in rows.values()), "vectors": len(doc["vectors"])}, "C5p counts")
+    require(not re.search(r"(?:FUN|DAT|UNK)_[0-9a-fA-F]{8}|0x[0-9a-fA-F]{6,}|host[/\\]+work[/\\]+analysis",
+                          json.dumps(doc)), "C5p private address/reference")
+    return len(rows), len(doc["vectors"])
+
+
+def validate_c5p(spec, self_test_only=False):
+    path = spec / "c5p-event-producers.json"
+    require(path.stat().st_size <= LIMIT, "C5p json exceeds 1 MiB")
+    doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    if self_test_only:
+        for mutate in (lambda d: d["rows"][0].update(status="GUESS"), lambda d: d["dirty_table"].pop(),
+                       lambda d: d["vectors"][0].update(rows=["C5P-NOPE"]), lambda d: d["counts"].update(rows=0),
+                       lambda d: d["rows"][-1].update(boundary="") if d["rows"][-1]["status"] == "UNKNOWN" else d["counts"].update(vectors=-1)):
+            bad = copy.deepcopy(doc)
+            mutate(bad)
+            try:
+                c5p_check(bad)
+            except ValueError:
+                continue
+            raise AssertionError("C5p bad document accepted")
+        print("PASS: C5p 5 corrupted documents rejected.")
+        return
+    rows, vectors = c5p_check(doc)
+    print(f"PASS: C5p {rows} producer rows, {vectors} vectors. Schema/references only; client NOT RUN.")
+
+
 def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -531,6 +587,9 @@ def main():
         FAMILIES = set(C6I_FILES.values())
         COMPUTATION = FAMILIES.copy()
         RULE_ROW = RULE_ROW.replace("C[245]-[A-Z]+", "(?:C[245]-[A-Z]+|C6-[A-Z]+3D)")
+    if args.suite == "c5p":
+        validate_c5p(Path(__file__).resolve().parents[1] / "spec", args.self_test)
+        return
     if args.self_test:
         self_test()
         if args.suite == "c6i":
