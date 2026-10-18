@@ -37,6 +37,20 @@ def compare(a, b):
             frame=a['frames'].get(name, {}).get('sha256') == b['frames'].get(name, {}).get('sha256'),
             journal_differences=sorted(k for k in set(x.get('journals', {})) | set(y.get('journals', {}))
                                        if x.get('journals', {}).get(k) != y.get('journals', {}).get(k)))
+    for name in ('R129', 'H130'):
+        x, y = a.get('checkpoints', {}).get(name), b.get('checkpoints', {}).get(name)
+        if isinstance(result[name], dict) and 'core_requests.jsonl' in result[name]['journal_differences']:
+            rows = [[json.loads(line) for line in Path(c['state_path']).with_name('core_requests.jsonl').read_text().splitlines()] for c in (x, y)]
+            for side in rows:
+                for row in side:
+                    row.get('reply', {}).pop('pid', None)
+            result[name]['core_requests_equal_without_pid'] = rows[0] == rows[1]
+        if isinstance(result[name], dict) and 'calls.jsonl' in result[name]['journal_differences']:
+            rows = [Path(c['state_path']).with_name('calls.jsonl').read_text(encoding='utf-8').splitlines() for c in (x, y)]
+            diff = [i for i, (p, q) in enumerate(zip(rows[0], rows[1])) if p != q]
+            result[name]['calls'] = dict(lines=[len(r) for r in rows], differing_lines=len(diff),
+                differing_keys=sorted({k for i in diff for k in json.loads(rows[0][i]) if json.loads(rows[0][i]).get(k) != json.loads(rows[1][i]).get(k)}),
+                symbols=sorted({json.loads(rows[0][i]).get('symbol', '?') for i in diff}))
     result['commands'] = [c.get('request') for c in a.get('commands', [])] == [c.get('request') for c in b.get('commands', [])]
     result['refusals'] = [(r['kind'], r['status']) for r in a.get('live_refusals', [])] == [(r['kind'], r['status']) for r in b.get('live_refusals', [])]
     result['final'] = (a['status'], a.get('reason'), a['decisions_completed'], a['actions_completed']) == \

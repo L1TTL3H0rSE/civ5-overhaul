@@ -43,3 +43,29 @@ the focused original handler is InGame's: Escape queues GameMenu (InGame.lua:85-
 handler closes it (GameMenu.lua:450). The driver posts both and requires 0 commands and an unchanged
 sequence for each. Whether GameMenu's ShowHide reads are admitted in the mandatory choice is
 UNKNOWN until CL16.
+
+## Q5. Unit selection at idle T129 (dry run)
+
+The R129 dry run finds no drawn UnitPanel control (`unitpanel.xml CycleLeft` and
+`UnitActionButton` void1 465 = MISSION_FORTIFY: no candidates; UnitPanel is hidden with no head unit),
+and ActionInfoPanel's EndTurnButton [1581,824,320,36] is occluded by RandomVCPopup. The driver keeps
+C5b's path: if the engine's selection is not the canonical unit, click the original UnitPanel
+CycleLeft (`unit_cycle`), then the Fortify action button (`Game.HandleAction` → `fortify`, one command).
+Open for idle T129 on CL16: (a) whether the resumed turn has a head-selected unit (auto unit cycle) so
+UnitPanel is drawn; (b) the only other original selector, End Turn in "unit needs orders" state
+(CP ActionInfoPanel.lua:561-565 `Actions.SelectUnit(player:GetFirstReadyUnit(), true)` → line 375
+`UI.SelectUnit(unit)`), passes omitted flags, which the core refuses (host/core/README.md
+C5-SELECT-02: `selectUnit(unit,false,false,false)` not qualified). VP's End Turn first calls
+`player:EndTurnsForReadyUnits(true)` (552); the client's provider submits `end_ready_units` only when
+a ready unit exists, otherwise records a no-op, so the final End Turn after three fortifies is one
+`end_turn` command.
+
+## Q6. H08 measurement (C4u), recorded only
+
+T128 HUD top panel, our P2 frame downscaled to 1917×1060 vs A5 run 6 native load 2 (scale-1 FHD
+PrintWindow, side-by-side preview): digits, labels and separators line up within ~1 preview pixel
+across the whole bar (science +16/7, culture +12/36, faith +16/30, gold +14/62, happiness 96% (27/14),
+290, 3/13; 187, +0, 2/0/2, 0/1, Turn: 128 800 BC). Differences are not typography: the culture and
+science icon glyphs differ, and the counts on the horse/anvil/book badges sit centred on the icon in
+ours, bottom-right in native. No glyph/metric change was made, so M1 P2 8f206612 holds. CurrentTime
+remains the local wall clock: ours 07:26 (local), A5 23:54 — **NOT SYNCHRONIZED**.

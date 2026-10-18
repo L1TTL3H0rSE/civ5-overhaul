@@ -2,7 +2,7 @@
  "task": "C5k",
  "role": "IMPLEMENTER 14a",
  "branch": "codex/C5k",
- "generated_utc": "2026-10-18T05:03:02.028600+00:00",
+ "generated_utc": "2026-10-18T05:13:15.443252+00:00",
  "bundles": {
   "cl15": {
    "preparation": {
@@ -1706,7 +1706,73 @@
    }
   ]
  },
- "repeat": {},
+ "repeat": {
+  "c5k-repeat-01": {
+   "receipt": {
+    "path": "E:\\civ5-c5k-20261018\\out\\c5k-repeat-01.json",
+    "bytes": 2524,
+    "sha256": "1f24839266cae38e7812fb2d34b4ca0cb318cdf30742f00ed6b0bde8509a826a"
+   },
+   "checked": "build-01",
+   "refuse_prefix": {
+    "fields": {
+     "france_legal": true,
+     "france_ui": true,
+     "france_observation": true,
+     "france_frame": true,
+     "back_callbacks": true,
+     "response_refusals": true,
+     "venice_legal": true,
+     "venice_ui": true,
+     "venice_observation": true,
+     "venice_frame": true,
+     "answer_frame": true,
+     "commands": true,
+     "refuse_request": true,
+     "refuse_callbacks": true,
+     "refuse_answer_frame": true,
+     "continuations": true,
+     "final": true
+    },
+    "equal": true,
+    "scope": "Prefix through the original Refuse (TradeLogic.lua:517) and, where reached, the following continuation."
+   },
+   "boundaries": {
+    "R129": {
+     "observation": true,
+     "journals": false,
+     "legal": true,
+     "state": true,
+     "frame": true,
+     "journal_differences": [
+      "calls.jsonl",
+      "core_requests.jsonl"
+     ],
+     "core_requests_equal_without_pid": true,
+     "calls": {
+      "lines": [
+       191303,
+       191303
+      ],
+      "differing_lines": 137,
+      "differing_keys": [
+       "args"
+      ],
+      "symbols": [
+       "Localization::Lookup",
+       "Localization::Lookup.resolved",
+       "Localization::String::String.text",
+       "Localization::String::toUTF8.composed"
+      ]
+     }
+    },
+    "H130": "NOT RUN",
+    "commands": true,
+    "refusals": true,
+    "final": true
+   }
+  }
+ },
  "gates": {
   "memory": {
    "records": 124,
@@ -1716,14 +1782,14 @@
    "minimum_c_gb": null
   },
   "disk": {
-   "records": 250,
+   "records": 251,
    "waits": 0,
    "wait_seconds": 0,
-   "minimum": 413.616344451904,
+   "minimum": 411.701068878174,
    "minimum_c_gb": 109.681804656982
   },
   "native_process_waits": 0
  },
- "storage_bytes": 11129135195,
+ "storage_bytes": 13358060410,
  "storage_root": "E:\\civ5-c5k-20261018"
 }
