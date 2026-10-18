@@ -1,0 +1,1457 @@
+{
+ "branch": "codex/CL15",
+ "bundle": {
+  "path": "E:/civ5-cl15-20261018/host-out/cl15",
+  "sha256sums": [
+   "9f3ac8125765246b8035d86599bc8fa493897d70882f8a472138a06194b28153  civ5core64.dll",
+   "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+   "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+   "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+   "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+   "093100307f698ada080bcc92eed65d96c70a403a4a42fc67113fca415f9e405e  civ5host64.exe",
+   "fcce0c1cd3657565fd1b305192bdc1814e9ec36ea0e8512d63a77a47fa01f0e3  civ5core64.pdb",
+   "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+   "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+   "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+   "ef42372c0110e8ea9b76b251f7396818b5bac7aee6d7e61066492e856ffe9083  civ5host64.pdb",
+   "a79c3884091a6121c05c9dbc07a8255c13c1c2ed807805585370f06d58641495  civ5core64.lib",
+   "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+   "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+   "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+   "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+   "99744b095861210616af5023f46bcd8ebbd42044ea921c9b38dd01199b812982  build.json"
+  ]
+ },
+ "client": {
+  "actions_completed": 0,
+  "attempts": [
+   {
+    "commands": [
+     "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -"
+    ],
+    "status": "PASS",
+    "step": "T128-leader-1-answer"
+   },
+   {
+    "commands": [
+     "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -"
+    ],
+    "status": "PASS",
+    "step": "T128-leader-2-answer"
+   }
+  ],
+  "client_exe": {
+   "bytes": 12349952,
+   "path": "E:\\civ5-cl15-20261018\\client-runtime\\client\\out\\client.exe",
+   "sha256": "e3e2514fbebe0ebbc1e0f64be9dea883d6f9c050c92a94fbcf81fe53fc50f7d0"
+  },
+  "decisions_completed": 2,
+  "exit": 2,
+  "m3_reason": "cannot read E:\\civ5-cl15-20261018\\client-runtime\\client\\out\\core\\runs\\cl15-m3-01\\client\\out\\run/state_step_3.bin",
+  "m3_status": "BLOCKED",
+  "receipt": {
+   "bytes": 1440,
+   "path": "E:\\civ5-cl15-20261018\\host-work\\cl15-m3-01-native.json",
+   "sha256": "bf00e24da278354335da20c1707f099620295f75ae2255016e031ba42d16c1a1"
+  },
+  "run": "cl15-m3-01"
+ },
+ "generated_utc": "2026-10-18T02:57:18Z",
+ "launch_head": "cd2375e",
+ "probe": {
+  "binaries": [
+   {
+    "bytes": 1883136,
+    "path": "E:\\civ5-cl15-20261018\\host-out\\dev-cl15\\civ5core64.dll",
+    "sha256": "9f3ac8125765246b8035d86599bc8fa493897d70882f8a472138a06194b28153"
+   },
+   {
+    "bytes": 17452544,
+    "path": "E:\\civ5-cl15-20261018\\host-out\\dev-cl15\\CvGameCore_Expansion2.dll",
+    "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+   },
+   {
+    "bytes": 1420800,
+    "path": "E:\\civ5-cl15-20261018\\host-out\\dev-cl15\\civ5host64.exe",
+    "sha256": "093100307f698ada080bcc92eed65d96c70a403a4a42fc67113fca415f9e405e"
+   },
+   {
+    "bytes": 126464,
+    "path": "E:\\civ5-cl15-20261018\\host-out\\dev-cl15\\r1_lua.dll",
+    "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+   }
+  ],
+  "cityview_refused_names": [],
+  "commands": [
+   "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+   "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -",
+   "1 1 128 human_active 0 -1 end_turn -1 -1 -",
+   "1 4 129 human_active 0 -1 notification_activate 324 -1 -",
+   "1 5 129 human_active 0 1174 city_select 65 33 -",
+   "1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY",
+   "1 7 129 human_active 0 1002 fortify -1 -1 -",
+   "1 8 129 human_active 0 1003 fortify -1 -1 -",
+   "1 9 129 human_active 0 1758 fortify -1 -1 -",
+   "1 10 129 human_active 0 -1 end_turn -1 -1 -"
+  ],
+  "continuation": {
+   "blocking_type": null,
+   "decision_kind": null,
+   "phase": "human_active",
+   "status": "ok",
+   "turn": 129
+  },
+  "end_turn": {
+   "blocking": 2,
+   "kind": "mandatory_choice",
+   "predicate": {
+    "can": true,
+    "id": 13.0
+   },
+   "status": "pending_decision",
+   "turn": 130
+  },
+  "goodbye": {
+   "after_sha256": "ca8a0c6ee08dbf0cbc80892a305762b6a496d0bfcf968a28c7bd0ca440a495e1",
+   "before_sha256": "ca8a0c6ee08dbf0cbc80892a305762b6a496d0bfcf968a28c7bd0ca440a495e1",
+   "changed_bytes": 0,
+   "commands": 0,
+   "ok": true,
+   "span_count": 0,
+   "step": "goodbye_idle",
+   "value": "{\"ok\": false, \"err\": \"CL8 UI answer requires returned interactive diplomacy\"}"
+  },
+  "h130": true,
+  "harness": {
+   "bytes": 11236,
+   "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl15\\host\\cl15_probe\\harness.lua",
+   "sha256": "eecf8fc26fc006b11f4f00fe4cee74a33ef2f25f04051ba753e7e542f8ea0fc5"
+  },
+  "idle": [
+   {
+    "predicate": {
+     "can": true,
+     "head": 1002.0
+    },
+    "request": "1 7 129 human_active 0 1002 fortify -1 -1 -",
+    "status": "ok",
+    "unit": 1002
+   },
+   {
+    "predicate": {
+     "can": true,
+     "head": 1003.0
+    },
+    "request": "1 8 129 human_active 0 1003 fortify -1 -1 -",
+    "status": "ok",
+    "unit": 1003
+   },
+   {
+    "predicate": {
+     "can": true,
+     "head": 1758.0
+    },
+    "request": "1 9 129 human_active 0 1758 fortify -1 -1 -",
+    "status": "ok",
+    "unit": 1758
+   }
+  ],
+  "input": {
+   "bytes": 1842543,
+   "path": "E:\\civ5-cl15-20261018\\host-work\\inputs\\AutoSave_Post_0128 BC-0800.Civ5Save",
+   "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+  },
+  "library_click": {
+   "error": "",
+   "natives": [
+    "UI.GetHeadSelectedCity",
+    "UI.ShiftKeyDown",
+    "UI.ShiftKeyDown",
+    "UI.AltKeyDown",
+    "UI.ShiftKeyDown",
+    "UI.CtrlKeyDown",
+    "Game.CityPushOrder",
+    "City.GetID",
+    "City.GetID"
+   ],
+   "returned": 1,
+   "submitted": [
+    "1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY"
+   ]
+  },
+  "missing_globals": [
+   "EUI",
+   "Mouse",
+   "CPK",
+   "OptionsManager",
+   "VP",
+   "HexToWorld",
+   "KeyEvents",
+   "Keys",
+   "ToHexFromGrid",
+   "TTManager"
+  ],
+  "name": "state15-19",
+  "notification_click": {
+   "error": "",
+   "returned": 1,
+   "submitted": [
+    "1 4 129 human_active 0 -1 notification_activate 324 -1 -"
+   ]
+  },
+  "popup": {
+   "kind": "ui",
+   "name": "ui.AddPopup",
+   "payload": [
+    {
+     "name": "kPopup",
+     "type": "const CvPopupInfo&",
+     "value": {
+      "bOption1": false,
+      "bOption2": false,
+      "eButtonPopupType": 16,
+      "iData1": 1174,
+      "iData2": 1,
+      "iData3": 62,
+      "iFlags": 0,
+      "szText": ""
+     }
+    }
+   ],
+   "seq": 6183
+  },
+  "production_notification": {
+   "data": 1,
+   "extra": 62,
+   "id": 324,
+   "player": 0,
+   "summary": "Rome is ready for a new construction project.",
+   "text": "Rome is ready for a new construction project.",
+   "type": 1996573794,
+   "x": 65,
+   "y": 33
+  },
+  "r129_receipt": {
+   "bytes": 2907840,
+   "path": "E:\\civ5-cl15-20261018\\host-work\\state15-19\\r129.json",
+   "sha256": "55e22515a962e1b513fe4123cd6a928e75ece53682caaba86d7ff70230b01cfa"
+  },
+  "receipt": {
+   "bytes": 7095044,
+   "path": "E:\\civ5-cl15-20261018\\host-work\\state15-19\\run.json",
+   "sha256": "f8f61aff76a8ac2208060e8aa6b564ce66d064bec94216ba1d159f385ed55959"
+  },
+  "setup": {
+   "cityview_load": {
+    "err": "nil",
+    "init_err": "nil",
+    "init_ok": true,
+    "ok": true
+   },
+   "cityview_source": {
+    "bytes": 116395,
+    "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\LUA\\CityView.lua",
+    "sha256": "29a8668f72619e0763d1f94b936f6c4b1d9e99f748ff3312d8855ef412e84db8"
+   },
+   "enums_present": {
+    "ActivityTypes": "table",
+    "ButtonPopupTypes": "table",
+    "CityAIFocusTypes": "table",
+    "CityUpdateTypes": "table",
+    "DiploUIStateTypes": "table",
+    "DomainTypes": "table",
+    "EndTurnBlockingTypes": "table",
+    "FaithPurchaseTypes": "table",
+    "GameDefines": "table",
+    "GameInfoActions": "table",
+    "GameMessageTypes": "table",
+    "GameOptionTypes": "table",
+    "InterfaceModeTypes": "table",
+    "MissionTypes": "table",
+    "NotificationTypes": "table",
+    "OrderTypes": "table",
+    "ResourceUsageTypes": "table",
+    "TaskTypes": "table",
+    "TradeableItems": "table",
+    "YieldTypes": "table"
+   },
+   "harness": {
+    "bytes": 11236,
+    "path": "C:\\Dev\\_Personal\\_Mods\\civ5-cl15\\host\\cl15_probe\\harness.lua",
+    "sha256": "eecf8fc26fc006b11f4f00fe4cee74a33ef2f25f04051ba753e7e542f8ea0fc5"
+   },
+   "include_resolution_count": 276,
+   "listeners": {
+    "dirty": 1.0,
+    "enter": 1.0,
+    "own": false,
+    "popup": 1.0,
+    "same": true
+   },
+   "load_natives": 0.0
+  },
+  "sources": {
+   "cityview": {
+    "bytes": 116395,
+    "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\LUA\\CityView.lua",
+    "sha256": "29a8668f72619e0763d1f94b936f6c4b1d9e99f748ff3312d8855ef412e84db8"
+   },
+   "goodbye": {
+    "bytes": 33189,
+    "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\LUA\\LeaderHeadRoot.lua",
+    "sha256": "902088900558ce0a2251006c7eb93aa056173a5d32b7b9ed58ba446c6c0b6ecf"
+   },
+   "notification": {
+    "bytes": 79755,
+    "path": "C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(3a) VP - EUI Compatibility Files\\LUA\\NotificationPanel.lua",
+    "sha256": "96f78abc85db9acd932a21240623d82d5962d9a4c5bc265c6ec555a00bf077b9"
+   }
+  },
+  "status": "PASS",
+  "steps": [
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_read",
+    "value": "{\"scratch_deal\": {\"from_player\": 16, \"to_player\": 0, \"start_turn\": 4294967295, \"duration\": 4294967295, \"end_turn\": 4294967295}, \"client_ui_enabled\": true, \"unit\": null, \"head_unit\": null, \"city\": null, \"plot\": null, \"interface_mode\": 1, \"interface_mode_value\": 0, \"focused\": false, \"focused_widget\": false, \"popup_up\": false, \"city_screen_up\": false, \"alt\": false, \"shift\": false, \"ctrl\": false}"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_hud_ui",
+    "value": "{\"city_screen_blocked\": false, \"city_screen_up\": false, \"popup_semaphore\": 0, \"popup_up\": false, \"dirty_bits\": [true, false, true, false, true, false, true, false, false, false, false, true, true, true, true, false, false, false, true, true, false, true, false, false, true, false, false, false, false, false, false, true, false, true, false, true, true]}"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_state",
+    "value": "{\"native\": {\"version\": 1, \"turn\": 129, \"player\": 0, \"units\": [{\"id\": 1002, \"activity\": 0, \"automation\": -1, \"moves\": 120, \"ready\": 1, \"busy\": 0, \"mission_timer\": 0, \"fortified\": 0, \"linked\": 0, \"linked_leader\": -1, \"grouped\": 0, \"queue\": [], \"promotions\": [36, 37, 134, 303]}, {\"id\": 1003, \"activity\": 0, \"automation\": -1, \"moves\": 300, \"ready\": 1, \"busy\": 0, \"mission_timer\": 0, \"fortified\": 0, \"lin"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_notifications",
+    "value": "{\"source\": \"native_callback_cache\", \"player\": 0, \"native_updates\": 0, \"items\": [{\"id\": 321, \"type\": 2091697919, \"text\": \"Great Library has been built in a far away land!\", \"summary\": \"Great Library has been built in a far away land!\", \"data\": 62, \"extra\": -1, \"player\": 0, \"x\": -1, \"y\": -1}, {\"id\": 322, \"type\": 1319111517, \"text\": \"France and The Netherlands have made a public Declaration of Friend"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_set_input",
+    "value": "1"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_rebroadcast_notifications",
+    "value": "1"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_update_notifications",
+    "value": "1"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_ui_drain_callbacks",
+    "value": "[{\"seq\": 1, \"kind\": \"engine\", \"name\": \"engine.TradeVisuals_NewRoute\", \"payload\": [{\"name\": \"iRoute\", \"type\": \"int\", \"value\": 0}, {\"name\": \"iPlayer\", \"type\": \"int\", \"value\": 1}, {\"name\": \"type\", \"type\": \"TradeConnectionType\", \"value\": 1}, {\"name\": \"nPlots\", \"type\": \"int\", \"value\": 6}, {\"name\": \"x\", \"type\": \"int[]\", \"value\": [119, 119, 120, 120, 121, 121]}, {\"name\": \"y\", \"type\": \"int[]\", \"value\": [2"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_notification_can_dismiss",
+    "value": "0"
+   },
+   {
+    "after_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "before_sha256": "2bfd1768d1dec4e7702ebec5830b9ef7a1bc21ee8982d2f0b34cb45a369f9cb3",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "abi_lua_push_notification",
+    "value": "[324.0, 1996573794.0, \"Rome is ready for a new construction project.\", \"Rome is ready for a new construction project.\", 1.0, 62.0, 0.0]"
+   },
+   {
+    "after_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "before_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "by_name": {
+     "City.Plot": 1,
+     "Player.GetCityByID": 1,
+     "UI.DoSelectCityAtPlot": 1,
+     "UI.IsCityScreenUp": 2
+    },
+    "changed_bytes": 0,
+    "distinct": 4,
+    "native_calls": 5,
+    "ok": true,
+    "refused": [],
+    "span_count": 0,
+    "step": "cityview_choose_production_popup",
+    "value": "{\"ok\": true, \"up\": true, \"err\": \"nil\", \"choose\": 16.0, \"listeners\": 1.0}"
+   },
+   {
+    "after_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "before_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "by_name": {
+     "City.GetID": 1,
+     "City.IsPuppet": 1
+    },
+    "changed_bytes": 0,
+    "distinct": 2,
+    "native_calls": 2,
+    "ok": true,
+    "refused": [],
+    "span_count": 0,
+    "step": "cityview_enter_city_screen",
+    "value": "{\"ok\": false, \"err\": \"...S\\\\(3a) VP - EUI Compatibility Files\\\\LUA\\\\CityView.lua:2735: attempt to call field 'SendUpdateCityCitizens' (a nil value)\"}"
+   },
+   {
+    "after_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "before_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "by_name": {
+     "City.CanBuyPlotAt": 12,
+     "City.CanWork": 7,
+     "City.GetBuildingGreatWork": 5,
+     "City.GetBuildingYieldRateTimes100": 96,
+     "City.GetBuyablePlotList": 1,
+     "City.GetCityIndexPlot": 49,
+     "City.GetCityUnhappinessBreakdown": 1,
+     "City.GetDamage": 1,
+     "City.GetFocusType": 1,
+     "City.GetFood": 1,
+     "City.GetID": 1,
+     "City.GetLocalHappiness": 1,
+     "City.GetName": 1,
+     "City.GetNumCityPlots": 1,
+     "City.GetNumForcedSpecialistsInBuilding": 16,
+     "City.GetNumForcedWorkingPlots": 1,
+     "City.GetNumFreeBuilding": 8,
+     "City.GetNumHiddenBuildings": 1,
+     "City.GetNumSpecialistsAllowedByBuilding": 10,
+     "City.GetNumSpecialistsInBuilding": 16,
+     "City.GetOwner": 7,
+     "City.GetPopulation": 1,
+     "City.GetReligionBuildingClassHappiness": 8,
+     "City.GetRemainingFreeSpecialists": 1,
+     "City.GetSappedTurns": 1,
+     "City.GetSellBuildingRefund": 1,
+     "City.GetSpecialistCount": 1,
+     "City.GetSpecialistGreatPersonProgressTimes100": 7,
+     "City.GetSpecialistRate": 7,
+     "City.GetSpecialistUpgradeThreshold": 7,
+     "City.GetStrengthValue": 2,
+     "City.GetThemingBonus": 1,
+     "City.GetTotalBaseBuildingMaintenance": 1,
+     "City.GetUnhappinessAggregated": 1,
+     "City.GetWeLoveTheKingDayCounter": 1,
+     "City.GetX": 1,
+     "City.GetY": 1,
+     "City.GetYieldRateTimes100": 1,
+     "City.GrowthThreshold": 1,
+     "City.IsBlockaded": 1,
+     "City.IsBuildingSellable": 8,
+     "City.IsCapital": 9,
+     "City.IsForcedAvoidGrowth": 1,
+     "City.IsForcedWorkingPlot": 6,
+     "City.IsHasBuilding": 284,
+     "City.IsIgnoreCityForHappiness": 1,
+     "City.IsNoAutoAssignSpecialists": 1,
+     "City.IsOccupied": 1,
+     "City.IsProductionAutomated": 1,
+     "City.IsPuppet": 4,
+     "City.IsRazing": 3,
+     "City.IsResistance": 6,
+     "City.IsThemingBonusPossible": 3,
+     "City.IsWorkingPlot": 21,
+     "Game.GetActivePlayer": 1,
+     "Game.IsDebugMode": 1,
+     "Locale.ConvertTextKey": 1,
+     "Locale.ToUpper": 1,
+     "Player.CanRaze": 1,
+     "Player.GetCapitalUnhappinessMod": 8,
+     "Player.GetExtraBuildingHappinessFromPolicies": 8,
+     "Player.GetGold": 1,
+     "Player.GetPlayerBuildingClassHappiness": 8,
+     "Player.GetUnhappinessMod": 8,
+     "Player.IsCarnaval": 1,
+     "Player.IsGPWLTKD": 1,
+     "Player.IsHalfSpecialistUnhappiness": 8,
+     "Player.MayNotAnnex": 1,
+     "Plot.GetOwner": 37,
+     "Plot.GetWorkingCity": 7,
+     "Plot.GetX": 29,
+     "Plot.GetY": 29,
+     "UI.IsCityScreenUp": 1
+    },
+    "changed_bytes": 0,
+    "distinct": 73,
+    "native_calls": 783,
+    "ok": true,
+    "refused": [],
+    "span_count": 0,
+    "step": "cityview_refresh",
+    "value": "{\"ok\": false, \"dirty_ok\": true, \"err\": \"...S\\\\(3a) VP - EUI Compatibility Files\\\\LUA\\\\CityView.lua:1917: attempt to perform arithmetic on field 'x' (a function value)\", \"ticked\": true, \"dirty_err\": \"nil\"}"
+   },
+   {
+    "after_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "before_sha256": "a454582be40f142244834b50b4f06847dcc2fe59d503a49195595900c4dbd39f",
+    "by_name": {
+     "City.CanBuyPlotAt": 12,
+     "City.CanWork": 7,
+     "City.GetBuildingGreatWork": 5,
+     "City.GetBuildingYieldRateTimes100": 96,
+     "City.GetBuyablePlotList": 1,
+     "City.GetCityIndexPlot": 49,
+     "City.GetCityUnhappinessBreakdown": 1,
+     "City.GetDamage": 1,
+     "City.GetFocusType": 1,
+     "City.GetFood": 1,
+     "City.GetID": 1,
+     "City.GetLocalHappiness": 1,
+     "City.GetName": 1,
+     "City.GetNumCityPlots": 1,
+     "City.GetNumForcedSpecialistsInBuilding": 16,
+     "City.GetNumForcedWorkingPlots": 1,
+     "City.GetNumFreeBuilding": 8,
+     "City.GetNumHiddenBuildings": 1,
+     "City.GetNumSpecialistsAllowedByBuilding": 10,
+     "City.GetNumSpecialistsInBuilding": 16,
+     "City.GetOwner": 7,
+     "City.GetPopulation": 1,
+     "City.GetReligionBuildingClassHappiness": 8,
+     "City.GetRemainingFreeSpecialists": 1,
+     "City.GetSappedTurns": 1,
+     "City.GetSellBuildingRefund": 1,
+     "City.GetSpecialistCount": 1,
+     "City.GetSpecialistGreatPersonProgressTimes100": 7,
+     "City.GetSpecialistRate": 7,
+     "City.GetSpecialistUpgradeThreshold": 7,
+     "City.GetStrengthValue": 2,
+     "City.GetThemingBonus": 1,
+     "City.GetTotalBaseBuildingMaintenance": 1,
+     "City.GetUnhappinessAggregated": 1,
+     "City.GetWeLoveTheKingDayCounter": 1,
+     "City.GetX": 1,
+     "City.GetY": 1,
+     "City.GetYieldRateTimes100": 1,
+     "City.GrowthThreshold": 1,
+     "City.IsBlockaded": 1,
+     "City.IsBuildingSellable": 8,
+     "City.IsCapital": 9,
+     "City.IsForcedAvoidGrowth": 1,
+     "City.IsForcedWorkingPlot": 6,
+     "City.IsHasBuilding": 284,
+     "City.IsIgnoreCityForHappiness": 1,
+     "City.IsNoAutoAssignSpecialists": 1,
+     "City.IsOccupied": 1,
+     "City.IsProductionAutomated": 1,
+     "City.IsPuppet": 4,
+     "City.IsRazing": 3,
+     "City.IsResistance": 6,
+     "City.IsThemingBonusPossible": 3,
+     "City.IsWorkingPlot": 21,
+     "Game.GetActivePlayer": 1,
+     "Game.IsDebugMode": 1,
+     "Locale.ConvertTextKey": 1,
+     "Locale.ToUpper": 1,
+     "Player.CanRaze": 1,
+     "Player.GetCapitalUnhappinessMod": 8,
+     "Player.GetExtraBuildingHappinessFromPolicies": 8,
+     "Player.GetGold": 1,
+     "Player.GetPlayerBuildingClassHappiness": 8,
+     "Player.GetUnhappinessMod": 8,
+     "Player.IsCarnaval": 1,
+     "Player.IsGPWLTKD": 1,
+     "Player.IsHalfSpecialistUnhappiness": 8,
+     "Player.MayNotAnnex": 1,
+     "Plot.GetOwner": 37,
+     "Plot.GetWorkingCity": 7,
+     "Plot.GetX": 29,
+     "Plot.GetY": 29,
+     "UI.IsCityScreenUp": 1
+    },
+    "changed_bytes": 0,
+    "distinct": 73,
+    "native_calls": 783,
+    "ok": true,
+    "refused": [],
+    "span_count": 0,
+    "step": "cityview_refresh_census",
+    "value": "{\"ok\": false, \"err\": \"...S\\\\(3a) VP - EUI Compatibility Files\\\\LUA\\\\CityView.lua:1917: attempt to perform arithmetic on field 'x' (a function value)\", \"ticked\": true}"
+   },
+   {
+    "after_sha256": "ca8a0c6ee08dbf0cbc80892a305762b6a496d0bfcf968a28c7bd0ca440a495e1",
+    "before_sha256": "ca8a0c6ee08dbf0cbc80892a305762b6a496d0bfcf968a28c7bd0ca440a495e1",
+    "changed_bytes": 0,
+    "ok": true,
+    "span_count": 0,
+    "step": "goodbye_idle",
+    "value": "{\"ok\": false, \"err\": \"CL8 UI answer requires returned interactive diplomacy\"}"
+   }
+  ],
+  "t128_answers": [
+   "1 2 128 diplomacy 0 -1 diplomacy_choice 9 0 -",
+   "1 3 128 diplomacy 0 -1 diplomacy_choice 16 0 -"
+  ]
+ },
+ "regressions": {
+  "cl13_prior_not_run": {
+   "counts": {
+    "FAIL": 0,
+    "NOT RUN": 77,
+    "PASS": 17
+   },
+   "total": 94
+  },
+  "cl13_prior_pass": {
+   "counts": {
+    "FAIL": 0,
+    "NOT RUN": 35,
+    "PASS": 31
+   },
+   "total": 66
+  },
+  "counts": {
+   "FAIL": 0,
+   "NOT RUN": 112,
+   "PASS": 48
+  },
+  "receipt": {
+   "bytes": 120500,
+   "path": "E:\\civ5-cl15-20261018\\host-work\\final-ledger.json",
+   "sha256": "5aa49040e05d86564bdd84359950edacff427583ea6b655928eafd5337afdac7"
+  },
+  "rows": [
+   {
+    "name": "cl8-refusals",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "trade-accept-hostile",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-city_event_choice",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-event_choice",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-faith_great_person",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-great_person",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-ideology",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-ideology_switch",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_abstain",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_proposal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_proposal_repeal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_repeal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_sequence",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_sequence_refusal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-league_vote",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-pantheon",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl9-choice-policy",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-build_append",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-group_move_to",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-ideology",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-ideology_switch",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-league_proposal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-league_proposal_repeal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-league_repeal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-league_vote",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-mission_cancel",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-mission_cancel_all",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-pantheon",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-policy",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-policy_branch",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-production",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-production_process",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-production_project",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-promotion",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-reformation",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-religion_enhance",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-religion_found",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-research_queue",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-research_steal",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-skip_append",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl5-case-units",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl7-case-city_annex",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl7-case-city_liberate",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl7-case-city_puppet",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl7-case-espionage",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl7-case-minor_bully_gold",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "cl7-case-minor_bully_unit",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-minor_gift_gold",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-minor_gift_unit",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-religion_remove",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-trade_home",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-trade_land",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-trade_mission",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-trade_sea",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-alert",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "unit-attack_city",
+    "reason": "",
+    "status": "PASS"
+   },
+   {
+    "name": "unit-build_camp",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_farm",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_fort",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_lumbermill",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_mine",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_pasture",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_plantation",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_quarry",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_railroad",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_remove",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_remove_forest",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_remove_jungle",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_remove_marsh",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_repair",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_road",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_scrub_fallout",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_trading_post",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_villa",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-build_well",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-disembark",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl5-interactive",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-policy_branch",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-production",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-reformation",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-religion_enhance",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-religion_found",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-research",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-research_free",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-research_steal",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-choice-tenet",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-mandatory-checkpoint",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-private-refusals",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-readbacks",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-reward-faith-refusals",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-reward-free-refusals",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl9-tutorial",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl5-canonical",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl5-fresh-reload",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl6-data",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl6-diplomacy",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl6-localization",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl6-mods",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl6-pregame",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl6-selection",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-localization",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-player-state",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl2",
+    "reason": "Outside this explicitly selected native batch",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl3-deadline-telemetry",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl3-t130",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl4-a",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl4-b",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl5-case-notifications",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl5-case-research_free",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-academy",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-citadel",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-city_management",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-city_raze",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-culture_bomb",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-customs_house",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-discover",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-faith_building",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-faith_religious_unit",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-faith_unit",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-gold_building",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-gold_unit",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-golden_age",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-great_work",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-holy_site",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-hurry",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-manufactory",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-religion_spread",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl7-case-tile_purchase",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-city_ranged_attack",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-embark",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-fortify",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-found",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-heal",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-move_to",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-pillage",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-ranged_attack",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-ranged_attack_city",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-sleep",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-upgrade",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "unit-wake",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl5-cancel",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl8-ai-progress",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl8-original-handlers",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl8-pending",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl8-city",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl8-hooks",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl8-providers",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "cl3-t129",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-counter",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-duplicate",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-edit",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-edit-full",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-editor",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-embassy",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-embassy-duplicate",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-gift",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-gold",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-gpt",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-malformed",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   },
+   {
+    "name": "trade-t139-accept",
+    "reason": "Remaining user budget below run admission reserve",
+    "status": "NOT RUN"
+   }
+  ]
+ },
+ "status": "PARTIAL",
+ "task": "CL15"
+}

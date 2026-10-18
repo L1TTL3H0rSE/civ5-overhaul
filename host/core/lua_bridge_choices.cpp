@@ -6,7 +6,8 @@ const Cl8ReadList cl9Reads[]={
     {"Team"," GetTeamTechs IsHasTech GetCurrentEra IsHasMet "},
     {"TeamTech"," HasTech GetResearchProgress GetResearchCost GetNumTechsKnown GetLastTechAcquired "},
     {"City"," GetCityUnhappinessBreakdown GetUnhappinessAggregated GetYieldRateTooltip GetYieldRateTimes100 GetProductionTurnsLeft GetUnitProductionTurnsLeft GetBuildingProductionTurnsLeft GetProjectProductionTurnsLeft Plot GetOwner IsPuppet IsRazing IsResistance GetProduction GetProductionNameKey GetProductionUnit GetProductionBuilding GetProductionProject GetProductionProcess GetProductionNeeded GetOrderQueueLength GetOrderFromQueue CanTrain CanConstruct CanCreate CanMaintain IsCanPurchase GetUnitPurchaseCost GetBuildingPurchaseCost IsCityEventChoiceValid GetDisabledTooltip GetScaledEventChoiceValue CanTrainTooltip CanConstructTooltip CanCreateTooltip GetPurchaseUnitTooltip GetPurchaseBuildingTooltip GetFaithPurchaseUnitTooltip GetFaithPurchaseBuildingTooltip GetProductionTimes100 GetOverflowProduction GetTotalOverflowProductionTimes100 GetFeatureProduction GetBuildingInvestment GetBaseYieldRateModifier GetFood GetFoodTurnsLeft GrowthThreshold GetLocalHappiness GetResistanceTurns GetRazingTurns GetDamage GetMaxHitPoints GetTeam GetNameKey GetNumCityPlots GetCityIndexPlot FoodConsumptionSpecialistTimes100 GetBuildingGreatWork GetBuildingYieldRateTimes100 GetBuyablePlotList GetCultureRateModifier GetEventGPPFromSpecialists GetFocusType GetGameTurnFounded GetJONSCultureStoredTimes100 GetJONSCultureThreshold GetNumForcedSpecialistsInBuilding GetNumForcedWorkingPlots GetNumFreeBuilding GetNumHiddenBuildings GetNumSpecialistsAllowedByBuilding GetNumSpecialistsInBuilding GetPlotsBoostedByBuilding GetReligionBuildingClassHappiness GetRemainingFreeSpecialists GetResourceDemanded GetSappedTurns GetSellBuildingRefund GetSpecialistCount GetSpecialistGreatPersonProgressTimes100 GetSpecialistRate GetSpecialistUpgradeThreshold GetSpecialistYield GetSpecialistYieldChange GetStrengthValue GetThemingBonus GetThemingTooltip GetTotalBaseBuildingMaintenance GetWeLoveTheKingDayCounter IsBuildingHidden IsBuildingSellable IsCanAddSpecialistToBuilding IsCapital IsForcedAvoidGrowth IsForcedWorkingPlot IsHasBuilding IsIgnoreCityForHappiness IsNoAutoAssignSpecialists IsNoOccupiedUnhappiness IsOccupied IsPlotBlockaded IsProductionAutomated IsProductionProcess IsThemingBonusPossible IsWorkingPlot IsBlockaded CanBuyPlotAt CanWork GetNumWorldWonders GetBuyPlotCost "},
-    {"Plot"," GetX GetY GetPlotCity GetOwner "},
+    // CL15: GetWorkingCity, CityView UpdateWorkingHexesNow (CvPlot::getWorkingCity, a pure getter).
+    {"Plot"," GetX GetY GetPlotCity GetOwner GetWorkingCity "},
     {"League"," IsMember CanVote CanPropose GetRemainingVotesForMember GetRemainingProposalsForMember GetActiveResolutions GetInactiveResolutions GetEnactProposals GetRepealProposals GetMemberDetails GetHostMember GetName GetResolutionDetails CanProposeEnact CanProposeRepeal GetChoicesForDecision GetTextForChoice GetSpentVotesForMember GetEnactProposalsOnHold GetRepealProposalsOnHold GetResolutionName IsInSession IsInSpecialSession GetTurnsUntilSession GetTurnsUntilVictorySession GetCurrentEffectsSummary CanChangeCustomName CanProposeEnactAnyChoice CalculateStartingVotesForMember "}
 };
 bool cl9ReadAllowed(const std::string& type,const char* name) {
@@ -65,7 +66,9 @@ int cl9NativeAnswer(lua_State* L,const std::string& type,const char* name) {
 const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeologyChoice","SendChangeIdeology","SendFoundPantheon",
     "SendFoundReligion","SendEnhanceReligion","SendGreatPersonChoice","SendFaithGreatPersonChoice",
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore ";
+// CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
+// the refresh's unit portrait / head-unit reads (presentation; no game state).
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ";
 int cl9UiCall(lua_State* L) {
     bool failed=false;
     try {
@@ -197,7 +200,9 @@ extern "C" int civ5core_lua_install_choices(civ5core_handle id,lua_State* L) {
         core->engine.choiceLuaEnabled=true;return 1;
     } catch(const std::exception& error) {coreError=error.what();return 0;}
 }
-extern "C" const char* civ5core_lua_choice_response(civ5core_handle id,lua_State* L,int callback) {
+// exact>0 (CL15 pending_response in a returned mandatory choice): the handler must stage
+// exactly that many original answer calls; otherwise nothing is submitted.
+const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_t exact) {
     coreError.clear();bool entered=false;
     try {
         checkClientLua(id,L,true);requireCore(cl9ChoiceWindow(),"choice response requires returned mandatory choice");
@@ -208,6 +213,7 @@ extern "C" const char* civ5core_lua_choice_response(civ5core_handle id,lua_State
         lua_pushvalue(L,callback);
         if(lua_pcall(L,0,0,0)) {std::string error=lua_tostring(L,-1)?lua_tostring(L,-1):"choice handler failed";lua_pop(L,1);throw std::runtime_error(error);}
         requireCore(!core->engine.choiceResponseInvalid && !core->engine.choiceRequests.empty(),"choice response was refused or did not select an answer");
+        requireCore(!exact || core->engine.choiceRequests.size()==exact,"a pending response may submit exactly one command");
         std::vector<std::string> requests;requests.swap(core->engine.choiceRequests);
         core->engine.choiceResponseActive=false;entered=false;
         // Congress and multi-reward handlers make several original calls. Each call is
@@ -225,6 +231,18 @@ extern "C" const char* civ5core_lua_choice_response(civ5core_handle id,lua_State
         if(entered) {core->engine.choiceResponseActive=false;core->engine.choiceRequests.clear();}
         coreError=error.what();return NULL;
     }
+}
+extern "C" const char* civ5core_lua_choice_response(civ5core_handle id,lua_State* L,int callback) {
+    return cl9ChoiceResponse(id,L,callback,0);
+}
+// CL15: civ5core_lua_pending_response during a returned mandatory choice. The original handler
+// (NotificationPanel GenericLeftClick, CityView handleBuildOrder) runs as a CL9 choice transaction
+// that stages exactly one original answer call; 1 = submitted and accepted.
+int cl15PendingChoice(civ5core_handle id,lua_State* L,int callback) {
+    const char* reply=cl9ChoiceResponse(id,L,callback,1);
+    if(!reply) return 0;
+    if(!strstr(reply,"\"status\":\"ok\"")) {coreError=reply;return 0;}
+    return 1;
 }
 extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
     coreError.clear();

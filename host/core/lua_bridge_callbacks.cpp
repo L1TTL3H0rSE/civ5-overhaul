@@ -44,7 +44,7 @@ extern "C" const char* civ5core_ui_drain_callbacks(civ5core_handle id) {
 extern "C" const char* civ5core_ui_notifications(civ5core_handle id) {
     coreError.clear();
     try {
-        checkUi(id);
+        checkUi(id,cl15ChoiceIdle());
         int player = CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetActivePlayer();
         coreJson = "{\"source\":\"native_callback_cache\",\"player\":" + num(player)
             + ",\"native_updates\":" + num(core->engine.ui.notificationUpdates) + ",\"items\":[";
@@ -61,7 +61,7 @@ extern "C" const char* civ5core_ui_notifications(civ5core_handle id) {
 extern "C" int civ5core_ui_rebroadcast_notifications(civ5core_handle id) {
     coreError.clear();
     try {
-        checkUi(id); CvInterfacePtr<ICvPlayer1> player(notificationPlayer());
+        checkUi(id,cl15ChoiceIdle()); CvInterfacePtr<ICvPlayer1> player(notificationPlayer());
         player->RebroadcastNotifications(); return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
@@ -69,7 +69,7 @@ extern "C" int civ5core_ui_update_notifications(civ5core_handle id) {
     coreError.clear();
     bool entered = false;
     try {
-        checkUi(id); CvInterfacePtr<ICvPlayer1> player(notificationPlayer());
+        checkUi(id,cl15ChoiceIdle()); CvInterfacePtr<ICvPlayer1> player(notificationPlayer());
         typedef void (*Update)(int);
         Update update = (Update)GetProcAddress(core->module, "Civ5CL4UpdateNotifications");
         requireCore(update != NULL, "CL4 native notification export missing; use the matching DLL bundle");
@@ -86,7 +86,7 @@ extern "C" int civ5core_ui_update_notifications(civ5core_handle id) {
 extern "C" int civ5core_notification_can_dismiss(civ5core_handle id, int lookup) {
     coreError.clear();
     try {
-        checkUi(id); requireCore(lookup >= 0, "notification lookup ID must be nonnegative");
+        checkUi(id,cl15ChoiceIdle()); requireCore(lookup >= 0, "notification lookup ID must be nonnegative");
         CvInterfacePtr<ICvPlayer1> player(notificationPlayer());
         return player->MayUserDismissNotification(lookup) ? 1 : 0;
     } catch (const std::exception& error) { coreError = error.what(); return -1; }
@@ -94,7 +94,7 @@ extern "C" int civ5core_notification_can_dismiss(civ5core_handle id, int lookup)
 extern "C" int civ5core_lua_push_notification(civ5core_handle id, lua_State* L, int lookup) {
     coreError.clear();
     try {
-        checkClientLua(id, L); checkUi(id);
+        checkClientLua(id, L, cl15ChoiceIdle()); checkUi(id,cl15ChoiceIdle());
         int player = CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetActivePlayer();
         const std::map<std::pair<int, int>, Cl4Notification>& rows = core->engine.ui.notifications;
         std::map<std::pair<int, int>, Cl4Notification>::const_iterator it = rows.find(std::make_pair(player, lookup));
