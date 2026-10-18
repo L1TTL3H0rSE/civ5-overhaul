@@ -66,6 +66,7 @@ def main():
             continue
         row = dict(receipt=identity(path), checked=step, refuse_prefix=refuse_prefix(left, right), boundaries=compare(read(left), read(right)))
         evidence['repeat'][path.stem] = row
+    evidence['traces'] = read(OUT / 'c5l-traces.json')
     evidence['gates'] = dict(memory=gates('memory-gates.jsonl'), disk=gates('disk-gates.jsonl'))
     waits = OUT / 'native-process-waits.jsonl'
     evidence['gates']['native_process_waits'] = len(waits.read_text().splitlines()) if waits.exists() else 0

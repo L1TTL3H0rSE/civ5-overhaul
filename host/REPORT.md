@@ -1,3 +1,29 @@
+# C5l
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), CL16, 18 October 2026.** Continues C5k on bundle cl16
+(core 312bc742…). Build-01 (exe 03f684c0…, commit a4ef4b4):
+
+- **M2 restored to 120/125.** InfoCorner.lua:61 indexes `Controls.PDButton`. The loaded InfoCorner.xml declares
+  it at line 18, inside PullDown `ButtonData`, so it is not missing from the source: the client's construction
+  left ButtonData IDs out of the owner's controls. Fixed on the client side; data unchanged.
+- **Empty production list: traced.** The list is built by EUI `UpdateCityViewNow` → `UpdateCityProductionQueueNow`.
+  CityView's own load-time `SetUpdate` request triggers it on the first frame after the city screen opens, so
+  no synthetic refresh is needed. It failed at CityView.lua:2376: `SetText(nil)` was refused by our control
+  (fixed per C4-HANDLES-17). It now fails at 2382→1823 `HexToWorld`: the client has no composed terrain raster
+  (MEASURE-C6H-HEIGHT), and the contract forbids substituting a height. The engine refuses nothing in this
+  chain. Library, `production_push`, fortifies, End Turn and H130 are NOT RUN.
+- **For CL17 (off the M3 path).** YieldIconManager.lua:523 `Map.GetPlot` and :552 `Map.PlotXYWithRangeCheck` are
+  refused in the returned choice window.
+- **TopPanel at R129: Turn 128.** It has 0 refusals, and its frame update completes. Its refresh flag is set only
+  by dirty events, and the client does not map the engine's `ui.setDirty` bits to them (C5-DIRTY-05 UNKNOWN).
+- **Gates.** M1 707/707, self-test, P2 8f206612 ×3, SV 915/22/131, 7 suites + self-tests. C7d: accept 3
+  generations PASS, fresh PASS, manual/quick/fresh equal (CurrentTime only), owner listing unchanged.
+- **Repeat.** repeat-01 is equal at R129 (observation, legal, state, commands, refusals; core requests
+  without pid; 131 Localization calls lines; frame differs only in the clock-anchored top-right stack).
+  Live refusals 4/4.
+
+[Evidence](../stand/evidence/c5l-m3.json) · [open questions](../client/spec/c5l-open-questions.md)
+
 # CL16
 
 **PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** At the R129 production choice the
