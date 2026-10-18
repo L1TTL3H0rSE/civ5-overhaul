@@ -89,6 +89,8 @@ C4S_FILES = {
 # C6i addendum: flat analyst documents under spec/3d; inherited inventories stay intact.
 C6I_FILES = {"c6i-" + name.lower() + "-vectors": "C6-" + name for name in (
     "TERRAIN3D", "MATERIAL3D", "WATER3D", "RIVERROAD3D", "FOG3D", "FEATURE3D")}
+# C6j addendum: isolated composed-height suite; inherited inventories stay intact.
+C6J_FILES = {"c6j-worldz": "C6-WORLDZ"}
 
 
 def require(condition, message):
@@ -181,7 +183,8 @@ def validate_document(doc, known_rules, known_assets):
                 ident + ": private analysis reference/address")
     if (family in C4J_FAMILIES or family in C4L_FILES.values() or family in C6H_FILES.values()
             or family in C5E_FILES.values() or family in C4O_FILES.values() or family in C4Q_FILES.values()
-            or family in C4S_FILES.values() or family in C6I_FILES.values()):
+            or family in C4S_FILES.values() or family in C6I_FILES.values()
+            or family in C6J_FILES.values()):
         for rule, provenance in known_rules.items():
             if rule.startswith(family + "-") and provenance != "UNKNOWN":
                 covered = [v for v in vectors if rule in v["rules"]]
@@ -321,7 +324,7 @@ def self_test():
             or public["family"] in C4L_FILES.values() or public["family"] in C6H_FILES.values()
             or public["family"] in C5E_FILES.values() or public["family"] in C4O_FILES.values()
             or public["family"] in C4Q_FILES.values() or public["family"] in C4S_FILES.values()
-            or public["family"] in C6I_FILES.values()):
+            or public["family"] in C6I_FILES.values() or public["family"] in C6J_FILES.values()):
         # C7 groups use one evidence class consistently in all their vectors.
         public_rules = dict(rules, **{public["family"] + "-01": "CORPUS-public"})
         for vector in public["vectors"]:
@@ -475,11 +478,45 @@ def validate_c6i(spec):
           "Catalog hashes/references and schema checked; native rendering NOT RUN.")
 
 
+def validate_c6j(spec):
+    # Schema/manifest consistency only; values are analyst computations, not native captures.
+    manifest_path = spec / "c6j-height.json"
+    require(manifest_path.stat().st_size <= LIMIT, "c6j-height.json: exceeds 1 MiB")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    rules = dict(re.findall(RULE_ROW, (spec / "c6j-height.md").read_text(encoding="utf-8"), re.M))
+    declared = [r for f in manifest["families"] for r in f["rules"]]
+    require(rules and rules == {r["id"]: r["provenance"] for r in declared}, "C6j manifest/contract rules")
+    require(manifest["rule_count"] == len(rules) and
+            manifest["resolved_rule_count"] == sum(v != "UNKNOWN" for v in rules.values()), "C6j rule counts")
+    assets = {row["path"] for row in manifest["files"]}
+    require(all(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) for row in manifest["files"]), "C6j file hashes")
+    for plot in manifest["seven_plots"]:
+        # Decision 130: an unresolved loaded height stays null; no constant may stand in for it.
+        require(plot["z"] is None and plot["raw16"] is None and plot["world"][2] is None and plot["world"][3] == 1,
+                plot["name"] + ": unresolved Z must stay null")
+    require(len(manifest["seven_plots"]) == 7, "C6j seven owner tuples")
+    paths = sorted((spec / "contract-vectors").glob("c6j-*.json"))
+    require({p.stem for p in paths} == set(C6J_FILES), "C6j family inventory")
+    total = 0
+    for path in paths:
+        require(path.stat().st_size <= LIMIT, str(path) + ": exceeds 1 MiB")
+        doc = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+        require(doc["family"] == C6J_FILES[path.stem], "C6j family/filename mismatch")
+        count = validate_document(doc, rules, assets)
+        require({r: [v["id"] for v in doc["vectors"] if r in v["rules"]] for r in rules} ==
+                manifest["vectors_per_rule"], "C6j vector ledger")
+        total += count
+        print(f"{path.stem}: {count} vectors")
+    require(total == manifest["vector_count"], "C6j vector count")
+    print(f"PASS: {len(paths)} family, {total} vectors, {len(rules)} rules; seven owner Z values null. "
+          "Schema/references only; native terrain NOT RUN.")
+
+
 def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c6j"), default="c2")
     args = parser.parse_args()
     if args.suite == "3d":
         FAMILIES = {"S1-" + x for x in ("GRANNY", "MESH", "SKELETON", "ANIMATION", "PLOT", "HEX", "TERRAIN", "MATERIAL")}
@@ -531,6 +568,10 @@ def main():
         FAMILIES = set(C6I_FILES.values())
         COMPUTATION = FAMILIES.copy()
         RULE_ROW = RULE_ROW.replace("C[245]-[A-Z]+", "(?:C[245]-[A-Z]+|C6-[A-Z]+3D)")
+    elif args.suite == "c6j":
+        FAMILIES = set(C6J_FILES.values())
+        COMPUTATION = FAMILIES.copy()
+        RULE_ROW = RULE_ROW.replace("C[245]-[A-Z]+", "(?:C[245]-[A-Z]+|C6-WORLDZ)")
     if args.self_test:
         self_test()
         if args.suite == "c6i":
@@ -539,6 +580,9 @@ def main():
     spec = Path(__file__).resolve().parents[1] / "spec"
     if args.suite == "c6i":
         validate_c6i(spec)
+        return
+    if args.suite == "c6j":
+        validate_c6j(spec)
         return
     if args.suite == "3d":
         spec /= "3d"

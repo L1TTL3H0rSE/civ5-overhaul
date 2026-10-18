@@ -1,0 +1,1765 @@
+{
+ "schema": 1,
+ "family": "C6-WORLDZ",
+ "profile": "C6j static continuation; supplied test states and hashed owner inputs; viewport is a fixed test value, never the owner window",
+ "vectors": [
+  {
+   "id": "C6-WORLDZ.seed-value",
+   "rules": [
+    "C6-WORLDZ-01"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "T128 save pregame archive; CvPreGame writeArchive field order"
+   ],
+   "assets": [
+    "save/AutoSave_Post_0128 BC-0800.Civ5Save",
+    "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "save_offset": 8387,
+    "type": "u32le"
+   },
+   "expected": {
+    "mapRandomSeed": 386486090,
+    "hex_digits": "17094F4A"
+   }
+  },
+  {
+   "id": "C6-WORLDZ.seed-anchor-tail",
+   "rules": [
+    "C6-WORLDZ-01"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "T128 save pregame archive tail after mapScriptName"
+   ],
+   "assets": [
+    "save/AutoSave_Post_0128 BC-0800.Civ5Save",
+    "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "script_length_offset": 8393
+   },
+   "expected": {
+    "script_length": 103,
+    "script_suffix": "EuroGiant.Civ5Map",
+    "maxCityElimination": 0,
+    "maxTurns": 750,
+    "numMinorCivs": 20,
+    "minor_slot_count": 64
+   }
+  },
+  {
+   "id": "C6-WORLDZ.seed-anchor-head",
+   "rules": [
+    "C6-WORLDZ-01"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "T128 save pregame archive fields adjacent to the seed"
+   ],
+   "assets": [
+    "save/AutoSave_Post_0128 BC-0800.Civ5Save",
+    "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "fields": [
+     "mapNoPlayers",
+     "loadWBScenario",
+     "overrideScenarioHandicap"
+    ]
+   },
+   "expected": {
+    "mapNoPlayers": 1,
+    "loadWBScenario": 0,
+    "overrideScenarioHandicap": 0,
+    "unique_candidates": 1
+   }
+  },
+  {
+   "id": "C6-WORLDZ.slot-getpregame",
+   "rules": [
+    "C6-WORLDZ-02"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-SEED; public interface declaration order"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "interface": "ICvGameContext1",
+    "vtable_byte_offset": 28
+   },
+   "expected": {
+    "slot": 7,
+    "method": "GetPreGame"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.slot-maprandomseed",
+   "rules": [
+    "C6-WORLDZ-02"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-SEED; public interface declaration order"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "interface": "ICvPreGame1",
+    "vtable_byte_offset": 280
+   },
+   "expected": {
+    "slot": 70,
+    "method": "mapRandomSeed"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.slot-iswrapx",
+   "rules": [
+    "C6-WORLDZ-02"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-SEED; public interface declaration order"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "interface": "ICvMap1",
+    "vtable_byte_offset": 48
+   },
+   "expected": {
+    "slot": 12,
+    "method": "IsWrapX"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.library-compiled",
+   "rules": [
+    "C6-WORLDZ-03"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "compiled_requested": true,
+    "opened": true,
+    "first_u32": 20
+   },
+   "expected": {
+    "source": "compiled"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.library-wrong-version",
+   "rules": [
+    "C6-WORLDZ-03"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "compiled_requested": true,
+    "opened": true,
+    "first_u32": 19
+   },
+   "expected": {
+    "source": "loose"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.library-open-fails",
+   "rules": [
+    "C6-WORLDZ-03"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "compiled_requested": true,
+    "opened": false,
+    "first_u32": null
+   },
+   "expected": {
+    "source": "loose"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.library-owner",
+   "rules": [
+    "C6-WORLDZ-03"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "compiled_requested": true,
+    "opened": true,
+    "first_u32": 20
+   },
+   "expected": {
+    "source": "compiled"
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.rle-basic",
+   "rules": [
+    "C6-WORLDZ-04"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY-DECODE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "runs": [
+     [
+      3,
+      10
+     ],
+     [
+      2,
+      20
+     ]
+    ],
+    "row_width": 5,
+    "sample_bits": 16
+   },
+   "expected": {
+    "row": [
+     10,
+     10,
+     10,
+     20,
+     20
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.rle-clamp",
+   "rules": [
+    "C6-WORLDZ-04"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY-DECODE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "runs": [
+     [
+      10,
+      7
+     ]
+    ],
+    "row_width": 4,
+    "sample_bits": 16
+   },
+   "expected": {
+    "row": [
+     7,
+     7,
+     7,
+     7
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.rle-zero-run",
+   "rules": [
+    "C6-WORLDZ-04"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY-DECODE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "runs": [
+     [
+      0,
+      9
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "row_width": 4,
+    "sample_bits": 16
+   },
+   "expected": {
+    "row": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.rle-8bit",
+   "rules": [
+    "C6-WORLDZ-04"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY-DECODE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "runs": [
+     [
+      2,
+      255
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "row_width": 5,
+    "sample_bits": 8
+   },
+   "expected": {
+    "row": [
+     255,
+     255,
+     0,
+     0,
+     0
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.row-order",
+   "rules": [
+    "C6-WORLDZ-04"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-LIBRARY-DECODE; DATA cross-check 283 of 299 height channels"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "compiled_row": 0,
+    "rows": 128
+   },
+   "expected": {
+    "source_dds_row": 127
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.library-framing",
+   "rules": [
+    "C6-WORLDZ-05"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "installed compiled terrain-piece library framing"
+   ],
+   "assets": [
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "header_fields": [
+     "version",
+     "lookup_count"
+    ]
+   },
+   "expected": {
+    "version": 20,
+    "lookup_count": 385024,
+    "byte_pool": 15050900,
+    "word_pool": 5294778,
+    "pieces": 299,
+    "record_bytes": 1388
+   }
+  },
+  {
+   "id": "C6-WORLDZ.decoded-grass",
+   "rules": [
+    "C6-WORLDZ-05"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "installed compiled library height channel; equal to vertically flipped source DDS red channel"
+   ],
+   "assets": [
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+    "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "piece": "Grass 01.csv",
+    "channel": "height",
+    "rows": [
+     0,
+     64
+    ],
+    "columns": [
+     [
+      0,
+      8
+     ],
+     [
+      60,
+      68
+     ]
+    ]
+   },
+   "expected": {
+    "row0": [
+     15300,
+     15300,
+     15300,
+     15300,
+     15300,
+     15300,
+     15300,
+     15300
+    ],
+    "row64": [
+     15300,
+     15300,
+     15300,
+     15300,
+     15300,
+     15300,
+     15300,
+     15300
+    ],
+    "source_dds_sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d"
+   }
+  },
+  {
+   "id": "C6-WORLDZ.decoded-coast",
+   "rules": [
+    "C6-WORLDZ-05"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "installed compiled library height channel; equal to vertically flipped source DDS red channel"
+   ],
+   "assets": [
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+    "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H.dds"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "piece": "Coast 21.csv",
+    "channel": "height",
+    "rows": [
+     0,
+     64
+    ],
+    "columns": [
+     [
+      0,
+      8
+     ],
+     [
+      60,
+      68
+     ]
+    ]
+   },
+   "expected": {
+    "row0": [
+     9766,
+     9766,
+     9766,
+     9766,
+     9766,
+     9766,
+     9766,
+     9766
+    ],
+    "row64": [
+     9766,
+     9766,
+     9766,
+     9766,
+     9766,
+     9766,
+     9766,
+     9766
+    ],
+    "source_dds_sha256": "1c677cadc148293a1213b317179ad25ad2b1101ec20f0bc1ce0c8e24b14b9eed"
+   }
+  },
+  {
+   "id": "C6-WORLDZ.decoded-hill",
+   "rules": [
+    "C6-WORLDZ-05"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "installed compiled library height channel; equal to vertically flipped source DDS red channel"
+   ],
+   "assets": [
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+    "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "piece": "Grass_Hill_01.csv",
+    "channel": "height",
+    "rows": [
+     0,
+     64
+    ],
+    "columns": [
+     [
+      0,
+      8
+     ],
+     [
+      60,
+      68
+     ]
+    ]
+   },
+   "expected": {
+    "row0": [
+     15163,
+     15420,
+     15420,
+     15420,
+     15163,
+     15420,
+     15163,
+     15420
+    ],
+    "row64": [
+     22616,
+     22873,
+     23130,
+     23387,
+     23901,
+     24158,
+     24672,
+     25186
+    ],
+    "source_dds_sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c"
+   }
+  },
+  {
+   "id": "C6-WORLDZ.decoded-equality",
+   "rules": [
+    "C6-WORLDZ-05"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "all 299 height channels decoded and compared"
+   ],
+   "assets": [
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "compare": "compiled height rows vs loose _H.dds red channel, vertically flipped"
+   },
+   "expected": {
+    "compared": 299,
+    "equal": 283,
+    "differing": [
+     "Afri_Cerro_de_Potosi.csv",
+     "Afri_Sri_Pada.csv",
+     "Amer_Cerro_de_Potosi.csv",
+     "Amer_Sri_Pada.csv",
+     "Asia_Cerro_de_Potosi.csv",
+     "Asia_Sri_Pada.csv",
+     "Euro_Cerro_de_Potosi.csv",
+     "Sri_Pada.csv",
+     "Wonder_Afri_Gibraltar.csv",
+     "Wonder_Afri_Mesa.csv",
+     "Wonder_Amer_Gibraltar.csv",
+     "Wonder_Amer_Mesa.csv",
+     "Wonder_Asia_Gibraltar.csv",
+     "Wonder_Asia_Mesa.csv",
+     "Wonder_Euro_Gibraltar.csv",
+     "Wonder_Euro_Mesa.csv"
+    ]
+   }
+  },
+  {
+   "id": "C6-WORLDZ.accum-flat-one",
+   "rules": [
+    "C6-WORLDZ-06"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-ACCUMULATE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "sample": {
+     "S": 0.0,
+     "W": 9.999999974752427e-07,
+     "cls": 0,
+     "mat": 3,
+     "dom": 0
+    },
+    "texels_in_order": [
+     {
+      "H": 15300,
+      "w": 255,
+      "dom": 10,
+      "mat": 34,
+      "cls": 0
+     }
+    ],
+    "K1": 1.5259021893143654e-05,
+    "c": 0.23533989489078522,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "S": -0.0018768608570098877,
+    "W": 1.0000009536743164,
+    "material": 34,
+    "dominance": 10,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.accum-flat-weight1",
+   "rules": [
+    "C6-WORLDZ-06"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-ACCUMULATE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "sample": {
+     "S": 0.0,
+     "W": 9.999999974752427e-07,
+     "cls": 0,
+     "mat": 3,
+     "dom": 0
+    },
+    "texels_in_order": [
+     {
+      "H": 15300,
+      "w": 1,
+      "dom": 0,
+      "mat": 34,
+      "cls": 0
+     }
+    ],
+    "K1": 1.5259021893143654e-05,
+    "c": 0.23533989489078522,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "S": -7.3602391239546705e-06,
+    "W": 0.003922568634152412,
+    "material": 3,
+    "dominance": 0,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.accum-two",
+   "rules": [
+    "C6-WORLDZ-06"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-ACCUMULATE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "sample": {
+     "S": 0.0,
+     "W": 9.999999974752427e-07,
+     "cls": 0,
+     "mat": 3,
+     "dom": 0
+    },
+    "texels_in_order": [
+     {
+      "H": 15300,
+      "w": 128,
+      "dom": 50,
+      "mat": 1,
+      "cls": 0
+     },
+     {
+      "H": 32639,
+      "w": 200,
+      "dom": 40,
+      "mat": 2,
+      "cls": 0
+     }
+    ],
+    "K1": 1.5259021893143654e-05,
+    "c": 0.23533989489078522,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "S": 0.20509657263755798,
+    "W": 1.2862756252288818,
+    "material": 1,
+    "dominance": 50,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.accum-class-gate",
+   "rules": [
+    "C6-WORLDZ-06"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-ACCUMULATE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "sample": {
+     "S": 0.0,
+     "W": 9.999999974752427e-07,
+     "cls": 0,
+     "mat": 3,
+     "dom": 0
+    },
+    "texels_in_order": [
+     {
+      "H": 9766,
+      "w": 255,
+      "dom": 99,
+      "mat": 7,
+      "cls": 1
+     }
+    ],
+    "K1": 1.5259021893143654e-05,
+    "c": 0.23533989489078522,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "S": 0.0,
+    "W": 9.999999974752427e-07,
+    "material": 3,
+    "dominance": 0,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.accum-coast",
+   "rules": [
+    "C6-WORLDZ-06"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-ACCUMULATE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "sample": {
+     "S": 0.0,
+     "W": 9.999999974752427e-07,
+     "cls": 1,
+     "mat": 3,
+     "dom": 0
+    },
+    "texels_in_order": [
+     {
+      "H": 9766,
+      "w": 255,
+      "dom": 99,
+      "mat": 7,
+      "cls": 1
+     }
+    ],
+    "K1": 1.5259021893143654e-05,
+    "c": 0.23533989489078522,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "S": -0.08632028102874756,
+    "W": 1.0000009536743164,
+    "material": 7,
+    "dominance": 99,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.store-flat-one",
+   "rules": [
+    "C6-WORLDZ-07"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-STORE; C6-WORLD-05 reader"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "S": -0.0018768608570098877,
+    "W": 1.0000009536743164,
+    "c": 0.23533989489078522,
+    "x87_precision_control": 53
+   },
+   "expected": {
+    "raw16": 15300,
+    "z": 12.000000953674316,
+    "raw16_if_precision_control_24": 15300,
+    "tolerance": 1e-05
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.store-flat-weight1",
+   "rules": [
+    "C6-WORLDZ-07"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-STORE; C6-WORLD-05 reader"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "S": -7.3602391239546705e-06,
+    "W": 0.003922568634152412,
+    "c": 0.23533989489078522,
+    "x87_precision_control": 53
+   },
+   "expected": {
+    "raw16": 15300,
+    "z": 12.000000953674316,
+    "raw16_if_precision_control_24": 15300,
+    "tolerance": 1e-05
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.store-two",
+   "rules": [
+    "C6-WORLDZ-07"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-STORE; C6-WORLD-05 reader"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "S": 0.20509657263755798,
+    "W": 1.2862756252288818,
+    "c": 0.23533989489078522,
+    "x87_precision_control": 53
+   },
+   "expected": {
+    "raw16": 25872,
+    "z": 20.291767120361328,
+    "raw16_if_precision_control_24": 25872,
+    "tolerance": 1e-05
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.store-coast",
+   "rules": [
+    "C6-WORLDZ-07"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-STORE; C6-WORLD-05 reader"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "S": -0.08632028102874756,
+    "W": 1.0000009536743164,
+    "c": 0.23533989489078522,
+    "x87_precision_control": 53
+   },
+   "expected": {
+    "raw16": 9766,
+    "z": 7.659608364105225,
+    "raw16_if_precision_control_24": 9766,
+    "tolerance": 1e-05
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.store-empty",
+   "rules": [
+    "C6-WORLDZ-07"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BLEND-STORE"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "S": 0.0,
+    "W": 9.999999974752427e-07,
+    "c": 0.23533989489078522,
+    "x87_precision_control": 53
+   },
+   "expected": {
+    "raw16": 15423,
+    "z": 12.096471786499023,
+    "tolerance": 1e-05
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.raster-uniform",
+   "rules": [
+    "C6-WORLDZ-08"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-RASTER-READ; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "x": 5,
+    "y": 9,
+    "blocks_per_row": 2,
+    "block_table": [
+     [
+      1,
+      15300
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      9766
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "block_values_rule": "value[i]=(7*i) mod 65536"
+   },
+   "expected": {
+    "raw16": 15300
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.raster-table",
+   "rules": [
+    "C6-WORLDZ-08"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-RASTER-READ; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "x": 17,
+    "y": 3,
+    "blocks_per_row": 2,
+    "block_table": [
+     [
+      1,
+      15300
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      9766
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "block_values_rule": "value[i]=(7*i) mod 65536"
+   },
+   "expected": {
+    "raw16": 343
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.raster-table-2",
+   "rules": [
+    "C6-WORLDZ-08"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-RASTER-READ; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "x": 31,
+    "y": 31,
+    "blocks_per_row": 2,
+    "block_table": [
+     [
+      1,
+      15300
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      9766
+     ],
+     [
+      0,
+      1
+     ]
+    ],
+    "block_values_rule": "value[i]=(7*i) mod 65536"
+   },
+   "expected": {
+    "raw16": 3577
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.water-param-0",
+   "rules": [
+    "C6-WORLDZ-10"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WATER-PARAM"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "renderer_parameter": 0.0,
+    "sz": 0.20000000298023224
+   },
+   "expected": {
+    "height_object_field_4": 0.0,
+    "unit": "raw-sample units x sz",
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.water-param-0.19836",
+   "rules": [
+    "C6-WORLDZ-10"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WATER-PARAM"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "renderer_parameter": 0.19836,
+    "sz": 0.20000000298023224
+   },
+   "expected": {
+    "height_object_field_4": 10.11635971069336,
+    "unit": "raw-sample units x sz",
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.water-param-1",
+   "rules": [
+    "C6-WORLDZ-10"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WATER-PARAM"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "renderer_parameter": 1.0,
+    "sz": 0.20000000298023224
+   },
+   "expected": {
+    "height_object_field_4": 51.0,
+    "unit": "raw-sample units x sz",
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.basis-mode-0",
+   "rules": [
+    "C6-WORLDZ-12"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BASIS-MODE; UI-C6H-BASIS"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "IsWrapX": false
+   },
+   "expected": {
+    "mode": 0,
+    "translation": [
+     -1,
+     -2,
+     3
+    ],
+    "cube_origin_grid": [
+     -2,
+     -2
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.basis-mode-1",
+   "rules": [
+    "C6-WORLDZ-12"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BASIS-MODE; UI-C6H-BASIS"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "IsWrapX": true
+   },
+   "expected": {
+    "mode": 1,
+    "translation": [
+     0.5,
+     -2,
+     1.5
+    ],
+    "cube_origin_grid": [
+     0,
+     -2
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.basis-owner-extent",
+   "rules": [
+    "C6-WORLDZ-12"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-BASIS-MODE; UI-C6H-BASIS"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe",
+    "save/AutoSave_Post_0128 BC-0800.Civ5Save"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "IsWrapX": false,
+    "grid": [
+     166,
+     118
+    ]
+   },
+   "expected": {
+    "mode": 0,
+    "padded": [
+     170,
+     122
+    ],
+    "extent_x": 10879.0,
+    "extent_y": 6760.86181640625,
+    "translation": [
+     -1,
+     -2,
+     3
+    ]
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.tail-rome",
+   "rules": [
+    "C6-WORLDZ-13"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WORLD-TAIL; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "supplied_transform_xy": [
+     4319.92919921875,
+     2240.11279296875
+    ],
+    "sx": 1.0,
+    "sy": 0.8659999966621399,
+    "ox": 5440.0,
+    "oy": 3380.864013671875
+   },
+   "expected": {
+    "world_xy": [
+     -1120.07080078125,
+     -1440.9263916015625
+    ],
+    "height_index": [
+     4319,
+     2240
+    ],
+    "w": 1.0,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.tail-rome-east",
+   "rules": [
+    "C6-WORLDZ-13"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WORLD-TAIL; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "supplied_transform_xy": [
+     4383.92822265625,
+     2240.113525390625
+    ],
+    "sx": 1.0,
+    "sy": 0.8659999966621399,
+    "ox": 5440.0,
+    "oy": 3380.864013671875
+   },
+   "expected": {
+    "world_xy": [
+     -1056.07177734375,
+     -1440.9256591796875
+    ],
+    "height_index": [
+     4383,
+     2240
+    ],
+    "w": 1.0,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.tail-rome-northeast",
+   "rules": [
+    "C6-WORLDZ-13"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WORLD-TAIL; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "supplied_transform_xy": [
+     4351.92919921875,
+     2304.114501953125
+    ],
+    "sx": 1.0,
+    "sy": 0.8659999966621399,
+    "ox": 5440.0,
+    "oy": 3380.864013671875
+   },
+   "expected": {
+    "world_xy": [
+     -1088.07080078125,
+     -1385.5008544921875
+    ],
+    "height_index": [
+     4351,
+     2304
+    ],
+    "w": 1.0,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.tail-rome-northwest",
+   "rules": [
+    "C6-WORLDZ-13"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-WORLD-TAIL; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "supplied_transform_xy": [
+     4287.9306640625,
+     2304.113525390625
+    ],
+    "sx": 1.0,
+    "sy": 0.8659999966621399,
+    "ox": 5440.0,
+    "oy": 3380.864013671875
+   },
+   "expected": {
+    "world_xy": [
+     -1152.0693359375,
+     -1385.501708984375
+    ],
+    "height_index": [
+     4287,
+     2304
+    ],
+    "w": 1.0,
+    "exact_binary32": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.z-inverse-0",
+   "rules": [
+    "C6-WORLDZ-15"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-Z-INVERSE; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "measured_z": 0.0,
+    "sz": 0.20000000298023224,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "raw16": 0,
+    "unique": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.z-inverse-9766",
+   "rules": [
+    "C6-WORLDZ-15"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-Z-INVERSE; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "measured_z": 7.659608364105225,
+    "sz": 0.20000000298023224,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "raw16": 9766,
+    "unique": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.z-inverse-15300",
+   "rules": [
+    "C6-WORLDZ-15"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-Z-INVERSE; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "measured_z": 12.000000953674316,
+    "sz": 0.20000000298023224,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "raw16": 15300,
+    "unique": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.z-inverse-15423",
+   "rules": [
+    "C6-WORLDZ-15"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-Z-INVERSE; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "measured_z": 12.096471786499023,
+    "sz": 0.20000000298023224,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "raw16": 15423,
+    "unique": true
+   },
+   "confidence": "high"
+  },
+  {
+   "id": "C6-WORLDZ.z-inverse-65535",
+   "rules": [
+    "C6-WORLDZ-15"
+   ],
+   "provenance": "BINARY",
+   "evidence": [
+    "UI-C6J-Z-INVERSE; C6-WORLD-05"
+   ],
+   "assets": [
+    "binary/CivilizationV_DX11.exe"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "measured_z": 51.400001525878906,
+    "sz": 0.20000000298023224,
+    "reciprocal_255": 0.003921568859368563
+   },
+   "expected": {
+    "raw16": 65535,
+    "unique": true
+   },
+   "confidence": "high"
+  }
+ ]
+}
