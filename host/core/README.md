@@ -2090,3 +2090,95 @@ Production click, Library and H130 through the client: NOT reached.
 
 `host/cl16_probe/regressions.py --workers 1 --bundle host/out/cl16` (batches `cl16-batch-1`/`-2`) and
 `ledger.py --name final-ledger`: **47 PASS / 0 FAIL / 113 NOT RUN** on the final bundle (one native slot, two batches of ≤105 min): CL14's 20 PASS rows that CL15 never reached 20/20 PASS; CL15's 48 PASS rows 27 PASS, 21 NOT RUN (budget); the 92-row remainder NOT RUN (budget; cl2 missing inputs).
+
+## CL17
+
+CL17 is the engine side of the R129 production answer: what EUI CityView needs, inside the returned
+T129 mandatory choice, to build its selection list and to answer from the original Library button.
+The Lua surface grows by two UI functions and two admitted reads; the C ABI is unchanged. The bounded
+[evidence](../../stand/evidence/cl17-cityview-list.json) indexes probe `state17-08` (final core
+`a2cc6a3b`, host `aad40cd3`), the earlier runs, the bundle and the regression ledger.
+
+### The refresh request that builds the list
+
+The installed EUI CityView builds the production list only in `UpdateCityViewNow`, which runs from the
+context update scheduled by `UpdateCityView`. Its subscribers are `Events.SerialEventCityScreenDirty`
+and `Events.SerialEventCityInfoDirty` (CityView.lua:2722-2723). `SerialEventEnterCityScreen`
+(2730) does not refresh. After the CHOOSEPRODUCTION popup's `UI.DoSelectCityAtPlot`, the core
+publishes, in order (measured): `ui.ClearSelectionList`, `ui.selectCity` (city 0/1174),
+`CL6.CityScreenChanged` (`up` true), `ui.updateCityScreen` (`pOldCity` null) and
+`CL8.CityScreenEntered`. C5k's client delivers the third as `SerialEventEnterCityScreen` and keeps
+`ui.updateCityScreen` without running it, so the list is never built. Delivering it as
+`SerialEventCityScreenDirty()` (no arguments) and then ticking the context update reaches
+`UpdateCityProductionQueueNow` -> `SetupSelectionList` (CityView.lua:1715-1726). See
+[CONTRACT](../CONTRACT.md) for the full contract.
+
+### What the list reaches
+
+The census of the list chain made 4225 native calls (103 distinct): City `CanConstruct` 568,
+`CanTrain` 430, `CanCreate` 18, `CanMaintain` 24, `IsCanPurchase` 2016, the purchase costs, the
+production-turn reads, `IsBuildingHidden`, `Game.SetAdvisorRecommenderCity`, and GameInfo iteration
+through the harness loader. Before CL17 exactly two were refused:
+
+- `Game.IsUnitRecommended`
+- `Game.IsBuildingRecommended`
+
+Both come from `SetupSelectionList`'s advisor marks (CityView.lua:1298). The first refusal aborts
+the whole update at the first list item, which explains C5k's empty stacks.
+
+These reads are now admitted in the choice window, outside a transaction (`cl16WindowRead`), and
+`IsProjectRecommended` with them. `CvAdvisorRecommender::Is*Recommended` (CvAdvisorRecommender.cpp:164-189)
+reads the recommendation that `SetAdvisorRecommenderCity` computed. It indexes `m_aRecommendedBuilds[advisor]`
+without a bounds check, so the arguments must be two numbers with an integer advisor in
+`[0, NUM_ADVISOR_TYPES)`; anything else refuses. Measured: 0 refused, raw pair **0 bytes**, 18
+selection buttons, Library among them with voids (1, 47).
+
+### The original click and its auto-close tail
+
+In the client, the Library `Button`'s registered `Mouse.eLClick` (CityView.lua:1178, voids 1/47) runs
+inside `civ5core_lua_pending_response`. `handleBuildOrder` stages exactly
+`production_push 1 4 BUILDING_LIBRARY`: an unmodified click, so `not CtrlKeyDown()` sets flag 4. This is the
+same value CL15/CL16 obtained by calling `handleBuildOrder` directly.
+
+The handler then continues. `g_isButtonPopupChooseProduction` is true (`g_isAutoClose` with an empty
+option store), and the other city already has an order, so it calls `ExitCityScreen` (1194). That
+fires `Events.SerialEventExitCityScreen` from Lua, and CityView's own listener (2748-2771) runs inside
+the same transaction. Its natives:
+
+- **`UI.ClearSelectedCities` (new).** Absent from both core and client before CL17. It clears the
+  adapter's selected city (`clearSelectedCities`). Inside a choice response it is staged and applied
+  only after the staged answer is submitted with status `ok`. A refused or failed response leaves the
+  selection unchanged. At the returned boundary it applies directly; other busy states refuse.
+- **`UI.GetHeadSelectedUnit`.** It was listed in `cl9UiNames` but refused by the reentry check in
+  `pushSelected`. It is now admitted in the choice window as the selection read it is, like the head
+  city.
+- **`UI.GetLastSelectedUnit` (new).** It is backed by `Cl4UserInterface::getLastSelectedUnit`: the
+  last unit selected through the CL4 adapter in this session. It returns nil before the first
+  selection, which is the case here, so `SelectUnit`/`LookAtSelectionPlot` are not reached. It is
+  admitted in the choice window.
+- **`UI.SetCityScreenViewingMode(false)`.** This is exe presentation state; the engine has no viewing
+  mode. It stays client-provided (the probe uses an inert stand-in).
+
+Result in the probe: the response returns 1, with one command,
+`1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY`, status ok. Then
+`end_turn_interactive` resumes at T129 idle, the three fortifies are each ok, and End Turn reaches
+**T130** (`mandatory_choice`, blocking 2).
+
+### TopPanel at T129
+
+After `SerialEventGameDataDirty` and the TopPanel context update in the returned choice (CL16's
+admissions; 0 refused, 0 bytes), the installed TopPanel writes `CurrentTurn` = "Turn: 129"
+(TopPanel.lua:518-522, `Game.GetGameTurn()` 129, `GetTurnString` "775 BC"). The End Turn state the
+original shows comes from `Players[0]:GetEndTurnBlockingType()` = 2
+(ENDTURN_BLOCKING_PRODUCTION, the production prompt), with notification 324. ActionInfoPanel itself
+is not loaded in the probe.
+
+### Not changed
+
+- `Network.SendUpdateCityCitizens` (SerialEventEnterCityScreen, CityView.lua:2735) is still refused in
+  the window. Its listener's remaining lines reset scroll/tutorial presentation only, and the list does
+  not depend on it.
+- All other in-transaction refusals keep their meaning.
+- No VP patch.
+- CvGameCore_Expansion2, r1_lua, r1_sqlite and zlib1 are reused from cl16 by hash. civ5host64 is
+  rebuilt because host.cpp includes `core/lua_bridge_adapters.h`.

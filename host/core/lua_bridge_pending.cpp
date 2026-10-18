@@ -64,6 +64,13 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         lua_getglobal(L,"Players");lua_rawgeti(L,-1,core->player);bool active=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
         return active;
     }
+    // CL17: EUI CityView SetupSelectionList (CityView.lua:1298) advisor marks after Game.SetAdvisorRecommenderCity.
+    // CvAdvisorRecommender::Is*Recommended index m_aRecommendedBuilds[advisor] unchecked: the advisor must be in range.
+    if(!strcmp(type,"Game") && (!strcmp(name,"IsUnitRecommended") || !strcmp(name,"IsBuildingRecommended") || !strcmp(name,"IsProjectRecommended"))) {
+        if(lua_gettop(L)!=2 || lua_type(L,1)!=LUA_TNUMBER || lua_type(L,2)!=LUA_TNUMBER) return false;
+        double advisor=lua_tonumber(L,2);
+        return advisor>=0 && advisor<NUM_ADVISOR_TYPES && advisor==(int)advisor;
+    }
     for(unsigned i=0;i<sizeof cl16WindowReads/sizeof *cl16WindowReads;++i)
         if(!strcmp(type,cl16WindowReads[i].type) && strstr(cl16WindowReads[i].names,(" "+std::string(name)+" ").c_str())) return true;
     return false;
