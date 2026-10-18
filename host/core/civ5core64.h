@@ -330,6 +330,14 @@ CIV5CORE_API const char* civ5core_lua_prepare_reload(civ5core_handle handle,lua_
  * Without that opt-in the historical dynamic environment semantics are unchanged.
  */
 CIV5CORE_API const char* civ5core_performance(civ5core_handle handle,int reset);
+/* CL16 (additive): Events.GameplaySetActivePlayer(iActivePlayer, iPrevActivePlayer) for the loaded save,
+ * {"event","args":[active,previous],...}. Previous is the pregame active player before the save was read
+ * (NO_PLAYER -1 for a fresh core). The DLL publishes it only from CvGame::setActivePlayer when the player
+ * changes and graphics are initialized; the original first-load producer is exe-internal (not established).
+ * Interim contract: deliver it once after the contexts are created at load, before the initial
+ * notification rebroadcast. Healthy idle read; changes nothing.
+ */
+CIV5CORE_API const char* civ5core_load_active_player(civ5core_handle handle);
 #ifdef __cplusplus
 }
 #endif

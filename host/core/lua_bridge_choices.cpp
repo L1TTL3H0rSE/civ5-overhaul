@@ -79,7 +79,12 @@ int cl9UiCall(lua_State* L) {
                 requireCore(lua_gettop(L)==1,"notification action requires one lookup ID");
                 cl9Stage(!strcmp(name,"ActivateNotification")?"notification_activate":"notification_dismiss",-1,cl8Integer(L,1));return 0;
             }
-            requireCore(strstr(cl9UiNames,(" "+std::string(name)+" ").c_str())!=NULL,"CL9 UI operation refused during a mandatory human choice");
+            // CL16: NotificationPanel UpdateCivListNow HasMadeProposal (active player, checked below) and the original
+            // leave after an accepted answer (LeaderHeadRoot OnLeavingLeader:370, OnClose:361)
+            // at the returned boundary. The engine already left (leaderRootUp false), so clearing it changes nothing.
+            bool leave=(!strcmp(name,"HasMadeProposal") && cl15ChoiceIdle()) || !strcmp(name,"GetLeaderHeadRootUp") || (!strcmp(name,"SetLeaderHeadRootUp") && cl15ChoiceIdle()
+                && lua_gettop(L)==1 && lua_isboolean(L,1) && !lua_toboolean(L,1) && !core->engine.leaderRootUp);
+            requireCore(leave || strstr(cl9UiNames,(" "+std::string(name)+" ").c_str())!=NULL,"CL9 UI operation refused during a mandatory human choice");
             requireCore(!core->engine.choiceResponseActive || strcmp(name,"DoSelectCityAtPlot"),"city selection must precede the answer handler");
         }
     } catch(const std::exception& error) {

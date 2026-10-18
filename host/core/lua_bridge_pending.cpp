@@ -45,6 +45,29 @@ bool cl12CallbackRead(const char* type,const char* name) {
         if(!strcmp(type,cl12CallbackReads[i].type) && strstr(cl12CallbackReads[i].names,(" "+std::string(name)+" ").c_str())) return true;
     return false;
 }
+// CL16: reads of the original per-frame/idle refreshes at the returned mandatory choice (outside an
+// answer transaction): NotificationPanel UpdateCivListNow (the CL12 callback reads, the active player's
+// GetEspionageSpies at 1403) and the TopPanel update (TopPanel.lua:3142 -> UpdateTopPanelNow).
+const Cl8ReadList cl16WindowReads[] = {
+    {"Game"," GetTurnString "},
+    {"Player"," CalculateGoldRateTimes100 GetExcessHealth GetFaithPurchaseIndex GetFaithPurchaseType GetGAPFromCitiesTimes100 GetGAPFromReligion GetGAPFromTraits GetGoldenAgeProgressMeterTimes100 GetGoldenAgeProgressThreshold GetGoldenAgeTurns GetHappinessForGAP GetHappinessFromCitizenNeeds GetUnhappinessFromCitizenNeeds GetMayaCalendarLongString GetMayaCalendarString IsUsingMayaCalendar GetMinimumFaithNextGreatProphet GetNumInternationalTradeRoutesAvailable GetNumInternationalTradeRoutesUsed GetNumResourceTotal GetNumResourceUsed GetNumUnitsSupplied GetNumUnitsToSupply GetScienceFromBudgetDeficitTimes100 GetTotalFaithPerTurnTimes100 GetTourism IsResourceCityTradeable IsResourceRevealed"
+        // TopPanel ScanGP (266-407), reached from UpdateTopPanelNow.
+        " GetGoldenAgeGreatArtistRateModifier GetGoldenAgeGreatDiplomatRateModifier GetGoldenAgeGreatEngineerRateModifier GetGoldenAgeGreatMerchantRateModifier GetGoldenAgeGreatMusicianRateModifier GetGoldenAgeGreatScientistRateModifier GetGoldenAgeGreatWriterRateModifier GetGreatArtistRateModifier GetGreatDiplomatRateModifier GetGreatEngineerRateModifier GetGreatMerchantRateModifier GetGreatMusicianRateModifier GetGreatPeopleRateModifier GetGreatScientistRateModifier GetGreatWriterRateModifier GetMonopolyGreatPersonRateChange GetMonopolyGreatPersonRateModifier GetPolicyGreatArtistRateModifier GetPolicyGreatEngineerRateModifier GetPolicyGreatMerchantRateModifier GetPolicyGreatMusicianRateModifier GetPolicyGreatPeopleRateModifier GetPolicyGreatScientistRateModifier GetPolicyGreatWriterRateModifier GetTraitGreatScientistRateModifier "},
+    {"League"," GetArtsyGreatPersonRateModifier GetScienceyGreatPersonRateModifier "},
+    {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
+};
+bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
+    if(!cl15ChoiceIdle()) return false;
+    if(cl12CallbackRead(type,name)) return true;
+    if(!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies")) {
+        if(lua_gettop(L)!=1) return false;
+        lua_getglobal(L,"Players");lua_rawgeti(L,-1,core->player);bool active=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
+        return active;
+    }
+    for(unsigned i=0;i<sizeof cl16WindowReads/sizeof *cl16WindowReads;++i)
+        if(!strcmp(type,cl16WindowReads[i].type) && strstr(cl16WindowReads[i].names,(" "+std::string(name)+" ").c_str())) return true;
+    return false;
+}
 bool cl8HookRead(const std::string& type,const char* name) {
     if(cl8ReadAllowed(type,name)) return true;
     const Cl8ReadList extra[]={
@@ -132,7 +155,8 @@ int cl8NativeCall(lua_State* L) {
         checkClientLua(bridgeHandle(L),L,true);
         const char* type=lua_tostring(L,lua_upvalueindex(3));
         const char* name=lua_tostring(L,lua_upvalueindex(4));
-        if(core->engine.choiceLuaEnabled && (!core->busy || cl9ChoiceWindow()) && cl9ReadAllowed(type,name)) {
+        bool windowRead=core->engine.choiceLuaEnabled && core->busy && cl16WindowRead(L,type,name);
+        if(core->engine.choiceLuaEnabled && (!core->busy || cl9ChoiceWindow()) && (cl9ReadAllowed(type,name) || windowRead)) {
             readScope=(ReadScope)GetProcAddress(core->module,"Civ5CL9ReadOnlyYieldCache");
             requireCore(readScope!=NULL,"CL9 read-cache patch is absent");
         }
@@ -151,7 +175,7 @@ int cl8NativeCall(lua_State* L) {
             requireCore(!core->engine.opinionRead || strcmp(type,"Player") || strcmp(name,"AddNotification"),
                         "CL11 notification mutation refused during opinion callbacks");
         } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0) {
-            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name))) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
+            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead)) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
                 || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
                 "CL8 operation refused during a mandatory human choice");
         } else if(core->busy) {

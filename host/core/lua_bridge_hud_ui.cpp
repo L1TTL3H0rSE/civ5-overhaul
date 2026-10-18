@@ -29,7 +29,11 @@ int hudSemaphore(lua_State* L) {
 int hudPopup(lua_State* L) {
     bool value = false, failed = false;
     try {
-        checkClientLua(bridgeHandle(L), L,cl9ChoiceWindow()); checkHudUi(bridgeHandle(L),cl9ChoiceWindow());
+        // CL16: also inside an AI-progress callback (the TopPanel per-frame update reads this client flag).
+        bool progress = core && core->engine.progressExecuting && !core->engine.hooks.executing;
+        checkClientLua(bridgeHandle(L), L,cl9ChoiceWindow() || progress);
+        if (progress) { checkLoaded(bridgeHandle(L),false,true); requireCore(core->engine.ui.clientUiEnabled && core->engine.ui.hudUiEnabled, "install CL6 HUD UI before using its state"); }
+        else checkHudUi(bridgeHandle(L),cl9ChoiceWindow());
         value = core->engine.ui.isPopupUp();
     } catch (const std::exception& error) { coreError = error.what(); failed = true; }
     if (failed) return luaL_error(L, "%s", coreError.c_str());

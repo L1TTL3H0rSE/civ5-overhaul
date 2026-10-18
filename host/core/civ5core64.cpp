@@ -24,7 +24,7 @@ struct Core {
     std::string directory;
     std::string previousJournal;
     bool hadJournal;
-    int sequence, player;
+    int sequence, player, activeBeforeLoad;
     std::vector<Action> history;
     std::string boundary;
     void* turnFiber;
@@ -34,7 +34,7 @@ struct Core {
     uint32_t interactiveTimeout;
     std::string interactiveReply;
     Core() : module(NULL), zlib(NULL), context(NULL), modPropertiesReady(false), initialized(false), localized(false), loaded(false), attachmentReady(false),
-        busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1),
+        busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1), activeBeforeLoad(-2),
         turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), reloadPrepared(false), interactiveTimeout(0) {}
 };
 Core* core = NULL;
@@ -450,6 +450,8 @@ extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
         if (!prepareRuntimeSave(self, g.arg("dll"), g.arg("db"), g.arg("text"), path, g.arg("mods"), coreError)) throw std::runtime_error(coreError);
         configureRuntimeSaveVersion(2);
         initializeCore();
+        // CL16: the pregame active player before the save is read (GameplaySetActivePlayer's previous player).
+        core->activeBeforeLoad = CvInterfacePtr<ICvPreGame1>(core->context->GetPreGame())->activePlayer();
         if (!loadSave(core->context, save.c_str(), coreError)) throw std::runtime_error(coreError);
         CvInterfacePtr<ICvGame1>(core->context->GetGame())->DoGameStarted();
         CvInterfacePtr<ICvMap1> map(core->context->GetMap()); map->RecalculateLandmasses();
@@ -463,6 +465,20 @@ extern "C" int civ5core_load_save(civ5core_handle id, const char* path) {
         g.observePlayers.push_back(core->player); g.args["observation-version"] = "2";
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+
+// CL16: Events.GameplaySetActivePlayer(iActivePlayer, iPrevActivePlayer) for the loaded save. The DLL
+// publishes it only from CvGame::setActivePlayer (player changed and graphics initialized), which this
+// engine never reaches; the payload is the active-player transition across this core's load.
+extern "C" const char* civ5core_load_active_player(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkLoaded(id);
+        coreJson = "{\"event\":\"Events.GameplaySetActivePlayer\",\"args\":[" + num(core->player) + "," + num(core->activeBeforeLoad)
+            + "],\"pregame_active_before_load\":" + num(core->activeBeforeLoad) + ",\"active_after_load\":" + num(core->player)
+            + ",\"dll_publish_at_load\":false,\"producer\":\"interim: core load_save; the original first-load producer is exe-internal and not established\"}";
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
 
 extern "C" int civ5core_lua_attach(civ5core_handle id, lua_State* L) {

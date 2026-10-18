@@ -12,12 +12,15 @@ int cl10Proposal(lua_State* L) {
         bool exists=lua_toboolean(L,lua_upvalueindex(2))!=0;
         // CL13: the original Back/Refuse chain reads the recipient's proposal inside the answer transaction.
         bool pending=!exists && cl8Suspended() && g.diplomacyFrom>=0;
-        checkClientLua(bridgeHandle(L),L,pending);
+        // CL16: NotificationPanel UpdateCivListNow at the returned mandatory choice (active player only).
+        bool window=!exists && cl15ChoiceIdle();
+        checkClientLua(bridgeHandle(L),L,pending || window);
         requireCore(!core->engine.hooks.executing && !core->engine.progressExecuting && !core->engine.opinionRead,
             "CL10 proposal queries require idle UI outside hooks, opinion and progress callbacks");
         requireCore(lua_gettop(L)==(exists?2:1),"proposal query has the wrong argument count");
         int from=cl10DealPlayer(L,1),to=exists?cl10DealPlayer(L,2):-1;
         requireCore(!pending || from==g.diplomacyTo,"CL12 proposal query requires the pending recipient");
+        requireCore(!window || from==core->player,"CL16 proposal query requires the active player");
         CvInterfacePtr<ICvGame1> game(core->context->GetGame());
         CvInterfacePtr<ICvGameDeals1> deals(game->GetGameDeals());
         requireCore(deals.get()!=NULL,"native game deals unavailable");
