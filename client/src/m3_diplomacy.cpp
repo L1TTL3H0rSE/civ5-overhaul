@@ -143,6 +143,47 @@ int m3PendingCallback(LuaHost &host, lua_State *L, int argc) {
         lua_settop(L, base); lua_pushstring(L, e.what()); return LUA_ERRRUN;
     }
 }
+// C5j: an original click while a returned mandatory choice is pending runs inside
+// civ5core_lua_choice_response; each original answer call stages one player_v1 tuple.
+int m3ChoiceCallback(LuaHost &host, lua_State *L, int argc) {
+    int base = lua_gettop(L)-argc-1; J row = J::object();
+    try {
+        J before = read("civ5core_legal_commands", host);
+        row["input"] = host.providerState["command_input"]; row["before_legal_sequence"] = before["next_sequence"];
+        row["before_ui"] = read("civ5core_ui_state", host);
+        lua_newtable(L); lua_insert(L, base+1); lua_pushinteger(L, argc); lua_insert(L, base+2);
+        lua_pushcclosure(L, originalResponse, argc+3);
+        svDiskGate("CL9 original choice answer audit snapshots");
+        host.providerState["m3_choice_inflight"] = true;
+        const char *value = api<decltype(&civ5core_lua_choice_response)>("civ5core_lua_choice_response")(host.coreHandle, L, base+1);
+        std::string reply = value ? value : error(); host.providerState["m3_choice_inflight"] = false;
+        row["transport"] = "civ5core_lua_choice_response";
+        require(value != NULL, reply);
+        row["reply"] = parseJson(reply);
+        row["after_legal"] = read("civ5core_legal_commands", host); row["after_ui"] = read("civ5core_ui_state", host);
+        const J &staged = row["reply"]["choice_commands"];
+        require(staged.type == J::Array, "CL9 choice reply without choice_commands");
+        array(host.effects["cl5_commands"]); array(host.effects["c5j_choice_responses"]);
+        for (size_t i = 0; i < staged.a.size(); ++i) {
+            J command = staged[i]; command["transport"] = "civ5core_lua_choice_response"; command["input"] = row["input"];
+            command["choice_response"] = (int)host.effects["c5j_choice_responses"].a.size();
+            if (!command.has("outcome")) command["outcome"] = command["status"];
+            host.effects["cl5_commands"].add(command);
+            if (command.has("request")) host.providerState["last_command_request"] = command["request"];
+        }
+        row["outcome"] = "ok"; host.effects["c5j_choice_responses"].add(row);
+        lua_getupvalue(L, base+1, 1); int table = lua_gettop(L);
+        lua_rawgeti(L, table, 0); int count = (int)lua_tointeger(L, -1); lua_pop(L, 1);
+        for (int i = 1; i <= count; ++i) lua_rawgeti(L, table, i);
+        lua_remove(L, table); lua_remove(L, base+1);
+        return 0;
+    } catch (const std::exception &e) {
+        host.providerState["m3_choice_inflight"] = false;
+        row["outcome"] = "refused"; row["error"] = e.what();
+        array(host.effects["c5j_choice_responses"]); host.effects["c5j_choice_responses"].add(row);
+        lua_settop(L, base); lua_pushstring(L, e.what()); return LUA_ERRRUN;
+    }
+}
 void m3ContinueTurn(LuaHost &host) {
     require(host.providerState["m3_pending_answered"].boolean(), "C5d cannot resume before an original answer");
     require(host.providerState["core_owner_thread"].num() == GetCurrentThreadId(), "CL8 continuation opening thread required");
@@ -169,6 +210,7 @@ void m3ContinueTurn(LuaHost &host) {
     if (!value) { host.coreFailure = failure; throw std::runtime_error(host.coreFailure); }
     J reply = parseJson(std::string(value)); array(host.effects["cl8_continuations"]); host.effects["cl8_continuations"].add(reply);
     host.providerState["m3_pending"] = reply["status"].str() == "pending_decision";
+    host.providerState["m3_decision_kind"] = reply["decision_kind"];
     host.providerState["m3_pending_answered"] = false;
     // The answered-but-suspended window refuses UI operations (CL13: LeaderHeadRoot's
     // SetLeaderHeadRootUp -> "refused during a mandatory human choice"), so the copied

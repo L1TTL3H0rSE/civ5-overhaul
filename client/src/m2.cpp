@@ -203,6 +203,11 @@ class Core {
         auto mods = (decltype(&civ5core_lua_install_mod_properties))GetProcAddress(library, "civ5core_lua_install_mod_properties");
         require(choices && mods, "CL9/CL10 attached providers missing");
         if (!choices(handle, lua.state)) throw std::runtime_error(error());
+        auto choiceOperations = (decltype(&civ5core_choice_lua_operations))GetProcAddress(library, "civ5core_choice_lua_operations");
+        require(choiceOperations != NULL, "CL9 choice operation inventory missing");
+        const char *choiceList = choiceOperations(handle);
+        if (!choiceList) throw std::runtime_error(error());
+        writeText("client/out/m3-choice-operations.json", std::string(choiceList) + "\n");
         const J &modDatabase = lua.ui.vfs.profile["m2_mod_registry"]["session"];
         requireOutputPath(modDatabase["path"].str());
         require(hash(readFile(modDatabase["path"].str())) == modDatabase["sha256"].str(), "CL10 ModProperties database copy identity changed");

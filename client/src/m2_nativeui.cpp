@@ -18,6 +18,11 @@ static J field(const J &state, const std::string &key) {
 }
 int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
     if (!nativeEnabled()) return -1;
+    if (providerState["m3_choice_inflight"].boolean() && services.count("C5j.native." + name)) {
+        int argc = lua_gettop(L);
+        lua_rawgeti(L, LUA_REGISTRYINDEX, services["C5j.native." + name]); lua_insert(L, 1);
+        lua_call(L, argc, LUA_MULTRET); return lua_gettop(L);
+    }
     int action = m3ActionCall(*this, L, name);
     if (action >= 0) return action;
     J &local = providerState["native_ui"], &loaded = providerState["loaded_state"];
