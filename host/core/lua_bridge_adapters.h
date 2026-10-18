@@ -12,10 +12,11 @@ struct Cl4UserInterface : UserInterface {
     bool hudUiEnabled;
     int popupSemaphore;
     int lastSelectedPlayer, lastSelectedUnit;  // CL17: UI.GetLastSelectedUnit
+    int autoUnitCycle;  // CL18: the exe's AutoUnitCycle user option for one civ5core_ui_cycle_frame (-1 outside it)
     Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
         popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
         selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0),
-        hudUiEnabled(false), popupSemaphore(0), lastSelectedPlayer(-1), lastSelectedUnit(-1) {}
+        hudUiEnabled(false), popupSemaphore(0), lastSelectedPlayer(-1), lastSelectedUnit(-1), autoUnitCycle(-1) {}
     ~Cl4UserInterface() { delete callbacks; }
 
     void enableCallbacks() {
@@ -70,6 +71,14 @@ struct Cl4UserInterface : UserInterface {
         CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)lastSelectedPlayer));
         return player->GetUnit(lastSelectedUnit);
     }
+    // CL18: CvGame::updateSelectionList (CvGame.cpp:2004) asks the exe whether the user's AutoUnitCycle
+    // option is on; the client passes it to civ5core_ui_cycle_frame. Outside that frame it stays unsupported.
+    bool DoAutoUnitCycle() override {
+        if (autoUnitCycle < 0) return UserInterface::DoAutoUnitCycle();
+        return autoUnitCycle != 0;
+    }
+    // CL18: the exe's "original plot" of a multi-unit plot cycle; this engine records none (interim, not measured).
+    int getOriginalPlotIndex() override { return autoUnitCycle < 0 ? UserInterface::getOriginalPlotIndex() : -1; }
     ICvCity1* getHeadSelectedCity() override {
         if (!clientUiEnabled) return UserInterface::getHeadSelectedCity();
         if (selectedCity < 0) return NULL;

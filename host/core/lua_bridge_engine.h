@@ -59,6 +59,10 @@ struct Cl4Engine : Engine {
     ICvEngineScriptSystem1* GetScriptSystem() override {
         return frameworkActive ? &framework : hooks.root ? &hooks : Engine::GetScriptSystem();
     }
+    // CL18: CvLuaGame::lIsProcessingMessages (CP ActionInfoPanel OnEndTurnLeftClicked). This engine applies game-core
+    // messages synchronously inside civ5core_submit/end_turn; attached client Lua that reaches the native outside the
+    // guarded busy states therefore never runs while one is applied (interim; the exe's message queue is not inspected).
+    bool IsProcessingGameCoreMessages() override { return ui.clientUiEnabled ? false : Engine::IsProcessingGameCoreMessages(); }
     bool altKey() override { return ui.clientUiEnabled ? ui.alt : Engine::altKey(); }
     bool shiftKey() override { return ui.clientUiEnabled ? ui.shift : Engine::shiftKey(); }
     bool ctrlKey() override { return ui.clientUiEnabled ? ui.ctrl : Engine::ctrlKey(); }

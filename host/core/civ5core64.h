@@ -97,6 +97,11 @@ CIV5CORE_API int civ5core_lua_push_selection_plot(civ5core_handle handle, lua_St
  */
 CIV5CORE_API int civ5core_ui_select_unit(civ5core_handle handle, int player, int unit);
 CIV5CORE_API int civ5core_ui_select_city(civ5core_handle handle, int player, int city);
+/* CL18: one native frame of the exe's selection-cycle counter (ui.setCycleSelectionCounter /
+ * changeCycleSelectionCounter in the callback stream). Idle only. Decrements a positive counter; the frame
+ * that reaches 0 runs the DLL's UpdateSelectionList with the user's AutoUnitCycle option (0 or 1).
+ * Returns {"counter_before","counter_after","update_selection_list","auto_unit_cycle","head_unit"}. */
+CIV5CORE_API const char* civ5core_ui_cycle_frame(civ5core_handle handle, int auto_unit_cycle);
 CIV5CORE_API int civ5core_ui_select_plot(civ5core_handle handle, int x, int y);
 typedef struct civ5core_ui_input {
     uint32_t size;
