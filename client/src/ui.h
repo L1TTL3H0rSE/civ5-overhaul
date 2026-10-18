@@ -96,7 +96,7 @@ struct Node {
     double flipSpeed, flipRate, shadowAlpha;
     bool hasShadow, explicitFlipFrame;
     J replay;
-    bool percentAssigned, nextPercentAssigned;
+    bool percentAssigned, nextPercentAssigned, percentUnknown;
     ImageRegions progressPieces[2];
     Vec progressTextureExtent;
     Color progressShadowColor;

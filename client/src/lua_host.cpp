@@ -18,6 +18,12 @@ static void callsite(lua_State *L, J &record) {
             return;
         }
 }
+void LuaHost::unresolvedZ(lua_State *L, Node *n, const std::string &api, const std::string &stage) {
+    J row = J::object(); row["context"] = n ? n->instance : ""; row["api"] = api; row["stage"] = stage; callsite(L, row);
+    J &entry = effects["unresolved_z"][row.dump()];
+    if (entry.type == J::Null) { entry = row; entry["count"] = 0; entry["first_sequence"] = sequence; }
+    entry["count"] = entry["count"].num() + 1;
+}
 Node *luaControl(lua_State *L, int i) {
     if (!lua_istable(L, i) || !lua_getmetatable(L, i)) return NULL;
     lua_getfield(L, -1, "__node");
@@ -106,8 +112,11 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         return J();
     if (t == LUA_TBOOLEAN)
         return J(lua_toboolean(L, i) != 0);
-    if (t == LUA_TNUMBER)
-        return J(lua_tonumber(L, i));
+    if (t == LUA_TNUMBER) {
+        // Decision 130: the unresolved-Z sentinel is NaN in Lua; it is recorded, never turned into a number.
+        double value = lua_tonumber(L, i);
+        return value == value ? J(value) : J("UNRESOLVED-Z");
+    }
     if (t == LUA_TSTRING) {
         size_t n;
         const char *s = lua_tolstring(L, i, &n);
@@ -922,7 +931,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     if (application >= 0) return application;
     int strategic = svCall(L, n, name);
     if (strategic >= 0) return strategic;
-    int hud = hudProviderCall(L, name);
+    int hud = hudProviderCall(L, n, name);
     if (hud >= 0) return hud;
     int loaded = loadedCall(L, n, name);
     if (loaded >= 0) return loaded;

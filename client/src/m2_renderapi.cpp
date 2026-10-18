@@ -61,7 +61,11 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
         }
         require(result.type != J::Null, "CL-C4G-WORLD-C6: native orientation/terrain/projection conversion unavailable: " + name);
         if (fromHex) { require(result.a.size() == 2, "grid result pair required"); push(L, result[0]); push(L, result[1]); return 2; }
-        push(L, result); return 1;
+        push(L, result);
+        if (world && result["z"].type == J::Null) {
+            unresolvedZ(L, node, name, "issued"); lua_pushnumber(L, std::numeric_limits<double>::quiet_NaN()); lua_setfield(L, -2, "z");
+        }
+        return 1;
     }
     return -1;
 }

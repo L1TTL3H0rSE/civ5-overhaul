@@ -48,6 +48,10 @@ def summarize(directory):
     actual = {r['instance']: r for r in run['contexts']['ledger']}
     phases, sources = lifecycle(directory)
     fresh = any('registration' in value for value in phases.values())
+    # Decision 130: a context that was issued or consumed an unresolved world Z is never complete.
+    unresolved = defaultdict(list)
+    for row in read(directory / 'm2-effects.json', {}).get('unresolved_z', {}).values():
+        unresolved[row['context']].append(row)
     ledger = []
     for source in fixed:
         ancestors = sorted((r for r in fixed if r['route'] == source['route'] or source['route'].startswith(r['route'] + '/')),
@@ -62,6 +66,8 @@ def summarize(directory):
             row['complete'] &= bool(registered) and all(r.get('completed') for r in registered)
             row['complete'] &= bool(initialized) and all(r.get('completed') for r in initialized)
             row['complete'] &= bool(row['phases'].get('teardown'))
+        if unresolved.get(name):
+            row.update(complete=False, ledger_class='UNRESOLVED-Z', unresolved_z=sum(r['count'] for r in unresolved[name]))
         ledger.append(row)
     chunks = read(directory / 'm2-lua.json', [])
     loads = read(directory / 'm2-context-loads.json', [])
@@ -84,7 +90,9 @@ def summarize(directory):
     return dict(directory=run['directory'], legacy_c4f_counts={k:v for k,v in run['contexts'].items() if k != 'ledger'},
         contexts=dict(target=125, complete=sum(r['complete'] for r in ledger),
         capture_complete=sum(r.get('capture_complete', False) for r in ledger),
-        attempted=sum(r['source_status'] != 'NOT RUN' for r in ledger), ledger=ledger),
+        attempted=sum(r['source_status'] != 'NOT RUN' for r in ledger), ledger=ledger,
+        unresolved_z=dict(manifests=sorted(r['manifest_id'] for r in ledger if r.get('ledger_class') == 'UNRESOLVED-Z'),
+            rows=sorted(sum(unresolved.values(), []), key=lambda r: r['first_sequence']))),
         addins=dict(target=22, executed=sum(bool(r['executed']) for r in addins),
             completed=sum(bool(r['completed']) for r in addins), ledger=addins),
         phases_meaning='Absent phase is NOT RUN; no-handler context teardown is recorded separately. Clean lifecycle includes shutdown failures.',

@@ -1,7 +1,7 @@
 #include "lua_host.h"
 #include "c6_world.h"
 namespace c3 {
-int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
+int LuaHost::hudProviderCall(lua_State *L, Node *node, const std::string &name) {
     if (name != "GridToWorld" && name != "GetOverlayLegend") return -1;
     const J &loaded = providerState["loaded_state"];
     if (name == "GridToWorld") {
@@ -13,7 +13,10 @@ int LuaHost::hudProviderCall(lua_State *L, const std::string &name) {
         if (result.type==J::Null && providerState.has("world_basis"))
             result=c6WorldTuple(providerState["world_basis"],c6Cube(x,y),providerState["world_terrain"]);
         require(result.a.size() == 4, "UNKNOWN qualified C6 GridToWorld coordinate result");
-        for (int i = 0; i < 4; ++i) { require(result[i].type == J::Number, "GridToWorld numeric component required"); push(L, result[i]); }
+        for (int i = 0; i < 4; ++i) {
+            if (i == 2 && result[i].type == J::Null) { unresolvedZ(L, node, name, "issued"); lua_pushnumber(L, std::numeric_limits<double>::quiet_NaN()); continue; }
+            require(result[i].type == J::Number, "GridToWorld numeric component required"); push(L, result[i]);
+        }
         return 4;
     }
     require(loaded["native_overlay_mode"].type == J::Number, "UNKNOWN native strategic-overlay mode; dropdown index is not native mode");
