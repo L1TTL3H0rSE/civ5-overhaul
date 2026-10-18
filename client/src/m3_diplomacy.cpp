@@ -167,7 +167,9 @@ int m3ChoiceCallback(LuaHost &host, lua_State *L, int argc) {
         for (size_t i = 0; i < staged.a.size(); ++i) {
             J command = staged[i]; command["transport"] = "civ5core_lua_choice_response"; command["input"] = row["input"];
             command["choice_response"] = (int)host.effects["c5j_choice_responses"].a.size();
-            if (!command.has("outcome")) command["outcome"] = command["status"];
+            if (!command.has("outcome") || command["outcome"].type == J::Null) command["outcome"] = command["status"];
+            // CL16: a staged choice command carries the core's reply envelope; its status is the outcome.
+            if (command["outcome"].type == J::Null && command["reply"].type == J::Object) command["outcome"] = command["reply"]["status"];
             host.effects["cl5_commands"].add(command);
             if (command.has("request")) host.providerState["last_command_request"] = command["request"];
         }

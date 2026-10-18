@@ -114,6 +114,12 @@ class M3Input {
         writeText("client/out/m3-"+name+"-tree.json", ui.dump(ui.root).dump()+"\n"); save();
         if (ui.leaderRoot) writeText("client/out/m3-"+name+"-leader-tree.json", ui.dump(ui.leaderRoot).dump()+"\n");
     }
+    // C5k: the same resolution without the requirement (dry run of a later click; candidates named).
+    J query(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
+        J saved = report["last_control_query"], result;
+        try { find(context, id, first, second, matchFirst, matchSecond); } catch (const std::exception &) {}
+        result = report["last_control_query"]; report["last_control_query"] = saved; return result;
+    }
     Node *find(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
         std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
         std::set<Node *> matches; J rejected = J::array();
@@ -137,6 +143,8 @@ class M3Input {
                     why = "occluded by " + (target ? target->instance+"/"+target->id : std::string("nothing")) + " (receiver " + receiver->instance + ")";
                 }
             }
+            // C5k: plain void mismatches are other items; keep the bounded list for real candidates.
+            if (!why.empty() && why.compare(0, 4, "void") == 0) continue;
             if (!why.empty() && rejected.a.size() < 12) { J r = J::object(); r["id"] = n->id; r["why"] = why; r["rect"] = n->rect.json(); rejected.add(r); }
         }
         J query = J::object(); query["rejected"] = rejected; query["context"] = context; query["id"] = id;
@@ -256,6 +264,19 @@ class M3Input {
         row["status"] = delivered == 2 && row["refused"].boolean() && row["sequence_unchanged"].boolean() ? "PASS" : "FAIL";
         report["live_refusals"].add(row); save();
     }
+    // C5k: the registered listeners of one engine event, in delivery (registration) order.
+    J listeners(const std::string &event) {
+        J rows = J::array(); const std::vector<Subscription> &list = lua.subscribers[event];
+        for (size_t i = 0; i < list.size(); ++i) {
+            lua_rawgeti(lua.state, LUA_REGISTRYINDEX, list[i].ref); lua_Debug info;
+            J row = J::object(); row["context"] = list[i].node ? list[i].node->instance : "";
+            row["file"] = list[i].node ? list[i].node->source : "";
+            if (lua_getinfo(lua.state, ">S", &info)) { row["source"] = info.source; row["line"] = info.linedefined; }
+            else lua_pop(lua.state, 1);
+            rows.add(row);
+        }
+        return rows;
+    }
   public:
     M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
     void run() {
@@ -312,6 +333,15 @@ class M3Input {
             report["leftover_leader"] = leftover; save();
             J initial = checkpoint("R129"); frame("R129");
             if (choice && ui.leaderRoot && ui.leaderRoot->visible()) { escape("R129 leftover LeaderHeadRoot"); frame("R129-after-escape"); }
+            else if (choice) {
+                // C5k: with the leave completed the focused original handler is InGame's (Escape queues GameMenu,
+                // InGame.lua:85-86); GameMenu's own handler closes it (GameMenu.lua:450). Nothing may be submitted.
+                escape("R129 HUD (InGame.lua:86 GameMenu)"); frame("R129-after-escape");
+                if (!ui.popups.empty() && basename(ui.popups[0].first->source) == "gamemenu.xml") {
+                    escape("R129 GameMenu (GameMenu.lua:450 OnReturn)"); frame("R129-after-escape-2");
+                }
+                require(ui.popups.empty() || basename(ui.popups[0].first->source) != "gamemenu.xml", "C5k Escape left GameMenu open");
+            }
             require(initial["legal"]["turn"].num() == 129 && initial["legal"]["phase"].str() == "human_active", "C5b R129 checkpoint");
             const int rome = 1174;
             J ids = svRoot(lua, "return {library=GameInfo.Buildings.BUILDING_LIBRARY.ID,production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
@@ -325,10 +355,54 @@ class M3Input {
             }
             require(notification >= 0, "C5b native production notification missing");
             report["production_notification"] = notification; save();
+            {   // C5k dry run of every later original control (no input posted; C5B-CONTROL candidates named).
+                J dry = J::object(), fortify;
+                try { fortify = svRoot(lua, "local a; for id,v in pairs(GameInfoActions) do if v.Type=='MISSION_FORTIFY' then assert(not a); a=id end end; return assert(a)"); }
+                catch (const std::exception &e) { dry["fortify_action_error"] = e.what(); }
+                dry["fortify_action"] = fortify;
+                dry["production_notification"] = query("notificationpanel.xml", "", notification,0,true,false);
+                dry["library"] = query("cityview.xml", "Button",1,(int)ids["library"].num(),true,true);
+                dry["unit_cycle"] = query("unitpanel.xml","CycleLeft",0,0,false,false);
+                if (fortify.type == J::Number) dry["fortify"] = query("unitpanel.xml","UnitActionButton",(int)fortify.num(),0,true,false);
+                dry["end_turn"] = query("actioninfopanel.xml","EndTurnButton",0,0,false,false);
+                dry["gameplay_set_active_player_listeners"] = listeners("Events.GameplaySetActivePlayer");
+                dry["gameplay_set_active_player_deliveries"] = lua.effects["c5k_active_player"];
+                dry["random_vc_popup"] = J::array();
+                for (auto c = lua.contexts.begin(); c != lua.contexts.end(); ++c) if (basename(c->first->source) == "randomvcpopup.xml") {
+                    J row = J::object(); row["instance"] = c->first->instance; row["visible"] = c->first->visible(); row["hidden"] = c->first->hidden;
+                    dry["random_vc_popup"].add(row);
+                }
+                report["r129_control_dry_run"] = dry; save();
+            }
             click("production-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
-            require(readCore(lua,"civ5core_ui_state")["selection"]["city"].num(-1) == rome,
-                "C5b production notification did not select the recorded Rome city");
+            {   // C5k: the original CityView popup handler's UI.DoSelectCityAtPlot is the core's city_select reply;
+                // the UI-state selection is recorded beside it (it may lag inside the returned choice).
+                J selected = J::object(); selected["ui_state_city"] = readCore(lua,"civ5core_ui_state")["selection"]["city"];
+                std::string journal = lua.providerState["m3_output"].str()+"/core_requests.jsonl"; requireOutputPath(journal);
+                Bytes bytes = readFile(journal); std::istringstream lines(std::string(bytes.begin(), bytes.end())); std::string line; bool replied = false;
+                while (std::getline(lines, line)) {
+                    if (line.find(" city_select ") == std::string::npos) continue;
+                    J entry = parseJson(line);
+                    if (entry["reply"]["status"].str() == "ok" && entry["reply"]["native_result"]["city"].num(-1) == rome) { replied = true; selected["city_select"] = entry; }
+                }
+                report["production_city_selection"] = selected; save();
+                require(replied || selected["ui_state_city"].num(-1) == rome, "C5b production notification did not select the recorded Rome city");
+            }
             click("library", find("cityview.xml", "Button",1,(int)ids["library"].num(),true,true), "production_push", true);
+            {   // C5k: handleBuildOrder's default branch passes (Alt, Shift, not Ctrl) of the click's actual key
+                // state; CONTRACT bits 1=Alt, 2=Shift, 4=third boolean. The command's flags must equal it.
+                J &row = report["attempts"].a.back(); const J &keys = lua.providerState["native_ui"];
+                int expected = (keys["alt"].boolean() ? 1 : 0) | (keys["shift"].boolean() ? 2 : 0) | (keys["ctrl"].boolean() ? 0 : 4);
+                std::istringstream words(row["commands"][0]["request"].str()); std::vector<std::string> tokens; std::string word;
+                while (words >> word) tokens.push_back(word);
+                size_t at = std::find(tokens.begin(), tokens.end(), "production_push") - tokens.begin();
+                require(at + 2 < tokens.size(), "C5k production_push request shape");
+                J answer = J::object(); answer["key_state"] = keys; answer["original_flags"] = expected;
+                answer["command_order"] = tokens[at+1]; answer["command_flags"] = tokens[at+2]; answer["request"] = row["commands"][0]["request"];
+                answer["equal"] = tokens[at+2] == J(expected).dump() && tokens[at+1] == "1";
+                report["production_answer"] = answer; save();
+                require(answer["equal"].boolean(), "C5k production_push flags differ from the original handleBuildOrder: " + answer.dump());
+            }
             if (lua.providerState["m3_pending"].boolean()) {
                 // The answered choice resumes the suspended operation through the same fiber.
                 lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua);
