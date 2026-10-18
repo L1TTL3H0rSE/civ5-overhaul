@@ -29,7 +29,7 @@ SAVE_SHA = '613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff'
 
 
 def main():
-    assert REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j') and OUT.resolve() == STORAGE / 'out'
+    assert REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k') and OUT.resolve() == STORAGE / 'out'
     assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
     disk_gate('C5h immutable ' + TAG + ' deployment')
     sums = {line.split()[1].lstrip('*'): line.split()[0] for line in (BUNDLE / 'SHA256SUMS').read_text().splitlines() if line.strip()}

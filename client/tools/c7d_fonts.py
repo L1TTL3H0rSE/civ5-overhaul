@@ -22,7 +22,7 @@ def remap(value, paths):
 
 
 def main():
-    assert REPO.name in ('civ5-c7d', 'civ5-c5h', 'civ5-c5i', 'civ5-c5j') and OUT.resolve().drive.upper() == 'E:'
+    assert REPO.name in ('civ5-c7d', 'civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k') and OUT.resolve().drive.upper() == 'E:'
     assert remap({'entries': ['old', 'keep'], 'n': 2}, {'old': 'new'}) == {
         'entries': ['new', 'keep'], 'n': 2}
     expected = {}
