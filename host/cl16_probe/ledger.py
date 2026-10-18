@@ -1,4 +1,4 @@
-"""Verify finalized one-slot receipts against the frozen final CL15 bundle."""
+"""Verify finalized one-slot receipts against the frozen final CL16 bundle."""
 import argparse
 import json
 from pathlib import Path
@@ -79,11 +79,13 @@ def main():
             if row['status']=='NOT RUN' and not row.get('attempts') and raw.get('reason'):
                 row['reason']=raw['reason']
             if raw.get('missing_inputs'):row['missing_inputs']=raw['missing_inputs']
-    for label,names in (('cl13_prior_pass',passed),('cl13_prior_not_run',{r['name'] for r in prior if r['status']=='NOT RUN'})):
+    from regressions import cl14_pass,cl15_pass
+    rest={r['name'] for r in report['results']}-cl14_pass-cl15_pass
+    for label,names in (('cl14_pass_cl15_not_reached',cl14_pass),('cl15_pass',cl15_pass),('remainder',rest)):
         report[label]=dict(total=len(names),counts={status:sum(r['name'] in names and r['status']==status
             for r in report['results']) for status in ('PASS','FAIL','NOT RUN')})
     target=WORK/(args.name+'.json');assert not target.exists();cl3.write(target,report)
-    print(report['status'],report['counts'],'CL13 prior PASS',report['cl13_prior_pass']['counts'],'CL13 prior NOT RUN',report['cl13_prior_not_run']['counts'])
+    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl14_pass_cl15_not_reached','cl15_pass','remainder')})
 
 
 if __name__=='__main__':main()

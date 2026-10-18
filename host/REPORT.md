@@ -1,3 +1,47 @@
+# CL16
+
+**PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** At the R129 production choice the
+engine stopped C5j's client in three places, and one load event was missing. CL16 measures and
+resolves all four on the engine side ([contract](core/README.md#cl16)).
+
+1. **The leave after the accepted answer.** `UI.SetLeaderHeadRootUp(false)` is admitted at the returned
+   mandatory boundary (LeaderHeadRoot.lua:370/361), only when the engine has already left. The installed
+   `OnLeavingLeader` now dequeues LeaderHeadRoot with no input: 2 natives, 0 refused, 0 commands,
+   **0 bytes**. The original order is kept: the leave is delivered at the boundary, and nothing is moved
+   before it.
+2. **Choice-window reads.**
+   - NotificationPanel `UpdateCivListNow`: `GetEspionageSpies` on the active player (1403),
+     `UI.HasMadeProposal` and the CL12 reads. 3201 natives, 0 refused, **0 bytes**.
+   - TopPanel per-frame update and `UpdateTopPanelNow`/`ScanGP`: 64 getters. 683 natives, 0 refused,
+     **0 bytes**.
+   - AI progress: only `UI.IsPopupUp` is admitted. TopPanel's mid-AI-turn game reads stay refused,
+     because there is no boundary at which to measure them. Step dumps 1..10 are byte-equal with and
+     without the progress ticks.
+3. **GameplaySetActivePlayer at load.** The DLL's only producer is `CvGame::setActivePlayer`, and it
+   fires only when the player changes and graphics are initialized, which is never true at a
+   single-player load. The original first-load producer is therefore exe-internal and **not
+   established**. Interim: the new `civ5core_load_active_player` returns `[0,-1]`. Delivered at load,
+   it reaches 4 listeners with 12 natives, 0 refused and **0 bytes**, and RandomVCPopup →
+   `SetHide(true)`.
+4. **Probe.** The installed Lua runs on the final core (`state16-04`, PASS): leave, civ list, TopPanel,
+   then the CL15 chain `notification_activate 324` → `city_select` → CityView →
+   `production_push 1 4 BUILDING_LIBRARY` (y=4 equals the original `not CtrlKeyDown()`, bAppend) →
+   resume → fortify ×3 → End Turn → **T130**.
+
+Unchanged client (`cl16-m3-02`, client's own environment):
+
+- Both answers are accepted and the R129 checkpoint is taken.
+- The leader panel is gone (all leave listeners complete), and nothing is refused at R129.
+- It is blocked at the Production button, which RandomVCPopup occludes: the client does not deliver the
+  new load event yet. TopPanel still shows Turn 128, because no update request is delivered at R129.
+- Both are client work (C5k). Production click, Library and H130 through the client: NOT reached.
+
+Bundle `E:/civ5-cl16-20261018/host-out/cl16`: civ5core64.dll
+312bc742385b0b49032e82db0e3a23b79c3c2d3525dfd5791c0f242120fc4d90. Everything else is reused from cl15
+by hash, and no VP patch is added. Regressions: **47 PASS / 0 FAIL / 113 NOT RUN** on the final bundle (one native slot, two batches of ≤105 min): CL14's 20 PASS rows that CL15 never reached 20/20 PASS; CL15's 48 PASS rows 27 PASS, 21 NOT RUN (budget); the 92-row remainder NOT RUN (budget; cl2 missing inputs)
+
+---
+
 # CL15
 
 **PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** R129 through the

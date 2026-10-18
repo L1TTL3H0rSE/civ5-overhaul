@@ -1943,3 +1943,150 @@ build-03 rebuilt `db_x64`, which the core link needs). `civ5host64.exe`
 `zlib1` are CL14's, reused by hash: host.cpp includes none of the changed core
 files, and the gamecore sources are unchanged. No VP patch is added.
 Regressions: **48 PASS / 0 FAIL / 112 NOT RUN** on the final bundle (one native slot, two batches): cl8-refusals PASS (CL12-profile allowance for `UI.HasMadeProposal`), trade-accept-hostile PASS, all 15 cl9-choice rows CL14 skipped PASS; CL13's 66 PASS rows: 31 PASS, 0 FAIL, 35 NOT RUN; CL13's 94 NOT RUN rows: 17 PASS, 0 FAIL, 77 NOT RUN (111 by budget, cl2 missing inputs). Batch 1 was stopped at 05:35 local by the agent shell's 2-hour background limit (its in-flight row cl7-case-city_liberate is NOT RUN there and PASS in batch 2).
+
+## CL16
+
+CL16 removes the three engine refusals and supplies the one missing load event that stopped C5j's
+client at the R129 production choice. Every change is additive: existing functions keep their
+meaning, and the new ABI is one read, `civ5core_load_active_player`. The bounded
+[evidence](../../stand/evidence/cl16-r129-window.json) indexes the probe rows, raw pairs, bundle
+identity, unchanged-client run and regression ledger.
+
+### The leave after an accepted answer
+
+The original order is kept. The committed Refuse (`OnBack`) runs `UI.RequestLeaveLeader` inside
+`civ5core_lua_pending_response`. The engine submits, clears `leaderRootUp` and emits
+`CL8.LeavingLeaderViewMode`. The client then delivers `Events.LeavingLeaderViewMode` at the returned
+boundary (the C5h rule), which here is the T129 mandatory choice. Moving the leave before the boundary
+would mean inventing a delivery point the original does not have, and could not be measured as equal.
+Instead, the listener's calls are admitted at the boundary:
+
+- `UI.SetLeaderHeadRootUp(false)` (LeaderHeadRoot `OnLeavingLeader`:370, `OnClose`:361) is admitted in
+  the returned mandatory choice, outside an answer transaction (`cl15ChoiceIdle`). It is admitted only
+  with `false`, and only when the engine has already left (`leaderRootUp` false). The call therefore
+  changes nothing. `true`, and calls inside a transaction, refuse as before.
+- `UI.GetLeaderHeadRootUp` is a flag read and is admitted in the choice window.
+- `UIManager:DequeuePopup` and the LeaderHeadRoot hide handler (`SetUICursor`) belong to the client.
+  NotificationPanel's leave listener (1888) only leaves leader mode and calls `UpdateCivList`, which
+  reaches the reads below.
+
+Probe `state16-04`: the leave reaches 2 listeners and dequeues LeaderHeadRoot with no input. It makes
+2 native calls, none refused, submits 0 commands and changes 0 raw bytes. Goodbye (`OnClose`) after the
+leave still refuses, at `UI.RequestLeaveLeader` ("CL9 UI operation refused during a mandatory human
+choice"): 0 commands, 0 bytes. The client does not need it.
+
+### Choice-window reads
+
+These reads are admitted in the returned mandatory choice, outside a transaction (`cl16WindowRead`,
+under the CL9 read-only yield-cache scope):
+
+- NotificationPanel `UpdateCivListNow`:
+  - the CL12 callback reads;
+  - `Player.GetEspionageSpies`, receiver = the active player, no arguments (1403);
+  - `UI.HasMadeProposal(active player)`.
+- TopPanel per-frame update (3142, `UI.IsPopupUp` was already admitted) → `UpdateTopPanelNow` and
+  `ScanGP`:
+  - Game `GetTurnString`;
+  - 56 Player getters (yields, golden age, happiness, faith, trade routes, resources, GP rate
+    modifiers);
+  - City `GetUnitFaithPurchaseCost`, `GetBuildingFaithPurchaseCost`, `GetExtraSpecialistPoints`,
+    `GetGreatPeopleRateModifier`, `GetSpecialistCityModifier`;
+  - League `GetArtsyGreatPersonRateModifier`, `GetScienceyGreatPersonRateModifier`.
+
+  The other reads it makes were already CL8/CL9 reads.
+
+Measured on the final core:
+
+| Update | Natives | Refused | Commands | Changed bytes |
+| --- | --- | --- | --- | --- |
+| civ list | 3201 | 0 | 0 | 0 |
+| TopPanel | 683 | 0 | 0 | 0 |
+
+The census passes match the strict passes. The probe's TopPanel runs the installed
+ImprovedTopPanel file over the real natives, so turn, gold, science, culture, faith and happiness all
+come from T129. The End Turn button belongs to ActionInfoPanel, whose idle T129 reads are unchanged
+(CL15).
+
+What stays refused, and why:
+
+- **In AI-progress callbacks**, only `UI.IsPopupUp` is admitted. It is a client UI flag. TopPanel's
+  per-frame body now passes that point. `UpdateTopPanelNow` still refuses at its first game read
+  (`Player.GetScienceTimes100`). Those reads would observe player state in the middle of the AI turn on
+  the turn fiber, and there is no raw pair or read-cache scope to measure them with. During AI progress
+  the top panel therefore stays at its last values until the boundary refresh. `state16-03`/`-04`
+  (with progress) and `state16-02` (without) have byte-equal step dumps 1..10 through T130.
+- Inside answer transactions nothing changes (CL9 lists).
+- `Network.SendUpdateCityCitizens` (CL15) still refuses.
+
+### GameplaySetActivePlayer at load
+
+The producer comes from the open sources. The DLL's only producer is `CvGame::setActivePlayer`
+(CvGame.cpp:6276-6323), which calls `gDLL->PublishActivePlayer(new, old)` (`ICvDLLUtility`) only when
+the player changes **and** `GC.IsGraphicsInitialized()`. At a single-player load, `CvGame::Read`
+(11027-11033) calls `setActivePlayer(first human)`, but `CvPreGame::readArchive` (1726) has already
+restored the same active player from the save. This engine also never sets graphics-initialized. So
+neither the original DLL nor this engine publishes the event at load. The original's first-load
+`GameplaySetActivePlayer` must come from the exe, and its exact point and payload are **not
+established** (the exe is not inspected).
+
+**Interim contract (measured):** `civ5core_load_active_player` records the pregame active player
+before the save is read and returns `{"event":"Events.GameplaySetActivePlayer","args":[0,-1],...}` for
+the owner save. Previous is `-1` because a fresh core's pregame has no active player. The client
+delivers it once, after its contexts are created at load and before its initial notification
+rebroadcast. NotificationPanel's handler comments that "the new player will rebroadcast" and itself
+calls `UI.RebroadcastNotifications`.
+
+Probe at idle load: 4 listeners (NotificationPanel `OnSetActivePlayer`, TopPanel `SetActivePlayer`,
+RandomVCPopup `OnActivePlayerChanged`, CityView). It makes 12 native calls, none refused,
+and changes 0 raw bytes. RandomVCPopup goes from visible to `ContextPtr:SetHide(true)`.
+
+### Production answer
+
+The production answer equals the original. CityView `handleBuildOrder` passes
+`(alt, shift, not CtrlKeyDown())`. CL9 encodes these as y bits 1/2/4, and `ResponseCityPushOrder`
+calls `pushOrder(order, data, -1, bAlt, bShift, bCtrl)`, with bCtrl as bAppend. An unmodified click
+is therefore `production_push 1 4 BUILDING_LIBRARY` (append). That equals the legal registry default
+(commands.h:198, y=4) and the client's answer through the installed CityView with its key snapshot.
+
+### Bundle and reproduction
+
+`host/cl16_probe/finish.py` packages `E:/civ5-cl16-20261018/host-out/cl16`: civ5core64.dll
+`312bc742385b0b49032e82db0e3a23b79c3c2d3525dfd5791c0f242120fc4d90` (build-04). civ5host64, the
+gamecore, r1_lua, r1_sqlite and zlib1 are reused from `E:/civ5-bundles/cl15` by hash: host.cpp
+includes no changed file, and there is no gamecore relink and no VP patch.
+
+To reproduce, run `prepare.py`, `reuse_cl15.py`, `build.py --name N --jobs 2 civ5core64
+civ5core64-link-final`, `state16.py --name N [--progress]` (with `CIV5_CL16_BUNDLE` set to an absolute
+path), then `client.py layout|build|m3-direct`, `prepare_client.py`, `fonts.py` and `deploy_client.py`.
+
+### Unchanged client
+
+Built from this worktree (C5j's sources, `client.py layout|build|m3-direct`, C7d x2 fonts in private
+profiles, P2 3834x2120) on the final core, with the client's own acceptance environment
+(`CIV5_STATE_DUMP=1`, journal settings as `client/tools/c5j_dev.py`). Run `cl16-m3-02`:
+
+- `9 0` and `16 0` are accepted, the continuation returns T129 `mandatory_choice`, and the client's R129
+  checkpoint is taken.
+- `Events.LeavingLeaderViewMode` reaches DiscussionDialog, DiploTrade and LeaderHeadRoot, and all of them
+  complete. LeaderHeadRoot dequeues: `leader_root_visible` is false and the HUD is drawn.
+- No call is refused at R129.
+- It stops at `C5B-CONTROL`: the `Production` button (void1 324) is occluded only by VP's RandomVCPopup.
+  The unchanged client does not yet deliver `civ5core_load_active_player`.
+- The R129 frame still shows TopPanel "Turn: 128" and "PLEASE WAIT". The engine refuses nothing there.
+  The client delivers no TopPanel update request (`SerialEventGameDataDirty`) or ActionInfoPanel
+  refresh at the returned boundary, and those requests are what the probe's refresh runs on.
+- Inherited: 10 `CL8.AIProgressError` copies of NotificationPanel.lua:1403 inside AI progress. The civ
+  list is not admitted mid-AI-turn.
+
+Remaining client work (C5k):
+
+1. Deliver the load event.
+2. Deliver the dirty/turn events at R129.
+3. Then click Production. The probe shows the engine path from there to T130.
+
+Production click, Library and H130 through the client: NOT reached.
+
+### Regressions
+
+`host/cl16_probe/regressions.py --workers 1 --bundle host/out/cl16` (batches `cl16-batch-1`/`-2`) and
+`ledger.py --name final-ledger`: **47 PASS / 0 FAIL / 113 NOT RUN** on the final bundle (one native slot, two batches of ≤105 min): CL14's 20 PASS rows that CL15 never reached 20/20 PASS; CL15's 48 PASS rows 27 PASS, 21 NOT RUN (budget); the 92-row remainder NOT RUN (budget; cl2 missing inputs).

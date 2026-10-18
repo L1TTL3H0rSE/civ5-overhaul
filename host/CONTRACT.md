@@ -1,3 +1,29 @@
+# CL16 R129 window: the leave, the civ-list and TopPanel reads, GameplaySetActivePlayer at load
+
+CL16's [contract](core/README.md#cl16) is additive. In the returned T129 mandatory choice, outside an
+answer transaction:
+
+- **The leave.** `UI.SetLeaderHeadRootUp(false)` is admitted only after the engine has already left
+  (`leaderRootUp` false, so the call changes nothing), and `UI.GetLeaderHeadRootUp` is admitted as a
+  read. LeaderHeadRoot `OnLeavingLeader` then dequeues with no input.
+- **The civ list.** NotificationPanel `UpdateCivListNow` may read the CL12 callback reads,
+  `Player.GetEspionageSpies` on the active player and `UI.HasMadeProposal(active player)`.
+- **The top panel.** The TopPanel update (`UpdateTopPanelNow`, `ScanGP`) may read the
+  `cl16WindowReads` getters (Game 1, Player 56, City 5, League 2).
+
+Each window was measured with 0 refused calls, 0 commands and 0 changed bytes. In AI-progress
+callbacks only `UI.IsPopupUp` is newly admitted; TopPanel's game reads stay refused there.
+
+Goodbye's `UI.RequestLeaveLeader`, `Network.SendUpdateCityCitizens`, and everything inside answer
+transactions keep their refusals.
+
+New read `civ5core_load_active_player(handle)` returns the load-time
+`Events.GameplaySetActivePlayer(active, previous)` payload, `[0,-1]` for the owner save. The DLL
+publishes it only from `CvGame::setActivePlayer` (player changed, graphics initialized); the exe's
+first-load producer is not established. Interim contract: the client delivers it once after its
+contexts load, before its initial rebroadcast. Measured: RandomVCPopup hides, 0 refused calls, 0 changed
+bytes. The bundle reuses CL15's gamecore, Lua, SQLite, zlib and host exe by hash; no VP patch.
+
 # CL15 R129 through the original chains: returned mandatory-choice admissions
 
 CL15's [contract](core/README.md#cl15) admits what the original R129 chains read

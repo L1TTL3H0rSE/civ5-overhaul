@@ -59,7 +59,7 @@ def main():
         bundle=dict(path='E:/civ5-cl16-20261018/host-out/cl16',sha256sums=(ROOT/'host/out/cl16/SHA256SUMS').read_text().splitlines()))
     if args.ledger:
         ledger=cl3.read(WORK/args.ledger)
-        report['regressions']=dict(receipt=cl3.info(WORK/args.ledger),counts=ledger['counts'],
+        report['regressions']=dict(receipt=cl3.info(WORK/args.ledger),counts=ledger['counts'],tiers={k:ledger.get(k) for k in ('cl14_pass_cl15_not_reached','cl15_pass','remainder')},
             
             rows=[dict(name=r['name'],status=r['status'],reason=(r.get('reason') or '')[:200]) for r in ledger['results']])
     text=json.dumps(report,indent=1,sort_keys=True)+'\n';assert len(text.encode())<1024*1024,len(text)
