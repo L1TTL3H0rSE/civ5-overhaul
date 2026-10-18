@@ -48,11 +48,14 @@ def main():
         report['native']=native_refusals(core,core.json('pending_lua_operations'),args.cl10,args.cl11,args.cl12)
         report['abi']=abi_refusals(core,out)
         core.execute('CL10AuditedProfile='+str(args.cl10).lower())
+        # CL12/CL13: UI.HasMadeProposal(recipient) is a listed callback read for the pending recipient.
+        core.execute('CL12AuditedProfile='+str(args.cl12).lower())
         report['providers']=core.execute('''local allowed={GetScratchDeal=true,GetLeaderHeadRootUp=true,
           SetLeaderHeadRootUp=true,GetOfferTradeRepeatCount=true,RequestLeaveLeader=true,
           DoProposeDeal=true,DoEqualizeDealWithHuman=true,IsVictory=true}
           if CL10AuditedProfile then for _,name in ipairs({'GetCivilization','GetCivilizationColor',
             'GetCivilizationShortDescription','GetGameSpeed','GetLeaderName','IsInternetGame','IsMultiplayerGame'}) do allowed[name]=true end end
+          if CL12AuditedProfile then allowed.HasMadeProposal=true end
           local args={SelectUnit={CL8Unit,true,0,0},DoSelectCityAtPlot={CL8Plot},SetCityScreenUp={true},
             SetOfferTradeRepeatCount={0},GetGameOption={0},GetMapOption={'missing'}}
           local rows={}

@@ -1,0 +1,200 @@
+-- CL15 harness for installed original UI Lua inside the probe root. Natives (Players, Teams, Game,
+-- Map, UI, Locale, PreGame, LuaTypes methods) are the core's real guarded functions; every call is
+-- traced with its outcome. Only presentation objects (Controls, ContextPtr, instance managers,
+-- textures) are inert stand-ins: they hold no game state and never call a native.
+CL15Trace = {}
+CL15Enumerate = false -- true: a refused native returns nil so later reads are reached (census only)
+local trace = CL15Trace
+local function record(kind, name, ok, err)
+	trace[#trace+1] = {kind=kind, name=name, ok=ok, error=err and tostring(err):sub(1,300) or nil}
+end
+local function refused(err)
+	err = tostring(err)
+	return err:find('refused',1,true) or err:find('requires',1,true) or err:find('cannot reenter',1,true)
+end
+local function wrap(kind, name, f)
+	return function(...)
+		local r = {pcall(f, ...)}
+		if r[1] then record(kind, name, true); return unpack(r, 2, table.maxn(r)) end
+		record(kind, name, false, r[2])
+		if CL15Enumerate and refused(r[2]) then return nil end
+		error(r[2], 0)
+	end
+end
+-- Trace the real natives in place (receivers keep their identity; the core wrappers stay underneath).
+local traced = {}
+local function traceTable(t, kind)
+	if type(t) ~= 'table' or traced[t] then return end
+	traced[t] = true
+	for k, v in pairs(t) do
+		if type(k) == 'string' and type(v) == 'function' then rawset(t, k, wrap(kind, kind..'.'..k, v)) end
+	end
+end
+-- Switched on at the R129 boundary (after the T128 answers). Functions a context captured as locals
+-- at load stay untraced; they are still the core's guarded natives, so a refusal still errors.
+function CL15TraceOn()
+	for _, g in ipairs{'Game','Map','UI','Locale','PreGame'} do traceTable(_G[g], g) end
+	if LuaTypes then for name, t in pairs(LuaTypes) do traceTable(t, name) end end
+end
+
+-- Inert presentation stand-in: absorbs any method call and returns itself; getters return neutral values.
+local Inert = {}
+local neutral = {GetSizeX=0, GetSizeY=0, GetOffsetX=0, GetOffsetY=0, GetSizeVal=0, GetVoid1=-1, GetVoid2=-1,
+	GetScrollValue=0, GetRatio=0, GetText='', GetToolTipString='', GetTextureSizeVal=0, GetValue=0}
+local function inert(name)
+	return setmetatable({__name=name, __callbacks={}, __voids={}}, Inert)
+end
+Inert.__index = function(self, k)
+	if k == 'GetScreenSizeVal' then return function() return 1920, 1080 end end
+	if neutral[k] ~= nil then local v = neutral[k]; return function(s) if k=='GetVoid1' then return s.__voids[1] or -1 elseif k=='GetVoid2' then return s.__voids[2] or -1 end return v, v end end
+	if type(k) == 'string' and (k:find('^Is') or k:find('^Has')) then return function() return false end end
+	if k == 'RegisterCallback' then return function(s, event, f) s.__callbacks[event] = f end end
+	if k == 'SetVoid1' then return function(s, v) s.__voids[1] = v end end
+	if k == 'SetVoid2' then return function(s, v) s.__voids[2] = v end end
+	if k == 'SetVoids' then return function(s, a, b) s.__voids[1], s.__voids[2] = a, b end end
+	local child = rawget(self, '__children'); if not child then child = {}; rawset(self, '__children', child) end
+	if child[k] == nil then child[k] = inert(tostring(self.__name)..'.'..tostring(k)) end
+	return function(s, ...) if s == self then return child[k] end return child[k] end
+end
+Inert.__call = function(self) return self end
+-- Presentation arithmetic (sizes/offsets of inert controls) absorbs to 0; no game value flows through.
+for _, op in ipairs{'__add','__sub','__mul','__div','__mod','__pow','__unm'} do Inert[op] = function() return 0 end end
+Inert.__concat = function(a, b) return tostring(type(a)=='table' and '' or a)..tostring(type(b)=='table' and '' or b) end
+Inert.__lt = function() return false end
+Inert.__le = function() return false end
+Inert.__len = function() return 0 end
+CL15Controls = {}
+local function controlTable(name)
+	return setmetatable({}, {__index=function(t, k) local c = inert(name..'.'..tostring(k)); rawset(t, k, c); CL15Controls[#CL15Controls+1] = c; return c end})
+end
+function CL15Context(name)
+	local ctx = inert('ContextPtr:'..name)
+	ctx.BuildInstanceForControl = function(self, instanceName, tbl, parent)
+		setmetatable(tbl, getmetatable(controlTable(name..'/'..instanceName)))
+	end
+	ctx.SetShowHideHandler = function(self, f) self.__showhide = f end
+	ctx.SetInputHandler = function(self, f) self.__input = f end
+	ctx.SetUpdate = function(self, f) self.__update = f end
+	ctx.IsHidden = function() return false end
+	ctx.GetID = function() return name end
+	return ctx
+end
+-- Synchronous event objects (listener order = registration order).
+local function eventTable(prefix)
+	return setmetatable({}, {__index=function(t, k)
+		local listeners = {}
+		local e = setmetatable({}, {__call=function(_, ...) for _, f in ipairs(listeners) do f(...) end end})
+		e.Add = function(f) listeners[#listeners+1] = f end
+		e.Remove = function(f) for i, g in ipairs(listeners) do if g == f then table.remove(listeners, i) return end end end
+		e.RemoveAll = function() listeners = {} end
+		e.Count = function() return #listeners end
+		e.CallImmediate = function(...) for _, f in ipairs(listeners) do f(...) end end
+		rawset(t, k, e); return e end})
+end
+Events = Events or eventTable('Events')
+-- Engine-provided shared table and alias the original UI expects; both hold no game state.
+MapModData = MapModData or {}
+if Locale and not Locale.Lookup then Locale.Lookup = Locale.ConvertTextKey end
+LuaEvents = LuaEvents or eventTable('LuaEvents')
+
+-- GameInfo over the private modded.db copy through the probe's read-only SQLite callback.
+local cache = {}
+local function rows(tableName, condition)
+	local src = CL15GameInfoRows(tableName, condition)
+	return assert(loadstring(src, '=GameInfo.'..tableName))()
+end
+local function gameInfoTable(name)
+	local all = rows(name, nil)
+	local byKey = {}
+	for _, r in ipairs(all) do if r.ID ~= nil then byKey[r.ID] = r end; if r.Type ~= nil then byKey[r.Type] = r end end
+	return setmetatable({}, {
+		__index = function(_, k) return byKey[k] end,
+		__call = function(_, condition)
+			local list = all
+			if type(condition) == 'string' then list = rows(name, condition)
+			elseif type(condition) == 'table' then
+				list = {}
+				for _, r in ipairs(all) do
+					local match = true
+					for ck, cv in pairs(condition) do if r[ck] ~= cv then match = false break end end
+					if match then list[#list+1] = r end
+				end
+			end
+			local i = 0
+			return function() i = i + 1; return list[i] end
+		end})
+end
+GameInfo = setmetatable({}, {__index=function(t, name) local v = gameInfoTable(name); rawset(t, name, v); return v end})
+GameInfoTypes = setmetatable({}, {__index=function(t, k) local v = CL15TypeID(k); rawset(t, k, v); return v end})
+
+-- include() through the recorded VFS winners (CL15Includes[name] = absolute path), into the caller env.
+function CL15LoadFile(path, env)
+	local f = assert(io.open(path, 'rb')); local src = f:read('*a'); f:close()
+	local chunk = assert(loadstring(src, '@'..path))
+	setfenv(chunk, env); return chunk()
+end
+function CL15Environment(name)
+	local env = setmetatable({}, {__index=function(_, k)
+		local v = rawget(_G, k); if v ~= nil then return v end
+		return CL15Missing(k) end})
+	env.ContextPtr = CL15Context(name)
+	env.Controls = controlTable(name)
+	env.include = function(file)
+		local key = file:gsub('%.lua$', '')
+		local path = CL15Includes[key]
+		if not path then CL15MissingIncludes[#CL15MissingIncludes+1] = file; return {} end
+		CL15LoadFile(path, env)
+		return {path} -- the engine's include returns the list of files it loaded (CPK counts it)
+	end
+	return env
+end
+CL15MissingGlobals, CL15MissingIncludes = {}, {}
+local missing = {}
+-- Presentation-only engine globals get inert stand-ins; every other missing global reads nil (the
+-- original code tests existence, e.g. VPUI_core's `if not VP`), and its name is recorded.
+local presentation = {UIManager=true, Mouse=true, Keys=true, KeyEvents=true, OptionsManager=true, Steam=true,
+	ToHexFromGrid=true, ToGridFromHex=true, HexToWorld=true, Path=true, ContentManager=true, TTManager=true, Mouse=true}
+function CL15Missing(k)
+	if missing[k] == nil then
+		CL15MissingGlobals[#CL15MissingGlobals+1] = k
+		missing[k] = presentation[k] and inert('global.'..tostring(k)) or false
+	end
+	return missing[k] or nil
+end
+InStrategicView = InStrategicView or function() return false end
+-- The probe's UIManager (DequeuePopup hook) gains inert presentation methods for anything else.
+if UIManager and not getmetatable(UIManager) then
+	local base = inert('UIManager')
+	setmetatable(UIManager, {__index=function(_, k) return Inert.__index(base, k) end})
+end
+-- Exe configuration services the EUI library reads at load: content activation (owner profile:
+-- all packages active - an assumption, not measured here), DB.Query over the private modded.db copy,
+-- and GameDefines from its Defines table.
+ContentType = ContentType or {COMMON=0, GAMEPLAY=1, UISKIN=2}
+-- Exe enums absent from the core root; values as client/src/environment.cpp.
+YieldDisplayTypes = YieldDisplayTypes or {USER_ALL_ON=0, USER_ALL_OFF=1, USER_ALL_RESOURCE_ON=2, USER_ALL_RESOURCE_OFF=3, EMPIRE=4, CITY_OWNED=5, CITY_WORKED=6, CITY_PURCHASABLE=7, AREA=8}
+InfoCornerID = InfoCornerID or {None=0, Tech=1, Units=2, Cities=3, Diplo=4}
+GameTypes = GameTypes or {GAME_TYPE_NONE=-1, GAME_SINGLE_PLAYER=0, GAME_NETWORK_MULTIPLAYER=1, GAME_HOTSEAT_MULTIPLAYER=2, GAME_EMAIL_MULTIPLAYER=3}
+-- No UI addin entry points are loaded into this harness (the client's addins are measured there).
+-- EUI's option store starts empty (the client's private user-data copy is measured in the client).
+Modding = Modding or {GetActivatedModEntryPoints=function() return function() end end,
+	OpenUserData=function() return {GetValue=function() return nil end, SetValue=function() end} end}
+ContentManager = ContentManager or {IsActive=function() return true end, IsUpgrade=function() return false end}
+local function sqlLiteral(v)
+	if type(v) == 'string' then return "'"..v:gsub("'", "''").."'" elseif type(v) == 'boolean' then return v and '1' or '0' end
+	return tostring(v)
+end
+local function query(sql, ...)
+	local args, n = {...}, 0
+	sql = sql:gsub('%?', function() n = n + 1; return sqlLiteral(args[n]) end)
+	local list = assert(loadstring(CL15Query(sql), '=DB.Query'))(); local i = 0
+	return function() i = i + 1; return list[i] end
+end
+DB = DB or {Query=query, CreateQuery=function(sql) return function(...) return query(sql, ...) end end}
+if not GameDefines then GameDefines = {}; for row in DB.Query('SELECT Name, Value FROM Defines') do GameDefines[row.Name] = row.Value end end
+CL15Enums = {}
+for _, name in ipairs{'YieldTypes','OrderTypes','ButtonPopupTypes','NotificationTypes','MissionTypes','GameMessageTypes',
+	'InterfaceModeTypes','CityUpdateTypes','CityAIFocusTypes','GameOptionTypes','DomainTypes','ResourceUsageTypes','TaskTypes',
+	'GameDefines','TradeableItems','ActivityTypes','FaithPurchaseTypes','EndTurnBlockingTypes','DiploUIStateTypes','GameInfoActions'} do
+	CL15Enums[name] = type(_G[name])
+end
