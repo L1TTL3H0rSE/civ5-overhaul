@@ -116,21 +116,30 @@ class M3Input {
     }
     Node *find(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
         std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
-        std::set<Node *> matches;
+        std::set<Node *> matches; J rejected = J::array();
         for (size_t i = 0; i < items.size(); ++i) {
             Node *n = items[i].node;
-            if (!n->owner || basename(n->owner->source) != context || (!id.empty() && n->id != id) ||
-                (matchFirst && n->void1 != first) || (matchSecond && n->void2 != second) ||
-                !n->button() || n->disabled || !n->callbacks.count(0) || m2Ownership(n) != "screen-hud") continue;
-            if (n->renderObservation["draw_status"][items[i].caption ? "caption" : "geometry"].str() != "DRAWN") continue;
+            if (!n->owner || basename(n->owner->source) != context || (!id.empty() && n->id != id)) continue;
+            // C5j: name why a same-context candidate is not the control (bounded diagnostic).
+            std::string why = (matchFirst && n->void1 != first) ? "void1 "+J(n->void1).dump() : (matchSecond && n->void2 != second) ? "void2" :
+                !n->button() ? "" : n->disabled ? "disabled" : !n->callbacks.count(0) ? "no click callback" :
+                m2Ownership(n) != "screen-hud" ? "ownership "+m2Ownership(n) :
+                n->renderObservation["draw_status"][items[i].caption ? "caption" : "geometry"].str() != "DRAWN" ? "not drawn" : "";
             Rect area = intersect(n->rect, items[i].clip);
-            if (area.w <= 0 || area.h <= 0 || !n->visible()) continue;
             Vec point(n->rect.x+n->rect.w/2, n->rect.y+n->rect.h/2);
-            if (!hit(n->rect, point, items[i].clip)) continue;
             Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
-            if (mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y), ui.screen) == n) matches.insert(n);
+            if (why.empty() && n->button()) {
+                if (area.w <= 0 || area.h <= 0 || !n->visible()) why = "clipped or hidden";
+                else if (!hit(n->rect, point, items[i].clip)) why = "center outside clip";
+                else {
+                    Node *target = mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y), ui.screen);
+                    if (target == n) { matches.insert(n); continue; }
+                    why = "occluded by " + (target ? target->instance+"/"+target->id : std::string("nothing")) + " (receiver " + receiver->instance + ")";
+                }
+            }
+            if (!why.empty() && rejected.a.size() < 12) { J r = J::object(); r["id"] = n->id; r["why"] = why; r["rect"] = n->rect.json(); rejected.add(r); }
         }
-        J query = J::object(); query["context"] = context; query["id"] = id;
+        J query = J::object(); query["rejected"] = rejected; query["context"] = context; query["id"] = id;
         query["void1"] = matchFirst ? J(first) : J(); query["void2"] = matchSecond ? J(second) : J();
         query["rendered_enabled_unoccluded_matches"] = (int)matches.size(); report["last_control_query"] = query; save();
         require(matches.size() == 1, "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: "+query.dump());
