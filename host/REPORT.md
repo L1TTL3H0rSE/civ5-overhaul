@@ -1,3 +1,35 @@
+# A6 r5
+
+**BLOCKED — ANALYST 14a, 19 October 2026.** Mandatory Computer Use inventory unavailable:
+`cua.listWindows is not a function`, with native APIs disabled in this session. Stopped
+before game launch as brief-r2 requires. The r5 permission to foreground the game is
+accepted; no permission question or foreground obstruction caused this run's stop.
+
+- B1-B6, C1-C5 and Part A NOT RUN; 0 idle frames, 0/7 measured Z, 0/19,588 samples,
+  no camera/banner or strategic frame; repeat NOT RUN. No native rules resolved.
+- [World report](../client/spec/r5-a6-world-measurements.md), matching JSON and
+  [C5o/CL19+ handoff](../client/spec/r5-a6-handoff.md); append-only C6h/C6j addenda.
+  Decision 130 remains in force. C5p queue-drain UNKNOWN is untouched.
+- New isolated `a6` suite: blocked-report integrity only, zero measured vectors;
+  11 corrupted reports rejected. All 16 inherited suites (5,285 vectors) plus `a6`
+  and all 17 self-tests PASS. No native conformance claim.
+- Both read-only audits: 63 saves match Fable's baseline; no changed/new/deleted saves.
+  config.ini, UserSettings.ini, GraphicsSettingsDX11.ini, wrapper, launcher, scale ini
+  and smoothing helper retain identical hashes. No restore. qrenderdoc debug stays false.
+- No game/launcher/RenderDoc/replay/probe launched; ChatGPT remains running.
+  No external-input or memory waits. Validation gates: 34/34 pass, minimum free commit
+  9,734.64 MiB. E: owned data 723,601,481 bytes at audit, far below 40 GB; disk gates pass.
+  Prior r4 status preserved on E: (SHA256 663c60d260e9c818f8fc1f179982880c9b5ab41f9fc751f2a18143170e9e32c4).
+- First action 22:15:59 UTC on 18 October (01:15:59 Moscow on 19 October); 4.5-hour
+  budget not exhausted. Ordering deviation: discovery, clock and skill reads preceded
+  the failed native inventory attempt. All run logs stay on E:; no private pixels,
+  shaders, textures, addresses or binary-analysis artifacts enter git.
+
+Local commits only on codex/A6-r2; no push/merge. Resume requires functioning native
+Windows Computer Use. No ini, Steam, security or permission change is requested.
+
+---
+
 # C4v
 
 **DONE (analyst; 2 rows UNKNOWN with static boundaries) — ANALYST 14a (Claude Code, Opus 5.5), client track, area
