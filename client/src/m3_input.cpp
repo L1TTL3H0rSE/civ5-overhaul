@@ -143,6 +143,8 @@ class M3Input {
                     why = "occluded by " + (target ? target->instance+"/"+target->id : std::string("nothing")) + " (receiver " + receiver->instance + ")";
                 }
             }
+            // C5k: plain void mismatches are other items; keep the bounded list for real candidates.
+            if (!why.empty() && why.compare(0, 4, "void") == 0) continue;
             if (!why.empty() && rejected.a.size() < 12) { J r = J::object(); r["id"] = n->id; r["why"] = why; r["rect"] = n->rect.json(); rejected.add(r); }
         }
         J query = J::object(); query["rejected"] = rejected; query["context"] = context; query["id"] = id;
@@ -373,8 +375,19 @@ class M3Input {
                 report["r129_control_dry_run"] = dry; save();
             }
             click("production-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
-            require(readCore(lua,"civ5core_ui_state")["selection"]["city"].num(-1) == rome,
-                "C5b production notification did not select the recorded Rome city");
+            {   // C5k: the original CityView popup handler's UI.DoSelectCityAtPlot is the core's city_select reply;
+                // the UI-state selection is recorded beside it (it may lag inside the returned choice).
+                J selected = J::object(); selected["ui_state_city"] = readCore(lua,"civ5core_ui_state")["selection"]["city"];
+                std::string journal = lua.providerState["m3_output"].str()+"/core_requests.jsonl"; requireOutputPath(journal);
+                Bytes bytes = readFile(journal); std::istringstream lines(std::string(bytes.begin(), bytes.end())); std::string line; bool replied = false;
+                while (std::getline(lines, line)) {
+                    if (line.find(" city_select ") == std::string::npos) continue;
+                    J entry = parseJson(line);
+                    if (entry["reply"]["status"].str() == "ok" && entry["reply"]["native_result"]["city"].num(-1) == rome) { replied = true; selected["city_select"] = entry; }
+                }
+                report["production_city_selection"] = selected; save();
+                require(replied || selected["ui_state_city"].num(-1) == rome, "C5b production notification did not select the recorded Rome city");
+            }
             click("library", find("cityview.xml", "Button",1,(int)ids["library"].num(),true,true), "production_push", true);
             {   // C5k: handleBuildOrder's default branch passes (Alt, Shift, not Ctrl) of the click's actual key
                 // state; CONTRACT bits 1=Alt, 2=Shift, 4=third boolean. The command's flags must equal it.

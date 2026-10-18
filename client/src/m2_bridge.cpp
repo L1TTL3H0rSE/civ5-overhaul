@@ -436,6 +436,31 @@ void LuaHost::pumpCoreCallbacks(bool update) {
     if (choice) update = false; else syncCoreInput();
     std::string stage = "update";
     try {
+    if (update && !effects.has("cl4_initial_rebroadcast") && !effects.has("c5k_active_player")) {
+        // CL16 interim contract: the load's Events.GameplaySetActivePlayer(active, previous), delivered once after
+        // the contexts exist and before the initial rebroadcast. The client never originates it.
+        typedef const char *(__cdecl *LoadActive)(civ5core_handle);
+        LoadActive load = (LoadActive)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_load_active_player");
+        J row = J::object(); effects["c5k_active_player"] = J::array();
+        if (!load) row["disposition"] = "NOT RUN: civ5core_load_active_player absent from this core";
+        else {
+            stage = "civ5core_load_active_player"; J reply = copied(load(coreHandle));
+            require(reply["event"].str() == "Events.GameplaySetActivePlayer" && reply["args"].type == J::Array &&
+                reply["args"].a.size() == 2, "CL16 load active-player reply shape");
+            row["reply"] = reply; row["lua_event"] = reply["event"]; row["lua_args"] = reply["args"];
+            row["listeners"] = (int)subscribers[reply["event"].str()].size();
+            size_t first = calls.a.size();
+            try { dispatchEvent(reply["event"].str(), reply["args"]); row["disposition"] = "delivered"; }
+            catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
+            row["callbacks"] = J::array();
+            for (size_t c = first; c < calls.a.size(); ++c) if (calls[c]["api"].str() == "Lua.callback") {
+                J call = J::object(); const char *keys[] = {"context", "handler_source", "handler_line", "completed", "diagnostic"};
+                for (int k = 0; k < 5; ++k) call[keys[k]] = calls[c][keys[k]];
+                row["callbacks"].add(call);
+            }
+        }
+        effects["c5k_active_player"].add(row);
+    }
     if (update && !effects.has("cl4_initial_rebroadcast")) {
         accepted(bridge<decltype(&civ5core_ui_rebroadcast_notifications)>("civ5core_ui_rebroadcast_notifications")(coreHandle));
         effects["cl4_initial_rebroadcast"] = "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED";
@@ -492,27 +517,19 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 row["lua_event"] = fields["up"].boolean() ? "Events.SerialEventEnterCityScreen" : "Events.SerialEventExitCityScreen";
                 row["lua_args"] = J::array(); row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
                 dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered";
-            } else if (name.size() > 24 && name.compare(name.size() - 24, 24, ".GameplaySetActivePlayer") == 0) {
-                // C5k: only an engine-published row reaches the original listeners (registration order);
-                // the client never originates this event. Payload values keep the engine's order.
-                J args = J::array();
-                for (size_t j = 0; j < row["payload"].a.size(); ++j) {
-                    const J &value = row["payload"][j].type == J::Object ? row["payload"][j]["value"] : row["payload"][j];
-                    require(value.type == J::Number, "C5k GameplaySetActivePlayer numeric payload"); args.add(value);
-                }
-                row["lua_event"] = "Events.GameplaySetActivePlayer"; row["lua_args"] = args;
+            } else if (name == "ui.AddPopup" && row["payload"].a.size() == 1 && row["payload"][0]["value"].type == J::Object) {
+                // C5k: the engine's CvPopupInfo reaches Events.SerialEventGameMessagePopup as one table. Only the
+                // fields the info carries are set; Choice1..3, Data4/5 and Priority defaults are UNKNOWN (left nil).
+                const J &info = row["payload"][0]["value"]; J popup = J::object();
+                popup["Type"] = info["eButtonPopupType"]; popup["Data1"] = info["iData1"]; popup["Data2"] = info["iData2"];
+                popup["Data3"] = info["iData3"]; popup["Option1"] = info["bOption1"]; popup["Option2"] = info["bOption2"];
+                popup["Text"] = info["szText"];
+                for (auto i = popup.o.begin(); i != popup.o.end(); ++i) require(i->second.type != J::Null, "C5k CvPopupInfo field missing: " + i->first);
+                row["lua_event"] = "Events.SerialEventGameMessagePopup"; row["lua_args"] = J::array(); row["lua_args"].add(popup);
+                row["unset_fields"] = "Choice1 Choice2 Choice3 Data4 Data5 Priority (defaults UNKNOWN)";
                 row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
-                size_t first = calls.a.size();
-                try { dispatchEvent(row["lua_event"].str(), args); row["disposition"] = "delivered"; }
+                try { dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered"; }
                 catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
-                row["callbacks"] = J::array();
-                for (size_t c = first; c < calls.a.size(); ++c) if (calls[c]["api"].str() == "Lua.callback") {
-                    J call = J::object(); const char *keys[] = {"context", "handler_source", "handler_line", "completed", "diagnostic"};
-                    for (int k = 0; k < 5; ++k) call[keys[k]] = calls[c][keys[k]];
-                    row["callbacks"].add(call);
-                }
-                if (effects["c5k_active_player"].type != J::Array) effects["c5k_active_player"] = J::array();
-                effects["c5k_active_player"].add(row);
             } else if (name == "ui.updateCityScreen") {
                 row["disposition"] = "native refresh request retained; city renderer NOT RUN";
                 if (!effects.has("cl6_city_refresh")) effects["cl6_city_refresh"] = J::array();
