@@ -68,7 +68,7 @@ def main():
         evidence['repeat'][path.stem] = row
     evidence['traces'] = read(OUT / 'c5m-traces.json')
     # Decision 130 ledger class: per build the M2 UNRESOLVED-Z manifests/rows, per dev run the M3 rows.
-    evidence['unresolved_z'] = {}
+    evidence['unresolved_z'] = dict(old.get('unresolved_z', {}))  # rows of pruned runs are kept as recorded
     for step, row in evidence['builds'].items():
         ledger = Path(read(OUT / ('c5m-' + step + '.json'))['m2']['ledger']['path'])
         if ledger.exists():

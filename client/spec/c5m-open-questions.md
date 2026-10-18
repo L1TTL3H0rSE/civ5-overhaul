@@ -1,4 +1,4 @@
-# C5m open questions (IMPLEMENTER 14a, CL16 bundle; CL17 not present during the run)
+# C5m open questions (IMPLEMENTER 14a; CL16 bundle, then CL17 from 17:22)
 
 Bundle `E:\civ5-bundles\cl16` (civ5core64 312bc742…), verified by `c5h_prepare.py` (CIV5_C5H_BUNDLE=cl16).
 C5l Q2/Q4 are the starting point; C5l Q3 (YieldIconManager Map reads) and C5k Q1–Q6 are unchanged.
@@ -49,7 +49,7 @@ C4-STEXTUREBAR-17 leave this UNKNOWN; the client refused it, which aborted `Upda
 The control now records the value (`progress_unknown`), keeps no invented percent and draws nothing.
 **Needed (analyst):** MEASURE-C4A-PROGRESS for overflowing input (narrowed value and clamp result).
 
-## Q4. The production list stops at an engine refusal (for CL17)
+## Q4. The production list stopped at an engine refusal on cl16 (answered by CL17)
 
 The list builder now runs (`SetupSelection`, units first). The first advisor read refuses in the returned
 mandatory choice, outside a transaction: CityView.lua:1298
@@ -62,9 +62,46 @@ runs it instead on CityView's own update after the city screen opens (C5l Q2), w
 returned choice window. CL16's `cl16WindowRead` list does not admit these reads. **Needed (CL17):** admit the
 CityView refresh reads in the returned choice window (at least `Game.IsUnitRecommended`,
 `IsBuildingRecommended`, `IsProjectRecommended`), measured as CL16 did for NotificationPanel/TopPanel.
-Library, `production_push 1 4 BUILDING_LIBRARY`, continuation, fortify ×3, End Turn, H130: NOT RUN.
+On cl16, Library, `production_push 1 4 BUILDING_LIBRARY`, continuation, fortify ×3, End Turn and H130 were NOT RUN.
+**CL17 (core a2cc6a3b, verified 17/17)** admits these reads. The client now delivers `ui.updateCityScreen` as
+`Events.SerialEventCityScreenDirty()` in stream order, and delivers the Lua-fired `SerialEventExitCityScreen`
+synchronously (CL17 CONTRACT). The list builds (UnitButtonStack 10, BuildingButtonStack 6, WonderButtonStack 1).
+The original Library button (voids 1, 47; handler CityView.lua:1178) submits exactly
+`1 6 129 human_active 0 1174 production_push 1 4 BUILDING_LIBRARY` → `ok`. Order 1 and flags 4 equal
+`handleBuildOrder`'s unmodified click: key state ctrl/alt/shift false, so `not CtrlKeyDown()` sets 4. The
+continuation resumes `ok` and T129 idle is `human_active` (Turn 129, 775 BC).
+
+## Q6. `ui.RemoveNotification` payload names (client, fixed)
+
+After the Library answer the engine removes notification 324 with `ui.RemoveNotification` payload `iID`/`ePlayer`.
+These are the parameter names of ICvDLLUserInterface.h:110 `RemoveNotification(int iID, PlayerTypes ePlayer)`. The
+client's never-exercised Remove branch expected `id`/`player` and aborted the callback pump (dev05). It now reads
+the engine's names and delivers `Events.NotificationRemoved(id, player)` as before.
+
+## Q7. `UI.GetLastSelectedUnit` is non-nil in the client session (for CL17)
+
+CL17's probe saw `UI.GetLastSelectedUnit()` = nil in CityView's exit listener (2764). In the client session it
+returns a unit: the CL4 adapter recorded a selection earlier in the session, and no Lua `UI.SelectUnit` was called.
+So 2765 `unit:MovesLeft()` is reached inside the Library response and refuses ("CL8 operation refused during a
+mandatory human choice"). The response still returns 1 with its one `ok` command, and CityView closes. The
+listener aborts before `g_isViewingMode = true` and `UI.SetCityScreenViewingMode(false)` (presentation state).
+**Needed (CL17):** admit `Unit.MovesLeft` on the last selected unit inside that response, or establish which
+selection the original has at that point.
+
+## Q8. Selection at idle T129 — no live original control (C5k Q5, now reached)
+
+At T129 idle no unit is head-selected, so UnitPanel (CycleLeft, the Fortify action) is hidden, and ActionInfoPanel
+still shows PLEASE WAIT. The engine publishes `ui.PublishActivePlayerTurnStart`, `ui.SetEndTurnBlockingChanged`,
+`ui.UpdateEndTurn`, `ui.setCycleSelectionCounter`, `ui.setInterfaceMode`, `engine.GameplayUnitShouldDimFlag` and
+22 `ui.setDirty`. The client delivers none of them, because their Lua mappings are qualification targets
+(m3-turn-event-flow.md Q05/Q06/Q08; C5-DIRTY-05). Clicking End Turn would first run
+`EndTurnsForReadyUnits(true)` (an `end_ready_units` command, not the canonical fortify) and then a `UI.SelectUnit`
+with omitted flags (C5-SELECT-02). Fortify ×3, End Turn and H130: NOT RUN (1/5 actions). **Needed (analyst):**
+the Q05/Q06 producer mapping for turn start, selection and the auto unit cycle.
 
 ## Q5. TopPanel at R129/T129 (C5l Q4) — NOT RUN
 
-CL17 did not appear (checked every 30 min), so the `ui.setDirty` bit → Lua event mapping is still uncontracted
-(C5-DIRTY-05). No mapping was invented. T129 idle was not reached.
+CL17 appeared at 17:22. Its README says that the probe's TopPanel shows Turn 129 after `SerialEventGameDataDirty`,
+but neither the README nor CONTRACT names the `ui.setDirty` bit → Lua event mapping, so none was invented
+(C5-DIRTY-05). Re-measured at T129 idle on cl17: "Turn: 128 800 BC" and End Turn "PLEASE WAIT" (core HUD read:
+turn 129, 775 BC).
