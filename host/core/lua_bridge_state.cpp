@@ -66,7 +66,9 @@ int uiStateQuery(lua_State* L) {
     int value = 0, kind = (int)lua_tointeger(L, lua_upvalueindex(2));
     bool failed = false;
     try {
-        checkClientLua(bridgeHandle(L), L, kind==CityScreenUp && core && core->pendingDiplomacy && g.diplomacyFrom<0);
+        // CL19: GetSelectedUnitID also in the returned choice (EUI UnitPanel ribbon, UnitPanel.lua:487, in the R129 frame).
+        checkClientLua(bridgeHandle(L), L, (kind==CityScreenUp && core && core->pendingDiplomacy && g.diplomacyFrom<0)
+            || (kind==SelectedUnitID && core && cl15ChoiceIdle()));
         Cl4UserInterface& ui = core->engine.ui;
         if (kind == SelectedUnitID) { CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit()); value = unit ? unit->GetID() : -1; }
         else if (kind == InterfaceMode) value = ui.getInterfaceMode();

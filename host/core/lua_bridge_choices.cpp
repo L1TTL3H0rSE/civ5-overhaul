@@ -71,7 +71,8 @@ const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeology
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
 // CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
 // the refresh's unit portrait / head-unit reads (presentation; no game state).
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit ";
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID ";
+// CL19: GetSelectedUnitID is read by EUI UnitPanel's ribbon refresh (UnitPanel.lua updateItem) in the delivered R129 frame (the CL4 selected unit).
 int cl9UiCall(lua_State* L) {
     bool failed=false;
     try {

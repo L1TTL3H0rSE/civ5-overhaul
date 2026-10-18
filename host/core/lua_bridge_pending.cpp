@@ -54,6 +54,10 @@ const Cl8ReadList cl16WindowReads[] = {
         // TopPanel ScanGP (266-407), reached from UpdateTopPanelNow.
         " GetGoldenAgeGreatArtistRateModifier GetGoldenAgeGreatDiplomatRateModifier GetGoldenAgeGreatEngineerRateModifier GetGoldenAgeGreatMerchantRateModifier GetGoldenAgeGreatMusicianRateModifier GetGoldenAgeGreatScientistRateModifier GetGoldenAgeGreatWriterRateModifier GetGreatArtistRateModifier GetGreatDiplomatRateModifier GetGreatEngineerRateModifier GetGreatMerchantRateModifier GetGreatMusicianRateModifier GetGreatPeopleRateModifier GetGreatScientistRateModifier GetGreatWriterRateModifier GetMonopolyGreatPersonRateChange GetMonopolyGreatPersonRateModifier GetPolicyGreatArtistRateModifier GetPolicyGreatEngineerRateModifier GetPolicyGreatMerchantRateModifier GetPolicyGreatMusicianRateModifier GetPolicyGreatPeopleRateModifier GetPolicyGreatScientistRateModifier GetPolicyGreatWriterRateModifier GetTraitGreatScientistRateModifier "},
     {"League"," GetArtsyGreatPersonRateModifier GetScienceyGreatPersonRateModifier "},
+    // CL19: EUI UnitPanel's ribbon refresh (UnitPanel.lua:486 updateItem) in the delivered R129 frame;
+    // CvLuaPlayer::lGetUnitByID pushes CvPlayer::getUnit(id), a getter. IsObserver: EUI TopPanel OnAIPlayerChanged
+    // (TopPanel.lua:3183), the AIProcessingStartedForPlayer listener (C5P-TURN-05) in the same frame; CvPlayer::isObserver.
+    {"Player"," GetUnitByID IsObserver "},
     {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
 };
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
