@@ -32,3 +32,31 @@ turn/event flow, 18 October 2026.** No code in client/src or host/**; contracts,
 - **Clean-room.** Git files carry behaviour, vtable slot indices and event type ids only; no exe addresses,
   decompiled code or game files (the suite rejects address-like strings).
 
+---
+
+# C6j
+
+**PARTIAL — ANALYST 14a (Claude Code, Opus 5.5), 18 October 2026. Static analysis only; the game, engine,
+client and Astra were not run.** Exe 5676bbd7…, T128 save 613bc25e…, compiled library 86faac1e…. Private
+Ghidra 11.0.3 project, decompiles and logs stay under host/work/analysis (E:\civ5-c6j-20261018); C6h's
+REA decompiles and C6i's Ghidra exports (same exe hash) were reused there as notes.
+
+- **Height (C6-WORLD-09): stages settled 6/11; plots with a derived Z 0/7.** Settled: seed (save offset 8387,
+  mapRandomSeed 386486090 → terrain-thread `srand`, via GameContext slot 7 → PreGame slot 70), library winner
+  (compiled fxsb v20), run-length decode (283/299 height channels equal the flipped loose DDS; 16 wonder pieces
+  differ), SSE accumulation, x87 truncating store (uncovered sample 15423) and 16×16-block raster read.
+  **Boundary:** the height-blend dispatcher's first stage — piece choice, placement, rotation, order — is a
+  protected stub; analysis stopped there. Plot classes, coast polylines and tile masks are located only. Water:
+  the stored formula `f32(f32(P·sz)·255)` is settled; P and its consumer are not.
+- **Basis (C6-WORLD-10): rows settled 2/6.** Mode = IsWrapX ? 1 : 0 (owner 0; translation −1,−2,3 confirmed from
+  the exe) and the exe-native XY/index tail. Matrix bits come from d3dx9_42.dll imports (external boundary);
+  (0,0)/(1,0)/(0,1), edge cases and strategic calibration stay UNKNOWN.
+- **Camera:** unchanged (C6h's protected getters).
+- **Deliverables:** client/spec/c6j-height.md/.json, contract-vectors/c6j-worldz.json, suite `c6j`
+  (49 vectors, 15 rules; all 14 suites PASS), C6-WORLD-09/10 rows and c6h-unresolved.md updated in place,
+  c6h-world-basis.json `c6j_continuation`, c6j-open-questions.md (Q1–Q8).
+- **To close Z:** one owner-present `GridToWorld` sweep over all 19,588 plots, repeated after a second load;
+  z → raw16 is exact (C6-WORLDZ-15).
+
+# C5m
+

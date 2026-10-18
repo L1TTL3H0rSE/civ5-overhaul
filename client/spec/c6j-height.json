@@ -1,0 +1,804 @@
+{
+ "schema": "C6j-height-1",
+ "role": "ANALYST under 14a; implementers receive client/spec only",
+ "base_commit": "fa70235",
+ "branch": "codex/C6j",
+ "status": "PARTIAL",
+ "evidence_classes": "DATA (hashed file + offsets) / BINARY (Ghidra 11.0.3 address + control flow in words) / UNKNOWN with boundary",
+ "files": [
+  {
+   "path": "binary/CivilizationV_DX11.exe",
+   "bytes": 16982584,
+   "sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf"
+  },
+  {
+   "path": "save/AutoSave_Post_0128 BC-0800.Civ5Save",
+   "bytes": 1842543,
+   "sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+  },
+  {
+   "path": "game/Resource/Common/TerrainPiecesLibrary.fxsb",
+   "bytes": 27595584,
+   "sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a"
+  },
+  {
+   "path": "system/SysWOW64/d3dx9_42.dll",
+   "bytes": 1892184,
+   "sha256": "f8b9cfab7fffbc8f98e41aa439d72921dc180634a1febca2a9d41a0df35d3472"
+  },
+  {
+   "path": "vp-src/CvGameCoreDLLUtil/include/CvDllInterfaces.h",
+   "bytes": 90250,
+   "sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd"
+  },
+  {
+   "path": "vp-src/CvGameCoreDLL_Expansion2/CvPreGame.cpp",
+   "bytes": 104020,
+   "sha256": "995f94ec9f7c374563515443f526917af5194a4f7a88b6fc2962ac63f65a8d33"
+  },
+  {
+   "path": "game/Assets/terrain/pieces/Grass/Europe/Grass 01_H.dds",
+   "bytes": 131200,
+   "sha256": "3b3f457fa80a54afc9efa4110a1cec0dc80819c79eb7dc89b0595c2570f9569d"
+  },
+  {
+   "path": "game/Assets/terrain/pieces/Coast/Generic/Coast 21_H.dds",
+   "bytes": 174888,
+   "sha256": "1c677cadc148293a1213b317179ad25ad2b1101ec20f0bc1ce0c8e24b14b9eed"
+  },
+  {
+   "path": "game/Assets/terrain/pieces/Grass Hill/Europe/Grass_Hill_01_H.dds",
+   "bytes": 131200,
+   "sha256": "f8f716c379f6a2211d45108723a93a4b2a7441662f3c6d3e62ac68b2253f065c"
+  }
+ ],
+ "owner_profile": {
+  "map": [
+   166,
+   118
+  ],
+  "wrap_x": false,
+  "basis_mode": 0,
+  "padded": [
+   170,
+   122
+  ],
+  "raster": [
+   10880,
+   7808
+  ],
+  "mapRandomSeed": 386486090,
+  "library": "compiled, version 20, 299 pieces"
+ },
+ "constants": {
+  "K1": {
+   "f32_bits": "0x37800080",
+   "value": 1.5259021893143654e-05
+  },
+  "blend_offset_c": {
+   "f32_bits": "0x3E70F4F1",
+   "value": 0.23533989489078522
+  },
+  "cleared_weight": {
+   "f32_bits": "0x358637BD",
+   "value": 9.999999974752427e-07
+  },
+  "store_scale": {
+   "type": "double",
+   "value": 65535.0
+  },
+  "reciprocal_255": 0.003921568859368563,
+  "sz": 0.20000000298023224,
+  "sy": 0.8659999966621399,
+  "tile": 64,
+  "raster_block": 16,
+  "uncovered_sample_raw16": 15423
+ },
+ "stages": [
+  {
+   "id": "H1",
+   "name": "seed",
+   "status": "SETTLED",
+   "provenance": [
+    "DATA",
+    "BINARY"
+   ],
+   "rules": [
+    "C6-WORLDZ-01",
+    "C6-WORLDZ-02"
+   ],
+   "addresses": [
+    "0x60abb0",
+    "0x4455d0",
+    "0x709b50",
+    "0x709b6c"
+   ],
+   "value": {
+    "mapRandomSeed": 386486090,
+    "save_offset": 8387
+   }
+  },
+  {
+   "id": "H2",
+   "name": "library winner",
+   "status": "SETTLED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [
+    "C6-WORLDZ-03"
+   ],
+   "addresses": [
+    "0x6a00a0",
+    "0x404170",
+    "0x5fca30",
+    "0x6a9b40"
+   ],
+   "value": "compiled TerrainPiecesLibrary.fxsb (version 20)"
+  },
+  {
+   "id": "H3",
+   "name": "library decode",
+   "status": "SETTLED",
+   "provenance": [
+    "BINARY",
+    "DATA"
+   ],
+   "rules": [
+    "C6-WORLDZ-04",
+    "C6-WORLDZ-05"
+   ],
+   "addresses": [
+    "0x4bcd60",
+    "0x757810",
+    "0x7940a0",
+    "0x425060"
+   ]
+  },
+  {
+   "id": "H4",
+   "name": "plot classes",
+   "status": "LOCATED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [],
+   "addresses": [
+    "0x489cc0",
+    "0x445b50",
+    "0x451080",
+    "0x680610",
+    "0x5a8640"
+   ]
+  },
+  {
+   "id": "H5",
+   "name": "coast polylines",
+   "status": "LOCATED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [],
+   "addresses": [
+    "0x59bbc0",
+    "0x491050",
+    "0x5674c0"
+   ]
+  },
+  {
+   "id": "H6",
+   "name": "placement, selection, rotation, order",
+   "status": "BOUNDARY-PROTECTED",
+   "provenance": [
+    "UNKNOWN"
+   ],
+   "rules": [
+    "C6-WORLDZ-09"
+   ],
+   "addresses": [
+    "0x6ba6f0",
+    "0x574c00"
+   ],
+   "note": "protected thiscall stub; computed target not evaluated or followed"
+  },
+  {
+   "id": "H7",
+   "name": "tile class masks",
+   "status": "LOCATED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [],
+   "addresses": [
+    "0x425060",
+    "0x608270",
+    "0x512b20",
+    "0x6414d0"
+   ]
+  },
+  {
+   "id": "H8",
+   "name": "accumulation",
+   "status": "SETTLED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [
+    "C6-WORLDZ-06"
+   ],
+   "addresses": [
+    "0x463b10"
+   ]
+  },
+  {
+   "id": "H9",
+   "name": "normalize and store",
+   "status": "SETTLED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [
+    "C6-WORLDZ-07"
+   ],
+   "addresses": [
+    "0x70b490"
+   ]
+  },
+  {
+   "id": "H10",
+   "name": "raster storage and read",
+   "status": "SETTLED",
+   "provenance": [
+    "BINARY"
+   ],
+   "rules": [
+    "C6-WORLDZ-08",
+    "C6-WORLDZ-15"
+   ],
+   "addresses": [
+    "0x5bce00",
+    "0x6d8b60"
+   ]
+  },
+  {
+   "id": "H11",
+   "name": "water parameter",
+   "status": "FORMULA-SETTLED-VALUE-UNKNOWN",
+   "provenance": [
+    "BINARY",
+    "UNKNOWN"
+   ],
+   "rules": [
+    "C6-WORLDZ-10",
+    "C6-WORLDZ-11"
+   ],
+   "addresses": [
+    "0x709d72",
+    "0x709d8c"
+   ]
+  }
+ ],
+ "basis_rows": [
+  {
+   "id": "B1",
+   "name": "mode, translation, cube origin, extents",
+   "status": "SETTLED",
+   "rules": [
+    "C6-WORLDZ-12"
+   ],
+   "addresses": [
+    "0x591200",
+    "0x535bf0"
+   ]
+  },
+  {
+   "id": "B2",
+   "name": "exe-native world tail",
+   "status": "SETTLED",
+   "rules": [
+    "C6-WORLDZ-13"
+   ],
+   "addresses": [
+    "0x6851c0"
+   ]
+  },
+  {
+   "id": "B3",
+   "name": "matrix construction and transform bits",
+   "status": "BOUNDARY-EXTERNAL",
+   "rules": [
+    "C6-WORLDZ-14"
+   ],
+   "note": "D3DXMatrixScaling/RotationZ/Multiply/Inverse and D3DXVec4Transform imported from d3dx9_42.dll; x87 fcos"
+  },
+  {
+   "id": "B4",
+   "name": "(0,0),(1,0),(0,1) native bits",
+   "status": "UNKNOWN",
+   "rules": [
+    "C6-WORLD-10"
+   ]
+  },
+  {
+   "id": "B5",
+   "name": "negative-row and boundary native bits",
+   "status": "UNKNOWN",
+   "rules": [
+    "C6-WORLD-10"
+   ]
+  },
+  {
+   "id": "B6",
+   "name": "strategic calibration pairs and load/toggle phase",
+   "status": "UNKNOWN",
+   "rules": [
+    "C6-WORLD-10"
+   ]
+  }
+ ],
+ "seven_plots": [
+  {
+   "name": "Rome",
+   "grid": [
+    65,
+    33
+   ],
+   "hex": [
+    49,
+    33,
+    -82
+   ],
+   "terrain": "TERRAIN_PLAINS",
+   "feature": null,
+   "plot_type": 2,
+   "world": [
+    -1120.07080078125,
+    -1440.9263916015625,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4319,
+    2240
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  },
+  {
+   "name": "Rome east",
+   "grid": [
+    66,
+    33
+   ],
+   "hex": [
+    50,
+    33,
+    -83
+   ],
+   "terrain": "TERRAIN_PLAINS",
+   "feature": null,
+   "plot_type": 2,
+   "world": [
+    -1056.07177734375,
+    -1440.9256591796875,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4383,
+    2240
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  },
+  {
+   "name": "Rome northeast",
+   "grid": [
+    66,
+    34
+   ],
+   "hex": [
+    49,
+    34,
+    -83
+   ],
+   "terrain": "TERRAIN_GRASS",
+   "feature": "FEATURE_FOREST",
+   "plot_type": 2,
+   "world": [
+    -1088.07080078125,
+    -1385.5008544921875,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4351,
+    2304
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  },
+  {
+   "name": "Rome northwest",
+   "grid": [
+    65,
+    34
+   ],
+   "hex": [
+    48,
+    34,
+    -82
+   ],
+   "terrain": "TERRAIN_GRASS",
+   "feature": null,
+   "plot_type": 1,
+   "world": [
+    -1152.0693359375,
+    -1385.501708984375,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4287,
+    2304
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  },
+  {
+   "name": "Rome west",
+   "grid": [
+    64,
+    33
+   ],
+   "hex": [
+    48,
+    33,
+    -81
+   ],
+   "terrain": "TERRAIN_GRASS",
+   "feature": null,
+   "plot_type": 2,
+   "world": [
+    -1184.0693359375,
+    -1440.92724609375,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4255,
+    2240
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  },
+  {
+   "name": "Rome southwest",
+   "grid": [
+    65,
+    32
+   ],
+   "hex": [
+    49,
+    32,
+    -81
+   ],
+   "terrain": "TERRAIN_COAST",
+   "feature": null,
+   "plot_type": 3,
+   "world": [
+    -1152.07080078125,
+    -1496.35205078125,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4287,
+    2176
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  },
+  {
+   "name": "Rome southeast",
+   "grid": [
+    66,
+    32
+   ],
+   "hex": [
+    50,
+    32,
+    -82
+   ],
+   "terrain": "TERRAIN_COAST",
+   "feature": null,
+   "plot_type": 3,
+   "world": [
+    -1088.07177734375,
+    -1496.3514404296875,
+    null,
+    1
+   ],
+   "height_index_model": [
+    4351,
+    2176
+   ],
+   "raw16": null,
+   "z": null,
+   "z_status": "UNKNOWN: boundary stage H6 (protected placement); C6-WORLDZ-09",
+   "derivation": [
+    "XY: C6-WORLD-04 analytical model (tolerance 0.003); native bits need B3",
+    "index: C6-WORLDZ-13 tail applied to the model XY",
+    "seed H1 and library H2/H3 settled for this owner profile",
+    "H6 placement unknown -> no texel set for this index",
+    "H8/H9/H10 would map a known texel set to raw16/z exactly"
+   ]
+  }
+ ],
+ "summary": {
+  "height_stages_settled": 6,
+  "height_stages_total": 11,
+  "plots_with_derived_z": 0,
+  "plots_total": 7,
+  "boundary_stage": "H6",
+  "basis_rows_settled": 2,
+  "basis_rows_total": 6,
+  "protected_boundaries": [
+   "0x574c00 (H6, height-blend dispatcher)",
+   "0x5266b0 (terrain initialization, after blend; not followed)",
+   "C6h camera getters 0x4d3ac0 and 0x6f6e00 (float-getter stubs; unchanged)"
+  ],
+  "external_boundary": "d3dx9_42.dll (B3)"
+ },
+ "measurement_proposal": {
+  "id": "MEASURE-C6J-HEIGHT",
+  "also_closes": [
+   "C6-WORLD-09 at plot centres",
+   "C6-WORLD-10 rows B4/B5"
+  ],
+  "steps": [
+   "GridToWorld for all 19588 plots and HexToWorld for the seven named plots, binary32 x/y/z/w",
+   "repeat after a second load of the same save; compare canonical hashes",
+   "record save/exe/library hashes, map mode, frame identity and timestamps"
+  ],
+  "decode": "C6-WORLDZ-15 maps each z to its raw16 exactly",
+  "limits": "off-centre XY, terrain picking and water surface stay unresolved"
+ },
+ "families": [
+  {
+   "family": "C6-WORLDZ",
+   "contract": "c6j-height.md",
+   "vectors": "contract-vectors/c6j-worldz.json",
+   "rules": [
+    {
+     "id": "C6-WORLDZ-01",
+     "provenance": "DATA",
+     "evidence": "T128 save pregame archive; CvPreGame writeArchive order",
+     "behavior": "The owner save's mapRandomSeed is 386486090 (u32 at byte 8387), uniquely anchored by mapNoPlayers=1 before it and loadWBScenario=0, overrideScenarioHandicap=0, the EuroGiant script name, maxTurns 750, 20 minors and 64 minor slots after it."
+    },
+    {
+     "id": "C6-WORLDZ-02",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-SEED; public interface order",
+     "behavior": "Terrain initialization seeds the CRT generator of its own thread with GameContext slot 7 (GetPreGame) → PreGame slot 70 (mapRandomSeed); basis setup reads ICvMap1 slots 10/11/12 (GetGridWidth/GetGridHeight/IsWrapX). Worker threads are not seeded by this call."
+    },
+    {
+     "id": "C6-WORLDZ-03",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-LIBRARY",
+     "behavior": "With the compiled request set, the compiled library is used iff it opens and its first u32 is 20; otherwise the loose descriptors are built. The installed owner library has version 20."
+    },
+    {
+     "id": "C6-WORLDZ-04",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-LIBRARY-DECODE",
+     "behavior": "Decode channel rows from lookup-indexed run-length pairs (u16 for height, u8 for material/weight/dominance), each run writing min(count, remaining) samples; zero-count runs write nothing. Compiled row r corresponds to source image row (rows−1−r)."
+    },
+    {
+     "id": "C6-WORLDZ-05",
+     "provenance": "DATA",
+     "evidence": "installed compiled library",
+     "behavior": "Framing: version 20, lookup 385024, byte pool 15050900, word pool 5294778, 299 records of 1388 bytes; 148 records use 128-sample rows and 151 use 512-sample rows. Decoded heights equal the vertically flipped loose height images for 283 of 299 pieces; the 16 listed wonder pieces differ and the compiled values govern."
+    },
+    {
+     "id": "C6-WORLDZ-06",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-BLEND-ACCUMULATE",
+     "behavior": "For each placed texel in order with matching class: strict-greater dominance replaces dominance and material; S and W accumulate with the binary32 sequence of stage H8, starting from S=0, W=f32(1e-6). Non-matching class leaves the sample unchanged."
+    },
+    {
+     "id": "C6-WORLDZ-07",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-BLEND-STORE; C6-WORLD-05",
+     "behavior": "Stored raw16 = trunc((S/W + c)·65535.0) mod 65536 with S, W, c binary32 and 65535.0 double; z then follows C6-WORLD-05. An uncovered sample stores 15423."
+    },
+    {
+     "id": "C6-WORLDZ-08",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-RASTER-READ",
+     "behavior": "Read a raster sample from 16×16 blocks: uniform blocks return their stored value; table blocks return entry ((index·16 + y mod 16)·16 + x mod 16)."
+    },
+    {
+     "id": "C6-WORLDZ-09",
+     "provenance": "UNKNOWN",
+     "evidence": "MEASURE-C6J-HEIGHT; protected stage H6",
+     "behavior": "Piece choice, placement rectangle, rotation/flip and order per tile, and therefore every named plot's composed raw16/z, are not established. No vector may assign a piece value, 12, 15423, 0 or any constant to a loaded plot."
+    },
+    {
+     "id": "C6-WORLDZ-10",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-WATER-PARAM",
+     "behavior": "For a supplied renderer parameter P, the height object's field +4 becomes f32(f32(P·sz)·255)."
+    },
+    {
+     "id": "C6-WORLDZ-11",
+     "provenance": "UNKNOWN",
+     "evidence": "MEASURE-C6J-HEIGHT",
+     "behavior": "The loaded value of P, the consumer of field +4 and the rendered water surface Z are not established; they are not the hover plane (12) nor a raster sample."
+    },
+    {
+     "id": "C6-WORLDZ-12",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-BASIS-MODE; UI-C6H-BASIS",
+     "behavior": "Basis mode is IsWrapX ? 1 : 0. Mode 0 uses translation (−1,−2,3), cube origin grid (−2,−2), X extent 64·(W+4)−1 and Y extent f32((64·(H+4)−1)·sy); mode 1 uses (0.5,−2,1.5) and origin (0,−2). Owner: mode 0."
+    },
+    {
+     "id": "C6-WORLDZ-13",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-WORLD-TAIL",
+     "behavior": "From a supplied transform output t, world XY and the height index follow the binary32 sequence of row B2, with w=1.0."
+    },
+    {
+     "id": "C6-WORLDZ-14",
+     "provenance": "UNKNOWN",
+     "evidence": "MEASURE-C6J-BASIS",
+     "behavior": "The binary32 last bits of the basis matrices and of each transform are produced by the imported d3dx9_42.dll and are not determined statically; keep the 0.003 analytical tolerance."
+    },
+    {
+     "id": "C6-WORLDZ-15",
+     "provenance": "BINARY",
+     "evidence": "UI-C6J-Z-INVERSE; C6-WORLD-05",
+     "behavior": "The map raw16 → z = f32(f32(raw16·f32(1/255))·f32(0.2)) is strictly increasing and injective on 0…65535; a measured binary32 z identifies its raw16 exactly."
+    }
+   ]
+  }
+ ],
+ "rule_count": 15,
+ "resolved_rule_count": 12,
+ "vector_count": 49,
+ "vectors_per_rule": {
+  "C6-WORLDZ-01": [
+   "C6-WORLDZ.seed-value",
+   "C6-WORLDZ.seed-anchor-tail",
+   "C6-WORLDZ.seed-anchor-head"
+  ],
+  "C6-WORLDZ-02": [
+   "C6-WORLDZ.slot-getpregame",
+   "C6-WORLDZ.slot-maprandomseed",
+   "C6-WORLDZ.slot-iswrapx"
+  ],
+  "C6-WORLDZ-03": [
+   "C6-WORLDZ.library-compiled",
+   "C6-WORLDZ.library-wrong-version",
+   "C6-WORLDZ.library-open-fails",
+   "C6-WORLDZ.library-owner"
+  ],
+  "C6-WORLDZ-04": [
+   "C6-WORLDZ.rle-basic",
+   "C6-WORLDZ.rle-clamp",
+   "C6-WORLDZ.rle-zero-run",
+   "C6-WORLDZ.rle-8bit",
+   "C6-WORLDZ.row-order"
+  ],
+  "C6-WORLDZ-05": [
+   "C6-WORLDZ.library-framing",
+   "C6-WORLDZ.library-row-widths",
+   "C6-WORLDZ.decoded-grass",
+   "C6-WORLDZ.decoded-coast",
+   "C6-WORLDZ.decoded-hill",
+   "C6-WORLDZ.decoded-equality"
+  ],
+  "C6-WORLDZ-06": [
+   "C6-WORLDZ.accum-flat-one",
+   "C6-WORLDZ.accum-flat-weight1",
+   "C6-WORLDZ.accum-two",
+   "C6-WORLDZ.accum-class-gate",
+   "C6-WORLDZ.accum-coast"
+  ],
+  "C6-WORLDZ-07": [
+   "C6-WORLDZ.store-flat-one",
+   "C6-WORLDZ.store-flat-weight1",
+   "C6-WORLDZ.store-two",
+   "C6-WORLDZ.store-coast",
+   "C6-WORLDZ.store-empty"
+  ],
+  "C6-WORLDZ-08": [
+   "C6-WORLDZ.raster-uniform",
+   "C6-WORLDZ.raster-table",
+   "C6-WORLDZ.raster-table-2"
+  ],
+  "C6-WORLDZ-09": [],
+  "C6-WORLDZ-10": [
+   "C6-WORLDZ.water-param-0",
+   "C6-WORLDZ.water-param-0.19836",
+   "C6-WORLDZ.water-param-1"
+  ],
+  "C6-WORLDZ-11": [],
+  "C6-WORLDZ-12": [
+   "C6-WORLDZ.basis-mode-0",
+   "C6-WORLDZ.basis-mode-1",
+   "C6-WORLDZ.basis-owner-extent"
+  ],
+  "C6-WORLDZ-13": [
+   "C6-WORLDZ.tail-rome",
+   "C6-WORLDZ.tail-rome-east",
+   "C6-WORLDZ.tail-rome-northeast",
+   "C6-WORLDZ.tail-rome-northwest"
+  ],
+  "C6-WORLDZ-14": [],
+  "C6-WORLDZ-15": [
+   "C6-WORLDZ.z-inverse-0",
+   "C6-WORLDZ.z-inverse-9766",
+   "C6-WORLDZ.z-inverse-15300",
+   "C6-WORLDZ.z-inverse-15423",
+   "C6-WORLDZ.z-inverse-65535"
+  ]
+ },
+ "runtime_conformance": "NOT RUN",
+ "coverage": "No context newly completed; decision 130 sentinel unchanged for all plots.",
+ "hashes": {
+  "stages": "139cbcd2cd508d01d36125a8dfe5c5fa427bdd95442251fdef1c83a736338d51",
+  "basis_rows": "dc1ac0ae7c54cf18de3e078756988c4a868f13778bf2ae635eec25921b8da029",
+  "seven_plots": "42efa5b89aa6a26e830764aa48fa834a4c3c23158168876e0b8f3f2dbc8cfa4e",
+  "constants": "bf32650d997dc4f69888d6fd192cdeb7b2307ba2610bae9f43c95b005d26e4ab"
+ },
+ "hash_encoding": "SHA-256 of UTF-8 JSON, sorted keys, separators comma and colon, no whitespace; null retained for UNKNOWN."
+}

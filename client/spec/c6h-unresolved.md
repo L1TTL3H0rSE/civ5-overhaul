@@ -8,43 +8,45 @@ usable owner session; retain the T128 save identity and one consistent frame.
 
 ## MEASURE-C6H-HEIGHT — C6-WORLD-09, areas 2 and 5
 
-Known: raster dimensions/scales/origin, unsigned-sample height arithmetic, source
-height-piece data and shoreline XML levels. Missing: the loaded composed raster,
-native piece selection/rotation/blending, and effective water-surface parameter.
-The save/core census contains gameplay terrain and feature types, not the render
-raster. A source piece's centre or maximum cannot be assigned to a loaded plot.
+**C6j static continuation (see [c6j-height.md](c6j-height.md)).** Now settled: the seed
+(the T128 save's mapRandomSeed 386486090, passed to the terrain thread's CRT `srand`), the
+library winner (compiled `TerrainPiecesLibrary.fxsb`, version 20), its run-length decode
+(heights equal the vertically flipped loose `_H.dds` for 283/299 pieces; 16 wonder pieces
+differ and the compiled values govern), per-texel accumulation, normalization/store
+(`trunc((S/W + c)·65535)`; an uncovered sample stores 15423) and the 16×16-block raster read
+(C6-WORLDZ-01…08, 15). Still missing: **which pieces are placed where, with which rotation and
+in which order** — the first stage of the height-blend dispatcher is entered through a protected
+stub and was not followed (C6-WORLDZ-09) — plus the loaded water parameter and its consumer
+(C6-WORLDZ-11). Coast polyline generation and tile class masks are located, not reproduced.
 
-Record GridToWorld and matching HexToWorld results for Rome (65,33), east (66,33),
-northeast forest (66,34), northwest hill (65,34), west (64,33), southwest coast
-(65,32), and southeast coast (66,32). Retain complete x/y/z/w, current map mode,
-source identities, frame identity and repeat results without changing the save.
-At least three discriminating cases must include the hill, forest and coast;
-the delivery requires all seven. If an authorized renderer capture exposes the
-composed height resource, record its identity and the sample neighbourhoods so
-the truncation boundary and height equation can be reproduced independently.
-Distinguish seabed/terrain Z, visual water surface and the Z=12 hover plane.
-
-Next static continuation, if commissioned before measurement: qualify the actual
-compiled terrain-piece library winner and seed/state, then the selection and
-blend stages into the raster. The present source DDS range is not that result.
-All seven `loaded_height` values remain null. Do not clear context 7 by supplying
-flat 12, zero, a hill constant or the benchmark terrain approximation.
+Measurement (MEASURE-C6J-HEIGHT): with T128 loaded and no input, record `GridToWorld` for all
+19,588 plots and `HexToWorld` for the seven named plots (Rome (65,33), east (66,33), northeast
+forest (66,34), northwest hill (65,34), west (64,33), southwest coast (65,32), southeast coast
+(66,32)) with full binary32 x/y/z/w, map mode, save/exe/library hashes and frame identity;
+repeat after a second load and compare hashes. Each z identifies its stored raw16 exactly
+(C6-WORLDZ-15), which closes C6-WORLD-09 at plot centres. Off-centre samples, terrain picking
+and the rendered water surface need the full raster or a renderer capture and stay open.
+Distinguish seabed/terrain Z (the raster), visual water surface and the Z=12 hover plane.
+All seven `loaded_height` values remain null. Do not clear context 7 by supplying flat 12,
+15423, zero, a hill constant, a decoded piece value or the benchmark terrain approximation.
 
 ## MEASURE-C6H-BASIS — C6-WORLD-10, areas 1 and 5 precision limits
 
-Known: identity default orientation in the audited native initialization,
-row parity, padded basis, native scale constants and computed owner XY.
-Missing: native runtime last bits, actual strategic calibration pairs and their
-load/toggle phase. The 0.003 analytical tolerance is not a measured DLL tolerance.
+**C6j static continuation.** Now settled from the exe: mode = IsWrapX ? 1 : 0 (owner: 0),
+the no-wrap translation (−1,−2,3) with cube origin GridToHex(−2,−2), the X-wrap translation
+(0.5,−2,1.5), and the exe-native tail after the matrix transform (binary32 scale/origin
+subtraction, truncating index recovery, w = 1.0) — C6-WORLDZ-12/13. Boundary: every matrix
+operation (scaling, Z rotation, multiply, inverse, vector transform) is an import from
+d3dx9_42.dll, so the native last bits are not fixed by the game image (C6-WORLDZ-14). The
+0.003 analytical tolerance stays; it is not a measured DLL tolerance.
 
-Capture (0,0), (1,0), (0,1) in the same loaded owner frame; then negative-row and
-boundary cases through the permitted API surface. Check GridToWorld versus
-HexToWorld and grid/hex round trips. Retain four separate versus table return
-shapes. Pair native strategic calibration samples with artwork coordinates and
-camera phase; do not infer a universal exact 222/64 scalar from nominal spacing.
-The installed map and serialized T128 record both say no wrap. Investigate the
-brief's X-wrap expectation by comparing map/save identities, not by changing the
-fixture. Seam tests require a separately identified wrapping map/profile.
+Capture (0,0), (1,0), (0,1) in the same loaded owner frame (the full GridToWorld sweep above
+contains them); then negative-row and boundary cases through the permitted API surface. Check
+GridToWorld versus HexToWorld and grid/hex round trips. Retain four separate versus table
+return shapes. Pair native strategic calibration samples with artwork coordinates and camera
+phase; do not infer a universal exact 222/64 scalar from nominal spacing. The installed map,
+the serialized T128 record and the exe's own mode selection all give no wrap for this owner.
+Seam tests require a separately identified wrapping map/profile.
 
 ## MEASURE-C6H-CAMERA — C6-CAMERA3D-08, areas 3 and 5
 
