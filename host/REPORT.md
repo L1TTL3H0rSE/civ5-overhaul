@@ -17,7 +17,7 @@ REA decompiles and C6i's Ghidra exports (same exe hash) were reused there as not
   (0,0)/(1,0)/(0,1), edge cases and strategic calibration stay UNKNOWN.
 - **Camera:** unchanged (C6h's protected getters).
 - **Deliverables:** client/spec/c6j-height.md/.json, contract-vectors/c6j-worldz.json, suite `c6j`
-  (48 vectors, 15 rules; all 14 suites PASS), C6-WORLD-09/10 rows and c6h-unresolved.md updated in place,
+  (49 vectors, 15 rules; all 14 suites PASS), C6-WORLD-09/10 rows and c6h-unresolved.md updated in place,
   c6h-world-basis.json `c6j_continuation`, c6j-open-questions.md (Q1–Q8).
 - **To close Z:** one owner-present `GridToWorld` sweep over all 19,588 plots, repeated after a second load;
   z → raw16 is exact (C6-WORLDZ-15).

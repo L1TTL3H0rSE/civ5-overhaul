@@ -506,6 +506,31 @@
    }
   },
   {
+   "id": "C6-WORLDZ.library-row-widths",
+   "rules": [
+    "C6-WORLDZ-05"
+   ],
+   "provenance": "DATA",
+   "evidence": [
+    "installed compiled library record flag bit 0 and decoded row lengths"
+   ],
+   "assets": [
+    "game/Resource/Common/TerrainPiecesLibrary.fxsb"
+   ],
+   "input": {
+    "viewport": [
+     1920,
+     1080
+    ],
+    "scale": 1,
+    "rule": "flag bit 0 set: 128-sample rows; clear: 512-sample rows"
+   },
+   "expected": {
+    "rows_128": 148,
+    "rows_512": 151
+   }
+  },
+  {
    "id": "C6-WORLDZ.decoded-grass",
    "rules": [
     "C6-WORLDZ-05"

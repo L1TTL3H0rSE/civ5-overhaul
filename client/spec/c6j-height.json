@@ -646,7 +646,7 @@
      "id": "C6-WORLDZ-05",
      "provenance": "DATA",
      "evidence": "installed compiled library",
-     "behavior": "Framing: version 20, lookup 385024, byte pool 15050900, word pool 5294778, 299 records of 1388 bytes. Decoded heights equal the vertically flipped loose height images for 283 of 299 pieces; the 16 listed wonder pieces differ and the compiled values govern."
+     "behavior": "Framing: version 20, lookup 385024, byte pool 15050900, word pool 5294778, 299 records of 1388 bytes; 148 records use 128-sample rows and 151 use 512-sample rows. Decoded heights equal the vertically flipped loose height images for 283 of 299 pieces; the 16 listed wonder pieces differ and the compiled values govern."
     },
     {
      "id": "C6-WORLDZ-06",
@@ -713,7 +713,7 @@
  ],
  "rule_count": 15,
  "resolved_rule_count": 12,
- "vector_count": 48,
+ "vector_count": 49,
  "vectors_per_rule": {
   "C6-WORLDZ-01": [
    "C6-WORLDZ.seed-value",
@@ -740,6 +740,7 @@
   ],
   "C6-WORLDZ-05": [
    "C6-WORLDZ.library-framing",
+   "C6-WORLDZ.library-row-widths",
    "C6-WORLDZ.decoded-grass",
    "C6-WORLDZ.decoded-coast",
    "C6-WORLDZ.decoded-hill",
