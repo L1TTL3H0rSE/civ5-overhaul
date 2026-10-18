@@ -69,3 +69,30 @@ across the whole bar (science +16/7, culture +12/36, faith +16/30, gold +14/62, 
 science icon glyphs differ, and the counts on the horse/anvil/book badges sit centred on the icon in
 ours, bottom-right in native. No glyph/metric change was made, so M1 P2 8f206612 holds. CurrentTime
 remains the local wall clock: ours 07:26 (local), A5 23:54 — **NOT SYNCHRONIZED**.
+
+## Q7. CL16 run (dev02–dev07, core 312bc742…): where R129 stops now
+
+CL16 appeared 11:24 local (SHA256SUMS 17/17 verified, only civ5core64 changed; cl15 core, profiles and
+c4p/c7d receipts set aside in `E:\civ5-c5k-20261018\cl15-core-aside`). On it:
+- **Leave completed.** All five LeavingLeaderViewMode listeners complete (LeaderHeadRoot.lua:367 now
+  finishes 370/372); no popups queued; the HUD is on top at R129.
+- **RandomVCPopup hidden.** `civ5core_load_active_player` (CL16 interim contract) is called once at load,
+  after the contexts exist and before the initial rebroadcast; the 75 registered listeners run in
+  registration order and RandomVCPopup.lua:97 hides its context (dry run: `visible false`).
+- **Escape refusal** posted on the HUD: 0 commands, sequence unchanged (frame unchanged; GameMenu
+  did not open — whether InGame's handler is focused there is NOT VERIFIED).
+- **Production notification answered.** Original NotificationPanel `Production` (GenericLeftClick,
+  NotificationPanel.lua:543) inside `civ5core_lua_choice_response` → exactly `notification_activate 324`,
+  reply ok. The engine's `ui.AddPopup` (CvPopupInfo type 16, Data1 1174, Data2 1, Data3 62) now reaches
+  `Events.SerialEventGameMessagePopup` (59 listeners); EUI CityView's handler (CityView.lua:2812-2826)
+  calls `UI.DoSelectCityAtPlot`, and the core journals `city_select 65 33` → `selected`, city 1174,
+  `production_requested true`. The original CityView for Rome draws.
+- **Stop:** EUI's production selection list is empty — `SelectionStacks` shows its 12 category headers
+  but `BuildingButtonStack`/`UnitButtonStack` have 0 children, so no `Button` with voids (1, 47)
+  (CityView.lua:1278 `SetVoids(orderID, itemID)`) exists: `C5B-CONTROL … cityview.xml Button 1/47: 0
+  matches, no candidates`. Next: trace EUI `UpdateSelectionListNow` in the returned choice window
+  (which reads/natives return empty or refuse; the client's city-screen refresh request
+  `ui.updateCityScreen` is retained, not run).
+- TopPanel still shows Turn 128 and End Turn PLEASE WAIT at R129 (C5j Q5) — NOT re-measured.
+- The popup table sets only Type, Data1..3, Option1/2, Text; Choice1..3, Data4/5, Priority defaults
+  are UNKNOWN (m3-turn-event-flow Q09) and left nil.

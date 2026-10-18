@@ -1,3 +1,24 @@
+# C5k
+
+**PARTIAL — IMPLEMENTER 14a, 18 October 2026 (Claude Code, Opus 5.5), bundles cl15 then cl16.**
+cl15 (dev01, build-01, repeat-01): C5j build 04 reproduced exactly (`9 0`/`16 0`, T129 mandatory choice,
+R129 frame `330991a8…`, LeaderHeadRoot.lua:370 refused, notification 324 occluded by RandomVCPopup, live
+refusals 4/4); repeat equal at R129 (journals differ only by core pid and Localization lookups of the random
+load tip). Build-01 exe c731c18c… gates: M1 707/707, self-test 0, P2 8f206612, SV 915/22/131, M2 120/125, suites
+default/c5e/c4o/c7c/c4q/c4s/m4 PASS, C7d accept/fresh PASS, manual/quick/fresh equal (CurrentTime only).
+cl16 (E:/civ5-bundles/cl16, appeared 11:24 local; core 312bc742…, the other 16 files equal to cl15; dev02–dev07):
+leave completes (all five LeavingLeaderViewMode listeners, LeaderHeadRoot 370/372), no popup left; the
+load's `civ5core_load_active_player` (CL16 interim contract) reaches 75 listeners in registration order and
+RandomVCPopup hides itself; original NotificationPanel Production → exactly `notification_activate 324`
+(choice response, reply ok); `ui.AddPopup` (type 16, Data1 1174) → `Events.SerialEventGameMessagePopup` (only
+the CvPopupInfo fields; Choice/Data4-5/Priority UNKNOWN, nil) → EUI CityView `UI.DoSelectCityAtPlot` → core
+`city_select 65 33` (selected 1174, production_requested); original CityView draws. Stop: EUI's selection list
+(BuildingButtonStack/UnitButtonStack) has 0 item buttons, so `production_push` cannot be clicked. 0/5 actions,
+H130 NOT RUN. Client changes: storage plumbing, R129 dry run, production-flags check (expects
+`production_push 1 4 BUILDING_LIBRARY`, equal to CL15's probe), Escape refusal on the HUD, load active-player
+delivery, AddPopup mapping, choice-command outcome from the reply envelope, city selection confirmed from the
+core journal. Evidence `stand/evidence/c5k-m3.json`; questions `client/spec/c5k-open-questions.md` (Q7).
+
 # CL15
 
 **PARTIAL — ENGINE, 18 October 2026 (Claude Code, Opus 5.5).** R129 through the
