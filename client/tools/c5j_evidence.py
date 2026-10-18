@@ -62,6 +62,18 @@ def main():
     for receipt_path in sorted(OUT.glob('c5j-build-[0-9][0-9].json')):
         step = receipt_path.stem[4:]
         receipt = read(receipt_path)
+        for kind in ('accept', 'fresh'):
+            path = OUT / ('c5j-m4-run-' + step + '-' + kind + '.json')
+            if path.exists():
+                r = read(path)
+                evidence['c7d'].setdefault(step, {})[kind] = dict(exit=r['exit'], seconds=round(r['seconds']),
+                    ui_result=r['ui_result'], owner_listing_equal=r['owner_listing']['equal'], receipt=identity(path))
+        for path in sorted(OUT.glob('c5j-m4-' + step + '-*-equality.json')):
+            evidence['c7d'].setdefault(step, {})[path.stem.split(step + '-')[1]] = dict(equal=read(path)['equal'], receipt=identity(path))
+        frames = OUT / ('c5j-frames-m2-' + step + '-m3.json')
+        if frames.exists():
+            evidence['frames'][step] = [dict(phase=r['phase'], source_sha256=r['source']['sha256'],
+                preview=Path(r['preview']['path']).name, preview_sha256=r['preview']['sha256']) for r in read(frames)]
         checks = RUNS / ('checks-' + step) / 'client/out'
         if not checks.exists():
             evidence['builds'][step] = dict(old.get('builds', {}).get(step, {}), run_storage='pruned after recording')
@@ -79,18 +91,6 @@ def main():
         run = read(checks / ('m2-' + step + '-m3') / 'm3-ui-run.json')
         row['stage'] = stage(run, checks / ('m2-' + step + '-m3'))
         evidence['builds'][step] = row
-        for kind in ('accept', 'fresh'):
-            path = OUT / ('c5j-m4-run-' + step + '-' + kind + '.json')
-            if path.exists():
-                r = read(path)
-                evidence['c7d'].setdefault(step, {})[kind] = dict(exit=r['exit'], seconds=round(r['seconds']),
-                    ui_result=r['ui_result'], owner_listing_equal=r['owner_listing']['equal'], receipt=identity(path))
-        for path in sorted(OUT.glob('c5j-m4-' + step + '-*-equality.json')):
-            evidence['c7d'].setdefault(step, {})[path.stem.split(step + '-')[1]] = dict(equal=read(path)['equal'], receipt=identity(path))
-        frames = OUT / ('c5j-frames-m2-' + step + '-m3.json')
-        if frames.exists():
-            evidence['frames'][step] = [dict(phase=r['phase'], source_sha256=r['source']['sha256'],
-                preview=Path(r['preview']['path']).name, preview_sha256=r['preview']['sha256']) for r in read(frames)]
     for path in sorted(OUT.glob('c5j-dev-*.json')):
         r = read(path)
         report = Path(r['report']['path']) if r.get('report') else None

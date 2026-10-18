@@ -1,3 +1,48 @@
+# C5j
+
+**PARTIAL — IMPLEMENTER 14a, 18 October 2026 (Claude Code, Opus 5.5), CL14 bundle** (`civ5core64`
+7bc2ce11…, civ5host64 09310030…, gamecore 5acc5e02…, r1_lua 6811db72…; SHA256SUMS verified; no
+cl15 bundle appeared during the session). Inputs were rebuilt with C5i's recipe
+(`CIV5_C5H_BUNDLE=cl14 c5h_prepare.py`) into `E:\civ5-c5j-20261018`.
+
+- **Reproduction (build 01):** C5i build 08 exactly: Back `diplomacy_choice 9 0`, Refuse
+  `diplomacy_choice 16 0` (2/2), T129 `pending_decision`/`mandatory_choice`, blocking_type 2. The
+  four decision frames are byte-equal to build 08; only the pre-leader progress frames differ (wall
+  clock).
+- **R129 inside the choice (implemented):** while a returned mandatory choice is pending, an
+  original click runs in `civ5core_lua_choice_response`. The CL9-wrapped natives
+  (`UI.ActivateNotification`, `UI.RemoveNotification`, `Game.CityPushOrder`) are kept for it, and
+  their `choice_commands` become the command rows. The callback pump makes no raw-input,
+  notification-update or HUD-refresh calls there. `civ5core_ui_notifications` is refused ("core
+  calls cannot reenter an engine operation"), so the engine's copied `ui.AddNotification` payload is
+  delivered instead. NotificationPanel then receives 323 and 324 ("Rome is ready for a new
+  construction project."), and the R129 checkpoint/frame is taken inside the choice. After the
+  answer, End Turn accepts a returned T130 mandatory choice as H130.
+- **Leftover leader panel (engine boundary, CL15):** the original Refuse already leaves the leader
+  view (TradeLogic.lua:607-608 `DequeuePopup` + `RequestLeaveLeader`). The engine's
+  LeavingLeaderViewMode then reaches `OnLeavingLeader`, where `UI.SetLeaderHeadRootUp(false)`
+  (LeaderHeadRoot.lua:370) is refused: "CL9 UI operation refused during a mandatory human choice".
+  `DequeuePopup` (372) never runs, and the panel stays on top of the production notification
+  (`C5B-CONTROL … void1 324: 0`). Goodbye is not needed by the original, and `OnClose` (361) hits the
+  same refusal. 0 commands either way.
+- **Second blocker (client contract):** VP's InGameUIAddin RandomVCPopup is never hidden, because no
+  load-time `GameplaySetActivePlayer` is delivered (UNKNOWN in m2-event-sequence.md). Its
+  `BGBlock_ClearTopBar` ConsumeMouse box takes HUD clicks below y=30, so the button is occluded even
+  after the panel is gone (dev-06).
+- **Live C5e refusals 4/4:** stale and wrong-speaker stamps at France, a duplicate of the committed
+  Back, and Escape at the leftover root (InputHandler 516 → `OnClose`, refused at 361). Each submits
+  0 commands, and the native sequence is unchanged.
+- **Repeat:** a second full run from the same input is equal through R129: checkpoint observation
+  and state hashes, the R129 frame, the leftover-panel record, refusals and the final boundary. The
+  Refuse prefix is equal field by field.
+- **Not reached:** R129 answer, 0/5 actions, H130. **H08** is not changed (Q6).
+- **Kept:** M1 707/707 + self-test, P2 8f206612, SV 915/22/131, the seven suites with self-tests,
+  M2 120/125 (gained 1, none lost), C7d accept (3 generations) and fresh PASS with manual/quick/fresh
+  equal (CurrentTime only), owner listing unchanged. These gates ran on build 02 (5818643…) and again on the final
+  source, build 03 (client.exe f75bbd219660f862…, adds the C5B-CONTROL rejection diagnostics). Repeats
+  `c5j-repeat-02` and `c5j-repeat-03` are both equal through R129. Previews are in
+  `host/work/astra/20261018-c5j`; hashes are in evidence.
+
 # CL14
 
 **PARTIAL — ENGINE, 17 October 2026 (Claude Code, Opus 5.5).** The original TradeLogic
