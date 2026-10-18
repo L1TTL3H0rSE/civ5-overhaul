@@ -2,7 +2,7 @@ namespace {
 struct SelectionPush { ICvScriptSystemUtility1* scripts; ICvUnknown* object; int kind; };
 int pushSelection(lua_State* L) {
     SelectionPush* call = (SelectionPush*)lua_touserdata(L, 1);
-    if (call->kind == 0) call->scripts->PushCvUnitInstance(L, (ICvUnit1*)call->object);
+    if (call->kind == 0 || call->kind == 3) call->scripts->PushCvUnitInstance(L, (ICvUnit1*)call->object);
     else if (call->kind == 1) call->scripts->PushCvCityInstance(L, (ICvCity1*)call->object);
     else call->scripts->PushCvPlotInstance(L, (ICvPlot1*)call->object);
     return 1;
@@ -10,11 +10,16 @@ int pushSelection(lua_State* L) {
 int pushSelected(civ5core_handle id, lua_State* L, int kind) {
     coreError.clear();
     try {
-        checkClientLua(id, L, kind==1 && cl9ChoiceWindow());
+        // CL17: the head and last-selected units too (CityView exit listener, CityView.lua:2762-2764), UI selection reads like the city.
+        checkClientLua(id, L, kind!=2 && cl9ChoiceWindow());
         core->engine.ui.clientUiEnabled = true;
         ICvUnknown* object = NULL;
         if (kind == 0) {
             ICvUnit1* unit = core->engine.ui.GetHeadSelectedUnit();
+            if (unit && unit->IsDelayedDeathExported()) { unit->Destroy(); unit = NULL; }
+            object = unit;
+        } else if (kind == 3) {
+            ICvUnit1* unit = core->engine.ui.getLastSelectedUnit();
             if (unit && unit->IsDelayedDeathExported()) { unit->Destroy(); unit = NULL; }
             object = unit;
         } else if (kind == 1) object = core->engine.ui.getHeadSelectedCity();
@@ -42,6 +47,10 @@ void checkPlayer(int player) {
 }
 int uiHeadUnit(lua_State* L) {
     if (!civ5core_lua_push_head_unit(bridgeHandle(L), L)) return luaL_error(L, "%s", civ5core_last_error());
+    return 1;
+}
+int uiLastUnit(lua_State* L) {
+    if (!pushSelected(bridgeHandle(L), L, 3)) return luaL_error(L, "%s", civ5core_last_error());
     return 1;
 }
 int uiHeadCity(lua_State* L) {
@@ -101,12 +110,34 @@ int uiSetMode(lua_State* L) {
     if (failed) return luaL_error(L, "%s", coreError.c_str());
     return 0;
 }
+// CL17: EUI CityView's exit listener (CityView.lua:2757, after the selection list's auto-close) clears the
+// engine's selected city. Inside a returned mandatory-choice response it is staged and applied only when
+// the staged answer is accepted; at the returned boundary it applies directly; other busy states refuse.
+int uiClearSelectedCities(lua_State* L) {
+    bool failed = false;
+    try {
+        checkClientLua(bridgeHandle(L), L, true);
+        requireCore(lua_gettop(L) == 0, "ClearSelectedCities takes no arguments");
+        if (core->engine.choiceResponseActive) core->engine.choiceClearCities = true;
+        else {
+            requireCore(!core->busy || cl15ChoiceIdle(), "CL17 ClearSelectedCities refused during native execution");
+            core->engine.ui.clearSelectedCities();
+        }
+    } catch (const std::exception& error) {
+        if (core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid = true;
+        coreError = error.what(); failed = true;
+    }
+    if (failed) return luaL_error(L, "%s", coreError.c_str());
+    return 0;
+}
 void installUiState(lua_State* L) {
     uiMethod(L, "GetHeadSelectedUnit", uiHeadUnit);
     uiMethod(L, "GetHeadSelectedCity", uiHeadCity);
     uiMethod(L, "GetSelectionPlot", uiSelectionPlot);
     uiMethod(L, "SelectUnit", uiSelectUnit);
     uiMethod(L, "SetInterfaceMode", uiSetMode);
+    uiMethod(L, "ClearSelectedCities", uiClearSelectedCities);
+    uiMethod(L, "GetLastSelectedUnit", uiLastUnit);
     const char* names[] = {"GetSelectedUnitID", "GetInterfaceMode", "IsCityScreenUp", "GetInterfaceModeValue"};
     for (int i = 0; i < 4; ++i) {
         civ5core_handle* id = (civ5core_handle*)lua_newuserdata(L, sizeof(civ5core_handle)); *id = core->id;

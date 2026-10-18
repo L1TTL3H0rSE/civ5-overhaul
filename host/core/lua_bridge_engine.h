@@ -44,12 +44,12 @@ struct Cl4Engine : Engine {
     unsigned autosaveSequence;
     std::deque<Cl9AutoSaveRequest> autosaveRequests;
     bool pendingLuaEnabled, leaderRootUp;
-    bool choiceLuaEnabled, choiceResponseActive, choiceResponseInvalid;
+    bool choiceLuaEnabled, choiceResponseActive, choiceResponseInvalid, choiceClearCities;
     std::vector<std::string> choiceRequests;
     bool progressExecuting, opinionRead;
     int progressRef;
     std::deque<Cl8LeaderMessage> leaderMessages;
-    Cl4Engine() : frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), progressExecuting(false), opinionRead(false), progressRef(LUA_NOREF) {}
+    Cl4Engine() : frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), choiceClearCities(false), progressExecuting(false), opinionRead(false), progressRef(LUA_NOREF) {}
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message,
                                          LeaderheadAnimationTypes animation, int data) override {
         Engine::GameplayDiplomacyAILeaderMessage(player, state, message, animation, data);

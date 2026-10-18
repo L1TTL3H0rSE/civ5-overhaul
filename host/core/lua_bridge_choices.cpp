@@ -68,7 +68,7 @@ const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeology
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
 // CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
 // the refresh's unit portrait / head-unit reads (presentation; no game state).
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ";
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit ";
 int cl9UiCall(lua_State* L) {
     bool failed=false;
     try {
@@ -214,7 +214,7 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         requireCore(!core->engine.choiceResponseActive && !core->engine.response.active,"nested choice response refused");
         requireCore(lua_isfunction(L,callback)!=0,"choice callback must be a function");
-        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceRequests.clear();entered=true;
+        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceRequests.clear();entered=true;
         lua_pushvalue(L,callback);
         if(lua_pcall(L,0,0,0)) {std::string error=lua_tostring(L,-1)?lua_tostring(L,-1):"choice handler failed";lua_pop(L,1);throw std::runtime_error(error);}
         requireCore(!core->engine.choiceResponseInvalid && !core->engine.choiceRequests.empty(),"choice response was refused or did not select an answer");
@@ -230,10 +230,14 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
             if(submitted++) replies+=',';replies+="{\"request\":"+jstr(requests[i])+",\"reply\":"+last+"}";
             if(last.find("\"status\":\"ok\"")==std::string::npos) break;
         }
+        // CL17: the staged ClearSelectedCities follows an accepted answer only.
+        bool clear=core->engine.choiceClearCities;core->engine.choiceClearCities=false;
+        if(clear && last.find("\"status\":\"ok\"")!=std::string::npos) core->engine.ui.clearSelectedCities();
         replies+=']';requireCore(!last.empty() && last[last.size()-1]=='}',"invalid choice command response");
         coreJson=last.substr(0,last.size()-1)+",\"choice_commands\":"+replies+",\"unsubmitted\":"+num((int)(requests.size()-submitted))+"}";return coreJson.c_str();
     } catch(const std::exception& error) {
         if(entered) {core->engine.choiceResponseActive=false;core->engine.choiceRequests.clear();}
+        if(core) core->engine.choiceClearCities=false;
         coreError=error.what();return NULL;
     }
 }

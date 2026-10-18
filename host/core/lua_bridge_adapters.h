@@ -11,10 +11,11 @@ struct Cl4UserInterface : UserInterface {
     unsigned notificationUpdates;
     bool hudUiEnabled;
     int popupSemaphore;
+    int lastSelectedPlayer, lastSelectedUnit;  // CL17: UI.GetLastSelectedUnit
     Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
         popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
         selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0),
-        hudUiEnabled(false), popupSemaphore(0) {}
+        hudUiEnabled(false), popupSemaphore(0), lastSelectedPlayer(-1), lastSelectedUnit(-1) {}
     ~Cl4UserInterface() { delete callbacks; }
 
     void enableCallbacks() {
@@ -56,7 +57,18 @@ struct Cl4UserInterface : UserInterface {
     }
     void selectUnit(ICvUnit1* unit, bool clear, bool toggle, bool sound) override {
         UserInterface::selectUnit(unit, clear, toggle, sound);
-        if (g.status != "fail") { selectedCityPlayer = selectedCity = -1; explicitPlot = false; }
+        if (g.status != "fail") {
+            selectedCityPlayer = selectedCity = -1; explicitPlot = false;
+            if (unit) { lastSelectedPlayer = unit->GetOwner(); lastSelectedUnit = unit->GetID(); }
+        }
+    }
+    // CL17: the last unit selected through this adapter in the session (none before the first selection).
+    ICvUnit1* getLastSelectedUnit() override {
+        if (!clientUiEnabled) return UserInterface::getLastSelectedUnit();
+        if (lastSelectedUnit < 0) return NULL;
+        CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)lastSelectedPlayer));
+        return player->GetUnit(lastSelectedUnit);
     }
     ICvCity1* getHeadSelectedCity() override {
         if (!clientUiEnabled) return UserInterface::getHeadSelectedCity();
