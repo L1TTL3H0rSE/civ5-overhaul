@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "task": "C6o",
+  "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+  "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+  "aliases": {
+    "EXE-C6O-SELECTION": "Lua registration and Work/Found bridges, selection-list scans, ID resolution, public ICvUnit1 CanWork/CanFound slots. Static original executable; selected function bytes matched the prepared executable.",
+    "PUBLIC-C6O-UNIT": "vp-src CvDllInterfaces.h ICvUnit1; CvDllUnit.cpp CanWork/CanFound; CvUnit.cpp IsWork/isFound. Public source checked read-only; VP-specific leaf rules are distinguished from exe rules.",
+    "EXE-C6O-BUSY": "Lua no-argument/thread/provider bridge; actual provider vtable identified in both existing idle dumps; native predicate and the two scheduler/worker counter paths read statically.",
+    "EXE-C6O-MERGE": "Pending/live dirty-bit sets, merge helper, core-update scheduling calls, and the ordinary setDirty ScoreDirty side effect.",
+    "EXE-C6O-QUEUE": "Normal gameplay-queue consumer, pending-to-delivery transfer, per-type dispatcher, all-queue pump, and queue selector for InterfaceModeChanged/LoadScreenClose.",
+    "DUMP-C6O-IDLE": "Two existing r5c-T128-idle snapshots from one load. Provider flags and counters read in this task; source SHA256 identities reused from C6l dump-verification manifest and file lengths rechecked. Not an AI phase capture."
+  },
+  "rules": [
+    {
+      "id": "C6O-SELECT-01",
+      "status": "BINARY",
+      "statement": "UI.CanSelectionListWork returns one Lua boolean: true iff at least one resolvable entry in the entire current unit selection list answers ICvUnit1::CanWork true. The scan follows list order, stops at the first true, skips unresolved entries, and returns false for an empty or entirely unresolved list. It is not restricted to the head unit.",
+      "evidence": [
+        "EXE-C6O-SELECTION"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "C6O-SELECT-02",
+      "status": "BINARY",
+      "statement": "UI.CanSelectionListFound follows the same any-entry rule using ICvUnit1::CanFound. Resolve each stored owner/unit-id pair; owners outside 0..63 resolve to no unit. A valid owner uses that player GetUnitByID. There is no extra active-owner, movement, busy, current-plot, or founding-legality check in either selection predicate.",
+      "evidence": [
+        "EXE-C6O-SELECTION"
+      ],
+      "limits": "A false capability remains false regardless of plot legality; engine caller admission and pointer lifetime still follow engine contracts."
+    },
+    {
+      "id": "C6O-SELECT-03",
+      "status": "BINARY",
+      "statement": "Both selection bridges ignore supplied Lua arguments and return exactly one boolean; they do not perform an arity check. The normal public call has zero arguments. Temporary resolved unit interfaces are released before continuing/returning.",
+      "evidence": [
+        "EXE-C6O-SELECTION"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "C6O-SELECT-04",
+      "status": "CORPUS-public",
+      "statement": "In the checked VP source, CanWork forwards IsWork, which tests unit-info WorkRate > 0; CanFound forwards isFound, which reads unit-info IsFound. Thus these are unit capabilities, not canBuild/canFoundCity on the current plot. Keep the engine interface as the authority for its selected VP version.",
+      "evidence": [
+        "PUBLIC-C6O-UNIT"
+      ],
+      "limits": "Source-level interpretation for this VP tree, not a measurement of every loaded DLL build."
+    },
+    {
+      "id": "C6O-BUSY-01",
+      "status": "BINARY",
+      "statement": "IsGameCoreBusy with nonzero Lua arity diagnoses and returns zero Lua results. With zero arity it returns one boolean. On a thread other than the designated UI thread, or with no provider, it returns false without calling the native predicate. Otherwise it forwards that predicate.",
+      "evidence": [
+        "EXE-C6O-BUSY"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "C6O-BUSY-02",
+      "status": "BINARY",
+      "statement": "The native predicate is false when asynchronous core execution is disabled. When enabled, one backend-mode flag selects either a shared signed outstanding-job counter or a worker-object signed counter. Shared mode returns counter > 0. Worker mode returns worker-present AND worker-counter > 0. Zero and negative counts are false. The other backend counter is irrelevant.",
+      "evidence": [
+        "EXE-C6O-BUSY"
+      ],
+      "limits": "Abstract field names describe this predicate, not new public API names. A phase label alone does not supply these inputs."
+    },
+    {
+      "id": "C6O-BUSY-03",
+      "status": "BINARY",
+      "statement": "The asynchronous scheduler refuses a second update while the selected counter is positive. On admission it marks the selected counter 1 before dispatching/waking the worker. Both worker paths execute ICvGame1::Update unless a separate skip guard is active, then decrement their counter. Busy therefore covers queued/running native update work, including the interval before Update begins; it is not defined as an AI-round flag. The synchronous branch executes Update without this asynchronous busy counter.",
+      "evidence": [
+        "EXE-C6O-BUSY"
+      ],
+      "limits": "No claim that every ai_progress callback in the replacement engine has the same native thread/window."
+    },
+    {
+      "id": "C6O-BUSY-04",
+      "status": "MEASURED",
+      "statement": "Both existing idle snapshots select asynchronous worker mode, have a present worker and worker counter 0, and evaluate the native predicate to false. Both resolve the same provider implementation.",
+      "evidence": [
+        "DUMP-C6O-IDLE"
+      ],
+      "limits": "Two snapshots from one load; no AI callback, returned choice, diplomacy wait, reentry or thread transition was measured."
+    },
+    {
+      "id": "C6O-DIRTY-01",
+      "status": "BINARY",
+      "statement": "The pending merge does nothing while its suppression argument is true. Otherwise it scans all allocated dirty-bit indices in increasing order. For each pending true bit it invokes ordinary setDirty(bit,true); it clears each pending bit after visiting it. Pending false never clears a live bit. Pending updates therefore coalesce before the merge, and a pending true followed by false produces no merge call.",
+      "evidence": [
+        "EXE-C6O-MERGE"
+      ],
+      "limits": "The boolean guard is exposed here as supplied input; its full gameplay meaning is not established."
+    },
+    {
+      "id": "C6O-DIRTY-02",
+      "status": "BINARY",
+      "statement": "When the merge runs on the designated UI thread, its setDirty calls take the live path. A pending Score bit then posts exactly one SerialEventScoreDirty during the merge. A pending Score bit canceled before merge posts none. Other pending bits merely become live until the established C5p flush. An existing live Score bit does not suppress the new ScoreDirty post.",
+      "evidence": [
+        "EXE-C6O-MERGE"
+      ],
+      "limits": "Preserves C5P-DIRTY-02: UI-thread direct setDirty(Score, true OR false) posts each time; this rule concerns merge-generated true calls only."
+    },
+    {
+      "id": "C6O-DIRTY-03",
+      "status": "BINARY",
+      "statement": "In either asynchronous scheduling branch, the positive-counter refusal occurs before pending merge; an admitted update calls merge before marking/dispatching that next update. The synchronous branch calls merge after its Update call; when the separate skip guard bypasses Update it also bypasses merge. The merge suppression argument is forwarded by the scheduling caller.",
+      "evidence": [
+        "EXE-C6O-MERGE",
+        "EXE-C6O-BUSY"
+      ],
+      "limits": "Does not establish when the replacement engine should end a mandatory choice or allow reentry."
+    },
+    {
+      "id": "C6O-QUEUE-01",
+      "status": "BINARY",
+      "statement": "The identified all-queue pump invokes the gameplay queue first, an intermediate queue second, then the queue used by InterfaceModeChanged and LoadScreenClose third. There is no global timestamp merge in that pump. This establishes a local queue-priority order at that entry point even when serial-queue posts happened earlier.",
+      "evidence": [
+        "EXE-C6O-QUEUE"
+      ],
+      "limits": "Not proof that this is the only drain entry or that one replacement-engine pump equals one original UI frame. Other direct gameplay drains exist."
+    },
+    {
+      "id": "C6O-QUEUE-02",
+      "status": "BINARY",
+      "statement": "The normal gameplay consumer has a reentry lock: an already-held lock skips that invocation. It first removes retained records according to their record state and transfers eligible pending messages into the delivery batch, then dispatches only the newly appended delivery suffix in record order through the type handler. A callback posting another gameplay event appends it to pending; that post is not part of this invocation suffix and needs a later drain invocation. The consumer performs one preparation/dispatch pass, not a loop until every queue becomes empty.",
+      "evidence": [
+        "EXE-C6O-QUEUE"
+      ],
+      "limits": "Message eligibility has additional barriers/flags; this row does not declare all pending messages eligible, or fully specify retention/cancellation. Multiple drain invocations can occur within a larger operation."
+    },
+    {
+      "id": "C6O-UNKNOWN-01",
+      "status": "UNKNOWN",
+      "statement": "The exact busy value in each replacement-engine AI callback/returned-choice window is unmeasured. C5o Q4 assertion that the original makes no reads in all AI frames is not established by its Lua busy check alone.",
+      "evidence": [
+        "EXE-C6O-BUSY",
+        "DUMP-C6O-IDLE"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "C6O-UNKNOWN-02",
+      "status": "UNKNOWN",
+      "statement": "The exact gameplay-drain frame position relative to every UI context tick, interface dirty flush, and core update remains open. The native local pump priority and consumer have been found, narrowing C5P-QUEUE-02, but do not fully close it.",
+      "evidence": [
+        "EXE-C6O-QUEUE"
+      ],
+      "limits": ""
+    },
+    {
+      "id": "C6O-UNKNOWN-03",
+      "status": "UNKNOWN",
+      "statement": "The full meaning and producer coverage of queue eligibility/barrier flags, their relation to the sixth auto-cycle gate, and exceptional cross-queue drain paths remain open. Do not replace the existing stream/CL policy wholesale based only on the local pump rule.",
+      "evidence": [
+        "EXE-C6O-QUEUE"
+      ],
+      "limits": ""
+    }
+  ]
+}
