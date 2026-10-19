@@ -1,0 +1,267 @@
+{
+  "schema": "c6u-coast-topology-contract-v1",
+  "status": "PARTIAL",
+  "role": "ANALYST 14a",
+  "scope": "Five supplied-input primitives; scan admits closed reciprocal cycles and isolated nodes only.",
+  "rules": [
+    {
+      "id": "C6U-COAST-01",
+      "classification": "BINARY",
+      "summary": "Priority classification and four directed transitions on supplied masks/types."
+    },
+    {
+      "id": "C6U-COAST-02",
+      "classification": "BINARY",
+      "summary": "Adjacent primary-slot selection with supplied local direction records."
+    },
+    {
+      "id": "C6U-COAST-03",
+      "classification": "BINARY+BOUNDED_DOMAIN",
+      "summary": "Caller ordinal scan and visited termination on supplied closed reciprocal cycles; open terminals excluded."
+    },
+    {
+      "id": "C6U-COAST-04",
+      "classification": "BINARY+DERIVED",
+      "summary": "Explicit jitter-site count for supplied point count and normal temporary count transitions."
+    }
+  ],
+  "sources": {
+    "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+    "complete_bodies": 11,
+    "disjoint_body_bytes": 11796,
+    "body_sha256": {
+      "builder": "f0e8ff2d16348bd60e64b7a91d5ad00989774b52de5e6ae5ac76d5ed0240bc20",
+      "row1": "b763c7a86397f5fbf8a57fb41aec9bd5e2ad6ac17f697a433b2ef0937365f8c3",
+      "row2": "fa8d4ab87da7f2e3076db80c5a0ff89737e074271c3f969f6f78edd6c8fd54f8",
+      "row3": "ff498d9d41f49898df5997562b6164c2d4a2713596a7001d849fb1fe335929ed",
+      "row4": "9843acd76b3d65dbe9a3700f56025b0249a39aba87476c2a98ce70aa6adb3aa8",
+      "generate": "212cb2c44b48e463c1ec031a8783deae41d2ad9eade29141991a2ee98d496699",
+      "join": "211288156aef97a0a461fc95f1bd00cd991882d4e6d5017d43504c1acf569cef",
+      "reset_visited": "d6532b2d096c3378d7e20d91cc7242ef94c37db77ec733c5fb9bb63ca09a58c8",
+      "jitter": "acf67c1485a1d08e8302a1c74f00fd167f1c8382f030941408af7917c057c06e",
+      "downsample": "139f94ce7bc911ad3e72e0433fe149d8db1c7e6ccc53d60e14c107cdf5a8c6db",
+      "upsample": "caf19f0ce1ef720a11cccf3b01d73cd634639da5b0033c0dc5e8e248b22a0483"
+    },
+    "source_manifest_sha256": "acc286fd7f9d2648e7f6889ca9cdb15e31b0a7b84eab2f5cf96bf659913ed3f5",
+    "local_helper_manifest_sha256": "5a167fbed7959668c6ebc8cbbb931b4b495e9dec699e29bb1d297dba369e6521",
+    "constructor_scheduler_review_sha256": "5564a31ddd66c1abaef7821d01856d6c39c5539e3c62c6e197fb405c082765ad",
+    "adjacent_table_sha256": "f69d37f9ba002f3ed19db83d1b18ab85723161a0c06dde4e0ed4bf0c81aec4fd",
+    "import_identity": "MSVCR90.dll!rand",
+    "public_source_bytes": false
+  },
+  "input_domain": {
+    "envelope": {
+      "scope": "SUPPLIED_COAST_PRIMITIVES",
+      "arguments": "Exactly the operation-specific keys; no implicit runtime/capture qualification."
+    },
+    "integer_policy": "JSON integers only; booleans and floats rejected.",
+    "classify": {
+      "mask": [
+        0,
+        4294967295
+      ]
+    },
+    "directed_edge": {
+      "source": [
+        0,
+        2
+      ],
+      "target": [
+        0,
+        2
+      ],
+      "direction": [
+        0,
+        5
+      ]
+    },
+    "select_adjacent": {
+      "direction": "One primary code. side0 or1. secondary and a/b/ab are lists of at most3 valid codes, in strictly ascending base-direction order.",
+      "primary_codes": [
+        0,
+        1,
+        2,
+        6,
+        7,
+        8,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20
+      ],
+      "secondary_codes": [
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        15,
+        16,
+        17,
+        21,
+        22,
+        23
+      ]
+    },
+    "scan": {
+      "nodes_max": 195075,
+      "coordinate_each": [
+        0,
+        254
+      ],
+      "slot": [
+        0,
+        2
+      ],
+      "identity": "Unique [x,y,slot]; list position is the supplied ordinal used by next/previous.",
+      "links": "null or an existing node ordinal; both directions must be reciprocal. A node has either two valid links or two nulls.",
+      "initial_visited": false,
+      "open_terminal_input": "REJECTED_SCOPE",
+      "realizability": "This graph contract does not establish that a supplied graph can be produced by a hex-grid builder."
+    },
+    "jitter": {
+      "points": [
+        4,
+        390152
+      ],
+      "odd_points": "Admitted to test the local integer recurrence; not asserted to arise from the two-point topology appends."
+    }
+  },
+  "classification": {
+    "land_mask": 4092567551,
+    "coast_mask": 202383360,
+    "priority": "First nonzero mask&land_mask gives0; else nonzero mask&coast_mask gives1; else2."
+  },
+  "directed_edge": {
+    "offsets": [
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        6
+      ],
+      [
+        1,
+        2,
+        12
+      ],
+      [
+        2,
+        1,
+        18
+      ]
+    ],
+    "otherwise": null,
+    "ownership": "Base directions0..2 append primary slots;3..5 append secondary slots, each in base order."
+  },
+  "selection": {
+    "adjacent_pairs": [
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "pair_index": "selected primary direction modulo3; add12 to both pair members if selected direction>=12.",
+    "class_match": "Both codes are below12 or both are at least12; base comparison is modulo6.",
+    "opposite_base": "(base+3) modulo6.",
+    "side0": "If secondary contains A, search A-neighbor primary for opposite A; otherwise or if absent, search diagonal primary for opposite B.",
+    "side1": "If secondary contains B, search B-neighbor primary for opposite B; otherwise or if absent, search diagonal primary for opposite A.",
+    "result": "First matching list ordinal and target label a/b/ab, or null. Labels are supplied local records, not runtime addresses.",
+    "caller_sides": "For selected direction modulo12>=6, forward uses side0 and reverse side1; otherwise forward side1 and reverse side0."
+  },
+  "scan": {
+    "caller_order": [
+      "open-start predicate scan y/x/slot",
+      "remaining unvisited outgoing scan y/x/slot"
+    ],
+    "open_start_predicate": "Outgoing target valid, previous target invalid, outgoing source unvisited. This is a caller fact, not accepted terminal-join semantics.",
+    "accepted_domain": "All allocated traversals are closed cycles and therefore occur in the remaining scan; isolated nodes allocate nothing.",
+    "append": "Append initial pair; append each next target pair before marking the source visited. Stop on a visited source.",
+    "cycle_points": "For L supplied cycle nodes, 2*(L+1); initial pair appears again at closure.",
+    "retention_guard": "Native caller discards joined lines shorter than4 points. In this closed domain L>=1 so every allocated result has at least4; no reachable short-line discard is invented.",
+    "terminal_boundary": "Native join zero-extends a target-slot byte before comparing it with signed -1. Invalid byte255 is not equal to that comparison value. A modeled terminal exit and open-chain point formula are not qualified.",
+    "reset": "After all line gathering, visited flags are reset; retained lines then reach jitter in insertion order."
+  },
+  "jitter": {
+    "depth_cap": 4,
+    "reduction": "While m>=6 and depth<4, m=ceil(m/2)+1.",
+    "padded": "After depth d, n_padded=2^d*(m-2)+2 (n unchanged when d=0).",
+    "restore": "Each of d rounds replaces count c by2*c-2.",
+    "explicit_sites_per_round": {
+      "leading": 1,
+      "interior": "restored_count-2",
+      "discarded_final": 1
+    },
+    "total_formula": "2*(2^d-1)*(m-2)+2*d; only the three explicit sites.",
+    "normal_count_condition": "Temporary buffer helpers return normally and do not change controlling count/loop metadata beyond the inspected down/up assignments."
+  },
+  "composition": {
+    "stage_order": [
+      "synchronous classification rows",
+      "submitted direction/count rows then wait call",
+      "submitted link rows then wait call",
+      "ten submitted geometry passes, each followed by wait call",
+      "retained closed-cycle scan",
+      "visited reset",
+      "jitter in retained insertion order"
+    ],
+    "geometry_modes": [
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2
+    ],
+    "scheduled_completion": "UNKNOWN; exactly-once correct-row execution and completion/visibility before dependent stages are supplied preconditions.",
+    "stable_aliases": "Input/coast objects and phase globals are stable; no concurrent or reentrant replacement; valid job/scratch lifetimes and normal allocator/helper returns.",
+    "fixed_orientation_integration": "Any fixed-orientation integration separately supplies orientation0, mirror0 and coast-wrap0. Captured map fields and later idle zeros do not prove construction-time values.",
+    "sentinel": "PARTLY_INITIALIZED; no general off-map record is supplied by this contract. Any grid integration must qualify accessed fields or reject OOB.",
+    "finite_field_effects": [
+      "Classification reads scalar masks and writes distinct coast type/material fields plus zero primary/secondary counts; other record bytes are not blanket-zero.",
+      "Direction phase reads classification and writes bounded active direction slots/counts, material and float positions.",
+      "Link phase reads established direction records and writes the forward/reverse links and visited flags for its row.",
+      "Geometry phase and inspected local helpers use row scratch/local outputs and coast positions; inspected stores do not reach topology counts/direction/link fields. Normal helper/import return and qualified output aliases are required.",
+      "Join changes visited sources and line buffers; float positions/material calculations do not select the accepted cycle control path."
+    ]
+  },
+  "validation": {
+    "vectors": 79,
+    "valid_literals": 47,
+    "rejected_inputs": 32,
+    "vector_sha256": "a657a2068fee7917bdf5bb8789a787d453944d4801543fa6a83db679c666cebd",
+    "native_replay": false,
+    "owner_entry_grid": false,
+    "full_rng_accounting": false,
+    "generated_named_heights_passed": 0,
+    "generated_named_heights_total": 7
+  },
+  "limits": [
+    "No general or public full-grid evaluator, geometry coordinates or native record image.",
+    "Open/terminal link traversal, scheduler virtual completion and complete alias closure remain UNKNOWN.",
+    "No observed coast/H6-entry grid, descriptor/wrap lifetime proof or native output replay.",
+    "Explicit jitter sites exclude helpers, allocator/import effects, scheduler, post-coast selection and all other RNG consumers.",
+    "No whole-coast/pre-H6 stream offset or seed state; generated raw16 remains0/7.",
+    "Private owner-sized aggregate remains conditional research and is not a public acceptance oracle."
+  ]
+}
