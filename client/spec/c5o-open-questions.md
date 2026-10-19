@@ -111,3 +111,46 @@ cl18: 1022 listener refusals in one R129 frame (not counted by the C5b audit, wh
 dev00 (cl18) stopped at the T128 continuation with "turn deadline exceeded" (`end_turn_interactive`
 90000 ms): each AI progress frame took ~1.5 s while the concurrent RenderDoc game and CL19 loaded the CPU
 (load 54 %). dev01 with the same inputs passed. Not changed.
+
+## Q8. H08 by the C4v contract (scale-1 FHD, rule checks)
+
+Run `h08s1-01` (exe 01f48325, cl18): private profile `m2-profile-scale1.json` (`c5o_scale1.py`: launcher scale
+'1', the 60 UI_4K/x2 page entries dropped so the 1x `UITextures.fpk` pages load — `m2-assets.json` lists
+`UITextures.fpk::twcenmt16{base,shadow,soft,stroke}.dds`; C4-TEXT-07), M2 HUD only, `--physical 1914x1051`,
+UI scale 1. Frame m2-frame-3 `cf2581e0…`. `c5o_h08.py` against `c4v-text.json`:
+
+- C4-TEXT-08 `c4v.label.date`: CurrentDate "800 BC" control 48×12 — PASS.
+- C4-TEXT-10/11 `c4v.top.info` (InfoStack, 13 named rects) and `c4v.top.diplo` (15 named rects): 28/28 PASS,
+  the right cluster at the C4-TEXT-12 shift for the frame's clock ("03:24", width 39: shift −1 for CurrentTime
+  and every child to its left; MenuButton/CivilopediaButton fixed).
+- C4-TEXT-11 ink (max(R,G,B) > 110): the five counters (Science/Culture/Faith/Happy/Gp turns) within ±2 x / ±1 y
+  of A5 in the same window — 5/5 PASS. CurrentTurn / CurrentDate ink differ from the vector by **1 px at one
+  edge** (Turn right edge 1720 vs 1721, Date left edge 1732 vs 1731, shift applied): FAIL. Cause measured: A5's
+  glyph stems are 2 px at 255 with zero neighbours, ours are a 1-px 255 peak with 64/16 neighbours — a layer
+  composition / sampling difference in the shared text draw (`ui.cpp` layer loop, `render.cpp` bilinear `Load`
+  shader), not metrics (every rect is exact). Not changed: the path is shared with the P2 menu (x2 pages) and
+  C4-TEXT-13 leaves GPU sampling unaccepted; a change needs its own measured P2 baseline decision.
+- Clock (C4-TEXT-17): frame UTC 1792369469.06 = 03:24 local (+03:00), A5 23:54 local; widths 39 vs 38 —
+  **NOT SYNCHRONIZED** by rule. Badge counts on the resource icons sit differently (C4-TEXT-13, UNKNOWN).
+- P2: the scale is read from the profile; P2 profiles keep scale '2'. Gate result in the status.
+
+## Q9. M4 preparation (from H130, cl18)
+
+Policy (no synthetic commands): per idle state the original End Turn button names the next mandatory item
+(ActionInfoPanel `OnEndTurnLeftClicked` 536–576: blocking UNITS/STACKED/NEEDS_ORDERS → select, PRODUCTION →
+`UI.ActivateNotification`, none → `Game.DoControl(CONTROL_ENDTURN)`); a ready head unit is fortified; a
+returned production choice is answered as Library at R129 (notification, then the **first** rendered, enabled
+CityView list item). Enabled by `CIV5_C5O_M4_TURNS` (gates run without it).
+
+dev03 (cl18):
+- T130 (returned mandatory choice): notification 326 → CityView for city 2655 (popup Type 16, Data1 2655,
+  Data2 1, Data3 134) — candidates 13 list items (units 81, 132, 164, 153, 141, 0, 90, 78, 2, 1; buildings
+  12, 37, 47) — first = `UNIT_ARCHER` (0, 81) → `production_push` ok → resume → T130 idle `NEXT TURN`
+  (blocking −1; head 1003 fortified, not ready) → End Turn → `end_turn` ok → **T131** (725 BC).
+- T131: End Turn → `end_turn` → AI turns → returned **diplomacy** from Venice (player 16, state 28: "Shall we
+  renew our Declaration of Friendship?"), offered `diplomacy_choice 16 1` and `16 2` (no Back).
+  **First unanswerable state.** The client's answer gate (C5d/C5e live refusals) needs, before the click, the
+  offered request the original control stages; DiscussionDialog's buttons for state 28 have no contract row
+  mapping them to responses 1/2 (the M3 answers were Back = 0 and TradeLogic Refuse). Request for an
+  analyst/CL row: state 28's buttons → `diplomacy_choice` y.
+- Turns completed 1/10 (T130→T131). Save/reload at the end: NOT RUN (ten turns not reached).

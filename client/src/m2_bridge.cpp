@@ -124,6 +124,8 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     // C5j: End Turn may return the next turn's mandatory choice (H130); that is the boundary, not a failure.
     if (type == "end_turn" && providerState["m3_pending"].boolean() && reply["decision_kind"].str() == "mandatory_choice" &&
         providerState["c5j_end_turn_boundary"].boolean()) return reply;
+    // C5o M4: any returned decision ends the click; the M4 loop names the state (answer or stop).
+    if (type == "end_turn" && providerState["m3_pending"].boolean() && providerState["c5o_m4"].boolean()) return reply;
     require(!providerState["m3_pending"].boolean(), "C5B-PENDING: native decision retained without an answer; original popup/read bridge required; ordinary Lua is idle-only on CL6");
     require(reply["status"].str() == "ok", "CL5 command refused: " + reply.dump());
     refreshCoreUI(); return reply;

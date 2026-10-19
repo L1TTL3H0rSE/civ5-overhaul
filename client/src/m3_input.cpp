@@ -68,7 +68,7 @@ void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context) {
 }
 class M3Input {
     UI &ui; LuaHost &lua; Renderer &renderer;
-    J report;
+    J report; std::vector<Node *> ordered;  // C5o: the last find()'s matches in draw order
     void save() { writeText("client/out/m3-ui-run.json", report.dump()+"\n"); }
     J checkpoint(const std::string &name) {
         J result = J::object();
@@ -122,7 +122,7 @@ class M3Input {
     }
     Node *find(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
         std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
-        std::set<Node *> matches; J rejected = J::array();
+        std::set<Node *> matches; J rejected = J::array(); ordered.clear();
         for (size_t i = 0; i < items.size(); ++i) {
             Node *n = items[i].node;
             if (!n->owner || basename(n->owner->source) != context || (!id.empty() && n->id != id)) continue;
@@ -139,7 +139,7 @@ class M3Input {
                 else if (!hit(n->rect, point, items[i].clip)) why = "center outside clip";
                 else {
                     Node *target = mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y), ui.screen);
-                    if (target == n) { matches.insert(n); continue; }
+                    if (target == n) { if (matches.insert(n).second) ordered.push_back(n); continue; }
                     why = "occluded by " + (target ? target->instance+"/"+target->id : std::string("nothing")) + " (receiver " + receiver->instance + ")";
                 }
             }
@@ -206,7 +206,8 @@ class M3Input {
             require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
             require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
             bool boundary = expected == "end_turn" && lua.providerState["c5j_end_turn_boundary"].boolean() &&
-                row["commands"][0]["outcome"].str() == "pending_decision" && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
+                row["commands"][0]["outcome"].str() == "pending_decision" && (lua.providerState["m3_decision_kind"].str() == "mandatory_choice" ||
+                lua.providerState["c5o_m4"].boolean());  // C5o M4: the next state names any returned decision
             require(row["commands"][0]["outcome"].str() == "ok" || boundary, "C5b command rejected, errored, or awaiting an unexpected mandatory choice");
             }
             row["camera_requests"] = lua.effects["c5n_camera_requests"];
@@ -303,6 +304,111 @@ class M3Input {
         dry["end_turn"] = query("actioninfopanel.xml","EndTurnButton",0,0,false,false);
         dry["resume_rows"] = lua.effects["c5n_resume_rows"];
         return dry;
+    }
+    // C5o M4: a returned T130+ production choice, answered as Library at R129: the original production
+    // notification opens CityView, then the first rendered, enabled original list item (train/construct) is clicked.
+    void answerProduction(const std::string &tag, J &steps) {
+        J state = readCore(lua, "civ5core_ui_state"), ids = svRoot(lua, "return {production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
+        int notification = -1;
+        for (size_t i = 0; i < state["native"]["notifications"].a.size(); ++i) {
+            const J &n = state["native"]["notifications"][i];
+            if (n["type"].dump() == ids["production_type"].dump() && n["dismissed"].num(-1) == 0 && notification == -1) notification = (int)n["id"].num(-1);
+        }
+        require(notification >= 0, "C5o M4 UNANSWERABLE: mandatory choice without a native production notification");
+        click(tag+"-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
+        chooseProduction(tag, steps, notification);
+    }
+    void chooseProduction(const std::string &tag, J &steps, int notification) {
+        try { find("cityview.xml", "Button", 0,0,false,false); } catch (const std::exception &) {}
+        J candidates = J::array(); Node *chosen = NULL;
+        for (size_t i = 0; i < ordered.size(); ++i) {
+            J c = J::object(); c["voids"] = numbers(ordered[i]->void1, ordered[i]->void2); c["rect"] = ordered[i]->rect.json(); candidates.add(c);
+            if (!chosen && (ordered[i]->void1 == 0 || ordered[i]->void1 == 1) && ordered[i]->void2 >= 0) chosen = ordered[i];
+        }
+        J row = J::object(); row["step"] = tag; row["kind"] = "production"; row["notification"] = notification; row["candidates"] = candidates;
+        steps.add(row); save();
+        require(chosen != NULL, "C5o M4 UNANSWERABLE: no rendered, enabled CityView production item");
+        steps.a.back()["chosen"] = numbers(chosen->void1, chosen->void2);
+        click(tag+"-production", chosen, "production_push", true);
+        if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
+    }
+    // C5o M4: turns after H130 through the original controls only. Per idle state the original End Turn button
+    // names the next mandatory item (ActionInfoPanel OnEndTurnLeftClicked); a presented unit is fortified.
+    void m4Turns(int limit, int fortify) {
+        report["m4"] = J::object(); J &m4 = report["m4"]; m4["limit"] = limit; m4["turns"] = J::array();
+        m4["policy"] = "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item";
+        lua.providerState["c5o_m4"] = true;
+        try {
+            for (int n = 0; n < limit; ++n) {
+                int start = (int)readCore(lua, "civ5core_legal_commands")["turn"].num();
+                J turn = J::object(); turn["turn"] = start; turn["steps"] = J::array(); m4["turns"].add(turn);
+                size_t calls = lua.calls.a.size();
+                for (int step = 0; ; ++step) {
+                    J &steps = m4["turns"].a.back()["steps"];
+                    require(step < 24, "C5o M4 step bound per turn");
+                    J legal = readCore(lua, "civ5core_legal_commands");
+                    if (legal["turn"].num() != start && !lua.providerState["m3_pending"].boolean()) break;
+                    std::string tag = "m4-T"+J((int)legal["turn"].num()).dump()+"-"+J(step).dump();
+                    if (lua.providerState["m3_pending"].boolean()) {
+                        if (lua.providerState["m3_decision_kind"].str() != "mandatory_choice") {
+                            // Dry run: the original leader message reaches its listeners (no command), candidates are named.
+                            J row = J::object(); row["step"] = tag; row["kind"] = lua.providerState["m3_decision_kind"]; row["diplomacy"] = legal["diplomacy"];
+                            row["offered"] = J::array();
+                            for (size_t i = 0; i < legal["commands"].a.size(); ++i) row["offered"].add(legal["commands"][i]["request"]);
+                            steps.add(row); checkpoint(tag+"-pending");
+                            try { m3DispatchPending(lua); steps.a.back()["dispatch"] = "PASS"; } catch (const std::exception &e) { steps.a.back()["dispatch"] = e.what(); }
+                            frame(tag+"-pending");
+                            const char *xmls[] = {"discussiondialog.xml", "leaderheadroot.xml", "diplotrade.xml"};
+                            J candidates = J::array();
+                            for (int x = 0; x < 3; ++x) {
+                                try { find(xmls[x], "", 0,0,false,false); } catch (const std::exception &) {}
+                                for (size_t i = 0; i < ordered.size(); ++i) {
+                                    J c = J::object(); c["context"] = xmls[x]; c["id"] = ordered[i]->id; c["text"] = ordered[i]->text; candidates.add(c);
+                                }
+                            }
+                            steps.a.back()["candidates"] = candidates; save();
+                            throw std::runtime_error("C5o M4 UNANSWERABLE: returned decision " + lua.providerState["m3_decision_kind"].dump() +
+                                " " + legal["diplomacy"].dump() + " offered " + steps.a.back()["offered"].dump() +
+                                "; the C5d answer gate needs the offered request each original control stages (no contract row maps them)");
+                        }
+                        answerProduction(tag, steps); continue;
+                    }
+                    lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+                    J state = svRoot(lua, "local p=Players[Game.GetActivePlayer()]; local u=UI.GetHeadSelectedUnit(); return {blocking=p:GetEndTurnBlockingType(),notification=p:GetEndTurnBlockingNotificationIndex(),head=u and u:GetID() or -1,head_type=u and GameInfo.Units[u:GetUnitType()].Type or false,head_ready=u and u:IsReadyToMove() or false}");
+                    state["end_turn_text"] = m3EndTurnText(lua); state["step"] = tag; steps.add(state); save();
+                    int blocking = (int)state["blocking"].num(), head = (int)state["head"].num();
+                    bool unitBlocking = blocking == 3 || blocking == 7 || blocking == 8;  // CvEnums: UNITS / STACKED_UNITS / UNIT_NEEDS_ORDERS
+                    if (unitBlocking && head != -1 && state["head_ready"].boolean()) {
+                        J f = query("unitpanel.xml","UnitActionButton",fortify,0,true,false);
+                        require(f["rendered_enabled_unoccluded_matches"].num() == 1, "C5o M4 UNANSWERABLE: head unit " + state["head_type"].dump() + " without an enabled Fortify: " + f.dump());
+                        click(tag+"-fortify-"+J(head).dump(), find("unitpanel.xml","UnitActionButton",fortify,0,true,false), "fortify", true);
+                    } else if (blocking == -1) {
+                        click(tag+"-end-turn", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "end_turn", true);
+                    } else if (unitBlocking) {
+                        click(tag+"-select", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "", false);
+                        require(readCore(lua,"civ5core_ui_state")["selection"]["unit"].num(-1) != -1, "C5o M4 UNANSWERABLE: End Turn selected no unit (blocking "+state["blocking"].dump()+")");
+                    } else if (blocking == 2) {  // PRODUCTION: End Turn activates the blocking notification (UI.ActivateNotification)
+                        click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
+                        chooseProduction(tag, steps, (int)state["notification"].num());
+                    } else if (state["notification"].num(-1) >= 0) {  // other notification-activated blocking: record what opens, then stop
+                        click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
+                        J opened = J::array(); for (size_t i = 0; i < ui.popups.size(); ++i) opened.add(ui.popups[i].first->instance);
+                        throw std::runtime_error("C5o M4 UNANSWERABLE: End Turn blocking " + state["blocking"].dump() + " (" + state["end_turn_text"].str() +
+                            ") opened " + opened.dump() + "; no qualified answer path for this chooser");
+                    } else throw std::runtime_error("C5o M4 UNANSWERABLE: End Turn blocking " + state["blocking"].dump() + " (" + state["end_turn_text"].str() + ")");
+                }
+                J &done = m4["turns"].a.back(); done["failed_callbacks"] = J::array();
+                for (size_t i = calls; i < lua.calls.a.size(); ++i)
+                    if (lua.calls[i]["api"].str() == "Lua.callback" && !lua.calls[i]["completed"].boolean() && done["failed_callbacks"].a.size() < 24) {
+                        J f = J::object(); f["context"] = lua.calls[i]["context"]; f["line"] = lua.calls[i]["handler_line"]; f["diagnostic"] = lua.calls[i]["diagnostic"];
+                        done["failed_callbacks"].add(f);
+                    }
+                done["end_turn"] = readCore(lua, "civ5core_legal_commands")["turn"]; save();
+            }
+            m4["status"] = "PASS";
+        } catch (const std::exception &e) { m4["status"] = "STOPPED"; m4["stop"] = e.what(); }
+        m4["turns_completed"] = (int)m4["turns"].a.size() - (m4["status"].str() == "PASS" ? 0 : 1);
+        lua.providerState["c5o_m4"] = false; save();
     }
   public:
     M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
@@ -480,6 +586,8 @@ class M3Input {
                     if (lua.calls[i]["api"].str() == "Lua.callback" && lua.calls[i]["context"].str() == n->instance &&
                         !lua.calls[i]["completed"].boolean()) report["path_failures"].add(lua.calls[i]);
             }
+            const char *m4 = getenv("CIV5_C5O_M4_TURNS");
+            if (m4 && atoi(m4) > 0) m4Turns(atoi(m4), (int)census["fortify"].num());
             require(report["path_failures"].a.empty(), "C5b M3-path original HUD context/callback failures remain");
             report["status"] = "PASS";
         } catch (const std::exception &e) { report["status"] = "BLOCKED"; report["reason"] = e.what(); }
