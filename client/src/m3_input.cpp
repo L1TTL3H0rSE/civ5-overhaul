@@ -355,6 +355,28 @@ class M3Input {
         J close = query("techtree.xml", "CloseButton", 0,0,false,false);
         if (close["rendered_enabled_unoccluded_matches"].num() == 1) click(tag+"-techtree-close", find("techtree.xml","CloseButton",0,0,false,false), "", false);
     }
+    // C5r M4: CP EventChoicePopupCity (BUTTONPOPUP_MODDER_8): the first rendered, enabled choice Button selects (no command),
+    // then the original ConfirmButton commits it (CommitItems -> City.DoCityEventChoice -> city_event_choice).
+    void chooseCityEvent(const std::string &tag, J &steps, int notification) {
+        try { find("eventchoicepopupcity.xml", "Button", 0,0,false,false); } catch (const std::exception &) {}
+        std::vector<Node *> found = ordered; J candidates = J::array();
+        for (size_t i = 0; i < found.size(); ++i) { J c = J::object(); c["rect"] = found[i]->rect.json(); c["instance"] = found[i]->instance; candidates.add(c); }
+        J opened = J::array(); for (size_t i = 0; i < ui.popups.size(); ++i) opened.add(ui.popups[i].first->instance);
+        J row = J::object(); row["step"] = tag; row["kind"] = "city_event"; row["notification"] = notification; row["candidates"] = candidates; row["popups"] = opened;
+        steps.add(row); save();
+        require(!found.empty(), "C5r M4 UNANSWERABLE: no rendered, enabled EventChoicePopupCity choice Button (popups " + opened.dump() + ")");
+        click(tag+"-event-select", found[0], "", false);
+        click(tag+"-event-confirm", find("eventchoicepopupcity.xml","ConfirmButton",0,0,false,false), "city_event_choice", true);
+        if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
+    }
+    // C5r M4: a returned research/city-event choice: the blocking notification (the player's own index) is activated in the
+    // original NotificationPanel, then the chooser it opens answers.
+    void answerNotification(const std::string &tag, J &steps, int blocking) {
+        int notification = (int)svRoot(lua, "return Players[Game.GetActivePlayer()]:GetEndTurnBlockingNotificationIndex()").num(-1);
+        require(notification >= 0, "C5r M4 UNANSWERABLE: returned blocking " + J(blocking).dump() + " without a notification index");
+        click(tag+"-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
+        if (blocking == 1) chooseResearch(tag, steps, notification); else chooseCityEvent(tag, steps, notification);
+    }
     // C5o M4: turns after H130 through the original controls only. Per idle state the original End Turn button
     // names the next mandatory item (ActionInfoPanel OnEndTurnLeftClicked); a presented unit is fortified.
     void m4Turns(int limit, int fortify) {
@@ -418,6 +440,9 @@ class M3Input {
                                 " " + legal["diplomacy"].dump() + " offered " + steps.a.back()["offered"].dump() +
                                 "; the C5d answer gate needs the offered request each original control stages (no contract row maps them)");
                         }
+                        // C5r: a returned research (1) or city-event (26) choice opens through its blocking notification.
+                        int returned = (int)lua.providerState["m3_blocking_type"].num(2);
+                        if (returned == 1 || returned == 26) { answerNotification(tag, steps, returned); continue; }
                         answerProduction(tag, steps); continue;
                     }
                     lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
@@ -447,6 +472,9 @@ class M3Input {
                     } else if (blocking == 1) {  // C5q RESEARCH: End Turn activates the notification; EUI TechTree answers CHOOSETECH
                         click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
                         chooseResearch(tag, steps, (int)state["notification"].num());
+                    } else if (blocking == 26) {  // C5r EVENT_CHOICE: End Turn activates the notification; CP EventChoicePopupCity answers it
+                        click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
+                        chooseCityEvent(tag, steps, (int)state["notification"].num());
                     } else if (state["notification"].num(-1) >= 0) {  // other notification-activated blocking: record what opens, then stop
                         click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
                         J opened = J::array(); for (size_t i = 0; i < ui.popups.size(); ++i) opened.add(ui.popups[i].first->instance);
