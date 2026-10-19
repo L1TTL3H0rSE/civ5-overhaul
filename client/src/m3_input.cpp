@@ -405,9 +405,16 @@ class M3Input {
                     int blocking = (int)state["blocking"].num(), head = (int)state["head"].num();
                     bool unitBlocking = blocking == 3 || blocking == 7 || blocking == 8;  // CvEnums: UNITS / STACKED_UNITS / UNIT_NEEDS_ORDERS
                     if (unitBlocking && head != -1 && state["head_ready"].boolean()) {
+                        // Fortify; a unit without it (worker, settler) gets the original Sleep button.
                         J f = query("unitpanel.xml","UnitActionButton",fortify,0,true,false);
-                        require(f["rendered_enabled_unoccluded_matches"].num() == 1, "C5o M4 UNANSWERABLE: head unit " + state["head_type"].dump() + " without an enabled Fortify: " + f.dump());
-                        click(tag+"-fortify-"+J(head).dump(), find("unitpanel.xml","UnitActionButton",fortify,0,true,false), "fortify", true);
+                        if (f["rendered_enabled_unoccluded_matches"].num() == 1)
+                            click(tag+"-fortify-"+J(head).dump(), find("unitpanel.xml","UnitActionButton",fortify,0,true,false), "fortify", true);
+                        else {
+                            int sleep = (int)svRoot(lua, "local a; for id,v in pairs(GameInfoActions) do if v.Type=='MISSION_SLEEP' then assert(not a); a=id end end; return assert(a)").num();
+                            J z = query("unitpanel.xml","UnitActionButton",sleep,0,true,false);
+                            require(z["rendered_enabled_unoccluded_matches"].num() == 1, "C5o M4 UNANSWERABLE: head unit " + state["head_type"].dump() + " without an enabled Fortify or Sleep: " + f.dump() + " " + z.dump());
+                            click(tag+"-sleep-"+J(head).dump(), find("unitpanel.xml","UnitActionButton",sleep,0,true,false), "sleep", true);
+                        }
                     } else if (blocking == -1) {
                         click(tag+"-end-turn", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "end_turn", true);
                     } else if (unitBlocking) {
