@@ -252,7 +252,7 @@ static bool cl19Row(LuaHost &host, J &row) {
         if (!owner || !id || !type) row["disposition"] = "NOT RUN: no city in the payload (CL19 row 24: 1 per record with a city)";
         else { args.add(*owner); args.add(*id); args.add(*type); host.deliverResumeRow(row, "Events.SpecificCityInfoDirty", args); }
     } else if (name == "ui.updateCityScreen" || name == "ui.makeInterfaceDirty" || name == "ui.setInterfaceMode" ||
-               name == "ui.selectUnit" || name == "ui.ClearSelectionList" || name == "ui.setNoSelectionListCycle" ||
+               name == "ui.selectUnit" || name == "ui.ClearSelectionList" || name == "ui.setNoSelectionListCycle" || name == "ui.makeSelectionListDirty" ||
                name == "ui.setCycleSelectionCounter" || name == "ui.changeCycleSelectionCounter") {
         row["disposition"] = "no direct event; nested records carry it (CL19 rows 10-16, 20)";
     } else return false;
