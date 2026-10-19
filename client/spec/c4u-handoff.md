@@ -196,6 +196,12 @@ time via MSVCR90 `_localtime64`; TwCenMT16 digits are proportional, so the
 clock width (37..40) shifts the whole right cluster: SYNCHRONIZED only at
 equal local minutes. Rows that move P2: 0.
 
+**Status (C5o, 19 Oct): checked by rule, PARTIAL.** Scale-1 1914×1051 render with the 1x `UITextures.fpk`
+pages (private profile, UI scale from the launcher scale; P2 stays scale 2/x2): `c4v.label.date` PASS,
+`c4v.top.info`/`c4v.top.diplo` 28/28 rects PASS at the clock-width shift, five counters within ±2 px PASS;
+Turn/Date ink 1 px off at one edge (stroke/sampling of the shared text draw, not metrics; unchanged to keep
+P2); clock NOT SYNCHRONIZED by rule (03:24 vs A5 23:54). [c5o-open-questions Q8](c5o-open-questions.md).
+
 ## H09 — carry InfoAddict into the leader screen (G16)
 
 Deliver LoadScreenClose to Hooks, resolve the original DiscussionDialog parent
