@@ -164,14 +164,15 @@ class M3Input {
         row["mandatory_choice"] = choice;
         row["stamp"] = diplomacy ? m3PendingStamp(before, lua.coreHandle) : commandStamp(before, lua.coreHandle);
         if (diplomacy) {
-            int matches = 0;
+            // R6/CL8: DiscussionDialog ButtonK stages iButtonID K (DiscussionDialog.lua OnButtonK); Back/Cancel stage 0.
+            int matches = 0, button = control->id.size() > 6 && control->id.compare(0, 6, "Button") == 0 ? atoi(control->id.c_str()+6) : 0;
             for (size_t i = 0; i < before["commands"].a.size(); ++i) {
                 const J &c = before["commands"][i];
-                if (c["type"].str() == "diplomacy_choice" && c["x"].dump() == before["diplomacy"]["from"].dump() && c["y"].num(-1) == 0) {
+                if (c["type"].str() == "diplomacy_choice" && c["x"].dump() == before["diplomacy"]["from"].dump() && c["y"].num(-1) == button) {
                     row["pending_request"] = c["request"]; ++matches;
                 }
             }
-            require(matches == 1, "C5d recorded Back/Refuse is not offered exactly once");
+            require(matches == 1, "C5d the clicked control's answer is not offered exactly once");
         }
         lua.providerState["command_input"] = row;
         Vec point(floor((control->rect.x+control->rect.w/2)*ui.scale), floor((control->rect.y+control->rect.h/2)*ui.scale));
@@ -367,6 +368,16 @@ class M3Input {
                                 }
                             }
                             steps.a.back()["candidates"] = candidates; save();
+                            // Contract rows with a named control: state 12 Back (CL8 BLANK_DISCUSSION, button 0), state 4 AI offer
+                            // Cancel (DoTradeScreenClosed, 0), state 28 the lowest offered button (R6 WORK_WITH_US_RESPONSE; B1's policy).
+                            int state = (int)legal["diplomacy"]["state"].num(-1);
+                            const char *xml = state == 4 ? "diplotrade.xml" : "discussiondialog.xml";
+                            const char *id = state == 12 ? "BackButton" : state == 4 ? "CancelButton" : state == 28 ? "Button1" : NULL;
+                            if (id && legal["phase"].str() == "diplomacy" && steps.a.back()["dispatch"].str() == "PASS") {
+                                steps.a.back()["answer"] = std::string(xml) + " " + id;
+                                click(tag+"-answer", find(xml, id, 0,0,false,false), "diplomacy_choice", true);
+                                m3ContinueTurn(lua); continue;
+                            }
                             throw std::runtime_error("C5o M4 UNANSWERABLE: returned decision " + lua.providerState["m3_decision_kind"].dump() +
                                 " " + legal["diplomacy"].dump() + " offered " + steps.a.back()["offered"].dump() +
                                 "; the C5d answer gate needs the offered request each original control stages (no contract row maps them)");
