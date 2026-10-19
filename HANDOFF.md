@@ -17,7 +17,7 @@ C6k r2 на Opus 5.5 — на темах аналитического трека
   `host/CONTRACT.md`, `host/core/README.md`.
 - **A6 (Astra + RenderDoc):** захват при загрузке мира невозможен (три аварии, §8cz); для главного меню (Part A) работает; данные A6 r5c —
   `E:\civ5-a6-20261016\analysis\memory` (вне git). Автосейвы владельца возвращены из бэкапа (манифест 63/63).
-- **Сессий нет.** Worktrees: `civ5-a6` (codex/A6-r2 = main + r5c), `civ5-c2` (хост Ghidra 11.0.3 в `host/work/analysis/tools`), остальные
+- **Сессии (с 10:40): CL20 (движок) и C5q (клиент) на Opus 5.5 — трек Fable; аналитика — трек Astra (решение 145).** Worktrees: `civ5-a6` (codex/A6-r2 = main + r5c), `civ5-c2` (хост Ghidra 11.0.3 в `host/work/analysis/tools`), остальные
   исторические. Ветки codex/C5o, codex/C6k, codex/CL19 слиты.
 - **Лимиты:** Claude — 5-часовое окно и недельные (см. `/usage` в приложении); Codex — `python tools/pipeline/codex_limit.py` (used_percent
   недельного и баланс кредитов из журнала сессий; кредиты не тратить — решение 137).
