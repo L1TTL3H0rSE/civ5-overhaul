@@ -2585,3 +2585,85 @@ civ5core64-link-final`, package `finish.py N` (civ5core64 rebuilt; civ5host64 an
 symbolizes the state-hash writes in a byte range. Evidence: `evidence21.py --status S --run N [--ledger L]`.
 Regressions: `regressions.py --workers 1 --bundle host/out/cl21 --out … --deadline-utc …`, then `ledger.py`.
 
+
+## CL22
+
+CL22 answers decisions 150–151: the two engine stops on the client's M4 path (C5r Q1 at T132, C5q Q1 at T133), the
+InfoAddict writes in the returned choice, the CityBannerManager branches that need banners, and the regression
+remainder. Rows 48–51 of the single resume table in [CONTRACT](../CONTRACT.md); the bounded
+[evidence](../../stand/evidence/cl22-leader-reply.json) indexes the runs. Every change is additive.
+
+### 1. `ICvUserInterface::GetSelectedUnits` (row 50, C5r Q1)
+
+CP InGame.lua:997/1003 calls `Player:GetRecommendedWorkerPlots()` / `GetRecommendedFoundCityPlots()` when End Turn selects
+a worker/settler; VP enumerates `GC.GetEngineUserInterface()->GetSelectedUnits()`, which was an unsupported stub (process
+exit 78). `Cl4UserInterface::GetSelectedUnits` (lua_bridge_adapters.h) returns an `ICvEnumerator` over the engine
+selection list of row 35 (at most one entry; an unresolvable owner/ID gives an empty enumerator); each `GetCurrent` is a
+new `ICvUnit1` the caller owns. Measured (state22-05): worker 1628 → one directive `66,38` build 0; settler 3531 → found
+plots `74,31 73,32 61,37`; empty list → nil for both.
+
+### 2. The answered speaker's reply: the reply window (row 48, C5q Q1)
+
+The original: DiscussionDialog `OnButton1` (state 28) calls `Game.DoFromUIDiploEvent(WORK_WITH_US_RESPONSE, …)`; VP answers
+with `GameplayDiplomacyAILeaderMessage(Venice, DIPLO_UI_STATE_BLANK_DISCUSSION, "Fantastic.")`, which the exe delivers to
+`Events.AILeaderMessage`; DiscussionDialog's `LeaderMessageHandler` shows it (state 12: no answer buttons) and the screen
+closes through its own **BackButton** (`OnBack` → `UIManager:DequeuePopup`, `UI.RequestLeaveLeader`). CL8 queued that
+message and never consumed it, so at T133 it sat ahead of (14, 13) and `civ5core_lua_dispatch_pending` refused.
+
+Rule chosen: **delivery, not consumption.** When an answer completes the decision and every message posted inside it is
+the speaker's (the FIFO held nothing before), the answer opens the *reply window* (`CL22.LeaderReplyOpened`) instead of
+leaving the leader view. `civ5core_lua_dispatch_pending` delivers the reply entries (1 each, then 0) to the same
+`AILeaderMessage` callback; inside the window the pending-decision reads apply with the reply's speaker/state; no answer
+is accepted; `civ5core_end_turn_interactive` is refused while a delivered reply is open. The client's control is
+DiscussionDialog's **BackButton**: `UI.RequestLeaveLeader()` after delivery closes the window (no command,
+`CL22.LeaderReplyClosed(player, "RequestLeaveLeader")`, then `CL8.LeavingLeaderViewMode`, leader root down); the CL9 UI
+gate admits that call and `Set/GetLeaderHeadRootUp` in the window. A caller without the leader screen that continues
+without dispatching retires the reply at the continuation (`LeaderReplyClosed(…, "retired_undelivered")`).
+Diagnostics: `CL22.LeaderMessageQueued(player, state, size)` per queued message and `CL22.AnswerCompleted(speaker,
+before, after, replies)`; with the client UI stream enabled these engine records arrive through
+`civ5core_ui_drain_callbacks`.
+
+Measured on the final bundle (state22-05, `state20.py --chains --m4 10`, the C5q client path: every returned diplomacy is
+dispatched to the probe's `LeaderMessageHandler` prologue and answered by the installed VP DiscussionDialog / EUI
+TradeLogic body inside `civ5core_lua_pending_response`): T130 production (Forge) → T131 Venice 28 → `OnButton1` →
+`diplomacy_choice 16 1` → reply window: before delivery `RequestLeaveLeader`/`DoFromUIDiploEvent` refused, dispatch 1
+("Fantastic.", state 12) then 0, continuation refused while open, `OnBack` closes it, a second leave refused, dispatch 0,
+state dump equal across the window, no request added → T132 worker Sleep (with the worker recommendations) → T133
+(14, 13) `OnButton1` → `OnBack(true)` → `diplomacy_choice 14 1`, (18, 4) TradeLogic `OnBack` →
+`diplomacy_choice 18 0` → T134 research → T136/T138 production → T139 city event, (7, 12) `OnBack` → **T140**; private
+save at T140 and fresh-process reload equal by the row-47 rule (observation equal; state after the post-load step equal).
+state22-03 (dev core, the same answers without delivering the reply, i.e. retired at the continuation) reaches the
+same T140 state (`f60016c3…`): the window changes no game state.
+
+### 3. InfoAddict in the returned choice (row 49)
+
+`InfoAddictDataManager.lua`'s `SerialEventEndTurnDirty` listener (`EndTurnDetector` → `SavePlayerDataTurnEnd`) reads 28
+player stats per major and writes four `Player.SetReplayDataValue` per major. Decision: admit the reads (`GetStartTurn`,
+`CalculateGrossGold`, `GetMilitaryMight` — VP's lazy might cache, refreshed once per turn as the original's call does —
+and the rest of the list) and the one write, only in the returned choice outside a transaction, where the original's
+frame delivers `SerialEventEndTurnDirty`; the write touches the replay-data map only. Repeatability rule: the state hash
+includes the replay data, so runs compare equal only with the same contexts loaded. Measured (T130, census listener):
+0 refusals, 80 writes, 80 replay rows added (4 `INFOADDICTDATASET_*` sets, turn 130), none removed; dump +640 B
+(80 × 8 B, players section); observation and legal commands unchanged. Next read outside the row:
+InfoAddictHistoricalData's `ActivePlayerTurnStart` reads `Game.GetTurnYear` (1 refusal, left).
+
+### 4. CityBannerManager 1833 and the branch after 1597 (row 51): NOT RUN
+
+C6y's measured heights were merged into main during CL22 (`3b722ce`, accepted PARTIAL): the banner callback still stops
+at the hidden `SVRangeStrikeButton.Anchor` (CityBannerManager.lua:1009) for missing projection/visibility, before the
+ordinary `TeamCityBanner` (1041); no banner is created, so `g_cityBanners` stays empty and neither branch is reachable
+(the heights are a client provider; the engine probe has none). Banners 0/2.
+
+### Regressions
+
+52 PASS / 0 FAIL / 108 NOT RUN on the final bundle (one native slot, cl22-batch-1 22:17–00:05 local, within 110 minutes;
+queue started 3 h 03 min before the 01:21 deadline). CL21's 128 unrun rows first: 52 PASS, 0 FAIL, 76 NOT RUN (budget;
+cl2 outside the batch); CL21's 32 PASS rows: NOT RUN (budget). Ledger `E:\civ5-cl22-20261019\workinal-ledger.json`.
+
+### Reproduction
+
+`prepare.py`, `reuse_cl21.py`, `prepare_regressions.py` (host/work/historical → `E:\civ5-cl10-20261016\historical`); build
+`build.py --name N --jobs 2 db_x64 civ5core64 civ5core64-link-final`, package `finish.py N` (civ5core64 rebuilt; the
+rest are cl21's by hash). Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL22_BUNDLE` absolute. Evidence:
+`evidence22.py --status S --run N [--ledger L]`. Regressions: `regressions.py --workers 1 --bundle … --out … --deadline-utc …`,
+then `ledger.py`.

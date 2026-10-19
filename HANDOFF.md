@@ -2,6 +2,20 @@
 
 ## Astra — C6y принята в ограниченном снимке; новые задачи на паузе
 
+---
+
+**CL22 (движок, 19 октября, PARTIAL):** путь клиента M4 на движке проходит T132 и T133 и доходит до **T140** с контролами CL20
+(state22-05, пакет `E:\civ5-cl22-20261019\host-out\cl22`, civ5core64 `cbdb95e9…`; сейв T140 и перезагрузка равны по правилу строки 47).
+`ICvUserInterface::GetSelectedUnits` реализован (строка 50: рабочий 1628 → 66,38; поселенец 3531 → 74,31 73,32 61,37; выхода 78 нет).
+Ответ лидера после принятого выбора **доставляется, а не съедается** (строка 48): окно ответа, `civ5core_lua_dispatch_pending` отдаёт
+«Fantastic.» (состояние 12) в DiscussionDialog, контрол клиента — **BackButton** (`UI.RequestLeaveLeader`, без команды, затем
+`CL8.LeavingLeaderViewMode`); недоставленный ответ снимается при продолжении. Для C5s: после `civ5core_lua_pending_response` читать
+`CL22.LeaderReplyOpened` из `civ5core_ui_drain_callbacks`, вызвать dispatch, дождаться клика BackButton, затем продолжать.
+InfoAddict допущен с замером (строка 49: 80 записей replay-данных, хэш состояния их включает); баннеры 0/2 (строка 51, C6y без
+TeamCityBanner); регрессии 52 PASS / 0 FAIL / 108 NOT RUN. Отчёт: host/REPORT.md «CL22», host/core/README.md «CL22».
+
+## Текущий приоритет Astra — интеграция C6y, 19 октября
+
 C6y подключает измеренные высоты к реальному world provider и исходному
 CityBannerManager в квалифицированном T129/CL20. Сборка `c865a80` совмещена
 с принятой C5r; согласованные Fable reply4/reply5 блоки и ветки C5r сохранены.

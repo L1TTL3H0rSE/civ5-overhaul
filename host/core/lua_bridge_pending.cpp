@@ -91,8 +91,23 @@ const Cl8ReadList cl16WindowReads[] = {
     // Player.SetReplayDataValue, a state write, so its window behaviour needs a contract decision first.
     {"Player"," HasTech GetPlayerColors GetRealPopulation GetNumPlots "},
     {"City"," GetNumGreatWorks GetTotalSlotsTooltip "},
-    {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
+    {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "},
+    // CL22 item 2 (row 49): InfoAddictDataManager.lua SavePlayerDataTurnEnd (350-372, the SerialEventEndTurnDirty listener
+    // EndTurnDetector, 491-518) and updateReplayDataCache/updateHistoricalDataTable (143, 226-234). CvPlayer/CvTreasury/
+    // CvTeamTechs getters; GetMilitaryMight refreshes VP's lazy might cache (CvPlayer::updateMightStatistics, at most once
+    // per turn) exactly as the original's call does - measured in the window (CL22 evidence).
+    {"Game"," GetStartTurn "},
+    {"Player"," CalculateGrossGold GetMilitaryMight GetReplayData CalculateGoldRate GetExcessHappiness GetTotalJONSCulturePerTurn GetScience GetScore CalculateTotalYield GetNumCities GetNumWorldWonders GetNumPolicies GetGold GetFaith GetFaithPerTurnFromCities GetFaithPerTurnFromMinorCivs GetFaithPerTurnFromReligion GetNumInternationalTradeRoutesUsed GetNumGreatWorks GetNumCivsInfluentialOn GetTourism IsEverAlive IsAlive "},
+    {"Team"," GetTeamTechs "},
+    {"TeamTech"," GetNumTechsKnown "}
 };
+// CL22 item 2 (row 49): the one write of that listener, InfoAddictDataManager.lua:428-431, Player.SetReplayDataValue(dataset,
+// turn, value) -> CvPlayer::setReplayDataValue (the player's replay data map only). Admitted in the returned choice outside
+// a transaction, where the original's SerialEventEndTurnDirty delivery runs it; the state hash includes the replay data.
+bool cl22ReplayWrite(lua_State* L,const char* type,const char* name) {
+    return cl15ChoiceIdle() && !strcmp(type,"Player") && !strcmp(name,"SetReplayDataValue")
+        && lua_gettop(L)==4 && lua_type(L,2)==LUA_TSTRING && lua_type(L,3)==LUA_TNUMBER && lua_type(L,4)==LUA_TNUMBER;
+}
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
     if(!cl15ChoiceIdle()) return false;
     if(cl12CallbackRead(type,name)) return true;
@@ -144,13 +159,50 @@ void cl8Answer(const char* type, int choice, int giver = -1) {
     if(cl8StageAnswer(type,choice,giver)) return;
     const std::string request="1 "+num(core->sequence+1)+" "+num(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetGameTurn())
         +" diplomacy "+num(core->player)+" -1 "+type+" "+num(g.diplomacyFrom)+" "+num(choice)+" "+(giver<0?"-":num(giver));
+    std::deque<Cl8LeaderMessage>& queue=core->engine.leaderMessages;
+    const size_t queued=queue.size(); const int speaker=g.diplomacyFrom;
     const char* reply=civ5core_submit(core->id,request.c_str());
     requireCore(reply!=NULL,coreError.c_str());
     requireCore(strstr(reply,"\"status\":\"ok\"")!=NULL,reply);
     if(g.diplomacyFrom<0) {
+        // CL22 (row 48): the answer completed the decision. The speaker's leader messages posted inside it (VP's reply,
+        // e.g. DIPLO_UI_STATE_BLANK_DISCUSSION "Fantastic.") are the original DiscussionDialog's next screen: they open the
+        // reply window instead of leaving the leader view; the window's BackButton (UI.RequestLeaveLeader) leaves it.
+        int replies=0;
+        for(size_t i=queued;i<queue.size();++i) replies+=queue[i].player==speaker;
+        cl3events::Event check("engine","CL22.AnswerCompleted");
+        check.arg("speaker","PlayerTypes",cl3events::integer(speaker));
+        check.arg("queued_before","int",cl3events::integer((int)queued));
+        check.arg("queued_after","int",cl3events::integer((int)queue.size()));
+        check.arg("replies","int",cl3events::integer(replies)); check.emit();
+        if(replies && queued==0 && replies==(int)queue.size()) {
+            core->engine.replyPlayer=speaker; core->engine.replyState=-1; core->engine.replyPending=replies;
+            cl3events::Event event("engine","CL22.LeaderReplyOpened");
+            event.arg("player","PlayerTypes",cl3events::integer(speaker));
+            event.arg("count","int",cl3events::integer(replies)); event.emit();
+            return;
+        }
         core->engine.leaderRootUp=false;
         cl3events::Event("engine","CL8.LeavingLeaderViewMode").emit();
     }
+}
+// CL22 (row 48): the reply window - the answered-but-suspended boundary after an answer whose speaker replied.
+bool cl22ReplyWindow() {
+    return cl8Suspended() && g.diplomacyFrom<0 && core->engine.replyPlayer>=0;
+}
+// Leaves the reply window: delivered (its BackButton) or, never delivered, retired at the continuation.
+void cl22CloseReply(const char* how) {
+    Cl4Engine& engine=core->engine;
+    for(;engine.replyPending>0;--engine.replyPending) {
+        requireCore(!engine.leaderMessages.empty() && engine.leaderMessages.front().player==engine.replyPlayer,
+            "CL22 reply entries are not at the leader FIFO head");
+        engine.leaderMessages.pop_front();
+    }
+    cl3events::Event event("engine","CL22.LeaderReplyClosed");
+    event.arg("player","PlayerTypes",cl3events::integer(engine.replyPlayer));
+    event.arg("how","const char*",cl3events::string(how)); event.emit();
+    engine.replyPlayer=engine.replyState=-1; engine.leaderRootUp=false;
+    cl3events::Event("engine","CL8.LeavingLeaderViewMode").emit();
 }
 int cl8Integer(lua_State* L,int index) {
     requireCore(lua_type(L,index)==LUA_TNUMBER,"CL8 answer argument must be an integer");
@@ -225,12 +277,17 @@ int cl8NativeCall(lua_State* L) {
             requireCore(cl8HookRead(type,name),"CL8 operation refused inside a synchronous GameEvents hook");
             requireCore(!core->engine.opinionRead || strcmp(type,"Player") || strcmp(name,"AddNotification"),
                         "CL11 notification mutation refused during opinion callbacks");
-        } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0) {
-            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead)) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
+        } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0 && !cl22ReplyWindow()) {
+            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead
+                    || (core->engine.choiceLuaEnabled && cl22ReplayWrite(L,type,name)))) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
                 || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
                 "CL8 operation refused during a mandatory human choice");
         } else if(core->busy) {
-            requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 Lua unavailable during native execution");
+            requireCore(cl8Suspended() && (g.diplomacyFrom>=0 || cl22ReplyWindow()),"CL8 Lua unavailable during native execution");
+            // CL22 (row 48): in the reply window the delivered reply is the leader screen's message (same reads).
+            const bool reply=g.diplomacyFrom<0;
+            const int speaker=reply?core->engine.replyPlayer:g.diplomacyFrom, recipient=reply?core->player:g.diplomacyTo;
+            const int leaderState=reply?core->engine.replyState:g.diplomacyState;
             // CL14: a staged ClearItems now runs natively below (the original order), with a backup.
             if(cl8StageClear(L,type,name)) goto admitted;
             // After the clear only the refusal mutates; non-Deal reads and pure reads of the cleared
@@ -250,19 +307,19 @@ int cl8NativeCall(lua_State* L) {
             // LeaderMessageHandler clears its scratch deal (UI.GetScratchDeal, TradeLogic.lua:48) and hides itself in
             // these states (TradeLogic.lua:401); the trade states are those its handler opens the trade screen for.
             bool clear=!strcmp(type,"Deal") && !strcmp(name,"ClearItems")
-                && cl20LeaderNotTrade(g.diplomacyState) && !core->engine.response.active;
+                && cl20LeaderNotTrade(leaderState) && !core->engine.response.active;
             bool parties=!strcmp(type,"Deal") && (!strcmp(name,"SetFromPlayer") || !strcmp(name,"SetToPlayer"))
-                && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
+                && leaderState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
             requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name),"CL8 operation refused while pending");
             if(spies) {
                 requireCore(lua_gettop(L)==1,"CL12 espionage read requires only the pending recipient receiver");
-                lua_getglobal(L,"Players");lua_rawgeti(L,-1,g.diplomacyTo);
-                bool recipient=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
-                requireCore(recipient,"CL12 espionage receiver must be the pending recipient");
+                lua_getglobal(L,"Players");lua_rawgeti(L,-1,recipient);
+                bool current=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
+                requireCore(current,"CL12 espionage receiver must be the pending recipient");
             }
             if(clear || parties) {
                 requireCore(lua_gettop(L)==(parties?2:1),"CL12 scratch operation has the wrong argument count");
-                if(parties) requireCore(cl8Integer(L,2)==(!strcmp(name,"SetFromPlayer")?g.diplomacyTo:g.diplomacyFrom),
+                if(parties) requireCore(cl8Integer(L,2)==(!strcmp(name,"SetFromPlayer")?recipient:speaker),
                     "CL12 scratch parties must match the current message recipient and speaker");
                 CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
                 core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
@@ -270,11 +327,11 @@ int cl8NativeCall(lua_State* L) {
                 requireCore(current,"CL12 scratch operation requires the UI scratch deal");
             }
             if(opinion) {
-                requireCore((lua_gettop(L)==2 || lua_gettop(L)==3) && cl8Integer(L,2)==g.diplomacyTo
+                requireCore((lua_gettop(L)==2 || lua_gettop(L)==3) && cl8Integer(L,2)==recipient
                     && (lua_gettop(L)==2 || lua_isboolean(L,3)),"CL11 opinion requires the pending target and optional boolean debug mode");
-                lua_getglobal(L,"Players");lua_rawgeti(L,-1,g.diplomacyFrom);
-                bool speaker=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
-                requireCore(speaker,"CL11 opinion receiver must be the pending speaker");
+                lua_getglobal(L,"Players");lua_rawgeti(L,-1,speaker);
+                bool current=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
+                requireCore(current,"CL11 opinion receiver must be the pending speaker");
             }
         }
     } catch(const std::exception& error) {
@@ -331,6 +388,11 @@ int cl8UiAnswer(lua_State* L) {
         checkClientLua(bridgeHandle(L),L,true);
         requireCore(!core->engine.opinionRead,"CL11 UI answer refused during opinion callbacks");
         const char* name=lua_tostring(L,lua_upvalueindex(2));
+        if(cl22ReplyWindow() && !core->engine.replyPending && core->engine.replyState>=0 && !strcmp(name,"RequestLeaveLeader")) {
+            // CL22 (row 48): DiscussionDialog OnBack on the delivered reply leaves the leader view; no command.
+            requireCore(lua_gettop(L)==0,"RequestLeaveLeader takes no arguments");
+            cl22CloseReply("RequestLeaveLeader"); return 0;
+        }
         requireCore(cl8Suspended() && g.diplomacyFrom>=0,"CL8 UI answer requires returned interactive diplomacy");
         if(!strcmp(name,"RequestLeaveLeader")) {
             if(cl8FollowupLeave()) return 0;
@@ -406,9 +468,16 @@ extern "C" int civ5core_lua_dispatch_pending(civ5core_handle id,lua_State* L,int
         requireCore(core->engine.pendingLuaEnabled && cl8Suspended(),"dispatch requires installed returned interactive diplomacy");
         requireCore(lua_isfunction(L,callback)!=0,"AILeaderMessage dispatcher must be a function");
         std::deque<Cl8LeaderMessage>& queue=core->engine.leaderMessages;
-        if(queue.empty()) return 0;
+        if(cl22ReplyWindow()) {
+            // CL22 (row 48): deliver the answered speaker's reply, one entry per dispatch; 0 once all are delivered.
+            if(!core->engine.replyPending) return 0;
+            requireCore(!queue.empty() && queue.front().player==core->engine.replyPlayer,"queued leader event is not the answered speaker's reply");
+            core->engine.replyState=queue.front().state; --core->engine.replyPending;
+        } else {
+            if(queue.empty()) return 0;
+            requireCore(queue.front().player==g.diplomacyFrom && queue.front().state==g.diplomacyState,"queued leader event is not the current pending decision");
+        }
         Cl8LeaderMessage message=queue.front();
-        requireCore(message.player==g.diplomacyFrom && message.state==g.diplomacyState,"queued leader event is not the current pending decision");
         queue.pop_front(); core->engine.leaderRootUp=true;
         lua_pushvalue(L,callback); lua_pushinteger(L,message.player); lua_pushinteger(L,message.state);
         lua_pushlstring(L,message.text.data(),message.text.size()); lua_pushinteger(L,message.animation); lua_pushinteger(L,message.data);

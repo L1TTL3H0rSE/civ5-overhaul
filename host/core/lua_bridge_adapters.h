@@ -61,6 +61,36 @@ struct Cl4UserInterface : UserInterface {
         if (!unit) selectedPlayer = selectedUnit = -1;
         return unit;
     }
+    // CL22 (C5r Q1): ICvUserInterface::GetSelectedUnits enumerates the engine selection list of row 35 (at most one entry;
+    // an owner outside 0..63 or a stale unit ID resolves to no unit and is skipped). Reached by Player
+    // GetRecommendedWorkerPlots/GetRecommendedFoundCityPlots (InGame.lua:997). The caller owns the enumerator and each
+    // GetCurrent result (CvEnumerator / CvInterfacePtr destroy them).
+    struct SelectedUnits : ICvEnumerator {
+        ICvGameContext1* ctx; int player, unit, index;
+        SelectedUnits(ICvGameContext1* c, int p, int u) : ctx(c), player(p), unit(u), index(-1) {}
+        void* DLLCALL QueryInterface(GUID id) override {
+            return !memcmp(&id, &guidICvUnknown, sizeof id) || !memcmp(&id, &guidICvEnumerator, sizeof id) ? this : NULL;
+        }
+        void DLLCALL Destroy() override { delete this; }
+        bool DLLCALL MoveNext() override { return unit >= 0 && ++index == 0; }
+        void DLLCALL Reset() override { index = -1; }
+        ICvUnknown* DLLCALL GetCurrent() override {
+            if (index != 0 || unit < 0) return NULL;
+            CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+            CvInterfacePtr<ICvPlayer1> owner(game->GetPlayer((PlayerTypes)player));
+            return owner ? owner->GetUnit(unit) : NULL;
+        }
+    };
+    ICvEnumerator* DLLCALL GetSelectedUnits() override {
+        int player = -1, unit = -1;
+        if (selectedUnit >= 0 && selectedPlayer >= 0 && selectedPlayer <= 63) {
+            CvInterfacePtr<ICvGame1> game(ctx->GetGame());
+            CvInterfacePtr<ICvPlayer1> owner(game->GetPlayer((PlayerTypes)selectedPlayer));
+            CvInterfacePtr<ICvUnit1> resolved(owner ? owner->GetUnit(selectedUnit) : NULL);
+            if (resolved) { player = selectedPlayer; unit = selectedUnit; }
+        }
+        return new SelectedUnits(ctx, player, unit);
+    }
     // CL19 (C5P-SELECT-03): the exe's selectUnit calls setNoSelectionListCycle(false), then CvGame::selectUnit, whose
     // ClearSelectionList (bClear only), InsertIntoSelectionList (counter 0) and makeSelectionListDirty are published here.
     // Not reproduced: CvGame::selectUnit's IncrementFirstTimeSelected (a saved unit field) and its renderer calls.

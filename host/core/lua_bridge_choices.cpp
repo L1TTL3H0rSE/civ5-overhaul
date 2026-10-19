@@ -91,7 +91,11 @@ int cl9UiCall(lua_State* L) {
             bool leave=(!strcmp(name,"HasMadeProposal") && cl15ChoiceIdle()) || !strcmp(name,"GetLeaderHeadRootUp") || (!strcmp(name,"SetLeaderHeadRootUp") && cl15ChoiceIdle()
                 && lua_gettop(L)==1 && lua_isboolean(L,1) && !lua_toboolean(L,1) && !core->engine.leaderRootUp)
                 // CL18 (CL17 Q7): the CityView exit listener's re-selection inside the answer; uiSelectUnit stages it.
-                || (!strcmp(name,"SelectUnit") && core->engine.choiceResponseActive);
+                || (!strcmp(name,"SelectUnit") && core->engine.choiceResponseActive)
+                // CL22 (row 48): the reply window's leader screen (LeaderHeadRoot root state) and, once the reply is
+                // delivered, DiscussionDialog's BackButton leave; cl8UiAnswer/cl8LeaderRoot apply their own rules.
+                || (cl22ReplyWindow() && (!strcmp(name,"GetLeaderHeadRootUp") || !strcmp(name,"SetLeaderHeadRootUp")
+                    || (!strcmp(name,"RequestLeaveLeader") && !core->engine.replyPending && core->engine.replyState>=0)));
             requireCore(leave || strstr(cl9UiNames,(" "+std::string(name)+" ").c_str())!=NULL,"CL9 UI operation refused during a mandatory human choice");
             requireCore(!core->engine.choiceResponseActive || strcmp(name,"DoSelectCityAtPlot"),"city selection must precede the answer handler");
         }
@@ -325,6 +329,6 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
                 while(names>>name) coreJson+=","+jstr(std::string(rows[i].type)+"."+name);
             }
         }
-        coreJson+="]}";return coreJson.c_str();
+        coreJson+="],\"window_writes\":[\"Player.SetReplayDataValue\"]}";return coreJson.c_str();
     } catch(const std::exception& error) {coreError=error.what();return NULL;}
 }

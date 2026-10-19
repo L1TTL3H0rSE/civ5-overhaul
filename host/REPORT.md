@@ -34,6 +34,37 @@ Owner decision 152: finish existing work, start no new wave. The running-process
 cancellation fixture is closed with OS exit proof and FAILED_ACQUISITION;
 G0 remains uncaptured. No further fixture/game session or research task starts.
 
+---
+
+# CL22
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 19 October 2026.** Decisions 150–151: both engine stops on the client's
+M4 path (C5r Q1 at T132, C5q Q1 at T133), the InfoAddict writes in the returned choice, CityBannerManager with banners and
+the regression remainder. Details: [core/README.md](core/README.md#cl22); rows 48–51 in the single table of
+[CONTRACT](CONTRACT.md); evidence `stand/evidence/cl22-leader-reply.json`.
+
+- **Capability:** the C5q client path now passes T132 and T133 and reaches **T140** on the engine with the CL20 controls
+  (T130 production, T131 Venice Button1, T132 Fortify/Sleep, T133 state 13 Button1 and state 4 TradeLogic Back, T134
+  research, T136/T138 production, T139 city event and state 12 Back); save at T140 and fresh-process reload equal by
+  the row-47 rule (state22-05, final bundle).
+- **`GetSelectedUnits` (row 50):** an enumerator over the engine selection list; worker 1628 → recommended plot `66,38`
+  build 0, settler 3531 → found plots `74,31 73,32 61,37`; no exit 78.
+- **Leader reply (row 48): delivered, not consumed.** An answer that completes the decision and whose speaker replies
+  opens a reply window; `civ5core_lua_dispatch_pending` delivers the reply (T131: state 12 "Fantastic.") to the installed
+  DiscussionDialog handler; the client control is DiscussionDialog's **BackButton** (`UI.RequestLeaveLeader`), which
+  closes it without a command and emits `CL8.LeavingLeaderViewMode`. Before delivery the leave and any answer refuse,
+  the continuation refuses while a delivered reply is open, a second leave refuses; a caller that never delivers it
+  retires it at the continuation. The window changes no game state (dump equal across it; the retired path reaches the
+  same T140 state `f60016c3…`).
+- **InfoAddict (row 49): admitted with measurement.** `SavePlayerDataTurnEnd`'s reads and its `Player.SetReplayDataValue`
+  in the returned choice outside a transaction: 0 refusals, 80 writes = 80 replay rows (turn 130), dump +640 B, observation
+  and legal commands unchanged; the state hash includes replay data (repeat pairs need the same contexts). Left:
+  InfoAddictHistoricalData `Game.GetTurnYear` (1 refusal).
+- **CityBannerManager 1833 / after 1597 (row 51): NOT RUN** (0/2) — C6y merged into main during CL22 (`3b722ce`) but its banner callback stops at the hidden anchor (1009) before TeamCityBanner (1041); no banners.
+- **Regressions:** **52 PASS / 0 FAIL / 108 NOT RUN** on the final bundle (one native slot, cl22-batch-1 22:17–00:05 local, 108 min, queue started 3 h 03 min before the 01:21 deadline): CL21's 128 unrun rows first — 52 PASS, 76 NOT RUN (budget; cl2 outside the selected batch); CL21's 32 PASS rows NOT RUN (budget).
+- **Bundle `E:\civ5-cl22-20261019\host-out\cl22`:** civ5core64 `cbdb95e9…` (build-04, the only rebuilt binary); the rest
+  cl21's by hash. Not copied to `E:\civ5-bundles` (lead's step).
+
 # C6z analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**

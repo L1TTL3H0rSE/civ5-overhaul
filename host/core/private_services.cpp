@@ -221,6 +221,7 @@ extern "C" const char* civ5core_lua_prepare_reload(civ5core_handle id,lua_State*
         core->engine.hooks.disconnect();
         core->engine.response=Cl8PendingResponse();core->engine.choiceRequests.clear();
         core->engine.leaderMessages.clear();core->engine.leaderRootUp=false;
+        core->engine.replyPlayer=core->engine.replyState=-1;core->engine.replyPending=0;
         core->engine.choiceLuaEnabled=false;core->engine.pendingLuaEnabled=false;
         if(core->engine.progressRef!=LUA_NOREF) luaL_unref(L,LUA_REGISTRYINDEX,core->engine.progressRef);
         core->engine.progressRef=LUA_NOREF;
