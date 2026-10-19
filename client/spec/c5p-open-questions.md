@@ -3,6 +3,16 @@
 Rows and evidence: `c5p-event-producers.md`. Everything below is either an UNKNOWN row with its static boundary or
 an instruction to the implementer (C5n) / engine (CL18) derived from a BINARY row.
 
+## C6o continuation, 19 October 2026
+
+[c6o-ui-scheduling.md](c6o-ui-scheduling.md) now identifies the gameplay consumer,
+local all-queue pump priority and pending-dirty merge boundaries. Its 41 supplied
+vectors qualify those rules only. Full frame placement, eligibility flags and
+AI-phase busy values remain open. The Q1/Q2 text below records the earlier
+C5p/CL18 boundary and interim policy; it is not evidence that the newly identified
+helpers are still unknown. Follow-up engine questions are in
+[c6o-open-questions.md](c6o-open-questions.md).
+
 ## Q1. Gameplay-queue drain point (C5P-QUEUE-02) — UNKNOWN
 
 The exe posts every turn/dirty/popup/notification event into one FIFO queue; the drain reaches the per-type Lua

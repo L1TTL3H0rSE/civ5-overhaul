@@ -10,7 +10,14 @@ the resolver's recorded value. The boundary below describes the earlier C6k
 run; it does not prohibit current analysis. Placement semantics and seven-plot
 generation remain UNKNOWN. See [c6l-intake.md](c6l-intake.md).
 
-Boundary, stated exactly:
+**C6m continuation, 19 October:** [c6m-placement.md](c6m-placement.md)
+specifies placement acceptance, visit order, four orientations and explicit
+shuffle draws for supplied inputs, with 59 public vectors. H6 receives a padded
+170×122 grid in this profile. The seven generated heights remain 0/7: incoming
+map masks/tags, RNG state and downstream tile/raster ordering are still open.
+The historical unavailable-body boundary below has been superseded for analysis.
+
+Earlier C6k boundary, stated exactly:
 
 1. The height-blend dispatcher enters H6 through one of 39 CEG thiscall stubs. The code in
    memory equals the file (0 differing .text pages, c6k-memory.md), so there is no decrypted
@@ -30,8 +37,8 @@ is the seven named plots, raw16 values 15245, 15254, 15351, 23763, 15340, 9766, 
 
 Measured facts a future H6 rule must reproduce (the table is checked by `--suite c6k`;
 the earlier reference to `contract-vectors/c6k-height.json` did not name a delivered file):
-- the southwest coast plot reads raw16 9766, the C6j Coast 21 piece texel value. Water plots
-  therefore carry exact piece texels at their centre;
+- the southwest coast plot reads raw16 9766, the C6j Coast 21 piece texel value. This equality
+  alone does not identify the selected piece or establish a water-wide rule;
 - 27 of 19,588 plot centres read the uncovered value 15423;
 - the raster has no uniform blocks (331,840 table blocks).
 - No placement vectors are given (UNKNOWN rules have no passing vectors).

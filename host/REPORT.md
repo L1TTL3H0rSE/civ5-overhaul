@@ -1,3 +1,47 @@
+# C6m / C6n / C6o analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.** Three independently reviewed
+contracts and isolated public checkers; no client implementation in this wave.
+
+C6m supplies nine H6 placement rules and 59 literal examples. The recovered
+caller/constructor chain and both dumps qualify a 170×122 padded H6 grid from
+the logical 166×118 map, including all 19,588 coordinate pairs. Its 21,924
+expanded anchors imply 33,105,235 explicit shuffle draws. Incoming RNG state,
+map mask/tag inputs, downstream ordering and generated raw16 remain unresolved:
+**0/7 named generated heights**, no full-map generation or independent reload.
+The former 31,317,395 figure survives only as a supplied 166×118-grid example.
+
+C6n links the live idle camera object to its view/projection and world-anchor
+consumer. Both preserved same-load snapshots have a 1914×1051 viewport. Fourteen
+analytical projections, including seven world centres and edge/depth sentinels,
+are separately checked; they are not captured native pixels. Other load/re-entry
+phases, DPI, clipping/occlusion and wrap qualification remain open.
+
+C6o specifies Work/Found as any resolvable selected-unit capability, the signed
+counter busy predicate, pending-dirty replay, local three-queue priority and a
+single preparation/dispatch gameplay pass. The 41 supplied examples preserve
+compare-exchange(counter,1,0), including a negative supplied counter that remains
+negative on dispatch. No negative runtime occurrence, concurrent admission or
+AI-phase busy value is claimed. Full frame/eligibility rules remain UNKNOWN.
+Engine questions are in `client/spec/c6o-open-questions.md`.
+
+Acceptance: **47/47 commands PASS**. Unit discovery host/stand/bench/play:
+67/148/65/31, skipped 3/34/2/2, one expected failure in bench. Native tests were
+not enabled; the isolated checkout has no legacy host executable/DB inputs.
+Patch application x86 11 / x64 17 PASS (existing whitespace warnings retained).
+All 21 vector suites and self-tests PASS; new corruptions rejected: C6m 10,
+C6n 15, C6o 16. Independent reviewers checked semantic replay, source identity,
+LF/CRLF portability and the padded-grid call chain. Findings in RNG prose,
+source pins and scheduler CAS semantics were corrected and re-reviewed.
+Logs: `E:\civ5-c6n-20261019\analysis\integration`; review receipts:
+`E:\civ5-c6n-20261019\pipeline` and `E:\civ5-c6o-20261019\pipeline`.
+
+No game, engine, replacement client or NoCEG execution. Private code/addresses,
+dumps and analysis projects remain outside git. Height implementation still
+waits for accepted main after C5q, in the Fable-agreed world-provider/context-7
+scope. It needs no new engine export and cannot use idle camera values as
+generic defaults. New analytical worktrees C6p/C6q are protected before use.
+
 # C6l intake
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.** Took ownership of the analytical

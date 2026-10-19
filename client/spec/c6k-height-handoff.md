@@ -3,8 +3,14 @@
 **Contract-only implementation brief under decision 145 / role 14a.** Use this
 document, `c6k-height-table.json` and the `c6k` checker. Do not read executables,
 private dumps, decompilation or `host/work/analysis`. No implementation task has
-been launched by this handoff. Coordinate its client files with Fable's active
-C5q before starting; C5q's current brief deliberately excludes this change.
+been launched by this handoff. Fable accepted this boundary: start from accepted
+`main` after C5q is merged, and own the world provider plus context-7
+unresolved-height handling. His subsequent client task reserves these files.
+The current C5q scope excludes this change; do not start against its active base.
+This brief requests no new engine export. If existing metadata cannot establish
+the qualified reference state, keep unresolved and name the missing fact in a
+CL-request before expanding implementation. C6n is an idle camera fixture, not
+permission to introduce generic camera defaults into this height-only task.
 
 ## Qualified input and result
 

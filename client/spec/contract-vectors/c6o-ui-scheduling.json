@@ -1,0 +1,962 @@
+{
+  "schema": 1,
+  "suite": "c6o",
+  "evidence_scope": "Supplied inputs only; no original process or engine execution. Entries and counters are explicit test inputs, not recorded native values. Queue vectors assume eligible supplied batches and specify no eligibility algorithm. Scheduling examples assume a counter stable between the admission read and compare-exchange; no concurrent interleavings or negative-counter runtime occurrence is claimed.",
+  "vectors": [
+    {
+      "id": "C6O-V01",
+      "rule": "C6O-SELECT-01",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V02",
+      "rule": "C6O-SELECT-02",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "found",
+        "entries": [],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V03",
+      "rule": "C6O-SELECT-01",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V04",
+      "rule": "C6O-SELECT-02",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "found",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": false,
+            "can_found": true
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V05",
+      "rule": "C6O-SELECT-01",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": false,
+            "can_found": false
+          },
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V06",
+      "rule": "C6O-SELECT-02",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "found",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": false,
+            "can_found": false
+          },
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": false,
+            "can_found": true
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V07",
+      "rule": "C6O-SELECT-01",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [
+          {
+            "owner": -1,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          },
+          {
+            "owner": 64,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V08",
+      "rule": "C6O-SELECT-02",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "found",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": false,
+            "can_work": false,
+            "can_found": true
+          },
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": false,
+            "can_found": true
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V09",
+      "rule": "C6O-SELECT-01",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": false,
+            "can_work": true,
+            "can_found": false
+          },
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": false,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V10",
+      "rule": "C6O-SELECT-02",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "found",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          },
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V11",
+      "rule": "C6O-SELECT-01",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [
+          {
+            "owner": 63,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V12",
+      "rule": "C6O-SELECT-02",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "found",
+        "entries": [
+          {
+            "owner": 63,
+            "resolved": true,
+            "can_work": false,
+            "can_found": true
+          }
+        ],
+        "lua_arguments": []
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V13",
+      "rule": "C6O-SELECT-03",
+      "operation": "selection_capability",
+      "input": {
+        "capability": "work",
+        "entries": [
+          {
+            "owner": 0,
+            "resolved": true,
+            "can_work": true,
+            "can_found": false
+          }
+        ],
+        "lua_arguments": [
+          12,
+          "ignored"
+        ]
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V14",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": 0
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V15",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": 1
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V16",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": -1
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V17",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": false,
+        "worker_counter": 1
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V18",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": true,
+        "shared_counter": 2,
+        "worker_present": true,
+        "worker_counter": 0
+      },
+      "expected": {
+        "returns": [
+          true
+        ]
+      }
+    },
+    {
+      "id": "C6O-V19",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": true,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": 9
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V20",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": true,
+        "shared_counter": -1,
+        "worker_present": true,
+        "worker_counter": 9
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V21",
+      "rule": "C6O-BUSY-02",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": false,
+        "shared_counter_mode": false,
+        "shared_counter": 1,
+        "worker_present": true,
+        "worker_counter": 1
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V22",
+      "rule": "C6O-BUSY-01",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": false,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": 1
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V23",
+      "rule": "C6O-BUSY-01",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [],
+        "on_ui_thread": true,
+        "provider_present": false,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": 1
+      },
+      "expected": {
+        "returns": [
+          false
+        ]
+      }
+    },
+    {
+      "id": "C6O-V24",
+      "rule": "C6O-BUSY-01",
+      "operation": "core_busy",
+      "input": {
+        "lua_arguments": [
+          false
+        ],
+        "on_ui_thread": true,
+        "provider_present": true,
+        "async_enabled": true,
+        "shared_counter_mode": false,
+        "shared_counter": 0,
+        "worker_present": true,
+        "worker_counter": 1
+      },
+      "expected": {
+        "returns": []
+      }
+    },
+    {
+      "id": "C6O-V25",
+      "rule": "C6O-DIRTY-01",
+      "operation": "pending_dirty_merge",
+      "input": {
+        "on_ui_thread": true,
+        "live_bits": [
+          11
+        ],
+        "pending_bits": [],
+        "suppress_merge": false,
+        "allocated_bits": 37
+      },
+      "expected": {
+        "live_bits": [
+          11
+        ],
+        "pending_bits": [],
+        "merge_calls": [],
+        "posted_events": []
+      }
+    },
+    {
+      "id": "C6O-V26",
+      "rule": "C6O-DIRTY-01",
+      "operation": "pending_dirty_merge",
+      "input": {
+        "on_ui_thread": true,
+        "live_bits": [
+          11
+        ],
+        "pending_bits": [
+          19
+        ],
+        "suppress_merge": false,
+        "allocated_bits": 37
+      },
+      "expected": {
+        "live_bits": [
+          11,
+          19
+        ],
+        "pending_bits": [],
+        "merge_calls": [
+          [
+            19,
+            true
+          ]
+        ],
+        "posted_events": []
+      }
+    },
+    {
+      "id": "C6O-V27",
+      "rule": "C6O-DIRTY-02",
+      "operation": "pending_dirty_merge",
+      "input": {
+        "on_ui_thread": true,
+        "live_bits": [
+          11
+        ],
+        "pending_bits": [
+          12
+        ],
+        "suppress_merge": false,
+        "allocated_bits": 37
+      },
+      "expected": {
+        "live_bits": [
+          11,
+          12
+        ],
+        "pending_bits": [],
+        "merge_calls": [
+          [
+            12,
+            true
+          ]
+        ],
+        "posted_events": [
+          "SerialEventScoreDirty"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V28",
+      "rule": "C6O-DIRTY-02",
+      "operation": "pending_dirty_merge",
+      "input": {
+        "on_ui_thread": true,
+        "live_bits": [
+          12
+        ],
+        "pending_bits": [
+          12
+        ],
+        "suppress_merge": false,
+        "allocated_bits": 37
+      },
+      "expected": {
+        "live_bits": [
+          12
+        ],
+        "pending_bits": [],
+        "merge_calls": [
+          [
+            12,
+            true
+          ]
+        ],
+        "posted_events": [
+          "SerialEventScoreDirty"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V29",
+      "rule": "C6O-DIRTY-01",
+      "operation": "pending_dirty_merge",
+      "input": {
+        "on_ui_thread": true,
+        "live_bits": [
+          11
+        ],
+        "pending_bits": [
+          12,
+          19
+        ],
+        "suppress_merge": true,
+        "allocated_bits": 37
+      },
+      "expected": {
+        "live_bits": [
+          11
+        ],
+        "pending_bits": [
+          12,
+          19
+        ],
+        "merge_calls": [],
+        "posted_events": []
+      }
+    },
+    {
+      "id": "C6O-V30",
+      "rule": "C6O-DIRTY-02",
+      "operation": "pending_dirty_merge",
+      "input": {
+        "on_ui_thread": true,
+        "live_bits": [
+          11,
+          19
+        ],
+        "pending_bits": [
+          8,
+          12,
+          18
+        ],
+        "suppress_merge": false,
+        "allocated_bits": 37
+      },
+      "expected": {
+        "live_bits": [
+          8,
+          11,
+          12,
+          18,
+          19
+        ],
+        "pending_bits": [],
+        "merge_calls": [
+          [
+            8,
+            true
+          ],
+          [
+            12,
+            true
+          ],
+          [
+            18,
+            true
+          ]
+        ],
+        "posted_events": [
+          "SerialEventScoreDirty"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V31",
+      "rule": "C6O-DIRTY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": true,
+        "skip_update": false,
+        "suppress_merge": false,
+        "counter": 1,
+        "counter_stable_during_admission": true
+      },
+      "expected": {
+        "steps": [
+          "refuse_active_update"
+        ],
+        "counter_after_admission": 1
+      }
+    },
+    {
+      "id": "C6O-V32",
+      "rule": "C6O-DIRTY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": true,
+        "skip_update": false,
+        "suppress_merge": false,
+        "counter": 0,
+        "counter_stable_during_admission": true
+      },
+      "expected": {
+        "steps": [
+          "merge_pending",
+          "compare_exchange_counter_0_to_1",
+          "dispatch_or_wake_update"
+        ],
+        "counter_after_admission": 1
+      }
+    },
+    {
+      "id": "C6O-V33",
+      "rule": "C6O-DIRTY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": false,
+        "skip_update": false,
+        "suppress_merge": false,
+        "counter": 0
+      },
+      "expected": {
+        "steps": [
+          "update",
+          "merge_pending"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V34",
+      "rule": "C6O-DIRTY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": false,
+        "skip_update": true,
+        "suppress_merge": true,
+        "counter": 0
+      },
+      "expected": {
+        "steps": [
+          "skip_update"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V35",
+      "rule": "C6O-QUEUE-01",
+      "operation": "queue_pump_order",
+      "input": {
+        "gameplay": [
+          "turn_start",
+          "unit_dirty"
+        ],
+        "intermediate": [],
+        "serial": [
+          "interface_mode_changed"
+        ],
+        "locks_available": true,
+        "eligible": true
+      },
+      "expected": {
+        "delivery": [
+          "turn_start",
+          "unit_dirty",
+          "interface_mode_changed"
+        ],
+        "queue_calls": [
+          "gameplay",
+          "intermediate",
+          "serial"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V36",
+      "rule": "C6O-QUEUE-01",
+      "operation": "queue_pump_order",
+      "input": {
+        "gameplay": [
+          "turn_end"
+        ],
+        "intermediate": [
+          "middle"
+        ],
+        "serial": [
+          "load_screen_close"
+        ],
+        "locks_available": true,
+        "eligible": true
+      },
+      "expected": {
+        "delivery": [
+          "turn_end",
+          "middle",
+          "load_screen_close"
+        ],
+        "queue_calls": [
+          "gameplay",
+          "intermediate",
+          "serial"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V37",
+      "rule": "C6O-QUEUE-02",
+      "operation": "gameplay_queue_pass",
+      "input": {
+        "lock_available": false,
+        "eligible_batch": [
+          "A"
+        ],
+        "callback_posts": {
+          "A": [
+            "B"
+          ]
+        }
+      },
+      "expected": {
+        "delivered": [],
+        "new_pending": [],
+        "unchanged_input_batch": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V38",
+      "rule": "C6O-QUEUE-02",
+      "operation": "gameplay_queue_pass",
+      "input": {
+        "lock_available": true,
+        "eligible_batch": [
+          "A",
+          "C"
+        ],
+        "callback_posts": {
+          "A": [
+            "B"
+          ]
+        }
+      },
+      "expected": {
+        "delivered": [
+          "A",
+          "C"
+        ],
+        "new_pending": [
+          "B"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V39",
+      "rule": "C6O-DIRTY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": false,
+        "skip_update": true,
+        "suppress_merge": false,
+        "counter": 0
+      },
+      "expected": {
+        "steps": [
+          "skip_update"
+        ]
+      }
+    },
+    {
+      "id": "C6O-V40",
+      "rule": "C6O-DIRTY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": true,
+        "skip_update": false,
+        "suppress_merge": true,
+        "counter": 0,
+        "counter_stable_during_admission": true
+      },
+      "expected": {
+        "steps": [
+          "merge_suppressed",
+          "compare_exchange_counter_0_to_1",
+          "dispatch_or_wake_update"
+        ],
+        "counter_after_admission": 1
+      }
+    },
+    {
+      "id": "C6O-V41",
+      "rule": "C6O-BUSY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": true,
+        "counter": -1,
+        "skip_update": false,
+        "suppress_merge": false,
+        "counter_stable_during_admission": true
+      },
+      "expected": {
+        "steps": [
+          "merge_pending",
+          "compare_exchange_counter_0_to_1",
+          "dispatch_or_wake_update"
+        ],
+        "counter_after_admission": -1
+      }
+    }
+  ]
+}

@@ -6,6 +6,17 @@ the game, engine, A6 or Astra in this task. The brief reports A6/Astra blocked w
 Steam runs elevated. Resume measurements only under a separately authorized,
 usable owner session; retain the T128 save identity and one consistent frame.
 
+## Current continuation: C6k, C6m and C6n
+
+The earlier capture proposals and A6 run report below are historical boundaries.
+C6k subsequently extracted measured raw16/XYZ at all 19,588 plot centres from
+the two preserved T129-idle dumps; C6l rechecked the full table. The seven values
+are no longer null in that qualified snapshot. [c6k-height-handoff.md](c6k-height-handoff.md)
+defines its use without claiming generic generation or independent reload.
+C6m recovers supplied-input H6 placement and its padded grid, with generation
+still 0/7. C6n adds the idle camera matrices/viewport and analytical projections;
+paired native pixels and the other load/re-entry phases remain unmeasured.
+
 ## MEASURE-C6H-HEIGHT — C6-WORLD-09, areas 2 and 5
 
 **C6j static continuation (see [c6j-height.md](c6j-height.md)).** Now settled: the seed
@@ -51,10 +62,11 @@ Seam tests require a separately identified wrapping map/profile.
 ## MEASURE-C6H-CAMERA — C6-CAMERA3D-08, areas 3 and 5
 
 Known: constructor defaults, 45-degree startup pitch/yaw zero, startup view and
-near 50, zoom formula/limits and focus-based pan bounds. Missing: final FOV/far
-getter values, actual client viewport, initial focus after load callbacks and
-complete owner view/projection matrix. Two getter paths reach protected stubs;
-analysis stopped at that boundary. No protection code was followed or bypassed.
+near 50, zoom formula/limits and focus-based pan bounds. C6n now resolves the
+startup getter inputs 60/4000 and supplies a linked T129-idle camera snapshot,
+view/projection matrices and actual 1914x1051 viewport; see [c6n-camera.md](c6n-camera.md).
+The earlier getter boundary is closed. Initial focus after load callbacks,
+selection identity and the separate load/re-entry phases below remain missing.
 
 Observe three phases separately: load completion before user input; first human
 active frame; first strategic toggle and return to 3D. Record selected entity,
@@ -68,6 +80,8 @@ camera or S1's fixed scene camera as native.
 
 Known: perspective/identity-world/viewport-depth mathematics, inclusive extent
 cull and ordinary UI rounding; render-in-world storage is a separate branch.
+C6n measures renderer/UI viewport and matrices in one T129-idle load, with
+analytical projected points. It does not measure corresponding native controls.
 Missing: actual physical-window/DPI/renderer conversion, camera-image generation
 at a wrap seam and behavior of clipping/occlusion beyond the anchor caller.
 

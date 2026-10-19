@@ -1,0 +1,122 @@
+{
+  "schema": "c6m-placement-contract-v1",
+  "status": "PARTIAL",
+  "role": "ANALYST 14a",
+  "inputs": {
+    "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+    "compiled_library_sha256": "86faac1e80634b0031a9df98889682fbc17ddc72341fc68fbf5b33e7ce4c1c7a",
+    "padding_dump_sha256": [
+      "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412",
+      "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82"
+    ]
+  },
+  "rules": [
+    {
+      "id": "C6M-H6-01",
+      "classification": "BINARY",
+      "summary": "Descending inclusive priorities; no occupancy clear between passes"
+    },
+    {
+      "id": "C6M-H6-02",
+      "classification": "BINARY",
+      "summary": "Expanded anchor enumeration and cube conversion"
+    },
+    {
+      "id": "C6M-H6-03",
+      "classification": "BINARY",
+      "summary": "Stateful ascending shuffle and CRT draw structure"
+    },
+    {
+      "id": "C6M-H6-04",
+      "classification": "BINARY+DATA",
+      "summary": "Enabled pattern registration and active-cell filter"
+    },
+    {
+      "id": "C6M-H6-05",
+      "classification": "BINARY",
+      "summary": "Mask/tag and claim-occupancy compatibility"
+    },
+    {
+      "id": "C6M-H6-06",
+      "classification": "BINARY",
+      "summary": "Bounds, atomic candidate acceptance and ordered append"
+    },
+    {
+      "id": "C6M-H6-07",
+      "classification": "BINARY",
+      "summary": "Supplied terrain mask to coarse class"
+    },
+    {
+      "id": "C6M-H6-08",
+      "classification": "BINARY+DATA",
+      "summary": "Four initialized orientation transforms on cube plane"
+    },
+    {
+      "id": "C6M-H6-09",
+      "classification": "BINARY+DATA",
+      "summary": "Explicit shuffle random draw budget"
+    }
+  ],
+  "library": {
+    "records": 299,
+    "enabled_patterns": 299,
+    "priority_counts": {
+      "1": 70,
+      "2": 69,
+      "3": 104,
+      "4": 56
+    },
+    "priority_passes": [
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "source_piece_identifiers_equal_record_indices": true
+  },
+  "validation": {
+    "exported_function_spans": 27,
+    "all_exported_spans_equal_prepared": true,
+    "supplied_input_vectors_passed": 59,
+    "vector_sha256": "c38edac5ffe8ac4430e2ffdf403ec2788c1f8c94a0b99eb0cda59463e8ff9a2a",
+    "text_hash_format": "UTF-8 with CRLF normalized to LF",
+    "original_function_executed": false,
+    "game_engine_client_executed": false,
+    "generated_named_heights_passed": 0,
+    "generated_named_heights_required": 7,
+    "generated_full_plot_table_passed": false,
+    "independent_reload_repeatability_checked": false,
+    "padding_coordinate_pairs_per_dump": 19588
+  },
+  "expected_named_raw16": [
+    15245,
+    15254,
+    15351,
+    23763,
+    15340,
+    9766,
+    9793
+  ],
+  "orientation_count": 4,
+  "owner_logical_grid": [
+    166,
+    118
+  ],
+  "owner_h6_grid": [
+    170,
+    122
+  ],
+  "owner_logical_to_h6_offset": [
+    2,
+    2
+  ],
+  "owner_explicit_shuffle_rand_calls": 33105235,
+  "unknown": [
+    "Map mask/tag input and initial occupancy from core state",
+    "CRT state on entry after pre-H6 draws",
+    "Per-tile order and coordinate transforms into H8",
+    "H7 pixel class masks and seven/full raster generation"
+  ]
+}

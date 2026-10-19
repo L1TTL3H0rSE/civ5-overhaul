@@ -1,0 +1,1130 @@
+{
+  "schema": "c6m-placement-v1",
+  "scope": "Supplied-input static contract vectors, not original-client capture or generated raster acceptance",
+  "cell_tuple": [
+    "x",
+    "y",
+    "pattern_mask",
+    "map_mask",
+    "pattern_tag",
+    "map_tag",
+    "claim",
+    "occupied"
+  ],
+  "vectors": [
+    {
+      "id": "C6M-V01",
+      "rule": "C6M-H6-01",
+      "op": "priorities",
+      "input": {
+        "maximum": -1
+      },
+      "expected": [],
+      "label": "Descending inclusive priority schedule"
+    },
+    {
+      "id": "C6M-V02",
+      "rule": "C6M-H6-01",
+      "op": "priorities",
+      "input": {
+        "maximum": 0
+      },
+      "expected": [
+        0
+      ],
+      "label": "Descending inclusive priority schedule"
+    },
+    {
+      "id": "C6M-V03",
+      "rule": "C6M-H6-01",
+      "op": "priorities",
+      "input": {
+        "maximum": 4
+      },
+      "expected": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "label": "Descending inclusive priority schedule"
+    },
+    {
+      "id": "C6M-V04",
+      "rule": "C6M-H6-02",
+      "op": "anchor",
+      "input": {
+        "dimensions": [
+          1,
+          1
+        ],
+        "xy": [
+          -2,
+          -2
+        ]
+      },
+      "expected": {
+        "count": 25,
+        "ordinal": 0,
+        "cube": [
+          -1,
+          -2,
+          3
+        ]
+      },
+      "label": "Identity grid transform; X outer, Y inner"
+    },
+    {
+      "id": "C6M-V05",
+      "rule": "C6M-H6-02",
+      "op": "anchor",
+      "input": {
+        "dimensions": [
+          2,
+          3
+        ],
+        "xy": [
+          -2,
+          -1
+        ]
+      },
+      "expected": {
+        "count": 42,
+        "ordinal": 1,
+        "cube": [
+          -1,
+          -1,
+          2
+        ]
+      },
+      "label": "Identity grid transform; X outer, Y inner"
+    },
+    {
+      "id": "C6M-V06",
+      "rule": "C6M-H6-02",
+      "op": "anchor",
+      "input": {
+        "dimensions": [
+          2,
+          3
+        ],
+        "xy": [
+          3,
+          4
+        ]
+      },
+      "expected": {
+        "count": 42,
+        "ordinal": 41,
+        "cube": [
+          1,
+          4,
+          -5
+        ]
+      },
+      "label": "Identity grid transform; X outer, Y inner"
+    },
+    {
+      "id": "C6M-V07",
+      "rule": "C6M-H6-03",
+      "op": "shuffle",
+      "input": {
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "draws": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "values": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "consumed": 3
+      },
+      "label": "Supplied draws; preserve current array between shuffles"
+    },
+    {
+      "id": "C6M-V08",
+      "rule": "C6M-H6-03",
+      "op": "shuffle",
+      "input": {
+        "values": [
+          3,
+          0,
+          1,
+          2
+        ],
+        "draws": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": {
+        "values": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "consumed": 3
+      },
+      "label": "Supplied draws; preserve current array between shuffles"
+    },
+    {
+      "id": "C6M-V09",
+      "rule": "C6M-H6-03",
+      "op": "shuffle",
+      "input": {
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "draws": [
+          1,
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "consumed": 3
+      },
+      "label": "Supplied draws; preserve current array between shuffles"
+    },
+    {
+      "id": "C6M-V10",
+      "rule": "C6M-H6-03",
+      "op": "shuffle",
+      "input": {
+        "values": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "draws": [
+          32767,
+          32767,
+          32767
+        ]
+      },
+      "expected": {
+        "values": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "consumed": 3
+      },
+      "label": "Supplied draws; preserve current array between shuffles"
+    },
+    {
+      "id": "C6M-V11",
+      "rule": "C6M-H6-03",
+      "op": "shuffle",
+      "input": {
+        "values": [],
+        "draws": []
+      },
+      "expected": {
+        "values": [],
+        "consumed": 0
+      },
+      "label": "Supplied draws; preserve current array between shuffles"
+    },
+    {
+      "id": "C6M-V12",
+      "rule": "C6M-H6-03",
+      "op": "shuffle",
+      "input": {
+        "values": [
+          5
+        ],
+        "draws": []
+      },
+      "expected": {
+        "values": [
+          5
+        ],
+        "consumed": 0
+      },
+      "label": "Supplied draws; preserve current array between shuffles"
+    },
+    {
+      "id": "C6M-V13",
+      "rule": "C6M-H6-03",
+      "op": "bounded_draw",
+      "input": {
+        "bound": 32767,
+        "draws": [
+          32766
+        ]
+      },
+      "expected": {
+        "value": 32766,
+        "consumed": 1
+      },
+      "label": "15-bit concatenation and 32-bit wrap, then modulo"
+    },
+    {
+      "id": "C6M-V14",
+      "rule": "C6M-H6-03",
+      "op": "bounded_draw",
+      "input": {
+        "bound": 32768,
+        "draws": [
+          1,
+          2
+        ]
+      },
+      "expected": {
+        "value": 2,
+        "consumed": 2
+      },
+      "label": "15-bit concatenation and 32-bit wrap, then modulo"
+    },
+    {
+      "id": "C6M-V15",
+      "rule": "C6M-H6-03",
+      "op": "bounded_draw",
+      "input": {
+        "bound": 1073741824,
+        "draws": [
+          3,
+          4,
+          5
+        ]
+      },
+      "expected": {
+        "value": 131077,
+        "consumed": 3
+      },
+      "label": "15-bit concatenation and 32-bit wrap, then modulo"
+    },
+    {
+      "id": "C6M-V16",
+      "rule": "C6M-H6-03",
+      "op": "bounded_draw",
+      "input": {
+        "bound": 4294967295,
+        "draws": [
+          32767,
+          32767,
+          32767
+        ]
+      },
+      "expected": {
+        "value": 0,
+        "consumed": 3
+      },
+      "label": "15-bit concatenation and 32-bit wrap, then modulo"
+    },
+    {
+      "id": "C6M-V17",
+      "rule": "C6M-H6-04",
+      "op": "active_cell",
+      "input": {
+        "mask": 4294967295,
+        "claim": 0
+      },
+      "expected": false,
+      "label": "Active if mask is not all ones or claim is nonzero"
+    },
+    {
+      "id": "C6M-V18",
+      "rule": "C6M-H6-04",
+      "op": "active_cell",
+      "input": {
+        "mask": 4294967295,
+        "claim": 1
+      },
+      "expected": true,
+      "label": "Active if mask is not all ones or claim is nonzero"
+    },
+    {
+      "id": "C6M-V19",
+      "rule": "C6M-H6-04",
+      "op": "active_cell",
+      "input": {
+        "mask": 0,
+        "claim": 0
+      },
+      "expected": true,
+      "label": "Active if mask is not all ones or claim is nonzero"
+    },
+    {
+      "id": "C6M-V20",
+      "rule": "C6M-H6-04",
+      "op": "active_cell",
+      "input": {
+        "mask": 4,
+        "claim": 0
+      },
+      "expected": true,
+      "label": "Active if mask is not all ones or claim is nonzero"
+    },
+    {
+      "id": "C6M-V21",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 1,
+        "pattern_tag": 1,
+        "map_tag": 1,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": true,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V22",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 2,
+        "pattern_tag": 0,
+        "map_tag": 0,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": false,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V23",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 1,
+        "pattern_tag": 1,
+        "map_tag": 2,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": false,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V24",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 1,
+        "pattern_tag": 0,
+        "map_tag": 2,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": true,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V25",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 0,
+        "map_mask": 2,
+        "pattern_tag": 1,
+        "map_tag": 2,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": true,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V26",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 0,
+        "pattern_tag": 1,
+        "map_tag": 2,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": true,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V27",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 0,
+        "map_mask": 0,
+        "pattern_tag": 0,
+        "map_tag": 0,
+        "claim": 1,
+        "occupied": 1
+      },
+      "expected": false,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V28",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 1,
+        "pattern_tag": 0,
+        "map_tag": 0,
+        "claim": 0,
+        "occupied": 1
+      },
+      "expected": true,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V29",
+      "rule": "C6M-H6-05",
+      "op": "cell_compatible",
+      "input": {
+        "pattern_mask": 1,
+        "map_mask": 1,
+        "pattern_tag": 1,
+        "map_tag": 0,
+        "claim": 1,
+        "occupied": 0
+      },
+      "expected": true,
+      "label": "Mask/tag compatibility and independent claim collision"
+    },
+    {
+      "id": "C6M-V30",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "claimed": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V31",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            -1,
+            0,
+            1,
+            2,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "claimed": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V32",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            -1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "claimed": []
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V33",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "claimed": []
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V34",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "claimed": []
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V35",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": true,
+        "claimed": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V36",
+      "rule": "C6M-H6-06",
+      "op": "candidate",
+      "input": {
+        "dimensions": [
+          2,
+          2
+        ],
+        "cells": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "accepted": false,
+        "claimed": []
+      },
+      "label": "Cells already transformed; rollback all provisional claims on any rejection"
+    },
+    {
+      "id": "C6M-V37",
+      "rule": "C6M-H6-07",
+      "op": "mask_class",
+      "input": {
+        "mask": 1
+      },
+      "expected": 0,
+      "label": "Coarse class from supplied mask; gameplay-to-mask writer remains separate"
+    },
+    {
+      "id": "C6M-V38",
+      "rule": "C6M-H6-07",
+      "op": "mask_class",
+      "input": {
+        "mask": 8192
+      },
+      "expected": 1,
+      "label": "Coarse class from supplied mask; gameplay-to-mask writer remains separate"
+    },
+    {
+      "id": "C6M-V39",
+      "rule": "C6M-H6-07",
+      "op": "mask_class",
+      "input": {
+        "mask": 16384
+      },
+      "expected": 2,
+      "label": "Coarse class from supplied mask; gameplay-to-mask writer remains separate"
+    },
+    {
+      "id": "C6M-V40",
+      "rule": "C6M-H6-07",
+      "op": "mask_class",
+      "input": {
+        "mask": 0
+      },
+      "expected": 2,
+      "label": "Coarse class from supplied mask; gameplay-to-mask writer remains separate"
+    },
+    {
+      "id": "C6M-V41",
+      "rule": "C6M-H6-07",
+      "op": "mask_class",
+      "input": {
+        "mask": 1048576
+      },
+      "expected": 1,
+      "label": "Coarse class from supplied mask; gameplay-to-mask writer remains separate"
+    },
+    {
+      "id": "C6M-V42",
+      "rule": "C6M-H6-07",
+      "op": "mask_class",
+      "input": {
+        "mask": 8193
+      },
+      "expected": 0,
+      "label": "Coarse class from supplied mask; gameplay-to-mask writer remains separate"
+    },
+    {
+      "id": "C6M-V43",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 0,
+        "cube": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V44",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 0,
+        "cube": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        -1,
+        0
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V45",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 0,
+        "cube": [
+          -2,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        -2,
+        1,
+        1
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V46",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 1,
+        "cube": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        -2,
+        3,
+        -1
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V47",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 1,
+        "cube": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "expected": [
+        -2,
+        4,
+        -2
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V48",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 1,
+        "cube": [
+          -2,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        -3,
+        2,
+        1
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V49",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 2,
+        "cube": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        4,
+        0,
+        -4
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V50",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 2,
+        "cube": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "expected": [
+        4,
+        -1,
+        -3
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V51",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 2,
+        "cube": [
+          -2,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        5,
+        1,
+        -6
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V52",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 3,
+        "cube": [
+          0,
+          0,
+          0
+        ]
+      },
+      "expected": [
+        2,
+        3,
+        -5
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V53",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 3,
+        "cube": [
+          1,
+          -1,
+          0
+        ]
+      },
+      "expected": [
+        1,
+        4,
+        -5
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V54",
+      "rule": "C6M-H6-08",
+      "op": "orientation",
+      "input": {
+        "slot": 3,
+        "cube": [
+          -2,
+          1,
+          1
+        ]
+      },
+      "expected": [
+        4,
+        2,
+        -6
+      ],
+      "label": "Exact initialized orientation on the cube plane"
+    },
+    {
+      "id": "C6M-V55",
+      "rule": "C6M-H6-09",
+      "op": "shuffle_draw_count",
+      "input": {
+        "anchors": 5,
+        "patterns": 3,
+        "orientations": 4,
+        "passes": 1
+      },
+      "expected": 29,
+      "label": "All sequence lengths <=32767; no assertion about entry RNG state"
+    },
+    {
+      "id": "C6M-V56",
+      "rule": "C6M-H6-09",
+      "op": "shuffle_draw_count",
+      "input": {
+        "anchors": 25,
+        "patterns": 299,
+        "orientations": 4,
+        "passes": 5
+      },
+      "expected": 37745,
+      "label": "All sequence lengths <=32767; no assertion about entry RNG state"
+    },
+    {
+      "id": "C6M-V57",
+      "rule": "C6M-H6-09",
+      "op": "shuffle_draw_count",
+      "input": {
+        "anchors": 20740,
+        "patterns": 299,
+        "orientations": 4,
+        "passes": 5
+      },
+      "expected": 31317395,
+      "label": "All sequence lengths <=32767; no assertion about entry RNG state"
+    },
+    {
+      "id": "C6M-V58",
+      "rule": "C6M-H6-03",
+      "op": "bounded_draw",
+      "input": {
+        "bound": 1073741823,
+        "draws": [1, 2, 3]
+      },
+      "expected": {
+        "value": 32770,
+        "consumed": 2
+      },
+      "label": "Covered range appends ones, not random draw bits; third draw remains unused"
+    },
+    {
+      "id": "C6M-V59",
+      "rule": "C6M-H6-09",
+      "op": "shuffle_draw_count",
+      "input": {
+        "anchors": 21924,
+        "patterns": 299,
+        "orientations": 4,
+        "passes": 5
+      },
+      "expected": 33105235,
+      "label": "Owner H6 input is padded170x122 before anchor expansion; incoming RNG state remains unknown"
+    }
+  ]
+}

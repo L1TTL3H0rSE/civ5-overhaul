@@ -1,0 +1,249 @@
+{
+  "schema": "c6n-camera-snapshot/1",
+  "classification": "MEASURED two idle dumps from one load; not independent loads",
+  "phase": "Turn 129, 775 BC, idle after loading m2ref-T128, France Back, Venice Refuse, CHOOSE PRODUCTION pending; before strategic round trip",
+  "inputs": {
+    "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+    "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff"
+  },
+  "static_startup_getters": {
+    "fov_parameter": 60.0,
+    "far": 4000.0
+  },
+  "matrix_convention": "row-major storage, row-vector multiplication, right-handed camera forward -Z, NDC depth 0..1",
+  "snapshots": [
+    {
+      "id": "A6-r5c-idle-1",
+      "dump_sha256": "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412",
+      "dump_bytes": 2976301356,
+      "dump_timestamp_utc": "2026-10-18T23:07:10+00:00",
+      "semantic_sha256": "f6fed3ad519cafde3d4c2a92b173393c50d5b1d5eaee6693e2838e39b8c723dd",
+      "values": {
+        "fov_y_degrees": 28.879255294799805,
+        "aspect": 1.8211227655410767,
+        "near": 50.0,
+        "far": 4000.0,
+        "eye": [
+          -1120.07080078125,
+          -1853.233642578125,
+          424.2640686035156
+        ],
+        "zoom": {
+          "step": 2.0,
+          "base_height": 50.0,
+          "minimum": 11.0,
+          "maximum": 20.5,
+          "u": 14.255553245544434
+        },
+        "camera_to_world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          0.0,
+          -0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          -1120.07080078125,
+          -1853.233642578125,
+          424.2640686035156,
+          1.0
+        ],
+        "view": [
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071067690849304,
+          -0.7071067690849304,
+          0.0,
+          -0.0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          1120.07080078125,
+          1010.43408203125,
+          -1610.43408203125,
+          0.9999999403953552
+        ],
+        "projection": [
+          2.1325252056121826,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.88358998298645,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0126582384109497,
+          -1.0,
+          0.0,
+          0.0,
+          -50.632911682128906,
+          0.0
+        ],
+        "inverse_view": [
+          1.0000001192092896,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071068286895752,
+          0.7071068286895752,
+          0.0,
+          0.0,
+          -0.7071068286895752,
+          0.7071068286895752,
+          0.0,
+          -1120.071044921875,
+          -1853.2340087890625,
+          424.2641296386719,
+          1.0000001192092896
+        ],
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1914,
+          "height": 1051,
+          "min_depth": 0.0,
+          "max_depth": 1.0
+        },
+        "camera_image_count": 1,
+        "wrap_x": false,
+        "camera_image_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "A6-r5c-idle-2",
+      "dump_sha256": "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82",
+      "dump_bytes": 2977609132,
+      "dump_timestamp_utc": "2026-10-18T23:08:30+00:00",
+      "semantic_sha256": "f6fed3ad519cafde3d4c2a92b173393c50d5b1d5eaee6693e2838e39b8c723dd",
+      "values": {
+        "fov_y_degrees": 28.879255294799805,
+        "aspect": 1.8211227655410767,
+        "near": 50.0,
+        "far": 4000.0,
+        "eye": [
+          -1120.07080078125,
+          -1853.233642578125,
+          424.2640686035156
+        ],
+        "zoom": {
+          "step": 2.0,
+          "base_height": 50.0,
+          "minimum": 11.0,
+          "maximum": 20.5,
+          "u": 14.255553245544434
+        },
+        "camera_to_world": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          0.0,
+          -0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          -1120.07080078125,
+          -1853.233642578125,
+          424.2640686035156,
+          1.0
+        ],
+        "view": [
+          0.9999999403953552,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071067690849304,
+          -0.7071067690849304,
+          0.0,
+          -0.0,
+          0.7071067690849304,
+          0.7071067690849304,
+          0.0,
+          1120.07080078125,
+          1010.43408203125,
+          -1610.43408203125,
+          0.9999999403953552
+        ],
+        "projection": [
+          2.1325252056121826,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3.88358998298645,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.0126582384109497,
+          -1.0,
+          0.0,
+          0.0,
+          -50.632911682128906,
+          0.0
+        ],
+        "inverse_view": [
+          1.0000001192092896,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.7071068286895752,
+          0.7071068286895752,
+          0.0,
+          0.0,
+          -0.7071068286895752,
+          0.7071068286895752,
+          0.0,
+          -1120.071044921875,
+          -1853.2340087890625,
+          424.2641296386719,
+          1.0000001192092896
+        ],
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1914,
+          "height": 1051,
+          "min_depth": 0.0,
+          "max_depth": 1.0
+        },
+        "camera_image_count": 1,
+        "wrap_x": false,
+        "camera_image_translation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "limits": [
+    "T129 idle snapshot only; dump filenames retain T128 input name",
+    "Selection identity and recenter cause UNKNOWN",
+    "Load-complete, first-active and strategic-return cameras UNKNOWN",
+    "Viewport is renderer/UI projection extent; physical window, DPI and screen conversion UNKNOWN",
+    "Projection results in vectors are ANALYTICAL, not observed anchor controls or native pixels",
+    "No GPU occlusion, depth/w clipping or wrap-image conformance claim"
+  ]
+}
