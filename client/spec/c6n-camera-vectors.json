@@ -1,8 +1,8 @@
 {
   "schema": "c6n-camera-vectors/1",
   "source_snapshot": "c6n-camera.json",
-  "source_snapshot_sha256": "a67d106209b07212469a53cee7810680b82fd8c97684ef0cc59586d21fb18d56",
-  "height_table_sha256": "fd4195f42759509400ff9a60bc2b533431c23df54abf33b79564ba4377e19826",
+  "source_snapshot_sha256": "2e25c0ff2cc1bec3778b8f7c0e9800d0ee63fdecb2119c27d57ef59acd90b9c0",
+  "height_table_sha256": "f9b2a54cff833374e068045339297443e5f9bfea77f28f719cd3355257a81b60",
   "classification": "ANALYTICAL only; expected positions were not read from native controls",
   "matrix_convention": "row-major storage, row-vector multiplication, right-handed camera forward -Z, NDC depth 0..1",
   "vectors": [
@@ -279,5 +279,6 @@
     "Null depth expectations impose no depth equality",
     "Behind-camera sentinel proves homogeneous arithmetic only, not visibility",
     "Native FPU/SIMD last bits are not prescribed by analytical vectors"
-  ]
+  ],
+  "text_hash_format": "UTF-8 with CRLF normalized to LF"
 }

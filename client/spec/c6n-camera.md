@@ -61,6 +61,11 @@ camera-space sentinels: near/far centre, four viewport edges and a point behind
 the camera. None is labelled a measured anchor position. Null expected depth
 imposes no depth equality; the behind-camera case prescribes arithmetic only.
 
+The vector file's `source_snapshot_sha256` and `height_table_sha256` cover UTF-8
+file bytes after replacing CRLF with LF, as its `text_hash_format` states.
+This makes the text provenance pins stable across Git's newline conversion;
+it does not change the binary32 semantic hash or the original binary/dump hashes.
+
 The seven world expectations use 70-digit decimal evaluation of the measured
 working matrices, cross-checked independently against pose axes and scalar
 perspective mathematics. Maximum screen/depth-coordinate discrepancy between
@@ -73,8 +78,13 @@ Private verification passes the two snapshot digests, 14 analytical vectors,
 seven independent pose checks and four intentional corruption rejections
 (matrix, viewport, duplicate dump identity and eye). The private extractor
 rehashes both complete dumps and both executable inputs and checks the live
-camera chain. These are extraction/numerical checks, not additions to the
-shared `contract_vectors.py` suite and not native pixel conformance.
+camera chain. These are extraction/numerical checks, not native pixel conformance.
+
+The public command `python -B client/tools/contract_vectors.py --suite c6n --self-test`
+checks the linked text hashes, pinned camera semantics, 14 analytical vectors and
+15 corruptions. Seven sentinel identities are fixed before evaluating their
+coordinates. Independent review rejected seven further coherent/null corruptions
+and verified both LF and CRLF fixtures. This suite needs only public spec inputs.
 
 An implementer may use the measured snapshot as an explicitly named A6-r5c
 T129-idle fixture. General load behavior still requires a camera provider and

@@ -51,10 +51,11 @@ Seam tests require a separately identified wrapping map/profile.
 ## MEASURE-C6H-CAMERA — C6-CAMERA3D-08, areas 3 and 5
 
 Known: constructor defaults, 45-degree startup pitch/yaw zero, startup view and
-near 50, zoom formula/limits and focus-based pan bounds. Missing: final FOV/far
-getter values, actual client viewport, initial focus after load callbacks and
-complete owner view/projection matrix. Two getter paths reach protected stubs;
-analysis stopped at that boundary. No protection code was followed or bypassed.
+near 50, zoom formula/limits and focus-based pan bounds. C6n now resolves the
+startup getter inputs 60/4000 and supplies a linked T129-idle camera snapshot,
+view/projection matrices and actual 1914x1051 viewport; see [c6n-camera.md](c6n-camera.md).
+The earlier getter boundary is closed. Initial focus after load callbacks,
+selection identity and the separate load/re-entry phases below remain missing.
 
 Observe three phases separately: load completion before user input; first human
 active frame; first strategic toggle and return to 3D. Record selected entity,
@@ -68,6 +69,8 @@ camera or S1's fixed scene camera as native.
 
 Known: perspective/identity-world/viewport-depth mathematics, inclusive extent
 cull and ordinary UI rounding; render-in-world storage is a separate branch.
+C6n measures renderer/UI viewport and matrices in one T129-idle load, with
+analytical projected points. It does not measure corresponding native controls.
 Missing: actual physical-window/DPI/renderer conversion, camera-image generation
 at a wrap seam and behavior of clipping/occlusion beyond the anchor caller.
 
