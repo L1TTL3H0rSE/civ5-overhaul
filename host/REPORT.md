@@ -1,3 +1,40 @@
+# C6t / C6u analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
+
+C6t qualifies local clock-read order, uint32 baseline selection and conditional
+forwarding of a supplied finite binary32 value. Four BINARY rules, one separately
+attributed API-unit rule and one UNKNOWN boundary; 16 literal examples and 33
+corruptions. Independent review covers all initialization combinations, 144
+unsigned boundary pairs, 32 forwarding combinations, 16 exact widening patterns,
+46 malformed inputs and actual LF/CRLF copies. The review corrected an impossible
+completed-helper reachability combination. Generated float bits, live FPU control,
+cadence, callback execution, lifecycle and the complete frame remain unqualified.
+
+C6u accepts five supplied primitives: classification, directed edges, local
+adjacency selection, ordered closed reciprocal cycles and explicit jitter-site
+counts. Its 47 literal outcomes, 32 domain rejections and 14 corruptions pass.
+An independent source review rejected the draft's clean open-chain termination;
+the accepted public domain excludes terminal/open graphs. Constructor/sentinel
+bytes are not assumed zero; scheduled phase completion and stable objects are
+conditions, not findings. The private conditional grid replay is separate from
+the public oracle and does not establish owner initialization. Transitive helper
+RNG, later selection and the total pre-H6 offset remain open. Generated raw16: 0/7.
+
+Source, public-checker and four-file continuation/hook reviews have no remaining
+findings. Eight author files retain their reviewed committed bytes. Integration:
+59/59 commands PASS, 27 suites plus self-tests. Unit discovery host/stand/bench/play
+67/148/65/31, skipped 3/34/2/2 and one expected failure in bench. Native checks
+were not enabled; the isolated checkout has no legacy host executable/DB inputs.
+Patch application x86 11 / x64 17 PASS, with existing whitespace warnings.
+Logs: `E:\civ5-c6t-20261019\analysis\integration`. Only acceptance prose changed
+after the combined check run. No original game, native function, client, engine or
+NoCEG was executed. Private read-only source investigations are separate work.
+
+Fable receives the public filenames after the main push. The measured-height
+implementer still waits for accepted C5q main, world-provider/context7 ownership
+and engine:none. No active Fable worker or product file was changed.
+
 # C6r / C6s analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.** No product implementation.
