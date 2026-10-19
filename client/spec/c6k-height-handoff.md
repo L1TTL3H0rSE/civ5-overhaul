@@ -1,25 +1,26 @@
 # C6k measured plot-centre height: implementer handoff
 
-**Contract-only implementation brief under decision 145 / role 14a.** Use this
-document, `c6k-height-table.json` and the `c6k` checker. Do not read executables,
-private dumps, decompilation or `host/work/analysis`. **C6y is already active on
-`codex/C6y` from accepted C5q/main; continue its existing clean implementer and
-do not launch a duplicate.** Fable reply4 agrees the world initialization and
-static-binding blocks in `m2.cpp`, GridToWorld fallback in `m2_providers.cpp`,
-HexToWorld raw-input/fallback in `m2_renderapi.cpp`, and SetHexPosition conversion
-in `m2_handles.cpp`. Other C5r regions remain Fable's. Reply5 additionally agrees
-one block at the beginning of `m4_save.cpp::privateRoot()`: `CIV5_C6Y=1` admits
-only `E:/civ5-c6y-20261019/saves`. Preserve every existing task branch and
-containment check. This is a separate, explicit extension of the four-block
-agreement; the qualified C6y bundle remains CL20 after merging newer main.
+**Implemented and accepted in C6y within the qualified snapshot scope,
+19 October 2026.** Clean implementation uses this document,
+`c6k-height-table.json` and the `c6k` checker. Do not read executables,
+private dumps, decompilation or `host/work/analysis`.
 
-Current acceptance is open. The qualified live provider and an ordinary capture
-reach the real hidden SVRangeStrikeButton anchor in CityBannerManager. Missing
-projection/visibility stops that callback before its ordinary city banner.
-This is a concrete visual blocker, not visible-label acceptance. Native M2
-also needs the isolated-root admission to restore accepted context104/GameMenu;
-the inherited 119-context floor does not waive this 120-to-119 difference.
-Keep data checks, real consumer integration and visual acceptance distinct.
+C6y product `c865a80` includes accepted C5r/main `59938de`. Fable reply4
+agrees the world initialization/static-binding blocks in `m2.cpp`, GridToWorld
+fallback in `m2_providers.cpp`, HexToWorld raw-input/fallback in
+`m2_renderapi.cpp`, and SetHexPosition conversion in `m2_handles.cpp`.
+Reply5 agrees one first-priority block in `m4_save.cpp::privateRoot()`:
+`CIV5_C6Y=1` admits only `E:/civ5-c6y-20261019/saves`. Every other task branch,
+including C5R, and containment checks remain. The qualified bundle stays CL20.
+
+[Observed acceptance](c6y-integration-acceptance.md) records the actual qualified
+provider and hidden SVRangeStrikeButton anchor. Missing projection/visibility
+stops the callback before its ordinary city banner; visible placement remains
+BLOCKED. GameMenu104 is recovered and standard M2 preserves 120 contexts;
+resumed ordinary 116 is a separate phase. M3 preserves accepted C5r/CL20's
+partial H130 result, with no measured C6k calls outside the static mode.
+Data checks, real consumer integration and visual acceptance remain distinct.
+The existing implementation/review are complete; decision 152 pauses new work.
 
 This brief requests no new engine export. If existing metadata cannot establish
 the qualified reference state, keep unresolved and name the missing fact in a

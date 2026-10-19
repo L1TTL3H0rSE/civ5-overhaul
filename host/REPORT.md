@@ -1,3 +1,39 @@
+# C6y measured-snapshot integration
+
+**Accepted bounded integration; client PARTIAL, visual BLOCKED — Astra,
+19 October 2026.** The actual world provider now supplies measured XYZ to
+original CityBannerManager in the qualified static T129/CL20 snapshot. The
+finite point reaches the hidden SVRangeStrikeButton.Anchor at line 1009;
+missing projection/visibility aborts before ordinary TeamCityBanner1041.
+Fresh frames and draw manifests do not show placed world city banners.
+This accepts the provider/consumer connection and records its display blocker;
+it does not turn the one-snapshot table into a universal terrain generator.
+
+Product c865a80 includes accepted C5r/main 59938de. Fable's four approved
+connection blocks and additional exact C6y save-root admission preserve C5r.
+Ordinary integrated5: one measured point, 15 hidden refusals, unchanged
+state/save, successful core close, 116 resumed contexts including recovered
+GameMenu104. Standard M2 separately preserves the exact 120 accepted IDs.
+M1 707/707 and three P2 hashes pass; SV retains 915/22/131. M3 reaches H130 with
+2 decisions/5 actions and the same single M3-path UnitPanel1988 audit failure.
+Pending observation matches public C5r; all 101 M3 height calls stay unresolved.
+The full C5r raw trace is unavailable, so no complete command-list equality
+is claimed. Own 13 commands, seq 6/7 anchors, native exit 2 versus wrapper 0,
+and the remaining listener/display limitations are recorded explicitly.
+
+[Full bounded acceptance](../client/spec/c6y-integration-acceptance.md) separates
+component, actual dispatch, ordinary consumer, native compatibility and visual
+results. Unchanged provider05 numerical evidence is reused by exact object
+identity; synthetic full-map coverage is not live UI coverage. Final independent
+review has no actionable findings; parent verified its 70 artifact pins.
+Required 67 project checks passed on the combined product; post-merge checks
+and exact tree identity are in E:/civ5-c6y-20261019/parent-acceptance-merged.
+Only acceptance documentation follows the frozen product; no engine edit.
+
+Owner decision 152: finish existing work, start no new wave. The running-process
+cancellation fixture is closed with OS exit proof and FAILED_ACQUISITION;
+G0 remains uncaptured. No further fixture/game session or research task starts.
+
 # C6z analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
