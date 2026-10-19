@@ -17,6 +17,11 @@ shuffle draws for supplied inputs, with 59 public vectors. H6 receives a padded
 map masks/tags, RNG state and downstream tile/raster ordering are still open.
 The historical unavailable-body boundary below has been superseded for analysis.
 
+**C6p continuation, 19 October:** [c6p-h6-inputs.md](c6p-h6-inputs.md)
+qualifies the scalar map-cell writer, padded coordinates and captured T129 idle
+fields for all 19,588 cells. The derived grid is not an observed H6 entry grid;
+indirect mutations, earlier RNG work and generated heights remain open.
+
 Earlier C6k boundary, stated exactly:
 
 1. The height-blend dispatcher enters H6 through one of 39 CEG thiscall stubs. The code in

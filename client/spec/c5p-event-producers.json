@@ -3,8 +3,8 @@
  "task": "C5p",
  "exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
  "aliases": {
-  "EXE-C5P-QUEUE": "Shared queued event template of the exe's gameplay-event queue: per event type one message record {size, type id, header, body}; appended under a critical section into the current half of a double buffer; the Lua Events.X.Call route and the native producer use the same template (same size and type id). Delivery to Lua is through the per-type handler slot table (base + type*8). Immediate dispatch calls that slot directly.",
-  "EXE-C5P-REGISTRY": "Event-type registration sequence: one registrar per event pushes the Lua event name string and registers it for a numeric type id (e.g. ActivePlayerTurnStart=0x7c). Gives the authoritative type id -> Lua name map for the queued gameplay events.",
+  "EXE-C5P-QUEUE": "Queued event templates: records append under a critical section to the writable buffer of the queue selected by that producer. The matching per-type handler table delivers each record. C6q resolves the checked AI-status routes to intermediate and the checked native ActivePlayerTurnStart/UI-thread ScoreDirty routes to gameplay; an event name or type id alone does not identify a queue. Immediate dispatch is a distinct entry.",
+  "EXE-C5P-REGISTRY": "Event registration binds Lua names and methods to record kinds and handler slots within a queue family. C6q joins the checked name, factory, Add/Call bridge, selector and listener table; numeric type ids are not globally unique queue identities.",
   "EXE-C5P-UIVT": "The exe's internal user-interface vtable: same order as vp-src ICvDLLUserInterface.h CvDLLInterfaceIFaceBase (ICvUserInterface1 minus QueryInterface/Destroy). Cross-checked by the analyst names of slots 22 (ClearSelectionList), 25 (VisuallyDeselectUnit), 62/63 (isDirty/setDirty) and by isDirty/setDirty call shapes in the update routine. The ICvUserInterface2 adapter vtable has 152 slots: slot 150 is the AddPopup(type,int[],bool[]) overload, slot 151 PublishRemotePlayerTurnStart.",
   "EXE-C5P-UTILVT": "The exe's ICvEngineUtility vtable (vp-src ICvDLLUtility.h order): slot 158 GameplayUnitShouldDimFlag, slot 205 PublishActivePlayer.",
   "EXE-C5P-FLUSH": "The per-frame interface update routine: runs when the UI-busy flag is clear, returns early while the game is paused, drains deferred popups, runs the auto unit cycle, then tests and clears dirty bits in a fixed order, posting one event per handled bit.",
@@ -340,7 +340,7 @@
     "EXE-C5P-UIVT slot 48",
     "EXE-C5P-QUEUE types 0x23/0x24 equal to the Lua Call templates of the two AIProcessing events"
    ],
-   "control_flow": "Switch on eStatus: 0 -> type-0x23 record, 1 -> type-0x24 record, 2 -> type-0x25 record; any other value returns. The player id is stored, then the tag is copied with strncpy(...,63) when non-NULL. queued (EXE-C5P-QUEUE)."
+   "control_flow": "Switch on eStatus: 0 -> type-0x23 record, 1 -> type-0x24 record, 2 -> type-0x25 record; any other value returns. The player id is stored, then the tag is copied with strncpy(...,63) when non-NULL. These native records use the intermediate queue; the checked Lua start/end Call paths use the same queue (C6Q-ROUTE-01/02). Status 2 Lua name remains unresolved."
   },
   {
    "id": "C5P-TURN-06",
@@ -986,7 +986,7 @@
   {
    "id": "C5P-QUEUE-01",
    "area": "queue",
-   "callback": "gameplay event queue ordering",
+   "callback": "per-queue append order and normal admitted-batch order",
    "status": "BINARY",
    "lua_event": null,
    "args": [],
@@ -996,7 +996,7 @@
     "EXE-C5P-QUEUE",
     "EXE-C5P-FLUSH"
    ],
-   "control_flow": "Every row above except InterfaceModeChanged posts into one queue; records are appended under one lock into the current buffer half, so their relative order is the posting order. Publish*/SetEndTurnBlockingChanged/UpdateEndTurn/RemoveNotification/AddPopup/ScoreDirty post at call time; all other dirty events post during the next interface flush, i.e. AFTER every callback the DLL made before that frame's flush. CityInfoDirty is dispatched synchronously only when this queue is empty, so it never overtakes queued records."
+   "control_flow": "Records append under the selected queue lock in posting order. A normal consumer walks its admitted batch in stored order; gameplay dispatch uses only the new suffix after preparation. This is not a total order across queues or across eligibility/lifetime changes. C6q resolves the checked AI-status paths to intermediate, while checked native ActivePlayerTurnStart and UI-thread ScoreDirty use gameplay. Other dirty posts occur at their flush handlers. Earlier blanket single-queue and total-delivery-order claims are withdrawn; use C6q for route and normal-drain boundaries."
   },
   {
    "id": "C5P-QUEUE-02",
@@ -1010,8 +1010,8 @@
    "evidence": [
     "EXE-C5P-QUEUE"
    ],
-   "control_flow": "The routine that swaps the buffer halves and calls the per-type slots, and the order between the gameplay queue and the second queue (InterfaceModeChanged, LoadScreenClose), were not located.",
-   "boundary": "the drain reaches the handler table only by computed index; no static reference found"
+   "control_flow": "C6o/C6q identify normal gameplay/intermediate consumers and a local pump that calls gameplay, intermediate, then serial. C6q also qualifies buffer swap/reentry, the gameplay synchronization call boundary and supplied cross-queue examples. The complete application-frame relationship, record/replay, gameplay eligibility/retention/cancellation and native AI-phase busy values remain unresolved in these accepted contracts.",
+   "boundary": "Local entry-point order is known; a complete frame policy and arbitrary cross-queue total order are not established. Follow c6q-event-routing.md and c6o-open-questions.md."
   }
  ],
  "vectors": [
@@ -1495,10 +1495,10 @@
    "rows": [
     "C5P-QUEUE-01"
    ],
-   "event": "all queued events",
+   "event": "records selected for one normal admitted batch of one queue",
    "arity": 0,
    "payload": {},
-   "order": "delivery order == posting order; flush-posted dirties after the frame's earlier callbacks"
+   "order": "stored order within that admitted batch; gameplay delivers its new suffix only; no total order across queues or eligibility changes"
   }
  ],
  "counts": {

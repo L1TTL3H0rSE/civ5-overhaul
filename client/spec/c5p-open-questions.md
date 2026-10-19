@@ -13,13 +13,21 @@ C5p/CL18 boundary and interim policy; it is not evidence that the newly identifi
 helpers are still unknown. Follow-up engine questions are in
 [c6o-open-questions.md](c6o-open-questions.md).
 
-## Q1. Gameplay-queue drain point (C5P-QUEUE-02) — UNKNOWN
+## Q1. Complete frame policy (C5P-QUEUE-02) — UNKNOWN
 
-The exe posts every turn/dirty/popup/notification event into one FIFO queue; the drain reaches the per-type Lua
-handler only through a computed table index, so the routine and its frame position were not located statically.
-**Client rule until measured:** deliver call-time rows in CL3 stream order; deliver flush-posted dirties after all
-callbacks of the same engine step (C5P-QUEUE-01). InterfaceModeChanged and LoadScreenClose use a second queue whose
-order against the first is UNKNOWN — keep stream order, do not reorder.
+[c6q-event-routing.md](c6q-event-routing.md) corrects the old single-queue
+description: checked AI-status routes use intermediate, while checked native
+ActivePlayerTurnStart and UI-thread ScoreDirty use gameplay. Normal gameplay
+delivery selects a suffix; intermediate swaps buffers and delivers once under
+its reentry lock. Stored order is qualified per admitted batch, not globally.
+The identified local pump calls gameplay, intermediate, then serial. Its
+supplied cross-queue examples do not establish one pump per application frame,
+complete gameplay record lifetime, or busy values inside AI callbacks.
+
+**Client policy:** retain the existing CL stream/flush order as explicitly
+interim where the enclosing path is unresolved. Carry the C6q route correction
+and the CL requests in [c6o-open-questions.md](c6o-open-questions.md) into the
+next engineering brief; do not infer a complete scheduler from event names.
 
 ## Q2. setDirty from a non-UI thread (C5P-DIRTY-04) — UNKNOWN
 

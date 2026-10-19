@@ -147,8 +147,10 @@ transforms, coast rasterization or the seven resulting sums.
 
 ## What remains to close C6-WORLDZ-09
 
-1. Recover the input map masks/tags, integer transforms and initial occupancy
-   from the save/core-to-renderer path, preserving its exact map dimensions.
+1. [C6p](c6p-h6-inputs.md) establishes the scalar map-cell writer, initial
+   occupancy and (+2,+2) padded coordinates, with qualified T129 idle inputs.
+   Establish the exact generation-entry grid and exclude indirect mutations
+   before treating those derived values as H6 inputs.
 2. Establish the CRT generator state on H6 entry by accounting for all earlier
    draws, including coast processing and any indirect or worker-thread paths.
 3. Reproduce the H6 ordered placement sequence, then the tile assignment,

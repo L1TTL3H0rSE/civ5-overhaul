@@ -1,3 +1,42 @@
+# C6p / C6q analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.** Two independently reviewed
+contracts and public-only checkers; no client/engine implementation in this wave.
+
+C6p qualifies the map-cell scalar writer, initially false occupancy and the
+owner's (+2,+2) padded coordinates. Independent loaded-code/getter checks and
+fresh full dump hashes support all 19,588 captured T129 idle rows and 25 feature
+metadata records. The derived 20,740-cell grid includes 1,152 border cells;
+it is not an observed generation-entry grid. The checker covers 49 valid and
+13 malformed inputs, rejects 14 contract/vector corruptions and accepts LF/CRLF.
+Review additionally checks 8,064 supplied combinations and embedded-NUL rejection.
+Complete indirect mutations, coast/RNG input, generated raw16 and reload remain
+unproven: **0/7 generated named heights**.
+
+C6q links checked native/Lua AI progress routes to intermediate and checked
+native active-turn-start/UI-thread score routes to gameplay. Normal intermediate
+swap/reentry and next-drain posts are bounded. Gameplay calls the synchronization
+helper for any nonempty resulting delivery buffer, including retained-only,
+then delivers only the new suffix. Twenty-four supplied examples and 25
+corruptions qualify routes, drains and local cross-queue behavior. Review checks
+48 original/prepared spans (4,635 bytes), registration/listener and SDK slot
+links, 193 additional supplied cases and all expected-result mutations.
+No wait-completion, AI-phase busy, complete record lifecycle or whole-frame
+runtime acceptance follows from these static boundaries.
+
+The C5p blanket single-queue/total-order claim is corrected in its Markdown,
+JSON and schema vector. Counts remain 32 rows/32 schema vectors. New CL requests
+and current interim limits are in `client/spec/c6o-open-questions.md`.
+
+Acceptance: **51/51 commands PASS**, 23 suites plus all self-tests. Unit discovery
+host/stand/bench/play: 67/148/65/31, skipped 3/34/2/2 and one expected failure in
+bench. Native tests were not enabled; the isolated checkout has no legacy host
+executable/DB inputs. Patch application x86 11 / x64 17 PASS with existing
+whitespace warnings. Logs: `E:\civ5-c6p-20261019\analysis\integration`.
+Both source commits and the narrow legacy-document integration have independent
+Ship verdicts. C6r/C6s names are protected for the next bounded analyst wave;
+the height implementer still waits for accepted C5q main, with no engine export.
+
 # C6m / C6n / C6o analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.** Three independently reviewed
