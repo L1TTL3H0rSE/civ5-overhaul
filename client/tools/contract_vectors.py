@@ -754,8 +754,12 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6", "c6k", "c6n", "c6m", "c6o", "c6p", "c6q", "c6r", "c6s", "c6t", "c6u", "c6v"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6", "c6k", "c6n", "c6m", "c6o", "c6p", "c6q", "c6r", "c6s", "c6t", "c6u", "c6v", "c6w"), default="c2")
     args = parser.parse_args()
+    if args.suite == "c6w":
+        from c6w_class_check import validate
+        validate(Path(__file__).resolve().parents[1] / "spec", args.self_test)
+        return
     if args.suite == "c6v":
         from c6v_sample_check import validate
         print(json.dumps(validate(Path(__file__).resolve().parents[1] / "spec", args.self_test)))
