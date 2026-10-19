@@ -1,4 +1,4 @@
-"""Verify finalized one-slot receipts against the frozen final CL19 bundle."""
+"""Verify finalized one-slot receipts against the frozen final CL21 bundle."""
 import argparse
 import json
 from pathlib import Path
@@ -56,7 +56,7 @@ def harness_not_run(report,batches):
             if log.is_file() and receipt.is_file() and marker in log.read_text(errors='replace'):
                 if cl3.read(receipt).get('seconds',99)<5 and 'cl3-open-' not in log.read_text(errors='replace'):
                     row.update(status='NOT RUN',historical_validator_status='FAIL',
-                        reason='Harness bundle-path assertion (CIV5_CL19_BUNDLE not set to the final bundle) before any native step',
+                        reason='Harness bundle-path assertion (CIV5_CL21_BUNDLE not set to the final bundle) before any native step',
                         harness_log=cl3.info(log))
     report['counts']={s:sum(r['status']==s for r in report['results']) for s in ('PASS','FAIL','NOT RUN')}
 
@@ -101,12 +101,12 @@ def main():
             if row['status']=='NOT RUN' and not row.get('attempts') and raw.get('reason'):
                 row['reason']=raw['reason']
             if raw.get('missing_inputs'):row['missing_inputs']=raw['missing_inputs']
-    from regressions import cl19_pass,cl19_not_run
-    for label,names in (('cl19_not_run',cl19_not_run),('cl19_pass',cl19_pass)):
+    from regressions import cl20_pass,cl20_not_run
+    for label,names in (('cl20_not_run',cl20_not_run),('cl20_pass',cl20_pass)):
         report[label]=dict(total=len(names),counts={status:sum(r['name'] in names and r['status']==status
             for r in report['results']) for status in ('PASS','FAIL','NOT RUN')})
     target=WORK/(args.name+'.json');assert not target.exists();cl3.write(target,report)
-    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl19_not_run','cl19_pass')})
+    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl20_not_run','cl20_pass')})
 
 
 if __name__=='__main__':main()

@@ -71,7 +71,7 @@ const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeology
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
 // CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
 // the refresh's unit portrait / head-unit reads (presentation; no game state).
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID GetInterfaceMode CanSelectionListWork CanSelectionListFound ";
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetUnitFlagIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID GetInterfaceMode CanSelectionListWork CanSelectionListFound ";
 // CL20: GetInterfaceMode (CP InGame.lua:926 OnActivePlayerTurnStart, Bombardment.lua:267 OnCityInfoDirty) and the selection-list
 // queries (CP InGame.lua:1036/1049 OnUnitSelectionCleared, C5o Q11) are reads of the engine UI state in the returned choice.
 // CL19: GetSelectedUnitID is read by EUI UnitPanel's ribbon refresh (UnitPanel.lua updateItem) in the delivered R129 frame (the CL4 selected unit).

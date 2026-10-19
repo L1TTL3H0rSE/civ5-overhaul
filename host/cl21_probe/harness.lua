@@ -115,12 +115,6 @@ CL16ListenerErrors = {}
 Events = Events or eventTable('Events')
 -- Engine-provided shared table and alias the original UI expects; both hold no game state.
 MapModData = MapModData or {}
--- CL21: InfoAddict's per-save mod data (Modding.OpenSaveData, a client/mod service, not engine state): an inert stand-in
--- whose queries return no rows and whose values are unset.
-Modding = Modding or {}
-Modding.OpenSaveData = Modding.OpenSaveData or function()
-	return {Query=function() return function() end end, GetValue=function() return nil end, SetValue=function() end}
-end
 -- CL16: the client's checkedLocaleKey (lua_host.cpp) coerces the key with luaL_checkstring before the core.
 if Locale and not CL16LocaleWrapped then
 	CL16LocaleWrapped = true
@@ -248,6 +242,11 @@ Modding = Modding or {GetActivatedModEntryPoints=function() return function() en
 	OpenUserData=function() return {GetValue=function() return nil end, SetValue=function() end} end,
 	-- CL18: the save's activated-mod registry (mods.json, as the client's Modding.GetActivatedMods); EUI UnitPanel IsModActive.
 	GetActivatedMods=function() return CL18ActivatedMods or {} end}
+-- CL21: InfoAddict's per-save mod data (Modding.OpenSaveData, a client/mod service, not engine state): an inert stand-in
+-- whose queries return no rows and whose values are unset.
+Modding.OpenSaveData = Modding.OpenSaveData or function()
+	return {Query=function() return function() end end, GetValue=function() return nil end, SetValue=function() end}
+end
 ContentManager = ContentManager or {IsActive=function() return true end, IsUpgrade=function() return false end}
 local function sqlLiteral(v)
 	if type(v) == 'string' then return "'"..v:gsub("'", "''").."'" elseif type(v) == 'boolean' then return v and '1' or '0' end
