@@ -46,3 +46,10 @@ python -B client/tools/c6p_inputs_check.py --self-test
 ```
 
 The next evidence needed for H6 replay is either a qualified generation-entry grid or a verified absence of intervening mutations, followed by the full pre-H6 RNG state and placement-to-height sampling rules.
+
+## C6s continuation
+
+[c6s-save-scalar.md](c6s-save-scalar.md) qualifies the pinned T128 save against
+the captured T129 fields. One ordinary FOREST-to-none difference remains, while
+all 20,740 derived scalar cells agree. This independently qualified parsed-input
+comparison does not identify the exact writer DLL or observe an H6-entry grid.

@@ -39,3 +39,11 @@ For C6Q-ORDER-01, the identified local pump calls gameplay, intermediate, then s
 The intermediate consumer has no direct gameplay eligibility, retention or core synchronization call before its type handler. That fact cannot supply a busy value inside an AI callback: earlier pump work and arbitrary callback code may affect the core. C6Q-BOUNDARY-01/02 preserve the missing AI-phase observations, synchronization completion semantics, gameplay retention/eligibility/cancellation writers, record/replay modes and outer-frame relationship. This slice does not establish either a blanket AI-busy rule or one pump per UI frame.
 
 The JSON is the canonical rule/status/provenance/limits artifact. `contract-vectors/c6q-event-routing.json` holds 24 literal examples: eight routes, four intermediate drains, six synchronization branches, four gameplay drains and two local-pump cases. `client/tools/c6q_routing_check.py` exposes `validate(spec, self_test=False)`, where `spec` is a pathlib Path to the public spec directory. It uses only stdlib and these public JSON files, pins a canonical contract hash and a vector hash after CRLF-to-LF normalization, and rejects intentional semantic and scope corruptions. The checks establish consistency of these fixed examples, not original runtime compatibility. No shared suite hook is changed in this slice.
+
+## C6r continuation
+
+[c6r-root-order.md](c6r-root-order.md) qualifies selected enclosing-root actions
+and direct calls. That entry has an earlier distinct queue and a native busy
+read gating gameplay before intermediate/serial and a later state/helper pair.
+It is a different entry from the local pump specified above. Consumer calls,
+delivery, nested callbacks and complete UI-frame scheduling remain distinct.

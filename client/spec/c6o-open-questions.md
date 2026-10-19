@@ -66,6 +66,19 @@ supply normal modes, eligibility, stable context and no concurrent producers.
 with these qualified routes when preparing the next scheduler brief. Report
 current interim differences; no unqualified whole-frame reorder is requested.
 
+C6r continuation: [c6r-root-order.md](c6r-root-order.md) links selected actions
+and direct calls in an enclosing entry. An earlier distinct queue precedes the
+root busy read; false invokes gameplay, while intermediate and serial follow
+independently of that read. A later single gate controls state tick then its
+post-state helper. Consumer invocation does not prove admission or delivery,
+and later busy reads are distinct. This narrows the enclosing-path gap while
+leaving complete frame frequency, callback traversal and lifecycle open.
+
+**CL-запрос:** when comparing the current scheduler with C6q, distinguish its
+local all-queue pump from this busy-gated root entry. Report which existing
+engineering path each models. Neither result assigns busy inside every AI
+callback or requires a new measured-height export.
+
 ## Measured heights: engine requirement
 
 The current [c6k-height-handoff.md](c6k-height-handoff.md) needs **no new engine
