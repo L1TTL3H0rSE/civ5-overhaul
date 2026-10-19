@@ -2,11 +2,25 @@
 
 **Contract-only implementation brief under decision 145 / role 14a.** Use this
 document, `c6k-height-table.json` and the `c6k` checker. Do not read executables,
-private dumps, decompilation or `host/work/analysis`. No implementation task has
-been launched by this handoff. Fable accepted this boundary: start from accepted
-`main` after C5q is merged, and own the world provider plus context-7
-unresolved-height handling. His subsequent client task reserves these files.
-The current C5q scope excludes this change; do not start against its active base.
+private dumps, decompilation or `host/work/analysis`. **C6y is already active on
+`codex/C6y` from accepted C5q/main; continue its existing clean implementer and
+do not launch a duplicate.** Fable reply4 agrees the world initialization and
+static-binding blocks in `m2.cpp`, GridToWorld fallback in `m2_providers.cpp`,
+HexToWorld raw-input/fallback in `m2_renderapi.cpp`, and SetHexPosition conversion
+in `m2_handles.cpp`. Other C5r regions remain Fable's. Reply5 additionally agrees
+one block at the beginning of `m4_save.cpp::privateRoot()`: `CIV5_C6Y=1` admits
+only `E:/civ5-c6y-20261019/saves`. Preserve every existing task branch and
+containment check. This is a separate, explicit extension of the four-block
+agreement; the qualified C6y bundle remains CL20 after merging newer main.
+
+Current acceptance is open. The qualified live provider and an ordinary capture
+reach the real hidden SVRangeStrikeButton anchor in CityBannerManager. Missing
+projection/visibility stops that callback before its ordinary city banner.
+This is a concrete visual blocker, not visible-label acceptance. Native M2
+also needs the isolated-root admission to restore accepted context104/GameMenu;
+the inherited 119-context floor does not waive this 120-to-119 difference.
+Keep data checks, real consumer integration and visual acceptance distinct.
+
 This brief requests no new engine export. If existing metadata cannot establish
 the qualified reference state, keep unresolved and name the missing fact in a
 CL-request before expanding implementation. C6n is an idle camera fixture, not
