@@ -230,6 +230,7 @@ void m3ContinueTurn(LuaHost &host) {
     J reply = parseJson(std::string(value)); array(host.effects["cl8_continuations"]); host.effects["cl8_continuations"].add(reply);
     host.providerState["m3_pending"] = reply["status"].str() == "pending_decision";
     host.providerState["m3_decision_kind"] = reply["decision_kind"];
+    host.providerState["m3_blocking_type"] = reply["blocking_type"];  // C5s: a continuation can return research (1) / city event (26)
     host.providerState["m3_pending_answered"] = false;
     // The answered-but-suspended window refuses UI operations (CL13: LeaderHeadRoot's
     // SetLeaderHeadRootUp -> "refused during a mandatory human choice"), so the copied
