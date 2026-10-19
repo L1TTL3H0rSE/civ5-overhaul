@@ -170,6 +170,11 @@ void cl8Answer(const char* type, int choice, int giver = -1) {
         // reply window instead of leaving the leader view; the window's BackButton (UI.RequestLeaveLeader) leaves it.
         int replies=0;
         for(size_t i=queued;i<queue.size();++i) replies+=queue[i].player==speaker;
+        cl3events::Event check("engine","CL22.AnswerCompleted");
+        check.arg("speaker","PlayerTypes",cl3events::integer(speaker));
+        check.arg("queued_before","int",cl3events::integer((int)queued));
+        check.arg("queued_after","int",cl3events::integer((int)queue.size()));
+        check.arg("replies","int",cl3events::integer(replies)); check.emit();
         if(replies && queued==0 && replies==(int)queue.size()) {
             core->engine.replyPlayer=speaker; core->engine.replyState=-1; core->engine.replyPending=replies;
             cl3events::Event event("engine","CL22.LeaderReplyOpened");

@@ -103,6 +103,15 @@ RECEIVE = ('function CL8Receive(p,s,text,a,d) UIManager.current=ContextPtr;CL22R
 BODIES = {28: 'CL22DiscussionButton1', 13: 'CL22DiscussionButton1', 12: 'CL13DiscussionBack', 0: 'CL13DiscussionBack', 4: 'OnBack'}
 
 
+def drain_all(core):
+    """Both event streams: core events and the client UI callback stream (engine records go there once it is enabled)."""
+    rows = core.json('drain_events')
+    while True:
+        batch = json.loads(core.dll.civ5core_ui_drain_callbacks(core.handle) or b'[]')
+        if not batch: return rows
+        rows += batch
+
+
 def dispatch(core):
     core.execute(RECEIVE)
     cl3.signature(core.dll, 'civ5core_lua_dispatch_pending', c.c_int, [c.c_uint64, c.c_void_p, c.c_int])
@@ -140,6 +149,11 @@ def client_answer(core, out, row, state, speaker, request):
         core.execute('g_bPVPTrade=false;g_bTradeReview=false;g_Deal=CL5Deal;g_iThem=%d;g_iUs=0;g_bAIMakingOffer=true;'
                      'g_iDiploUIState=4;g_iConcessionsPreviousDiploUIState=-1;g_bMessageFromDiploAI=true' % speaker)
     else: row['discussion_source'] = discussion_bodies(core)
+    # DiscussionDialog's OnBack dequeues its own ContextPtr; the probe loads no DiscussionDialog context, so a dequeue of a
+    # context without GetID is counted (CL22Dequeued) and the R129 recorder keeps the loaded contexts' dequeues.
+    core.execute('if not CL22DequeueWrapped then CL22DequeueWrapped=true;local d=UIManager.DequeuePopup;'
+                 'function UIManager:DequeuePopup(ctx) if type(ctx)=="table" and ctx.GetID then return d(self,ctx) end;CL22Dequeued=(CL22Dequeued or 0)+1 end end')
+    drain_all(core)
     log = out / 'core/core_requests.jsonl'
     lines = len(log.read_text().splitlines()) if log.is_file() else 0
     ok, error = core.respond(BODIES[state])
@@ -147,8 +161,8 @@ def client_answer(core, out, row, state, speaker, request):
     row.update(response=dict(function=BODIES[state], ok=bool(ok), error=error or None, submitted=submitted))
     if not ok or len(submitted) != 1 or submitted[0].split()[-4:] != request.split()[-4:]:
         row['stop'] = 'installed control did not submit the offered answer'; return False
-    events = core.json('drain_events'); names = [e.get('name') for e in events]
-    window = dict(events=[e for e in events if str(e.get('name', '')).startswith(('CL22.', 'CL8.'))])
+    events = drain_all(core); names = [e.get('name') for e in events]
+    window = dict(events=[e for e in events if str(e.get('name', '')).startswith(('CL22.', 'CL8.', 'engine.GameplayDiplomacy'))])
     row['reply_window'] = window
     if 'CL22.LeaderReplyOpened' not in names: return True
     # Refusals that keep the decision's answer single: before delivery the close and a repeated answer refuse.
@@ -168,7 +182,7 @@ def client_answer(core, out, row, state, speaker, request):
     window['close'] = core.execute('local ok,err=pcall(CL13DiscussionBack);return {ok=ok,err=tostring(err),root=UI.GetLeaderHeadRootUp()}', 1)[0]
     window['after_close'] = core.execute('local a,ea=pcall(UI.RequestLeaveLeader);return {leave_ok=a,leave_error=tostring(ea)}', 1)[0]
     window['dispatch_after_close'] = dispatch(core)
-    window['close_events'] = [e for e in core.json('drain_events') if str(e.get('name', '')).startswith(('CL22.', 'CL8.'))]
+    window['close_events'] = [e for e in drain_all(core) if str(e.get('name', '')).startswith(('CL22.', 'CL8.'))]
     after = state_hash(core, out, 'cl22_reply_%d_after' % speaker)
     window.update(state_before=before, state_after=after, state_equal=before == after,
                   requests_unchanged=len(log.read_text().splitlines()) == lines + 1)
