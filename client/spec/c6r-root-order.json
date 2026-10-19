@@ -5,7 +5,7 @@
   "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
   "game_engine_client_executed": false,
   "jvm_executed": false,
-  "input_scope": "Supplied call-time observations only, valid object lifetimes and returning callbacks. This is an ordered projection of selected direct root-entry calls, not a complete execution trace. Mode observations apply only to reached routes. Current-state identity is supplied at its call site. A supplied gate change during the state callback does not add a second root gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and lifecycle continuation are not modeled.",
+  "input_scope": "Supplied call-time observations only, valid object lifetimes and returning callbacks. This is an ordered projection of selected root-entry actions and direct calls, not a complete execution trace. Mode observations apply only to reached routes. Current-state identity is supplied at its call site. A supplied gate change during the state callback does not add a second root gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and lifecycle continuation are not modeled.",
   "aliases": {
     "EXE-C6R-ROOT": "Static enclosing root entry, early state admission, mode and busy branches, direct consumer call order and single state-pair gate. Selected original/prepared bytes matched; no runtime trace.",
     "EXE-C6R-STATE": "Static view constructor/vtable/tick linkage. Selected original/prepared bytes matched. Prior two same-load idle root/current/view pointer chains rechecked for object identity; full dump hashes inherited from the C6p independent review, not freshly recomputed here.",

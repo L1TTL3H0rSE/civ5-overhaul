@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "suite": "c6r",
-  "evidence_scope": "Supplied call-time observations only, valid object lifetimes and returning callbacks. This is an ordered projection of selected direct root-entry calls, not a complete execution trace. Mode observations apply only to reached routes. Current-state identity is supplied at its call site. A supplied gate change during the state callback does not add a second root gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and lifecycle continuation are not modeled.",
+  "evidence_scope": "Supplied call-time observations only, valid object lifetimes and returning callbacks. This is an ordered projection of selected root-entry actions and direct calls, not a complete execution trace. Mode observations apply only to reached routes. Current-state identity is supplied at its call site. A supplied gate change during the state callback does not add a second root gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and lifecycle continuation are not modeled.",
   "vectors": [
     {
       "id": "C6R-V01",

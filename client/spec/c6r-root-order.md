@@ -2,7 +2,7 @@
 
 The checked enclosing root entry calls an earlier, distinct queue before reading native core busy. It invokes gameplay only when that read is false, then invokes intermediate and serial regardless of that result. A later single gate read controls the current-state tick followed by a post-state helper.
 
-This is an ordered projection of selected **direct calls**, not every call made by the entry or its callees. A consumer call does not prove lock admission, eligibility or delivery. The projection ends before rendering and state-transition continuation. It does not define a complete UI frame or how often the application invokes this entry.
+This is an ordered projection of selected root-entry actions and direct calls, not a complete trace of the entry or its callees. Promotion, pending clear and early return are action markers. A consumer call does not prove lock admission, eligibility or delivery. The projection ends before rendering and state-transition continuation. It does not define a complete UI frame or how often the application invokes this entry.
 
 The canonical JSON contains five **BINARY** rules and two **UNKNOWN** boundaries. Selected original/prepared source spans and full executable hashes were rechecked. Two preserved idle snapshots from one load corroborate the root/current/view object link only; their full hashes are inherited from the independent C6p review, while this task rechecks lengths, module identity and selected pointers. No game, engine, client, NoCEG or JVM was executed.
 

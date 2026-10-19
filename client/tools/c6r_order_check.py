@@ -1,13 +1,13 @@
-"""Validate a fixed direct-call projection; no native execution or frame simulation."""
+"""Validate selected root-entry actions and direct calls; no native execution or frame simulation."""
 import copy
 import hashlib
 import json
 
-CONTRACT_HASH = "fb2a79b046e4c99dcfaf7a55cfeb7be0c434e95d648b07702bc245ddaafd5259"
-VECTOR_HASH = "5a95a87f9f1a9f07f85458bfe78eccd667a722c111f9af59aa878f6afc915a57"
+CONTRACT_HASH = "7fc116a3bc6bf053b46db0c926bc2b84374a914571522386bf29b0154f91e770"
+VECTOR_HASH = "431697d55ff1530bd3441e2dd33a24cc622f8cb5cd3e67b0844b89774e6104a7"
 SCOPE = (
     "Supplied call-time observations only, valid object lifetimes and returning callbacks. "
-    "This is an ordered projection of selected direct root-entry calls, not a complete execution "
+    "This is an ordered projection of selected root-entry actions and direct calls, not a complete execution "
     "trace. Mode observations apply only to reached routes. Current-state identity is supplied at "
     "its call site. A supplied gate change during the state callback does not add a second root "
     "gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and "
@@ -131,5 +131,5 @@ def validate(spec, self_test=False):
                 continue
             raise ValueError("C6r: corruption accepted")
         print(f"PASS: C6r rejects {len(mutations)} contract/vector corruptions.")
-    print("PASS: C6r 7 rules, 14 supplied direct-call projections. "
+    print("PASS: C6r 7 rules, 14 supplied action-and-call projections. "
           "Native execution, consumer delivery and complete UI-frame behavior NOT RUN.")
