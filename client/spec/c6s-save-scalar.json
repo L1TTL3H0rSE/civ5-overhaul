@@ -1,0 +1,172 @@
+{
+  "schema": "c6s-save-scalar-contract-v1",
+  "status": "PARTIAL",
+  "role": "ANALYST 14a",
+  "rules": [
+    {
+      "id": "C6S-SAVE-01",
+      "classification": "PARSED_SAVE+CAPTURED_DATA",
+      "summary": "Qualified pinned T128 versus same-load T129 idle field comparison"
+    },
+    {
+      "id": "C6S-SAVE-02",
+      "classification": "DERIVED",
+      "summary": "Accepted C6p scalar mapping makes both padded candidates equal; H6-entry inputs remain unobserved"
+    }
+  ],
+  "sources": {
+    "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "save_bytes": 1842543,
+    "save_outer_version": 8,
+    "save_game_version": "1.0.3.279 (403694)",
+    "save_build": "403694",
+    "save_mods": [
+      {
+        "id": "d1b6328c-ff44-4b0d-aad7-c657f83610cd",
+        "version": 151,
+        "name": "(1) Community Patch"
+      },
+      {
+        "id": "8411a7a8-dad3-4622-a18e-fcc18324c799",
+        "version": 17,
+        "name": "(2) Vox Populi"
+      },
+      {
+        "id": "aec5d10d-f00f-4fc7-b330-c3a1e86c91c3",
+        "version": 22,
+        "name": "InfoAddict"
+      }
+    ],
+    "writer_dll_identity_proven": false,
+    "captured_core_dll_sha256": "4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37",
+    "dump_sha256": [
+      "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412",
+      "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82"
+    ],
+    "captured_inputs_sha256": "24e51a00b7e9a68b101c20260b261de2a0d5fa9211333c6528ea6e8d4b660cd5",
+    "feature_catalog_sha256": "44be411499a4f9fc2697236adbb9ae90f655e10e45c067e111778e8ef4f7c31e",
+    "source_layout_sha256": {
+      "CvMap.cpp": "5489a65affa9bd730cb593f14b4b4b90168c6928ce7d049553d27581d9719df4",
+      "CvMap.h": "3c956628e79e167afe3c8ea01098812a8656f5c166914a568a8c9e793f38799b",
+      "CvPlot.cpp": "f77eb6c0d6638bf592986f7b7058e805925cb28f1681a8438cfb6b0f67d788b3",
+      "CvPlot.h": "a2ea7faa761c76d38e1cba8ab6a1d81feda2e2a1c7ebd966986ae347ef66419b",
+      "CvArea.cpp": "82742b94b1b7deab7a2750d5c7cda015e47e211123081511407b4a39a1abdfda",
+      "CvArea.h": "f6651cd3445bd764a9b89590fe0712c2b00ea0756ace53bcd136765781da9f8b",
+      "TContainer.h": "8d00c8ce25dcf8816c7846bddafd351ec4f2a81d53d1552f79fb3dd39640e77e",
+      "CvGameCoreEnums.h": "f7e27d08bd01d4d2bc2a7f282951702f23f2a43bf3e6f71bb5a1cde625f2194f",
+      "CvDLLUtilDefines.h": "96fda987fb8498236dcd63bb948b679c9419f83d33e53a1c710291b4af1a57bf"
+    },
+    "scalar_contract": "c6p-h6-inputs.json"
+  },
+  "qualification": {
+    "scope": "Pinned save plot fields and bounded following-container structure; not a general deserializer",
+    "resource_count": 57,
+    "resource_count_basis": "Qualified loaded SDK getter and pointer-vector count agree in both T129 dumps; both saved resource-quantity arrays match parsed plots.",
+    "team_rows_per_plot": 64,
+    "yield_bytes_per_plot": 17,
+    "all_plot_domains_and_64_bit_markers_checked": true,
+    "feature_serialized_type": "FeatureTypes int32",
+    "terrain_serialized_type": "signed byte",
+    "continent_art_serialized_type": "uint8",
+    "continent_art_is_earlier_continent_id": false,
+    "plot_order": "row-major y then x",
+    "land_plots": 12032,
+    "owned_plots": 1021,
+    "natural_wonder_plots": 12,
+    "following_containers": {
+      "areas": 299,
+      "landmasses": 98,
+      "continents": 17,
+      "all_plot_memberships_and_tile_totals_match": true
+    },
+    "area_counter_limit": "Source-interpreted area city/wonder positions yield 181/0 versus plot/map 103/12; those aggregate interpretations are excluded from qualification.",
+    "version_limit": "The outer mod IDs/versions and corroborated source layout do not establish the exact save-writer DLL identity."
+  },
+  "comparison": {
+    "saved_phase": "T128 serialized",
+    "captured_phase": "T129 idle",
+    "capture_sessions": 1,
+    "capture_dumps": 2,
+    "logical_size": [
+      166,
+      118
+    ],
+    "cells": 19588,
+    "field_mismatches": {
+      "terrain": 0,
+      "hills": 0,
+      "mountain": 0,
+      "feature_id": 1,
+      "continent": 0
+    },
+    "derived_natural_wonder_mismatches": 0,
+    "natural_wonder_basis": "Feature ID resolved through the captured 25-entry feature catalog; not an independently serialized plot flag.",
+    "hill_basis": "plot_type == 1",
+    "mountain_basis": "plot_type == 0 or terrain == 7",
+    "sole_feature_difference": {
+      "plot": [
+        127,
+        80
+      ],
+      "saved_feature_id": 5,
+      "saved_type": "FEATURE_FOREST",
+      "captured_feature_id": -1,
+      "captured_type": null,
+      "natural_wonder": false,
+      "terrain": 0,
+      "hills": false,
+      "mountain": false,
+      "continent": 4
+    },
+    "cause_or_time_of_difference_proven": false
+  },
+  "derived_scalar": {
+    "basis": "Both grids are C6p scalar derivations; neither is a captured H6 input grid.",
+    "size": [
+      170,
+      122
+    ],
+    "cells": 20740,
+    "border_cells": 1152,
+    "translation": [
+      2,
+      2
+    ],
+    "order": "x-major",
+    "fields": [
+      "mask",
+      "tag",
+      "initial_occupied"
+    ],
+    "mismatches": 0,
+    "forest_cell": {
+      "mask": 1,
+      "tag": 4,
+      "occupied": false
+    },
+    "capture_derived_grid_sha256": "a2189e8a8442937dae762e9c93bae482a892069251873783d35e480c3d9a7cbc"
+  },
+  "validation": {
+    "supplied_vectors_passed": 25,
+    "valid_vectors": 16,
+    "rejected_input_vectors": 9,
+    "vector_sha256": "bc3a2b8f8513bd3eb132b6cc9b96561ae0c316cceed4cad06e2965cfa9f9e0aa",
+    "text_hash_format": "UTF-8 with CRLF normalized to LF",
+    "original_deserializer_executed": false,
+    "game_engine_client_executed": false,
+    "exact_h6_entry_inputs_proven": false,
+    "indirect_pre_h6_mutations_excluded": false,
+    "independent_reload_checked": false,
+    "complete_pre_h6_rng_state_proven": false,
+    "generated_named_heights_passed": 0,
+    "generated_named_heights_required": 7,
+    "generated_full_plot_table_passed": false
+  },
+  "limits": [
+    "The private parse is qualified for one pinned save; the public checker reads supplied scalar pairs, not saves or dumps.",
+    "The natural-wonder comparison shares captured catalog metadata and is not an independent saved flag comparison.",
+    "Equal scalar candidates despite the ordinary-feature difference do not prove the load/generation ordering or absence of intervening writes.",
+    "Complete transitive alias/escape closure and pre-H6 RNG remain open.",
+    "No H6-entry capture, seeded placement replay, raw16 generation, full height table or independent reload acceptance."
+  ]
+}

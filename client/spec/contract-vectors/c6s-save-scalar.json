@@ -1,0 +1,845 @@
+{
+  "schema": "c6s-save-scalar-v1",
+  "scope": "Supplied scalar pairs only; no save parsing or native generation acceptance",
+  "vectors": [
+    {
+      "id": "C6S-V01",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Ordinary FOREST removal, matching the observed scalar-input shape",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_FOREST",
+            "natural_wonder": false
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 1,
+          "tag": 4,
+          "occupied": false
+        },
+        "after": {
+          "mask": 1,
+          "tag": 4,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V02",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Ordinary JUNGLE on hills",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 1,
+          "hills": true,
+          "mountain": false,
+          "continent": 7,
+          "feature": {
+            "type": "FEATURE_JUNGLE",
+            "natural_wonder": false
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 1,
+          "hills": true,
+          "mountain": false,
+          "continent": 7,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 64,
+          "tag": 7,
+          "occupied": false
+        },
+        "after": {
+          "mask": 64,
+          "tag": 7,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V03",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Ordinary MARSH on a mountain",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 2,
+          "hills": false,
+          "mountain": true,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_MARSH",
+            "natural_wonder": false
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 2,
+          "hills": false,
+          "mountain": true,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 1024,
+          "tag": 4,
+          "occupied": false
+        },
+        "after": {
+          "mask": 1024,
+          "tag": 4,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V04",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Ordinary ICE on water",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 5,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_ICE",
+            "natural_wonder": false
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 5,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 8192,
+          "tag": 0,
+          "occupied": false
+        },
+        "after": {
+          "mask": 8192,
+          "tag": 0,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V05",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Named wonder string without the wonder predicate",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 3,
+          "hills": false,
+          "mountain": false,
+          "continent": 2,
+          "feature": {
+            "type": "FEATURE_GEYSER",
+            "natural_wonder": false
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 3,
+          "hills": false,
+          "mountain": false,
+          "continent": 2,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 8,
+          "tag": 2,
+          "occupied": false
+        },
+        "after": {
+          "mask": 8,
+          "tag": 2,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V06",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Natural GEYSER changes the mask",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_GEYSER",
+            "natural_wonder": true
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 32768,
+          "tag": 4,
+          "occupied": false
+        },
+        "after": {
+          "mask": 1,
+          "tag": 4,
+          "occupied": false
+        },
+        "same": false
+      }
+    },
+    {
+      "id": "C6S-V07",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Natural REEF changes both water mask and tag",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 6,
+          "hills": false,
+          "mountain": false,
+          "continent": 9,
+          "feature": {
+            "type": "FEATURE_REEF",
+            "natural_wonder": true
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 6,
+          "hills": false,
+          "mountain": false,
+          "continent": 9,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 1048576,
+          "tag": 9,
+          "occupied": false
+        },
+        "after": {
+          "mask": 16384,
+          "tag": 0,
+          "occupied": false
+        },
+        "same": false
+      }
+    },
+    {
+      "id": "C6S-V08",
+      "basis": "SUPPLIED_INPUT",
+      "note": "FOUNTAIN_YOUTH preserves water mask but restores tag",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 5,
+          "hills": false,
+          "mountain": false,
+          "continent": 6,
+          "feature": {
+            "type": "FEATURE_FOUNTAIN_YOUTH",
+            "natural_wonder": true
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 5,
+          "hills": false,
+          "mountain": false,
+          "continent": 6,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 8192,
+          "tag": 6,
+          "occupied": false
+        },
+        "after": {
+          "mask": 8192,
+          "tag": 0,
+          "occupied": false
+        },
+        "same": false
+      }
+    },
+    {
+      "id": "C6S-V09",
+      "basis": "SUPPLIED_INPUT",
+      "note": "EL_DORADO can preserve the entire land result",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 2,
+          "hills": false,
+          "mountain": false,
+          "continent": 5,
+          "feature": {
+            "type": "FEATURE_EL_DORADO",
+            "natural_wonder": true
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 2,
+          "hills": false,
+          "mountain": false,
+          "continent": 5,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 4,
+          "tag": 5,
+          "occupied": false
+        },
+        "after": {
+          "mask": 4,
+          "tag": 5,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V10",
+      "basis": "SUPPLIED_INPUT",
+      "note": "SOLOMONS_MINES mask collides with a flat terrain mask",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 2,
+          "hills": false,
+          "mountain": false,
+          "continent": 5,
+          "feature": {
+            "type": "FEATURE_SOLOMONS_MINES",
+            "natural_wonder": true
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 2,
+          "hills": false,
+          "mountain": false,
+          "continent": 5,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 4,
+          "tag": 5,
+          "occupied": false
+        },
+        "after": {
+          "mask": 4,
+          "tag": 5,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V11",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Hill predicate changes mask",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": true,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 1,
+          "tag": 4,
+          "occupied": false
+        },
+        "after": {
+          "mask": 32,
+          "tag": 4,
+          "occupied": false
+        },
+        "same": false
+      }
+    },
+    {
+      "id": "C6S-V12",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Land continent changes tag",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 1,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 1,
+          "hills": false,
+          "mountain": false,
+          "continent": 5,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 2,
+          "tag": 4,
+          "occupied": false
+        },
+        "after": {
+          "mask": 2,
+          "tag": 5,
+          "occupied": false
+        },
+        "same": false
+      }
+    },
+    {
+      "id": "C6S-V13",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Water continent is discarded without a wonder",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 6,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 6,
+          "hills": false,
+          "mountain": false,
+          "continent": 5,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 16384,
+          "tag": 0,
+          "occupied": false
+        },
+        "after": {
+          "mask": 16384,
+          "tag": 0,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V14",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Absent plot result ignores otherwise valid fields",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": false,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": false,
+          "terrain": 2,
+          "hills": false,
+          "mountain": true,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_GEYSER",
+            "natural_wonder": true
+          }
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 16384,
+          "tag": 0,
+          "occupied": false
+        },
+        "after": {
+          "mask": 16384,
+          "tag": 0,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V15",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Unknown natural wonder and FUJI share fallback mask",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_UNKNOWN",
+            "natural_wonder": true
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_FUJI",
+            "natural_wonder": true
+          }
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 262144,
+          "tag": 4,
+          "occupied": false
+        },
+        "after": {
+          "mask": 262144,
+          "tag": 4,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V16",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Water precedence can hide a mountain predicate change",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 5,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 5,
+          "hills": false,
+          "mountain": true,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected": {
+        "before": {
+          "mask": 8192,
+          "tag": 0,
+          "occupied": false
+        },
+        "after": {
+          "mask": 8192,
+          "tag": 0,
+          "occupied": false
+        },
+        "same": true
+      }
+    },
+    {
+      "id": "C6S-V17",
+      "basis": "SUPPLIED_INPUT",
+      "note": "No promotion to generation-entry acceptance",
+      "input": {
+        "scope": "H6_ENTRY",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected_error": "C6s: supplied scalar scope"
+    },
+    {
+      "id": "C6S-V18",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Missing pair side",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected_error": "C6s: pair keys"
+    },
+    {
+      "id": "C6S-V19",
+      "basis": "SUPPLIED_INPUT",
+      "note": "No extra acceptance claim",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "accepted": true
+      },
+      "expected_error": "C6s: pair keys"
+    },
+    {
+      "id": "C6S-V20",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Boolean terrain is not an integer",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": true,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected_error": "C6p: terrain integer"
+    },
+    {
+      "id": "C6S-V21",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Continent is a byte",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 256,
+          "feature": null
+        }
+      },
+      "expected_error": "C6p: continent byte"
+    },
+    {
+      "id": "C6S-V22",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Natural-wonder predicate must be boolean",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_GEYSER",
+            "natural_wonder": 1
+          }
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        }
+      },
+      "expected_error": "C6p: natural_wonder boolean"
+    },
+    {
+      "id": "C6S-V23",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Embedded NUL is outside the accepted feature domain",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_GEYSER\u0000junk",
+            "natural_wonder": true
+          }
+        }
+      },
+      "expected_error": "C6p: feature type without NUL"
+    },
+    {
+      "id": "C6S-V24",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Feature object needs both fields",
+      "input": {
+        "scope": "SUPPLIED_SCALAR_INPUTS",
+        "before": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": null
+        },
+        "after": {
+          "plot_present": true,
+          "terrain": 0,
+          "hills": false,
+          "mountain": false,
+          "continent": 4,
+          "feature": {
+            "type": "FEATURE_FOREST"
+          }
+        }
+      },
+      "expected_error": "C6p: feature keys"
+    },
+    {
+      "id": "C6S-V25",
+      "basis": "SUPPLIED_INPUT",
+      "note": "Pair must be an object",
+      "input": [],
+      "expected_error": "C6s: pair keys"
+    }
+  ]
+}
