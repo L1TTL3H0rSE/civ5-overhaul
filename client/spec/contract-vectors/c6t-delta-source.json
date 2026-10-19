@@ -1,0 +1,471 @@
+{
+  "schema": 1,
+  "suite": "c6t",
+  "evidence_scope": "Supplied observations at the named read or call boundaries, with valid object lifetimes, normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic and finite stored-binary32 forwarding are separate examples, not one simulated frame. Callback effects between observations are not inferred. Receiver identity and both function gate results are explicit inputs. Unreached gate inputs are inert. Normally completed root-pair and selected embedded-call reachability must agree. No x87 numeric oracle, actual callback delivery, cadence, accumulator or whole-frame contract is supplied.",
+  "vectors": [
+    {
+      "id": "C6T-V01",
+      "rules": [
+        "C6T-INIT-01"
+      ],
+      "input": {
+        "kind": "initialization",
+        "guard_set_after_prelude": false,
+        "current_at_admission": false,
+        "pending_at_admission": false,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "actions": [
+          "prelude",
+          "initialization_guard_read",
+          "set_initialization_guard",
+          "initial_clock_read",
+          "store_initial_previous",
+          "steam_callbacks",
+          "state_admission_read",
+          "return_zero_before_delta"
+        ],
+        "later_sample_reached": false
+      }
+    },
+    {
+      "id": "C6T-V02",
+      "rules": [
+        "C6T-INIT-01"
+      ],
+      "input": {
+        "kind": "initialization",
+        "guard_set_after_prelude": false,
+        "current_at_admission": false,
+        "pending_at_admission": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "actions": [
+          "prelude",
+          "initialization_guard_read",
+          "set_initialization_guard",
+          "initial_clock_read",
+          "store_initial_previous",
+          "steam_callbacks",
+          "state_admission_read",
+          "promote_pending",
+          "clear_pending",
+          "promoted_state_begin",
+          "current_clock_read",
+          "previous_read"
+        ],
+        "later_sample_reached": true
+      }
+    },
+    {
+      "id": "C6T-V03",
+      "rules": [
+        "C6T-INIT-01"
+      ],
+      "input": {
+        "kind": "initialization",
+        "guard_set_after_prelude": true,
+        "current_at_admission": true,
+        "pending_at_admission": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "actions": [
+          "prelude",
+          "initialization_guard_read",
+          "steam_callbacks",
+          "state_admission_read",
+          "current_clock_read",
+          "previous_read"
+        ],
+        "later_sample_reached": true
+      }
+    },
+    {
+      "id": "C6T-V04",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 1000,
+        "current": 1016
+      },
+      "expected": {
+        "baseline": 1000,
+        "delta_u32": 16,
+        "previous_after_local_store": 1016,
+        "signed_load_operand": 16,
+        "correction_required": false,
+        "conversion_stages": [
+          "signed_integer_load",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V05",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 1000,
+        "current": 1000
+      },
+      "expected": {
+        "baseline": 1000,
+        "delta_u32": 0,
+        "previous_after_local_store": 1000,
+        "signed_load_operand": 0,
+        "correction_required": false,
+        "conversion_stages": [
+          "signed_integer_load",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V06",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 1000,
+        "current": 5
+      },
+      "expected": {
+        "baseline": 0,
+        "delta_u32": 5,
+        "previous_after_local_store": 5,
+        "signed_load_operand": 5,
+        "correction_required": false,
+        "conversion_stages": [
+          "signed_integer_load",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V07",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 4294967280,
+        "current": 16
+      },
+      "expected": {
+        "baseline": 0,
+        "delta_u32": 16,
+        "previous_after_local_store": 16,
+        "signed_load_operand": 16,
+        "correction_required": false,
+        "conversion_stages": [
+          "signed_integer_load",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V08",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 0,
+        "current": 4294967295
+      },
+      "expected": {
+        "baseline": 0,
+        "delta_u32": 4294967295,
+        "previous_after_local_store": 4294967295,
+        "signed_load_operand": -1,
+        "correction_required": true,
+        "conversion_stages": [
+          "signed_integer_load",
+          "add_unsigned_correction",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V09",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 4294967295,
+        "current": 2147483647
+      },
+      "expected": {
+        "baseline": 0,
+        "delta_u32": 2147483647,
+        "previous_after_local_store": 2147483647,
+        "signed_load_operand": 2147483647,
+        "correction_required": false,
+        "conversion_stages": [
+          "signed_integer_load",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V10",
+      "rules": [
+        "C6T-INTEGER-02",
+        "C6T-FLOAT-03"
+      ],
+      "input": {
+        "kind": "integer",
+        "previous": 2147483647,
+        "current": 2147483648
+      },
+      "expected": {
+        "baseline": 2147483647,
+        "delta_u32": 1,
+        "previous_after_local_store": 2147483648,
+        "signed_load_operand": 1,
+        "correction_required": false,
+        "conversion_stages": [
+          "signed_integer_load",
+          "multiply_scale",
+          "store_binary32"
+        ],
+        "generated_binary32": "UNKNOWN"
+      }
+    },
+    {
+      "id": "C6T-V11",
+      "rules": [
+        "C6T-FORWARD-04"
+      ],
+      "input": {
+        "kind": "forwarding",
+        "stored_binary32_bits": "3e800000",
+        "root_pair_reached": true,
+        "embedded_call_reached": true,
+        "receiver_identity": "context_step",
+        "context_update_enabled": true,
+        "outer_function_valid": true,
+        "numeric_function_valid": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "forwarded_arguments": [
+          [
+            "state_tick",
+            "3e800000"
+          ],
+          [
+            "post_state_helper",
+            "3e800000"
+          ],
+          [
+            "embedded_virtual_step",
+            "3e800000"
+          ],
+          [
+            "numeric_helper",
+            "3e800000"
+          ]
+        ],
+        "numeric_push_binary64_bits": "3fd0000000000000"
+      }
+    },
+    {
+      "id": "C6T-V12",
+      "rules": [
+        "C6T-FORWARD-04"
+      ],
+      "input": {
+        "kind": "forwarding",
+        "stored_binary32_bits": "00000000",
+        "root_pair_reached": true,
+        "embedded_call_reached": true,
+        "receiver_identity": "context_step",
+        "context_update_enabled": false,
+        "outer_function_valid": true,
+        "numeric_function_valid": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "forwarded_arguments": [
+          [
+            "state_tick",
+            "00000000"
+          ],
+          [
+            "post_state_helper",
+            "00000000"
+          ],
+          [
+            "embedded_virtual_step",
+            "00000000"
+          ]
+        ],
+        "numeric_push_binary64_bits": null
+      }
+    },
+    {
+      "id": "C6T-V13",
+      "rules": [
+        "C6T-FORWARD-04"
+      ],
+      "input": {
+        "kind": "forwarding",
+        "stored_binary32_bits": "3e800000",
+        "root_pair_reached": true,
+        "embedded_call_reached": true,
+        "receiver_identity": "context_step",
+        "context_update_enabled": true,
+        "outer_function_valid": true,
+        "numeric_function_valid": false,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "forwarded_arguments": [
+          [
+            "state_tick",
+            "3e800000"
+          ],
+          [
+            "post_state_helper",
+            "3e800000"
+          ],
+          [
+            "embedded_virtual_step",
+            "3e800000"
+          ],
+          [
+            "numeric_helper",
+            "3e800000"
+          ]
+        ],
+        "numeric_push_binary64_bits": null
+      }
+    },
+    {
+      "id": "C6T-V14",
+      "rules": [
+        "C6T-FORWARD-04"
+      ],
+      "input": {
+        "kind": "forwarding",
+        "stored_binary32_bits": "3e800000",
+        "root_pair_reached": true,
+        "embedded_call_reached": true,
+        "receiver_identity": "opaque",
+        "context_update_enabled": true,
+        "outer_function_valid": true,
+        "numeric_function_valid": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "forwarded_arguments": [
+          [
+            "state_tick",
+            "3e800000"
+          ],
+          [
+            "post_state_helper",
+            "3e800000"
+          ],
+          [
+            "embedded_virtual_step",
+            "3e800000"
+          ]
+        ],
+        "numeric_push_binary64_bits": null
+      }
+    },
+    {
+      "id": "C6T-V15",
+      "rules": [
+        "C6T-FORWARD-04"
+      ],
+      "input": {
+        "kind": "forwarding",
+        "stored_binary32_bits": "3e800000",
+        "root_pair_reached": false,
+        "embedded_call_reached": false,
+        "receiver_identity": "context_step",
+        "context_update_enabled": true,
+        "outer_function_valid": true,
+        "numeric_function_valid": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "forwarded_arguments": [],
+        "numeric_push_binary64_bits": null
+      }
+    },
+    {
+      "id": "C6T-V16",
+      "rules": [
+        "C6T-FORWARD-04"
+      ],
+      "input": {
+        "kind": "forwarding",
+        "stored_binary32_bits": "3e800000",
+        "root_pair_reached": true,
+        "embedded_call_reached": true,
+        "receiver_identity": "context_step",
+        "context_update_enabled": true,
+        "outer_function_valid": false,
+        "numeric_function_valid": true,
+        "normal_completion": true,
+        "valid_lifetimes": true
+      },
+      "expected": {
+        "forwarded_arguments": [
+          [
+            "state_tick",
+            "3e800000"
+          ],
+          [
+            "post_state_helper",
+            "3e800000"
+          ],
+          [
+            "embedded_virtual_step",
+            "3e800000"
+          ]
+        ],
+        "numeric_push_binary64_bits": null
+      }
+    }
+  ]
+}

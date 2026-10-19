@@ -2983,6 +2983,38 @@ UnitPanel 1988 в возвращённом выборе T130). Регресси�
 CityBannerManager 1597/1833, InfoAddict, TechHelpInclude 677, CultureOverview 1679. **Моя приёмка:** конфликты HANDOFF/REPORT совмещены;
 host 67, stand 148, bench 65, play 31 — OK; патчи 11/17; 25 наборов векторов PASS (включая аналитические наборы Astra c6k–c6s).
 
+### 8dm. C6t принята (19 октября, PARTIAL): источник delta и передача аргумента
+
+`client/spec/c6t-delta-source.md/json`, `--suite c6t`: 4 BINARY правила,
+1 CORPUS API attribution, 1 UNKNOWN boundary; 16 примеров, 33 corruptions.
+Guard/clock/admission наблюдаются на заданных границах чтения. Для current ниже
+previous база вычитания равна нулю; это не modulo elapsed. Previous обновляется
+до поздних gates. Исходная x87 последовательность и коэффициенты квалифицированы,
+но окружение FPU и generated float bits неизвестны. Уже заданный конечный binary32
+проходит только достигнутые forwarding gates; numeric push не доказывает callback.
+Ревью исправило невозможную пару reachability flags при normal completion;
+все границы и LF/CRLF проверены независимо. Полный frame/cadence не заявлен.
+
+### 8dn. C6u принята (19 октября, PARTIAL): supplied coast topology и explicit jitter sites
+
+`client/spec/c6u-coast-topology.md/json`, `--suite c6u`: 5 ограниченных операций,
+47 literal outcomes, 32 scope/malformed rejects, 14 corruptions. Классификация,
+направления и выбор соседей отделены от ordered scan замкнутых reciprocal cycles.
+Открытые/terminal graphs отвергаются: независимое чтение инструкций опровергло
+чистую остановку исходной черновой модели. Частичная инициализация sentinel,
+завершение scheduled stages, стабильность объектов и orientation/mirror/wrap
+сохраняются как ограничения. Jitter count покрывает только три явных rand-sites,
+не helper effects и не полный pre-H6 RNG. Owner-entry и raw16 generation — 0/7.
+
+Общая приёмка C6t/C6u: source/public/integration reviews без оставшихся замечаний;
+59/59 команд PASS, 27 наборов с self-test; unit discovery 67/148/65/31,
+skips 3/34/2/2 и один expected failure в bench; native checks не включались;
+патчи x86 11 / x64 17 PASS. Логи E:\civ5-c6t-20261019\analysis\integration.
+Восемь авторских файлов и четыре integration файла совпадают с reviewed pins.
+Реализатор измеренных высот ждёт принятого main после C5q; world provider/context-7,
+engine: none. Новых решений §0 нет; дальнейшие private исследования не являются
+расширением этой приёмки или изменением активного брифа Fable.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе).

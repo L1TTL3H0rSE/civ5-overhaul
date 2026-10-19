@@ -165,3 +165,18 @@ transforms, coast rasterization or the seven resulting sums.
 Until those checks pass, do not replace a missing generated height with a piece
 texel, flat height, uncovered value, a random choice, or a passing synthetic
 example. The C6k measured-table contract remains valid only in its own scope.
+
+
+## C6u coast continuation
+
+[C6u](c6u-coast-topology.md) specifies bounded coast classification, directed
+edges, adjacency selection and ordered closed-cycle traversal for supplied
+valid reciprocal records, plus
+the count at selected explicit jitter-rand sites for a supplied line length.
+The fixed-orientation integration is conditional on supplied orientation,
+mirror, wrap and completed stages. It is not an observed initialization grid.
+Its explicit-site count excludes subordinate helpers, job-system effects and
+other pre-H6 consumers; it does not supply H6's incoming RNG state or generate
+the seven raw16 values. The four remaining steps above still apply.
+Open/terminal chains remain outside the accepted traversal domain; the checker
+does not substitute an intended termination rule for the inspected byte tests.

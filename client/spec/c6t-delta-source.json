@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "task": "C6t",
+  "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+  "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+  "game_engine_client_executed": false,
+  "jvm_executed": false,
+  "input_scope": "Supplied observations at the named read or call boundaries, with valid object lifetimes, normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic and finite stored-binary32 forwarding are separate examples, not one simulated frame. Callback effects between observations are not inferred. Receiver identity and both function gate results are explicit inputs. Unreached gate inputs are inert. Normally completed root-pair and selected embedded-call reachability must agree. No x87 numeric oracle, actual callback delivery, cadence, accumulator or whole-frame contract is supplied.",
+  "constants": {
+    "scale_binary32_bits": "3a83126f",
+    "scale_exact_numerator": 8589935,
+    "scale_exact_denominator": 8589934592,
+    "unsigned_correction_binary32_bits": "4f800000",
+    "unsigned_correction_exact": 4294967296
+  },
+  "provenance": {
+    "author_static_manifest_sha256": "2f88902595f591488864451d1e5b752d74924c96a4814375513d173e00780313",
+    "independent_intake_manifest_sha256": "a15bb4f11ebcdb04558527a6e9514726fd9cf3bf20b5133ebf1a1eb074ead3fc",
+    "independent_intake_review_sha256": "32bca1e3c896486b54d083edb4f30ba71b032561930138690a4af1300f40eb30",
+    "qualification": "Reuses the accepted private static intake: both EXE identities and ten bounded spans were independently checked there. This public checker neither opens binaries nor rereads prior dumps. Prior same-load embedded receiver objects qualify only those observations, not all root entries; neither observed object's own update flag was enabled."
+  },
+  "aliases": {
+    "EXE-C6T-ROOT": "Checked root clock import, guard/admission/read order, unsigned local difference, constants and selected argument stores.",
+    "EXE-C6T-FORWARD": "Checked root/helper argument edges, context step gates, repeated reference/function gate and imported lua_pushnumber argument. Constructor and prior idle objects qualify the selected embedded receiver conditionally.",
+    "API-C6T-CLOCK": {
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-gettickcount",
+      "read_date": "2026-10-19",
+      "page_updated": "2024-07-11",
+      "kind": "official API documentation, not runtime observation"
+    }
+  },
+  "rules": [
+    {
+      "id": "C6T-INIT-01",
+      "status": "BINARY",
+      "statement": "After the prelude, a clear initialization guard is set and an initial GetTickCount result is stored as previous. Steam callbacks then run before current/pending admission. No current and no pending returns before the later clock sample. Pending-only admission promotes and clears pending, calls begin and then reaches the later sample. Existing current skips promotion. The admitted path samples current before reading previous for subtraction.",
+      "evidence": [
+        "EXE-C6T-ROOT"
+      ],
+      "limits": "Guard, admission and previous values are supplied at their actual read boundaries. Prelude, Steam callbacks and begin may change state; their effects are not propagated by this projection. Initialization can occur without a delta calculation. First delivered delta is not assumed zero, and no lifetime uniqueness under reentry or other writers is claimed."
+    },
+    {
+      "id": "C6T-INTEGER-02",
+      "status": "BINARY",
+      "statement": "For supplied unsigned 32-bit previous and current, baseline is previous when current >= previous, otherwise zero. delta_u32 is current minus that baseline. The local previous store writes current before the later root busy/state-pair gates. A decreased reading selects zero baseline; it is not modulo elapsed subtraction.",
+      "evidence": [
+        "EXE-C6T-ROOT"
+      ],
+      "limits": "This is a local read/store relation, not complete ownership or monotonicity of the global. No cause is assigned to a decreased reading. Concurrent/nested writers and the separate accumulator are excluded."
+    },
+    {
+      "id": "C6T-FLOAT-03",
+      "status": "BINARY",
+      "statement": "The difference bits are loaded by signed FILD dword. When that difference interpreted as signed is negative, FADD dword adds the exact 2^32 correction. FMUL dword applies the stored scale; FSTP dword writes the resulting binary32 delta. The correction condition is on the difference, not current alone. The pinned binary32 scale is exactly 8589935/8589934592, an approximation of 0.001. No fixed-frame clamp appears in this local conversion sequence.",
+      "evidence": [
+        "EXE-C6T-ROOT"
+      ],
+      "limits": "Operand widths and instruction ordering do not fix intermediate precision or rounding. Live FPU control, precision, rounding and exception environment are UNKNOWN; generated binary32 bits remain UNKNOWN. The checker supplies no per-stage f32 calculation or floating conversion emulator."
+    },
+    {
+      "id": "C6T-FORWARD-04",
+      "status": "BINARY",
+      "statement": "A supplied finite stored binary32 delta is passed unchanged to the reached root current-state tick and post-state helper. Under normal completion of that helper, the selected embedded virtual step is also reached unconditionally and receives the same argument. Only a supplied qualified context-step receiver permits the context gates: update enabled and the outer function predicate must both pass to forward to the numeric helper. That helper requires another reference/function predicate before the reached lua_pushnumber argument, where the supplied finite binary32 value is widened exactly to binary64.",
+      "evidence": [
+        "EXE-C6T-ROOT",
+        "EXE-C6T-FORWARD"
+      ],
+      "limits": "Reached edges assume valid lifetimes, normal ABI and normal completion through those edges. In this root projection, root-pair and selected embedded-call reachability must agree. Receiver identity is supplied at call time, not inferred from root entry or historical idle objects. An opaque receiver has no inferred context path. Passing the outer function gate alone does not prove numeric push. No protected-call success, actual Lua callback execution, child coverage or callback effects are claimed."
+    },
+    {
+      "id": "C6T-API-05",
+      "status": "CORPUS",
+      "statement": "Microsoft documents GetTickCount as a DWORD count of elapsed milliseconds since system start, with wraparound after roughly 49.7 days and system-timer-limited resolution. Combining that documented unit with the checked approximate 0.001 scale gives a nominal seconds interpretation for this source path.",
+      "evidence": [
+        "API-C6T-CLOCK",
+        "EXE-C6T-ROOT"
+      ],
+      "limits": "API documentation and the nominal unit inference are separate from application observations. API resolution does not establish application cadence, actual API hook state, callback frequency, or equality of elapsed wall time and callback sums."
+    },
+    {
+      "id": "C6T-BOUNDARY-06",
+      "status": "UNKNOWN",
+      "statement": "Generated floating bits without a qualified FPU environment, first delivered delta, runtime cadence, focus/minimize/pause behavior, native animation phase, complete receiver traversal, actual callback delivery, callback outcomes, reentry and whole-frame scheduling remain unestablished.",
+      "evidence": [
+        "EXE-C6T-ROOT",
+        "EXE-C6T-FORWARD"
+      ],
+      "limits": "These independent supplied examples are neither a native execution trace nor a scheduler/animation emulator. C6r ordering, C6q queue behavior and C2-TIME history retain their own scope. No game, engine, client, JVM or new capture was run."
+    }
+  ]
+}
