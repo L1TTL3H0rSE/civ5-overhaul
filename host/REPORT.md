@@ -1,6 +1,6 @@
 # CL20
 
-**@@STATUS@@ — ENGINE (Claude Code, Opus 5.5), 19 October 2026.** The cl19 engine refusals on the M3 path admitted with
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 19 October 2026.** The cl19 engine refusals on the M3 path admitted with
 measured effects, and M4 played on the engine from H130 to T140 through the contract controls, saved and reloaded.
 Details: [core/README.md](core/README.md#cl20); rows 29–34 and `city_update_citizens` in [CONTRACT](CONTRACT.md);
 evidence `stand/evidence/cl20-m3-m4.json`.
@@ -22,7 +22,7 @@ evidence `stand/evidence/cl20-m3-m4.json`.
   one int32 in the players section (2131 → 2106, offset 47,146,803), not identified.
 - **Repeat equal YES** (state20-03 dev core vs state20-04 packaged bundle: deliveries, refusals, commands, M4 decisions,
   saved state `222c7407…`, reload state, final step).
-- @@CLIENT@@
+- **Unchanged client `cl20-m3-01`** (C5o's sources from this worktree, final bundle, P2 3834x2120, exit 2, 1,062 s): T128 2/2, notification, Library, T129 idle, fortify ×3 with CycleLeft, End Turn → **H130**; then BLOCKED on the C5b audit with 4 entries. Three are client wiring of the CL20 rows: NotificationPanel 1403 ×2 (the client keeps its own constant `IsGameCoreBusy` instead of installing `civ5core_lua_install_core_busy` before its contexts) and CityView 2731 (`Network.SendUpdateCityCitizens`: the client's "provider unavailable" function replaces the engine binding). One is engine: the UnitPanel update (handler 1988) in the T130 returned choice is still refused (CL8 window) after line 2002 — the next read is not named in the client diagnostic; CL21/C5q.
 - Regressions on the final bundle: **43 PASS / 0 FAIL / 117 NOT RUN** (one native slot; cl20-batch-1 12:48–14:37 local, within 110 minutes, queue started 2 h 48 min before the deadline; cl20-batch-2/2b re-ran cl9-readbacks). CL19's 111 unrun rows first: 43 PASS, 0 FAIL, 68 NOT RUN (budget; cl2 missing inputs); CL19's 49 PASS rows: 49 NOT RUN (budget). cl9-readbacks first FAILed on two stale expectations of its own body (`host/cl9_probe/readbacks.py`): its inventory of UI functions that must refuse in the returned choice did not know CL19's `GetSelectedUnitID` or CL20's `GetInterfaceMode`/`CanSelectionList*` admissions, and it expected every `Network` function to refuse outside a choice transaction, which row 30 deliberately changes for `SendUpdateCityCitizens` (it refused on its missing city ID, nothing executed). Both lists updated as CL18 updated the same list; PASS in batch 2b. Memory: 1,090 gate records, 32 waits (all `cl3-load-caller-dlls` inside regression rows, each retried after 60 s), minimum free commit 1,660 MB (in-process gate, minimum 1024). Disk: 1,921 records, 0 waits, minimum E 364.9 GB, C 104.3 GB.
 - Bundle `E:\civ5-cl20-20261019\host-out\cl20`: civ5core64 `f0ff9ffa…`, civ5host64 `f32a7043…` (rebuilt: `host/actions.h`),
   CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…` and the rest CL19's by hash. No gamecore relink, no VP patch.

@@ -1,7 +1,7 @@
 """CL19: the dirty-bit table of the resume contract (markdown), C5p's dirty_table against CL18's transports (resume19 DIRTY)."""
 import json
 from pathlib import Path
-from resume19 import BITS, DIRTY
+from resume20 import BITS, DIRTY
 
 C5P = Path(__file__).resolve().parents[2]/'client/spec/c5p-event-producers.json'
 FLUSH = [31, 18, 21, 22, 19, 8, 11, 13, 24, 32, 33, 34, 35, 36]
