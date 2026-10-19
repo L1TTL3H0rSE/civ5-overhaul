@@ -1,3 +1,30 @@
+# C5o
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026; bundle cl18 (cl19 not
+published during the run).** One M3 turn through the original UI made cleaner and the M4 path begun.
+
+- **M3 audit 59 → 58 (cl18).** Client-owned cause fixed: in native mode the Lua-fired
+  `SerialEventExitCityScreen` was posted and ran after the Library response; it is now dispatched inside the
+  response (CL17/CL18 client item 3), CityView.lua:2766 no longer refuses. The mutating CL4 bridge self-test is
+  kept out of `--m3` sessions (it left a client-made `GetLastSelectedUnit` = 1002), so the End Turn button's
+  first selection is still 1002; the CL6 city-screen transition after the exit is applied at the next
+  non-choice frame (CL17 item 3), which the T130 production popup needs. Engine-attributed remainder: 54 ×
+  NotificationPanel.lua:1403 in AI-progress callbacks (native busy predicate C4-STATE-08 or read admission —
+  CL20), 3 × UnitPanel.lua:486 in the returned choice (CL19 item 2), 1 × `Network.SendUpdateCityCitizens`
+  (no command; `ResponseUpdateCityCitizens` reallocates citizens, so no no-op — CL20). UnitMemberOverlay.lua:567
+  ×1022 (`UnitShouldDimFlag`, R129 frame) is the same returned-choice read.
+- **Gates (build-06, exe c899fe55).** M1 707/707, self-test 0, P2 `8f206612…` ×3, SV 915/22/131, M2 120/125
+  (gained [1], lost []; UNRESOLVED-Z unchanged — A6 r5c measured no Z), 21/19 addins, all 16 vector suites +
+  self-tests 32/32, M3 2/2 decisions + 5/5 actions → H130, refusals 4/4. Leader frames byte-equal to C5n; later
+  frames differ from C5n only in the top-right cluster (clock + its width shift).
+- **H08 by rule (scale-1 1914×1051, 1x UITextures.fpk pages).** label extent PASS, 28/28 top-panel rects PASS,
+  five counters ±2 px PASS; Turn/Date ink 1 px off at one edge (stroke/sampling of the shared text draw, left
+  unchanged to keep P2); clock NOT SYNCHRONIZED by rule (03:24 vs 23:54).
+- **M4 (cl18).** From H130: T130 production (first original CityView item, UNIT_ARCHER) → End Turn → T131.
+  First unanswerable state: T131 AI diplomacy from Venice (state 28, DoF renewal; offered `diplomacy_choice 16
+  1/2`, no Back) — no contract row maps DiscussionDialog's buttons to responses. 1/10 turns; save/reload NOT RUN.
+- Evidence `stand/evidence/c5o-m3.json`; questions `client/spec/c5o-open-questions.md`.
+
 # C4v
 
 **DONE (analyst; 2 rows UNKNOWN with static boundaries) — ANALYST 14a (Claude Code, Opus 5.5), client track, area
