@@ -51,6 +51,12 @@ void c6yLiveStimulus(LuaHost &lua) {
     c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(0,0); return nil",false);
     require(anchor->worldAnchor["unresolved_z"].boolean() && !anchor->worldAnchor["qualified"].boolean(),"C6y live hidden anchor exposed");
     row=J::object();row["source"]="Controls.Anchor:SetHexPosition(0,0)";row["result"]=anchor->worldAnchor;row["unresolved_dispatch_delta"]=1;report["rows"].add(row);
+    c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(65,40); return nil",true);
+    require(anchor->worldAnchor["world_position"].dump()==expectedPosition.dump() &&
+            !anchor->worldAnchor.has("unresolved_z") && !anchor->renderObservation.has("unresolved_z"),"C6y measured anchor retained hidden-point state");
+    require(!anchor->worldAnchor["qualified"].boolean(),"C6y restored anchor invented projection");
+    row=J::object();row["source"]="same hidden Anchor then Controls.Anchor:SetHexPosition(65,40)";row["result"]=anchor->worldAnchor;
+    row["render_observation"]=anchor->renderObservation;row["measured_dispatch_delta"]=1;report["rows"].add(row);
     const char *flags[]={"command_inflight","command_input","stale_binding"};
     for(int i=0;i<3;++i) {
         J saved=lua.providerState[flags[i]];

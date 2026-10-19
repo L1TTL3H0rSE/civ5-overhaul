@@ -75,6 +75,7 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
             position = host.providerState["world_anchor_conversions"][key.dump()];
             if (position.type==J::Null && host.providerState.has("world_basis")) {
                 position=c6MeasuredWorldTuple(host,c6Cube((int)key[0].num(),(int)key[1].num()),L,n);
+                if(position.type!=J::Null) { n->worldAnchor.o.erase("unresolved_z");n->renderObservation.o.erase("unresolved_z"); }
                 if(position.type==J::Null) position=c6WorldTuple(host.providerState["world_basis"],c6Cube((int)key[0].num(),(int)key[1].num()),host.providerState["world_terrain"]);
                 position.a.resize(3);
             }
