@@ -30,7 +30,9 @@ remaining failure attributed to its window, line and owner. H08 judged by the C4
 - **M4.** From H130 the policy is: End Turn names the next item, a presented unit fortifies, production takes the
   first original CityView item, and a returned diplomacy is answered with the control the contract names
   (state 12 Back, 4 Cancel, 28 Button1 per R6 `WORK_WITH_US_RESPONSE`). T130 UNIT_ARCHER → T131; T131 End Turn
-  → Venice state 28. See the status for the turn count reached.
+  → Venice state 28 answered `diplomacy_choice 16 1` → T132 (worker: original Sleep, `sleep`) → T133: **3/10 at the
+  deadline** (build-14 dev10, still in the T133 End Turn). No unanswerable state was reached in dev10 (dev09 had stopped at the T132
+  worker before Sleep was added). Save/reload NOT RUN.
 - Evidence `stand/evidence/c5o-m3.json`; questions `client/spec/c5o-open-questions.md` (Q1, Q4, Q6, Q10, Q11).
 
 # A6 r5
