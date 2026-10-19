@@ -51,7 +51,7 @@ def run(name):
     return dict(name=name,status=report['status'],receipt=cl3.info(WORK/name/'run.json'),binaries=report['binaries'],
         context_load=tail['setup']['context_load'],
         reload=dict(saved=m4.get('saved'),reload=m4.get('reload'),reload_state_equal=m4.get('reload_state_equal'),
-            reload_observation_equal=m4.get('reload_observation_equal'),reload_state_diff=m4.get('reload_state_diff'),
+            reload_observation_equal=m4.get('reload_observation_equal'),reload_rule_equal=m4.get('reload_rule_equal'),reload_state_diff=m4.get('reload_state_diff'),
             static_yield_differences=m4.get('static_yield_differences'),post_load_step=m4.get('post_load_step'),
             trace_continuing=trace(name),trace_reload=trace(name+'-reload')),
         m4=dict(status=m4.get('status'),start_turn=m4.get('start_turn'),reached_turn=m4.get('reached_turn'),stop=m4.get('stop'),

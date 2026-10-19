@@ -268,4 +268,7 @@ def save(core, out, report, m4):
         if stepped.is_file(): stepped.unlink()
     for path in (kept, loaded):
         if path.is_file(): path.unlink()
-    m4['status'] = 'PASS' if child.returncode == 0 and m4['reload_state_equal'] and m4['reload_observation_equal'] else 'FAIL'
+    # CL21 row 47: reload equality = observation equal and the state dump equal to the continuing game after the load
+    # path's post-load step (byte-equal without it, or equal once that step has run here).
+    m4['reload_rule_equal'] = m4['reload_state_equal'] or bool((m4.get('post_load_step') or {}).get('equal_to_reload'))
+    m4['status'] = 'PASS' if child.returncode == 0 and m4['reload_rule_equal'] and m4['reload_observation_equal'] else 'FAIL'

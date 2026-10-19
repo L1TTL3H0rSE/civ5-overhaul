@@ -2498,3 +2498,90 @@ host civ5host64-link-final`, package with `finish.py N`. Probe: `state20.py --na
 set to an absolute path (`--harness-busy` keeps CL19's constant predicate; `CIV5_CL20_IDLE_CITIZENS=1` adds the idle
 citizens check). Compare with `repeat.py A B`. Client and regressions as CL19 (`client.py`, `prepare_regressions.py`,
 `regressions.py --workers 1 --bundle host/out/cl20 ...`, `ledger.py`).
+
+## CL21
+
+CL21 answers decision 146: the state-dump field that differed after CL20's fresh-process reload, the next read of EUI
+UnitPanel's update in the T130 returned choice, the analyst track's engine requests (C6o Q1–Q3 with C6q/C6r), the chains
+outside the M3 path, and the regression remainder. The rows are rows 35–47 of the single resume table in
+[CONTRACT](../CONTRACT.md); the bounded [evidence](../../stand/evidence/cl21-engine-requests.json) indexes the runs.
+Every engine change is additive except the two C6O alignments (row 35 replaces row 32's rule, row 36 the arity error).
+
+### 1. The reload field: `CvCity::m_aiStaticCityYield`
+
+The CL20 difference (players section, offset 47,146,803, int32 2131 → 2106) was traced with the host's existing
+`CIV5_STATE_TRACE` (callers of each state-hash write in a byte range) and `save_trace.py` (state21-01, both processes):
+the writes at 47,146,799 are `CvCity::Serialize` line 32407 — `visitor(city.m_aiStaticCityYield)`, a 17-element int32
+vector (count 0x11), element 0 = `YIELD_FOOD`. The field is the city's cached `getYieldRateTimes100(eYield, false,
+false, false)` (`CvCity::UpdateCityYields` → `SetStaticYield`), which `getYieldRateTimes100(…, bUseCachedValue = true)`
+and Lua `City:GetYieldRateTimes100` return. The load path (`civ5core_load_save`, also under `civ5core_load_private`)
+runs `DoGameStarted`, then `ICvMap1::RecalculateLandmasses` — the exe's own post-load step (P1.5) —
+whose `CvMap::recalculateLandmasses` resets water flags and landmasses and rebuilds the plot yields
+(`CvMap::updateYield` → `CvPlot::updateYieldFast` → `CvCity::UpdateCityYields` for a worked plot whose yield
+changes during the rebuild), so the reloaded city carries a freshly computed cache while the continuing game carries the
+value of its last refresh. Measured (state21-01 on cl20 bytes and state21-03 on the CL21 core): the only static-yield difference between the
+continuing game and its fresh-process reload is **Geneva (player 55, city 1166), `YIELD_FOOD` 2131 → 2106**; the read lab
+`civ5core_cl21_probe_recalculate_landmasses` (the load path's map step) run once in the continuing process after the save
+makes the whole state dump **byte-equal** to the reload (`9806bfac…`, 51,365,367 bytes) and every city's static yields equal.
+
+Decision: **expected difference with a rule** (row 47), not a byte-equal reload: making it byte-equal would mean running
+the post-load step in the continuing game (a gameplay-visible cache refresh the original does not make at save time) or
+skipping the exe's post-load step on load. Reload equality = observation equal **and** state dump equal to the continuing
+game after the same post-load step (the read lab `civ5core_cl21_probe_recalculate_landmasses`, `CIV5_CL10_READ_LAB`,
+called only after the save). It is VP's own cache behaviour: the original's reload refreshes it the same way.
+
+### 2. EUI UnitPanel 1988 in the T130 returned choice
+
+`m4.py` runs UnitPanel's `UpdateDisplayNow` (armed by `SerialEventUnitInfoDirty` → `UpdateUnits`) in the T130 returned
+choice before the Forge answer, as the unchanged client's frame does: head unit **1003**. On cl20 bytes (state21-01) the
+next read after `unit:GetID()` (2002) is **`Game.CanHandleAction`** (UnitPanel.lua:1044, UpdateUnitActions; the GetX/GetY
+of 2006, `Events.UnitSelectionChanged` and `MovesLeft`/`GetPlot` pass); a census (refused natives return nil) then reached
+`CanHandleAction` ×543 and the portrait/stats reads `HasName`, `IsGreatPerson`, `GetName`, `GetExperience`, `GetLevel`,
+`ExperienceNeeded` before it stopped on the nil values. CL21 admits `Game.CanHandleAction` (a query:
+`CvGame::canHandleAction` → the head unit's `CanStartMission`/`canDoCommand`/`CanDoInterfaceMode` tests) and the
+getters of UpdateUnitActions/Portrait/Promotions/Stats/HealthBar and UpdateCityPortrait read from UnitPanel.lua
+1023–1590 (row 45; the static list covers the branches the census could not reach). ⟨UPM⟩
+
+### 3. The analyst track's engine requests (C6o Q1–Q3)
+
+- **Q1 (row 35):** `UI.CanSelectionListWork/Found` now scan the engine selection list through `ICvUnit1::CanWork` /
+  `CanFound` (C6O-SELECT-01..04: any resolvable entry, owner 0..63, stale IDs skipped, arguments ignored), replacing
+  CL20's `Units.WorkRate/Found` table read of the head unit. The engine list holds at most one entry (non-clearing or
+  group inserts are refused as unsupported), so the multi-entry case of C6o Q1 cannot be formed: INTERIM for
+  multi-entry lists. Measured (state21-01/03, M4): worker 1628 work true / found false, settler 3531 false / true, the empty list
+false / false, the same values with Lua arguments; R129 `UnitSelectionCleared` listener false / false (as CL20).
+- **Q2 (rows 36–41):** the busy value per window. `IsGameCoreBusy` with arguments returns no results (C6O-BUSY-01).
+  The engine value is `true` only inside an AI-progress callback outside a hook; every window is measured on the engine
+  (503/503 AI-progress callbacks true (T128→T140), 0 NotificationPanel refusals; R129 and the 9 M4 returned choices and diplomacy states 0; 10/10 idle turns 0; `select("#", IsGameCoreBusy(1))` = 0); the mapping to the exe's scheduler counter is explicit INTERIM for the AI-progress callback, hooks, the returned
+  choice and the returned diplomacy (C6O-UNKNOWN-01: unmeasured exe phases), and a measured match only at idle
+  (C6O-BUSY-04). No read admission was widened to lower an audit count.
+- **Q3 (rows 42–44):** a report, nothing reordered. The engine has no pending dirty set: `setDirty` inside native
+  gameplay goes live with one ScoreDirty per Score record, where C6O-DIRTY-01/02 would replay the last-true bits ascending
+  at one merge with one ScoreDirty (R129: 2,905 records, 9 vs 1); there is no merge point (C6O-DIRTY-03). The frame F1
+  (one stream, posting order, drained until `[]`) is neither the C6q local pump nor the C6r busy-gated root entry; in
+  R129 the 82 intermediate AI-status events precede all 10 gameplay events (820 pairs the local pump would invert).
+  UI-thread frames show no difference.
+
+### 4. Chains outside the M3 path
+
+`state20.py --chains` loads the C5o chain contexts (their VFS winners) into the probe with census listeners (inside them
+only, a refused native returns nil and is counted per context/event/native; their errors stay in the wrapper).
+⟨CHM⟩
+
+### Measured (state21-03, final bundle)
+
+⟨S3⟩
+
+### Regressions
+
+⟨RG⟩
+
+### Reproduction
+
+`prepare.py`, `reuse_cl20.py`, `prepare_regressions.py`; build `build.py --name N --jobs 2 db_x64 civ5core64
+civ5core64-link-final`, package `finish.py N` (civ5core64 rebuilt; civ5host64 and the rest are cl20's by hash). Probe:
+`state20.py --name N --chains --m4 10` with `CIV5_CL21_BUNDLE` absolute; `CIV5_STATE_TRACE=FROM-TO` plus
+`save_trace.py <run>/core --dll <bundle>/CvGameCore_Expansion2.dll` (with `CIV5_TOOLCHAIN` pointing at the toolchain)
+symbolizes the state-hash writes in a byte range. Evidence: `evidence21.py --status S --run N [--ledger L]`.
+Regressions: `regressions.py --workers 1 --bundle host/out/cl21 --out … --deadline-utc …`, then `ledger.py`.
+

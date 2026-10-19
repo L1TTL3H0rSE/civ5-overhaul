@@ -85,6 +85,12 @@ const Cl8ReadList cl16WindowReads[] = {
     {"Plot"," GetPlotIndex "},
     {"Game"," GetNumArchaeologySites "},
     {"Player"," GetGreatWorks GetSwappableGreatWriting GetSwappableGreatArt GetSwappableGreatArtifact GetSwappableGreatMusic "},
+    // CL21 item 4, second census (state21-03): TechHelpInclude.lua:677 (CP TechPanel, SerialEventGameDataDirty) HasTech;
+    // CultureOverview's next reads; InfoAddictLib.lua:298 GetPlayerColors and InfoAddictFactBook.lua:105-117 (their
+    // ActivePlayerTurnStart listeners). InfoAddictDataManager.lua:354's chain is NOT admitted: the same listener writes
+    // Player.SetReplayDataValue, a state write, so its window behaviour needs a contract decision first.
+    {"Player"," HasTech GetPlayerColors GetRealPopulation GetNumPlots "},
+    {"City"," GetNumGreatWorks GetTotalSlotsTooltip "},
     {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
 };
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {

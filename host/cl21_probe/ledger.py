@@ -73,7 +73,7 @@ def main():
         value=read(path)
         if Path(path).resolve()!=final and isinstance(value,dict) and 'results' in value:
             for i,row in enumerate(value['results']):
-                if row['name']=='cl9-readbacks' and row.get('started_utc'):
+                if isinstance(row,dict) and row.get('name')=='cl9-readbacks' and row.get('started_utc'):
                     superseded.append(dict(batch=str(path),status=row['status'],error=(row.get('error') or row.get('reason') or '')[:300]))
                     value['results'][i]=dict(name=row['name'],status='NOT RUN',reason='superseded: expectation updated (CL20)')
         return value
