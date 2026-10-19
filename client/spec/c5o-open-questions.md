@@ -154,3 +154,28 @@ dev03 (cl18):
   mapping them to responses 1/2 (the M3 answers were Back = 0 and TradeLogic Refuse). Request for an
   analyst/CL row: state 28's buttons → `diplomacy_choice` y.
 - Turns completed 1/10 (T130→T131). Save/reload at the end: NOT RUN (ten turns not reached).
+
+## Q10. Run 2: the CL19 table in the client (cl19, core 802c7421)
+
+The client switches to CL19's table when the core exports `civ5core_ui_enable_c5p_stream` (cl19). A cl18 core
+lacks the export, so it keeps CL18's stream byte for byte. With the stream on, one pump is CL19's native frame (F1).
+The client drains until `[]` and delivers the direct rows in stream order. At idle it then runs
+`civ5core_ui_cycle_frame(AutoUnitCycle)` and drains again. Last comes `civ5core_ui_flush_dirty`, whose events
+are delivered in the returned order. Rows: 7 (`setDirty(12)` → ScoreDirty at its stream position), 11
+(`CL19.InterfaceModeChanged`), 16 (`CL19.UnitSelectionCleared`), 21 (`setCanEndTurn`), 22
+(`PublishPlayerTurnStatus` 0/1), 23, 24 (`SpecificCityInfoDirty(owner, id, type)`) and 25 (popup Data4 = iFlags,
+Data5 = 0, Priority 10000; Choice1..3 absent). Other bits of `setDirty`, and `updateCityScreen`,
+`makeInterfaceDirty`, `setInterfaceMode`, `selectUnit`, `ClearSelectionList`, `makeSelectionListDirty` and the
+counter records, have no direct event: their nested records and the flush carry them.
+`civ5core_ui_set_city_screen(0)` follows the Library response at the next non-choice frame (run 1).
+
+Two client decisions, both measured in dev06/dev07:
+- **Row 22 is the only producer of AIProcessingStarted/Ended.** The CL8 progress callback now only draws. The
+  stream rows drained inside AI frames wait, in order, for the next pump, which is the R129 frame. That is where
+  CL19's probe delivered its 41+41. Before, the progress adapter called the listeners itself in every AI frame.
+- **A returned diplomacy (pending, not a mandatory choice)** is drained only. There is no cycle frame and no flush,
+  because the engine answers "core calls cannot reenter an engine operation" (dev06, T131). The live dirty set
+  waits for the next idle flush.
+
+Bug found and fixed in dev05: the flush names bare events (`SerialEventUnitInfoDirty`), so they were delivered
+to 0 listeners. UnitPanel never refreshed, and the run stopped at the first Fortify.
