@@ -88,16 +88,44 @@ static int dispatch(lua_State *L) {
     } catch (const std::exception &e) { lua_pushstring(L, e.what()); }
     return lua_error(L);
 }
-void m3DispatchPending(LuaHost &host) {
+static int dispatchOnce(LuaHost &host, std::string &failure) {
     require(host.providerState["m3_pending"].boolean() && host.coreFailure.empty(), "CL8 dispatch needs a healthy returned decision");
     lua_State *L = host.state; int top = lua_gettop(L);
     lua_pushlightuserdata(L, &host); lua_pushcclosure(L, dispatch, 1);
     int result = api<decltype(&civ5core_lua_dispatch_pending)>("civ5core_lua_dispatch_pending")(host.coreHandle, L, -1);
-    std::string failure = result < 0 ? error() : "CL8 pending event absent or already consumed";
+    failure = result < 0 ? error() : "CL8 pending event absent or already consumed";
     lua_settop(L, top);
     J row = J::object(); row["result"] = result; if (result != 1) row["error"] = failure;
+    if (host.providerState["cl22_reply"].type == J::Object) row["cl22_reply"] = true;
     array(host.effects["cl8_pending_dispatch"]); host.effects["cl8_pending_dispatch"].add(row);
-    require(result == 1, failure);
+    return result;
+}
+void m3DispatchPending(LuaHost &host) {
+    std::string failure; require(dispatchOnce(host, failure) == 1, failure);
+}
+// CL22 (row 48): one reply entry per dispatch (1), 0 once every entry is delivered.
+int m3DispatchReply(LuaHost &host) {
+    std::string failure; int result = dispatchOnce(host, failure); require(result >= 0, failure); return result;
+}
+// Copies both engine streams into the effects in order; remembers the engine's leave (stream 0) and
+// CL22.LeaderReplyOpened (the ui callbacks, as CONTRACT row 48 names it) for the caller.
+static void drainStreams(LuaHost &host) {
+    const char *streams[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
+    array(host.effects["cl4_deferred_callbacks"]); array(host.effects["civ5core_ui_drain_callbacks"]);
+    J pending = host.effects["cl4_deferred_callbacks"]; host.effects["cl4_deferred_callbacks"] = J::array();
+    for (int stream = 0; stream < 2; ++stream) for (;;) {
+        J rows = stream == 1 && !pending.a.empty() ? pending : read(streams[stream], host); pending = J::array();
+        if (rows.a.empty()) break;
+        array(host.effects[streams[stream]]);
+        for (size_t i = 0; i < rows.a.size(); ++i) {
+            host.effects[streams[stream]].add(rows[i]);
+            if (stream == 0 && rows[i]["name"].str() == "CL8.LeavingLeaderViewMode") host.providerState["cl8_leaving"] = true;
+            if (stream == 1 && rows[i]["name"].str() == "CL22.LeaderReplyOpened") host.providerState["cl22_reply"] = rows[i];
+        }
+    }
+}
+J m3ReplyOpened(LuaHost &host) {
+    drainStreams(host); J reply = host.providerState["cl22_reply"]; return reply.type == J::Object ? reply : J();
 }
 // Upvalues retain the original function and its real input arguments. No answer
 // is manufactured here: the engine transaction observes the original handler.
@@ -190,20 +218,9 @@ void m3ContinueTurn(LuaHost &host) {
     require(host.providerState["m3_pending_answered"].boolean(), "C5d cannot resume before an original answer");
     require(host.providerState["core_owner_thread"].num() == GetCurrentThreadId(), "CL8 continuation opening thread required");
     // Deliver the engine's actual completion event, not an invented scene ack.
-    const char *streams[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks"};
-    bool leaving = false;
-    array(host.effects["cl4_deferred_callbacks"]); array(host.effects["civ5core_ui_drain_callbacks"]);
-    for (size_t i = 0; i < host.effects["cl4_deferred_callbacks"].a.size(); ++i)
-        host.effects["civ5core_ui_drain_callbacks"].add(host.effects["cl4_deferred_callbacks"][i]);
-    host.effects["cl4_deferred_callbacks"] = J::array();
-    for (int stream = 0; stream < 2; ++stream) for (;;) {
-        J rows = read(streams[stream], host); if (rows.a.empty()) break;
-        array(host.effects[streams[stream]]);
-        for (size_t i = 0; i < rows.a.size(); ++i) {
-            host.effects[streams[stream]].add(rows[i]);
-            if (stream == 0 && rows[i]["name"].str() == "CL8.LeavingLeaderViewMode") leaving = true;
-        }
-    }
+    drainStreams(host);
+    bool leaving = host.providerState["cl8_leaving"].boolean();
+    host.providerState.o.erase("cl8_leaving"); host.providerState.o.erase("cl22_reply");
     svDiskGate("CL8 same-turn continuation audit snapshots");
     host.providerState["command_inflight"] = true;
     const char *value = api<decltype(&civ5core_end_turn_interactive)>("civ5core_end_turn_interactive")(host.coreHandle, 90000);

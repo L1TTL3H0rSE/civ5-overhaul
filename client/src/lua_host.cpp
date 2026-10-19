@@ -635,7 +635,7 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     bool choice = coreHandle && interaction && providerState["m3_pending"].boolean() &&
         providerState["m3_decision_kind"].str() == "mandatory_choice" && !providerState["m3_choice_inflight"].boolean();
     int callbackResult = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
-        !providerState["m3_response_inflight"].boolean() && !choice ? m3PendingCallback(*this, L, (int)args.a.size()) :
+        !providerState["m3_response_inflight"].boolean() && !providerState["cl22_reply_window"].boolean() && !choice ? m3PendingCallback(*this, L, (int)args.a.size()) :
         choice ? m3ChoiceCallback(*this, L, (int)args.a.size()) : lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
     require(coreFailure.empty(), coreFailure);
     if (callbackResult) {

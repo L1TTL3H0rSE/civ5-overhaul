@@ -25,6 +25,8 @@ void m3LoadDiplomacy(LuaHost &host);
 J m3PendingStamp(const J &legal, unsigned long long generation);
 std::string m3PendingRequest(const J &legal, const J &input, unsigned long long generation, const std::string &last);
 void m3DispatchPending(LuaHost &host);
+int m3DispatchReply(LuaHost &host);
+J m3ReplyOpened(LuaHost &host);
 int m3PendingCallback(LuaHost &host, lua_State *state, int argc);
 int m3ChoiceCallback(LuaHost &host, lua_State *state, int argc);
 void m3ContinueTurn(LuaHost &host);

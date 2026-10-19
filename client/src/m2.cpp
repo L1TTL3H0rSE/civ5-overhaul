@@ -362,6 +362,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
                 binding=c6MeasuredBinding(core.report["save_before"].str(),strategic.report,strategic.plots,strategic.legal,(int)blocker.num(-1));
             } catch(const std::exception &e) { binding=J::object();binding["status"]="UNRESOLVED-Z";binding["reason"]=e.what(); }
             lua.providerState["c6k_height"]=binding;
+            if(binding["status"].str()=="MEASURED-SNAPSHOT") {
+                try { lua.providerState["world_anchor_3d_projection"]=c6MeasuredCamera(binding,physical.x,physical.y); }
+                catch(const std::exception &e) { lua.effects["c5s_camera_failure"]=e.what(); }
+                lua.effects["c5s_camera"]=lua.providerState["world_anchor_3d_projection"];
+            }
             binding["visible_plots"]=(int)std::count(binding["visible"].s.begin(),binding["visible"].s.end(),'1');
             binding.o.erase("visible");binding.o.erase("legal");lua.effects["c6k_height_binding"]=binding;
         }
