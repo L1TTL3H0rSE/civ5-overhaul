@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "task": "C6q",
+  "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+  "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+  "game_engine_client_executed": false,
+  "aliases": {
+    "EXE-C6Q-ROUTES": "Static native status branches and builders, Lua name/factory/Add/Call chains, middle listener slots and normal consumer. Original/prepared selected bytes matched; no runtime evidence.",
+    "EXE-C6Q-CONTROLS": "Static native ActivePlayerTurnStart and UI-thread Score setter, gameplay builders, named listener registration and table slots. Original/prepared selected bytes matched.",
+    "EXE-C6Q-MIDDLE": "Static intermediate normal consumer, two-half swap, ordered dispatcher and matching producer half selection. Original/prepared selected bytes matched.",
+    "EXE-C6Q-GAMEPLAY": "Static normal gameplay consumer, consumed-offset helper and suffix dispatcher. Retirement and transfer are call boundaries with supplied outcomes. Original/prepared selected bytes matched.",
+    "EXE-C6Q-SYNC": "Static provider synchronization stub and native-busy/backend/identity branching. Underlying worker/shared synchronization is a named unresolved boundary. Original/prepared selected bytes matched.",
+    "EXE-C6Q-PUMP": "Static identified three-queue local pump and normal branches. Original/prepared selected bytes matched; outer-frame relation unresolved."
+  },
+  "rules": [
+    {
+      "id": "C6Q-ROUTE-01",
+      "status": "BINARY",
+      "statement": "Native PublishPlayerTurnStatus status 0 posts AIProcessingStartedForPlayer; status 1 posts AIProcessingEndedForPlayer. Both use the intermediate queue. Status 2 posts a distinct intermediate-queue record whose Lua name is not established here. Other signed status values post no record in this entrypoint.",
+      "evidence": [
+        "EXE-C6Q-ROUTES"
+      ],
+      "limits": "Only this native entrypoint; payload conversion and other producers are outside this contract."
+    },
+    {
+      "id": "C6Q-ROUTE-02",
+      "status": "BINARY",
+      "statement": "The queued Lua Call entrypoints for AIProcessingStartedForPlayer and AIProcessingEndedForPlayer use the same respective intermediate-queue record kinds and listener slots as native status 0 and 1. Identification joins the name registration, event factory, Add/Call bridges, queue selector, builder, listener slot and normal dispatcher.",
+      "evidence": [
+        "EXE-C6Q-ROUTES"
+      ],
+      "limits": "CallImmediate and other dispatch methods are not covered. A numeric record kind alone does not identify a queue."
+    },
+    {
+      "id": "C6Q-ROUTE-03",
+      "status": "BINARY",
+      "statement": "Native PublishActivePlayerTurnStart and the designated-UI-thread Score dirty setter post through the gameplay queue and its extended record header. Their record kinds match the named ActivePlayerTurnStart and SerialEventScoreDirty listener slots. The SerialEvent name prefix does not select the serial queue.",
+      "evidence": [
+        "EXE-C6Q-CONTROLS"
+      ],
+      "limits": "These two producer paths only; does not classify every producer of either event. Score setter input in examples is the posting UI-thread branch."
+    },
+    {
+      "id": "C6Q-MIDDLE-01",
+      "status": "BINARY",
+      "statement": "The normal intermediate consumer acquires a compare-exchange reentry lock only when its prior value is zero. A held lock returns without swapping or dispatching. After admission it swaps the two buffer roles, clears the new writable half, walks the old half once in stored record order through its per-type table, then releases the lock.",
+      "evidence": [
+        "EXE-C6Q-MIDDLE"
+      ],
+      "limits": "Normal mode, valid records, stable context, synchronous returning callbacks and no concurrent producers or mode changes. Record/replay consumers excluded."
+    },
+    {
+      "id": "C6Q-MIDDLE-02",
+      "status": "BINARY",
+      "statement": "An intermediate callback post targets the new writable half and is deferred until a later admitted drain. A recursive normal drain while the outer drain holds the lock delivers nothing. On the next admitted drain the previous delivery half is cleared when it becomes writable; it is not replayed.",
+      "evidence": [
+        "EXE-C6Q-MIDDLE"
+      ],
+      "limits": "The examples prescribe post order and later invocations. They do not model allocation failure, exceptions, concurrency, or hidden callback side effects."
+    },
+    {
+      "id": "C6Q-SYNC-01",
+      "status": "BINARY",
+      "statement": "The normal gameplay consumer, after acquiring its reentry lock and running retirement and eligibility transfer, calls the core synchronization helper iff the entire resulting delivery buffer is nonempty. It then dispatches only the suffix after the stored consumed offset. A retained-only buffer calls the helper with no new callbacks; an empty buffer does neither. Same-queue callback posts do not enter this already selected suffix.",
+      "evidence": [
+        "EXE-C6Q-GAMEPLAY"
+      ],
+      "limits": "Examples supply the post-retirement retained prefix and eligible new suffix. Their selection, retention lifetime and future admission are not derived here. Calling an empty dispatcher means zero callbacks."
+    },
+    {
+      "id": "C6Q-SYNC-02",
+      "status": "BINARY",
+      "statement": "The core synchronization helper first calls the native busy predicate. If false it returns. If true in shared mode, it selects the shared synchronization path only when the current executor identity differs from the recorded executor. If true in worker mode, it selects the worker synchronization path only when a worker exists and the current thread differs from the worker thread. Otherwise it returns without selecting either path.",
+      "evidence": [
+        "EXE-C6Q-SYNC"
+      ],
+      "limits": "The busy result and subsequent backend/identity observations are explicit supplied inputs, not a simultaneous runtime snapshot. The selected path is a call boundary, not a proven wait completion or busy-after value."
+    },
+    {
+      "id": "C6Q-ORDER-01",
+      "status": "BINARY",
+      "statement": "The identified local pump calls gameplay, intermediate, then serial consumers. With normal modes, available locks, stable context, no concurrent producers and a supplied eligible gameplay batch, a gameplay callback post to intermediate can join the subsequent intermediate drain in that pump. An intermediate callback post to gameplay misses the earlier gameplay invocation. Same-queue posts miss their current selected batch.",
+      "evidence": [
+        "EXE-C6Q-PUMP",
+        "EXE-C6Q-MIDDLE",
+        "EXE-C6Q-GAMEPLAY"
+      ],
+      "limits": "Examples simulate only gameplay and intermediate callbacks; the serial call is recorded but its batch is not modeled. This local pump is not identified as one complete UI frame."
+    },
+    {
+      "id": "C6Q-BOUNDARY-01",
+      "status": "UNKNOWN",
+      "statement": "Busy values at AI callbacks and full synchronization completion semantics remain unmeasured. The normal intermediate path has no direct gameplay retention, eligibility or core synchronization call before its type handler, but earlier pump work and arbitrary handlers may affect core state.",
+      "evidence": [
+        "EXE-C6Q-MIDDLE",
+        "EXE-C6Q-SYNC"
+      ],
+      "limits": "Neither busy=true for AI callbacks nor busy=false after gameplay synchronization is established. No AI-phase runtime execution was performed."
+    },
+    {
+      "id": "C6Q-BOUNDARY-02",
+      "status": "UNKNOWN",
+      "statement": "Gameplay retention/eligibility/cancellation writers, record/replay behavior, and the common outer caller joining the game-view tick to the local queue pump remain outside this slice. The public name of native status 2 is unresolved here.",
+      "evidence": [
+        "EXE-C6Q-GAMEPLAY",
+        "EXE-C6Q-PUMP",
+        "EXE-C6Q-ROUTES"
+      ],
+      "limits": "No all-events route, cancellation meaning, complete frame order, or replacement-client scheduling policy is accepted by these vectors."
+    }
+  ]
+}

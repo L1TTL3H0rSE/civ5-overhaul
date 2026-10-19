@@ -1,0 +1,145 @@
+{
+  "schema": "c6p-h6-inputs-contract-v1",
+  "status": "PARTIAL",
+  "role": "ANALYST 14a",
+  "rules": [
+    {
+      "id": "C6P-IN-01",
+      "classification": "BINARY",
+      "summary": "Scalar terrain/mountain/hill precedence, named natural-wonder override, continent tag and initially false occupancy"
+    },
+    {
+      "id": "C6P-IN-02",
+      "classification": "BINARY+CAPTURED_DATA",
+      "summary": "Owner nonwrapped 166x118 to 170x122 padding and plot-to-input translation"
+    },
+    {
+      "id": "C6P-IN-03",
+      "classification": "CAPTURED_DATA",
+      "summary": "Two same-load T129 idle core-field tables and loaded feature metadata are equal; not H6 generation-entry state"
+    }
+  ],
+  "sources": {
+    "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+    "core_dll_sha256": "4e861bb0b31298ed325902d7437535fdb715d7e5fda1b2fd5949c5be9dc43d37",
+    "core_loaded_text_sha256": "9cbadadd2af32eb630ec92c40676fec3b5e958aec8731f247c6119458c92391b",
+    "core_loaded_text_bytes": 14117837,
+    "dump_sha256": [
+      "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412",
+      "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82"
+    ],
+    "full_dump_hash_qualification": "Inherited capture manifests; this block independently hashes loaded code, plot arrays and extracted data.",
+    "sdk_interface_sha256": "a105eac271c461f0093e2755b58a9091280d4b67703ce88bbdc5311028672afd"
+  },
+  "scalar": {
+    "input_domain": "Present flag and hill/mountain predicates are booleans; terrain is int32; continent is uint8; feature is null or a type string without embedded NUL and a natural_wonder boolean.",
+    "missing_plot": {
+      "mask": 16384,
+      "tag": 0,
+      "occupied": false
+    },
+    "terrain_before_mountain": {
+      "water5": 8192,
+      "water6": 16384
+    },
+    "mountain_mask": 1024,
+    "flat_masks": {
+      "0": 1,
+      "2": 4,
+      "3": 8,
+      "4": 16,
+      "other": 2
+    },
+    "hill_multiplier": 32,
+    "water_tag": 0,
+    "natural_wonder_restores_continent": true,
+    "natural_wonder_masks": {
+      "FEATURE_GEYSER": 32768,
+      "FEATURE_CRATER": 65536,
+      "FEATURE_GIBRALTAR": 67108864,
+      "FEATURE_FUJI": 262144,
+      "FEATURE_MESA": 524288,
+      "FEATURE_REEF": 1048576,
+      "FEATURE_VOLCANO": 2097152,
+      "FEATURE_POTOSI": 131072,
+      "FEATURE_ULURU": 4194304,
+      "FEATURE_MT_SINAI": 8388608,
+      "FEATURE_MT_KAILASH": 16777216,
+      "FEATURE_SRI_PADA": 33554432,
+      "FEATURE_KILIMANJARO": 2048,
+      "FEATURE_LAKE_VICTORIA": 4096,
+      "FEATURE_SOLOMONS_MINES": 4
+    },
+    "natural_wonder_preserve_base": [
+      "FEATURE_FOUNTAIN_YOUTH",
+      "FEATURE_EL_DORADO"
+    ],
+    "unknown_natural_wonder_mask": 262144,
+    "occupied_at_scalar_write": false
+  },
+  "owner_grid": {
+    "wrap_mode": 0,
+    "logical": [
+      166,
+      118
+    ],
+    "input": [
+      170,
+      122
+    ],
+    "plot_translation": [
+      2,
+      2
+    ],
+    "order": "x-major",
+    "cells": 20740,
+    "border_cells": 1152,
+    "initial_cell": {
+      "mask": 8192,
+      "tag": 255,
+      "occupied": false
+    }
+  },
+  "captured": {
+    "phase": "T129 idle",
+    "session_count": 1,
+    "dump_count": 2,
+    "cells_per_dump": 19588,
+    "all_cells_equal": true,
+    "features_per_dump": 25,
+    "all_feature_metadata_equal": true,
+    "natural_wonder_cells": 12,
+    "loaded_sdk_vtable_slots_checked_per_dump": 17,
+    "all_relocated_core_text_equal": true,
+    "plot_array_bytes_per_dump": 6503216,
+    "plot_arrays_equal": true,
+    "plot_array_sha256": "1f6750477e91fe56ac1813d20f87f5017c5b9dbb2e2683f4705f2d9720485392",
+    "captured_inputs_sha256": "24e51a00b7e9a68b101c20260b261de2a0d5fa9211333c6528ea6e8d4b660cd5",
+    "derived_scalar_grid_sha256": "a2189e8a8442937dae762e9c93bae482a892069251873783d35e480c3d9a7cbc",
+    "captured_core_mountain_predicate": "plot_type == 0 or terrain == 7",
+    "data_qualification": "Captured inputs are measured T129 idle fields; scalar grid is derived. Neither is an observed H6 entry grid."
+  },
+  "validation": {
+    "supplied_vectors_passed": 62,
+    "valid_vectors": 49,
+    "rejected_input_vectors": 13,
+    "vector_sha256": "24cc93f89285c6bc5a6adf6e60a5c5873dba6882d2d6af8d1ef45839061907a5",
+    "text_hash_format": "UTF-8 with CRLF normalized to LF",
+    "original_function_executed": false,
+    "game_engine_client_executed": false,
+    "exact_h6_entry_inputs_proven": false,
+    "indirect_pre_h6_mutations_excluded": false,
+    "independent_reload_checked": false,
+    "generated_named_heights_passed": 0,
+    "generated_named_heights_required": 7,
+    "generated_full_plot_table_passed": false
+  },
+  "limits": [
+    "Equal same-load idle snapshots do not prove no changes after load.",
+    "Captured T129 inputs are not qualified as H6 generation-entry inputs.",
+    "No complete exclusion of indirect writes before H6.",
+    "No recovered coast topology or complete pre-H6 RNG state.",
+    "No seeded placement replay, seven raw16 generation, full height table or independent reload."
+  ]
+}

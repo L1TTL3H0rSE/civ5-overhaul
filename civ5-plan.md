@@ -2882,6 +2882,40 @@ host/stand/bench/play 67/148/65/31 (skipped 3/34/2/2, один expected failure)
 Логи на `E:\civ5-c6n-20261019\analysis\integration`; clean-контракты/чекеры в git, приватные источники вне git.
 Новые worktrees C6p/C6q заранее защищены в prune2.py для следующего анализа; реализация высот ещё не стартовала.
 
+### 8dh. C6p принята (19 октября, PARTIAL): scalar inputs H6 и квалифицированные T129 поля
+
+`client/spec/c6p-h6-inputs.md/json` и `--suite c6p`: scalar writer масок/тегов,
+terrain/mountain/hill precedence, natural-wonder overrides и начальная false occupancy.
+Логические 166×118 отображаются с (+2,+2) в 170×122, включая 1 152 border cells.
+Независимые getter/vtable/loaded-code проверки и свежие полные хэши дампов подтверждают
+19 588 captured rows и 25 feature records. Производная сетка 20 740 клеток не является
+наблюдаемым H6-entry; непрямые изменения, pre-H6 RNG и генерация остаются открытыми, 0/7.
+
+49 валидных примеров, 13 malformed-input отказов, 14 corruptions, LF/CRLF. Независимое
+ревью 8 064 комбинаций и NUL-границы без оставшихся замечаний. Общая приёмка — §8di.
+
+### 8di. C6q принята (19 октября, PARTIAL): маршруты событий и границы normal drain
+
+`client/spec/c6q-event-routing.md/json` и `--suite c6q`: 10 правил (8 BINARY, 2 UNKNOWN),
+24 supplied-input примера, 25 corruptions. Проверенные native AI status и Lua AI Call
+идут в intermediate; native ActivePlayerTurnStart/UI-thread ScoreDirty — gameplay.
+Связаны имя, регистрация, factory/Add/Call, selector и listener table. Intermediate
+swap/reentry отделяет callback posts до следующего drain. Gameplay вызывает core-sync
+helper при непустом полном delivery buffer (включая retained-only), доставляет только
+новый суффикс. Выбор sync path не доказывает завершение или busy-after.
+
+Локальный G/M/S pump и cross-queue примеры ограничены supplied eligibility, normal modes
+и стабильным контекстом. Whole-frame, record lifecycle и native AI-phase busy открыты.
+C5p single-queue/total-order claim исправлен в MD/JSON/schema-векторе; 32/32 counts
+сохранены. CL-запросы и interim boundary — `client/spec/c6o-open-questions.md`.
+
+Общая приёмка C6p/C6q: независимые Ship ревью, 51/51 команда PASS. Unit discovery
+host/stand/bench/play 67/148/65/31 (skipped 3/34/2/2, один expected failure), native
+checks не включались; патчи x86 11 / x64 17; 23 набора и все self-test PASS. Ревью C6q
+перепроверило 48 spans/4 635 bytes и 193 дополнительных supplied cases. Артефакты/логи
+на E:, source/data/address граница сохранена. C6r/C6s заранее защищены; реализация высот
+ждёт принятого C5q main, world provider/context-7, engine: none. Решения §0 не менялись.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе).

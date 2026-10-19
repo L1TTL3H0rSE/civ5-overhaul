@@ -53,6 +53,19 @@ explicitly interim where their enclosing path is unresolved. Queue eligibility,
 retention/cancellation, the sixth auto-cycle gate and exceptional drain entries
 are the next analyst gaps; no wholesale reorder is requested here.
 
+C6q continuation: [c6q-event-routing.md](c6q-event-routing.md) identifies
+checked AI-status producers as intermediate and native ActivePlayerTurnStart /
+UI-thread ScoreDirty as gameplay. Its normal intermediate drain swaps and
+clears buffers under a reentry lock. Gameplay calls the synchronization helper
+when its entire resulting delivery buffer is nonempty, including a retained-only
+buffer, then invokes callbacks only for the new suffix. A selected helper path
+does not prove completion or a later busy value. The fixed cross-queue examples
+supply normal modes, eligibility, stable context and no concurrent producers.
+
+**CL-запрос:** replace any reliance on C5p's former blanket single-queue claim
+with these qualified routes when preparing the next scheduler brief. Report
+current interim differences; no unqualified whole-frame reorder is requested.
+
 ## Measured heights: engine requirement
 
 The current [c6k-height-handoff.md](c6k-height-handoff.md) needs **no new engine
