@@ -136,11 +136,14 @@ void m3InstallProgress(LuaHost &host, Renderer &renderer) {
     const std::vector<Subscription> &list = host.subscribers["Events.AIProcessingStartedForPlayer"];
     host.effects["cl8_ai_handlers"] = J::array(); host.effects["cl8_ai_progress"] = J::array();
     host.effects["cl8_ai_handler_results"] = J::array();
-    for (size_t i = 0; i < list.size(); ++i) {
+    // C5o: with CL19's stream the AIProcessingStarted/Ended events come from PublishPlayerTurnStatus records (row 22,
+    // one per record, stream order); the progress callback then only draws, so no event has two producers.
+    bool stream = host.providerState["c5o_c5p_stream"].boolean();
+    for (size_t i = 0; i < list.size() && !stream; ++i) {
         lua_rawgeti(L, LUA_REGISTRYINDEX, list[i].ref); lua_rawseti(L, -2, ++count);
         host.effects["cl8_ai_handlers"].add(list[i].node->instance);
     }
-    require(count != 0, "original AI processing UI handler absent");
+    require(count != 0 || (stream && !list.empty()), "original AI processing UI handler absent");
     lua_pushlightuserdata(L, &host); lua_pushlightuserdata(L, &renderer); lua_pushcclosure(L, progressDraw, 2);
     lua_pushlightuserdata(L, &host); lua_pushcclosure(L, progressRecord, 1);
     if (lua_pcall(L, 4, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
