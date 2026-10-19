@@ -325,6 +325,6 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
                 while(names>>name) coreJson+=","+jstr(std::string(rows[i].type)+"."+name);
             }
         }
-        coreJson+="]}";return coreJson.c_str();
+        coreJson+="],\"window_writes\":[\"Player.SetReplayDataValue\"]}";return coreJson.c_str();
     } catch(const std::exception& error) {coreError=error.what();return NULL;}
 }

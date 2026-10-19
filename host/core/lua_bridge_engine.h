@@ -50,7 +50,11 @@ struct Cl4Engine : Engine {
     bool progressExecuting, opinionRead;
     int progressRef;
     std::deque<Cl8LeaderMessage> leaderMessages;
-    Cl4Engine() : frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), choiceClearCities(false), choiceSelectPlayer(-1), choiceSelectUnit(-1), progressExecuting(false), opinionRead(false), progressRef(LUA_NOREF) {}
+    // CL22 (row 48): the answered speaker's in-response reply (VP DiscussionDialog shows it; its BackButton closes the screen).
+    // replyPlayer >= 0 while the reply window is open: replyPending entries at the FIFO head await delivery, replyState is
+    // the state of the last delivered one (-1 before delivery).
+    int replyPlayer, replyState, replyPending;
+    Cl4Engine() : replyPlayer(-1), replyState(-1), replyPending(0), frameworkActive(false), autosaveEnabled(false), autosaveSequence(0), pendingLuaEnabled(false), leaderRootUp(false), choiceLuaEnabled(false), choiceResponseActive(false), choiceResponseInvalid(false), choiceClearCities(false), choiceSelectPlayer(-1), choiceSelectUnit(-1), progressExecuting(false), opinionRead(false), progressRef(LUA_NOREF) {}
     void GameplayDiplomacyAILeaderMessage(PlayerTypes player, DiploUIStateTypes state, const char* message,
                                          LeaderheadAnimationTypes animation, int data) override {
         Engine::GameplayDiplomacyAILeaderMessage(player, state, message, animation, data);

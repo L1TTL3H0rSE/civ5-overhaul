@@ -632,12 +632,19 @@ extern "C" const char* civ5core_turn_timer(civ5core_handle id) {
     catch(const std::exception& error) { coreError=error.what(); return NULL; }
 }
 
+namespace { bool cl22ReplyWindow(); void cl22CloseReply(const char*); }
 extern "C" const char* civ5core_end_turn_interactive(civ5core_handle id, uint32_t timeout) {
     coreError.clear();
     try {
         checkLoaded(id, true);
         if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         requireCore(!core->engine.response.active && !core->engine.choiceResponseActive, "resume is unavailable inside a pending response handler");
+        if (core->turnFiber && GetCurrentFiber() == core->callerFiber && cl22ReplyWindow()) {
+            // CL22 (row 48): a delivered reply stays on screen until its BackButton; one never delivered (a caller without
+            // the leader screen) is retired here, before the turn continues.
+            requireCore(core->engine.replyState < 0, "the delivered leader reply is open: DiscussionDialog BackButton (UI.RequestLeaveLeader) leaves it");
+            cl22CloseReply("retired_undelivered");
+        }
         requireCore(timeout >= 1 && timeout <= 90000, "turn timeout must be 1..90000 ms of engine execution");
         if (core->turnFiber) {
             requireCore(GetCurrentFiber() == core->callerFiber, "resume must use the original caller fiber");
