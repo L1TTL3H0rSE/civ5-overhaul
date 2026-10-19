@@ -2404,3 +2404,97 @@ Run the probe with `state19.py --name N`, with `CIV5_CL19_BUNDLE` set to an abso
 layout`, `prepare_client.py`, `client.py build`, `fonts.py`, `deploy_client.py`, `client.py m3-direct`. Regressions:
 `prepare_regressions.py`, then `regressions.py --workers 1 --bundle host/out/cl19 --out host/work/cl8/<batch>
 --deadline-utc ...`, then `ledger.py`.
+
+## CL20
+
+CL20 closes the engine side of the last cl19 refusals on the M3 path (C5o's audit 4 → engine items a–e) and drives M4 on
+the engine: ten turns from H130 through the contract controls, a private save at T140 and a fresh-process reload. Every
+change is additive. The rows are added to the single resume table and to the R12 command table in [CONTRACT](../CONTRACT.md)
+(rows 29–34, `city_update_citizens`); the bounded [evidence](../../stand/evidence/cl20-m3-m4.json) indexes the probe rows,
+the M4 decisions, the save/reload comparison, the bundle, the unchanged-client run and the regression ledger.
+
+### Engine changes
+
+- **(a) Busy predicate** (C5o Q4, C4-STATE-08): `civ5core_ui_core_busy(handle)` and `civ5core_lua_install_core_busy(handle,
+  root)` (the global `IsGameCoreBusy`). 1 inside an AI-progress callback (the AI turns run), 0 at every other client call.
+  EUI NotificationPanel captures the global at load (NotificationPanel.lua:64), so a client installs it before the contexts.
+- **(b) `city_update_citizens CITY -1 -1 -`** (Q5): a `player_v1` command → `ResponseUpdateCityCitizens` (`DoVerifyWorkingPlots`,
+  `DoReallocateCitizens(true, true)`), listed once per owned city. `Network.SendUpdateCityCitizens` is installed with the
+  CL9 choices: staged inside a choice response, one audited command at the call in the returned choice outside a response
+  and at idle, refused in AI-progress callbacks, hooks and other native execution. It is a host source change
+  (`host/actions.h`), so civ5host64 is rebuilt.
+- **(c) `Unit.IsDead`, `Unit.GetID`** in the returned-choice window reads (UnitMemberOverlay.lua:568, EUI UnitPanel.lua:2002).
+- **(d) `UI.CanSelectionListWork` / `UI.CanSelectionListFound`** (Q11) over the engine selection list (at most the head unit):
+  `Units.WorkRate > 0` / `Units.Found` of the selected unit, false with no selection; idle and the returned choice.
+  `UI.GetInterfaceMode` joins the returned-choice UI reads (CP InGame.lua:926, Bombardment.lua:267).
+- **(e) `Deal.ClearItems`** on the UI scratch deal while a returned leader message is pending, in every leader state EUI
+  TradeLogic does not open the trade screen for (Q12; TradeLogic.lua:401). CL12–CL14's trade-state response rules are unchanged.
+
+No gamecore relink, no VP patch.
+
+### Measured on the M3 path (state20-03, dev core = final bytes `f0ff9ffa`)
+
+- **(a)** The probe reproduces the C5o client's AI frame: the first AI-progress frame of an end turn routes
+  `ActivePlayerTurnEnd` (NotificationPanel.lua:1882 arms `UpdateCivListNow`), every frame ticks NotificationPanel's update.
+  T128→T129: 44 frames, `IsGameCoreBusy` true in 44, the update returned at 1394 in all 44, **0 refusals** (C5o's cl19
+  client: 1 at 1403 per end turn). T129→T130: 45 frames, 0 refusals. The scheduled update runs at the first non-busy
+  frame, the returned R129 choice, where the CL16 window reads admit it (0 refused).
+- **(b)** CityView's enter listener (after the CHOOSEPRODUCTION popup → `UI.DoSelectCityAtPlot`, i.e. after the CL6
+  city-screen transition up, before the Library response) submits `1 6 129 human_active 0 1174 city_update_citizens -1 -1 -`
+  in the returned choice: ok, **0 changed state bytes** around the enter (Rome's citizens were already as the reallocation
+  places them). The Library choice is unchanged: the same 18-button list, `production_push 1 4 BUILDING_LIBRARY` accepted,
+  now sequence 7 (was 6).
+- **(c)** UnitMemberOverlay's installed `OnDimEvent` receives the 1,805 `UnitShouldDimFlag` events of the R129 frame:
+  `GetUnitByID` 1,809, `IsDead` 1,796 (cl19: 1,022 refusals) → **0 refused**.
+- **(d)** `UnitSelectionCleared` is delivered twice at T129 (CycleLeft); its listener reads both queries: false/false (the
+  list is empty when the event fires — InGame clears its recommendations). In M4 the selected worker 1628 reads work true,
+  found false; the settler 3531 work false, found true.
+- **(e)** see M4 (states 28, 13, 12).
+- Whole M3 path: 21 delivered frames and every click, **0 refusals**; every raw pair 0 bytes; End Turn → **H130**.
+
+### M4 (T130 → T140)
+
+Policy: a returned mandatory choice takes the CL5 choice policy (production as `production_push`, research as
+`research_choice`, a city event as `city_event_choice`); a returned leader message takes its contract row (R6/R11:
+state 12 Back = 0, state 4 TradeLogic Back = 0, state 28 Button1 = 1, state 13 Sorry = Button1 = 1, INTRO 0, state 41
+Refuse 0); a unit needing orders gets Fortify, else Sleep; then End Turn. Every pending decision for T130…T139:
+
+| Turn | Decision | State / blocker | Command (contract control) |
+|---|---|---|---|
+| 130 | mandatory choice | blocking 2, city 2655 | `production_push 1 4 BUILDING_FORGE` |
+| 131 | Venice (16) | state 28 "renew our Declaration of Friendship" | `diplomacy_choice 16 1` (DiscussionDialog Button1) |
+| 132 | worker 1628 needs orders | no Fortify | `sleep` |
+| 133 | player 14 | state 13 "not get too close with Venice" | `diplomacy_choice 14 1` (Sorry, Button1) |
+| 133 | player 18 | state 4 open-borders offer | `diplomacy_choice 18 0` (TradeLogic Back) |
+| 134 | mandatory choice | blocking 1 (research) | `research_choice 0 -1 TECH_CONSTRUCTION` |
+| 136 | mandatory choice; settler 3531 | blocking 2, city 1967; no Fortify | `production_push 1 4 BUILDING_BARRACKS`; `sleep` |
+| 138 | mandatory choice | blocking 2, Rome | `production_push 1 4 BUILDING_BARRACKS` |
+| 139 | mandatory choice | blocking 26 (city event), city 2655 | `city_event_choice 32 72` |
+| 139 | player 7 | state 12 | `diplomacy_choice 7 0` (DiscussionDialog Back) |
+
+**10/10 turns, T140 reached; no state without a contract row** (dev run 01 stopped at T133 state 13 only because the M4
+policy table lacked the existing R11 row). In the three non-trade leader states the DiploTrade `ClearItems` ran admitted on
+the empty scratch deal (0 items → 0) with an **equal state hash** before/after (no gameplay change).
+
+**Save at T140** (`civ5core_save_private`, the C7d SaveMenu service): layout 2, hash-bound metadata, 4,320,830 bytes;
+state hash and observation unchanged by the save. **Fresh-process reload** (`civ5core_load_private` before Lua
+attachment): the observation is **equal**; the 51,364,727-byte state dump differs in **one byte** in the players section
+(offset 47,146,803: the low byte of an int32, 2131 in the continuing game, 2106 after the reload; its neighbours are equal; the field is not identified — a player value the load recomputes rather than restores; equal in state20-03 and state20-04). Reload equal: observation YES, state hash NO.
+
+### Repeat, client, regressions
+
+**Repeat:** state20-03 (dev core) and state20-04 (the packaged bundle, same bytes) are **equal**: deliveries, flushes,
+refusals, raw-pair deltas, commands, the CL20 measurements, every M4 decision and command, the saved state
+`222c7407…`, the reload state and the final step.
+
+@@CLIENT@@
+
+Regressions on the final bundle: **43 PASS / 0 FAIL / 117 NOT RUN** (one native slot; cl20-batch-1 12:48–14:37 local, within 110 minutes, queue started 2 h 48 min before the deadline; cl20-batch-2/2b re-ran cl9-readbacks). CL19's 111 unrun rows first: 43 PASS, 0 FAIL, 68 NOT RUN (budget; cl2 missing inputs); CL19's 49 PASS rows: 49 NOT RUN (budget). cl9-readbacks first FAILed on two stale expectations of its own body (`host/cl9_probe/readbacks.py`): its inventory of UI functions that must refuse in the returned choice did not know CL19's `GetSelectedUnitID` or CL20's `GetInterfaceMode`/`CanSelectionList*` admissions, and it expected every `Network` function to refuse outside a choice transaction, which row 30 deliberately changes for `SendUpdateCityCitizens` (it refused on its missing city ID, nothing executed). Both lists updated as CL18 updated the same list; PASS in batch 2b. Memory: 1,090 gate records, 32 waits (all `cl3-load-caller-dlls` inside regression rows, each retried after 60 s), minimum free commit 1,660 MB (in-process gate, minimum 1024). Disk: 1,921 records, 0 waits, minimum E 364.9 GB, C 104.3 GB.
+
+### Reproduction
+
+Run `prepare.py`, then `reuse_cl19.py`. Build with `build.py --name N --jobs 2 db_x64 civ5core64 civ5core64-link-final
+host civ5host64-link-final`, package with `finish.py N`. Probe: `state20.py --name N --m4 10` with `CIV5_CL20_BUNDLE`
+set to an absolute path (`--harness-busy` keeps CL19's constant predicate; `CIV5_CL20_IDLE_CITIZENS=1` adds the idle
+citizens check). Compare with `repeat.py A B`. Client and regressions as CL19 (`client.py`, `prepare_regressions.py`,
+`regressions.py --workers 1 --bundle host/out/cl20 ...`, `ledger.py`).

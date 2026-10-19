@@ -1,3 +1,36 @@
+# CL20
+
+**@@STATUS@@ — ENGINE (Claude Code, Opus 5.5), 19 October 2026.** The cl19 engine refusals on the M3 path admitted with
+measured effects, and M4 played on the engine from H130 to T140 through the contract controls, saved and reloaded.
+Details: [core/README.md](core/README.md#cl20); rows 29–34 and `city_update_citizens` in [CONTRACT](CONTRACT.md);
+evidence `stand/evidence/cl20-m3-m4.json`.
+
+- **M3 engine refusals 5/5 (a–e) plus UnitPanel 2002.** (a) `IsGameCoreBusy` = engine predicate (`civ5core_ui_core_busy`,
+  `civ5core_lua_install_core_busy`): true in every AI-progress frame (44 at T128→T129, 45 at T129→T130), NotificationPanel's
+  update returns at 1394 → 0 refusals (C5o's client: 1 per end turn at 1403). (b) `city_update_citizens CITY -1 -1 -`
+  (`ResponseUpdateCityCitizens`), installed as `Network.SendUpdateCityCitizens`: at the R129 CityView enter (after the CL6
+  transition up, before the Library response) `1 6 129 … 1174 city_update_citizens` ok, 0 changed bytes; the Library
+  choice unchanged (18 buttons, `production_push 1 4 BUILDING_LIBRARY` ok, now sequence 7). (c) `Unit.IsDead`/`GetID`:
+  UnitMemberOverlay `OnDimEvent` on the 1,805 R129 dim events reaches `IsDead` 1,796× with 0 refused (cl19: 1,022).
+  (d) `UI.CanSelectionListWork/Found` (Units.WorkRate/Found of the selected unit): read by the `UnitSelectionCleared`
+  listener at T129 (false/false), worker 1628 true/false, settler 3531 false/true. (e) `Deal.ClearItems` in non-trade
+  leader states: admitted at states 28, 13, 12, state hash equal before/after. Whole M3 path: 0 refusals, every raw pair
+  0 bytes, H130.
+- **M4 10/10** (T130 → T140): 10 decisions answered by contract rows (production ×4, research, city event, state 28
+  Button1, state 13 Sorry, state 4 Back, state 12 Back), two units without Fortify slept; no state without a row.
+- **Save YES** at T140 (private v2, hash-bound). **Reload in a fresh process: observation equal; state hash NOT equal** —
+  one int32 in the players section (2131 → 2106, offset 47,146,803), not identified.
+- **Repeat equal YES** (state20-03 dev core vs state20-04 packaged bundle: deliveries, refusals, commands, M4 decisions,
+  saved state `222c7407…`, reload state, final step).
+- @@CLIENT@@
+- Regressions on the final bundle: **43 PASS / 0 FAIL / 117 NOT RUN** (one native slot; cl20-batch-1 12:48–14:37 local, within 110 minutes, queue started 2 h 48 min before the deadline; cl20-batch-2/2b re-ran cl9-readbacks). CL19's 111 unrun rows first: 43 PASS, 0 FAIL, 68 NOT RUN (budget; cl2 missing inputs); CL19's 49 PASS rows: 49 NOT RUN (budget). cl9-readbacks first FAILed on two stale expectations of its own body (`host/cl9_probe/readbacks.py`): its inventory of UI functions that must refuse in the returned choice did not know CL19's `GetSelectedUnitID` or CL20's `GetInterfaceMode`/`CanSelectionList*` admissions, and it expected every `Network` function to refuse outside a choice transaction, which row 30 deliberately changes for `SendUpdateCityCitizens` (it refused on its missing city ID, nothing executed). Both lists updated as CL18 updated the same list; PASS in batch 2b. Memory: 1,090 gate records, 32 waits (all `cl3-load-caller-dlls` inside regression rows, each retried after 60 s), minimum free commit 1,660 MB (in-process gate, minimum 1024). Disk: 1,921 records, 0 waits, minimum E 364.9 GB, C 104.3 GB.
+- Bundle `E:\civ5-cl20-20261019\host-out\cl20`: civ5core64 `f0ff9ffa…`, civ5host64 `f32a7043…` (rebuilt: `host/actions.h`),
+  CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…` and the rest CL19's by hash. No gamecore relink, no VP patch.
+- Not admitted (outside the M3 path, contexts not loaded by the probe, chains unmeasured): CityBannerManager 1597/1833,
+  InfoAddict (DataManager 354, Lib 298, FactBook 105), TechHelpInclude 677, CultureOverview 1679 — still refused by the
+  returned-choice read lists (README CL16 "Choice-window reads"). `UI.GetInterfaceMode` (InGame 926, Bombardment 267) is
+  admitted in the returned choice; those two listener chains were not run by the probe (NOT RUN).
+
 # C5o
 
 **PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, runs 1 (cl18) and 2

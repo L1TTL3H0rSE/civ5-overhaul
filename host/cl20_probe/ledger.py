@@ -66,7 +66,29 @@ def main():
     parser.add_argument('--batch',type=Path,action='append',required=True)
     parser.add_argument('--name',default='final-ledger');args=parser.parse_args();configure()
     ledger.result=result
-    report=ledger.combine([p.resolve() for p in args.batch],WORK/'final-source-manifest.json')
+    # CL20: cl9-readbacks's expected refusal inventory was updated twice (CL19/CL20 choice-window admissions, CONTRACT
+    # rows 30-33); its attempts before the final body (batches 1 and 2) are recorded as superseded, not combined.
+    superseded=[];final=args.batch[-1].resolve();read=cl3.read
+    def filtered(path):
+        value=read(path)
+        if Path(path).resolve()!=final and isinstance(value,dict) and 'results' in value:
+            for i,row in enumerate(value['results']):
+                if row['name']=='cl9-readbacks' and row.get('started_utc'):
+                    superseded.append(dict(batch=str(path),status=row['status'],error=(row.get('error') or row.get('reason') or '')[:300]))
+                    value['results'][i]=dict(name=row['name'],status='NOT RUN',reason='superseded: expectation updated (CL20)')
+        return value
+    cl3.read=filtered
+    # Other cl9-* rows list readbacks.py among their inputs; only its own artifact identity may differ across batches.
+    readbacks=str(ROOT/'host/cl9_probe/readbacks.py');require=cl3.require;versions=set()
+    def tolerant(condition,message):
+        if not condition and message=='Artifact changed: '+readbacks:versions.add('changed');return
+        return require(condition,message)
+    cl3.require=tolerant
+    try:report=ledger.combine([p.resolve() for p in args.batch],WORK/'final-source-manifest.json')
+    finally:cl3.read=read;cl3.require=require
+    report['readbacks_versions']=dict(final=cl3.info(readbacks),note='cl9 rows of earlier batches ran with the pre-CL20 readbacks.py (git '+
+        'abc7833); only its expectation lists changed; tolerated for this one file' if versions else 'unchanged')
+    report['superseded']=superseded
     classify_admission(report)
     harness_not_run(report,[p.resolve() for p in args.batch])
     prior=cl3.read(ROOT/'stand/evidence/cl13-response-window.json')['regressions']['rows']

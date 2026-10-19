@@ -10,6 +10,11 @@ The ABI is additive. `civ5core_ui_enable_c5p_stream(handle)` opts a core in (the
 the CL4/CL6 install); without it the stream, the dirty set and `civ5core_ui_cycle_frame` are CL18's, byte for byte.
 `civ5core_ui_flush_dirty(handle)` is the exe's per-frame dirty flush on the engine's live dirty set.
 
+**CL20** ([README](core/README.md#cl20)) adds rows 29–34 (busy predicate, `Network.SendUpdateCityCitizens`, returned-choice
+reads, selection-list queries, ClearItems in non-trade leader states) and the `city_update_citizens` command (R12 table).
+Measured in state20-03/04: the M3 path with 0 refusals and every raw pair 0 bytes; M4 T130 → T140 through the contract
+controls; private save at T140; fresh-process reload observation equal, state dump 1 byte different (players section).
+
 **The native frame** (rows F1–F4). The client delivers one frame as:
 
 1. drain `civ5core_ui_drain_callbacks` until it returns `[]`; deliver the direct events in stream order;
@@ -52,6 +57,12 @@ the CL4/CL6 install); without it the stream, the dirty set and `civ5core_ui_cycl
 | 26 | load: `civ5core_load_active_player` | `Events.GameplaySetActivePlayer(0, -1)` once per load, before any SetupGraphical event | 1 per load | INTERIM (CL16) | **BINARY** (C5P-LOAD-01); its place against SequenceGameInitComplete/LoadScreenClose **INTERIM** (C5P-LOAD-02) |
 | 27 | `Game.IsProcessingMessages()` | `false` for the attached client | — | INTERIM | **INTERIM** (not covered by C5p) |
 | 28 | CL17 Q7: the exit listener's `UI.SelectUnit` inside the Library response | staged; applied after `ok`, bClear false (no ClearSelectionList) | — | INTERIM | **INTERIM** (engine rule, not covered by C5p) |
+| 29 | CL20 (C5o Q4, C4-STATE-08): `IsGameCoreBusy()` | `civ5core_ui_core_busy(handle)` / the global installed by `civ5core_lua_install_core_busy(handle, root)`: `true` inside an AI-progress callback, `false` at every other client call | per call | — | **CL20 INTERIM** (the exe's busy predicate is not captured; the engine runs the AI turns between native frames and calls the client there only through the progress callback). EUI NotificationPanel `UpdateCivListNow` returns at 1394 in AI frames and runs at the first non-busy frame |
+| 30 | CL20 (C5o Q5): `Network.SendUpdateCityCitizens(cityID)` | installed with the CL9 choices: inside a choice response staged as `city_update_citizens CITY -1 -1 -`; at the returned choice outside a response and at idle one audited command at the call (the exe sends its net message at the call); refused in AI-progress callbacks, hooks and other native execution | 1 command per call | — | **CL20** (vp-src `CvDllNetMessageHandler::ResponseUpdateCityCitizens`: `DoVerifyWorkingPlots`, `DoReallocateCitizens(true, true)`) |
+| 31 | CL20 (C5o Q6, Q1 b'): `Unit.IsDead`, `Unit.GetID` in the returned choice | admitted window reads (`window_reads`) | — | — | **CL20** (CvUnit const getters; UnitMemberOverlay.lua:568 `OnDimEvent`, EUI UnitPanel.lua:2002) |
+| 32 | CL20 (C5o Q11): `UI.CanSelectionListWork()`, `UI.CanSelectionListFound()` | one boolean over the engine selection list (at most the head unit): the unit's `Units.WorkRate > 0` (`CvUnit::IsWork`) / `Units.Found` (`CvUnit::isFound`); `false` with no selection; idle and the returned choice | per call | — | **CL20 INTERIM** (the exe's own rule is not inspected; derived from the two consumers CP InGame.lua:995/1012/1036/1049 and the DLL unit flags) |
+| 33 | CL20: `UI.GetInterfaceMode()` in the returned choice | the engine interface mode (CL4) | — | — | **CL20** (CP InGame.lua:926 `OnActivePlayerTurnStart`, Bombardment.lua:267 `OnCityInfoDirty`) |
+| 34 | CL20 (C5o Q12): `Deal.ClearItems` on the UI scratch deal while a returned leader message is pending | admitted in every leader state that EUI TradeLogic's `LeaderMessageHandler` does not open the trade screen for (all but 3–10 and 41); the response-only trade-state rules of CL12–CL14 are unchanged | — | — | **CL20** (TradeLogic.lua:401 clears its scratch deal and hides itself in those states) |
 
 **Dirty bits** (C5p `dirty_table`; the engine flush implements the order, the coalescing, the cancel, 18 → 21 and the
 turn-change drop; class against CL18's transport column):
@@ -846,6 +857,7 @@ The merged CL4 core retains the DLL's published scratch Deal allocation across t
 | `fortify`, `sleep`, `alert`, `heal`, `pillage` | `-1 -1 -`; UNIT is the owned unit | `CanStartMission`, then the corresponding `ResponsePushMission`; heal is `MISSION_HEAL` until healed. |
 | `wake` | `-1 -1 -` | Nonautomated HOLD/SLEEP/HEAL/SENTRY activity, then native `SetActivityType(AWAKE)`. VP's `COMMAND_WAKE` is not applicable; no fictitious command acknowledgment. |
 | `upgrade` | `-1 -1 -` | Native `CanDoCommand(UPGRADE)` and `ResponseDoCommand`; verify replacement with the native upgrade type. |
+| `city_update_citizens` | `-1 -1 -`; UNIT is an owned city ID (CL20) | Owned city; `ResponseUpdateCityCitizens(player, city)` (`DoVerifyWorkingPlots`, `DoReallocateCitizens(true, true)`). Listed once per owned city in `legal_commands`. The original sender is EUI CityView's enter listener (`Network.SendUpdateCityCitizens`, CityView.lua:2733-2736, non-puppet head city). |
 | `build` | `X Y BUILD_TYPE` | Enumerate the loaded Builds registry; native `CanBuild` on the owned builder and plot. Verify build progress or improvement/route/feature change. Includes route/removal/repair when applicable. |
 | `move_to` | `X Y -` | Native visible-information path and `CanStartMission`; ordinary `ResponsePushMission(MOVE_TO, flags=0)`. |
 | `embark`, `disembark` | `X Y -` | Adjacent native coastal transition plus movement validation; verify position and embarked state after ordinary MOVE_TO. |

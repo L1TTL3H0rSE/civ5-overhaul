@@ -128,6 +128,15 @@ def run(core, out, report, turns):
             elif status == 'ok':
                 turn = reply['turn']
                 if turn >= target: break
+                if os.environ.get('CIV5_CL20_IDLE_CITIZENS') and 'idle_citizens' not in m4:
+                    # CL20 (b) at idle: the CityView enter listener's call outside a returned choice (opt-in check).
+                    before = state_hash(core, out, 'm4_idle_citizens_before'); count = len(m4['commands'])
+                    lines = (out / 'core/core_requests.jsonl').read_text().splitlines()
+                    value = core.execute('local ok,err=pcall(Network.SendUpdateCityCitizens,Players[0]:GetCapitalCity():GetID());return {ok=ok,err=tostring(err)}', 1)[0]
+                    after = state_hash(core, out, 'm4_idle_citizens_after')
+                    m4['idle_citizens'] = dict(turn=turn, value=value, state_equal=before == after,
+                        submitted=[json.loads(l)['request'] for l in (out / 'core/core_requests.jsonl').read_text().splitlines()[len(lines):]])
+                    print('CL20 idle citizens', m4['idle_citizens'], flush=True)
                 orders = []
                 for _ in range(64):
                     legal = core.json('legal_commands')
