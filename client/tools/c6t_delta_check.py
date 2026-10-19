@@ -6,14 +6,15 @@ import re
 import struct
 from pathlib import Path
 
-CONTRACT_HASH = "b9aa1058f50d328d3587aeabdc6c5b0cc942ae948be7399af4dc930efeea838d"
-VECTOR_HASH = "c69426076853f5b03d1903a74558434f1839d5d601c613df230de98e40f612c9"
+CONTRACT_HASH = "5cb4e44d9a01f99e47f195959c221f59351838d95e726a815f0f4cca567a7f78"
+VECTOR_HASH = "1894195750a28e6a8aa4e1e1f0ec2218a0c29e4a42d931e527bc718be879b8e1"
 SCOPE = (
     "Supplied observations at the named read or call boundaries, with valid object lifetimes, "
     "normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic "
     "and finite stored-binary32 forwarding are separate examples, not one simulated frame. "
     "Callback effects between observations are not inferred. Receiver identity and both function "
-    "gate results are explicit inputs. Unreached gate inputs are inert. No x87 numeric oracle, "
+    "gate results are explicit inputs. Unreached gate inputs are inert. Normally completed "
+    "root-pair and selected embedded-call reachability must agree. No x87 numeric oracle, "
     "actual callback delivery, cadence, accumulator or whole-frame contract is supplied."
 )
 FAMILIES = {
@@ -86,8 +87,8 @@ def evaluate(data):
     booleans(data, "root_pair_reached embedded_call_reached context_update_enabled "
              "outer_function_valid numeric_function_valid")
     require(data["receiver_identity"] in ("context_step", "opaque"), "call-time receiver qualification")
-    require(not data["embedded_call_reached"] or data["root_pair_reached"],
-            "embedded call requires reached root pair in this projection")
+    require(data["embedded_call_reached"] == data["root_pair_reached"],
+            "normal completion requires matching root-pair and embedded-call reachability")
     bits = data["stored_binary32_bits"]
     require(type(bits) is str and re.fullmatch(r"[0-9a-f]{8}", bits) is not None,
             "eight lowercase hex digits for supplied binary32")
@@ -180,6 +181,7 @@ def validate(spec, self_test=False):
             lambda c, v: v["vectors"][10]["input"].update(valid_lifetimes=False),
             lambda c, v: v["vectors"][10]["input"].update(numeric_function_valid=1),
             lambda c, v: v["vectors"][10]["input"].update(receiver_identity="assumed_context"),
+            lambda c, v: v["vectors"][10]["input"].update(embedded_call_reached=False),
             lambda c, v: v["vectors"][12]["expected"].update(numeric_push_binary64_bits="3fd0000000000000"),
             lambda c, v: v["vectors"][13]["expected"]["forwarded_arguments"].append(["numeric_helper", "3e800000"]),
             lambda c, v: v["vectors"][14]["input"].update(embedded_call_reached=True),

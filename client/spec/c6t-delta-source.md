@@ -32,9 +32,9 @@ Operand widths and instruction ordering do not fix intermediate precision or rou
 
 ### C6T-FORWARD-04 — BINARY
 
-A supplied finite stored binary32 delta is passed unchanged to the reached root current-state tick and post-state helper. When the selected embedded virtual step is reached, it receives the same argument. Only a supplied qualified context-step receiver permits the context gates: update enabled and the outer function predicate must both pass to forward to the numeric helper. That helper requires another reference/function predicate before the reached lua_pushnumber argument, where the supplied finite binary32 value is widened exactly to binary64.
+A supplied finite stored binary32 delta is passed unchanged to the reached root current-state tick and post-state helper. Under normal completion of that helper, the selected embedded virtual step is also reached unconditionally and receives the same argument. Only a supplied qualified context-step receiver permits the context gates: update enabled and the outer function predicate must both pass to forward to the numeric helper. That helper requires another reference/function predicate before the reached lua_pushnumber argument, where the supplied finite binary32 value is widened exactly to binary64.
 
-Reached edges assume valid lifetimes, normal ABI and normal completion through those edges. Embedded-call reachability and receiver identity are supplied at call time, not inferred from root entry or historical idle objects. An opaque receiver has no inferred context path. Passing the outer function gate alone does not prove numeric push. No protected-call success, actual Lua callback execution, child coverage or callback effects are claimed.
+Reached edges assume valid lifetimes, normal ABI and normal completion through those edges. In this root projection, root-pair and selected embedded-call reachability must agree. Receiver identity is supplied at call time, not inferred from root entry or historical idle objects. An opaque receiver has no inferred context path. Passing the outer function gate alone does not prove numeric push. No protected-call success, actual Lua callback execution, child coverage or callback effects are claimed.
 
 ### C6T-API-05 — CORPUS
 
@@ -80,7 +80,9 @@ also supply `root_pair_reached`, `embedded_call_reached`, `receiver_identity`
 and `numeric_function_valid`, with normal completion and valid lifetimes true.
 Here normal completion includes normal ABI and completion through each reached
 edge, including calls before the repeated function gate and numeric push.
-Embedded reachability requires the root pair in this bounded projection.
+Root-pair and selected embedded-call reachability must agree: a normally completing
+post-state helper reaches that embedded call unconditionally, and this projection
+does not introduce an independent entry into the helper.
 Boolean gate inputs on unreached paths remain inert; no native read is inferred.
 
 Outputs list only selected forwarded arguments and an optional numeric-push
@@ -106,8 +108,8 @@ specified independently of the public evaluator. Run
 be selected with `--spec`. `validate(spec, self_test=False)` is available to the
 parent suite. Dependencies are Python's standard library only.
 
-Contract canonical SHA256: `b9aa1058f50d328d3587aeabdc6c5b0cc942ae948be7399af4dc930efeea838d`.
-Corpus normalized-LF SHA256: `c69426076853f5b03d1903a74558434f1839d5d601c613df230de98e40f612c9`.
+Contract canonical SHA256: `5cb4e44d9a01f99e47f195959c221f59351838d95e726a815f0f4cca567a7f78`.
+Corpus normalized-LF SHA256: `1894195750a28e6a8aa4e1e1f0ec2218a0c29e4a42d931e527bc718be879b8e1`.
 LF and CRLF file fixtures are accepted; non-newline corpus changes are rejected.
 Malformed input, changed assumptions, missing gates, changed limits and false
 generated-float or callback claims must not turn into acceptance.

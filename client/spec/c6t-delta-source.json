@@ -5,7 +5,7 @@
   "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
   "game_engine_client_executed": false,
   "jvm_executed": false,
-  "input_scope": "Supplied observations at the named read or call boundaries, with valid object lifetimes, normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic and finite stored-binary32 forwarding are separate examples, not one simulated frame. Callback effects between observations are not inferred. Receiver identity and both function gate results are explicit inputs. Unreached gate inputs are inert. No x87 numeric oracle, actual callback delivery, cadence, accumulator or whole-frame contract is supplied.",
+  "input_scope": "Supplied observations at the named read or call boundaries, with valid object lifetimes, normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic and finite stored-binary32 forwarding are separate examples, not one simulated frame. Callback effects between observations are not inferred. Receiver identity and both function gate results are explicit inputs. Unreached gate inputs are inert. Normally completed root-pair and selected embedded-call reachability must agree. No x87 numeric oracle, actual callback delivery, cadence, accumulator or whole-frame contract is supplied.",
   "constants": {
     "scale_binary32_bits": "3a83126f",
     "scale_exact_numerator": 8589935,
@@ -60,12 +60,12 @@
     {
       "id": "C6T-FORWARD-04",
       "status": "BINARY",
-      "statement": "A supplied finite stored binary32 delta is passed unchanged to the reached root current-state tick and post-state helper. When the selected embedded virtual step is reached, it receives the same argument. Only a supplied qualified context-step receiver permits the context gates: update enabled and the outer function predicate must both pass to forward to the numeric helper. That helper requires another reference/function predicate before the reached lua_pushnumber argument, where the supplied finite binary32 value is widened exactly to binary64.",
+      "statement": "A supplied finite stored binary32 delta is passed unchanged to the reached root current-state tick and post-state helper. Under normal completion of that helper, the selected embedded virtual step is also reached unconditionally and receives the same argument. Only a supplied qualified context-step receiver permits the context gates: update enabled and the outer function predicate must both pass to forward to the numeric helper. That helper requires another reference/function predicate before the reached lua_pushnumber argument, where the supplied finite binary32 value is widened exactly to binary64.",
       "evidence": [
         "EXE-C6T-ROOT",
         "EXE-C6T-FORWARD"
       ],
-      "limits": "Reached edges assume valid lifetimes, normal ABI and normal completion through those edges. Embedded-call reachability and receiver identity are supplied at call time, not inferred from root entry or historical idle objects. An opaque receiver has no inferred context path. Passing the outer function gate alone does not prove numeric push. No protected-call success, actual Lua callback execution, child coverage or callback effects are claimed."
+      "limits": "Reached edges assume valid lifetimes, normal ABI and normal completion through those edges. In this root projection, root-pair and selected embedded-call reachability must agree. Receiver identity is supplied at call time, not inferred from root entry or historical idle objects. An opaque receiver has no inferred context path. Passing the outer function gate alone does not prove numeric push. No protected-call success, actual Lua callback execution, child coverage or callback effects are claimed."
     },
     {
       "id": "C6T-API-05",

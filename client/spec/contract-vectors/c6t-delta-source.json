@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "suite": "c6t",
-  "evidence_scope": "Supplied observations at the named read or call boundaries, with valid object lifetimes, normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic and finite stored-binary32 forwarding are separate examples, not one simulated frame. Callback effects between observations are not inferred. Receiver identity and both function gate results are explicit inputs. Unreached gate inputs are inert. No x87 numeric oracle, actual callback delivery, cadence, accumulator or whole-frame contract is supplied.",
+  "evidence_scope": "Supplied observations at the named read or call boundaries, with valid object lifetimes, normal ABI behavior and normally completing reached calls. Initialization, integer arithmetic and finite stored-binary32 forwarding are separate examples, not one simulated frame. Callback effects between observations are not inferred. Receiver identity and both function gate results are explicit inputs. Unreached gate inputs are inert. Normally completed root-pair and selected embedded-call reachability must agree. No x87 numeric oracle, actual callback delivery, cadence, accumulator or whole-frame contract is supplied.",
   "vectors": [
     {
       "id": "C6T-V01",
