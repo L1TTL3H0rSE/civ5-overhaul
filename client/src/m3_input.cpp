@@ -470,7 +470,7 @@ class M3Input {
                         }
                         // C5s: as at R129 (C5j), the returned choice first gets the copied callbacks only, so the original
                         // NotificationPanel has built the blocking notification's button before it is clicked.
-                        if (lua.providerState["c5s_choice_after_continuation"].boolean()) { lua.providerState.o.erase("c5s_choice_after_continuation"); lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
+                        if (lua.providerState["c5s_choice_after_continuation"].boolean()) { lua.providerState.o.erase("c5s_choice_after_continuation"); lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); frame(tag+"-returned"); }
                         // C5r: a returned research (1) or city-event (26) choice opens through its blocking notification.
                         int returned = (int)lua.providerState["m3_blocking_type"].num(2);
                         if (returned == 1 || returned == 26) { answerNotification(tag, steps, returned); continue; }
