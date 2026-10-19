@@ -34,3 +34,6 @@ client-bevy/out/
 client-bevy/target/
 client-bevy/.cargo-home/
 
+
+# launcher temp arg files
+tools/pipeline/tmp*.json
