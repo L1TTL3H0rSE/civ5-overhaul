@@ -2540,7 +2540,7 @@ of 2006, `Events.UnitSelectionChanged` and `MovesLeft`/`GetPlot` pass); a census
 `ExperienceNeeded` before it stopped on the nil values. CL21 admits `Game.CanHandleAction` (a query:
 `CvGame::canHandleAction` → the head unit's `CanStartMission`/`canDoCommand`/`CanDoInterfaceMode` tests) and the
 getters of UpdateUnitActions/Portrait/Promotions/Stats/HealthBar and UpdateCityPortrait read from UnitPanel.lua
-1023–1590 (row 45; the static list covers the branches the census could not reach). ⟨UPM⟩
+1023–1590 (row 45; the static list covers the branches the census could not reach). Measured on the final bundle (state21-04): as loaded and as a census, 1,102 natives, **0 refused**, the update returns normally; state hash equal before/after. (state21-03 on the previous core: the only refusal left was `UI.GetUnitFlagIcon`, admitted in the final core.)
 
 ### 3. The analyst track's engine requests (C6o Q1–Q3)
 
@@ -2566,15 +2566,15 @@ false / false, the same values with Lua arguments; R129 `UnitSelectionCleared` l
 
 `state20.py --chains` loads the C5o chain contexts (their VFS winners) into the probe with census listeners (inside them
 only, a refused native returns nil and is counted per context/event/native; their errors stay in the wrapper).
-⟨CHM⟩
+CityBannerManager 1597: `Plot.GetPlotIndex` admitted, 321 refusals (state21-01) → 0 (state21-04, 331 listener calls); the 1833 `ActivePlayerTurnStart` loop and the branch after 1597 are not reachable in the probe (no city banners are created there: `g_cityBanners` is empty), so their reads are unmeasured. TechHelpInclude 677 (CP TechPanel, `SerialEventGameDataDirty`): `Player.HasTech` ×5 refused (state21-03) → 0 (state21-04, 263 natives). CultureOverview 1679: `GetSwappableGreatWriting` and the great-work reads admitted; refused 8 (state21-01) → 12 next reads (state21-03) → 0 (state21-04, 925 natives; its 1655 error is the harness GameInfo stand-in, not a refusal). InfoAddict: **not admitted** — the DataManager listener at 354 (`SerialEventEndTurnDirty`) also writes `Player.SetReplayDataValue` (80 writes at the idle resume, which change the T140 state: state21-03/04 `7e02e431…` vs CL20/state21-01 `222c7407…`), a state write in the returned choice needs a contract decision, not a read admission; 298 `GetPlayerColors` and 105 `GetRealPopulation`/`GetNumPlots` are admitted and pass, their chains then stop at `Game.GetStartTurn` and `Player.CalculateGrossGold`/`GetMilitaryMight` (refused, left for that decision). Admitted with measurement 3/4 (CityBannerManager only for 1597).
 
-### Measured (state21-03, final bundle)
+### Measured (state21-04, final bundle)
 
-⟨S3⟩
+state21-04 (final bundle 33612e8b): status PASS; R129 PASS; M4 PASS (T130→T140); reload observation equal True, state equal False, rule (row 47) equal True; static-yield differences [{"player": 55.0, "city": 1166.0, "name": "Geneva", "changed": {"0": [2131.0, 2106.0]}}].
 
 ### Regressions
 
-⟨RG⟩
+32 PASS / 0 FAIL / 128 NOT RUN on the final bundle (one native slot, cl21-batch-1 17:09–18:56 local, within 110 minutes; queue started 3 h 02 min before the 20:11 deadline). CL20's 117 unrun rows first: 32 PASS, 0 FAIL, 85 NOT RUN (budget; cl2 missing inputs); CL20's 43 PASS rows: NOT RUN (budget).
 
 ### Reproduction
 
