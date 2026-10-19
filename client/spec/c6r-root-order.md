@@ -27,3 +27,14 @@ C6R-BOUNDARY-01/02 preserve whole-frame frequency, lifecycle continuation, alter
 The 14 literal examples cover empty entry, pending-only admission, existing current plus pending, root busy skip, closed state gate, three reached alternate modes, skipped gameplay alternate mode, absent controllers with irrelevant flags, normal flag masks, opaque identity and a gate change during the state callback. Expected projections are authored independently of the checker evaluator.
 
 `client/tools/c6r_order_check.py` exposes `validate(spec, self_test=False)`, where `spec` is a pathlib Path to the public spec directory. It uses only stdlib and the two public JSON files, pins canonical contract provenance/status/limits and the vector corpus after CRLF-to-LF normalization, and rejects intentional semantic/scope corruptions. Passing these fixed examples establishes their consistency, not runtime acceptance. Shared suite hooks are integrated separately.
+
+
+## C6t delta continuation
+
+[C6t](c6t-delta-source.md) separately qualifies the selected clock source,
+local integer reset rule and reached argument forwarding through the root
+state/helper pair. The checker supplies an already stored finite binary32
+delta; it does not invent the x87 environment or a generated delta value.
+Root/helper reachability, concrete receiver identity and function-reference
+gates are explicit. This narrows the earlier source pointer while retaining
+the limits on actual callbacks, full traversal, frame frequency and lifecycle.

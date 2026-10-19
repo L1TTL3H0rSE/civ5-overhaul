@@ -27,3 +27,22 @@ Provenance and new rule/vector links: [C4c contract](../c4c-contract.md).
 C4-ANIMATION contracts callback registration, explicit state operations and bounded supplied-delta AlphaAnim steps. It does not establish the native frame phase, delta cadence or reentrant behavior. Existing A6/Astra timing proposals remain required.
 
 The referenced new rules retain their own evidence class and area/source provenance in [C4e contract](../c4e-contract.md). New vectors are in their C4e families; existing vectors and historical rule text are unchanged.
+
+
+## C6t source-path continuation
+
+[C6t](../c6t-delta-source.md) narrows the application-source part of rule 05
+for the selected enclosing root path: a documented millisecond clock source,
+an exact stored scale operand, the local unsigned reset-baseline branch and
+conditional forwarding of a supplied finite stored delta. This source path
+supports nominal seconds; it does not establish a bit-exact generated float
+without the live floating environment. Initialization can precede a no-state
+return, so the first delivered delta is not specified as zero.
+
+The root pair and embedded virtual call have consistent reachability under
+the scoped normal-completion assumptions. Concrete receiver identity and the
+repeated function-reference gates remain explicit inputs. This does not prove
+delivery to any particular SetUpdate handler, callback effects or complete
+context traversal. Rule 05's cadence, focus/minimize, animation phase,
+monotonicity/lifetime and turn-timer boundaries remain open. Existing C2
+supplied-delta examples and their evidence class are unchanged.
