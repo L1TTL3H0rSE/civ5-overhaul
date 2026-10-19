@@ -232,6 +232,7 @@ void m3ContinueTurn(LuaHost &host) {
     host.providerState["m3_decision_kind"] = reply["decision_kind"];
     host.providerState["m3_blocking_type"] = reply["blocking_type"];  // C5s: a continuation can return research (1) / city event (26)
     host.providerState["m3_pending_answered"] = false;
+    host.providerState["c5s_choice_after_continuation"] = host.providerState["m3_pending"].boolean() && reply["decision_kind"].str() == "mandatory_choice";
     // The answered-but-suspended window refuses UI operations (CL13: LeaderHeadRoot's
     // SetLeaderHeadRootUp -> "refused during a mandatory human choice"), so the copied
     // engine event reaches its original listeners at the returned boundary, before

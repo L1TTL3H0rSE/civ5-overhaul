@@ -468,6 +468,9 @@ class M3Input {
                                 " " + legal["diplomacy"].dump() + " offered " + steps.a.back()["offered"].dump() +
                                 "; the C5d answer gate needs the offered request each original control stages (no contract row maps them)");
                         }
+                        // C5s: as at R129 (C5j), the returned choice first gets the copied callbacks only, so the original
+                        // NotificationPanel has built the blocking notification's button before it is clicked.
+                        if (lua.providerState["c5s_choice_after_continuation"].boolean()) { lua.providerState.o.erase("c5s_choice_after_continuation"); lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
                         // C5r: a returned research (1) or city-event (26) choice opens through its blocking notification.
                         int returned = (int)lua.providerState["m3_blocking_type"].num(2);
                         if (returned == 1 || returned == 26) { answerNotification(tag, steps, returned); continue; }
@@ -571,6 +574,7 @@ class M3Input {
             report["r129_decision_kind"] = lua.providerState["m3_decision_kind"];
             // C5j: the returned mandatory choice keeps the T128 operation open; deliver the copied
             // callbacks only (no raw input/notification update/HUD refresh outside the response).
+            lua.providerState.o.erase("c5s_choice_after_continuation");  // R129 gets its delivery here
             if (choice) { lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
             else { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
             J leftover = J::object();
