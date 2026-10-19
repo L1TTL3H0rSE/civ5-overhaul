@@ -22,14 +22,23 @@ that the entire prepared image has identical behavior.
 Private scripts, function addresses, disassembly, decompiler output, hashes and
 logs remain under `E:\civ5-c6m-20261019\analysis`. No binary code is reproduced in
 this contract. The executable, game, engine, client and NoCEG were not run.
-The only executable checks were independent Python calculations of the public
-literal vectors and read-only parsing of the installed compiled piece library.
+The checks used independent Python calculations of the public literal vectors
+and read-only parsing of the installed piece library, executable bytes and
+preserved dumps.
 The Ghidra runs used an isolated copy of the database and discarded changes.
 
 [Vector file](contract-vectors/c6m-placement.json) describes supplied inputs.
 Its examples are manually specified semantic checks, not captured executions of
-the original function. The private runner checks all 57 examples; the parent
-orchestrator must integrate a public runner before claiming a new CLI suite.
+the original function. The initial private runner checked 57 examples. The public
+`--suite c6m` adds the covered-range boundary and padded-grid draw count, giving
+59 examples. Vector hashes cover UTF-8 bytes with CRLF normalized to LF.
+The checker also pins canonical contract JSON, including source identities,
+evidence classes and unresolved boundaries; ten corruption checks must fail.
+The padded-grid chain was separately checked against both named dump hashes
+in the JSON inputs and all 19,588 coordinate pairs in each snapshot. Its
+constructor and linking call spans match the original/prepared images. The
+additional private 14-span verification overlaps the initial 27-span inventory;
+these counts are not summed as unique functions.
 
 ## Input model
 
@@ -57,7 +66,7 @@ placement reserves that cell. The placement output is an ordered sequence of
 | C6M-H6-07 | BINARY | Coarse map class from a supplied mask m is 0 when (m & 0xf3ef9fff)≠0; otherwise 1 when (m & 0x0c102000)≠0; otherwise 2. This class rule does not establish the gameplay-to-mask writer or the final per-pixel coast mask. `MapMaskJob`, C6j `PlotTypeGrid`. |
 
 | C6M-H6-08 | BINARY + DATA | The standard initializer appends exactly four orientations in the index order below. Its capacity is six, but count is four. The default descriptor is zero in both owner idle dumps. `PatternSetInitialize`, `OrientationBuild`, `OrientationMiddle`, static transform table and private read-only dump check. |
-| C6M-H6-09 | BINARY + DATA | For anchor count N, pattern count P and orientation count R, each at most 32767, L passes cause exactly L·[(N−1)+N·((P−1)+(R−1))] explicit shuffle draws when counts are positive. Zero/one-length arrays contribute zero draws. Installed owner case: N=20740, P=299, R=4, L=5, hence 31,317,395 shuffle draws. This count is independent of candidate successes. |
+| C6M-H6-09 | BINARY + DATA | For anchor count N, pattern count P and orientation count R, each at most 32767, L passes cause exactly L·[(N−1)+N·((P−1)+(R−1))] explicit shuffle draws when counts are positive. Zero/one-length arrays contribute zero draws. The owner H6 input is padded to 170×122; its further expanded anchors give N=21924, P=299, R=4, L=5, hence 33,105,235 shuffle draws. This count is independent of candidate successes and does not establish the incoming RNG state. |
 
 The point of the occupied flag is exact nonoverlap of **claimed cells**, not
 nonoverlap of whole piece rasters. Rasters can overlap and blend as in C6j.
@@ -75,13 +84,21 @@ established and would not be a faithful replay.
 For a sequence of length n, the shuffle advances k from 1 to n−1. At each k,
 let bound=k+1. Obtain a draw d masked to its low 15 bits. Start covered-range at
 32767. While covered-range < bound and is not 0xffffffff, obtain another draw,
-append its low 15 bits to d and to covered-range, truncating both to uint32.
+set d = ((d << 15) | (draw & 32767)) and covered-range =
+((covered-range << 15) | 32767), truncating both to uint32. Only d incorporates
+the draw bits; covered-range appends fifteen one bits.
 Swap elements k and (d modulo bound), including the possibility of a self-swap.
 There is no rejection sampling. Empty and one-item sequences consume no draws.
 
-This detail matters for maps with more than 32,767 expanded anchors. The
-owner map has (166+4)(118+4)=20,740 anchors, so its anchor shuffle consumes exactly
-20,739 draws per priority. Pattern reshuffling consumes 298 draws per anchor
+This detail matters for maps with more than 32,767 expanded anchors. The owner's
+logical map is 166×118, but the initializer creates the grid passed to H6 with
+width 170 and height 122, including a two-cell border. Both idle dumps retain
+these dimensions, and the inspected constructor/caller chain carries that grid
+into H6. Its transform places logical plot (x,y) at padded (x+2,y+2), checked for
+all 19,588 plot coordinates. H6 further expands this grid to (170+4)(122+4)=21,924
+anchors, so the anchor shuffle consumes 21,923 draws per priority.
+The older 31,317,395 figure is only the supplied 166×118 H6-grid example, not the
+owner's actual H6 count. Pattern reshuffling consumes 298 draws per anchor
 for the installed 299 patterns, even when that priority has no eligible pattern.
 The four-orientation reshuffle consumes three draws per anchor. No draw count
 is a claim about the unknown generator state on entry.

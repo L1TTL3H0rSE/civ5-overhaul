@@ -61,11 +61,11 @@ Evidence: EXE-C6O-BUSY.
 
 ### C6O-BUSY-03 — BINARY
 
-The asynchronous scheduler refuses a second update while the selected counter is positive. On admission it marks the selected counter 1 before dispatching/waking the worker. Both worker paths execute ICvGame1::Update unless a separate skip guard is active, then decrement their counter. Busy therefore covers queued/running native update work, including the interval before Update begins; it is not defined as an AI-round flag. The synchronous branch executes Update without this asynchronous busy counter.
+The asynchronous scheduler refuses a second update while the selected signed counter is positive. On admission it calls compare-exchange(counter, 1, 0) before dispatching/waking the worker: only an observed zero becomes 1; other values remain unchanged. The compare-exchange return value does not gate dispatch. Both worker paths execute ICvGame1::Update unless a separate skip guard is active, then decrement their counter. The zero-counter path therefore marks queued/running native update work before Update begins; this is not an AI-round flag. No nonnegative-counter invariant is established. The synchronous branch executes Update without this asynchronous busy counter.
 
 Evidence: EXE-C6O-BUSY.
 
-**Limit:** No claim that every ai_progress callback in the replacement engine has the same native thread/window.
+**Limit:** No claim that every ai_progress callback in the replacement engine has the same native thread/window. Negative-counter admission is a static supplied-state case, not a measured runtime state. Scheduling vectors assume no counter change between the admission read and compare-exchange; concurrent interleavings are not modeled.
 
 ### C6O-BUSY-04 — MEASURED
 
@@ -93,7 +93,7 @@ Evidence: EXE-C6O-MERGE.
 
 ### C6O-DIRTY-03 — BINARY
 
-In either asynchronous scheduling branch, the positive-counter refusal occurs before pending merge; an admitted update calls merge before marking/dispatching that next update. The synchronous branch calls merge after its Update call; when the separate skip guard bypasses Update it also bypasses merge. The merge suppression argument is forwarded by the scheduling caller.
+In either asynchronous scheduling branch, the positive-counter refusal occurs before pending merge; an admitted update calls merge before the counter compare-exchange and dispatch/wakeup of that next update. The synchronous branch calls merge after its Update call; when the separate skip guard bypasses Update it also bypasses merge. The merge suppression argument is forwarded by the scheduling caller.
 
 Evidence: EXE-C6O-MERGE, EXE-C6O-BUSY.
 
@@ -146,3 +146,5 @@ The queue findings constrain reentry, within-pump priority and callback-produced
 ## Verification limits
 
 Vectors exercise supplied predicates, lists, bit sets and queue batches. They are independent contract examples, not original-process captures, engine acceptance, M3/M4 validation, or proof of all runtime phases. No game, replacement client, engine or NoCEG tool was launched. Existing dump full-file hashes were reused from the named C6l manifest; this task rechecked lengths and read the provider fields.
+
+The scheduling examples use the signed selected counter, not a positive/nonpositive flag. For admitted asynchronous calls, `counter_after_admission` records the compare-exchange result before the worker runs; refusal leaves the supplied counter unchanged. The examples assume the counter is stable between the admission read and compare-exchange. A supplied negative counter remains negative while dispatch proceeds. This edge is not a captured runtime occurrence.

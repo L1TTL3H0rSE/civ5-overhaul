@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "suite": "c6o",
-  "evidence_scope": "Supplied inputs only; no original process or engine execution. Entries and counters are explicit test inputs, not recorded native values. Queue vectors assume eligible supplied batches and specify no eligibility algorithm.",
+  "evidence_scope": "Supplied inputs only; no original process or engine execution. Entries and counters are explicit test inputs, not recorded native values. Queue vectors assume eligible supplied batches and specify no eligibility algorithm. Scheduling examples assume a counter stable between the admission read and compare-exchange; no concurrent interleavings or negative-counter runtime occurrence is claimed.",
   "vectors": [
     {
       "id": "C6O-V01",
@@ -729,14 +729,16 @@
       "operation": "core_schedule_order",
       "input": {
         "asynchronous": true,
-        "counter_positive": true,
         "skip_update": false,
-        "suppress_merge": false
+        "suppress_merge": false,
+        "counter": 1,
+        "counter_stable_during_admission": true
       },
       "expected": {
         "steps": [
           "refuse_active_update"
-        ]
+        ],
+        "counter_after_admission": 1
       }
     },
     {
@@ -745,16 +747,18 @@
       "operation": "core_schedule_order",
       "input": {
         "asynchronous": true,
-        "counter_positive": false,
         "skip_update": false,
-        "suppress_merge": false
+        "suppress_merge": false,
+        "counter": 0,
+        "counter_stable_during_admission": true
       },
       "expected": {
         "steps": [
           "merge_pending",
-          "mark_counter_1",
+          "compare_exchange_counter_0_to_1",
           "dispatch_or_wake_update"
-        ]
+        ],
+        "counter_after_admission": 1
       }
     },
     {
@@ -763,9 +767,9 @@
       "operation": "core_schedule_order",
       "input": {
         "asynchronous": false,
-        "counter_positive": false,
         "skip_update": false,
-        "suppress_merge": false
+        "suppress_merge": false,
+        "counter": 0
       },
       "expected": {
         "steps": [
@@ -780,9 +784,9 @@
       "operation": "core_schedule_order",
       "input": {
         "asynchronous": false,
-        "counter_positive": false,
         "skip_update": true,
-        "suppress_merge": true
+        "suppress_merge": true,
+        "counter": 0
       },
       "expected": {
         "steps": [
@@ -904,9 +908,9 @@
       "operation": "core_schedule_order",
       "input": {
         "asynchronous": false,
-        "counter_positive": false,
         "skip_update": true,
-        "suppress_merge": false
+        "suppress_merge": false,
+        "counter": 0
       },
       "expected": {
         "steps": [
@@ -920,16 +924,38 @@
       "operation": "core_schedule_order",
       "input": {
         "asynchronous": true,
-        "counter_positive": false,
         "skip_update": false,
-        "suppress_merge": true
+        "suppress_merge": true,
+        "counter": 0,
+        "counter_stable_during_admission": true
       },
       "expected": {
         "steps": [
           "merge_suppressed",
-          "mark_counter_1",
+          "compare_exchange_counter_0_to_1",
           "dispatch_or_wake_update"
-        ]
+        ],
+        "counter_after_admission": 1
+      }
+    },
+    {
+      "id": "C6O-V41",
+      "rule": "C6O-BUSY-03",
+      "operation": "core_schedule_order",
+      "input": {
+        "asynchronous": true,
+        "counter": -1,
+        "skip_update": false,
+        "suppress_merge": false,
+        "counter_stable_during_admission": true
+      },
+      "expected": {
+        "steps": [
+          "merge_pending",
+          "compare_exchange_counter_0_to_1",
+          "dispatch_or_wake_update"
+        ],
+        "counter_after_admission": -1
       }
     }
   ]

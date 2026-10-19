@@ -2836,6 +2836,52 @@ c5o-open-questions.md` Q1–Q12. **Моя приёмка:** host 67, stand 148, 
 Следующая аналитическая волна идёт параллельно в защищённых worktrees C6m/H6, C6n/камера, C6o/selection-busy-очереди;
 JVM строго по одной с воротами 113/118. Реализация высот ещё не запускалась.
 
+### 8de. C6m принята (19 октября, PARTIAL): H6 для заданных входов, бордюр карты и расход shuffle RNG
+
+Девять clean-контрактов в `client/spec/c6m-placement.md/json`: порядок приоритетов и anchors, stateful shuffle,
+маски/теги/занятость и атомарный приём кандидата, четыре преобразования ориентации, связь с H8–H10. H6 получает
+170×122 с двухклеточным бордюром; логическая карта 166×118 отображается на неё с (+2,+2). Цепочка конструктор→H6
+и все 19 588 пар координат обоих дампов проверены независимо. 21 924 anchors, 299 patterns, четыре ориентации,
+пять проходов дают 33 105 235 явных shuffle draws. Старые 31 317 395 — только supplied-input пример для иной сетки.
+
+59 публичных примеров, 10 отрицательных проверок; canonical JSON закрепляет источники, классы и UNKNOWN.
+Входные map masks/tags и состояние CRT после pre-H6 draws, tile order/H7 и генерация остаются открытыми:
+семь raw16 — 0/7; полная сетка не сгенерирована. JVM запускалась только по одной с воротами 113/118.
+Приватные артефакты на E:, ни исходный клиент, ни движок, ни NoCEG не запускались. Общая приёмка — §8dg.
+
+### 8df. C6n принята (19 октября, PARTIAL): камера одного T129-idle снимка и аналитическая проекция
+
+`client/spec/c6n-camera.md/json`, `c6n-camera-vectors.json` и `--suite c6n`: связаны main view, камера,
+view/projection и world-anchor consumer; восстановлены startup getter inputs 60/4000. Два дампа одной
+загрузки квалифицируют T129-idle, viewport 1914×1051, near/far 50/4000 и матрицы; хэши файлов перепроверены.
+14 аналитических проекций (семь центров, near/far, края и behind-camera), 15 отрицательных проверок,
+фиксированные sentinel inputs, независимая проверка pose и LF/CRLF. Это не измеренные native pixels.
+
+C6-CAMERA3D-08/09 сужены: load-complete-before-input, first-human/re-entry, recenter cause, DPI, native labels,
+clip/occlusion и wrap остаются UNKNOWN. Снимок не превращается в generic default и не расширяет бриф высот.
+Полные источники/адреса только E:. Общая приёмка — §8dg.
+
+### 8dg. C6o принята (19 октября, PARTIAL): selection, busy, pending merge и локальные границы очередей
+
+`client/spec/c6o-ui-scheduling.md/json`: 16 правил (11 BINARY, 1 CORPUS-public, 1 MEASURED, 3 UNKNOWN), 41
+supplied-input пример. Work/Found проверяют любую разрешимую запись текущего selection list, не только head;
+leaf-семантика VP отдельно квалифицирована. Busy зависит от async mode и положительного signed counter
+выбранного backend; worker backend требует worker. Два idle-снимка не задают busy в AI callbacks.
+Async admission выполняет compare-exchange 0→1, не безусловное присваивание; отрицательный supplied counter
+сохраняется при dispatch, но его возникновение в игре не заявлено. Pending merge повторяет true bits в
+возрастающем порядке через setDirty и очищает pending; ScoreDirty публикуется при merge. Локальный pump:
+gameplay→intermediate→serial; gameplay consumer делает один подготовленный проход, callback posts ждут
+следующего drain. Полный frame schedule, eligibility/retention/cancellation и остальные drain paths открыты.
+
+Для Fable — `client/spec/c6o-open-questions.md` с CL-запросами и явной границей interim-политики. Бриф высот
+`c6k-height-handoff.md` подтверждён: main после принятого C5q, world provider/context-7, engine export не нужен.
+
+Общая приёмка C6m/C6n/C6o: независимое ревью без оставшихся замечаний, 47/47 команд PASS. Unit discovery
+host/stand/bench/play 67/148/65/31 (skipped 3/34/2/2, один expected failure); native checks не включались.
+Патчи x86 11 / x64 17 PASS; 21 набор векторов и все self-test PASS. Новые отрицательные проверки: 10/15/16.
+Логи на `E:\civ5-c6n-20261019\analysis\integration`; clean-контракты/чекеры в git, приватные источники вне git.
+Новые worktrees C6p/C6q заранее защищены в prune2.py для следующего анализа; реализация высот ещё не стартовала.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе).

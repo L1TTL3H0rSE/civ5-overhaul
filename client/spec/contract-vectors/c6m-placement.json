@@ -1098,6 +1098,33 @@
       },
       "expected": 31317395,
       "label": "All sequence lengths <=32767; no assertion about entry RNG state"
+    },
+    {
+      "id": "C6M-V58",
+      "rule": "C6M-H6-03",
+      "op": "bounded_draw",
+      "input": {
+        "bound": 1073741823,
+        "draws": [1, 2, 3]
+      },
+      "expected": {
+        "value": 32770,
+        "consumed": 2
+      },
+      "label": "Covered range appends ones, not random draw bits; third draw remains unused"
+    },
+    {
+      "id": "C6M-V59",
+      "rule": "C6M-H6-09",
+      "op": "shuffle_draw_count",
+      "input": {
+        "anchors": 21924,
+        "patterns": 299,
+        "orientations": 4,
+        "passes": 5
+      },
+      "expected": 33105235,
+      "label": "Owner H6 input is padded170x122 before anchor expansion; incoming RNG state remains unknown"
     }
   ]
 }

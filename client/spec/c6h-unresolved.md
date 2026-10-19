@@ -6,6 +6,17 @@ the game, engine, A6 or Astra in this task. The brief reports A6/Astra blocked w
 Steam runs elevated. Resume measurements only under a separately authorized,
 usable owner session; retain the T128 save identity and one consistent frame.
 
+## Current continuation: C6k, C6m and C6n
+
+The earlier capture proposals and A6 run report below are historical boundaries.
+C6k subsequently extracted measured raw16/XYZ at all 19,588 plot centres from
+the two preserved T129-idle dumps; C6l rechecked the full table. The seven values
+are no longer null in that qualified snapshot. [c6k-height-handoff.md](c6k-height-handoff.md)
+defines its use without claiming generic generation or independent reload.
+C6m recovers supplied-input H6 placement and its padded grid, with generation
+still 0/7. C6n adds the idle camera matrices/viewport and analytical projections;
+paired native pixels and the other load/re-entry phases remain unmeasured.
+
 ## MEASURE-C6H-HEIGHT — C6-WORLD-09, areas 2 and 5
 
 **C6j static continuation (see [c6j-height.md](c6j-height.md)).** Now settled: the seed
