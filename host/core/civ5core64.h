@@ -100,8 +100,21 @@ CIV5CORE_API int civ5core_ui_select_city(civ5core_handle handle, int player, int
 /* CL18: one native frame of the exe's selection-cycle counter (ui.setCycleSelectionCounter /
  * changeCycleSelectionCounter in the callback stream). Idle only. Decrements a positive counter; the frame
  * that reaches 0 runs the DLL's UpdateSelectionList with the user's AutoUnitCycle option (0 or 1).
- * Returns {"counter_before","counter_after","update_selection_list","auto_unit_cycle","head_unit"}. */
+ * Returns {"counter_before","counter_after","update_selection_list","auto_unit_cycle","head_unit"}.
+ * CL19, only after civ5core_ui_enable_c5p_stream: the C5P-SELECT-02 gates (focus, city screen, diplomacy/popup,
+ * PLACE_UNIT, city selection, setNoSelectionListCycle) and UpdateTestEndTurn when the counter is <= 0; adds
+ * "blocked" and "update_test_end_turn". */
 CIV5CORE_API const char* civ5core_ui_cycle_frame(civ5core_handle handle, int auto_unit_cycle);
+/* CL19 (additive): opt in to the exe UI internals of C5p (client/spec/c5p-event-producers.md). The callback stream then
+ * also carries their nested records: updateCityScreen/makeInterfaceDirty/setInterfaceMode/selection setDirty bits,
+ * CL19.InterfaceModeChanged(old,new) on a change, CL19.UnitSelectionCleared for a non-empty list, and the selection's
+ * setNoSelectionListCycle/setCycleSelectionCounter. Idle or the returned choice; once per core (later calls no-op). */
+CIV5CORE_API int civ5core_ui_enable_c5p_stream(civ5core_handle handle);
+/* CL19: the exe's per-frame dirty flush on the engine's live dirty set (C5P-DIRTY-01/03). Order 31,18,21,22,19,8,11,13,24,
+ * 32,33,34,35,36; one event per set bit; 18 suppresses 21; 31/33 native; 12 never; turn change drops the rest.
+ * A set SelectionCamera bit (0) on the active player's turn is cleared as the exe's lookAtSelectionPlot(false).
+ * Returns {"paused","turn","turn_changed","look_at_selection_plot","events":[{"bit","event"}],"native","suppressed","dropped"}. */
+CIV5CORE_API const char* civ5core_ui_flush_dirty(civ5core_handle handle);
 CIV5CORE_API int civ5core_ui_select_plot(civ5core_handle handle, int x, int y);
 typedef struct civ5core_ui_input {
     uint32_t size;

@@ -1,4 +1,121 @@
-# CL18 resume-time callbacks: the interim resume contract (every row INTERIM)
+# CL19 resume contract: the CL18 interim rows reconciled with C5p
+
+CL19's [contract](core/README.md#cl19) replaces CL18's interim table (below, kept as history) with **one** table. Every
+CL18 row is re-stated against the analyst's exe producer rows ([C5p](../client/spec/c5p-event-producers.md), exe
+sha256 `5676bbd7…`; this task did not open the exe). **BINARY**: C5p's producer evidence confirms the CL18 row (the
+C5p row id is cited). **CORRECTED**: C5p differs from CL18; the row states C5p's rule, and the engine now publishes
+what the client needs for it. **INTERIM**: C5p is UNKNOWN there, or the row is an engine rule C5p does not cover.
+
+The ABI is additive. `civ5core_ui_enable_c5p_stream(handle)` opts a core in (the client calls it once at load, after
+the CL4/CL6 install); without it the stream, the dirty set and `civ5core_ui_cycle_frame` are CL18's, byte for byte.
+`civ5core_ui_flush_dirty(handle)` is the exe's per-frame dirty flush on the engine's live dirty set.
+
+**The native frame** (rows F1–F4). The client delivers one frame as:
+
+1. drain `civ5core_ui_drain_callbacks` until it returns `[]`; deliver the direct events in stream order;
+2. at idle only: `civ5core_ui_cycle_frame(handle, AutoUnitCycle)` once, then drain again until `[]` and deliver those
+   direct events (the exe runs the auto cycle before the flush in the same update, EXE-C5P-FLUSH);
+3. `civ5core_ui_flush_dirty(handle)`: deliver its `events` in the returned order;
+4. one update tick of every loaded context (`ContextPtr:SetUpdate`).
+
+| # | Stream record / rule | Lua delivery, payload | Order / multiplicity | CL18 | CL19 class (C5p row) |
+|---|---|---|---|---|---|
+| F1 | one native frame = drain until `[]` | direct events, [idle: cycle frame + drain], flush events, context ticks | per frame | INTERIM | **INTERIM** (C5P-QUEUE-02: the exe's drain point is not located) |
+| F2 | queued events | delivered in posting (stream) order | FIFO; flush events after every callback of the frame | INTERIM | **BINARY** (C5P-QUEUE-01) |
+| F3 | `CL19.InterfaceModeChanged` against the gameplay queue | delivered at its stream position | — | — | **INTERIM** (C5P-QUEUE-02: the exe posts it to a second queue; the cross-queue order is not located) |
+| F4 | `setDirty` during the AI round | treated as UI-thread setDirty (ScoreDirty posted, bit in the live set) | — | — | **INTERIM** (C5P-DIRTY-04: off the UI thread the exe writes a pending set and never posts ScoreDirty; the merge point is not located) |
+| 1 | `ui.PublishActivePlayerTurnStart` | `Events.ActivePlayerTurnStart()` | 1 per record, stream order | INTERIM | **BINARY** (C5P-TURN-01) |
+| 2 | `ui.PublishActivePlayerTurnEnd` | `Events.ActivePlayerTurnEnd()` | 1 per record | INTERIM | **BINARY** (C5P-TURN-02) |
+| 3 | `ui.SetEndTurnBlockingChanged(ePrev, eNew)` | `Events.EndTurnBlockingChanged(prev, new)` | 1 per record, no dedupe | INTERIM | **BINARY** (C5P-ENDTURN-01) |
+| 4 | `ui.UpdateEndTurn`, `ui.PublishEndTurnDirty` | `Events.SerialEventEndTurnDirty()` | 1 per record | INTERIM | **BINARY** (C5P-ENDTURN-02) |
+| 5 | `ui.setDirty(bit, true)`, bit ≠ 12 | no direct event; the bit's event comes from `civ5core_ui_flush_dirty` | once per set bit per flush, in the flush order 31,18,21,22,19,8,11,13,24,32,33,34,35,36 | INTERIM (first-set order, client coalescing) | **CORRECTED** (C5P-DIRTY-01: the exe's flush order, not first-set order; the flush is now the engine's) |
+| 6 | `ui.setDirty(bit, false)`, bit ≠ 12 | nothing; clears the bit before the flush | cancels a pending `true` | INTERIM | **BINARY** (C5P-DIRTY-01) |
+| 7 | `ui.setDirty(12, true or false)` | `Events.SerialEventScoreDirty()` | 1 per record, at its stream position; never from the flush | INTERIM (a coalesced flush dirty) | **CORRECTED** (C5P-DIRTY-02) |
+| 8 | bit 18 in a flush | `SerialEventCityInfoDirty`, immediate (the client has drained its queue, so at its flush position); bit 21 cleared in the same pass | 18 suppresses 21 | INTERIM (both delivered) | **CORRECTED** (C5P-DIRTY-01, vector `c5p.dirty.cityscreen-suppressed`) |
+| 9 | game-turn change between two flushes | still-set bits dropped without an event, after the handled bits are posted | `dropped` in the flush result | — | **CORRECTED** (C5P-DIRTY-03, new) |
+| 10 | `ui.makeInterfaceDirty` | nested `ui.setDirty(b, true)`, b = 3,4,5,6,7,8,9,10,11,12,13,14,21,22,19,15 (so ScoreDirty at once) | in that order | not in the contract (the engine set all 37 bits silently) | **CORRECTED** (C5P-DIRTY-05; published) |
+| 11 | `ui.setInterfaceMode(m)` | on a change: `CL19.InterfaceModeChanged(old, new)` → `Events.InterfaceModeChanged(old, new)`, then nested `setDirty` 10,14,6,17,23,24,18; same mode ≠ SELECTION: re-enters `setInterfaceMode(SELECTION)`; same mode = SELECTION: nothing | 1 per change | INTERIM (the client tracked the mode) | **CORRECTED** (C5P-SELECT-06; published) |
+| 12 | `ui.setCycleSelectionCounter`, `changeCycleSelectionCounter` | no Lua event; the counter belongs to the auto cycle (row 13) | — | INTERIM | **BINARY** (C5P-SELECT-01). The exe stores only when the active player's turn is active or a second predicate holds; the engine stores always (that part INTERIM) |
+| 13 | the idle auto cycle, `civ5core_ui_cycle_frame` | counter ≤ 0: `UpdateTestEndTurn`; else, unless `setNoSelectionListCycle(true)`, decrement; at 0 `SetSelectedUnitRevealingNewPlots(false)` and `UpdateSelectionList`, re-arm 1 if there is no head unit and a busy unit; skipped while focused, city screen up, diplomacy or a popup up, mode PLACE_UNIT (15) or a city selected | once per idle frame, before the flush | INTERIM (decrement and UpdateSelectionList only) | **CORRECTED** (C5P-SELECT-02; with the C5p stream on) |
+| 14 | owner `AutoUnitCycle = 0` | `UpdateSelectionList` returns at once: no head unit at T129 idle; the first selection is the End Turn button (`GetFirstReadyUnit` = 1002), then CycleLeft 1758 and 1003 | — | INTERIM (measured) | **BINARY** (C5P-SELECT-02: the head unit is chosen by the DLL's UpdateSelectionList, whose first line is the AutoUnitCycle test) |
+| 15 | `UI.SelectUnit(unit[, bClear[, toggle, sound]])` | no exe-origin `UnitSelectionChanged`. Published: `setNoSelectionListCycle(false)`, `ClearSelectionList` (bClear only), the selection, counter 0, `makeSelectionListDirty` (6, 19 → `SerialEventUnitInfoDirty` at the flush). EUI UnitPanel emits the Lua-origin `UnitSelectionChanged` itself | — | INTERIM (UnitInfo by a client rule) | **CORRECTED** (C5P-SELECT-03: "no UnitSelectionChanged(true)" CONFIRMED; the CvGame::selectUnit forwarding is now in the stream. Not reproduced: its `IncrementFirstTimeSelected`, a saved unit field) |
+| 16 | `ui.ClearSelectionList` | non-empty list: `CL19.UnitSelectionCleared` → `Events.UnitSelectionCleared()`; then nested `setDirty` 6, 19 and `setCycleSelectionCounter(1)` | 1 per call on a non-empty list | INTERIM (UnitInfo by a client rule) | **CORRECTED** (C5P-SELECT-05; the second-queue type 0x61 record has no bound name and is not published) |
+| 17 | `ui.VisuallyDeselectUnit(unit)` | `Events.UnitSelectionChanged(owner, id, hexX, hexY, hexZ, false, false)` (hex from the unit's plot by the client's grid transform) | 1 per record | — | **BINARY** (C5P-SELECT-04, new; not on the T129 path) |
+| 18 | `engine.GameplayUnitShouldDimFlag(unit, bDim)` | `Events.UnitShouldDimFlag(owner, id, bDim)` | 1 per record | INTERIM | **BINARY** (C5P-SELECT-07) |
+| 19 | `ui.RemoveNotification(iID, ePlayer)` | `Events.NotificationRemoved(iID, ePlayer)` | 1 per record | INTERIM | **BINARY** (C5P-NOTIFY-01) |
+| 20 | `ui.updateCityScreen(pOldCity)` | no direct event; nested `setDirty` 2,1,3,4,7,8,11,14,12,19,21,24 (ScoreDirty at once; CityScreen, UnitInfo, Research, GameData and CityHexHighlight at the next flush), then `setInterfaceMode(SELECTION)` when a head city exists | — | INTERIM (CL17: `SerialEventCityScreenDirty` right after the Enter mapping) | **CORRECTED** (C5P-CITY-01: name and arity confirmed, timing corrected) |
+| 21 | `ui.setCanEndTurn(b)` | `Events.SerialEventEndTurnDirty()` | 1 per record | retained | **CORRECTED** (C5P-ENDTURN-02: the exe's setCanEndTurn runs the EndTurnDirty body) |
+| 22 | `ui.PublishPlayerTurnStatus(status, player, tag)` | 0: `Events.AIProcessingStartedForPlayer(player, tag ≤ 63 bytes)`; 1: `AIProcessingEndedForPlayer(player, tag)`; 2: nothing; other: nothing | 1 per record (0/1) | retained | **BINARY** for 0, 1 and other (C5P-TURN-05); **INTERIM** for 2 (C5P-TURN-06: no bound name) |
+| 23 | `ui.PublishRemotePlayerTurnStart/End` | `Events.RemotePlayerTurnStart()` / `RemotePlayerTurnEnd()` | 1 per record | retained | **BINARY** (C5P-TURN-03/04; absent in single player) |
+| 24 | `ui.SetSpecificCityInfoDirty(pCity, eUpdateType)` | `Events.SpecificCityInfoDirty(owner, id, eUpdateType)` | 1 per record with a city | retained | **INTERIM** (C5P-DIRTY-06: field 3 not resolved; eUpdateType as passed) |
+| 25 | `ui.AddPopup(CvPopupInfo)` | `SerialEventGameMessagePopup{Type, Data1..3, Data4 = iFlags, Data5 = 0, Option1, Option2, Text, Priority = 10000}`; Choice1..3 absent | 1 per record (deferred while `IsDontShowPopups`) | CL17: Data4/5 and Priority nil | **CORRECTED** (C5P-POPUP-01/02); Choice1..3 **INTERIM** (C5P-POPUP-03) |
+| 26 | load: `civ5core_load_active_player` | `Events.GameplaySetActivePlayer(0, -1)` once per load, before any SetupGraphical event | 1 per load | INTERIM (CL16) | **BINARY** (C5P-LOAD-01); its place against SequenceGameInitComplete/LoadScreenClose **INTERIM** (C5P-LOAD-02) |
+| 27 | `Game.IsProcessingMessages()` | `false` for the attached client | — | INTERIM | **INTERIM** (not covered by C5p) |
+| 28 | CL17 Q7: the exit listener's `UI.SelectUnit` inside the Library response | staged; applied after `ok`, bClear false (no ClearSelectionList) | — | INTERIM | **INTERIM** (engine rule, not covered by C5p) |
+
+**Dirty bits** (C5p `dirty_table`; the engine flush implements the order, the coalescing, the cancel, 18 → 21 and the
+turn-change drop; class against CL18's transport column):
+
+| Bit | `InterfaceDirtyBits` | CL18 transport | CL19 Lua event (C5p) | Delivery | Class |
+|---|---|---|---|---|---|
+| 0 | `SelectionCamera_DIRTY_BIT` | none | none (consumed by the update: lookAtSelectionPlot(false) when set and the active player's turn is active; lookAtSelectionPlot clears the bit) | flush: `look_at_selection_plot` (camera request) on the active turn, then cleared | CORRECTED |
+| 1 | `Fog_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 2 | `Waypoints_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 3 | `PercentButtons_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 4 | `MiscButtons_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 5 | `PlotListButtons_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 6 | `SelectionButtons_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 7 | `CitizenButtons_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 8 | `ResearchButtons_DIRTY_BIT` | `SerialEventResearchDirty` | `Events.SerialEventResearchDirty()` | flush position 6 | BINARY |
+| 9 | `Event_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 10 | `Center_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 11 | `GameData_DIRTY_BIT` | `SerialEventGameDataDirty` | `Events.SerialEventGameDataDirty()` | flush position 7 | BINARY |
+| 12 | `Score_DIRTY_BIT` | `SerialEventScoreDirty` | `Events.SerialEventScoreDirty()` | posted inside setDirty (true and false), never flushed | CORRECTED |
+| 13 | `TurnTimer_DIRTY_BIT` | `SerialEventTurnTimerDirty` | `Events.SerialEventTurnTimerDirty()` | flush position 8 | BINARY |
+| 14 | `Help_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 15 | `MinimapSection_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 16 | `SelectionSound_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 17 | `Cursor_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 18 | `CityInfo_DIRTY_BIT` | `SerialEventCityInfoDirty` | `Events.SerialEventCityInfoDirty()` | flush position 2 | CORRECTED |
+| 19 | `UnitInfo_DIRTY_BIT` | `SerialEventUnitInfoDirty` | `Events.SerialEventUnitInfoDirty()` | flush position 5 | BINARY |
+| 20 | `Popup_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 21 | `CityScreen_DIRTY_BIT` | `SerialEventCityScreenDirty` | `Events.SerialEventCityScreenDirty()` | flush position 3 | CORRECTED |
+| 22 | `InfoPane_DIRTY_BIT` | none | `Events.SerialEventInfoPaneDirty()` | flush position 4 | CORRECTED |
+| 23 | `HighlightPlot_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 24 | `ColoredPlots_DIRTY_BIT` | none | `Events.SerialEventCityHexHighlightDirty()` | flush position 9 | CORRECTED |
+| 25 | `BlockadedPlots_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 26 | `Financial_Screen_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 27 | `Foreign_Screen_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 28 | `Soundtrack_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 29 | `Domestic_Advisor_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 30 | `Advanced_Start_DIRTY_BIT` | none | none | not flushed; dropped at a turn change | BINARY |
+| 31 | `NationalBorders_DIRTY_BIT` | none | none (consumed natively: UpdateAllCountryBorders (slot 105); no Lua event) | flush position 1 (in `native`) | CORRECTED |
+| 32 | `Policies_DIRTY_BIT` | none | `Events.EventPoliciesDirty()` | flush position 10 | CORRECTED |
+| 33 | `PlotData_DIRTY_BIT` | none | none (consumed natively: plot-data object refresh; no Lua event) | flush position 11 (in `native`) | CORRECTED |
+| 34 | `EspionageScreen_DIRTY_BIT` | `SerialEventEspionageScreenDirty` | `Events.SerialEventEspionageScreenDirty()` | flush position 12 | BINARY |
+| 35 | `LeagueScreen_DIRTY_BIT` | `SerialEventLeagueScreenDirty` | `Events.SerialEventLeagueScreenDirty()` | flush position 13 | BINARY |
+| 36 | `GreatWorksScreen_DIRTY_BIT` | `SerialEventGreatWorksScreenDirty` | `Events.SerialEventGreatWorksScreenDirty()` | flush position 14 | BINARY |
+
+**Measured** (probe state19-06 and its equal repeat state19-07, final core `802c7421`; every raw pair 0 bytes):
+
+| Frame | Stream | Delivered (direct, then flush) | Natives / refused | Result |
+|---|---|---|---|---|
+| load (T128 idle) | — | flush: `CityInfoDirty` | 0 refused | — |
+| R129 (returned choice, 6,180 records) | 2,905 `setDirty`, 1,805 dim flags, 321 `SetSpecificCityInfoDirty`, 82 status | `ActivePlayerTurnEnd`, 41+41 `AIProcessingStarted/EndedForPlayer`, `ActivePlayerTurnStart`, `EndTurnBlockingChanged(-1,2)`, 86 `EndTurnDirty`, 9 `ScoreDirty` (setDirty 12), 1,805 `UnitShouldDimFlag`, 321 `SpecificCityInfoDirty`; flush 18, 19, 11, 13, 24, 35, 36 (21 suppressed by 18; turn change dropped 2, 4, 6, 12, 14; camera request) | 4,490 / **0** (CL18: 1) | TopPanel `Turn: 129`; End Turn `CHOOSE PRODUCTION` |
+| city select (returned choice) | ClearSelectionList, selectCity, CL6 up, updateCityScreen + its 12 bits | `ScoreDirty`; flush 21, 19, 8, 11, 24 (CityScreenDirty from bit 21, no direct event) | 0 refused | the selection list holds 18 buttons incl. Library |
+| Library response | — | — | 0 refused | `production_push 1 4 BUILDING_LIBRARY` ok; `civ5core_ui_set_city_screen(0)` after it (the exe's close on SerialEventExitCityScreen) |
+| resume (idle T129) | 24 records | `SpecificCityInfoDirty`, `NotificationRemoved(324,0)`, `EndTurnBlockingChanged(2,3)`, `EndTurnDirty`, `ScoreDirty`; cycle frame: counter 1 → 0, `UpdateSelectionList` (AutoUnitCycle 0: no head); flush 18, 19, 8, 11, 24 (21 suppressed) | 4,023 / 0 | no head unit; End Turn `A UNIT NEEDS ORDERS` |
+| End Turn click → select 1002 | setNoSelectionListCycle, selectUnit, counter 0, 6/19 | flush `UnitInfoDirty`; cycle frame `UpdateTestEndTurn` | 4,272 / 0 | UnitPanel shows 1002, Fortify enabled |
+| Fortify 1002 | changeCycleSelectionCounter 2+1 | `UnitInfoDirty`; 3 idle frames, the 3rd runs `UpdateSelectionList` | 4,271 / 0 | `1 7 129 human_active 0 1002 fortify -1 -1 -` |
+| CycleLeft → 1758, Fortify; CycleLeft → 1003, Fortify | ClearSelectionList (non-empty), selectUnit | `UnitSelectionCleared`, `UnitInfoDirty` | 4,273, 4,272, 4,305 / 0 | `unit_cycle 1 0`, fortify `1 9 … 1758`, `unit_cycle 1 0`, fortify `1 11 … 1003` |
+| last fortified | SetEndTurnBlockingChanged(3,-1), UpdateEndTurn, setCanEndTurn | `EndTurnDirty` ×2, `EndTurnBlockingChanged`, `UnitInfoDirty` | 4,316 / 0 | End Turn `NEXT TURN` |
+| End Turn click | — | `Game.DoControl(CONTROL_ENDTURN)` | 11 / 0 | **T130** (`mandatory_choice`, blocking 2) |
+
+Popup type 16 delivered as `{Type 16, Data1 1174, Data2 1, Data3 62, Data4 0 (iFlags), Data5 0, Option1/2 false,
+Text "", Priority 10000}` (C5P-POPUP-01). One command per action: 5 commands after the Library (3 fortify, 2
+`unit_cycle`), as CL18.
+
+# CL18 resume-time callbacks: the interim resume contract (every row INTERIM; superseded by the CL19 table above)
 
 CL18's [contract](core/README.md#cl18) is additive: one new ABI (`civ5core_ui_cycle_frame`), one engine answer
 (`IsProcessingGameCoreMessages`), the C5-SELECT-02 form of `UI.SelectUnit`, one read (`Unit.MovesLeft`) and an

@@ -2304,3 +2304,103 @@ Run the probe with `state18.py --name N [--last-selected]`, with `CIV5_CL18_BUND
 client, run `client.py layout`, `prepare_client.py`, `client.py build`, `fonts.py`, `deploy_client.py` and
 `client.py m3-direct`. Regressions use `regressions.py --workers 1 --bundle host/out/cl18 --out host/work/cl8/<batch>
 --deadline-utc ...`, then `ledger.py`.
+
+## CL19
+
+CL19 reconciles CL18's interim resume contract with the analyst's exe producer rows ([C5p](../../client/spec/c5p-event-producers.md))
+and makes the engine publish what that reconciled table needs. Every change is additive and opt-in: a core that
+never calls `civ5core_ui_enable_c5p_stream` keeps CL18's stream, dirty set and cycle frame. The single resume table
+is at the top of [CONTRACT](../CONTRACT.md); the bounded [evidence](../../stand/evidence/cl19-resume-stream.json)
+indexes the probe rows, raw pairs, bundle, unchanged-client run and regression ledger.
+
+### The table
+
+32 rows: **BINARY 14 / CORRECTED 12 / INTERIM 6** (a row is counted by its leading class; rows 12, 22, 25 and 26
+carry an INTERIM part). The 37-bit dirty table is restated beside it from C5p's `dirty_table`: 28 bits BINARY,
+9 CORRECTED (0, 12, 18, 21, 22, 24, 31, 32, 33; CL18 had no transport for 22, 24 and 32).
+
+### Engine changes (with the C5p stream on)
+
+The UI adapter (`Cl4UserInterface`, core only; civ5host64 is unchanged) now publishes the exe internals C5p found,
+as nested records in the existing callback stream:
+
+- **`makeInterfaceDirty`** sets the exe's 16 bits in its order (C5P-DIRTY-05), not all 37 silently.
+- **`setInterfaceMode`**: a change publishes `CL19.InterfaceModeChanged(old, new)` and sets bits 10, 14, 6, 17, 23,
+  24, 18; the same mode other than SELECTION re-enters as SELECTION (C5P-SELECT-06).
+- **`ClearSelectionList`**: a non-empty list publishes `CL19.UnitSelectionCleared`; then `makeSelectionListDirty` and
+  `setCycleSelectionCounter(1)` (C5P-SELECT-05).
+- **`selectUnit`**: `setNoSelectionListCycle(false)`, `ClearSelectionList` (bClear only; Lua `UI.SelectUnit(unit)` and
+  the staged Q7 selection pass bClear false), the selection, counter 0, `makeSelectionListDirty` (C5P-SELECT-03).
+  Not reproduced: CvGame::selectUnit's `IncrementFirstTimeSelected`, which writes a saved unit field.
+- **`updateCityScreen`**: no direct event; bits 2, 1, 3, 4, 7, 8, 11, 14, 12, 19, 21, 24, then
+  `setInterfaceMode(SELECTION)` with a head city (C5P-CITY-01).
+- **`civ5core_ui_flush_dirty`** (new): the exe's per-frame flush on the live set: order 31, 18, 21, 22, 19, 8, 11, 13,
+  24, 32, 33, 34, 35, 36; one event per set bit; 18 clears 21; 31 and 33 native; 12 never (setDirty posts it); a
+  game-turn change drops the still-set bits; a set SelectionCamera bit on the active turn is a camera request.
+- **`civ5core_ui_cycle_frame`** (with the stream on): the C5P-SELECT-02 gates, `UpdateTestEndTurn` while the
+  counter is ≤ 0, `SetSelectedUnitRevealingNewPlots(false)` before `UpdateSelectionList`, re-arm 1 on a busy unit.
+- **`civ5core_ui_enable_c5p_stream`** (new): the opt-in, once per core.
+
+### T129-path admissions
+
+Before CL19 the only refusal on the T129 path was UnitPanel's ribbon `Player.GetUnitByID` (UnitPanel.lua:486) in the
+R129 frame (CL18). Admitting it exposed the ribbon's next reads one by one, and delivering C5P-TURN-05's
+`AIProcessingStartedForPlayer` reached EUI TopPanel's `OnAIPlayerChanged` (TopPanel.lua:3183). All are reads in the
+returned choice (`cl16WindowRead`, listed by `window_reads`; `UI.GetSelectedUnitID` in the CL9 UI list):
+
+- `Player.GetUnitByID`, `UI.GetSelectedUnitID` (UnitPanel.lua:486-487, `UpdateUnit`);
+- `Unit.GetMaxHitPoints MovesLeft MaxMoves IsCombatUnit IsOutOfAttacks GetDamage GetBuildType GetPlot IsEmbarked
+  IsAutomated IsWork IsTrade GetActivityType IsEverFortifyable` and `Plot.GetBuildProgress GetBuildTime
+  GetBuildTurnsLeft` (`updateSmallUnitIcons`, UnitPanel.lua:415-481), all CvUnit/CvPlot const getters;
+- `Player.IsObserver` (TopPanel.lua:3183).
+
+Measured in state19-06/07: **0 refusals** in every delivered frame (R129, resume, the three select/fortified frames
+and their idle frames) and in the clicks; the installed UnitPanel, ActionInfoPanel, TopPanel, NotificationPanel and
+CityView chains ran, every raw pair 0 bytes. UnitFlagManager and CityBannerManager are not among the probe's loaded
+contexts (C5n's status in the main checkout is still the interim one), so their chains are NOT RUN here; their
+events (`UnitShouldDimFlag` ×1,805, `SpecificCityInfoDirty` ×321 at R129) are delivered with no listener loaded.
+
+### Measured
+
+Probe `state19-06` on the final core (`802c7421`, the dev build-06 bytes) and its repeat `state19-07` on the packaged
+bundle: **equal** (commands, delivered events, flushes, cycle frames, refusals, raw-pair deltas, final state step).
+Every raw pair 0 bytes (37 steps).
+
+| Frame | Stream | Delivered (direct, then flush) | Natives / refused | Result |
+|---|---|---|---|---|
+| load (T128 idle) | — | flush: `CityInfoDirty` | 0 refused | — |
+| R129 (returned choice, 6,180 records) | 2,905 `setDirty`, 1,805 dim flags, 321 `SetSpecificCityInfoDirty`, 82 status | `ActivePlayerTurnEnd`, 41+41 `AIProcessingStarted/EndedForPlayer`, `ActivePlayerTurnStart`, `EndTurnBlockingChanged(-1,2)`, 86 `EndTurnDirty`, 9 `ScoreDirty` (setDirty 12), 1,805 `UnitShouldDimFlag`, 321 `SpecificCityInfoDirty`; flush 18, 19, 11, 13, 24, 35, 36 (21 suppressed by 18; turn change dropped 2, 4, 6, 12, 14; camera request) | 4,490 / **0** (CL18: 1) | TopPanel `Turn: 129`; End Turn `CHOOSE PRODUCTION` |
+| city select (returned choice) | ClearSelectionList, selectCity, CL6 up, updateCityScreen + its 12 bits | `ScoreDirty`; flush 21, 19, 8, 11, 24 (CityScreenDirty from bit 21, no direct event) | 0 refused | the selection list holds 18 buttons incl. Library |
+| Library response | — | — | 0 refused | `production_push 1 4 BUILDING_LIBRARY` ok; `civ5core_ui_set_city_screen(0)` after it (the exe's close on SerialEventExitCityScreen) |
+| resume (idle T129) | 24 records | `SpecificCityInfoDirty`, `NotificationRemoved(324,0)`, `EndTurnBlockingChanged(2,3)`, `EndTurnDirty`, `ScoreDirty`; cycle frame: counter 1 → 0, `UpdateSelectionList` (AutoUnitCycle 0: no head); flush 18, 19, 8, 11, 24 (21 suppressed) | 4,023 / 0 | no head unit; End Turn `A UNIT NEEDS ORDERS` |
+| End Turn click → select 1002 | setNoSelectionListCycle, selectUnit, counter 0, 6/19 | flush `UnitInfoDirty`; cycle frame `UpdateTestEndTurn` | 4,272 / 0 | UnitPanel shows 1002, Fortify enabled |
+| Fortify 1002 | changeCycleSelectionCounter 2+1 | `UnitInfoDirty`; 3 idle frames, the 3rd runs `UpdateSelectionList` | 4,271 / 0 | `1 7 129 human_active 0 1002 fortify -1 -1 -` |
+| CycleLeft → 1758, Fortify; CycleLeft → 1003, Fortify | ClearSelectionList (non-empty), selectUnit | `UnitSelectionCleared`, `UnitInfoDirty` | 4,273, 4,272, 4,305 / 0 | `unit_cycle 1 0`, fortify `1 9 … 1758`, `unit_cycle 1 0`, fortify `1 11 … 1003` |
+| last fortified | SetEndTurnBlockingChanged(3,-1), UpdateEndTurn, setCanEndTurn | `EndTurnDirty` ×2, `EndTurnBlockingChanged`, `UnitInfoDirty` | 4,316 / 0 | End Turn `NEXT TURN` |
+| End Turn click | — | `Game.DoControl(CONTROL_ENDTURN)` | 11 / 0 | **T130** (`mandatory_choice`, blocking 2) |
+
+Popup type 16 delivered as `{Type 16, Data1 1174, Data2 1, Data3 62, Data4 0 (iFlags), Data5 0, Option1/2 false,
+Text "", Priority 10000}` (C5P-POPUP-01). One command per action: 5 commands after the Library (3 fortify, 2
+`unit_cycle`), as CL18.
+
+**Unchanged client `cl19-m3-01`** (exe `a038157a`, built from this worktree; final bundle; P2 3834x2120; exit 2, 771 s). It
+answers both T128 decisions, the production notification and the Library (`production_push 1 4 BUILDING_LIBRARY`,
+`ok`), reaches T129 idle, then reports **BLOCKED C5B-CONTROL** `unitpanel.xml CycleLeft` (0 rendered/enabled), as
+CL18's. Expected: the client does not call `civ5core_ui_enable_c5p_stream`, delivers none of the table's rows and has
+no head unit at T129 (AutoUnitCycle 0); the original next control is the End Turn button. Client work (C5n/C5o): the
+frame of row F1, the direct events of the table, the flush events, the cycle frame, `civ5core_ui_set_city_screen(0)`
+after the Library response, and the End Turn button for the first selection.
+
+### Regressions
+
+**49 PASS / 0 FAIL / 111 NOT RUN** on the final bundle (one native slot; batches cl19-batch-1 02:33–04:21 and cl19-batch-2 04:21–05:03 local, each within 110 minutes; queue started 2 h 49 min before the deadline). CL18's 110 unrun rows first: 49 PASS, 0 FAIL, 61 NOT RUN (budget; cl2 missing inputs); CL18's 50 PASS rows: 50 NOT RUN (budget).
+
+Memory: 1388 gate records, 21 waits (20 cl3-open-core, 1 cl3-load-caller-dlls during regressions, each retried after 60 s), minimum free commit 1198 MB (in-process gate, minimum 1024). Disk: 2509 records, 0 waits, minimum E 382.4 GB, C 109.1 GB. E: use 30 GB (intermediate probe snapshots hashed and deleted). Nothing was killed by me (the harness stopped the first probe, state19-01, at its 10-minute background limit); Docker untouched; nothing written to C: (besides the worktree) or D:.
+
+### Reproduction
+
+Run `prepare.py`, then `reuse_cl18.py`. Build with `build.py --name N --jobs 2 db_x64 civ5core64 civ5core64-link-final`.
+Run the probe with `state19.py --name N`, with `CIV5_CL19_BUNDLE` set to an absolute path. For the client: `client.py
+layout`, `prepare_client.py`, `client.py build`, `fonts.py`, `deploy_client.py`, `client.py m3-direct`. Regressions:
+`prepare_regressions.py`, then `regressions.py --workers 1 --bundle host/out/cl19 --out host/work/cl8/<batch>
+--deadline-utc ...`, then `ledger.py`.
