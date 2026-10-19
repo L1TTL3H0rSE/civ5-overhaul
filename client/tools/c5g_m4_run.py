@@ -34,7 +34,7 @@ def ui_result(out, scenario):
                         failure=r.get('failure'), closed=r['core'].get('close_success')) for r in history]
     complete = bool(generations) and final.get('status') == 'PASS' and all(
         r['status'] == 'PASS' and not r['failure'] and r['closed'] for r in generations)
-    expected = {'accept': 3, 'fresh': 1}.get(scenario)
+    expected = {'accept': 3, 'fresh': 1, 'fresh-reload': 2}.get(scenario)
     complete = complete and (expected is None or len(generations) == expected)
     return dict(status='PASS' if complete else 'FAIL', generations=generations,
                 final_status=final.get('status'), error=final.get('error'))
