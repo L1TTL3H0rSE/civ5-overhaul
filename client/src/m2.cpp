@@ -181,6 +181,11 @@ class Core {
             lua_pop(lua.state, 1);
         }
         if (!attach(handle, lua.state)) throw std::runtime_error(error());
+        // C5q/CL20 row 29: the engine's IsGameCoreBusy global, installed on the root before any context so the copied
+        // core globals replace the client's constant (EUI NotificationPanel captures it at load).
+        typedef int (__cdecl *InstallBusy)(civ5core_handle, lua_State *);  // CL20 export (header in main, not this worktree)
+        InstallBusy busy = (InstallBusy)GetProcAddress(library, "civ5core_lua_install_core_busy");
+        if (busy && !busy(handle, lua.state)) throw std::runtime_error(error());
         lua_pushnil(lua.state);
         while (lua_next(lua.state, LUA_GLOBALSINDEX)) {
             if (lua_type(lua.state, -2) == LUA_TSTRING && !existing.count(lua_tostring(lua.state, -2)))
