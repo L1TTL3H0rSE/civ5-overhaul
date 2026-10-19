@@ -181,6 +181,11 @@ class Core {
             lua_pop(lua.state, 1);
         }
         if (!attach(handle, lua.state)) throw std::runtime_error(error());
+        // C5q/CL20 row 29: the engine's IsGameCoreBusy global, installed on the root before any context so the copied
+        // core globals replace the client's constant (EUI NotificationPanel captures it at load).
+        typedef int (__cdecl *InstallBusy)(civ5core_handle, lua_State *);  // CL20 export (header in main, not this worktree)
+        InstallBusy busy = (InstallBusy)GetProcAddress(library, "civ5core_lua_install_core_busy");
+        if (busy && !busy(handle, lua.state)) throw std::runtime_error(error());
         lua_pushnil(lua.state);
         while (lua_next(lua.state, LUA_GLOBALSINDEX)) {
             if (lua_type(lua.state, -2) == LUA_TSTRING && !existing.count(lua_tostring(lua.state, -2)))
@@ -567,6 +572,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
         if (!lua.providerState["m3_pending"].boolean()) { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
         m3Interact(ui, lua, renderer); diagnostics(ui, lua);
+        // C5q: save at the last reached M4 turn through the original GameMenu/SaveMenu (C7d private providers).
+        if (getenv("CIV5_C5Q_SAVE") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
+            lua.providerState["m4_view"]["enabled"] = strategicView;  // the checkpoint records the HUD view, as the --m4 path does
+            m4Interact(ui, lua, renderer, scene, "m3-save");
+        }
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return 2;
     } else if (args.count("--m4")) {
         lua.providerState["m4_view"]["enabled"] = strategicView;

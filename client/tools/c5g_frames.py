@@ -21,6 +21,7 @@ def main():
     rows = []
     for directory in args.directories:
         assert directory.resolve().is_relative_to(STORAGE)
+        label = directory.parents[1].name if directory.name == 'out' else directory.name  # C5q: run dirs end in client/out
         render = json.loads((directory / 'm2-render.json').read_text())
         frames = {'T128-HUD': render['frames'][-1]}
         if (directory / 'm3-ui-run.json').exists():
@@ -30,7 +31,7 @@ def main():
             source = directory / Path(frame['path']).name
             before = identity(source)
             assert before['sha256'] == frame['sha256']
-            destination = target / (directory.name + '-' + phase + '-1917x1060.png')
+            destination = target / (label + '-' + phase + '-1917x1060.png')
             with Image.open(source) as full:
                 assert full.size == (3834, 2120)
                 encoded = BytesIO()
@@ -45,9 +46,9 @@ def main():
             with Image.open(destination) as preview:
                 assert preview.size == (1917, 1060)
                 preview.verify()
-            rows.append(dict(checkpoint=directory.name, phase=phase, source=before, preview=identity(destination),
+            rows.append(dict(checkpoint=label, phase=phase, source=before, preview=identity(destination),
                 physical=[3834,2120], preview_size=[1917,1060]))
-    write(OUT / (TASK + '-frames-' + args.directories[-1].name + '.json'), rows)
+    write(OUT / (TASK + '-frames-' + label + '.json'), rows)
     print('Verified', len(rows), 'frame/preview identities; visual inspection is separate')
 
 

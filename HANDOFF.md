@@ -158,6 +158,14 @@ world provider и обработка context-7; текущий C5q не расш
 
 **CL20 — PARTIAL, ENGINE (Claude Code, Opus 5.5), 19 October.** The engine side of the last cl19 M3 refusals, 5/5: (a) `IsGameCoreBusy` as an engine predicate (`civ5core_ui_core_busy`, `civ5core_lua_install_core_busy`; true inside AI-progress callbacks — NotificationPanel defers its reads, 0 refusals in 44+45 AI frames; install it before the contexts load, NotificationPanel.lua:64 caches it); (b) `city_update_citizens CITY -1 -1 -` → ResponseUpdateCityCitizens, installed as `Network.SendUpdateCityCitizens` (R129 CityView enter: ok, 0 changed bytes, Library unchanged at sequence 7); (c) `Unit.IsDead`/`GetID` in the returned choice (UnitMemberOverlay 1,022 → 0); (d) `UI.CanSelectionListWork/Found` (Units.WorkRate/Found of the selected unit; INTERIM, exe rule not inspected); (e) `Deal.ClearItems` in non-trade leader states (state hash equal). M4 on the engine: **T130 → T140, 10/10**, every decision by a contract row (production ×4, research, city event, states 28/13/4/12), save at T140, fresh-process reload: observation equal, state dump differs in one int32 in the players section (2131 → 2106, not identified). Repeat equal. Unchanged client: H130, audit 4 left — 3 client wiring (install the busy predicate before contexts; keep the engine `Network.SendUpdateCityCitizens`), 1 engine (UnitPanel update in the T130 choice past 2002). Regressions 43 PASS / 0 FAIL / 117 NOT RUN. Bundle E:\civ5-cl20-20261019\host-out\cl20 (civ5core64 `f0ff9ffa`, civ5host64 `f32a7043` rebuilt; rest CL19's). Status: host/work/pipeline/CL20/impl-status.md.
 
+**C5q (19 октября, Claude Code / Opus 5.5, PARTIAL, пакет cl19; cl20 к сроку не появился).** M4 — 3/10 ходов (T130 → T133).
+Первое состояние без отправляемого контрола: T133, игрок 14, состояние 13 (`BLANK_DISCUSSION_MEAN_HUMAN`). Контрол по контракту
+есть (R11: DiscussionDialog Button1 «Sorry» → `diplomacy_choice 14 1`), но движок не отдаёт сообщение лидера: в очереди CL8 первым
+стоит ответ Венеции на ход T131 («Fantastic.»), который никто не забирает. Нужна правка в CL20 (Q1 в `client/spec/c5q-open-questions.md`).
+Сейв на T133 через оригинальный SaveMenu, загрузка в новом процессе и перезагрузка в том же процессе через LoadMenu — равны.
+Повтор M3+M4 равен (хэши R129/H130 как у C5o). Гейты: M1 707/707, P2 ×3, SV, M2 119, сьюты 36/36. Аудит C5b на cl19 — 4 (движок).
+Отчёт — `host/REPORT.md` «C5q», статус — `host/work/pipeline/C5q/impl-status.md`.
+
 ## Handoff для Astra (19 октября, 10:50) — состояние, инструменты, следующие задачи
 
 **Почему этот раздел.** Утром 19 октября классификатор безопасности модели остановил три реплики Fable (05:42, 09:28, 10:30) и сессию

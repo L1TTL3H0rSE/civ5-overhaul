@@ -96,7 +96,7 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
         profile["context_manifest"]["contexts"].add(record);
     }
     profile["core"]["save"]["path"]=m4Root(profile)+"/imports/AutoSave_Post_0128 BC-0800.Civ5Save";
-    if(original.find("--m4")->second=="fresh") {
+    if(original.find("--m4")->second=="fresh" || original.find("--m4")->second=="fresh-reload") {
         J next=frontList(original,profile,physical);
         require(next["next"].type==J::Object,"fresh LoadMenu did not select a private checkpoint");
         archive("frontend");profile["core"]["save"]=next["next"];profile["private_load"]=true;profile["private_restore"]=next["client"];

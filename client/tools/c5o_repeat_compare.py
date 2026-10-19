@@ -10,6 +10,7 @@ import sys
 from c4b_profile import OUT, identity
 from c5k_evidence import compare
 from c5n_evidence import later
+from c5g_check import TASK
 
 
 def main():
@@ -28,7 +29,7 @@ def main():
     flat = [v for c in result['boundaries'].values() if isinstance(c, dict) for k, v in c.items() if k in ('observation', 'legal', 'state')]
     flat += [v for c in result['later'].values() if isinstance(c, dict) for v in c.values()]
     result['equal'] = bool(flat) and all(flat) and result['commands_equal'] and all(x == y == 'PASS' for _, x, y in result['refusals'])
-    target = OUT / ('c5o-' + name + '-equality.json')
+    target = OUT / (TASK + '-' + name + '-equality.json')
     target.write_text(json.dumps(result, indent=1) + '\n')
     print('equal', result['equal'], 'checkpoints', len(result['later']) + 2, target)
 

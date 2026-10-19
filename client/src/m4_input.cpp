@@ -363,9 +363,21 @@ class M4Input {
                 }
                 report["status"]="LOAD FAILED";report["error"]=lua.providerState["m4_error"];record();return;
             }
+            if(scenario=="m3-save") {
+                // C5q: the M3 process at its last M4 turn; the name carries the turn and pid (repeat runs never overwrite).
+                checkpoint("before-save");openMenu();frame("game-menu");click("gamemenu.xml","SaveGameButton");frame("save-menu");
+                std::string name="C5q T"+J((int)svRoot(lua,"return Game.GetGameTurn()").num()).dump()+" "+J((int)GetCurrentProcessId()).dump();
+                click("savemenu.xml","NameBox");type(name);frame("save-name");key(VK_RETURN);frame("after-save");
+                require(lua.providerState["m4_last_save"].type==J::Object,"original SaveMenu did not publish a checkpoint");
+                report["save"]=lua.providerState["m4_last_save"];checkpoint("after-save");report["status"]="PASS";record();return;
+            }
             checkpoint("before");frame("hud");
             int generation=(int)ui.vfs.profile["private_generation"].num();
             report["generation"]=generation;
+            if(scenario=="fresh-reload" && generation==0) {
+                // C5q: the fresh-process load (generation 0) reloads the same checkpoint through the original LoadMenu.
+                openMenu();load(ui.vfs.profile["core"]["save"]["name"].str());report["status"]="PASS";record();return;
+            }
             if(generation>0 || scenario=="fresh") {
                 frame("after-reload");
                 if(scenario=="accept" && generation==1) {

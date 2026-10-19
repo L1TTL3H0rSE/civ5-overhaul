@@ -295,6 +295,57 @@ evidence `stand/evidence/cl20-m3-m4.json`.
   returned-choice read lists (README CL16 "Choice-window reads"). `UI.GetInterfaceMode` (InGame 926, Bombardment 267) is
   admitted in the returned choice; those two listener chains were not run by the probe (NOT RUN).
 
+---
+
+# C5q
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, bundle cl19 (cl20 had not landed
+by the status time).** M4 continued from C5o's T133 through the original UI. Save and reload were run at the last
+reached turn, and repeat equality was measured on the final build.
+
+- **M4: 3/10 turns on cl19 (T130 → T133).** T130 production `UNIT_ARCHER` (first CityView item); T131 Venice state 28
+  DiscussionDialog Button1 → `diplomacy_choice 16 1`; T132 pathfinder Fortify, worker Sleep; then the T133 End Turn.
+  - **First state without a dispatchable control:** T133, player 14, state 13 (`BLANK_DISCUSSION_MEAN_HUMAN`,
+    "not get too close with Venice"). The contract control exists: CONTRACT R11, DiscussionDialog Button1 "Sorry",
+    `OnButton1` → `OnBack(true)` → `diplomacy_choice 14 1`. The client maps it as of build 89444f63.
+  - **Why it stops:** the engine refuses to dispatch the leader message ("queued leader event is not the current
+    pending decision", host/core/lua_bridge_pending.cpp:371), so the dialog never opens and no command is staged.
+  - **Measured cause:** Venice's reply to the T131 answer ("Fantastic.", `TXT_KEY_GENERIC_HUMAN_RESPONSE_PLEASED_6`)
+    calls `GameplayDiplomacyAILeaderMessage` inside `civ5core_lua_pending_response`. The CL8 FIFO keeps that reply, and
+    no later pending dispatch consumes it. Engine, CL20 request (Q1 in `client/spec/c5q-open-questions.md`).
+  - **Also added:** a research chooser (End Turn → notification → first researchable EUI TechTree `TechButton` →
+    `research_choice`). It was not exercised: no research choice came up before the stop.
+- **Save and reload at T133 (deliverable 2): YES, equal.** The M3 process at T133 human_active saves through the
+  original TopPanel Menu → GameMenu Save → SaveMenu NameBox + Return ("C5q T133 25984", private c5rt `840dfdd…` on E:).
+  - A fresh process loads it through the original LoadMenu (generation 0), then reloads it through LoadMenu again in the
+    same process (generation 1, new `fresh-reload` scenario). Both generations PASS and close cleanly.
+  - Save point = fresh load = same-process reload on observation, ui, hud and every hash-bound journal; hud_controls
+    differ only in `CurrentTime`. The owner Saves/ModdedSaves listing is unchanged.
+  - Fix on the way: the M3 process must record the HUD view metadata before SaveMenu (dev03 refused "saving requires
+    initialized private view metadata").
+- **Repeat (deliverable 3): YES.** dev04 = dev05 (build 2fe642cd, M3 + M4 to T133 + save).
+  - R129 `b45766e9…` and H130 `a0c26a88…` state hashes are equal, and equal to C5o's.
+  - All 19 later checkpoints, through T133, are equal; commands are equal; live refusals stale / wrong_speaker /
+    duplicate / escape 4/4 in both runs; the T133 save checkpoints are equal (clock only).
+  - calls.jsonl differs only in localization lines, as in C5o.
+- **Gates on the final build (2fe642cd, cl19, `c5q-build-01`):** M1 707/707, self-test 0, P2 `8f206612…` ×3, SV
+  915/22/131, M2 119/125 (InGame `UI.CanSelectionListWork`, C5o Q11), M3 2/2 + 5/5 → H130. The 7 gate schema suites
+  pass with their self-tests, and all suites pass 36/36 (default + 17, each with self-test).
+  C7d accept PASS (3 generations) and fresh PASS (1), owner listing unchanged.
+- **C5b audit: cl19 4 → cl20 4.** On cl19: NotificationPanel 1403 ×2, UnitPanel 2002, SendUpdateCityCitizens, all engine.
+  cl20 landed at 15:16 (SHA256SUMS 17/17).
+  - Gates with the unchanged client rebuilt on cl20 (exe a4622e08, `c5q-build-02`): M1 707/707, self-test 0, P2 ×3,
+    SV 915/22/131, **M2 120/125** (InGame back through row 32), M3 2/2 + 5/5 → H130.
+  - The audit is still 4, as CL20's README measured: NotificationPanel 1403 ×2 and SendUpdateCityCitizens are client
+    wiring of rows 29/30; the fourth is a UnitPanel update refused in the returned choice (engine, CL21).
+  - Row 29 wiring (`civ5core_lua_install_core_busy` before the contexts, exe 15899689, c12f2de): dev06 still shows
+    1403 ×2, so the install did not take effect (not diagnosed).
+  - dev06 (cl20, M4 10) **exited 78 during T132** after T130 production and T131 Button1. Not diagnosed: it is not
+    known whether the busy change or cl20 causes it, because the unchanged client was not run through M4 on cl20.
+  - Row 30 (do not shadow the engine's `Network.SendUpdateCityCitizens`): not done. Deliverables 1–3 were not re-run
+    on cl20.
+- Evidence `stand/evidence/c5q-m4.json`; previews (1917×1060) in `host/work/astra/20261019-c5q` (E:).
+
 # C5o
 
 **PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, runs 1 (cl18) and 2

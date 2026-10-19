@@ -335,6 +335,26 @@ class M3Input {
         click(tag+"-production", chosen, "production_push", true);
         if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
     }
+    // C5q M4: the first rendered, enabled original TechTree TechButton (Void1 = tech) whose tech the player can research now;
+    // its installed handler stages Network.SendResearch -> research_choice. An open TechTree is closed with its own button.
+    void chooseResearch(const std::string &tag, J &steps, int notification) {
+        try { find("techtree.xml", "TechButton", 0,0,false,false); } catch (const std::exception &) {}
+        std::vector<Node *> found = ordered; J candidates = J::array(); Node *chosen = NULL;
+        for (size_t i = 0; i < found.size(); ++i) {
+            bool can = svRoot(lua, "return Players[Game.GetActivePlayer()]:CanResearch("+J(found[i]->void1).dump()+")").boolean();
+            J c = J::object(); c["tech"] = found[i]->void1; c["can_research"] = can; c["rect"] = found[i]->rect.json(); candidates.add(c);
+            if (!chosen && can) chosen = found[i];
+        }
+        J opened = J::array(); for (size_t i = 0; i < ui.popups.size(); ++i) opened.add(ui.popups[i].first->instance);
+        J row = J::object(); row["step"] = tag; row["kind"] = "research"; row["notification"] = notification; row["candidates"] = candidates; row["popups"] = opened;
+        steps.add(row); save();
+        require(chosen != NULL, "C5q M4 UNANSWERABLE: no rendered, enabled, researchable TechTree TechButton (popups " + opened.dump() + ")");
+        steps.a.back()["chosen"] = chosen->void1;
+        click(tag+"-research", chosen, "research_choice", true);
+        if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
+        J close = query("techtree.xml", "CloseButton", 0,0,false,false);
+        if (close["rendered_enabled_unoccluded_matches"].num() == 1) click(tag+"-techtree-close", find("techtree.xml","CloseButton",0,0,false,false), "", false);
+    }
     // C5o M4: turns after H130 through the original controls only. Per idle state the original End Turn button
     // names the next mandatory item (ActionInfoPanel OnEndTurnLeftClicked); a presented unit is fortified.
     void m4Turns(int limit, int fortify) {
@@ -372,10 +392,11 @@ class M3Input {
                             }
                             steps.a.back()["candidates"] = candidates; save();
                             // Contract rows with a named control: state 12 Back (CL8 BLANK_DISCUSSION, button 0), state 4 AI offer
-                            // Cancel (DoTradeScreenClosed, 0), state 28 the lowest offered button (R6 WORK_WITH_US_RESPONSE; B1's policy).
+                            // Cancel (DoTradeScreenClosed, 0), state 28 the lowest offered button (R6 WORK_WITH_US_RESPONSE; B1's policy),
+                            // C5q: state 13 BLANK_DISCUSSION_MEAN_HUMAN Button1 "Sorry" (CONTRACT R11: OnButton1 -> OnBack(true), no event).
                             int state = (int)legal["diplomacy"]["state"].num(-1);
                             const char *xml = state == 4 ? "diplotrade.xml" : "discussiondialog.xml";
-                            const char *id = state == 12 ? "BackButton" : state == 4 ? "CancelButton" : state == 28 ? "Button1" : NULL;
+                            const char *id = state == 12 ? "BackButton" : state == 4 ? "CancelButton" : state == 28 || state == 13 ? "Button1" : NULL;
                             // A refused read in another context's listener (e.g. DiploTrade's g_Deal:ClearItems for a non-trade
                             // state) is recorded with the step; the answer needs the owning dialog's listener to have completed.
                             bool owner = steps.a.back()["dispatch"].str() == "PASS";
@@ -423,6 +444,9 @@ class M3Input {
                     } else if (blocking == 2) {  // PRODUCTION: End Turn activates the blocking notification (UI.ActivateNotification)
                         click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
                         chooseProduction(tag, steps, (int)state["notification"].num());
+                    } else if (blocking == 1) {  // C5q RESEARCH: End Turn activates the notification; EUI TechTree answers CHOOSETECH
+                        click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
+                        chooseResearch(tag, steps, (int)state["notification"].num());
                     } else if (state["notification"].num(-1) >= 0) {  // other notification-activated blocking: record what opens, then stop
                         click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
                         J opened = J::array(); for (size_t i = 0; i < ui.popups.size(); ++i) opened.add(ui.popups[i].first->instance);
