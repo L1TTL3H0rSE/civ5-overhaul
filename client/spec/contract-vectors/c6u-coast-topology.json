@@ -1,0 +1,1686 @@
+{
+  "schema": "c6u-coast-topology-v1",
+  "scope": "SUPPLIED_COAST_PRIMITIVES",
+  "vectors": [
+    {
+      "id": "C6U-V01",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 0
+        }
+      },
+      "expected": 2
+    },
+    {
+      "id": "C6U-V02",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 1
+        }
+      },
+      "expected": 0
+    },
+    {
+      "id": "C6U-V03",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 8192
+        }
+      },
+      "expected": 1
+    },
+    {
+      "id": "C6U-V04",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 8193
+        }
+      },
+      "expected": 0
+    },
+    {
+      "id": "C6U-V05",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 16384
+        }
+      },
+      "expected": 2
+    },
+    {
+      "id": "C6U-V06",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 1048576
+        }
+      },
+      "expected": 1
+    },
+    {
+      "id": "C6U-V07",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 4294967295
+        }
+      },
+      "expected": 0
+    },
+    {
+      "id": "C6U-V08",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 0,
+          "target": 1,
+          "direction": 2
+        }
+      },
+      "expected": 2
+    },
+    {
+      "id": "C6U-V09",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 1,
+          "target": 0,
+          "direction": 2
+        }
+      },
+      "expected": 8
+    },
+    {
+      "id": "C6U-V10",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 1,
+          "target": 2,
+          "direction": 2
+        }
+      },
+      "expected": 14
+    },
+    {
+      "id": "C6U-V11",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 2,
+          "target": 1,
+          "direction": 2
+        }
+      },
+      "expected": 20
+    },
+    {
+      "id": "C6U-V12",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 0,
+          "target": 2,
+          "direction": 5
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "C6U-V13",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 2,
+          "target": 0,
+          "direction": 5
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "C6U-V14",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 0,
+          "target": 0,
+          "direction": 5
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "C6U-V15",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 1,
+          "target": 1,
+          "direction": 5
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "C6U-V16",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 2,
+          "target": 2,
+          "direction": 5
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "C6U-V17",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 0,
+          "target": 1,
+          "direction": 0
+        }
+      },
+      "expected": 0
+    },
+    {
+      "id": "C6U-V18",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 2,
+          "target": 1,
+          "direction": 5
+        }
+      },
+      "expected": 23
+    },
+    {
+      "id": "C6U-V19",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [
+            4
+          ],
+          "a": [
+            0,
+            1,
+            2
+          ],
+          "b": [],
+          "ab": [
+            2
+          ]
+        }
+      },
+      "expected": {
+        "target": "a",
+        "slot": 1
+      }
+    },
+    {
+      "id": "C6U-V20",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [],
+          "a": [
+            1
+          ],
+          "b": [],
+          "ab": [
+            0,
+            2
+          ]
+        }
+      },
+      "expected": {
+        "target": "ab",
+        "slot": 1
+      }
+    },
+    {
+      "id": "C6U-V21",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 1,
+          "secondary": [
+            5
+          ],
+          "a": [],
+          "b": [
+            0,
+            2
+          ],
+          "ab": [
+            1
+          ]
+        }
+      },
+      "expected": {
+        "target": "b",
+        "slot": 1
+      }
+    },
+    {
+      "id": "C6U-V22",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 1,
+          "secondary": [],
+          "a": [],
+          "b": [
+            2
+          ],
+          "ab": [
+            1
+          ]
+        }
+      },
+      "expected": {
+        "target": "ab",
+        "slot": 0
+      }
+    },
+    {
+      "id": "C6U-V23",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 12,
+          "side": 0,
+          "secondary": [
+            3,
+            16
+          ],
+          "a": [
+            0,
+            13
+          ],
+          "b": [],
+          "ab": [
+            14
+          ]
+        }
+      },
+      "expected": {
+        "target": "a",
+        "slot": 1
+      }
+    },
+    {
+      "id": "C6U-V24",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [
+            4
+          ],
+          "a": [
+            13
+          ],
+          "b": [],
+          "ab": [
+            14
+          ]
+        }
+      },
+      "expected": null
+    },
+    {
+      "id": "C6U-V25",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 1,
+          "side": 0,
+          "secondary": [
+            5
+          ],
+          "a": [
+            2
+          ],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected": {
+        "target": "a",
+        "slot": 0
+      }
+    },
+    {
+      "id": "C6U-V26",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 2,
+          "side": 1,
+          "secondary": [
+            4
+          ],
+          "a": [],
+          "b": [
+            1
+          ],
+          "ab": []
+        }
+      },
+      "expected": {
+        "target": "b",
+        "slot": 0
+      }
+    },
+    {
+      "id": "C6U-V27",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 6,
+          "side": 0,
+          "secondary": [
+            10
+          ],
+          "a": [
+            7
+          ],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected": {
+        "target": "a",
+        "slot": 0
+      }
+    },
+    {
+      "id": "C6U-V28",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 18,
+          "side": 1,
+          "secondary": [
+            23
+          ],
+          "a": [],
+          "b": [
+            20
+          ],
+          "ab": []
+        }
+      },
+      "expected": {
+        "target": "b",
+        "slot": 0
+      }
+    },
+    {
+      "id": "C6U-V29",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [
+            4
+          ],
+          "a": [
+            0
+          ],
+          "b": [],
+          "ab": [
+            2
+          ]
+        }
+      },
+      "expected": {
+        "target": "ab",
+        "slot": 0
+      }
+    },
+    {
+      "id": "C6U-V30",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": null
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": 0
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: closed-cycle scope"
+    },
+    {
+      "id": "C6U-V31",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": null
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "next": 2,
+              "previous": 0
+            },
+            {
+              "at": [
+                2,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": 1
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: closed-cycle scope"
+    },
+    {
+      "id": "C6U-V32",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": 2
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "next": 2,
+              "previous": 0
+            },
+            {
+              "at": [
+                2,
+                0,
+                0
+              ],
+              "next": 0,
+              "previous": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lines": [
+          {
+            "start": 0,
+            "end": 0,
+            "phase": "remaining",
+            "points": 8,
+            "closed": true
+          }
+        ],
+        "discarded": [],
+        "visited": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "C6U-V33",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": 1
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "next": 0,
+              "previous": 0
+            },
+            {
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "next": 3,
+              "previous": null
+            },
+            {
+              "at": [
+                1,
+                1,
+                0
+              ],
+              "next": null,
+              "previous": 2
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: closed-cycle scope"
+    },
+    {
+      "id": "C6U-V34",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lines": [],
+        "discarded": [],
+        "visited": []
+      }
+    },
+    {
+      "id": "C6U-V35",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": []
+        }
+      },
+      "expected": {
+        "lines": [],
+        "discarded": [],
+        "visited": []
+      }
+    },
+    {
+      "id": "C6U-V36",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                254,
+                0,
+                2
+              ],
+              "next": 0,
+              "previous": 0
+            },
+            {
+              "at": [
+                0,
+                1,
+                0
+              ],
+              "next": 1,
+              "previous": 1
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lines": [
+          {
+            "start": 0,
+            "end": 0,
+            "phase": "remaining",
+            "points": 4,
+            "closed": true
+          },
+          {
+            "start": 1,
+            "end": 1,
+            "phase": "remaining",
+            "points": 4,
+            "closed": true
+          }
+        ],
+        "discarded": [],
+        "visited": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "C6U-V37",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                2
+              ],
+              "next": 0,
+              "previous": 0
+            },
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": 1
+            },
+            {
+              "at": [
+                0,
+                0,
+                1
+              ],
+              "next": 2,
+              "previous": 2
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lines": [
+          {
+            "start": 1,
+            "end": 1,
+            "phase": "remaining",
+            "points": 4,
+            "closed": true
+          },
+          {
+            "start": 2,
+            "end": 2,
+            "phase": "remaining",
+            "points": 4,
+            "closed": true
+          },
+          {
+            "start": 0,
+            "end": 0,
+            "phase": "remaining",
+            "points": 4,
+            "closed": true
+          }
+        ],
+        "discarded": [],
+        "visited": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "C6U-V38",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": 1
+            },
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 0,
+              "previous": 0
+            }
+          ]
+        }
+      },
+      "expected": {
+        "lines": [
+          {
+            "start": 1,
+            "end": 1,
+            "phase": "remaining",
+            "points": 6,
+            "closed": true
+          }
+        ],
+        "discarded": [],
+        "visited": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "C6U-V39",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 4
+        }
+      },
+      "expected": {
+        "depth": 0,
+        "reduced": 4,
+        "padded": 4,
+        "upsampled": [],
+        "leading": 0,
+        "interior": 0,
+        "discarded_final": 0,
+        "calls": 0
+      }
+    },
+    {
+      "id": "C6U-V40",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 5
+        }
+      },
+      "expected": {
+        "depth": 0,
+        "reduced": 5,
+        "padded": 5,
+        "upsampled": [],
+        "leading": 0,
+        "interior": 0,
+        "discarded_final": 0,
+        "calls": 0
+      }
+    },
+    {
+      "id": "C6U-V41",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 6
+        }
+      },
+      "expected": {
+        "depth": 1,
+        "reduced": 4,
+        "padded": 6,
+        "upsampled": [
+          6
+        ],
+        "leading": 1,
+        "interior": 4,
+        "discarded_final": 1,
+        "calls": 6
+      }
+    },
+    {
+      "id": "C6U-V42",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 7
+        }
+      },
+      "expected": {
+        "depth": 1,
+        "reduced": 5,
+        "padded": 8,
+        "upsampled": [
+          8
+        ],
+        "leading": 1,
+        "interior": 6,
+        "discarded_final": 1,
+        "calls": 8
+      }
+    },
+    {
+      "id": "C6U-V43",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 8
+        }
+      },
+      "expected": {
+        "depth": 1,
+        "reduced": 5,
+        "padded": 8,
+        "upsampled": [
+          8
+        ],
+        "leading": 1,
+        "interior": 6,
+        "discarded_final": 1,
+        "calls": 8
+      }
+    },
+    {
+      "id": "C6U-V44",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 10
+        }
+      },
+      "expected": {
+        "depth": 2,
+        "reduced": 4,
+        "padded": 10,
+        "upsampled": [
+          6,
+          10
+        ],
+        "leading": 2,
+        "interior": 12,
+        "discarded_final": 2,
+        "calls": 16
+      }
+    },
+    {
+      "id": "C6U-V45",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 14
+        }
+      },
+      "expected": {
+        "depth": 2,
+        "reduced": 5,
+        "padded": 14,
+        "upsampled": [
+          8,
+          14
+        ],
+        "leading": 2,
+        "interior": 18,
+        "discarded_final": 2,
+        "calls": 22
+      }
+    },
+    {
+      "id": "C6U-V46",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 18
+        }
+      },
+      "expected": {
+        "depth": 3,
+        "reduced": 4,
+        "padded": 18,
+        "upsampled": [
+          6,
+          10,
+          18
+        ],
+        "leading": 3,
+        "interior": 28,
+        "discarded_final": 3,
+        "calls": 34
+      }
+    },
+    {
+      "id": "C6U-V47",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 34
+        }
+      },
+      "expected": {
+        "depth": 4,
+        "reduced": 4,
+        "padded": 34,
+        "upsampled": [
+          6,
+          10,
+          18,
+          34
+        ],
+        "leading": 4,
+        "interior": 60,
+        "discarded_final": 4,
+        "calls": 68
+      }
+    },
+    {
+      "id": "C6U-V48",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 36
+        }
+      },
+      "expected": {
+        "depth": 4,
+        "reduced": 5,
+        "padded": 50,
+        "upsampled": [
+          8,
+          14,
+          26,
+          50
+        ],
+        "leading": 4,
+        "interior": 90,
+        "discarded_final": 4,
+        "calls": 98
+      }
+    },
+    {
+      "id": "C6U-V49",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 66
+        }
+      },
+      "expected": {
+        "depth": 4,
+        "reduced": 6,
+        "padded": 66,
+        "upsampled": [
+          10,
+          18,
+          34,
+          66
+        ],
+        "leading": 4,
+        "interior": 120,
+        "discarded_final": 4,
+        "calls": 128
+      }
+    },
+    {
+      "id": "C6U-V50",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 68
+        }
+      },
+      "expected": {
+        "depth": 4,
+        "reduced": 7,
+        "padded": 82,
+        "upsampled": [
+          12,
+          22,
+          42,
+          82
+        ],
+        "leading": 4,
+        "interior": 150,
+        "discarded_final": 4,
+        "calls": 158
+      }
+    },
+    {
+      "id": "C6U-V51",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": -1
+        }
+      },
+      "expected_error": "C6u: mask"
+    },
+    {
+      "id": "C6U-V52",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 4294967296
+        }
+      },
+      "expected_error": "C6u: mask"
+    },
+    {
+      "id": "C6U-V53",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": true
+        }
+      },
+      "expected_error": "C6u: mask"
+    },
+    {
+      "id": "C6U-V54",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 1.5
+        }
+      },
+      "expected_error": "C6u: mask"
+    },
+    {
+      "id": "C6U-V55",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "NATIVE_H6_ENTRY",
+        "arguments": {
+          "mask": 0
+        }
+      },
+      "expected_error": "C6u: supplied scope"
+    },
+    {
+      "id": "C6U-V56",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "classify",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "mask": 0,
+          "extra": 1
+        }
+      },
+      "expected_error": "C6u: classify keys"
+    },
+    {
+      "id": "C6U-V57",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 3,
+          "target": 1,
+          "direction": 0
+        }
+      },
+      "expected_error": "C6u: source type"
+    },
+    {
+      "id": "C6U-V58",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 0,
+          "target": true,
+          "direction": 0
+        }
+      },
+      "expected_error": "C6u: target type"
+    },
+    {
+      "id": "C6U-V59",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "directed_edge",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "source": 0,
+          "target": 1,
+          "direction": 6
+        }
+      },
+      "expected_error": "C6u: direction"
+    },
+    {
+      "id": "C6U-V60",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 3,
+          "side": 0,
+          "secondary": [],
+          "a": [],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: primary direction"
+    },
+    {
+      "id": "C6U-V61",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": true,
+          "secondary": [],
+          "a": [],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: side"
+    },
+    {
+      "id": "C6U-V62",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [
+            1
+          ],
+          "a": [],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: secondary directions"
+    },
+    {
+      "id": "C6U-V63",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [],
+          "a": [
+            3
+          ],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: a directions"
+    },
+    {
+      "id": "C6U-V64",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [],
+          "a": [
+            1,
+            0
+          ],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: a directions order"
+    },
+    {
+      "id": "C6U-V65",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [
+            4,
+            16
+          ],
+          "a": [],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: secondary directions order"
+    },
+    {
+      "id": "C6U-V66",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "direction": 0,
+          "side": 0,
+          "secondary": [],
+          "a": [
+            0,
+            1,
+            2,
+            6
+          ],
+          "b": [],
+          "ab": []
+        }
+      },
+      "expected_error": "C6u: a directions"
+    },
+    {
+      "id": "C6U-V67",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "select_adjacent",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": null
+      },
+      "expected_error": "C6u: selection keys"
+    },
+    {
+      "id": "C6U-V68",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: link ordinal"
+    },
+    {
+      "id": "C6U-V69",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": true,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: link ordinal"
+    },
+    {
+      "id": "C6U-V70",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": null
+            },
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: duplicate node"
+    },
+    {
+      "id": "C6U-V71",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                3
+              ],
+              "next": null,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: node slot"
+    },
+    {
+      "id": "C6U-V72",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                255,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: node coordinate"
+    },
+    {
+      "id": "C6U-V73",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": 1,
+              "previous": null
+            },
+            {
+              "at": [
+                1,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": null
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: reciprocal links"
+    },
+    {
+      "id": "C6U-V74",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "scan",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "nodes": [
+            {
+              "at": [
+                0,
+                0,
+                0
+              ],
+              "next": null,
+              "previous": null,
+              "visited": true
+            }
+          ]
+        }
+      },
+      "expected_error": "C6u: node keys"
+    },
+    {
+      "id": "C6U-V75",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 3
+        }
+      },
+      "expected_error": "C6u: point count"
+    },
+    {
+      "id": "C6U-V76",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 390153
+        }
+      },
+      "expected_error": "C6u: point count"
+    },
+    {
+      "id": "C6U-V77",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": true
+        }
+      },
+      "expected_error": "C6u: point count"
+    },
+    {
+      "id": "C6U-V78",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "jitter",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {
+          "points": 4.5
+        }
+      },
+      "expected_error": "C6u: point count"
+    },
+    {
+      "id": "C6U-V79",
+      "basis": "SUPPLIED_LITERAL",
+      "operation": "full_grid",
+      "input": {
+        "scope": "SUPPLIED_COAST_PRIMITIVES",
+        "arguments": {}
+      },
+      "expected_error": "C6u: operation"
+    }
+  ]
+}
