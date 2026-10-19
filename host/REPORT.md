@@ -33,8 +33,18 @@ reached turn, and repeat equality was measured on the final build.
   915/22/131, M2 119/125 (InGame `UI.CanSelectionListWork`, C5o Q11), M3 2/2 + 5/5 → H130. The 7 gate schema suites
   pass with their self-tests, and all suites pass 36/36 (default + 17, each with self-test).
   C7d accept PASS (3 generations) and fresh PASS (1), owner listing unchanged.
-- **C5b audit: cl19 4 → cl20 NOT RUN** (NotificationPanel 1403 ×2, UnitPanel 2002, SendUpdateCityCitizens; all
-  engine). The bundle had not landed (polled every 15 min).
+- **C5b audit: cl19 4 → cl20 4.** On cl19: NotificationPanel 1403 ×2, UnitPanel 2002, SendUpdateCityCitizens, all engine.
+  cl20 landed at 15:16 (SHA256SUMS 17/17).
+  - Gates with the unchanged client rebuilt on cl20 (exe a4622e08, `c5q-build-02`): M1 707/707, self-test 0, P2 ×3,
+    SV 915/22/131, **M2 120/125** (InGame back through row 32), M3 2/2 + 5/5 → H130.
+  - The audit is still 4, as CL20's README measured: NotificationPanel 1403 ×2 and SendUpdateCityCitizens are client
+    wiring of rows 29/30; the fourth is a UnitPanel update refused in the returned choice (engine, CL21).
+  - Row 29 wiring (`civ5core_lua_install_core_busy` before the contexts, exe 15899689, c12f2de): dev06 still shows
+    1403 ×2, so the install did not take effect (not diagnosed).
+  - dev06 (cl20, M4 10) **exited 78 during T132** after T130 production and T131 Button1. Not diagnosed: it is not
+    known whether the busy change or cl20 causes it, because the unchanged client was not run through M4 on cl20.
+  - Row 30 (do not shadow the engine's `Network.SendUpdateCityCitizens`): not done. Deliverables 1–3 were not re-run
+    on cl20.
 - Evidence `stand/evidence/c5q-m4.json`; previews (1917×1060) in `host/work/astra/20261019-c5q` (E:).
 
 # C5o

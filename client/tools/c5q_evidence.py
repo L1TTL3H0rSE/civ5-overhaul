@@ -62,6 +62,9 @@ def main():
         rows = read(suites)
         evidence['suites'] = dict(receipt=identity(suites), passed=sum(r['exit'] == 0 for r in rows), total=len(rows),
                                   failed=[r for r in rows if r['exit']])
+    evidence['run_bundles'] = {'dev01': 'cl19', 'dev02': 'cl19', 'dev03': 'cl19', 'dev04': 'cl19', 'dev05': 'cl19', 'c5q-build-01': 'cl19',
+                               'reload01': 'cl19', 'accept01': 'cl19', 'fresh01': 'cl19',
+                               'c5q-build-02': 'cl20 (unchanged client, exe a4622e08)', 'dev06': 'cl20 (CL20 row 29 busy install, exe 15899689)'}
     target = REPO / 'stand/evidence/c5q-m4.json'
     if target.exists():  # keep summaries of runs whose directories were pruned after hashing
         previous = read(target)
