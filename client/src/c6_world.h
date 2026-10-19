@@ -1,5 +1,6 @@
 #pragma once
 #include "common.h"
+struct lua_State;
 namespace c3 {
 J c6Cube(int x, int y);
 J c6Grid(const J &cube);
@@ -15,4 +16,17 @@ J c6Project(const J &world, const J &view, const J &projection, const J &viewpor
 J c6Unproject(const J &point, const J &view, const J &projection);
 J c6HoverPlane(const J &nearPoint, const J &farPoint, double scale);
 J c6Flow(const J &values);
+// C6k is one measured snapshot. A binding is made from verified runtime receipts, never profile flags.
+J c6MeasuredBinding(const std::string &saveHash, const J &resume, const J &plots, const J &legal, int blocker);
+class C6MeasuredSnapshot {
+    Bytes raw, x, y;
+  public:
+    std::string diagnostic;
+    bool load(const J &table);
+    J grid(double gx, double gy, const J &binding, const J &currentLegal) const;
+    J cube(const J &position, const J &binding, const J &currentLegal) const;
+};
+class LuaHost;
+struct Node;
+J c6MeasuredWorldTuple(LuaHost &host, const J &cube, lua_State *L, Node *context);
 }

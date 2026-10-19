@@ -43,11 +43,15 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
     if (name == "ToHexFromGrid" || name == "HexToWorld" || name == "ToGridFromHex") {
         bool fromHex = name == "ToGridFromHex", world = name == "HexToWorld";
         if (!fromHex && lua_gettop(L) != 1) { ui.issue(name, "exact one vector required; zero results", node); return 0; }
-        J key = J::array();
+        J key = J::array(), measuredCube=J::array();
         if (fromHex) { key.add((int)lua_tointeger(L, 1)); key.add((int)lua_tointeger(L, 2)); }
         else {
             luaL_checktype(L, 1, LUA_TTABLE); const char *fields[] = {"x", "y", "z"};
-            for (int i = 0; i < (world ? 3 : 2); ++i) { lua_getfield(L, 1, fields[i]); key.add(world ? J((float)lua_tonumber(L, -1)) : J((int)lua_tointeger(L, -1))); lua_pop(L, 1); }
+            for (int i = 0; i < (world ? 3 : 2); ++i) {
+                lua_getfield(L, 1, fields[i]);
+                if(world) measuredCube.add(lua_type(L,-1)==LUA_TNUMBER ? J(lua_tonumber(L,-1)) : J());
+                key.add(world ? J((float)lua_tonumber(L, -1)) : J((int)lua_tointeger(L, -1))); lua_pop(L, 1);
+            }
         }
         const J &loaded = providerState["loaded_state"]; J result;
         if (world && loaded["native_map_provider_present"].type == J::Bool && !loaded["native_map_provider_present"].boolean()) result = parseJson("{\"x\":0,\"y\":0,\"z\":0,\"w\":0}");
@@ -55,7 +59,8 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
         if (result.type==J::Null && providerState["world_basis"]["orientation"].str()=="identity") {
             if (fromHex) result=c6Grid(key);
             else if (world) {
-                J tuple=c6WorldTuple(providerState["world_basis"],key,providerState["world_terrain"]);
+                J tuple=c6MeasuredWorldTuple(*this,measuredCube,L,node);
+                if(tuple.type==J::Null) tuple=c6WorldTuple(providerState["world_basis"],key,providerState["world_terrain"]);
                 const char *fields[]={"x","y","z","w"};result=J::object();for(int i=0;i<4;++i) result[fields[i]]=tuple[i];
             } else { J cube=c6Cube((int)key[0].num(),(int)key[1].num());result=J::object();result["x"]=cube[0];result["y"]=cube[1]; }
         }
