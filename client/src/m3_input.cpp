@@ -359,6 +359,7 @@ class M3Input {
                             row["offered"] = J::array();
                             for (size_t i = 0; i < legal["commands"].a.size(); ++i) row["offered"].add(legal["commands"][i]["request"]);
                             steps.add(row); checkpoint(tag+"-pending");
+                            size_t failedBefore = lua.effects["cl8_pending_callback_failures"].a.size();
                             try { m3DispatchPending(lua); steps.a.back()["dispatch"] = "PASS"; } catch (const std::exception &e) { steps.a.back()["dispatch"] = e.what(); }
                             frame(tag+"-pending");
                             const char *xmls[] = {"discussiondialog.xml", "leaderheadroot.xml", "diplotrade.xml"};
@@ -375,7 +376,19 @@ class M3Input {
                             int state = (int)legal["diplomacy"]["state"].num(-1);
                             const char *xml = state == 4 ? "diplotrade.xml" : "discussiondialog.xml";
                             const char *id = state == 12 ? "BackButton" : state == 4 ? "CancelButton" : state == 28 ? "Button1" : NULL;
-                            if (id && legal["phase"].str() == "diplomacy" && steps.a.back()["dispatch"].str() == "PASS") {
+                            // A refused read in another context's listener (e.g. DiploTrade's g_Deal:ClearItems for a non-trade
+                            // state) is recorded with the step; the answer needs the owning dialog's listener to have completed.
+                            bool owner = steps.a.back()["dispatch"].str() == "PASS";
+                            if (!owner && id) {
+                                owner = true; J &failures = lua.effects["cl8_pending_callback_failures"]; J mine = J::array();
+                                std::string dialog = state == 4 ? "DiploTrade" : "DiscussionDialog";
+                                for (size_t i = failedBefore; i < failures.a.size(); ++i) {
+                                    mine.add(failures[i]);
+                                    if (failures[i]["context"].str().find(dialog) != std::string::npos) owner = false;
+                                }
+                                steps.a.back()["dispatch_failures"] = mine;
+                            }
+                            if (id && legal["phase"].str() == "diplomacy" && owner) {
                                 steps.a.back()["answer"] = std::string(xml) + " " + id;
                                 click(tag+"-answer", find(xml, id, 0,0,false,false), "diplomacy_choice", true);
                                 m3ContinueTurn(lua); continue;
