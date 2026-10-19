@@ -3085,6 +3085,28 @@ SendUpdateCityCitizens — проводка клиента строк 29/30 не
 M3/M4 в `E:\civ5-moved\previews\c5q`. **Моя приёмка:** конфликт REPORT совмещён; host 67, stand 148, bench 65, play 31 — OK; патчи 11/17;
 29 наборов векторов PASS; worktree и 14 ГБ данных убраны.
 
+### 8dr. C6x принята (19 октября, PARTIAL): supplied ordered height updates
+
+`client/spec/c6x-height-updates.md/json`, `--suite c6x`: заданные raw16 и
+упорядоченные already-covered scalar events → полный журнал RN32/CVTT/low16.
+36 literal sequences, 42 domain rejects, 12 self-test corruptions. Повторы
+сохранены; нет upper alpha clamp, saturation или zero-alpha shortcut.
+Профиль finite normal/zero с настоящим округлением underflow в ноль; ненулевые
+subnormal и conversion вне signed-i32 отклоняются. Coverage/geometry/order,
+material, storage lifetime, ambient arithmetic и owner replay не доказаны.
+
+Независимый parent review: свежие 281 code bytes / 35 facts / 16 constants,
+все literals/rejects, 512 дополнительных ordered sequences, 176 rounding
+boundaries, 65536 zero-alpha values (512 уменьшений на один), 46 semantic
+corruptions, четыре LF/CRLF combinations и четыре повреждения файла. Author
+647d7c3, isolated hook c0c2342; пять точных файлов закреплены pins.
+65/65 команд PASS, 30 suites+self; host/stand/bench/play67/148/65/31,
+skips3/34/2/2, bench expected failure1; x86patches11/x6417. Native tests
+не включены. Combined code52a356d наследует origin ee69dc6 и main c698ddb.
+Логи E:/civ5-c6x-20261019/analysis/integration. Решений §0 не добавлено.
+Именованные raw16 0/7. C6y отдельно реализует measured snapshot после C5q,
+его runtime/visual acceptance сюда не входит; engine:none.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе).
