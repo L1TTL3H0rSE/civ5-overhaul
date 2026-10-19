@@ -1,0 +1,1164 @@
+{
+  "schema": "c6p-h6-inputs-v1",
+  "scope": "Supplied-input scalar writer and captured owner coordinate relation; no native or generation acceptance",
+  "vectors": [
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 1,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-01-flat-grass",
+      "id": "C6P-V01",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 1,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 2,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-02-flat-default",
+      "id": "C6P-V02",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 2,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 4,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-03-flat-desert",
+      "id": "C6P-V03",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 3,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 8,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-04-flat-tundra",
+      "id": "C6P-V04",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 4,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 16,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-05-flat-snow",
+      "id": "C6P-V05",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 32,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-06-hill-grass",
+      "id": "C6P-V06",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 1,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 64,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-07-hill-default",
+      "id": "C6P-V07",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 2,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 128,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-08-hill-desert",
+      "id": "C6P-V08",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 3,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 256,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-09-hill-tundra",
+      "id": "C6P-V09",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 4,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 512,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-10-hill-snow",
+      "id": "C6P-V10",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 3,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 1024,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-11-mountain-precedes-hill",
+      "id": "C6P-V11",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 5,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 8192,
+        "tag": 0,
+        "occupied": false
+      },
+      "case": "C6P-CELL-12-water5-precedes-mountain",
+      "id": "C6P-V12",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 6,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 16384,
+        "tag": 0,
+        "occupied": false
+      },
+      "case": "C6P-CELL-13-water6-precedes-mountain",
+      "id": "C6P-V13",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": false,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 255,
+        "feature": null
+      },
+      "expected": {
+        "mask": 16384,
+        "tag": 0,
+        "occupied": false
+      },
+      "case": "C6P-CELL-14-missing-plot",
+      "id": "C6P-V14",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 99,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 2,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-15-unknown-flat",
+      "id": "C6P-V15",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 99,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 64,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-16-unknown-hill",
+      "id": "C6P-V16",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": -1,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 2,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-17-negative-terrain",
+      "id": "C6P-V17",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 0,
+        "feature": null
+      },
+      "expected": {
+        "mask": 1,
+        "tag": 0,
+        "occupied": false
+      },
+      "case": "C6P-CELL-18-zero-tag",
+      "id": "C6P-V18",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 255,
+        "feature": null
+      },
+      "expected": {
+        "mask": 1,
+        "tag": 255,
+        "occupied": false
+      },
+      "case": "C6P-CELL-19-byte255-tag",
+      "id": "C6P-V19",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_FUJI",
+          "natural_wonder": false
+        }
+      },
+      "expected": {
+        "mask": 1,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-20-nonwonder-name-ignored",
+      "id": "C6P-V20",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 6,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_ATOLL",
+          "natural_wonder": false
+        }
+      },
+      "expected": {
+        "mask": 16384,
+        "tag": 0,
+        "occupied": false
+      },
+      "case": "C6P-CELL-21-ordinary-water-tag",
+      "id": "C6P-V21",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 5,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_REEF",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 1048576,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-22-water-wonder-restores-tag",
+      "id": "C6P-V22",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 5,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_FOUNTAIN_YOUTH",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 8192,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-23-fountain-preserves-base",
+      "id": "C6P-V23",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 3,
+        "hills": true,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_EL_DORADO",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 256,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-24-eldorado-preserves-base",
+      "id": "C6P-V24",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_UNKNOWN",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 262144,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-25-unknown-wonder-fallback",
+      "id": "C6P-V25",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": false,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_FUJI",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 16384,
+        "tag": 0,
+        "occupied": false
+      },
+      "case": "C6P-CELL-26-missing-plot-ignores-feature",
+      "id": "C6P-V26",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 7,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 2,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-27-mountain-supplied-false",
+      "id": "C6P-V27",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 7,
+        "hills": false,
+        "mountain": true,
+        "continent": 3,
+        "feature": null
+      },
+      "expected": {
+        "mask": 1024,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-28-mountain-supplied-true",
+      "id": "C6P-V28",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_GEYSER",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 32768,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-29-wonder-geyser",
+      "id": "C6P-V29",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_CRATER",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 65536,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-30-wonder-crater",
+      "id": "C6P-V30",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_GIBRALTAR",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 67108864,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-31-wonder-gibraltar",
+      "id": "C6P-V31",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_FUJI",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 262144,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-32-wonder-fuji",
+      "id": "C6P-V32",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_MESA",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 524288,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-33-wonder-mesa",
+      "id": "C6P-V33",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_REEF",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 1048576,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-34-wonder-reef",
+      "id": "C6P-V34",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_VOLCANO",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 2097152,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-35-wonder-volcano",
+      "id": "C6P-V35",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_POTOSI",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 131072,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-36-wonder-potosi",
+      "id": "C6P-V36",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_ULURU",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 4194304,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-37-wonder-uluru",
+      "id": "C6P-V37",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_MT_SINAI",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 8388608,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-38-wonder-mt_sinai",
+      "id": "C6P-V38",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_MT_KAILASH",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 16777216,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-39-wonder-mt_kailash",
+      "id": "C6P-V39",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_SRI_PADA",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 33554432,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-40-wonder-sri_pada",
+      "id": "C6P-V40",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_KILIMANJARO",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 2048,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-41-wonder-kilimanjaro",
+      "id": "C6P-V41",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_LAKE_VICTORIA",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 4096,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-42-wonder-lake_victoria",
+      "id": "C6P-V42",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": true,
+        "mountain": true,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_SOLOMONS_MINES",
+          "natural_wonder": true
+        }
+      },
+      "expected": {
+        "mask": 4,
+        "tag": 3,
+        "occupied": false
+      },
+      "case": "C6P-CELL-43-wonder-solomons_mines",
+      "id": "C6P-V43",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "owner_grid_position",
+      "input": [
+        0,
+        0
+      ],
+      "expected": [
+        2,
+        2
+      ],
+      "case": "C6P-POS-01",
+      "id": "C6P-V44",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "owner_grid_position",
+      "input": [
+        165,
+        0
+      ],
+      "expected": [
+        167,
+        2
+      ],
+      "case": "C6P-POS-02",
+      "id": "C6P-V45",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "owner_grid_position",
+      "input": [
+        0,
+        117
+      ],
+      "expected": [
+        2,
+        119
+      ],
+      "case": "C6P-POS-03",
+      "id": "C6P-V46",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "owner_grid_position",
+      "input": [
+        165,
+        117
+      ],
+      "expected": [
+        167,
+        119
+      ],
+      "case": "C6P-POS-04",
+      "id": "C6P-V47",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "owner_grid_position",
+      "input": [
+        83,
+        59
+      ],
+      "expected": [
+        85,
+        61
+      ],
+      "case": "C6P-POS-05",
+      "id": "C6P-V48",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "op": "initial_padded_cell",
+      "input": {},
+      "expected": {
+        "mask": 8192,
+        "tag": 255,
+        "occupied": false
+      },
+      "case": "C6P-INIT-01",
+      "id": "C6P-V49",
+      "basis": "SUPPLIED_INPUT"
+    },
+    {
+      "id": "C6P-V50",
+      "case": "plot-present-type",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": 1,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected_error": "plot_present boolean"
+    },
+    {
+      "id": "C6P-V51",
+      "case": "terrain-type",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": true,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected_error": "terrain integer"
+    },
+    {
+      "id": "C6P-V52",
+      "case": "continent-negative",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": -1,
+        "feature": null
+      },
+      "expected_error": "continent byte"
+    },
+    {
+      "id": "C6P-V53",
+      "case": "continent-overflow",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 256,
+        "feature": null
+      },
+      "expected_error": "continent byte"
+    },
+    {
+      "id": "C6P-V54",
+      "case": "hills-type",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": 1,
+        "mountain": false,
+        "continent": 3,
+        "feature": null
+      },
+      "expected_error": "hills boolean"
+    },
+    {
+      "id": "C6P-V55",
+      "case": "mountain-type",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": "yes",
+        "continent": 3,
+        "feature": null
+      },
+      "expected_error": "mountain boolean"
+    },
+    {
+      "id": "C6P-V56",
+      "case": "feature-name-type",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": null,
+          "natural_wonder": true
+        }
+      },
+      "expected_error": "feature type string"
+    },
+    {
+      "id": "C6P-V57",
+      "case": "feature-flag-type",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_FUJI",
+          "natural_wonder": 1
+        }
+      },
+      "expected_error": "natural_wonder boolean"
+    },
+    {
+      "id": "C6P-V58",
+      "case": "plot-left-outside",
+      "basis": "SUPPLIED_INPUT",
+      "op": "owner_grid_position",
+      "input": [
+        -1,
+        0
+      ],
+      "expected_error": "logical coordinate bounds"
+    },
+    {
+      "id": "C6P-V59",
+      "case": "plot-right-outside",
+      "basis": "SUPPLIED_INPUT",
+      "op": "owner_grid_position",
+      "input": [
+        166,
+        0
+      ],
+      "expected_error": "logical coordinate bounds"
+    },
+    {
+      "id": "C6P-V60",
+      "case": "plot-top-outside",
+      "basis": "SUPPLIED_INPUT",
+      "op": "owner_grid_position",
+      "input": [
+        0,
+        118
+      ],
+      "expected_error": "logical coordinate bounds"
+    },
+    {
+      "id": "C6P-V61",
+      "case": "unsupported-seed-field",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": null,
+        "seed": 123
+      },
+      "expected_error": "cell keys"
+    },
+    {
+      "id": "C6P-V62",
+      "case": "feature-embedded-nul",
+      "basis": "SUPPLIED_INPUT",
+      "op": "map_cell",
+      "input": {
+        "plot_present": true,
+        "terrain": 0,
+        "hills": false,
+        "mountain": false,
+        "continent": 3,
+        "feature": {
+          "type": "FEATURE_GEYSER\u0000junk",
+          "natural_wonder": true
+        }
+      },
+      "expected_error": "feature type without NUL"
+    }
+  ]
+}
