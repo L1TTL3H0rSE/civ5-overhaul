@@ -468,6 +468,15 @@ void LuaHost::environment(Node *n) {
                 service == "GameInfo" || service == "GameDefines" ? call : providerIndex);
         lua_setfield(L, -2, "__index");
         lua_setmetatable(L, -2);
+        if (service == "Network" && coreHandle) {
+            // C5r/CL20 row 30: the engine's own Network.SendUpdateCityCitizens (installed with the CL9 choices), not a client stand-in.
+            lua_getglobal(state, "Network"); lua_xmove(state, L, 1);
+            if (lua_istable(L, -1)) {
+                lua_getfield(L, -1, "SendUpdateCityCitizens");
+                if (lua_isfunction(L, -1)) lua_setfield(L, -3, "SendUpdateCityCitizens"); else lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+        }
         lua_pushvalue(L, -1);
         services[service] = luaL_ref(L, LUA_REGISTRYINDEX);
         if (service == "UIManager") managerRef = services[service];
