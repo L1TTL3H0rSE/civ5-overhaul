@@ -2654,6 +2654,12 @@ at the hidden `SVRangeStrikeButton.Anchor` (CityBannerManager.lua:1009) for miss
 ordinary `TeamCityBanner` (1041); no banner is created, so `g_cityBanners` stays empty and neither branch is reachable
 (the heights are a client provider; the engine probe has none). Banners 0/2.
 
+### Regressions
+
+52 PASS / 0 FAIL / 108 NOT RUN on the final bundle (one native slot, cl22-batch-1 22:17–00:05 local, within 110 minutes;
+queue started 3 h 03 min before the 01:21 deadline). CL21's 128 unrun rows first: 52 PASS, 0 FAIL, 76 NOT RUN (budget;
+cl2 outside the batch); CL21's 32 PASS rows: NOT RUN (budget). Ledger `E:\civ5-cl22-20261019\workinal-ledger.json`.
+
 ### Reproduction
 
 `prepare.py`, `reuse_cl21.py`, `prepare_regressions.py` (host/work/historical → `E:\civ5-cl10-20261016\historical`); build

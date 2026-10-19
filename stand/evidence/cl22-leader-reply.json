@@ -1,7 +1,7 @@
 {
   "task": "CL22",
-  "status": "DRAFT",
-  "generated_utc": "2026-10-19T19:19:57Z",
+  "status": "PARTIAL",
+  "generated_utc": "2026-10-19T21:06:15Z",
   "branch": "codex/CL22",
   "launch_head": "8546ad9",
   "bundle": {
@@ -5850,5 +5850,819 @@
         "reload_rule_equal": true
       }
     }
-  ]
+  ],
+  "regressions": {
+    "counts": {
+      "PASS": 52,
+      "FAIL": 0,
+      "NOT RUN": 108
+    },
+    "receipt": {
+      "path": "E:\\civ5-cl22-20261019\\work\\final-ledger.json",
+      "bytes": 120244,
+      "sha256": "7ef562ddbe156692bbfcbb1ae97482878224e73f80a8ff683c194d577edbdb2e"
+    },
+    "rows": [
+      {
+        "name": "cl5-cancel",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-ai-progress",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-original-handlers",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-pending",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-city_event_choice",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-event_choice",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-faith_great_person",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-great_person",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-ideology",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-ideology_switch",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_abstain",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_proposal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_proposal_repeal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_repeal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_sequence",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_sequence_refusal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-league_vote",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-pantheon",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-policy",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-research_free",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-mandatory-checkpoint",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-readbacks",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-city",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-hooks",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-providers",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl8-refusals",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl3-t129",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-build_append",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-group_move_to",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-ideology",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-ideology_switch",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-league_proposal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-league_proposal_repeal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-league_repeal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-league_vote",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-mission_cancel",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-mission_cancel_all",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-notifications",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-pantheon",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-research_free",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-minor_bully_gold",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-minor_bully_unit",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-minor_gift_gold",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-minor_gift_unit",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-religion_remove",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-trade_home",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-trade_land",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-trade_mission",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-trade_sea",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "trade-accept-hostile",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-counter",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "trade-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-edit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-edit-full",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-editor",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-embassy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-embassy-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gift",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gpt",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-malformed",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-t139-accept",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-alert",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "unit-attack_city",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "unit-build_camp",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_farm",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_fort",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_lumbermill",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_mine",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_pasture",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_plantation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_quarry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_railroad",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove_forest",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove_jungle",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove_marsh",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_repair",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_road",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_scrub_fallout",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_trading_post",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_villa",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_well",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-disembark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-canonical",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-fresh-reload",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-mods",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-pregame",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-selection",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-player-state",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl2",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl3-deadline-telemetry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl3-t130",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl4-a",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl4-b",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-academy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-citadel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_management",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_raze",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-culture_bomb",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-customs_house",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-discover",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_religious_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-gold_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-gold_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-golden_age",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-great_work",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-holy_site",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-hurry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-manufactory",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-religion_spread",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-tile_purchase",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-city_ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-embark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-fortify",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-heal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-pillage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-ranged_attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-sleep",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-upgrade",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-wake",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-interactive",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-research",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-tenet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-private-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-reward-faith-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-reward-free-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-tutorial",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-data",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-diplomacy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-production_process",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-production_project",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-promotion",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-research_queue",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-skip_append",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-units",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_annex",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_liberate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_puppet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-espionage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      }
+    ]
+  }
 }

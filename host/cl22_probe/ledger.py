@@ -101,12 +101,12 @@ def main():
             if row['status']=='NOT RUN' and not row.get('attempts') and raw.get('reason'):
                 row['reason']=raw['reason']
             if raw.get('missing_inputs'):row['missing_inputs']=raw['missing_inputs']
-    from regressions import cl20_pass,cl20_not_run
-    for label,names in (('cl20_not_run',cl20_not_run),('cl20_pass',cl20_pass)):
+    from regressions import cl21_pass,cl21_not_run
+    for label,names in (('cl21_not_run',cl21_not_run),('cl21_pass',cl21_pass)):
         report[label]=dict(total=len(names),counts={status:sum(r['name'] in names and r['status']==status
             for r in report['results']) for status in ('PASS','FAIL','NOT RUN')})
     target=WORK/(args.name+'.json');assert not target.exists();cl3.write(target,report)
-    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl20_not_run','cl20_pass')})
+    print(report['status'],report['counts'],{k:report[k]['counts'] for k in ('cl21_not_run','cl21_pass')})
 
 
 if __name__=='__main__':main()
