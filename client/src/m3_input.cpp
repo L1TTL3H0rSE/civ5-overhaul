@@ -162,7 +162,9 @@ class M3Input {
         bool diplomacy = before["phase"].str() == "diplomacy"; row["diplomacy"] = diplomacy;
         bool choice = lua.providerState["m3_pending"].boolean() && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
         row["mandatory_choice"] = choice;
-        row["stamp"] = diplomacy ? m3PendingStamp(before, lua.coreHandle) : commandStamp(before, lua.coreHandle);
+        // CL22 reply window: no command is offered (phase "initial"); its BackButton click carries no command stamp.
+        bool reply = lua.providerState["cl22_reply_window"].boolean(); row["cl22_reply_window"] = reply;
+        row["stamp"] = diplomacy ? m3PendingStamp(before, lua.coreHandle) : reply ? J() : commandStamp(before, lua.coreHandle);
         if (diplomacy) {
             // R6/CL8: DiscussionDialog ButtonK stages iButtonID K (DiscussionDialog.lua OnButtonK); Back/Cancel stage 0.
             int matches = 0, button = control->id.size() > 6 && control->id.compare(0, 6, "Button") == 0 ? atoi(control->id.c_str()+6) : 0;
@@ -190,7 +192,7 @@ class M3Input {
                     manager["ctrl"] = (message.wParam&MK_CONTROL) != 0; manager["shift"] = (message.wParam&MK_SHIFT) != 0;
                     manager["num_pointers"] = 1;
                     input["mouse_pos"] = logical.json(); input["num_pointers"] = 1;
-                    if (!diplomacy && !choice) lua.syncCoreInput(); windowInput(ui, message);
+                    if (!diplomacy && !choice && !reply) lua.syncCoreInput(); windowInput(ui, message);
                 }
                 TranslateMessage(&message); DispatchMessageW(&message);
             }
