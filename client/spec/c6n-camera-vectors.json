@@ -1,0 +1,283 @@
+{
+  "schema": "c6n-camera-vectors/1",
+  "source_snapshot": "c6n-camera.json",
+  "source_snapshot_sha256": "a67d106209b07212469a53cee7810680b82fd8c97684ef0cc59586d21fb18d56",
+  "height_table_sha256": "fd4195f42759509400ff9a60bc2b533431c23df54abf33b79564ba4377e19826",
+  "classification": "ANALYTICAL only; expected positions were not read from native controls",
+  "matrix_convention": "row-major storage, row-vector multiplication, right-handed camera forward -Z, NDC depth 0..1",
+  "vectors": [
+    {
+      "id": "Rome",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        65,
+        33
+      ],
+      "world": [
+        -1120.07080078125,
+        -1440.926513671875,
+        11.956863403320312
+      ],
+      "expected_screen_xyz": [
+        957.0002336661435,
+        525.5001067175253,
+        0.9258228048772392
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "east",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        66,
+        33
+      ],
+      "world": [
+        -1056.07177734375,
+        -1440.9256591796875,
+        11.963922500610352
+      ],
+      "expected_screen_xyz": [
+        1180.9996053162456,
+        525.4805213396677,
+        0.9258221515007766
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "northeast forest",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        66,
+        34
+      ],
+      "world": [
+        -1088.07080078125,
+        -1385.5010986328125,
+        12.040000915527344
+      ],
+      "expected_screen_xyz": [
+        1061.9568268402772,
+        396.76270618539394,
+        0.9312840632354268
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "northwest hill",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        65,
+        34
+      ],
+      "world": [
+        -1152.0693359375,
+        -1385.501708984375,
+        18.63764762878418
+      ],
+      "expected_screen_xyz": [
+        851.2555022869205,
+        380.3744186461056,
+        0.9306692781429373
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "west",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        64,
+        33
+      ],
+      "world": [
+        -1184.0693359375,
+        -1440.9273681640625,
+        12.031373977661133
+      ],
+      "expected_screen_xyz": [
+        732.9837826292426,
+        525.3177996636839,
+        0.9258148678868837
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "southwest coast",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        65,
+        32
+      ],
+      "world": [
+        -1152.07080078125,
+        -1496.352294921875,
+        7.659608364105225
+      ],
+      "expected_screen_xyz": [
+        837.5962996214397,
+        683.0781177621149,
+        0.9200828579782566
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "southeast coast",
+      "kind": "ANALYTICAL world-to-viewport with measured matrix inputs",
+      "grid": [
+        66,
+        32
+      ],
+      "world": [
+        -1088.07177734375,
+        -1496.3514404296875,
+        7.680784702301025
+      ],
+      "expected_screen_xyz": [
+        1076.4036917840656,
+        683.0241285109064,
+        0.9200804256751446
+      ],
+      "screen_tolerance": 0.003,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "near-centre",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        0,
+        0,
+        -50
+      ],
+      "expected_screen_xyz": [
+        957,
+        525.5,
+        0
+      ],
+      "expected_clip_w": 50,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "far-centre",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        0,
+        0,
+        -4000
+      ],
+      "expected_screen_xyz": [
+        957,
+        525.5,
+        1
+      ],
+      "expected_clip_w": 4000,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "right-edge",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        281.3565806495396,
+        0,
+        -600
+      ],
+      "expected_screen_xyz": [
+        1914,
+        525.5,
+        null
+      ],
+      "expected_clip_w": 600,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "left-edge",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        -281.3565806495396,
+        0,
+        -600
+      ],
+      "expected_screen_xyz": [
+        0,
+        525.5,
+        null
+      ],
+      "expected_clip_w": 600,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "top-edge",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        0,
+        154.49622710649922,
+        -600
+      ],
+      "expected_screen_xyz": [
+        957,
+        0,
+        null
+      ],
+      "expected_clip_w": 600,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "bottom-edge",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        0,
+        -154.49622710649922,
+        -600
+      ],
+      "expected_screen_xyz": [
+        957,
+        1051,
+        null
+      ],
+      "expected_clip_w": 600,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    },
+    {
+      "id": "behind-camera",
+      "kind": "ANALYTICAL camera-space sentinel; no native clipping disposition",
+      "camera_xyz": [
+        0,
+        0,
+        600
+      ],
+      "expected_screen_xyz": [
+        957,
+        525.5,
+        null
+      ],
+      "expected_clip_w": -600,
+      "screen_tolerance": 1e-05,
+      "depth_tolerance": 1e-05
+    }
+  ],
+  "rome_axis_intersection": [
+    -1120.07080078125,
+    -1440.9264373779297,
+    11.956863403320312
+  ],
+  "rome_axis_xy_error": [
+    0.0,
+    7.62939453125e-05
+  ],
+  "limits": [
+    "Null depth expectations impose no depth equality",
+    "Behind-camera sentinel proves homogeneous arithmetic only, not visibility",
+    "Native FPU/SIMD last bits are not prescribed by analytical vectors"
+  ]
+}
