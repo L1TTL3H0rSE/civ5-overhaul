@@ -744,7 +744,8 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         require(result["events"].type == J::Array, "CL19 flush events array");
         for (size_t i = 0; i < result["events"].a.size(); ++i) {
             J row = J::object(); row["name"] = "civ5core_ui_flush_dirty"; row["bit"] = result["events"][i]["bit"];
-            row["client_sequence"] = sequence++; deliverResumeRow(row, result["events"][i]["event"].str(), J::array());
+            std::string event = result["events"][i]["event"].str();  // the flush names the bare Lua event
+            row["client_sequence"] = sequence++; deliverResumeRow(row, event.compare(0, 7, "Events.") ? "Events." + event : event, J::array());
         }
         result.o.erase("events"); if (effects["c5o_flushes"].type != J::Array) effects["c5o_flushes"] = J::array();
         if (effects["c5o_flushes"].a.size() < 256) effects["c5o_flushes"].add(result);
