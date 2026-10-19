@@ -7,11 +7,23 @@ hashed source dumps: all 19,588 raw16 and XYZ entries match the existing table.
 Added the previously absent `c6k` acceptance suite; 18 suites and all corresponding
 self-tests PASS, including 12 corrupted C6k tables rejected. These checks qualify
 the measured snapshot, not generation, another map state or original-game UI.
-No game/client/engine execution, downloads, merge or push. Public results and
+No game/client/engine execution or downloads in this intake. Public results and
 implementer instructions: `client/spec/c6l-intake.md`, `c6k-height-handoff.md`.
 Private provenance/check logs: `E:\civ5-c6l-20261019\analysis`. The absent camera
 and queue reports are explicitly recorded as not delivered. The implementation
 brief is ready but no implementer has been launched into C5q's active files.
+
+Integration acceptance: 41 commands PASS. Unit discovery: host 67 (3 skipped),
+stand 148 (34 skipped), bench 65 (2 skipped, 1 expected failure), play 31
+(2 skipped); native tests were not enabled and the isolated checkout has no
+legacy host inputs. Patch apply checks: x86 11 / x64 17. All 18 vector suites
+and their self-tests pass. Independent C6l review found no actionable issue;
+five additional corrupted inputs were rejected. Logs:
+`E:\civ5-c6l-20261019\analysis\integration`, review:
+`E:\civ5-c6n-20261019\pipeline\c6l-review.md`.
+Fable acknowledged the handoff and checker ownership in the shared reply;
+the measured-height implementation starts from accepted main after C5q,
+with the world-provider/context-7 files reserved for it.
 
 # C5o
 
