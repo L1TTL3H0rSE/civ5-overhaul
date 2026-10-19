@@ -190,6 +190,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
         for (size_t i = 0; i < cities.size(); ++i) {
             CvInterfacePtr<ICvCity1> city(player->GetCity(cities[i]));
             commands.add("city_select",cities[i],city->GetX(),city->GetY());
+            commands.add("city_update_citizens",cities[i]);
             commands.registry("production", "Buildings", cities[i], city->GetX(), city->GetY());
             commands.registry("train", "Units", cities[i], city->GetX(), city->GetY());
             commands.registry("project", "Projects", cities[i], city->GetX(), city->GetY());
