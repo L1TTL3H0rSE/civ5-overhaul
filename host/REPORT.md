@@ -1,7 +1,7 @@
 # C5r
 
-**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, bundle cl20 (cl21 did not
-land during the run).** C5r wired CL20 rows 29 and 30 in the client and diagnosed dev06's exit 78. It repeated C5q's
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, bundle cl20 (cl21 landed at 19:44,
+without a leader-FIFO fix).** C5r wired CL20 rows 29 and 30 in the client and diagnosed dev06's exit 78. It repeated C5q's
 save/reload and repeat on cl20 at the last reachable turn, and dry-ran the M4 controls for the states CL20's engine
 passed.
 
@@ -46,7 +46,10 @@ passed.
     `City.DoCityEventChoice` → `city_event_choice`.
   - A returned mandatory choice is routed by `blocking_type`.
   - Neither the research nor the city-event chooser met a real choice; both lie beyond T132.
-- **cl21:** not landed by the end of the run (checked every 15 min), so it was not used. M4 to T140: NOT RUN.
+- **cl21:** landed in E:\civ5-bundles at 19:44 (SHA256SUMS 17/17 verified), after the cl20 work. It was not used,
+  and M4 to T140 is NOT RUN: CL21's README rows 35–47 contain no leader-FIFO fix (C5q Q1 is CL22) and no
+  `GetSelectedUnits`, so T132/T133 would stop as on cl20. CL21 admits UnitPanel 1988 (row 45); the client audit
+  on cl21 was not measured.
 - Evidence `stand/evidence/c5r-m4.json`; previews (1917×1060) in `host/work/astra/20261019-c5r` (E:).
 
 # C6w analytical integration

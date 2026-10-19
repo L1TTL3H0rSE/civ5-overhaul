@@ -15,7 +15,14 @@
     "sha256": "b254884e10ef30a0dc0926415099510d59efc96afa88c7c9ddfbaf6f587d641a"
    }
   },
-  "cl21": "NOT LANDED"
+  "cl21": {
+   "sums": {
+    "path": "E:\\civ5-bundles\\cl21\\SHA256SUMS",
+    "bytes": 1408,
+    "sha256": "96275080ce9617a0294ece8ac1e1ce16c92a4231ebff3be249ab851aa18af611"
+   },
+   "preparation": "NOT RUN"
+  }
  },
  "dev": {
   "dev01": {

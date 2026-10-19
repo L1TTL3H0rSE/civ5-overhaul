@@ -88,3 +88,11 @@ Controls are wired in the client as of 5ff4f3b.
   - All 18 checkpoints and the commands are equal. Live refusals 4/4 PASS.
   - The T132 save checkpoints are equal (`CurrentTime` only).
   - Frame PNGs are not byte-equal; the TopPanel clock differs.
+
+## Q5. cl21 (landed in E:\civ5-bundles at 19:44; SHA256SUMS 17/17)
+
+- **Not used.** Its README (CL21, rows 35–47) has no fix for the leader FIFO (C5q Q1, planned for CL22) and does
+  not implement `GetSelectedUnits` (Q1 here). M4 to T140 is NOT RUN.
+- **Next client run on cl21:** row 45 admits UnitPanel 1988, so the audit should reach 0. That is not measured
+  here.
+- **Row 35 replaces row 32.** It is still true for worker 1628, so the T132 exit 78 is expected on cl21 too.
