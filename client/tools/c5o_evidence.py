@@ -20,7 +20,8 @@ def m4_summary(m4):
         return None
     turns = []
     for t in m4.get('turns', []):
-        steps = [{k: s.get(k) for k in ('step', 'kind', 'blocking', 'end_turn_text', 'head', 'head_type', 'notification', 'chosen')}
+        steps = [{k: s.get(k) for k in ('step', 'kind', 'blocking', 'end_turn_text', 'head', 'head_type', 'notification', 'chosen', 'diplomacy',
+                                   'dispatch', 'answer', 'offered')}
                  for s in t.get('steps', [])]
         turns.append(dict(turn=t.get('turn'), end_turn=t.get('end_turn'), steps=steps, failed_callbacks=t.get('failed_callbacks')))
     return dict(status=m4.get('status'), stop=m4.get('stop'), turns_completed=m4.get('turns_completed'), policy=m4.get('policy'), turns=turns)
@@ -70,6 +71,11 @@ def main():
     if versus.exists():
         evidence['frames_vs_c5n'] = dict(receipt=identity(versus), rows=versus.read_text().splitlines(),
                                          rule='every difference lies in the top-right cluster band (clock and its C4-TEXT-12 width shift)')
+    # Run 2: build-06 ran on cl18 (core 005f3b0d), build-07..13 on cl19 (core 802c7421); the client switches tables on the export.
+    evidence['gate_bundles'] = {'c5o-build-06': 'cl18', 'c5o-build-13': 'cl19'}
+    for path in sorted(OUT.glob('c5o-m2-build-*-vs-*.txt')):
+        evidence['frames_' + path.stem] = dict(receipt=identity(path), rows=path.read_text().splitlines(),
+            rule='cl19 vs cl18 previews: the CL19 deliveries refresh the city list (Library), unit badges and the civ ribbon')
     suites = OUT / 'c5o-suites.json'
     if suites.exists():
         rows = read(suites)
