@@ -687,6 +687,7 @@ extern "C" const char* civ5core_begin_mandatory_choice(civ5core_handle id) {
 #include "lua_bridge.cpp"
 #include "private_services.cpp"
 #include "../cl10_probe/snapshot.cpp"
+#include "../cl21_probe/postload.cpp"
 
 extern "C" const char* civ5core_performance(civ5core_handle id,int reset) {
     coreError.clear();

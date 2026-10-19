@@ -195,6 +195,40 @@ Fable receives the public filenames after the main push. The measured-height
 implementer still waits for accepted C5q main, world-provider/context7 ownership
 and engine:none. No active Fable worker or product file was changed.
 
+---
+
+# CL21
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 19 October 2026.** Decision 146: the reload field, UnitPanel 1988 in the T130
+returned choice, the analyst track's engine requests (C6o Q1–Q3, C6q, C6r), the chains outside M3 and the regression
+remainder. Details: [core/README.md](core/README.md#cl21); rows 35–47 in the single table of [CONTRACT](CONTRACT.md);
+evidence `stand/evidence/cl21-engine-requests.json`.
+
+- **Reload field named: `CvCity::m_aiStaticCityYield[YIELD_FOOD]` of Geneva (player 55, city 1166), 2131 → 2106.** Traced
+  with `CIV5_STATE_TRACE` + `save_trace.py` to `CvCity::Serialize` (CvCity.cpp:32407), the city's cached
+  `getYieldRateTimes100`. The load path's post-load step (`DoGameStarted`, `ICvMap1::RecalculateLandmasses`, as the exe)
+  rebuilds plot yields and refreshes the cache; the continuing game held it stale. The same step run in the continuing
+  process after the save (read lab) makes the state dump **byte-equal** to the fresh-process reload (state21-03:
+  `9806bfac…` both). Recorded as an expected difference with a rule (row 47), not forced byte-equal.
+- **UnitPanel 1988 admitted (row 45).** Head unit 1003 in the T130 returned choice; the next read after `GetID` (2002) is
+  `Game.CanHandleAction` (1044), then the portrait/stats getters; then `UI.GetUnitFlagIcon` (presentation, as CL18's
+  `GetUnitPortraitIcon`). Final bundle (state21-04): 1,102 natives, 0 refused, state equal.
+- **C6o Q1 (row 35)** — `UI.CanSelectionListWork/Found` = any resolvable entry of the engine selection list via
+  `ICvUnit1::CanWork/CanFound`, arguments ignored; the engine list holds at most one entry (multi-entry INTERIM).
+  Measured: worker 1628 true/false, settler 3531 false/true, empty false/false, same with arguments.
+  **Q2 (rows 36–41)** — `IsGameCoreBusy(args)` returns no results (C6O-BUSY-01); the busy value per window measured on the
+  engine: 503/503 AI-progress callbacks true, 9/9 returned choices/diplomacy and 10/10 idle turns false; the exe mapping is
+  explicit INTERIM except idle (C6O-BUSY-04). **Q3 (rows 42–44)** — differences reported, nothing reordered: no pending
+  dirty set (R129: 2,905 `setDirty`, 9 ScoreDirty vs 1 by C6O-DIRTY-01/02; no merge point, C6O-DIRTY-03); frame F1 is
+  neither the C6q pump nor the C6r root entry (R129: 82 intermediate events precede 10 gameplay ones, 820 inverted pairs).
+  Q1/Q3 closed as rows with measurements; Q2 closed as a phase map with 4 INTERIM rows.
+- **Chains outside M3 (row 46, census contexts `--chains`):** CityBannerManager 1597: `Plot.GetPlotIndex` admitted, 321 refusals (state21-01) → 0 (state21-04, 331 listener calls); the 1833 `ActivePlayerTurnStart` loop and the branch after 1597 are not reachable in the probe (no city banners are created there: `g_cityBanners` is empty), so their reads are unmeasured. TechHelpInclude 677 (CP TechPanel, `SerialEventGameDataDirty`): `Player.HasTech` ×5 refused (state21-03) → 0 (state21-04, 263 natives). CultureOverview 1679: `GetSwappableGreatWriting` and the great-work reads admitted; refused 8 (state21-01) → 12 next reads (state21-03) → 0 (state21-04, 925 natives; its 1655 error is the harness GameInfo stand-in, not a refusal). InfoAddict: **not admitted** — the DataManager listener at 354 (`SerialEventEndTurnDirty`) also writes `Player.SetReplayDataValue` (80 writes at the idle resume, which change the T140 state: state21-03/04 `7e02e431…` vs CL20/state21-01 `222c7407…`), a state write in the returned choice needs a contract decision, not a read admission; 298 `GetPlayerColors` and 105 `GetRealPopulation`/`GetNumPlots` are admitted and pass, their chains then stop at `Game.GetStartTurn` and `Player.CalculateGrossGold`/`GetMilitaryMight` (refused, left for that decision). Admitted with measurement 3/4 (CityBannerManager only for 1597).
+- **Regressions:** 32 PASS / 0 FAIL / 128 NOT RUN on the final bundle (one native slot, cl21-batch-1 17:09–18:56 local, within 110 minutes; queue started 3 h 02 min before the 20:11 deadline). CL20's 117 unrun rows first: 32 PASS, 0 FAIL, 85 NOT RUN (budget; cl2 missing inputs); CL20's 43 PASS rows: NOT RUN (budget).
+- **Bundle `E:\civ5-cl21-20261019\host-out\cl21`:** civ5core64 `33612e8b`; civ5host64 `f32a7043…`, CvGameCore_Expansion2
+  `5acc5e02…`, r1_lua, r1_sqlite, zlib1 = cl20's by hash. No gamecore relink, no VP patch.
+
+---
+
 # C6r / C6s analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.** No product implementation.

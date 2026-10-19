@@ -45,7 +45,8 @@ int cl20LuaCoreBusy(lua_State* L) {
     bool failed=false;int value=0;
     try {
         checkClientLua(bridgeHandle(L),L,true);checkLoaded(bridgeHandle(L),true,true);
-        requireCore(lua_gettop(L)==0,"IsGameCoreBusy takes no arguments");value=cl20CoreBusy();
+        if(lua_gettop(L)!=0) return 0;   // CL21 (C6O-BUSY-01): nonzero arity returns zero Lua results, no error
+        value=cl20CoreBusy();
     } catch(const std::exception& error) {coreError=error.what();failed=true;}
     if(failed) return luaL_error(L,"%s",coreError.c_str());
     lua_pushboolean(L,value);return 1;

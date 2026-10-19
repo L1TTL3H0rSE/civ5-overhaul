@@ -154,22 +154,24 @@ int uiClearSelectedCities(lua_State* L) {
     if (failed) return luaL_error(L, "%s", coreError.c_str());
     return 0;
 }
-// CL20 (C5o Q11): UI.CanSelectionListWork / CanSelectionListFound over the engine's selection list (at most the head unit,
-// as uiSelectUnit). CP InGame.lua uses them to keep or clear worker (GetRecommendedWorkerPlots) and settler
-// (GetRecommendedFoundCityPlots) recommendations: a selected unit that can work (CvUnit::IsWork: Units.WorkRate > 0) or
-// found (CvUnit::isFound: Units.Found). Read from the loaded Units table; idle and the returned choice (cl15ChoiceIdle).
+// CL20 (C5o Q11), CL21 (C6o Q1, C6O selection rules): UI.CanSelectionListWork / CanSelectionListFound are true iff
+// at least one resolvable entry of the entire engine selection list answers ICvUnit1::CanWork / CanFound (VP:
+// CvUnit::IsWork, WorkRate > 0 / CvUnit::isFound). List order, first true wins; an owner outside 0..63 or a stale unit
+// ID resolves to no unit and is skipped; an empty or unresolved list is false. No movement, busy, current-plot or
+// founding-legality test; Lua arguments are ignored (no arity check). This engine's selection list holds at most one
+// entry (UserInterface::selectedPlayer/selectedUnit, see selectUnit), so the scan has length 0 or 1. Read-admission
+// unchanged since CL20: idle and the returned choice (cl15ChoiceIdle).
 int uiSelectionListCan(lua_State* L) {
     bool failed = false, value = false;
     try {
         checkClientLua(bridgeHandle(L), L, core && cl15ChoiceIdle());
-        requireCore(lua_gettop(L) == 0, "CanSelectionListWork/Found take no arguments");
-        CvInterfacePtr<ICvUnit1> unit(core->engine.ui.GetHeadSelectedUnit());
-        if (unit && !unit->IsDelayedDeathExported()) {
-            bool work = lua_toboolean(L, lua_upvalueindex(2)) != 0;
-            Database::Results row;
-            requireCore(core->db.Execute(row, work ? "SELECT WorkRate FROM Units WHERE ID=?" : "SELECT Found FROM Units WHERE ID=?")
-                && row.Bind(1, (int)unit->GetUnitType()) && row.Step(), "selected unit type is absent from Units");
-            value = row.GetInt(0) > 0;
+        bool work = lua_toboolean(L, lua_upvalueindex(2)) != 0;
+        Cl4UserInterface& ui = core->engine.ui;
+        if (ui.selectedUnit >= 0 && ui.selectedPlayer >= 0 && ui.selectedPlayer <= 63) {   // the list's only entry
+            CvInterfacePtr<ICvGame1> game(ui.ctx->GetGame());
+            CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)ui.selectedPlayer));
+            CvInterfacePtr<ICvUnit1> unit(player ? player->GetUnit(ui.selectedUnit) : NULL);
+            value = unit && (work ? unit->CanWork() : unit->CanFound());
         }
     } catch (const std::exception& error) { coreError = error.what(); failed = true; }
     if (failed) return luaL_error(L, "%s", coreError.c_str());
