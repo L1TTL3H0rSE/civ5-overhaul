@@ -1,3 +1,50 @@
+# C6z analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
+
+Supplied pre-storage XY vertices and ordered triangles now have a public
+coverage contract and executable checker. The result retains exact rounded
+coefficients, area/rectangle decisions, cumulative row/column factors,
+ordered barycentric samples and duplicate emissions. The unsigned Y limit
+does not clip X. Geometry generation, storage normalization/material effects,
+actual job order and live FPU state remain supplied conditions. Raw16 owner
+generation remains 0/7.
+
+Public corpus: 29 full synthetic results, 40 domain rejects, 16 corruption
+self-tests. Independent public review found the inherited private model's
+minimum-normal carry defect: 2^-126*(1-2^-24) must round ties-even to00800000.
+The fixed quantization uses the IEEE subnormal step, admits its carry into
+normal, and still rejects subnormal/zero-rounded nonzero results. Four signed
+boundary results and two below-boundary rejects were added. Historical private
+source/review receipts remain intact with a separate correction addendum;
+the public contract explicitly discloses that missed boundary.
+
+Independent review on0f3c1e3: 80 additional cases,162 triangles,8431 candidates,
+1800 samples;25 extra domain rejects;16 signed rounding accepts plus10
+arithmetic rejects;33 semantic corruptions;input nonmutation/alias isolation;
+actual LF/CRLF standalone self-tests. Original25 literal hashes match the
+previous independent oracle and four new full outputs were independently
+computed. Private source proof is reused explicitly rather than claimed as
+a new target execution. Public reviewer report and manifest are pinned at
+E:/civ5-c6t-20261019/analysis/c6z-review.
+
+Author dbfbc0e, isolated hook636c989, boundary fix0f3c1e3. Parent verified the
+hook as exactly one suite choice and early dispatch, preserving all prior
+suite code. Fresh origin/main17c3f03 was merged before the full combined run.
+67/67 commands PASS:31 suites plus self-tests, unit discovery67/148/65/31,
+skips3/34/2/2 and one expected failure in bench; v3 patches x86 11/x64 17
+with existing whitespace warnings. Native tests were not enabled. Logs and
+exact code/blob/LF pins: E:/civ5-c6z-20261019/analysis/integration and
+reviewed-code-pins.json. Only acceptance prose follows the checked code.
+
+C6y remains a separate clean implementation checkpoint89f4a9a. Its latest
+independent review confirms19588 grid plus19588 cube tuples,40 refusals and
+actual CL20 receipt replay with144 visible plots, exact seq1/2/3/4 and87
+production-blocker reads equal2. Those data/receipt checks do not establish
+hooked live UI calls or visual placement. The concrete four-block connection
+patch has no present C5r block overlap but still awaits file-scope agreement;
+no forced context7 PASS or camera default was added. Engine:none.
+
 # C6x analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
