@@ -618,7 +618,9 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         if (effects["c5n_cycle_frames"].a.size() < 64) effects["c5n_cycle_frames"].add(row);
     };
     // CL19 F1: drain until [], [idle: cycle frame, drain again], flush. CL18: drain, flush, cycle (published next frame).
-    for (int pass = 0; pass < (c5p && !choice ? 2 : 1); ++pass) {
+    // A returned diplomacy keeps the engine operation open: drain only; the live dirty set waits for the next flush.
+    bool diplomacy = providerState["m3_pending"].boolean() && !choice;
+    for (int pass = 0; pass < (c5p && !choice && !diplomacy ? 2 : 1); ++pass) {
     if (pass) cycleFrame(stage);
     for (;;) {
         J batch;
@@ -735,7 +737,10 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         }
     }
     }
-    if (c5p) {
+    if (c5p && diplomacy) {
+        if (effects["c5o_flushes"].type != J::Array) effects["c5o_flushes"] = J::array();
+        effects["c5o_flushes"].add("deferred: returned diplomacy (engine operation open)");
+    } else if (c5p) {
         // CL19 rows 5, 8, 9: the engine's per-frame flush on its live dirty set, events in the returned order.
         typedef const char *(__cdecl *Flush)(civ5core_handle);
         Flush flush = (Flush)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_flush_dirty");
