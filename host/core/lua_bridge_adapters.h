@@ -13,10 +13,15 @@ struct Cl4UserInterface : UserInterface {
     int popupSemaphore;
     int lastSelectedPlayer, lastSelectedUnit;  // CL17: UI.GetLastSelectedUnit
     int autoUnitCycle;  // CL18: the exe's AutoUnitCycle user option for one civ5core_ui_cycle_frame (-1 outside it)
+    // CL19 (opt-in, civ5core_ui_enable_c5p_stream): the exe's UI internals C5p established (client/spec/c5p-event-producers.md)
+    // publish their nested setDirty/selection records; civ5core_ui_flush_dirty is the exe's per-frame dirty flush.
+    bool c5pStream, selectKeepList;
+    int flushTurn;
     Cl4UserInterface() : scratchPublished(false), clientUiEnabled(false), focused(false), focusedWidget(false),
         popupUp(false), cityScreenUp(false), alt(false), shift(false), ctrl(false), explicitPlot(false),
         selectedCityPlayer(-1), selectedCity(-1), plotX(-1), plotY(-1), modeValue(0), callbacks(NULL), notificationUpdates(0),
-        hudUiEnabled(false), popupSemaphore(0), lastSelectedPlayer(-1), lastSelectedUnit(-1), autoUnitCycle(-1) {}
+        hudUiEnabled(false), popupSemaphore(0), lastSelectedPlayer(-1), lastSelectedUnit(-1), autoUnitCycle(-1),
+        c5pStream(false), selectKeepList(false), flushTurn(-1) {}
     ~Cl4UserInterface() { delete callbacks; }
 
     void enableCallbacks() {
@@ -56,12 +61,45 @@ struct Cl4UserInterface : UserInterface {
         if (!unit) selectedPlayer = selectedUnit = -1;
         return unit;
     }
+    // CL19 (C5P-SELECT-03): the exe's selectUnit calls setNoSelectionListCycle(false), then CvGame::selectUnit, whose
+    // ClearSelectionList (bClear only), InsertIntoSelectionList (counter 0) and makeSelectionListDirty are published here.
+    // Not reproduced: CvGame::selectUnit's IncrementFirstTimeSelected (a saved unit field) and its renderer calls.
     void selectUnit(ICvUnit1* unit, bool clear, bool toggle, bool sound) override {
+        if (c5pStream) { setNoSelectionListCycle(false); if (clear && !selectKeepList) ClearSelectionList(); }
         UserInterface::selectUnit(unit, clear, toggle, sound);
         if (g.status != "fail") {
             selectedCityPlayer = selectedCity = -1; explicitPlot = false;
             if (unit) { lastSelectedPlayer = unit->GetOwner(); lastSelectedUnit = unit->GetID(); }
+            if (c5pStream) { cycle = 0; makeSelectionListDirty(); }
         }
+    }
+    // CL19 (C5P-SELECT-05): a non-empty list posts UnitSelectionCleared; then makeSelectionListDirty and counter 1.
+    void ClearSelectionList() override {
+        if (!c5pStream) { UserInterface::ClearSelectionList(); return; }
+        bool nonEmpty = selectedUnit >= 0;
+        UserInterface::ClearSelectionList();
+        if (nonEmpty) cl3events::Event("ui", "CL19.UnitSelectionCleared").emit();
+        makeSelectionListDirty(); setCycleSelectionCounter(1);
+    }
+    // CL19 (C5P-DIRTY-05): the exe sets these 16 bits in this order, not all 37.
+    void makeInterfaceDirty() override {
+        if (!c5pStream) { UserInterface::makeInterfaceDirty(); return; }
+        if (cl3events::active()) cl3events::Event("ui", "ui.makeInterfaceDirty").emit();
+        static const int bits[] = {3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 21, 22, 19, 15};
+        for (unsigned i = 0; i < sizeof bits / sizeof *bits; ++i) setDirty((InterfaceDirtyBits)bits[i], true);
+    }
+    // CL19 (C5P-SELECT-06): a change publishes CL19.InterfaceModeChanged(old, new) (the exe's second queue), then
+    // setDirty 10,14,6,17,23,24,18; the same mode other than SELECTION re-enters as setInterfaceMode(SELECTION).
+    void setInterfaceMode(InterfaceModeTypes m) override {
+        InterfaceModeTypes old = mode;
+        UserInterface::setInterfaceMode(m);
+        if (!c5pStream) return;
+        if (m == old) { if (old != INTERFACEMODE_SELECTION) setInterfaceMode(INTERFACEMODE_SELECTION); return; }
+        cl3events::Event event("ui", "CL19.InterfaceModeChanged");
+        event.arg("old", "InterfaceModeTypes", cl3events::integer(old));
+        event.arg("new", "InterfaceModeTypes", cl3events::integer(m)); event.emit();
+        static const int bits[] = {10, 14, 6, 17, 23, 24, 18};
+        for (unsigned i = 0; i < sizeof bits / sizeof *bits; ++i) setDirty((InterfaceDirtyBits)bits[i], true);
     }
     // CL17: the last unit selected through this adapter in the session (none before the first selection).
     ICvUnit1* getLastSelectedUnit() override {
@@ -142,6 +180,13 @@ struct Cl4UserInterface : UserInterface {
         if (!hudUiEnabled) { UserInterface::updateCityScreen(oldCity); return; }
         cl3events::Event event("ui", "ui.updateCityScreen");
         event.arg("pOldCity", "ICvCity1*", cl3events::city(oldCity)); event.emit();
+        if (!c5pStream) return;
+        // CL19 (C5P-CITY-01): no direct event; these bits (CityScreenDirty via 21 at the next flush), then
+        // setInterfaceMode(SELECTION) when a head city exists. The exe's plot-data refresh is renderer-side.
+        static const int bits[] = {2, 1, 3, 4, 7, 8, 11, 14, 12, 19, 21, 24};
+        for (unsigned i = 0; i < sizeof bits / sizeof *bits; ++i) setDirty((InterfaceDirtyBits)bits[i], true);
+        CvInterfacePtr<ICvCity1> head(getHeadSelectedCity());
+        if (head) setInterfaceMode(INTERFACEMODE_SELECTION);
     }
     bool isCityScreenUp() override { return clientUiEnabled ? cityScreenUp : UserInterface::isCityScreenUp(); }
     int GetInterfaceModeValue() override { return clientUiEnabled ? modeValue : UserInterface::GetInterfaceModeValue(); }

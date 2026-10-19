@@ -71,7 +71,8 @@ const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeology
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
 // CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
 // the refresh's unit portrait / head-unit reads (presentation; no game state).
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit ";
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID ";
+// CL19: GetSelectedUnitID is read by EUI UnitPanel's ribbon refresh (UnitPanel.lua updateItem) in the delivered R129 frame (the CL4 selected unit).
 int cl9UiCall(lua_State* L) {
     bool failed=false;
     try {
@@ -243,7 +244,10 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         if(selectUnit>=0 && last.find("\"status\":\"ok\"")!=std::string::npos) {
             CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)selectPlayer));
             CvInterfacePtr<ICvUnit1> unit(owner->GetUnit(selectUnit));
-            if(unit && !unit->IsDelayedDeathExported()) {core->engine.ui.selectUnit(unit.get(),true,false,false);requireCore(g.status!="fail",g.errMsg.c_str());}
+            if(unit && !unit->IsDelayedDeathExported()) {
+                // CL19: the listener passes the unit alone (bClear false, C5P-SELECT-03).
+                core->engine.ui.selectKeepList=true;core->engine.ui.selectUnit(unit.get(),true,false,false);core->engine.ui.selectKeepList=false;
+                requireCore(g.status!="fail",g.errMsg.c_str());}
         }
         replies+=']';requireCore(!last.empty() && last[last.size()-1]=='}',"invalid choice command response");
         coreJson=last.substr(0,last.size()-1)+",\"choice_commands\":"+replies+",\"unsubmitted\":"+num((int)(requests.size()-submitted))+"}";return coreJson.c_str();

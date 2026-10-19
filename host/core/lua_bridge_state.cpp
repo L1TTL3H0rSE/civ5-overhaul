@@ -66,7 +66,9 @@ int uiStateQuery(lua_State* L) {
     int value = 0, kind = (int)lua_tointeger(L, lua_upvalueindex(2));
     bool failed = false;
     try {
-        checkClientLua(bridgeHandle(L), L, kind==CityScreenUp && core && core->pendingDiplomacy && g.diplomacyFrom<0);
+        // CL19: GetSelectedUnitID also in the returned choice (EUI UnitPanel ribbon, UnitPanel.lua:487, in the R129 frame).
+        checkClientLua(bridgeHandle(L), L, (kind==CityScreenUp && core && core->pendingDiplomacy && g.diplomacyFrom<0)
+            || (kind==SelectedUnitID && core && cl15ChoiceIdle()));
         Cl4UserInterface& ui = core->engine.ui;
         if (kind == SelectedUnitID) { CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit()); value = unit ? unit->GetID() : -1; }
         else if (kind == InterfaceMode) value = ui.getInterfaceMode();
@@ -113,7 +115,11 @@ int uiSelectUnit(lua_State* L) {
     }
     if (failed) return luaL_error(L, "%s", coreError.c_str());
     if (staged) return 0;
-    if (!civ5core_ui_select_unit(bridgeHandle(L), player, unitID)) return luaL_error(L, "%s", civ5core_last_error());
+    // CL19 (C5P-SELECT-03): the exe forwards bClear unchanged; without it CvGame::selectUnit keeps the list (no ClearSelectionList).
+    core->engine.ui.selectKeepList = lua_toboolean(L, 2) == 0;
+    int selected = civ5core_ui_select_unit(bridgeHandle(L), player, unitID);
+    core->engine.ui.selectKeepList = false;
+    if (!selected) return luaL_error(L, "%s", civ5core_last_error());
     return 0;
 }
 int uiSetMode(lua_State* L) {
@@ -210,9 +216,26 @@ extern "C" const char* civ5core_ui_cycle_frame(civ5core_handle id, int auto_unit
         checkUi(id);
         requireCore(auto_unit_cycle == 0 || auto_unit_cycle == 1, "AutoUnitCycle option must be 0 or 1");
         Cl4UserInterface& ui = core->engine.ui;
-        int before = ui.cycle; bool updated = false;
-        if (ui.cycle > 0 && --ui.cycle == 0) {
-            CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        int before = ui.cycle; bool updated = false, blocked = false, testEndTurn = false;
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        if (ui.c5pStream) {
+            // CL19 (C5P-SELECT-02): the exe's auto cycle runs only outside focus, the city screen, diplomacy/popups,
+            // PLACE_UNIT mode and a city selection; a counter <= 0 runs UpdateTestEndTurn; setNoSelectionListCycle(true)
+            // holds the counter; at 0 SetSelectedUnitRevealingNewPlots(false) precedes UpdateSelectionList, and a still
+            // empty head with a busy unit re-arms 1. (The exe's event-queue predicate: the client calls with the queue drained.)
+            blocked = ui.isFocused() || ui.isCityScreenUp() || ui.isDiploActive() || ui.isPopupUp() || ui.getInterfaceMode() == 15 || ui.isCitySelection();
+            if (!blocked && ui.cycle <= 0) { game->UpdateTestEndTurn(); testEndTurn = true; requireCore(g.status != "fail", g.errMsg.c_str()); }
+            else if (!blocked && !ui.noCycle && --ui.cycle == 0) {
+                ui.SetSelectedUnitRevealingNewPlots(false);
+                ui.autoUnitCycle = auto_unit_cycle;
+                try { game->UpdateSelectionList(); } catch (...) { ui.autoUnitCycle = -1; throw; }
+                ui.autoUnitCycle = -1; updated = true;
+                requireCore(g.status != "fail", g.errMsg.c_str());
+                CvInterfacePtr<ICvUnit1> head(ui.GetHeadSelectedUnit());
+                CvInterfacePtr<ICvPlayer1> active(game->GetPlayer(game->GetActivePlayer()));
+                if (!head && active->HasBusyUnit()) ui.setCycleSelectionCounter(1);
+            }
+        } else if (ui.cycle > 0 && --ui.cycle == 0) {
             ui.autoUnitCycle = auto_unit_cycle;
             try { game->UpdateSelectionList(); } catch (...) { ui.autoUnitCycle = -1; throw; }
             ui.autoUnitCycle = -1; updated = true;
@@ -221,7 +244,64 @@ extern "C" const char* civ5core_ui_cycle_frame(civ5core_handle id, int auto_unit
         CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit());
         coreJson = "{\"counter_before\":" + num(before) + ",\"counter_after\":" + num(ui.cycle)
             + ",\"update_selection_list\":" + cl3events::boolean(updated) + ",\"auto_unit_cycle\":" + num(auto_unit_cycle)
+            + ",\"blocked\":" + cl3events::boolean(blocked) + ",\"update_test_end_turn\":" + cl3events::boolean(testEndTurn)
             + ",\"head_unit\":" + cl3events::unit(unit.get()) + "}";
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
+}
+// CL19: opt in to the exe UI internals C5p established (lua_bridge_adapters.h c5pStream). From here the callback
+// stream also carries the nested records those internals produce, and civ5core_ui_flush_dirty runs the exe's flush.
+extern "C" int civ5core_ui_enable_c5p_stream(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkUi(id, cl15ChoiceIdle());
+        Cl4UserInterface& ui = core->engine.ui;
+        if (!ui.c5pStream) { ui.c5pStream = true; ui.flushTurn = CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetGameTurn(); }
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
+}
+// CL19 (C5P-DIRTY-01/02/03, EXE-C5P-FLUSH): the dirty part of the exe's per-frame interface update. Handled bits are
+// tested and cleared in the exe's order, one event each; bit 18 (dispatched immediately) clears 21 in the same pass;
+// 31 and 33 are consumed natively (borders, plot data). Bit 12 is never flushed (setDirty posts ScoreDirty itself).
+// When the game turn differs from the previous flush's, every still-set bit is dropped without an event.
+// Returns {"paused","turn","turn_changed","look_at_selection_plot","events":[{"bit","event"}],"native":[],"suppressed":[],"dropped":[]}.
+extern "C" const char* civ5core_ui_flush_dirty(civ5core_handle id) {
+    coreError.clear();
+    try {
+        checkUi(id, cl15ChoiceIdle());
+        Cl4UserInterface& ui = core->engine.ui;
+        requireCore(ui.c5pStream, "civ5core_ui_flush_dirty requires civ5core_ui_enable_c5p_stream");
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        if (game->IsPaused()) { coreJson = "{\"paused\":true}"; return coreJson.c_str(); }
+        // C5P-SELECT-02: before the bits, a set SelectionCamera bit with the active player's turn active is the exe's
+        // lookAtSelectionPlot(false), which clears it (a camera request of the client renderer).
+        bool camera = false;
+        if (ui.dirty[0]) {
+            CvInterfacePtr<ICvPlayer1> active(game->GetPlayer(game->GetActivePlayer()));
+            if (active->IsTurnActive()) { ui.dirty[0] = false; camera = true; }
+        }
+        static const int order[] = {31, 18, 21, 22, 19, 8, 11, 13, 24, 32, 33, 34, 35, 36};
+        static const char* const names[] = {NULL, "SerialEventCityInfoDirty", "SerialEventCityScreenDirty",
+            "SerialEventInfoPaneDirty", "SerialEventUnitInfoDirty", "SerialEventResearchDirty", "SerialEventGameDataDirty",
+            "SerialEventTurnTimerDirty", "SerialEventCityHexHighlightDirty", "EventPoliciesDirty", NULL,
+            "SerialEventEspionageScreenDirty", "SerialEventLeagueScreenDirty", "SerialEventGreatWorksScreenDirty"};
+        std::string events, native, suppressed, dropped;
+        for (unsigned i = 0; i < sizeof order / sizeof *order; ++i) {
+            int bit = order[i];
+            if (!ui.dirty[bit]) continue;
+            ui.dirty[bit] = false;
+            if (bit == 18 && ui.dirty[21]) { ui.dirty[21] = false; suppressed += (suppressed.empty() ? "" : ",") + num(21); }
+            if (!names[i]) { native += (native.empty() ? "" : ",") + num(bit); continue; }
+            events += std::string(events.empty() ? "" : ",") + "{\"bit\":" + num(bit) + ",\"event\":\"" + names[i] + "\"}";
+        }
+        int turn = game->GetGameTurn(); bool changed = turn != ui.flushTurn;
+        if (changed)
+            for (int bit = 0; bit < NUM_INTERFACE_DIRTY_BITS; ++bit)
+                if (ui.dirty[bit]) { ui.dirty[bit] = false; dropped += (dropped.empty() ? "" : ",") + num(bit); }
+        ui.flushTurn = turn;
+        coreJson = "{\"paused\":false,\"turn\":" + num(turn) + ",\"turn_changed\":" + cl3events::boolean(changed)
+            + ",\"look_at_selection_plot\":" + cl3events::boolean(camera)
+            + ",\"events\":[" + events + "],\"native\":[" + native + "],\"suppressed\":[" + suppressed + "],\"dropped\":[" + dropped + "]}";
         return coreJson.c_str();
     } catch (const std::exception& error) { coreError = error.what(); return NULL; }
 }
