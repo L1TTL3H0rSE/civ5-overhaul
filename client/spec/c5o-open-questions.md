@@ -22,6 +22,25 @@ CityBannerManager.lua:1833, CultureOverview.lua:1679, TechHelpInclude.lua:677 (�
 "refused during a mandatory human choice" (engine window admissions), plus CivRelationsPanel
 "UNKNOWN SetColor receiver Line" (client, not on the M3 path; unchanged since C5n).
 
+**cl19 (run 2, dev06/dev07, builds 10–11; the gate run is in the status): 58 → 4.**
+
+| # | Site (window) | cl18 | cl19 | Owner |
+|---|---|---|---|---|
+| a | CityView.lua:2766 `UI.SelectUnit` (exit in the Library response) | 0 | 0 | client, fixed |
+| b | UnitPanel.lua:486 `Player.GetUnitByID` (returned choice) | 3 | **0** | engine: admitted by CL19 |
+| b' | UnitPanel.lua:2002 `unit:GetID()` (`update` 1988, the ribbon's `g_unitUpdateRequired` branch; returned choice, the T130 frame) | (hidden behind 486) | 1 | engine: CL20, admit `Unit.GetID` in the returned choice |
+| c | NotificationPanel.lua:1403 inside AI-progress callbacks | 54 | **2** | engine: CL20 (busy predicate); Q4 |
+| d | CityView 2731 `Network.SendUpdateCityCitizens` | 1 | 1 | engine command set: CL20; Q5 |
+
+Outside the five panels (resume-row listeners, cl19): UnitMemberOverlay.lua:568 `unit:IsDead()` ×1022
+(`UnitShouldDimFlag` in R129; on cl18 the refusal was at 567 `GetUnitByID`, now admitted; Q6),
+CityBannerManager.lua:1597 ×138 (`SpecificCityInfoDirty`, row 24, newly delivered), InfoAddictDataManager.lua:354
+×53 (`SerialEventEndTurnDirty`), and StagingRoom `CL-C4G-SESSION` ×25+25 (`AIProcessingStarted/Ended`, row 22,
+newly delivered; client session-presence provider C4G, not on the M3 path). Then one each on
+`ActivePlayerTurnStart`: InGame.lua:926 (CL9), InfoAddictLib.lua:298, InfoAddictFactBook.lua:105,
+CityBannerManager.lua:1833, TurnProcessing "UNKNOWN native initial animation state", CivRelationsPanel
+SetColor (client). All the CL8/CL9 ones are reads refused in the returned choice: engine admissions (CL20).
+
 ## Q2. The Lua-fired CityView exit inside the Library response (client; CL17 items 2–3, CL18 item 3)
 
 Cause found in dev01's trace: in native mode `Events.SerialEventExitCityScreen()` from CityView's
@@ -85,6 +104,24 @@ inside `civ5core_lua_set_ai_progress` callbacks; or (2) admission in AI-progress
 `PlotDistance`; Plot `GetPlotCity`; City `GetOwner`, `GetX`, `GetY`; `Network.IsConnected`,
 `IsPlayerHotJoining`; `Matchmaking.GetHostID`.
 
+**cl19 (run 2): 54 → 2.** NotificationPanel re-arms `UpdateCivListNow` from its listeners on
+`AIProcessingStartedForPlayer` and `AIProcessingEndedForPlayer` (1883–1884 → `HighlightAndUpdateCivList` → `UpdateCivList`
+→ `ContextPtr:SetUpdate`, 1659), and from `ActivePlayerTurnEnd` (1882). On cl18 the CL8 progress adapter
+called the AIProcessingStarted listeners itself in every AI frame. That re-armed the update, so the next tick
+in the same AI frame read 1403: 54 times. With CL19's stream, row 22 (`PublishPlayerTurnStatus`, BINARY C5P-TURN-05) is
+the only producer. Its records drained in AI frames are delivered in stream order at the next pump (the R129
+frame, as in CL19's probe). The update is then armed once per end turn, by `ActivePlayerTurnEnd`, which CL4
+routes inside the first AI frame. That gives one refusal for T128→T129 and one for T129→T130 (enter sequences 524954, 670400).
+What the original does: the exe posts both events to its gameplay queue (C5P-QUEUE-01). The UI drains the queue
+per frame (the drain point is C5P-QUEUE-02 UNKNOWN), so the listeners run during the AI turn and the update
+ticks. It returns at `IsGameCoreBusy()` (1394) **before any read**, and runs at the first non-busy frame.
+The original therefore makes no reads during AI frames. The client cannot answer `IsGameCoreBusy` true there:
+C4-STATE-08 is UNKNOWN, and CL8 admits only `UI.IsPopupUp` in AI-progress callbacks (README "CL15/16"). Deferring
+`ActivePlayerTurnEnd` out of the AI frame would contradict CL4's routing and C5P-QUEUE-01's per-frame drain.
+**Engine, CL20:** the busy predicate for the attached client inside `civ5core_lua_set_ai_progress`
+callbacks (window: from the routed `ActivePlayerTurnEnd` to the end of the AI round; first read
+`Player.GetEspionageSpies` at 1403; full read list above).
+
 ## Q5. `Network.SendUpdateCityCitizens` (engine command set; CL20)
 
 Original: CityView's enter listener (2733–2736) sends it for the head city if not a puppet; other calls at
@@ -105,6 +142,10 @@ as CL18 orders (C5P-SELECT-07: queued, so the original delivers them at the next
 `OnDimEvent` reads `Players[p]:GetUnitByID` (567) — the same read as Q3, refused in the returned choice.
 Moving the rows to a later point has no contract row; the read admission is the engine item (same as Q3).
 cl18: 1022 listener refusals in one R129 frame (not counted by the C5b audit, which covers five panels).
+
+**cl19:** `GetUnitByID` (567) is admitted. The next read, `unit:IsDead()` (568), is refused ×1022 in the
+same R129 frame. Engine, CL20: admit `Unit.IsDead` (a CvUnit const getter) in the returned choice, as CL19
+admitted the ribbon getters.
 
 ## Q7. Environment
 
