@@ -1,0 +1,99 @@
+{
+  "schema": "c6z-triangle-coverage-v1",
+  "status": "BINARY: conditional ordered coverage of supplied pre-storage triangles",
+  "input_domain": {
+    "fields": [
+      "vertices_xy_bits",
+      "triangles",
+      "row_limit"
+    ],
+    "vertices": "1..256 exact pairs of lowercase eight-digit binary32 words; finite normal or signed zero, magnitude at most32768",
+    "triangles": "0..256 ordered exact triples of integer indices into supplied vertices; repeats retained",
+    "row_limit": "Integer0..32768; unsigned row comparison, no X clipping",
+    "arithmetic": "RN32 after each scalar operation; R53 nearest-even only for lower-bound min+0.5; no reassociation or FMA",
+    "rounding_domain": "Every nonzero exact intermediate must round to normal at its precision; reject nonfinite, nonzero subnormal and true underflow-to-zero. Exact zero and carry into minimum normal allowed. R53 limited to normal binary64 exponent range, safely containing all admitted half-adds",
+    "resource_bounds": "Each nonnegative rectangle extent at most128; sum of rectangle areas at most65536, even if degenerate; rejection rather than clipping",
+    "failure": "Validate shapes/scalars/indices/rectangles first; arithmetic local; no input mutation or returned prefix on later failure; booleans and decimal scalar values rejected"
+  },
+  "assumptions": [
+    "Stable supplied vertex/index data, normal completion and stated floating arithmetic profile; no claim of live environment or owner geometry",
+    "Canonical positive-zero numeric ledger only, not IEEE zero-sign payloads or exception flags",
+    "One supplied invocation; actual job grouping/order and callee storage/material behavior are outside the contract"
+  ],
+  "rules": {
+    "bounds": "Per axis lower=floor(R53(min+0.5)), exclusive upper=truncate_toward_zero(max)+1",
+    "relative": "Subtract integer lower bounds from each input vertex with separate RN32",
+    "coefficients": "A=[y1-y2,y2-y0,y0-y1]; B=[x2-x1,x0-x2,x1-x0]; C=[y2*x1-x2*y1,x2*y0-y2*x0,y1*x0-x1*y0]; every operation RN32",
+    "area": "D=R(R(R(B0*y0)+R(A0*x0))+C0); skip if abs(D)<binary64bits3ee4f8b588e368f1",
+    "epsilon_ratio": [
+      5902958103587057,
+      590295810358705651712
+    ],
+    "reciprocal": "q=R(1/D) only for unskipped triangles",
+    "factors": "r=0; for each ascending Y set s=0; after each ascending X set s=R(s+q); after each row r=R(r+q), including last increments",
+    "barycentric": "row0=R(R(C0*q)+R(B0*r)); b1=R(R(R(A1*s)+R(C1*q))+R(B1*r)); b2=R(R(R(A2*s)+R(C2*q))+R(B2*r)); b0=R(R(A0*s)+row0)",
+    "coverage": "Compute all three before tests; emit iff each b>=0 and0<=Y<row_limit. No X clipping, sum-one normalization or upper clamp",
+    "empty_x": "Skip row constants/per-candidate arithmetic for empty X interval; still advance row factor",
+    "order": "Triangle list, then Y, then X; preserve shared-edge/duplicate emissions; coefficient offset12*ordinal, including skipped triangles"
+  },
+  "output": {
+    "fields": [
+      "triangles",
+      "samples",
+      "visited_candidates",
+      "preflight_candidates"
+    ],
+    "triangle_fields": [
+      "triangle",
+      "indices",
+      "coefficient_byte_offset",
+      "scan_bbox",
+      "bbox_candidate_count",
+      "relative_xy_bits",
+      "edge_a_bits",
+      "edge_b_bits",
+      "edge_c_bits",
+      "area_bits",
+      "skipped_small_area",
+      "reciprocal_bits",
+      "visited",
+      "edge_pass",
+      "row_pass",
+      "sample_start",
+      "sample_count"
+    ],
+    "sample_fields": [
+      "triangle",
+      "xy",
+      "barycentric_bits"
+    ],
+    "barycentric_order": "b0,b1,b2 correspond to the stored supplied index triple",
+    "counts": "Preflight includes small-area rectangles; visited excludes skipped triangles; row_pass equals emitted sample_count"
+  },
+  "evidence": {
+    "source": "Complete paired2085-byte body;514 reached instructions plus2 alignment instructions;16 constant bytes and6-byte floor import thunk",
+    "independent_review_sha256": "3eec718d72848e5a2f35304258a4656cf78ab5b558f36389617cf13ea7bd3df5",
+    "independent_manifest_sha256": "944d15253ada89e81cb3a9eab3962c26694cc59f1fa7766a9bdfdcdfa01eef4c",
+    "independent_numeric": "149 cases,410 triangles,5922 candidates,1219 emitted samples,154638 selected SSE operations,16 rejects; expectations prepared before private model import",
+    "source_locations": "Private analysis only; no binary/source listing or captured asset is included in this public contract"
+  },
+  "validation": {
+    "valid_vectors": 25,
+    "domain_rejects": 38,
+    "self_test_corruptions": 16,
+    "oracle": "Synthetic literal complete outputs from prior independent rational/register-flow oracle, prior sealed hashes rechecked before public SUT import; new public review separate",
+    "line_endings": "LF and CRLF normalized before text corpus pinning"
+  },
+  "unknown": [
+    "Owner vertices, indices, triangle controls and geometry generation",
+    "Original invocation grouping and job order, scheduling and concurrent mutation",
+    "Coordinate wrapping/normalization, valid raster storage, height and material writes",
+    "Live floating environment, subnormal/underflow-to-zero/nonfinite behavior, exact zero-sign payloads and exception flags",
+    "H6/H7/RNG closure and complete idle-raster generation"
+  ],
+  "generation": {
+    "reproduced_raw16": 0,
+    "required_raw16": 7,
+    "boundary": "Supplied triangle coverage only; no fitted owner height"
+  }
+}
