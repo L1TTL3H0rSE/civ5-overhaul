@@ -1,0 +1,57 @@
+# C6k measured plot-centre height: implementer handoff
+
+**Contract-only implementation brief under decision 145 / role 14a.** Use this
+document, `c6k-height-table.json` and the `c6k` checker. Do not read executables,
+private dumps, decompilation or `host/work/analysis`. No implementation task has
+been launched by this handoff. Coordinate its client files with Fable's active
+C5q before starting; C5q's current brief deliberately excludes this change.
+
+## Qualified input and result
+
+The table describes the original game's T129 idle state after loading the
+reference T128 save, France Back and Venice Refuse, with production pending.
+Source save SHA256:
+`613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`.
+It contains 166 by 118 plots, no X wrap, indexed by `y * 166 + x`.
+Map dimensions alone are not sufficient to select this dataset.
+
+The implementation must bind the table to this reference scenario explicitly
+and report that it is serving a measured snapshot. Generalising it to another
+save, terrain changes or future turns needs separate evidence; the two idle
+dumps are from the same load. If the implementation cannot establish that the
+request belongs to the qualified snapshot, retain the unresolved result.
+
+Decode `raw16_le_base64` as little-endian uint16 and X/Y as little-endian
+binary32. Check lengths and the declared digests before exposing values. For
+an integer plot centre in bounds, use its indexed X/Y and
+`z = f32(f32(raw16 * f32(1/255)) * f32(0.2))`; `w = 1.0`.
+The published cube/grid conversion rules determine whether a HexToWorld input
+is a plot centre. Do not round arbitrary positions to the nearest plot.
+
+The `c6k` suite independently evaluates the published transform and checks all
+X/Y values. Keep those values and binary32 rounding; do not substitute a
+regular hex lattice. The seven named plots, three basis anchors and the exact
+digests are in the table. In particular the southwest coast has terrain Z
+`7.659608364105225`, not a water-surface or hover-plane value.
+
+Off-centre queries, out-of-range coordinates, an unqualified map/state and
+invalid data retain decision 130's unresolved-Z handling. Do not substitute
+zero, 12, 15423, a hill constant or nearest-neighbour interpolation. Preserve
+the distinction between terrain height, water rendering and the hover plane.
+
+## Acceptance
+
+Run `python -B client/tools/contract_vectors.py --suite c6k --self-test` first.
+For the implementation, verify the actual world-provider outputs for all
+19,588 centres against the table, both supported grid/hex entry points, and
+the seven named plot bit patterns. Exercise the rejection paths: another map
+with identical dimensions, a fractional position, out-of-range coordinates,
+bad length/hash, and a scenario whose measured state cannot be established.
+
+Run M2 on the qualified reference state and report context 7 / CityBannerManager
+changes with individual UNRESOLVED-Z callsites. A lower counter alone is not
+acceptance. Capture placement of its affected world labels and report visual
+verification separately. Keep the remaining sentinel cases visible.
+Run the inherited vector suites and the applicable M1/P2/SV/M3 gates once on
+the final implementation. Report snapshot data correctness, integration and
+visual acceptance separately. This handoff does not claim M4 or H6 completion.

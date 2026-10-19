@@ -750,8 +750,12 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6", "c6k"), default="c2")
     args = parser.parse_args()
+    if args.suite == "c6k":
+        from c6k_table_check import validate
+        validate(Path(__file__).resolve().parents[1] / "spec", args.self_test)
+        return
     if args.suite == "a6":
         validate_a6(Path(__file__).resolve().parents[1] / "spec", args.self_test)
         return

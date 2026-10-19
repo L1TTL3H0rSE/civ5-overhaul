@@ -1,3 +1,18 @@
+# C6l intake
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.** Took ownership of the analytical
+track under decision 145. The supplied research input opens the former H6 target
+boundary; its behavior remains UNKNOWN. Replayed C6k extraction against both
+hashed source dumps: all 19,588 raw16 and XYZ entries match the existing table.
+Added the previously absent `c6k` acceptance suite; 18 suites and all corresponding
+self-tests PASS, including 12 corrupted C6k tables rejected. These checks qualify
+the measured snapshot, not generation, another map state or original-game UI.
+No game/client/engine execution, downloads, merge or push. Public results and
+implementer instructions: `client/spec/c6l-intake.md`, `c6k-height-handoff.md`.
+Private provenance/check logs: `E:\civ5-c6l-20261019\analysis`. The absent camera
+and queue reports are explicitly recorded as not delivered. The implementation
+brief is ready but no implementer has been launched into C5q's active files.
+
 # C5o
 
 **PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, runs 1 (cl18) and 2
