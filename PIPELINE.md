@@ -2,7 +2,7 @@
 
 Правила кооперации (решение 145; при конфликте с планом главнее `civ5-plan.md`):
 
-1. **Источник истины — `main`.** Перед любым слиянием: `git fetch origin && git merge origin/main` (или `git pull --rebase`), потом слияние
+1. **Источник истины — `main`.** Перед любым слиянием: `git fetch origin && git merge origin/main` (НЕ `pull --rebase`: после своих merge-коммитов rebase застревает), потом слияние
    задачи, тесты (host/stand/bench/play, `host/check_v3_patches.py`, все наборы `client/tools/contract_vectors.py` и `--self-test`), push.
    Push отклонён → pull и повтор. Никто не делает force-push и не правит чужие ветки `codex/<TASK>`. Каждый сливает свои ветки сам.
 2. **Зоны владения.** Fable: `host/**`, `stand/**`, `client/src/**`, `client/build.py`, `client/tools/**` кроме спек-чекеров (задачи CL*, C5*, C7*).
