@@ -214,7 +214,9 @@ class M3Input {
             row["camera_requests"] = lua.effects["c5n_camera_requests"];
             if (action) report["actions_completed"] = report["actions_completed"].num()+1;
             lua.providerState.o.erase("command_input");
-            if (!diplomacy) { lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
+            // C5o M4: an End Turn that returned a diplomacy keeps the turn's engine operation open; CL8 dispatches it next.
+            bool returned = lua.providerState["m3_pending"].boolean() && lua.providerState["m3_decision_kind"].str() != "mandatory_choice";
+            if (!diplomacy && !returned) { lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
             row["status"] = "PASS"; report["attempts"].a.back() = row;
             checkpoint(name); frame(name);
         } catch (const std::exception &e) {
