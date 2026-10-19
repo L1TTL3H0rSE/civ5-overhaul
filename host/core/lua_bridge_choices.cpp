@@ -71,7 +71,9 @@ const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeology
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
 // CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
 // the refresh's unit portrait / head-unit reads (presentation; no game state).
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID ";
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID GetInterfaceMode CanSelectionListWork CanSelectionListFound ";
+// CL20: GetInterfaceMode (CP InGame.lua:926 OnActivePlayerTurnStart, Bombardment.lua:267 OnCityInfoDirty) and the selection-list
+// queries (CP InGame.lua:1036/1049 OnUnitSelectionCleared, C5o Q11) are reads of the engine UI state in the returned choice.
 // CL19: GetSelectedUnitID is read by EUI UnitPanel's ribbon refresh (UnitPanel.lua updateItem) in the delivered R129 frame (the CL4 selected unit).
 int cl9UiCall(lua_State* L) {
     bool failed=false;
@@ -169,6 +171,35 @@ int cl9OtherNetwork(lua_State* L) {
     if(lua_pcall(L,count,LUA_MULTRET,0)) return lua_error(L);
     return lua_gettop(L);
 }
+// CL20 (C5o Q5): EUI CityView's enter listener (CityView.lua:2733-2736) -> city_update_citizens CITY -1 -1 -
+// (ResponseUpdateCityCitizens). Staged inside a choice transaction; at the returned choice outside one and at idle it is
+// one audited command, submitted at the call as the exe sends its net message at the call. Refused in other busy states.
+int cl20UpdateCitizens(lua_State* L) {
+    bool failed=false;
+    try {
+        checkClientLua(bridgeHandle(L),L,true);
+        requireCore(lua_gettop(L)==1,"SendUpdateCityCitizens requires one city ID");
+        int city=cl8Integer(L,1);
+        CvInterfacePtr<ICvPlayer1> owner(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)core->player));
+        CvInterfacePtr<ICvCity1> native(owner->GetCity(city));
+        requireCore(native.get()!=NULL,"SendUpdateCityCitizens requires a city of the active human");
+        if(core->engine.choiceResponseActive) cl9Stage("city_update_citizens",city);
+        else {
+            requireCore(!core->busy || cl15ChoiceIdle(),"CL20 SendUpdateCityCitizens refused during native execution");
+            requireCore(!core->engine.progressExecuting && !core->engine.hooks.executing,"CL20 SendUpdateCityCitizens refused in callbacks");
+            std::string request="1 "+num(core->sequence+1)+" "+num(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetGameTurn())
+                +" human_active "+num(core->player)+" "+num(city)+" city_update_citizens -1 -1 -";
+            const char* reply=civ5core_submit(core->id,request.c_str());
+            requireCore(reply!=NULL,coreError.c_str());
+            requireCore(strstr(reply,"\"status\":\"ok\"")!=NULL,reply);
+        }
+    } catch(const std::exception& error) {
+        if(core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        coreError=error.what();failed=true;
+    }
+    if(failed) return luaL_error(L,"%s",coreError.c_str());
+    return 0;
+}
 int cl9InstallChoices(lua_State* L) {
     lua_getglobal(L,"UI");if(!lua_istable(L,-1)) return luaL_error(L,"CL9 requires the native UI table");
     lua_pushnil(L);
@@ -198,6 +229,8 @@ int cl9InstallChoices(lua_State* L) {
         civ5core_handle* id=(civ5core_handle*)lua_newuserdata(L,sizeof *id);*id=core->id;
         lua_pushstring(L,cl9NetworkNames[i]);lua_pushcclosure(L,cl9Network,2);lua_setfield(L,-2,cl9NetworkNames[i]);
     }
+    civ5core_handle* citizens=(civ5core_handle*)lua_newuserdata(L,sizeof *citizens);*citizens=core->id;
+    lua_pushcclosure(L,cl20UpdateCitizens,1);lua_setfield(L,-2,"SendUpdateCityCitizens");
     return 0;
 }
 }
@@ -281,6 +314,7 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
         }
         coreJson+="],\"cache_reads\":[\"Player.GetTotalValueToMe\",\"Player.GetTotalValueToMeNormal\",\"Player.IsTradeItemValuedImpossible\",\"Deal.GetRenewDealMessage\",\"Player.GetUnhappinessForecast\",\"Game.SetAdvisorRecommenderCity\",\"Player.CanMajorBullyGold\",\"Player.GetMajorBullyValue\",\"Player.CanMajorStartProtection\",\"Player.CountAggressiveMilitaryScore\",\"Player.GetFriendshipChangePerTurnTimes100\"],\"answers\":[\"Game.CityPushOrder\",\"Player.DoEventChoice\",\"City.DoCityEventChoice\",\"UI.ActivateNotification\",\"UI.RemoveNotification\"";
         for(unsigned i=0;i<sizeof cl9NetworkNames/sizeof *cl9NetworkNames;++i) coreJson+=","+jstr(std::string("Network.")+cl9NetworkNames[i]);
+        coreJson+=",\"Network.SendUpdateCityCitizens\"";
         coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\",\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"]";
         // CL18 (additive): the reads cl16WindowRead admits in the returned choice outside a transaction (CL16/CL17),
         // listed so refusal inventories know them; the receiver/argument-checked ones refuse other forms.

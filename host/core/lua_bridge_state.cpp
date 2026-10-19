@@ -68,7 +68,7 @@ int uiStateQuery(lua_State* L) {
     try {
         // CL19: GetSelectedUnitID also in the returned choice (EUI UnitPanel ribbon, UnitPanel.lua:487, in the R129 frame).
         checkClientLua(bridgeHandle(L), L, (kind==CityScreenUp && core && core->pendingDiplomacy && g.diplomacyFrom<0)
-            || (kind==SelectedUnitID && core && cl15ChoiceIdle()));
+            || ((kind==SelectedUnitID || kind==InterfaceMode) && core && cl15ChoiceIdle()));  // CL20: GetInterfaceMode (InGame.lua:926, Bombardment.lua:267)
         Cl4UserInterface& ui = core->engine.ui;
         if (kind == SelectedUnitID) { CvInterfacePtr<ICvUnit1> unit(ui.GetHeadSelectedUnit()); value = unit ? unit->GetID() : -1; }
         else if (kind == InterfaceMode) value = ui.getInterfaceMode();
@@ -154,7 +154,33 @@ int uiClearSelectedCities(lua_State* L) {
     if (failed) return luaL_error(L, "%s", coreError.c_str());
     return 0;
 }
+// CL20 (C5o Q11): UI.CanSelectionListWork / CanSelectionListFound over the engine's selection list (at most the head unit,
+// as uiSelectUnit). CP InGame.lua uses them to keep or clear worker (GetRecommendedWorkerPlots) and settler
+// (GetRecommendedFoundCityPlots) recommendations: a selected unit that can work (CvUnit::IsWork: Units.WorkRate > 0) or
+// found (CvUnit::isFound: Units.Found). Read from the loaded Units table; idle and the returned choice (cl15ChoiceIdle).
+int uiSelectionListCan(lua_State* L) {
+    bool failed = false, value = false;
+    try {
+        checkClientLua(bridgeHandle(L), L, core && cl15ChoiceIdle());
+        requireCore(lua_gettop(L) == 0, "CanSelectionListWork/Found take no arguments");
+        CvInterfacePtr<ICvUnit1> unit(core->engine.ui.GetHeadSelectedUnit());
+        if (unit && !unit->IsDelayedDeathExported()) {
+            bool work = lua_toboolean(L, lua_upvalueindex(2)) != 0;
+            Database::Results row;
+            requireCore(core->db.Execute(row, work ? "SELECT WorkRate FROM Units WHERE ID=?" : "SELECT Found FROM Units WHERE ID=?")
+                && row.Bind(1, (int)unit->GetUnitType()) && row.Step(), "selected unit type is absent from Units");
+            value = row.GetInt(0) > 0;
+        }
+    } catch (const std::exception& error) { coreError = error.what(); failed = true; }
+    if (failed) return luaL_error(L, "%s", coreError.c_str());
+    lua_pushboolean(L, value); return 1;
+}
 void installUiState(lua_State* L) {
+    const char* can[] = {"CanSelectionListFound", "CanSelectionListWork"};
+    for (int i = 0; i < 2; ++i) {
+        civ5core_handle* id = (civ5core_handle*)lua_newuserdata(L, sizeof(civ5core_handle)); *id = core->id;
+        lua_pushboolean(L, i); lua_pushcclosure(L, uiSelectionListCan, 2); lua_setfield(L, -2, can[i]);
+    }
     uiMethod(L, "GetHeadSelectedUnit", uiHeadUnit);
     uiMethod(L, "GetHeadSelectedCity", uiHeadCity);
     uiMethod(L, "GetSelectionPlot", uiSelectionPlot);

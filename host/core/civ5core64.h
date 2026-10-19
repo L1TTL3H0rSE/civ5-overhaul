@@ -261,6 +261,12 @@ CIV5CORE_API int civ5core_lua_disconnect_gameevents(civ5core_handle handle);
  * Human decision waits invoke no progress callback and retain CL5's no-deadline rule.
  */
 CIV5CORE_API int civ5core_lua_set_ai_progress(civ5core_handle handle,lua_State* root,int callback_index);
+/* CL20 (C5o Q4, C4-STATE-08): the native core-busy predicate for the attached client: 1 inside an AI-progress
+ * callback (the AI turns run), 0 at every other call, -1 on error. Admitted in every client window. The optional
+ * Lua installer sets the global IsGameCoreBusy() on the attached root to the same predicate (replacing a client one).
+ */
+CIV5CORE_API int civ5core_ui_core_busy(civ5core_handle handle);
+CIV5CORE_API int civ5core_lua_install_core_busy(civ5core_handle handle,lua_State* root);
 /* Install native loaded-language Locale.ConvertTextKey, ToNumber, ToUpper and
  * ToLower on the attached root's existing table (or create it). Other entries survive.
  * ToNumber accepts the common #/0/comma/decimal grammar, including "#,##0";
