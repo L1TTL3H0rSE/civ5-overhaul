@@ -1,3 +1,41 @@
+# C6v analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
+
+The supplied main-path composition now connects ordered placement records to
+directed descriptors, tile candidate occurrences, decoded source texels and an
+H8/H9 pixel ledger. Synthetic fixtures preserve repeated occurrences, flips,
+clipping, class rejection, material ties and accumulation order. Transform
+outputs, orientation rectangles, decoded pieces, H7 classes, arithmetic profile,
+normal completion and valid capacities remain supplied conditions. Low-memory
+builder equivalence, owner initialization and native generation are not claimed.
+
+Independent review checked 15 original/prepared source spans (15,030 bytes),
+90 instruction facts, five constants, all 24 literal results and 30 domain
+rejections, 480 additional geometric cases, 96 rational arithmetic sequences,
+22 anchor boundaries and the 255/256/257 occurrence-capacity frontier. Actual
+LF/CRLF copies each reject 53 contract/corpus corruptions. The review corrected
+the intake's anchor precision description and found the inherited C6j constant
+hex typo: 3e70fcf1 matches its existing numeric value; 3e70f4f1 does not. Fresh
+constructor/data bytes support the correction without claiming live lifetime
+state. The C6j validator now checks three numeric/bit pairs; each corrupted pair
+is independently rejected, while the existing 49 vectors pass in LF and CRLF.
+
+Seven reviewed files retain their exact Git blobs: four author files from
+fa0b5b373f4f389f71b4febacbbacdef12425b5d, two legacy annotations and the isolated
+suite hook/consistency check. Fresh main4bf3065 (decision147, Fable quota only)
+was merged before the complete run. Integration: 61/61 commands PASS, 28 suites
+and all self-tests; unit discovery67/148/65/31, skips3/34/2/2 and one expected
+failure in bench; patch application11 x86/17 x64 with existing whitespace warnings.
+Native checks were not enabled. Logs: E:/civ5-c6v-20261019/analysis/integration.
+Only acceptance prose changes follow the combined code checks.
+
+No original game, client, engine, NoCEG or captured function was executed.
+Generated named raw16 remains0/7. Separate private conditional H6 and finite H7
+research is not this public contract's acceptance. Measured-height implementation
+still waits for Fable's accepted C5q main/reply3, world-provider/context7 ownership,
+engine:none. Fable receives public filenames; active product work is unchanged.
+
 # C6t / C6u analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**

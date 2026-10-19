@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "suite": "c6v",
+  "title": "Supplied placement records to pixel contribution ledger",
+  "scope": "Conditional main-builder composition from supplied stable ordered placement records, pattern/piece identity, orientation rectangles, transformed anchor float32 results, decoded source pieces and post-H7 class bytes. No native generation or runtime execution claim.",
+  "assumptions": {
+    "builder": "main",
+    "tile_size": 64,
+    "sse": "binary32_nearest_even",
+    "x87": "binary53_nearest_even",
+    "normal_completion": true,
+    "orientation_rectangles": "supplied",
+    "anchor_transform_results": "supplied",
+    "h7_classes": "supplied",
+    "decoded_pieces": "supplied",
+    "blend_offset_bits": "3e70fcf1"
+  },
+  "input_domain": {
+    "raster": "Positive multiples of 64, each <=16384; complete tiles only.",
+    "rectangles": "Directed axis-aligned rectangles with absolute X/Y extents exactly 128 or 512. Integer32 endpoints and translated bounds.",
+    "identity": "Explicit unique orientation/pattern/piece IDs; all record references resolve. Supplied cube anchors retained as provenance; the D3DX transform is not recomputed or checked against them.",
+    "capacity": "At most 4096 records, pieces, patterns, requested pixels or overrides per piece; at most256 orientations and256 candidate occurrences per tile. All referenced tile crops must terminate in the declared direction and fit source/scratch dimensions, even when no requested pixel uses that tile.",
+    "decoded": "A supplied full decoded piece represented compactly by explicit uniform [height_u16,weight_u8,dominance_u8,material_u8] plus unique in-bounds overrides. No implicit channels or asset lookup.",
+    "arithmetic": "Finite supplied float32 transform bits; x87 PC53 and RN including final float store, SSE RN. Blend offset3e70fcf1 is explicitly supplied. No NaN/infinity, invalid conversion, integer wrap or out-of-domain crop."
+  },
+  "rules": [
+    {
+      "id": "C6V-01",
+      "rule": "Resolve each supplied record in list order to piece and orientation. Round each supplied anchor component by x87 add/subtract0.5, double argument to floor/ceil, float32 store, truncating int32 conversion. Translate the selected orientation rectangle."
+    },
+    {
+      "id": "C6V-02",
+      "rule": "Candidate tile quotients truncate signed endpoints toward zero after division by64; both ends inclusive. Iterate X outer thenY inner. X tile is signed remainder of100*tiles_x+tx bytiles_x; domain requires nonnegative int32 dividend. Admit only in-rangeY. Preserve repeated candidate occurrences and record order, with256 per-tile limit."
+    },
+    {
+      "id": "C6V-03",
+      "rule": "For each occurrence, subtract one raster width from bothX endpoints only if minX>tile_high. Then add one width only if maxX<tile_low. Comparisons are strict and adjustments sequential. Y has no rebase."
+    },
+    {
+      "id": "C6V-04",
+      "rule": "Forward axis uses first=max(start,low),stop=min(end,high),source0=first-start. Reverse uses right=min(start,high),left=max(end,low),first=right-1,stop=left-1,source0=start-right. Source1=source0+abs(stop-first). Reject inverted or out-of-source crops, not silently empty. Exact equality is empty coverage."
+    },
+    {
+      "id": "C6V-05",
+      "rule": "Visit source coordinates positively while destination follows its axis directions. Crop-packed index is iy*crop_width+ix. Under accepted in-tile crop bounds the native signed remainder of destinationX+10*raster_width maps X to itself. Read all four decoded channels at the same source coordinate."
+    },
+    {
+      "id": "C6V-06",
+      "rule": "Start S=+0,W=bits358637bd,material3,dominance0 with supplied post-H7 class. If piece word class equals supplied byte class, strictly greater dominance replaces material even for zero weight. Binary32 rounds after each multiply/subtract/add: t=round(round(height*K1)-C),wp=round(weight*R255),S=round(round(t*wp)+S),W=round(W+wp). K1=bits37800080,R255=bits3b808081."
+    },
+    {
+      "id": "C6V-07",
+      "rule": "After ordered contributions, PC53/RN division S/W, addition C and multiplication65535.0 precede the local switch of integer conversion to truncation. Store low16 bits. This inherits C6j arithmetic semantics under an explicit mode, without proving a live FPU state."
+    }
+  ],
+  "provenance": {
+    "original_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+    "prepared_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+    "intake_manifest_sha256": "a860100fa7cd09141e599640ca812a204cd30a4ed1488767be276fe7116c0d27",
+    "fresh_manifest_sha256": "0768c288171df3cbaf728b2cb77ca64192b16f9ab6a6e3856030073b5bbe0f78",
+    "fresh_source_spans": [
+      {
+        "role": "BlendAreaA",
+        "sha256": "fd9c775dea8043fb0c1fe6ae72359d0636709be02f468b31ba486b28ba3de3d7",
+        "bytes": 5028
+      },
+      {
+        "role": "BlendTileCoast",
+        "sha256": "06d782d93d9e6ad7ee2fac86cc9e38ed16caff0dd9e2bc5e6daab5828b380501",
+        "bytes": 935
+      },
+      {
+        "role": "BlendTileClear",
+        "sha256": "4a3249a9311e0f71c7e96881d14e4119546c3b7d32cc1ce2363ea49784f23c3f",
+        "bytes": 160
+      },
+      {
+        "role": "BlendTileStore",
+        "sha256": "31928c5ce474bd860e5f012ff6a90b234b4f9562459d483ecdbae310385a1c5e",
+        "bytes": 301
+      },
+      {
+        "role": "PreLibrary669920",
+        "sha256": "b6f49ec54f0eaceac3f6c8379ea3bd13e6fee594d7b4f08d6029755109f783f8",
+        "bytes": 85
+      }
+    ],
+    "inherited_contracts": [
+      "c6j-height.json",
+      "c6m-placement.json"
+    ],
+    "inherited_text_sha256": {
+      "c6j-height.json": "6b865129bcdafb16e6b501146ce53872db77e3f0ce86adc6156fd0b6288348b2",
+      "c6m-placement.json": "7885350cebcde8b7116a4477684dbb5ce1645554f45a729fe567abfaa9717115"
+    },
+    "text_hash_format": "UTF-8 with CRLF normalized to LF",
+    "identity_limit": "Paired static bytes and independent source review establish this bounded source slice, not execution or caller input identity. Corpus pins alone are consistency checks."
+  },
+  "unknown": [
+    "Actual D3DX matrix/corner state and transform outputs; orientation construction for owner records.",
+    "Actual post-H7 classes and upstream mask computation; sampled class is explicitly supplied.",
+    "Owner placement identity/order, decoded asset identity, coast and RNG entry state, scheduler reachability/completion.",
+    "Live x87 precision/rounding and SSE environment; alternate arithmetic profiles.",
+    "Low-memory builder equivalence; partial tiles, partial-size rectangles, nonterminating/unsafe crop paths.",
+    "Whole-map generation, native H6 entry-state equivalence and seven named plot reproduction."
+  ],
+  "output": "Descriptors plus each requested pixel's ordered occurrence ledger, source/crop coordinates, aligned channels, class gate, intermediate bit states and final raw16/material. Rejected-class and empty-coverage occurrences remain visible.",
+  "generated_named_raw16": "0/7",
+  "validation": {
+    "vector_file": "contract-vectors/c6v-pixel-composition.json",
+    "text_hash_format": "UTF-8 with CRLF normalized to LF",
+    "vector_sha256": "342a14225c74627f00b3dfcf82ab0175c2b145a10e93527b0b110831a19f7d0a",
+    "vectors": 24,
+    "reject_inputs": 30
+  }
+}
