@@ -960,6 +960,16 @@
    на T140, повтор. Файлы провайдера мира и класса ведомости контекста 7 C5r не трогает — они за реализатором высот Astra, который может
    стартовать от main 7a3408a (ответ ей в reply-from-fable-3.md).
 
+149. (19 октября) **Владелец уточнил приоритет аналитического трека: сквозные результаты при прежнем темпе, параллельности и качестве.**
+   Первой довести существующую C6y до приёмки: реальные world-provider вызовы в квалифицированном снимке, потребители и отдельно
+   визуальный результат либо конкретный оставшийся блокер. Reply 4 Fable согласовал четыре connection blocks; продолжает прежний
+   реализатор, без дублирования. Универсальный H6 не условие приёмки C6y; таблица одного снимка не применяется к другим состояниям.
+   Универсальную генерацию вести от квалифицированных исходных данных к итоговым высотам, выбирая первую недостающую зависимость
+   или доказанное расхождение. Пока вход не установлен, установить его; не подбирать вход под эталон. Каждое параллельное исследование
+   указывает необходимую зависимость и разблокируемый эксперимент. Независимое ревью и обязательные проверки сохраняются;
+   повторный круг — после существенного исправления, новых данных или по незакрытому риску. Отчёт начинается с изменения возможностей,
+   затем раздельно компонентная проверка, клиентская интеграция и визуальная приёмка. Границы ролей/файлов и пайплайн без расширения.
+
 ### 1. Что сохраняем и что перестаём требовать
 
 Обязательно (наш контракт, не legacy): целостность состояния и сохранений, владение памятью; команды только
@@ -3084,6 +3094,49 @@ SendUpdateCityCitizens — проводка клиента строк 29/30 не
 подключили; UnitPanel в возвращённом выборе — движок, CL21); dev06 на cl20 вышел с кодом 78 на T132 без диагностики. Превью всех состояний
 M3/M4 в `E:\civ5-moved\previews\c5q`. **Моя приёмка:** конфликт REPORT совмещён; host 67, stand 148, bench 65, play 31 — OK; патчи 11/17;
 29 наборов векторов PASS; worktree и 14 ГБ данных убраны.
+
+### 8dr. C6x принята (19 октября, PARTIAL): supplied ordered height updates
+
+`client/spec/c6x-height-updates.md/json`, `--suite c6x`: заданные raw16 и
+упорядоченные already-covered scalar events → полный журнал RN32/CVTT/low16.
+36 literal sequences, 42 domain rejects, 12 self-test corruptions. Повторы
+сохранены; нет upper alpha clamp, saturation или zero-alpha shortcut.
+Профиль finite normal/zero с настоящим округлением underflow в ноль; ненулевые
+subnormal и conversion вне signed-i32 отклоняются. Coverage/geometry/order,
+material, storage lifetime, ambient arithmetic и owner replay не доказаны.
+
+Независимый parent review: свежие 281 code bytes / 35 facts / 16 constants,
+все literals/rejects, 512 дополнительных ordered sequences, 176 rounding
+boundaries, 65536 zero-alpha values (512 уменьшений на один), 46 semantic
+corruptions, четыре LF/CRLF combinations и четыре повреждения файла. Author
+647d7c3, isolated hook c0c2342; пять точных файлов закреплены pins.
+65/65 команд PASS, 30 suites+self; host/stand/bench/play67/148/65/31,
+skips3/34/2/2, bench expected failure1; x86patches11/x6417. Native tests
+не включены. Combined code52a356d наследует origin ee69dc6 и main c698ddb.
+Логи E:/civ5-c6x-20261019/analysis/integration. Решений §0 не добавлено.
+Именованные raw16 0/7. C6y отдельно реализует measured snapshot после C5q,
+его runtime/visual acceptance сюда не входит; engine:none.
+
+### 8ds. C6z принята (19 октября, PARTIAL): supplied triangle coverage
+
+`client/spec/c6z-triangle-coverage.md/json`, `--suite c6z`: заданные XY
+и ordered index triples → полные coefficient/scan ledgers и covered samples.
+29 literal cases,40 domain rejects,16 self-test corruptions. Отдельные RN32,
+R53 half-add/floor, точный double epsilon, cumulative factors, unsigned Y,
+нет X clipping; повторы и coefficient advance сохранены. Geometry, grouping,
+job order, remap/storage/material и live arithmetic остаются условиями.
+
+Независимое public review закрыло найденную minimum-normal carry ошибку;
+80 дополнительных cases/1800 samples,25 domain rejects,16 rounding accepts
+и10 arithmetic rejects,33 semantic corruptions, LF/CRLF. Старые private
+source/model review receipts сохранены с отдельной correction note.
+Author dbfbc0e, hook636c989, fix0f3c1e3; пять файлов закреплены blob/LF pins.
+67/67 команд PASS,31 suites+self; host/stand/bench/play67/148/65/31,
+skips3/34/2/2, bench expected failure1; x86patches11/x6417. Native tests
+не включены. Fresh origin17c3f03; combined code0f3c1e3. Логи на
+E:/civ5-c6z-20261019/analysis/integration. Решений §0 не добавлено.
+Raw16 generation0/7. C6y data/receipt/provider review завершён отдельно;
+UI connections, visual и final gates ещё pending. Engine:none.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
 

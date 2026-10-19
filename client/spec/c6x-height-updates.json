@@ -1,0 +1,64 @@
+{
+  "schema": "c6x-height-updates-v1",
+  "status": "BINARY: conditional ordered updates of supplied covered height samples",
+  "input_domain": {
+    "initial_raw16": "Integer 0..65535; booleans and floats rejected",
+    "updates": "Ordered list of 0..256 exact-field objects; duplicates retained",
+    "event_fields": [
+      "barycentric_bits",
+      "height_bits",
+      "diagonal_bits",
+      "edge_bits"
+    ],
+    "triplets": "Exactly three lowercase eight-digit binary32 hex strings per field",
+    "numbers": "Finite normal values or either signed zero, magnitude at most 32768; barycentric values must be nonnegative",
+    "sum": "No exact barycentric sum-one requirement; coverage and provenance are supplied, not validated from the tuple",
+    "intermediates": "Round each scalar operation to binary32 nearest ties-to-even; reject nonfinite or nonzero subnormal rounded results; genuine underflow rounded to zero is accepted, never silently flush a subnormal",
+    "conversion": "Truncation toward zero must produce a signed-i32 integer; otherwise reject instead of modeling exceptional conversion",
+    "failure": "All record shapes and input scalars are validated first; arithmetic runs on local state and either returns the complete result or raises ValueError without mutating input or returning a prefix"
+  },
+  "assumptions": [
+    "Each update is already admitted by the geometric coverage tests; tuples are supplied scalar boundaries, not proofs of reachable geometry",
+    "RN32 scalar arithmetic, stable valid storage and metadata, normal completion, no concurrent writes; source event order is explicitly supplied",
+    "No FMA, reassociation, saturation, upper alpha clamp or zero-weight shortcut",
+    "Signed zeros are canonicalized for numeric/raw16 behavior only; this contract does not expose exact IEEE zero sign or exception flags"
+  ],
+  "rules": {
+    "terms": "With R=RN32, diagonals t[i]=R(R(d[i]*b[i])*b[i]); controls t3=R(R(R(c0*b1)*b0)*2), t4=R(R(R(c1*b2)*b1)*2), t5=R(R(R(c2*b2)*b0)*2)",
+    "quadratic": "Start at t0 and add t1,t2,t3,t4,t5 in that exact order, rounding after each addition",
+    "alpha": "max(0,quadratic), with no upper clamp",
+    "height": "R(R(R(h2*b2)+R(h1*b1))+R(h0*b0))",
+    "weighted": "R(height*alpha)",
+    "retained": "R(R(float32(old_raw16)*K)*R(1-alpha)), K bits 37800080",
+    "store": "scaled=R(R(weighted+retained)*65535); cvtt_i32=truncate_toward_zero(scaled); raw16=cvtt_i32 mod65536",
+    "sequence": "Start with initial_raw16; emit one ledger row per event including duplicates, and feed its low16 result to the next event; empty list preserves input"
+  },
+  "output": {
+    "raw16": "Final word",
+    "ledger": "One ordered object per event: index,before_raw16,quadratic_bits,alpha_bits,triangle_height_bits,weighted_bits,retained_bits,scaled_bits,cvtt_i32,raw16; zero bit fields always00000000"
+  },
+  "evidence": {
+    "source": "Paired original/prepared scalar arithmetic span 281 bytes and 16 constant bytes; wider receiver/storage audit 10686 bytes proves a later raw-height writer",
+    "private_source_proof_sha256": "973b362bac27128a96b13036d5763be9eafeccb86de5a2d623fe9bb14e3103da",
+    "independent_scalar_review_sha256": "a058234814cb4ae98a12d0bcd3afd3bec6f0c6dc6fda7a630e2467326786cb98",
+    "zero_alpha": "Under the supplied profile, 512 of 65536 old words decrease by 1 on a zero-alpha roundtrip; first 257 to 256. This is a numeric property, not an owner observation"
+  },
+  "validation": {
+    "valid_vectors": 36,
+    "domain_rejects": 42,
+    "self_test_corruptions": 12,
+    "oracle": "Literal synthetic complete ledgers from a separately reviewed dyadic reference plus explicit IEEE underflow boundary reasoning; hashes pin artifacts, not numerical truth",
+    "line_endings": "LF and CRLF normalized before text corpus pinning"
+  },
+  "unknown": [
+    "Original covered-sample sequence, barycentric construction, source triangle vertices/controls and geometry",
+    "Material changes, scheduler completion, actual write order and storage lifetime across phases",
+    "Live floating-point environment, exceptional conversion, NaN/infinite/subnormal semantics and signed-zero payload equivalence",
+    "H9-stage to later idle-raster reproduction, upstream H6/H7/RNG closure and complete terrain generation"
+  ],
+  "generation": {
+    "reproduced_raw16": 0,
+    "required_raw16": 7,
+    "boundary": "Supplied scalar sequences only; no named owner height fitted or generated"
+  }
+}
