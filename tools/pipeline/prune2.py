@@ -11,7 +11,7 @@ from pathlib import Path
 MAIN = Path(r'C:\Dev\_Personal\_Mods\civ5')
 E = Path(r'E:\civ5-moved')
 LOG = E / 'worktree-cleanup-20261016.log'
-NEVER = {'civ5', 'civ5-a6', 'civ5-p2-rust', 'civ5-c2', 'civ5-cl6', 'civ5-rp1', 'civ5-s1b', 'civ5-s1c', 'civ5-r10'}
+NEVER = {'civ5', 'civ5-a6', 'civ5-p2-rust', 'civ5-c2', 'civ5-cl6', 'civ5-rp1', 'civ5-s1b', 'civ5-s1c', 'civ5-r10', 'civ5-c6l'}
 
 
 def git(*args, cwd=MAIN):
