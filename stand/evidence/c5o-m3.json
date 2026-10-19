@@ -165,6 +165,23 @@
     "sha256": "052d053c69de7a91a5e9f2128a80b9aa896abef084b8ad6c4a4f1d0111a5984f"
    }
   },
+  "dev09": {
+   "executable": {
+    "path": "E:\\civ5-c5o-20261019\\runs\\core\\runs\\dev09\\client\\out\\client.exe",
+    "bytes": 12956160,
+    "sha256": "85cd6ef7b9c4ea7b5d0c5ca707855649c1edcae23bcf6035ef7530c52f3eec20"
+   },
+   "exit": 2,
+   "status": "BLOCKED",
+   "reason": "C5b M3-path original HUD context/callback failures remain",
+   "decisions": 2,
+   "actions": 9,
+   "report": {
+    "path": "E:\\civ5-c5o-20261019\\runs\\core\\runs\\dev09\\client\\out\\m3-ui-run.json",
+    "bytes": 26914353,
+    "sha256": "213f7029f460bd3aa3fcc7ba9c5cb0f70345880f1b6c60f18d99beb10ff88665"
+   }
+  },
   "h08s1-01": {
    "executable": {
     "path": "E:\\civ5-c5o-20261019\\runs\\core\\runs\\h08s1-01\\client\\out\\client.exe",
@@ -759,6 +776,119 @@
    "status": "BLOCKED",
    "reason": "C5b M3-path original HUD context/callback failures remain",
    "actions": 8,
+   "path_failures": 4,
+   "by_site": [
+    {
+     "lua": "NotificationPanel.lua:1403",
+     "event": "update",
+     "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1403: CL8 operation refused inside an AI-progress callback",
+     "count": 2
+    },
+    {
+     "lua": "UnitPanel.lua:2002",
+     "event": "update",
+     "diagnostic": ".../(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:2002: CL8 operation refused during a mandatory human choice",
+     "count": 1
+    },
+    {
+     "lua": null,
+     "event": "Events.SerialEventEnterCityScreen",
+     "diagnostic": "CL-C4G-NETWORK-COMMANDS: provider unavailable for Network.SendUpdateCityCitizens (C4-PROTOCOLS-01)",
+     "count": 1
+    }
+   ],
+   "resume_row_listener_failures": [
+    {
+     "event": "Events.UnitShouldDimFlag",
+     "context": "UnitMemberOverlay",
+     "diagnostic": "game/Assets/UI/InGame/UnitMemberOverlay.lua:568: CL8 operation refused during a mandatory human choice",
+     "count": 1022
+    },
+    {
+     "event": "Events.SpecificCityInfoDirty",
+     "context": "CityBannerManager",
+     "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+     "count": 138
+    },
+    {
+     "event": "Events.SerialEventEndTurnDirty",
+     "context": "InfoAddictDataManager",
+     "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+     "count": 53
+    },
+    {
+     "event": "Events.AIProcessingEndedForPlayer",
+     "context": "StagingRoom",
+     "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+     "count": 25
+    },
+    {
+     "event": "Events.AIProcessingStartedForPlayer",
+     "context": "StagingRoom",
+     "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+     "count": 25
+    },
+    {
+     "event": "Events.SerialEventCityInfoDirty",
+     "context": "InGame",
+     "diagnostic": "... Patch/Core Files/Overrides/Includes/Bombardment.lua:267: CL9 UI operation refused during a mandatory human choice",
+     "count": 2
+    },
+    {
+     "event": "Events.SerialEventGameDataDirty",
+     "context": "TechPanel",
+     "diagnostic": "...ch/Core Files/Overrides/Includes/TechHelpInclude.lua:677: CL8 operation refused during a mandatory human choice",
+     "count": 2
+    },
+    {
+     "event": "Events.ActivePlayerTurnStart",
+     "context": "TurnProcessing",
+     "diagnostic": "UNKNOWN native initial animation state; explicit reset/provider required",
+     "count": 1
+    },
+    {
+     "event": "Events.ActivePlayerTurnStart",
+     "context": "InGame",
+     "diagnostic": ".../(1) Community Patch/Core Files/Overrides/InGame.lua:926: CL9 UI operation refused during a mandatory human choice",
+     "count": 1
+    },
+    {
+     "event": "Events.ActivePlayerTurnStart",
+     "context": "HistoricalPanel",
+     "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictLib.lua:298: CL8 operation refused during a mandatory human choice",
+     "count": 1
+    },
+    {
+     "event": "Events.ActivePlayerTurnStart",
+     "context": "CivRelationsPanel",
+     "diagnostic": "UNKNOWN SetColor receiver Line",
+     "count": 1
+    },
+    {
+     "event": "Events.ActivePlayerTurnStart",
+     "context": "FactBookPanel",
+     "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictFactBook.lua:105: CL8 operation refused during a mandatory human choice",
+     "count": 1
+    },
+    {
+     "event": "Events.ActivePlayerTurnStart",
+     "context": "CityBannerManager",
+     "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1833: CL8 operation refused during a mandatory human choice",
+     "count": 1
+    },
+    {
+     "event": "Events.SerialEventGreatWorksScreenDirty",
+     "context": "CultureOverview",
+     "diagnostic": "... Vox Populi/Core Files/Overrides/CultureOverview.lua:1679: CL8 operation refused during a mandatory human choice",
+     "count": 1
+    }
+   ],
+   "ai_update_failures": 4
+  },
+  "dev09-cl19-audit": {
+   "status": "BLOCKED",
+   "reason": "C5b M3-path original HUD context/callback failures remain",
+   "actions": 9,
    "path_failures": 4,
    "by_site": [
     {
@@ -4110,6 +4240,261 @@
         "1 18 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
         "1 18 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
        ]
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ]
+  },
+  "dev09-cl19-audit": {
+   "status": "STOPPED",
+   "stop": "C5o M4 UNANSWERABLE: head unit \"UNIT_WORKER\" without an enabled Fortify: {\"context\":\"unitpanel.xml\",\"id\":\"UnitActionButton\",\"rejected\":[],\"rendered_enabled_unoccluded_matches\":0,\"void1\":465,\"void2\":null}",
+   "turns_completed": 2,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame",
+       "diagnostic": "CL-C4G-UI-SELECTION: provider unavailable for UI.CanSelectionListWork (C4-NATIVEUI-10)",
+       "line": 1031
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "CL-C4G-NETWORK-COMMANDS: provider unavailable for Network.SendUpdateCityCitizens (C4-PROTOCOLS-01)",
+       "line": 2731
+      },
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": "...ch/Core Files/Overrides/Includes/TechHelpInclude.lua:677: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/WorldView/UnitMemberOverlay",
+       "diagnostic": "game/Assets/UI/InGame/UnitMemberOverlay.lua:466: CL8 operation refused during a mandatory human choice",
+       "line": 460
+      },
+      {
+       "context": "InGame",
+       "diagnostic": ".../(1) Community Patch/Core Files/Overrides/InGame.lua:952: CL9 UI operation refused during a mandatory human choice",
+       "line": 951
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:432: CL9 UI operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
+       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+       "line": 491
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
+       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+       "line": 491
+      },
+      {
+       "context": "InGame",
+       "diagnostic": "... Patch/Core Files/Overrides/Includes/Bombardment.lua:267: CL9 UI operation refused during a mandatory human choice",
+       "line": 266
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/WorldView/UnitPanel",
+       "diagnostic": ".../(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:2002: CL8 operation refused during a mandatory human choice",
+       "line": 1988
+      },
+      {
+       "context": "InGame",
+       "diagnostic": "CL-C4G-UI-SELECTION: provider unavailable for UI.CanSelectionListWork (C4-NATIVEUI-10)",
+       "line": 951
+      },
+      {
+       "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+       "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1403: CL8 operation refused inside an AI-progress callback",
+       "line": 1393
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "C5B-RESUME-UI: LeaderHeadRoot/DiploTrade: ...(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua:401: CL8 operation refused while pending",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 18 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 18 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/ActionInfoPanel/NotificationPanel",
+       "diagnostic": "... - EUI Compatibility Files/LUA/NotificationPanel.lua:1403: CL8 operation refused inside an AI-progress callback",
+       "line": 1393
+      },
+      {
+       "context": "LeaderHeadRoot/DiploTrade",
+       "diagnostic": "...(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua:401: CL8 operation refused while pending",
+       "line": 147
+      }
+     ]
+    },
+    {
+     "turn": 132,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T132-0",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-1",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
       }
      ],
      "failed_callbacks": null
