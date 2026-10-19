@@ -1,3 +1,40 @@
+# C5o
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, runs 1 (cl18) and 2
+(cl18 + cl19).** One M3 turn through the original UI on both bundles: client-owned failures fixed, and every
+remaining failure attributed to its window, line and owner. H08 judged by the C4v rule, and M4 begun.
+
+- **C5b audit per bundle: cl18 59 → 58, cl19 58 → 4** (gate build-13, exe `85cd6ef7`, core `802c7421`).
+  Client-owned fixes: (run 1) the Lua-fired `SerialEventExitCityScreen` now runs inside the Library response
+  (CityView.lua:2766); (run 2) the client's dispatcher follows CL19's table whenever the core exports
+  `civ5core_ui_enable_c5p_stream`. Under that table the stream is enabled at load, one native frame is drain →
+  [idle: cycle frame, drain] → `civ5core_ui_flush_dirty`, the direct rows 7/11/16/21–25 are delivered, and the
+  AI-progress callback only draws, because row 22 is the only producer of AIProcessingStarted/Ended. The 4
+  that remain are engine-owned: 2 × NotificationPanel.lua:1403 in the first AI frame of each end turn (the update
+  is armed by ActivePlayerTurnEnd, and the original returns at `IsGameCoreBusy()` before any read; CL20: the busy
+  predicate inside AI-progress callbacks); 1 × UnitPanel.lua:2002 `unit:GetID()` in the T130 returned choice
+  (CL20 admission); and 1 × `Network.SendUpdateCityCitizens` (CL20 command; the DLL reallocates citizens, so a
+  no-op would not be legitimate). UnitPanel.lua:486 is gone on cl19 (CL19 admission). Outside the five audited
+  panels: UnitMemberOverlay.lua:568 `unit:IsDead()` ×1022 (R129; CL20), CityBannerManager.lua:1597 ×138 on
+  the now-delivered `SpecificCityInfoDirty` rows, and InfoAddict reads, all refused in the returned choice.
+- **Gates.** cl18 build-06: M1 707/707, self-test 0, P2 `8f206612…` ×3, SV 915/22/131, M2 120/125, suites 32/32,
+  M3 2/2 + 5/5 → H130, refusals 4/4, repeat equal, C7d PASS. cl19 build-13: M1 707/707, self-test 0, P2
+  `8f206612…` ×3, SV 915/22/131, suites 34/34 (17 incl. `a6`), M3 2/2 + 5/5 → H130, **M2 119/125**: InGame
+  is lost because CL19 row 16 now delivers `UnitSelectionCleared`, and InGame's `OnUnitSelectionCleared`
+  calls `UI.CanSelectionListWork`, which has no provider in any contract (C4-NATIVEUI-10; request CL20/analyst).
+  Frames on cl19 differ from cl18 where the deliveries refresh state: Rome's production shows the Library in the
+  city list, plus the unit badges and the civ ribbon.
+- **H08 by rule (run 1, scale-1 1914×1051, 1x UITextures.fpk pages).** label extent PASS, 28/28 top-panel
+  rects PASS, five counters ±2 px PASS; Turn/Date ink 1 px off at one edge (unchanged, to keep P2); clock NOT
+  SYNCHRONIZED by rule (03:24 vs 23:54).
+- **M4.** From H130 the policy is: End Turn names the next item, a presented unit fortifies, production takes the
+  first original CityView item, and a returned diplomacy is answered with the control the contract names
+  (state 12 Back, 4 Cancel, 28 Button1 per R6 `WORK_WITH_US_RESPONSE`). T130 UNIT_ARCHER → T131; T131 End Turn
+  → Venice state 28 answered `diplomacy_choice 16 1` → T132 (worker: original Sleep, `sleep`) → T133: **3/10 at the
+  deadline** (build-14 dev10, still in the T133 End Turn). No unanswerable state was reached in dev10 (dev09 had stopped at the T132
+  worker before Sleep was added). Save/reload NOT RUN.
+- Evidence `stand/evidence/c5o-m3.json`; questions `client/spec/c5o-open-questions.md` (Q1, Q4, Q6, Q10, Q11).
+
 # A6 r5
 
 **Run 5c PARTIAL — ANALYST 14a, 19 October 2026.** Native Computer Use and D3D11

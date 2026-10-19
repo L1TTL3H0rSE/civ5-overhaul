@@ -6,9 +6,10 @@ std::string m3MissionCommand(const J &action, const J &mission) {
         "C5b action is not a loaded mission");
     require(action["ConfirmCommand"].type == J::Bool && !action["ConfirmCommand"].boolean(),
         "C5B-ACTION-CONFIRM: confirmation route is not qualified for this command");
-    require(action["Type"].str() == "MISSION_FORTIFY" && mission["Type"].str() == action["Type"].str(),
-        "C5B-ACTION: only the canonical native fortify mission is enabled; no raw mutator fallback");
-    return "fortify";
+    // C5o M4: MISSION_SLEEP for units without Fortify (CL5 command table: fortify/sleep through ResponsePushMission).
+    require((action["Type"].str() == "MISSION_FORTIFY" || action["Type"].str() == "MISSION_SLEEP") && mission["Type"].str() == action["Type"].str(),
+        "C5B-ACTION: only the native fortify and sleep missions are enabled; no raw mutator fallback");
+    return action["Type"].str() == "MISSION_SLEEP" ? "sleep" : "fortify";
 }
 std::string m3ReplyFailure(const J &reply, bool nullReply, const std::string &error, bool endTurn) {
     if (nullReply) return error.empty() ? "CL5 NULL reply without error text" : error;

@@ -124,6 +124,8 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     // C5j: End Turn may return the next turn's mandatory choice (H130); that is the boundary, not a failure.
     if (type == "end_turn" && providerState["m3_pending"].boolean() && reply["decision_kind"].str() == "mandatory_choice" &&
         providerState["c5j_end_turn_boundary"].boolean()) return reply;
+    // C5o M4: any returned decision ends the click; the M4 loop names the state (answer or stop).
+    if (type == "end_turn" && providerState["m3_pending"].boolean() && providerState["c5o_m4"].boolean()) return reply;
     require(!providerState["m3_pending"].boolean(), "C5B-PENDING: native decision retained without an answer; original popup/read bridge required; ordinary Lua is idle-only on CL6");
     require(reply["status"].str() == "ok", "CL5 command refused: " + reply.dump());
     refreshCoreUI(); return reply;
@@ -212,6 +214,49 @@ void LuaHost::deliverResumeRow(J &row, const std::string &event, const J &args) 
     }
     if (effects["c5n_resume_rows"].type != J::Array) effects["c5n_resume_rows"] = J::array();
     effects["c5n_resume_rows"].add(row);
+}
+// C5o: the CL19 table (host/CONTRACT.md "CL19 resume contract", core 802c7421), used only when the core exports
+// civ5core_ui_enable_c5p_stream. Returns false for rows this table leaves to the shared branches (notifications, CL6,
+// CL4 minimap and the CL18 direct rows 1-4, 18, 19 that CL19 keeps BINARY).
+static const J *payloadValue(const J &fields, const char *a, const char *b = NULL) {
+    if (fields.has(a)) return &fields[a];
+    return b && fields.has(b) ? &fields[b] : NULL;
+}
+static bool cl19Row(LuaHost &host, J &row) {
+    std::string name = row["name"].str(); J fields = payloadFields(row), args = J::array();
+    if (name == "ui.setDirty") {
+        int bit = (int)fields["e"].num(-1);
+        require(fields["e"].type == J::Number && fields["b"].type == J::Bool, "CL19 setDirty payload (e, b)");
+        if (bit == 12) host.deliverResumeRow(row, "Events.SerialEventScoreDirty", args);  // row 7: at its stream position
+        else row["disposition"] = fields["b"].boolean() ? "live dirty set; event from civ5core_ui_flush_dirty (CL19 row 5)" : "cancels before the flush (CL19 row 6)";
+    } else if (name == "CL19.InterfaceModeChanged") {  // row 11: (old, new) in payload order
+        for (size_t i = 0; i < row["payload"].a.size(); ++i) args.add(row["payload"][i]["value"]);
+        require(args.a.size() == 2, "CL19.InterfaceModeChanged payload (old, new)");
+        host.deliverResumeRow(row, "Events.InterfaceModeChanged", args);
+    } else if (name == "CL19.UnitSelectionCleared") host.deliverResumeRow(row, "Events.UnitSelectionCleared", args);  // row 16
+    else if (name == "ui.setCanEndTurn") host.deliverResumeRow(row, "Events.SerialEventEndTurnDirty", args);  // row 21
+    else if (name == "ui.PublishRemotePlayerTurnStart") host.deliverResumeRow(row, "Events.RemotePlayerTurnStart", args);  // row 23
+    else if (name == "ui.PublishRemotePlayerTurnEnd") host.deliverResumeRow(row, "Events.RemotePlayerTurnEnd", args);
+    else if (name == "ui.PublishPlayerTurnStatus") {  // row 22: 0 started, 1 ended, else nothing
+        const J *status = payloadValue(fields, "eStatus", "status"), *player = payloadValue(fields, "ePlayer", "player"),
+            *tag = payloadValue(fields, "pszTag", "tag");
+        require(status && player && status->type == J::Number && player->type == J::Number, "CL19 PublishPlayerTurnStatus payload");
+        int s = (int)status->num();
+        if (s == 0 || s == 1) {
+            args.add(*player); args.add(tag && tag->type == J::String ? J(tag->str().substr(0, 63)) : J(""));
+            host.deliverResumeRow(row, s == 0 ? "Events.AIProcessingStartedForPlayer" : "Events.AIProcessingEndedForPlayer", args);
+        } else row["disposition"] = "status " + J(s).dump() + ": no event (CL19 row 22)";
+    } else if (name == "ui.SetSpecificCityInfoDirty") {  // row 24: eUpdateType as passed
+        const J *city = payloadValue(fields, "pCity"), *type = payloadValue(fields, "eUpdateType");
+        const J *owner = city ? payloadValue(*city, "player", "owner") : NULL, *id = city ? payloadValue(*city, "id") : NULL;
+        if (!owner || !id || !type) row["disposition"] = "NOT RUN: no city in the payload (CL19 row 24: 1 per record with a city)";
+        else { args.add(*owner); args.add(*id); args.add(*type); host.deliverResumeRow(row, "Events.SpecificCityInfoDirty", args); }
+    } else if (name == "ui.updateCityScreen" || name == "ui.makeInterfaceDirty" || name == "ui.setInterfaceMode" ||
+               name == "ui.selectUnit" || name == "ui.ClearSelectionList" || name == "ui.setNoSelectionListCycle" || name == "ui.makeSelectionListDirty" ||
+               name == "ui.setCycleSelectionCounter" || name == "ui.changeCycleSelectionCounter") {
+        row["disposition"] = "no direct event; nested records carry it (CL19 rows 10-16, 20)";
+    } else return false;
+    return true;
 }
 void resumeContractSelfTest() {
     require(resumeContract().type == J::Array, "C5n resume contract table shape");
@@ -442,6 +487,11 @@ void LuaHost::initializeCoreFramework() {
     lua_setglobal(state, "GameCore");
     accepted(bridge<decltype(&civ5core_lua_init_framework)>("civ5core_lua_init_framework")(coreHandle, state));
     frameworkReady = true;
+    // C5o: CL19's opt-in, once at load after the CL4/CL6 install; a core without the export keeps CL18's stream.
+    typedef int (__cdecl *EnableStream)(civ5core_handle);
+    if (EnableStream enable = (EnableStream)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_enable_c5p_stream")) {
+        accepted(enable(coreHandle)); providerState["c5o_c5p_stream"] = true;
+    }
     effects["cl4_framework"] = "registered on client root; VPUI context loading recorded separately";
     effects["cl4_callbacks"] = J::array();
     effects["cl4_inputs"] = J::array();
@@ -539,9 +589,39 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         svDiskGate("CL4 notification update audit snapshots");
         accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
     }
+    if (!choice && providerState["c5o_city_screen_down"].boolean()) {
+        // C5o: CL17 client item 3 (CL6 transition when CityView closes), outside any returned choice. The exit itself
+        // already reached its listeners from Lua, so the echoed CL6.CityScreenChanged(false) is retained, not re-delivered.
+        providerState["c5o_city_screen_down"] = false; stage = "civ5core_ui_set_city_screen(0)";
+        if (copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle))["city_screen_up"].boolean()) {
+            providerState["c5o_exit_echo"] = true; setCoreCityScreen(*this, false);
+        }
+    }
     std::vector<int> dirty;  // CL18: this frame's pending true bits, in first-set order
+    bool c5p = providerState["c5o_c5p_stream"].boolean();
     if (providerState["c5n_interface_mode"].type != J::Number)
         providerState["c5n_interface_mode"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle))["interface_mode"];
+    auto cycleFrame = [&](std::string &stage) {
+        // CL18: one cycle frame per idle frame with the user's AutoUnitCycle; what it publishes is the next frame.
+        typedef const char *(__cdecl *Cycle)(civ5core_handle, int);
+        Cycle cycle = (Cycle)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_cycle_frame");
+        J row = J::object();
+        if (!cycle) row["disposition"] = "NOT RUN: civ5core_ui_cycle_frame absent from this core";
+        else {
+            // The same value OptionsManager.GetAutoUnitCycle() answers the installed Lua (options.cpp, owner UserSettings).
+            J option = providerState[providerState.has("current_options") ? "current_options" : "committed_options"]["GetAutoUnitCycle"];
+            require(option.type == J::Bool || option.type == J::Number, "CL18 AutoUnitCycle option read");
+            int automatic = option.type == J::Bool ? (option.boolean() ? 1 : 0) : (option.num() != 0 ? 1 : 0);
+            stage = "civ5core_ui_cycle_frame"; row = copied(cycle(coreHandle, automatic)); row["auto_unit_cycle_option"] = option;
+        }
+        if (effects["c5n_cycle_frames"].type != J::Array) effects["c5n_cycle_frames"] = J::array();
+        if (effects["c5n_cycle_frames"].a.size() < 64) effects["c5n_cycle_frames"].add(row);
+    };
+    // CL19 F1: drain until [], [idle: cycle frame, drain again], flush. CL18: drain, flush, cycle (published next frame).
+    // A returned diplomacy keeps the engine operation open: drain only; the live dirty set waits for the next flush.
+    bool diplomacy = providerState["m3_pending"].boolean() && !choice;
+    for (int pass = 0; pass < (c5p && !choice && !diplomacy ? 2 : 1); ++pass) {
+    if (pass) cycleFrame(stage);
     for (;;) {
         J batch;
         if (effects["cl4_deferred_callbacks"].type == J::Array && !effects["cl4_deferred_callbacks"].a.empty()) {
@@ -555,7 +635,8 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             row["client_sequence"] = sequence++;
             row["disposition"] = "NOT RUN: callback-to-Lua mapping/visibility requires contract";
             std::string name = row["name"].str();
-            if (name == "ui.AddNotification" || name == "ui.RemoveNotification") {
+            if (c5p && cl19Row(*this, row)) {
+            } else if (name == "ui.AddNotification" || name == "ui.RemoveNotification") {
                 J args = notificationArgs(row);
                 bool add = name == "ui.AddNotification";
                 // C5j: the cache read is refused inside a returned mandatory choice; the legal envelope names the player.
@@ -587,9 +668,14 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 J fields = J::object();
                 for (size_t j = 0; j < row["payload"].a.size(); ++j) fields[row["payload"][j]["name"].str()] = row["payload"][j]["value"];
                 require(fields["up"].type == J::Bool, "CL6 city transition boolean payload");
+                if (!fields["up"].boolean() && providerState["c5o_exit_echo"].boolean()) {
+                    providerState["c5o_exit_echo"] = false;
+                    row["disposition"] = "retained: the Lua-fired SerialEventExitCityScreen already reached its listeners (CL17)";
+                } else {
                 row["lua_event"] = fields["up"].boolean() ? "Events.SerialEventEnterCityScreen" : "Events.SerialEventExitCityScreen";
                 row["lua_args"] = J::array(); row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
                 dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered";
+                }
             } else if (name == "ui.AddPopup" && row["payload"].a.size() == 1 && row["payload"][0]["value"].type == J::Object) {
                 // C5k: the engine's CvPopupInfo reaches Events.SerialEventGameMessagePopup as one table. Only the
                 // fields the info carries are set; Choice1..3, Data4/5 and Priority defaults are UNKNOWN (left nil).
@@ -600,6 +686,11 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 for (auto i = popup.o.begin(); i != popup.o.end(); ++i) require(i->second.type != J::Null, "C5k CvPopupInfo field missing: " + i->first);
                 row["lua_event"] = "Events.SerialEventGameMessagePopup"; row["lua_args"] = J::array(); row["lua_args"].add(popup);
                 row["unset_fields"] = "Choice1 Choice2 Choice3 Data4 Data5 Priority (defaults UNKNOWN)";
+                if (c5p) {  // CL19 row 25: Data4 = iFlags, Data5 = 0, Priority = 10000; Choice1..3 stay absent (INTERIM)
+                    require(info["iFlags"].type == J::Number, "CL19 CvPopupInfo iFlags missing");
+                    J &lua = row["lua_args"][0]; lua["Data4"] = info["iFlags"]; lua["Data5"] = 0; lua["Priority"] = 10000;
+                    row["unset_fields"] = "Choice1 Choice2 Choice3 (CL19 row 25 INTERIM)";
+                }
                 row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
                 try { dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered"; }
                 catch (const std::exception &e) { row["disposition"] = "delivery failed"; row["error"] = e.what(); }
@@ -645,25 +736,30 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             effects["cl4_callbacks"].add(row);
         }
     }
-    for (size_t i = 0; i < dirty.size(); ++i) if (dirtyTransport(dirty[i])) {
-        J row = J::object(); row["name"] = "ui.setDirty (frame)"; row["bit"] = dirty[i]; row["client_sequence"] = sequence++;
-        deliverResumeRow(row, dirtyTransport(dirty[i]), J::array());
     }
-    if (!choice) {
-        // CL18: one cycle frame per idle frame with the user's AutoUnitCycle; what it publishes is the next frame.
-        typedef const char *(__cdecl *Cycle)(civ5core_handle, int);
-        Cycle cycle = (Cycle)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_cycle_frame");
-        J row = J::object();
-        if (!cycle) row["disposition"] = "NOT RUN: civ5core_ui_cycle_frame absent from this core";
-        else {
-            // The same value OptionsManager.GetAutoUnitCycle() answers the installed Lua (options.cpp, owner UserSettings).
-            J option = providerState[providerState.has("current_options") ? "current_options" : "committed_options"]["GetAutoUnitCycle"];
-            require(option.type == J::Bool || option.type == J::Number, "CL18 AutoUnitCycle option read");
-            int automatic = option.type == J::Bool ? (option.boolean() ? 1 : 0) : (option.num() != 0 ? 1 : 0);
-            stage = "civ5core_ui_cycle_frame"; row = copied(cycle(coreHandle, automatic)); row["auto_unit_cycle_option"] = option;
+    if (c5p && diplomacy) {
+        if (effects["c5o_flushes"].type != J::Array) effects["c5o_flushes"] = J::array();
+        effects["c5o_flushes"].add("deferred: returned diplomacy (engine operation open)");
+    } else if (c5p) {
+        // CL19 rows 5, 8, 9: the engine's per-frame flush on its live dirty set, events in the returned order.
+        typedef const char *(__cdecl *Flush)(civ5core_handle);
+        Flush flush = (Flush)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_flush_dirty");
+        require(flush != NULL, "CL19 civ5core_ui_flush_dirty export missing");
+        stage = "civ5core_ui_flush_dirty"; J result = copied(flush(coreHandle));
+        require(result["events"].type == J::Array, "CL19 flush events array");
+        for (size_t i = 0; i < result["events"].a.size(); ++i) {
+            J row = J::object(); row["name"] = "civ5core_ui_flush_dirty"; row["bit"] = result["events"][i]["bit"];
+            std::string event = result["events"][i]["event"].str();  // the flush names the bare Lua event
+            row["client_sequence"] = sequence++; deliverResumeRow(row, event.compare(0, 7, "Events.") ? "Events." + event : event, J::array());
         }
-        if (effects["c5n_cycle_frames"].type != J::Array) effects["c5n_cycle_frames"] = J::array();
-        if (effects["c5n_cycle_frames"].a.size() < 64) effects["c5n_cycle_frames"].add(row);
+        result.o.erase("events"); if (effects["c5o_flushes"].type != J::Array) effects["c5o_flushes"] = J::array();
+        if (effects["c5o_flushes"].a.size() < 256) effects["c5o_flushes"].add(result);
+    } else {
+        for (size_t i = 0; i < dirty.size(); ++i) if (dirtyTransport(dirty[i])) {
+            J row = J::object(); row["name"] = "ui.setDirty (frame)"; row["bit"] = dirty[i]; row["client_sequence"] = sequence++;
+            deliverResumeRow(row, dirtyTransport(dirty[i]), J::array());
+        }
+        if (!choice) cycleFrame(stage);
     }
     stage = "civ5core_ui_notifications (cache)"; if (!choice) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
     writeText("client/out/m2-bridges.json", effects.dump() + "\n");
