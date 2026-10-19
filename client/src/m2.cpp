@@ -338,6 +338,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     m3InitializeSession(lua);
     lua.refreshCoreUI();
     svInitialize(lua);
+    lua.providerState["c6k_height"]=J();
+    lua.effects["c6k_height_binding"]=parseJson("{\"status\":\"UNRESOLVED-Z\",\"reason\":\"qualified static M2 capture absent\"}");
     J mapBasis=svRoot(lua,"local w,h=Map.GetGridSize(); return {width=w,height=h,wrap_x=Map.IsWrapX(),wrap_y=Map.IsWrapY()}");
     require(!mapBasis["wrap_y"].boolean(),"C6h loaded Y-wrap basis is outside the qualified domain");
     lua.providerState["loaded_state"]["native_map_provider_present"]=true;
@@ -352,6 +354,17 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         J sessionProfile=profile;sessionProfile["c4m_loaded_capture"]=args.count("--sv-loaded")!=0;
         strategic.start(core.handle, lua, sessionProfile, args.count("--cl5-command-check") != 0);
         lua.refreshCoreUI();
+        if (!strategicView && args.count("--m2-resume") && !args.count("--m3") && !args.count("--m4") &&
+            !args.count("--core-only") && !args.count("--cl5-command-check") && !args.count("--cl6-provider-check")) {
+            J binding;
+            try {
+                J blocker=svRoot(lua,"return Players[Game.GetActivePlayer()]:GetEndTurnBlockingType()");
+                binding=c6MeasuredBinding(core.report["save_before"].str(),strategic.report,strategic.plots,strategic.legal,(int)blocker.num(-1));
+            } catch(const std::exception &e) { binding=J::object();binding["status"]="UNRESOLVED-Z";binding["reason"]=e.what(); }
+            lua.providerState["c6k_height"]=binding;
+            binding["visible_plots"]=(int)std::count(binding["visible"].s.begin(),binding["visible"].s.end(),'1');
+            binding.o.erase("visible");binding.o.erase("legal");lua.effects["c6k_height_binding"]=binding;
+        }
         if (args.count("--sv-read-check")) { svCheckReads(strategic,lua);strategic.verifyReadOnly(); }
         if (args.count("--sv-command-check")) {
             require(args.count("--core-only"),"command experiment must be separate from the static capture");

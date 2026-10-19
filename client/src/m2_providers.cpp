@@ -10,8 +10,10 @@ int LuaHost::hudProviderCall(lua_State *L, Node *node, const std::string &name) 
         J result = J::array();
         if (!loaded["native_map_provider_present"].boolean()) for (int i = 0; i < 4; ++i) result.add(0);
         else result = loaded["world_conversions"][J(x).dump() + "," + J(y).dump()];
-        if (result.type==J::Null && providerState.has("world_basis"))
-            result=c6WorldTuple(providerState["world_basis"],c6Cube(x,y),providerState["world_terrain"]);
+        if (result.type==J::Null && providerState.has("world_basis")) {
+            result=c6MeasuredWorldTuple(*this,c6Cube(x,y),L,node);
+            if(result.type==J::Null) result=c6WorldTuple(providerState["world_basis"],c6Cube(x,y),providerState["world_terrain"]);
+        }
         require(result.a.size() == 4, "UNKNOWN qualified C6 GridToWorld coordinate result");
         for (int i = 0; i < 4; ++i) {
             if (i == 2 && result[i].type == J::Null) { unresolvedZ(L, node, name, "issued"); lua_pushnumber(L, std::numeric_limits<double>::quiet_NaN()); continue; }
