@@ -279,7 +279,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     Core core;
     require(args.count("--install") && args.count("--mods"), "M2 requires --install and --mods");
     Vfs v(args.find("--install")->second, args.find("--mods")->second, "client/spec", profile);
-    UI ui(v, physical.x, physical.y);
+    // C4-TEXT-07/C2-SCALE-05: the launcher scale picks the UI scale and page tier; P2 profiles stay scale 2.
+    const std::string launcherScale = profile["launcher_settings"]["launcher"]["scale"].str("2");
+    require(launcherScale == "1" || launcherScale == "2", "M2 launcher scale must be 1 or 2: " + launcherScale);
+    UI ui(v, physical.x, physical.y, launcherScale == "1" ? 1 : 2);
     // Compile the two renderer shaders before retaining the full UI execution
     // ledger and native game. Both shader and subsequent core-load gates remain.
     std::auto_ptr<Renderer> rendererOwner;

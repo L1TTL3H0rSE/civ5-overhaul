@@ -14,16 +14,20 @@ from sv_storage import copy_file, prepare_run, write
 
 
 def main():
+    # C5o: optional profile (e.g. the scale-1 m2-profile-scale1.json) and physical size.
     name = sys.argv[1]
+    profile_name = sys.argv[2] if len(sys.argv) > 2 else 'm2-profile.json'
+    physical = sys.argv[3] if len(sys.argv) > 3 else '3834x2120'
     assert name.replace('-', '').isalnum() and usage() + 2 * 1024**3 < 30 * 1024**3
-    root, out, profile = prepare_run(name, 'm2-profile.json')
+    root, out, profile = prepare_run(name, profile_name)
     for item in ('client.exe', 'r1_lua.dll', 'build.json'):
         copy_file(OUT / item, out / item)
     core = out / 'run'
     core.mkdir()
     save = identity(Path(profile['core']['save']['path']))
-    command = [out / 'client.exe', '--m2', '--profile', out / 'm2-profile.json', '--install', GAME, '--mods', MODS,
-               '--physical', '3834x2120', '--save', save['path'], '--core-output', core, '--m2-resume', '--m3']
+    command = [out / 'client.exe', '--m2', '--profile', out / profile_name, '--install', GAME, '--mods', MODS,
+               '--physical', physical, '--save', save['path'], '--core-output', core] + (
+               [] if 'hud' in sys.argv[4:] else ['--m2-resume', '--m3'])  # C5o: 'hud' = T128 HUD frames only (H08)
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0', CIV5_STATE_DUMP='1')
     disk_gate('core')
     started = time.time()
