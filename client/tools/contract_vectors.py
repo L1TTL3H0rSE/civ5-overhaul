@@ -537,6 +537,10 @@ def validate_c6j(spec):
     manifest_path = spec / "c6j-height.json"
     require(manifest_path.stat().st_size <= LIMIT, "c6j-height.json: exceeds 1 MiB")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+    for name in ("K1", "blend_offset_c", "cleared_weight"):
+        constant = manifest["constants"][name]
+        require(struct.pack("<f", constant["value"]) == struct.pack("<I", int(constant["f32_bits"], 16)),
+                "C6j " + name + ": float value/bits mismatch")
     rules = dict(re.findall(RULE_ROW, (spec / "c6j-height.md").read_text(encoding="utf-8"), re.M))
     declared = [r for f in manifest["families"] for r in f["rules"]]
     require(rules and rules == {r["id"]: r["provenance"] for r in declared}, "C6j manifest/contract rules")
@@ -750,8 +754,12 @@ def main():
     global FAMILIES, COMPUTATION, RULE_ROW
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
-    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6", "c6k", "c6n", "c6m", "c6o", "c6p", "c6q", "c6r", "c6s", "c6t", "c6u"), default="c2")
+    parser.add_argument("--suite", choices=("c2", "3d", "sv", "m4", "c5c", "c4l", "c6h", "c5e", "c4o", "c7c", "c4q", "c4s", "c6i", "c5p", "c6j", "c4v", "a6", "c6k", "c6n", "c6m", "c6o", "c6p", "c6q", "c6r", "c6s", "c6t", "c6u", "c6v"), default="c2")
     args = parser.parse_args()
+    if args.suite == "c6v":
+        from c6v_sample_check import validate
+        print(json.dumps(validate(Path(__file__).resolve().parents[1] / "spec", args.self_test)))
+        return
     if args.suite == "c6t":
         from c6t_delta_check import validate
         validate(Path(__file__).resolve().parents[1] / "spec", args.self_test)
