@@ -68,3 +68,23 @@ Controls are wired in the client as of 5ff4f3b.
   `research_choice` or `city_event_choice`. Both lie beyond the T132 stop.
 - **Also blocked:** T132's worker Sleep (C5q's original UnitPanel Sleep → `sleep`) is never reached, because the
   selection itself ends the process (Q1).
+
+## Q4. Save, reload and repeat at T132 on cl20: notes
+
+- **Save point:** dev02's T132 save point drew TopPanel T131. The last answer had returned the turn, and no idle
+  frame was drawn before SaveMenu; the engine HUD was already T132.
+  - Fix (97747cf): one idle frame before the save, as every M4 step starts.
+  - dev03: TopPanel shows "Turn: 132 700 BC".
+  - Save point = fresh load = same-process reload. observation, ui, hud and 15/15 hash-bound journals are equal;
+    hud_controls differ only in `CurrentTime`.
+- **Save name:** the name typed into SaveMenu keeps C5q's label ("C5q T132 …"). It is cosmetic and the hashes are
+  in the evidence.
+- **Autosave banner:** during the save, the M3 process shows the client banner "Save/load failed: native autosave
+  request delivery was not enabled before load". The turn-start autosave request is refused because the M3 profile
+  is not a private generation (C7d rule, host/core/private_services.cpp:202). The manual save is unaffected.
+  This is unchanged since C7d. Whether M3 runs should enable autosave requests is a policy question, not a cl20 one.
+- **Repeat dev03 = dev04:**
+  - R129 `b45766e9…` and H130 `a0c26a88…` are equal, and equal to C5q's and C5o's.
+  - All 18 checkpoints and the commands are equal. Live refusals 4/4 PASS.
+  - The T132 save checkpoints are equal (`CurrentTime` only).
+  - Frame PNGs are not byte-equal; the TopPanel clock differs.

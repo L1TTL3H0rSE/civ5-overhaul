@@ -88,6 +88,20 @@
   }
  },
  "audits": {
+  "c5r-build-01-m3-audit": {
+   "status": "BLOCKED",
+   "reason": "C5b M3-path original HUD context/callback failures remain",
+   "actions": 5,
+   "path_failures": 1,
+   "by_site": [
+    {
+     "lua": null,
+     "event": "update",
+     "diagnostic": "CL8 operation refused during a mandatory human choice",
+     "count": 1
+    }
+   ]
+  },
   "c5r-dev01-audit": {
    "status": "RUNNING",
    "reason": null,
@@ -146,6 +160,424 @@
   }
  },
  "m4": {
+  "dev03": {
+   "status": "PASS",
+   "stop": null,
+   "turns_completed": 2,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": "...ch/Core Files/Overrides/Includes/TechHelpInclude.lua:677: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
+       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+       "line": 491
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
+       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+       "line": 491
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/WorldView/UnitPanel",
+       "diagnostic": ".../(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:2006: CL8 operation refused during a mandatory human choice",
+       "line": 1988
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    }
+   ]
+  },
+  "dev04": {
+   "status": "PASS",
+   "stop": null,
+   "turns_completed": 2,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": "...ch/Core Files/Overrides/Includes/TechHelpInclude.lua:677: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
+       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+       "line": 491
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
+       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
+       "line": 491
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
+       "line": 1594
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/WorldView/UnitPanel",
+       "diagnostic": ".../(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:2006: CL8 operation refused during a mandatory human choice",
+       "line": 1988
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    }
+   ]
+  },
   "dev01": {
    "status": null,
    "stop": null,
@@ -584,457 +1016,9 @@
      "failed_callbacks": []
     }
    ]
-  },
-  "dev03": {
-   "status": "PASS",
-   "stop": null,
-   "turns_completed": 2,
-   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
-   "turns": [
-    {
-     "turn": 130,
-     "end_turn": 131,
-     "steps": [
-      {
-       "step": "m4-T130-0",
-       "kind": "production",
-       "blocking": null,
-       "end_turn_text": null,
-       "head": null,
-       "head_type": null,
-       "notification": 326,
-       "chosen": [
-        0,
-        81
-       ],
-       "diplomacy": null,
-       "dispatch": null,
-       "answer": null,
-       "offered": null
-      },
-      {
-       "step": "m4-T130-1",
-       "kind": null,
-       "blocking": -1,
-       "end_turn_text": "NEXT TURN",
-       "head": 1003,
-       "head_type": "UNIT_SHOSHONE_PATHFINDER",
-       "notification": -1,
-       "chosen": null,
-       "diplomacy": null,
-       "dispatch": null,
-       "answer": null,
-       "offered": null
-      }
-     ],
-     "failed_callbacks": [
-      {
-       "context": "InGame/WorldView/InfoCorner/TechPanel",
-       "diagnostic": "...ch/Core Files/Overrides/Includes/TechHelpInclude.lua:677: CL8 operation refused during a mandatory human choice",
-       "line": 47
-      },
-      {
-       "context": "InGame/YieldIconManager",
-       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
-       "line": 581
-      },
-      {
-       "context": "InGame/PlotHelpManager",
-       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
-       "line": 1212
-      },
-      {
-       "context": "InGame/CityView",
-       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
-       "line": 2461
-      },
-      {
-       "context": "InGame/YieldIconManager",
-       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
-       "line": 581
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
-       "line": 1594
-      },
-      {
-       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
-       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
-       "line": 491
-      },
-      {
-       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
-       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
-       "line": 491
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
-       "line": 1594
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
-       "line": 1594
-      },
-      {
-       "context": "InGame/PlotHelpManager",
-       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
-       "line": 1212
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
-       "line": 969
-      },
-      {
-       "context": "InGame/WorldView/UnitPanel",
-       "diagnostic": ".../(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:2006: CL8 operation refused during a mandatory human choice",
-       "line": 1988
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      }
-     ]
-    },
-    {
-     "turn": 131,
-     "end_turn": 132,
-     "steps": [
-      {
-       "step": "m4-T131-0",
-       "kind": null,
-       "blocking": -1,
-       "end_turn_text": "NEXT TURN",
-       "head": 1003,
-       "head_type": "UNIT_SHOSHONE_PATHFINDER",
-       "notification": -1,
-       "chosen": null,
-       "diplomacy": null,
-       "dispatch": null,
-       "answer": null,
-       "offered": null
-      },
-      {
-       "step": "m4-T131-1",
-       "kind": "diplomacy",
-       "blocking": null,
-       "end_turn_text": null,
-       "head": null,
-       "head_type": null,
-       "notification": null,
-       "chosen": null,
-       "diplomacy": {
-        "from": 16,
-        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
-        "state": 28
-       },
-       "dispatch": "PASS",
-       "answer": "discussiondialog.xml Button1",
-       "offered": [
-        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
-        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
-       ]
-      }
-     ],
-     "failed_callbacks": []
-    }
-   ]
-  },
-  "dev04": {
-   "status": "PASS",
-   "stop": null,
-   "turns_completed": 2,
-   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
-   "turns": [
-    {
-     "turn": 130,
-     "end_turn": 131,
-     "steps": [
-      {
-       "step": "m4-T130-0",
-       "kind": "production",
-       "blocking": null,
-       "end_turn_text": null,
-       "head": null,
-       "head_type": null,
-       "notification": 326,
-       "chosen": [
-        0,
-        81
-       ],
-       "diplomacy": null,
-       "dispatch": null,
-       "answer": null,
-       "offered": null
-      },
-      {
-       "step": "m4-T130-1",
-       "kind": null,
-       "blocking": -1,
-       "end_turn_text": "NEXT TURN",
-       "head": 1003,
-       "head_type": "UNIT_SHOSHONE_PATHFINDER",
-       "notification": -1,
-       "chosen": null,
-       "diplomacy": null,
-       "dispatch": null,
-       "answer": null,
-       "offered": null
-      }
-     ],
-     "failed_callbacks": [
-      {
-       "context": "InGame/WorldView/InfoCorner/TechPanel",
-       "diagnostic": "...ch/Core Files/Overrides/Includes/TechHelpInclude.lua:677: CL8 operation refused during a mandatory human choice",
-       "line": 47
-      },
-      {
-       "context": "InGame/YieldIconManager",
-       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
-       "line": 581
-      },
-      {
-       "context": "InGame/PlotHelpManager",
-       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
-       "line": 1212
-      },
-      {
-       "context": "InGame/CityView",
-       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
-       "line": 2461
-      },
-      {
-       "context": "InGame/YieldIconManager",
-       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
-       "line": 581
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
-       "line": 1594
-      },
-      {
-       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
-       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
-       "line": 491
-      },
-      {
-       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\InfoAddict (v 22)\\Lua/InfoAddictInit/InfoAddictDataManager",
-       "diagnostic": "mods/InfoAddict (v 22)/Lua/InfoAddictDataManager.lua:354: CL8 operation refused during a mandatory human choice",
-       "line": 491
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
-       "line": 1594
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:1597: CL8 operation refused during a mandatory human choice",
-       "line": 1594
-      },
-      {
-       "context": "InGame/PlotHelpManager",
-       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
-       "line": 1212
-      },
-      {
-       "context": "InGame/CityBannerManager",
-       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
-       "line": 969
-      },
-      {
-       "context": "InGame/WorldView/UnitPanel",
-       "diagnostic": ".../(3a) VP - EUI Compatibility Files/LUA/UnitPanel.lua:2006: CL8 operation refused during a mandatory human choice",
-       "line": 1988
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      },
-      {
-       "context": "InGame/StagingRoom",
-       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
-       "line": 902
-      }
-     ]
-    },
-    {
-     "turn": 131,
-     "end_turn": 132,
-     "steps": [
-      {
-       "step": "m4-T131-0",
-       "kind": null,
-       "blocking": -1,
-       "end_turn_text": "NEXT TURN",
-       "head": 1003,
-       "head_type": "UNIT_SHOSHONE_PATHFINDER",
-       "notification": -1,
-       "chosen": null,
-       "diplomacy": null,
-       "dispatch": null,
-       "answer": null,
-       "offered": null
-      },
-      {
-       "step": "m4-T131-1",
-       "kind": "diplomacy",
-       "blocking": null,
-       "end_turn_text": null,
-       "head": null,
-       "head_type": null,
-       "notification": null,
-       "chosen": null,
-       "diplomacy": {
-        "from": 16,
-        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
-        "state": 28
-       },
-       "dispatch": "PASS",
-       "answer": "discussiondialog.xml Button1",
-       "offered": [
-        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
-        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
-       ]
-      }
-     ],
-     "failed_callbacks": []
-    }
-   ]
   }
  },
  "save": {
-  "dev02": {
-   "status": "PASS",
-   "error": null,
-   "save": {
-    "client_sha256": "55b3da962bd3f1d647f5671b4cc5fc4d879c81252f219eca289a7a0ff3829091",
-    "kind": "manual",
-    "name": "C5q T132 11096",
-    "path": "E:/civ5-c5r-20261019/saves/manual/1dd5fd714716010-2b58-1.c5rt",
-    "sha256": "1f446da75e1b679c7e15138ee893d4caec0fff051248ad06044f6f5f016b9ac1"
-   },
-   "receipt": {
-    "path": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\dev02\\client\\out\\m4-ui.json",
-    "bytes": 5338,
-    "sha256": "c0236b71b2dc8cb7546f1d81fd4ac82f7fce2847d41c2be24fc01b575b36d870"
-   },
-   "checkpoints": {
-    "after-save": {
-     "sha256": "97bd9ebf538394cc889d7473c2cfcf271ac54f48da2de75bfafc4b859990df5b"
-    },
-    "before-save": {
-     "sha256": "97bd9ebf538394cc889d7473c2cfcf271ac54f48da2de75bfafc4b859990df5b"
-    }
-   },
-   "frames": {
-    "after-save": "af404563b12296af5c76c2fd646f9f4c67b0a917842550cc14500afbbff61695",
-    "game-menu": "af404563b12296af5c76c2fd646f9f4c67b0a917842550cc14500afbbff61695",
-    "save-menu": "7d2c7d203617a9b0c6b5b100af23c282b2ee9f9dbb62987c008623e98956b835",
-    "save-name": "1ac5e506f89922defa9de1533586b4b4e595c837fe4f476148d3dc9061564484"
-   }
-  },
   "dev03": {
    "status": "PASS",
    "error": null,
@@ -1093,6 +1077,36 @@
     "game-menu": "42b1bb7dc8b7fb8c10999908f0720577a4b2518165499bc07d5315266f256bf1",
     "save-menu": "4ebb703224d7f747fbde6a1860a039e77e243e1ccc39292842ee6b403f6308da",
     "save-name": "34428eb3adf79266c733102f35fb13c0b060abf27ec03e71aaa4dc680aaaeaeb"
+   }
+  },
+  "dev02": {
+   "status": "PASS",
+   "error": null,
+   "save": {
+    "client_sha256": "55b3da962bd3f1d647f5671b4cc5fc4d879c81252f219eca289a7a0ff3829091",
+    "kind": "manual",
+    "name": "C5q T132 11096",
+    "path": "E:/civ5-c5r-20261019/saves/manual/1dd5fd714716010-2b58-1.c5rt",
+    "sha256": "1f446da75e1b679c7e15138ee893d4caec0fff051248ad06044f6f5f016b9ac1"
+   },
+   "receipt": {
+    "path": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\dev02\\client\\out\\m4-ui.json",
+    "bytes": 5338,
+    "sha256": "c0236b71b2dc8cb7546f1d81fd4ac82f7fce2847d41c2be24fc01b575b36d870"
+   },
+   "checkpoints": {
+    "after-save": {
+     "sha256": "97bd9ebf538394cc889d7473c2cfcf271ac54f48da2de75bfafc4b859990df5b"
+    },
+    "before-save": {
+     "sha256": "97bd9ebf538394cc889d7473c2cfcf271ac54f48da2de75bfafc4b859990df5b"
+    }
+   },
+   "frames": {
+    "after-save": "af404563b12296af5c76c2fd646f9f4c67b0a917842550cc14500afbbff61695",
+    "game-menu": "af404563b12296af5c76c2fd646f9f4c67b0a917842550cc14500afbbff61695",
+    "save-menu": "7d2c7d203617a9b0c6b5b100af23c282b2ee9f9dbb62987c008623e98956b835",
+    "save-name": "1ac5e506f89922defa9de1533586b4b4e595c837fe4f476148d3dc9061564484"
    }
   }
  },
@@ -1358,7 +1372,103 @@
    "journals_unequal": []
   }
  },
- "gates": {},
+ "gates": {
+  "c5r-build-01": {
+   "status": "PARTIAL",
+   "executable": {
+    "path": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\checks-build-01\\client\\out\\client.exe",
+    "bytes": 13012480,
+    "sha256": "d35fc74fb034d8a214e83ea7d03ee1fc5146fb5687130799e5f2a712c6004bc3"
+   },
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 3371423895415,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 3371443523435,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 3371460036636,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m3": {
+    "status": "BLOCKED",
+    "reason": "C5b M3-path original HUD context/callback failures remain",
+    "decisions": 2,
+    "actions": 5,
+    "report": {
+     "path": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\checks-build-01\\client\\out\\m2-build-01-m3\\m3-ui-run.json",
+     "bytes": 24237475,
+     "sha256": "db5e3b642ba4ff8d7f4910135797118579670d8e4f0f1b982bab873fd334efda"
+    },
+    "pending_observation": {
+     "path": "E:\\civ5-c5r-20261019\\runs\\core\\runs\\checks-build-01\\client\\out\\core\\runs\\build-01-m3\\client\\out\\run\\obs_step_1_p0.json",
+     "bytes": 399344,
+     "sha256": "53d231f7dc8af8488fbb51b0a815b4aaa472bdbaddf1ea65c021a3e36cdea3ac"
+    }
+   },
+   "error": null,
+   "frames": [
+    {
+     "controls_path": "client/out/m2-controls-frame-1.json",
+     "controls_sha256": "49ef54d3f45c0692bc633f1717de6bb48dfc5c16b567a9d8db12de8313ab6231",
+     "path": "client/out/m2-frame-1.png",
+     "qpc_seconds": 337351.9613004,
+     "sha256": "00d820b3c48b20cf8c879ac187541214fc096fc33edf0d8604b5bb16fe7c068c",
+     "utc": 1792426195.154765
+    },
+    {
+     "controls_path": "client/out/m2-controls-frame-2.json",
+     "controls_sha256": "49ef54d3f45c0692bc633f1717de6bb48dfc5c16b567a9d8db12de8313ab6231",
+     "path": "client/out/m2-frame-2.png",
+     "qpc_seconds": 337368.2292745,
+     "sha256": "00d820b3c48b20cf8c879ac187541214fc096fc33edf0d8604b5bb16fe7c068c",
+     "utc": 1792426206.7322247
+    },
+    {
+     "controls_path": "client/out/m2-controls-frame-3.json",
+     "controls_sha256": "0b7331e1dac8061ac35fb9984468a0dc55c3c0d46e532071aee772f2ed2ec4d1",
+     "path": "client/out/m2-frame-3.png",
+     "qpc_seconds": 337379.8070625,
+     "sha256": "61ca87f3a1216a49ed4376e92bc3890c46ed6992a03f6ce005da83a3f758fe7d",
+     "utc": 1792426218.8421865
+    }
+   ],
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   }
+  }
+ },
  "repeat": {
   "c5r-repeat-dev03-dev04-equality": {
    "left": {
