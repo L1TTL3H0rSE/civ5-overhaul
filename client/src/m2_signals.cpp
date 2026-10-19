@@ -186,7 +186,15 @@ int LuaHost::nativeEventCall(lua_State *L, Node *node, const std::string &name) 
     pendingEvent.request["phase"] = method == "CallImmediate" ? "immediate" : "post"; pendingEvent.request["sequence"] = sequence++;
     if (!effects.has("native_event_requests")) effects["native_event_requests"] = J::array();
     effects["native_event_requests"].add(pendingEvent.request);
-    if (method == "CallImmediate") {
+    // C5o (CL17 client item 2, CL18 client item 3): the Lua-fired SerialEventExitCityScreen (CityView ExitCityScreen)
+    // reaches its listeners synchronously, i.e. inside the Library response where CL18 stages the selection.
+    bool exitCity = event == "Events.SerialEventExitCityScreen" && (method == "__call" || method == "Call");
+    if (exitCity) {
+        effects["native_event_requests"].a.back()["phase"] = "synchronous (CL17/CL18 Lua-fired exit)";
+        // CL17 client item 3: the CL6 city-screen transition when CityView closes; applied at the next admitted frame.
+        providerState["c5o_city_screen_down"] = true;
+    }
+    if (method == "CallImmediate" || exitCity) {
         consumeNativeEvent(pendingEvent);
         require(event != "Events.AudioPlay2DSound", "AudioPlay2DSound native-to-Lua delivery is rejected");
         dispatchEvent(event, pendingEvent.args);

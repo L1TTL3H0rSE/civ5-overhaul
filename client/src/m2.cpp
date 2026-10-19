@@ -312,10 +312,13 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     }
     lua.initializeCoreFramework();
     c4pInstallArtInfo(lua);
-    if(!args.count("--m4")) lua.checkCoreBridges();
+    if(!args.count("--m4") && !args.count("--m3")) lua.checkCoreBridges();
     else {
         J skipped=J::object();skipped["status"]="NOT RUN";
-        skipped["reason"]="Mutating CL4 selection qualification is excluded from persistence sessions; ordinary M2/M3 checks retain it.";
+        // C5o: the check's select/clear leaves the CL4 last-selected unit set; the original CityView exit listener reads
+        // UI.GetLastSelectedUnit (CityView.lua:2764), which is nil before the session's first selection (CL17).
+        skipped["reason"]=args.count("--m4") ? "Mutating CL4 selection qualification is excluded from persistence sessions; ordinary M2/M3 checks retain it." :
+            "Mutating CL4 selection qualification is excluded from original-controls M3 sessions: it would leave a client-made UI.GetLastSelectedUnit for CityView.lua:2764; plain M2 checks retain it.";
         lua.effects["cl4_bridge_check"]=skipped;
         writeText("client/out/m2-bridge-check.json",skipped.dump()+"\n");
     }

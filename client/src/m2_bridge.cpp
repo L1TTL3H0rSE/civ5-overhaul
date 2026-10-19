@@ -539,6 +539,14 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         svDiskGate("CL4 notification update audit snapshots");
         accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
     }
+    if (!choice && providerState["c5o_city_screen_down"].boolean()) {
+        // C5o: CL17 client item 3 (CL6 transition when CityView closes), outside any returned choice. The exit itself
+        // already reached its listeners from Lua, so the echoed CL6.CityScreenChanged(false) is retained, not re-delivered.
+        providerState["c5o_city_screen_down"] = false; stage = "civ5core_ui_set_city_screen(0)";
+        if (copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle))["city_screen_up"].boolean()) {
+            providerState["c5o_exit_echo"] = true; setCoreCityScreen(*this, false);
+        }
+    }
     std::vector<int> dirty;  // CL18: this frame's pending true bits, in first-set order
     if (providerState["c5n_interface_mode"].type != J::Number)
         providerState["c5n_interface_mode"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle))["interface_mode"];
@@ -587,9 +595,14 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 J fields = J::object();
                 for (size_t j = 0; j < row["payload"].a.size(); ++j) fields[row["payload"][j]["name"].str()] = row["payload"][j]["value"];
                 require(fields["up"].type == J::Bool, "CL6 city transition boolean payload");
+                if (!fields["up"].boolean() && providerState["c5o_exit_echo"].boolean()) {
+                    providerState["c5o_exit_echo"] = false;
+                    row["disposition"] = "retained: the Lua-fired SerialEventExitCityScreen already reached its listeners (CL17)";
+                } else {
                 row["lua_event"] = fields["up"].boolean() ? "Events.SerialEventEnterCityScreen" : "Events.SerialEventExitCityScreen";
                 row["lua_args"] = J::array(); row["listeners"] = (int)subscribers[row["lua_event"].str()].size();
                 dispatchEvent(row["lua_event"].str(), row["lua_args"]); row["disposition"] = "delivered";
+                }
             } else if (name == "ui.AddPopup" && row["payload"].a.size() == 1 && row["payload"][0]["value"].type == J::Object) {
                 // C5k: the engine's CvPopupInfo reaches Events.SerialEventGameMessagePopup as one table. Only the
                 // fields the info carries are set; Choice1..3, Data4/5 and Priority defaults are UNKNOWN (left nil).
