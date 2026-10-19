@@ -575,6 +575,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         // C5q: save at the last reached M4 turn through the original GameMenu/SaveMenu (C7d private providers).
         if (getenv("CIV5_C5Q_SAVE") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
             lua.providerState["m4_view"]["enabled"] = strategicView;  // the checkpoint records the HUD view, as the --m4 path does
+            // C5r: one idle frame first (as every M4 step starts), so a turn reached by the last answer is drawn (TopPanel T132, not T131).
+            lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
             m4Interact(ui, lua, renderer, scene, "m3-save");
         }
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return 2;
