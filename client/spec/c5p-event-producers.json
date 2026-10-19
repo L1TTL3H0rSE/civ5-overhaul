@@ -1010,7 +1010,7 @@
    "evidence": [
     "EXE-C5P-QUEUE"
    ],
-   "control_flow": "C6o/C6q identify normal gameplay/intermediate consumers and a local pump that calls gameplay, intermediate, then serial. C6q also qualifies buffer swap/reentry, the gameplay synchronization call boundary and supplied cross-queue examples. The complete application-frame relationship, record/replay, gameplay eligibility/retention/cancellation and native AI-phase busy values remain unresolved in these accepted contracts.",
+   "control_flow": "C6o/C6q identify normal gameplay/intermediate consumers and a local pump that calls gameplay, intermediate, then serial. C6q also qualifies buffer swap/reentry, the gameplay synchronization call boundary and supplied cross-queue examples. C6r further identifies selected root-entry actions and direct calls: an earlier distinct queue precedes a busy read that gates gameplay, then intermediate and serial are invoked before a separately gated state/helper pair. Complete application-frame frequency, callback traversal, record/replay, gameplay eligibility/retention/cancellation and native AI-phase busy values remain unresolved.",
    "boundary": "Local entry-point order is known; a complete frame policy and arbitrary cross-queue total order are not established. Follow c6q-event-routing.md and c6o-open-questions.md."
   }
  ],

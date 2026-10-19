@@ -1,3 +1,44 @@
+# C6r / C6s analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.** No product implementation.
+
+C6r qualifies five binary rules and two unknown boundaries for selected actions
+and direct calls of an enclosing root entry. Early admission and mode selection
+precede a busy-gated gameplay call, intermediate/serial and a single later gate
+for the state/helper pair. The earlier unnamed queue remains distinct. Fourteen
+literal projections and 22 corruptions pass. Review independently checks 6,144
+branch combinations, nine mode boundaries, all fourteen result substitutions,
+both EXE hashes and seven spans/3,167 bytes. The corrected wording distinguishes
+state actions from calls. Consumer admission/delivery, complete frame frequency,
+Lua callback execution, lifecycle and native AI busy remain outside scope.
+
+C6s compares selected parsed T128 fields with qualified T129 idle inputs. One
+ordinary FOREST-to-none difference does not change any of 20,740 derived scalar
+cells. Independent framing checks cover 28 chunks/73 DEFLATE blocks and the full
+inflated stream. A separate source-guided parser verifies all 19,588 plots,
+57 resource quantities, 64 team rows and the complete map suffix: 299 areas,
+98 landmasses, 17 continents and 148 rivers, including membership/backlinks.
+This is bounded map/selected-field evidence, not a complete semantic save loader.
+Area city/wonder discrepancies and the serialized hill bit are explicitly
+excluded as equality gates; no reason for their differences is inferred.
+Natural-wonder classification uses the captured feature catalog; the exact save
+writer DLL remains unknown. The public checker reuses accepted C6p semantics:
+16 literal pairs, nine input/scope rejections, 17 corruptions and LF/CRLF.
+Neither this comparison nor local coast-reader findings observe H6 entry or
+prove no intervening writes. Pre-H6 RNG and generated raw16 remain **0/7**.
+
+Acceptance: **55/55 commands PASS**, 25 suites plus self-tests. Unit discovery
+host/stand/bench/play 67/148/65/31, skipped 3/34/2/2 and one expected failure in bench.
+Native checks were not enabled; isolated tree has no legacy host executable/DB
+inputs. Patch application x86 11 / x64 17 PASS with existing whitespace warnings.
+Source/checker and legacy continuation reviews have no outstanding finding.
+Logs: `E:\civ5-c6r-20261019\analysis\integration`. Private next-block JVM/source
+work is separate evidence, not an enlargement of this public acceptance.
+
+The measured-height implementer still waits for accepted C5q main with the
+agreed world-provider/context7 boundary and engine:none. C6t/C6u names are
+protected for the next bounded analyst work; no Fable product file was changed.
+
 # C6p / C6q analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.** Two independently reviewed

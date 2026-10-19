@@ -24,6 +24,13 @@ The identified local pump calls gameplay, intermediate, then serial. Its
 supplied cross-queue examples do not establish one pump per application frame,
 complete gameplay record lifetime, or busy values inside AI callbacks.
 
+[c6r-root-order.md](c6r-root-order.md) now identifies an enclosing root
+entry with an earlier distinct queue, a later busy observation gating gameplay,
+intermediate/serial calls and a separate state/helper gate. This is a projection
+of selected actions and direct calls; it does not establish consumer delivery,
+nested callback behavior, frame frequency or a generic ContextPtr update rule.
+Its admission differs from the separate C6q local pump.
+
 **Client policy:** retain the existing CL stream/flush order as explicitly
 interim where the enclosing path is unresolved. Carry the C6q route correction
 and the CL requests in [c6o-open-questions.md](c6o-open-questions.md) into the

@@ -22,6 +22,11 @@ qualifies the scalar map-cell writer, padded coordinates and captured T129 idle
 fields for all 19,588 cells. The derived grid is not an observed H6 entry grid;
 indirect mutations, earlier RNG work and generated heights remain open.
 
+**C6s continuation, 19 October:** [c6s-save-scalar.md](c6s-save-scalar.md)
+qualifies the pinned T128 comparison: one ordinary feature differs, while all
+20,740 derived scalar cells agree. This does not observe H6 entry or close the
+indirect-write/RNG/generation boundary.
+
 Earlier C6k boundary, stated exactly:
 
 1. The height-blend dispatcher enters H6 through one of 39 CEG thiscall stubs. The code in

@@ -2916,6 +2916,46 @@ checks не включались; патчи x86 11 / x64 17; 23 набора и
 на E:, source/data/address граница сохранена. C6r/C6s заранее защищены; реализация высот
 ждёт принятого C5q main, world provider/context-7, engine: none. Решения §0 не менялись.
 
+### 8dj. C6r принята (19 октября, PARTIAL): enclosing root actions и прямые вызовы
+
+`client/spec/c6r-root-order.md/json`, `--suite c6r`: 5 BINARY + 2 UNKNOWN правила,
+14 literal projections, 22 corruptions. После prelude ранняя проверка current/pending
+задаёт admission; normal-route selector учитывает flags mask2 только на достигнутых
+путях. Отдельная ранняя очередь предшествует root busy read, который gates gameplay;
+затем вызываются intermediate/serial. Поздний единичный gate управляет state tick и
+post-state helper. Current identity supplied at call site, не выводится из promotion.
+Это selected actions/direct calls; consumer delivery и полный кадр не заявлены.
+
+Ревью исправило только терминологию action/call. Независимая матрица: 6 144 случая,
+9 проверок границ режима, 14 подмен результатов; полные хэши EXE и 7 участков
+общим размером 3 167 байт совпали.
+Фазы/частота кадров, callback execution, lifecycle и AI busy открыты. Приёмка — §8dk.
+
+### 8dk. C6s принята (19 октября, PARTIAL): pinned save и captured scalar inputs
+
+`client/spec/c6s-save-scalar.md/json`, `--suite c6s`: выбранные поля всех 19 588
+T128 плотов квалифицированно разобраны и сопоставлены с двумя same-load T129 dumps.
+На (127,80) FOREST→none; все 20 740 производных скалярных ячеек совпадают. Предикаты hills/mountain
+соответствуют getter semantics, NW берётся из captured feature catalog. Точный
+writer DLL, H6-entry, отсутствие промежуточных записей и coast/pre-H6 RNG неизвестны;
+генерация 0/7.
+
+Независимое ревью проверило framing (28 chunks / 73 blocks) и полную секцию карты:
+299 areas / 98 landmasses / 17 continents / 148 rivers, 57 ресурсных количеств и
+membership/backlinks. Это не полный семантический парсер save. Счётчики areas
+181/0 против 103/12 и расхождения serialized hill отдельно исключены как условия
+равенства; причины не установлены. Публичные примеры: 16 пар + 9 отказов,
+17 повреждений, LF/CRLF; переиспользуется принятый C6p helper.
+
+Общая приёмка C6r/C6s: source/checker/integration reviews без оставшихся замечаний;
+55/55 команд PASS, 25 наборов и self-test; unit discovery 67/148/65/31
+(skips 3/34/2/2, bench: один expected failure); native checks не включались;
+патчи 11/17 PASS. Логи: E:\civ5-c6r-20261019\analysis\integration.
+Уточнения C5p/C6o сохраняют границы root/local pump и действующую interim CL policy;
+CL-запросы в `client/spec/c6o-open-questions.md`. Реализация высот ждёт main после
+принятого C5q, world provider/context-7, engine: none. C6t/C6u защищены;
+новых решений §0 нет.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе).
