@@ -4,6 +4,12 @@
 plot-centre table (c6k-height-table.json) does **not** depend on it: the composed raster was
 measured directly.
 
+**C6l intake, 19 October:** the owner-prepared research copy is now available and
+the H6 target is identified, with agreement between the prepared provider and
+the resolver's recorded value. The boundary below describes the earlier C6k
+run; it does not prohibit current analysis. Placement semantics and seven-plot
+generation remain UNKNOWN. See [c6l-intake.md](c6l-intake.md).
+
 Boundary, stated exactly:
 
 1. The height-blend dispatcher enters H6 through one of 39 CEG thiscall stubs. The code in
@@ -22,7 +28,8 @@ decision 142. In that copy the stubs are resolved, so H6 can be read statically 
 checked against this run's measured raster (sha in c6k-height-table.json). The minimum check
 is the seven named plots, raw16 values 15245, 15254, 15351, 23763, 15340, 9766, 9793.
 
-Measured facts a future H6 rule must reproduce (vectors in contract-vectors/c6k-height.json):
+Measured facts a future H6 rule must reproduce (the table is checked by `--suite c6k`;
+the earlier reference to `contract-vectors/c6k-height.json` did not name a delivered file):
 - the southwest coast plot reads raw16 9766, the C6j Coast 21 piece texel value. Water plots
   therefore carry exact piece texels at their centre;
 - 27 of 19,588 plot centres read the uncovered value 15423;

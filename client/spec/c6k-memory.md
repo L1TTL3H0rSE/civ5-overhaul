@@ -48,7 +48,12 @@ because .text is identical. The memory image was only used for data.
 | Plot-centre z, 19,588 plots | MEASURED (raster) + BINARY (index arithmetic) | c6k-height-table.json |
 | Basis matrix, sx, sy, sz, ox, oy | MEASURED | Live transform object, the one the world tail reads |
 | Placement stage H6 | UNKNOWN | Boundary: CEG-computed call target (c6k-placement.md) |
-| Camera, queues | see c6k-camera.md, c6k-queues.md | |
+| Camera, queues | NOT DELIVERED in C6k | The referenced c6k-camera.md and c6k-queues.md are absent at de0fe35; no result is implied |
 
 The memory gate was respected for every JVM start (C6j runner: free commit room ≥ 6144 MB,
 free physical minus heap ≥ 4096 MB, heap 2560 MB). No gate waits.
+
+C6l intake (19 October): the measured table now has a dedicated `--suite c6k`
+acceptance check and a [contract-only implementer handoff](c6k-height-handoff.md).
+The prepared research input opens the former H6 target boundary; see
+[c6l-intake.md](c6l-intake.md). H6 semantics are still UNKNOWN.
