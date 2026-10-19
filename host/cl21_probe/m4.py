@@ -13,7 +13,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from common import ROOT,WORK,cl3,disk_wait,gate
+from common import ROOT,WORK,cl3,disk_wait,gate,STATIC_YIELDS
 from host.cl5_probe.run import choose_mandatory
 
 # R6 rows (host/CONTRACT.md "R6 mandatory diplomacy during end_turn"): state -> (choice, original control).
@@ -230,6 +230,7 @@ def save(core, out, report, m4):
     m4['save_unchanged'] = before['state'] == after['state'] and before['observation'] == after['observation']
     m4['saved'] = dict(state=after['state'], observation_sha256=digest(after['observation']), file=cl3.info(checkpoint))
     cl3.write(out / 'saved-observation.json', after['observation'])
+    saved_yields = core.execute(STATIC_YIELDS, 1)[0]
     print('M4 saved', m4['saved'], flush=True)
     name = out.name + '-reload'
     with (out / 'fresh-process.log').open('wb') as log:
@@ -247,6 +248,24 @@ def save(core, out, report, m4):
     if not m4['reload_state_equal'] and kept.is_file() and loaded.is_file():
         m4['reload_state_diff'] = diff(kept, loaded); cl3.write(out / 'reload-state-diff.json', m4['reload_state_diff'])
         print('M4 reload diff', {k: m4['reload_state_diff'][k] for k in ('changed_bytes', 'sections')}, flush=True)
+    loaded_yields = fresh.get('static_yields') or []
+    key = lambda r: (r['player'], r['city'])
+    before_y = {key(r): r for r in saved_yields}
+    m4['static_yield_differences'] = [dict(player=r['player'], city=r['city'], name=r['name'],
+        changed={i: [before_y[key(r)]['y'][i], v] for i, v in enumerate(r['y']) if before_y.get(key(r)) and before_y[key(r)]['y'][i] != v})
+        for r in loaded_yields if before_y.get(key(r)) and before_y[key(r)]['y'] != r['y']]
+    print('M4 static yields', m4['static_yield_differences'], flush=True)
+    if not m4['reload_state_equal'] and loaded.is_file():
+        # CL21 item 1: the load path's map step (RecalculateLandmasses) once in this continuing game, after the save.
+        cl3.signature(core.dll, 'civ5core_cl21_probe_recalculate_landmasses', c.c_int, [c.c_uint64])
+        core.checked(core.dll.civ5core_cl21_probe_recalculate_landmasses(core.handle))
+        post = state_hash(core, out, 'm4_post_load_step', keep=True)
+        stepped = out / 'core' / 'state_cl10_m4_post_load_step.bin'
+        m4['post_load_step'] = dict(state=post, equal_to_reload=post == fresh.get('state'),
+            static_yields_equal_to_reload=core.execute(STATIC_YIELDS, 1)[0] == loaded_yields,
+            diff_to_reload=None if post == fresh.get('state') else diff(stepped, loaded))
+        print('M4 post-load step', {k: v for k, v in m4['post_load_step'].items() if k != 'diff_to_reload'}, flush=True)
+        if stepped.is_file(): stepped.unlink()
     for path in (kept, loaded):
         if path.is_file(): path.unlink()
     m4['status'] = 'PASS' if child.returncode == 0 and m4['reload_state_equal'] and m4['reload_observation_equal'] else 'FAIL'

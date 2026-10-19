@@ -8,7 +8,7 @@ import os
 import sys
 import time
 from pathlib import Path
-from common import ROOT,WORK,BUNDLE,cl3,configure
+from common import ROOT,WORK,BUNDLE,cl3,configure,STATIC_YIELDS
 sys.path.insert(0,str(ROOT/'host/cl10_probe'))
 from pregame import Probe
 
@@ -31,6 +31,7 @@ def main():
     try:
         report['load']=core.open(out/'core',args.save,args.source/'mods.json')
         observation=core.json('observe')
+        report['static_yields']=core.execute(STATIC_YIELDS,1)[0]
         core.checked(core.dll.civ5core_cl10_probe_snapshot(core.handle,b'reload'))
         path=out/'core'/'state_cl10_reload.bin';data=path.read_bytes()  # kept for m4.py's byte diff, deleted there
         report.update(state=dict(sha256=hashlib.sha256(data).hexdigest(),bytes=len(data)),observation=observation,

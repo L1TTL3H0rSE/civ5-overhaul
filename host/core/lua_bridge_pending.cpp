@@ -71,6 +71,20 @@ const Cl8ReadList cl16WindowReads[] = {
     // CL20: IsDead (UnitMemberOverlay.lua:568 OnDimEvent, UnitShouldDimFlag in the R129 frame; C5o Q6) and GetID
     // (EUI UnitPanel.lua:2002 update, the T130 returned-choice frame; C5o Q1 b'): CvUnit::IsDead / GetID, const getters.
     {"Plot"," GetBuildProgress GetBuildTime GetBuildTurnsLeft "},
+    // CL21 item 2: EUI UnitPanel UpdateDisplayNow (UnitPanel.lua:1988) in the T130 returned choice with head unit 1003: after
+    // GetID (2002) the next read is Game.CanHandleAction (UpdateUnitActions, 1044; CvGame::canHandleAction, a query of the
+    // head unit's CanStartMission/canDoCommand/CanDoInterfaceMode), then UpdateUnitPortrait/Promotions/Stats/HealthBar
+    // (1171-1545): CvUnit const getters, CvUnit::isActionRecommended, Game.GetReligionName/GetTradeRoute, Plot
+    // GetImprovementType, City GetName (UpdateCityPortrait). Census state21-01; measured equal state in state21-02.
+    {"Game"," CanHandleAction GetReligionName GetTradeRoute GetGameTurn "},
+    {"Unit"," GetX GetY ExperienceNeeded GetBaseCombatStrength GetBaseRangedCombatStrength GetBuilderStrength GetChargesLeft GetCivilizationType GetConversionStrength GetDomainType GetExperience GetLevel GetName GetNameKey GetNameNoDesc GetOwner GetPromotionDuration GetReligion GetSpreadsLeft GetTourismBlastLength GetTourismBlastStrength GetTradeRouteIndex GetTurnPromotionGained GetUnitType HasName IsActionRecommended IsGreatPerson IsHasPromotion IsRecalledTrader Range "},
+    {"Plot"," GetImprovementType "},
+    {"City"," GetName "},
+    // CL21 item 4: CityBannerManager.lua:1597 (SpecificCityInfoDirty listener; CvPlot::GetPlotIndex) and CultureOverview
+    // (VP Overrides, SerialEventCityInfoDirty / GreatWorksScreenDirty; 1679 GetSwappableGreatWriting): census state21-01.
+    {"Plot"," GetPlotIndex "},
+    {"Game"," GetNumArchaeologySites "},
+    {"Player"," GetGreatWorks GetSwappableGreatWriting GetSwappableGreatArt GetSwappableGreatArtifact GetSwappableGreatMusic "},
     {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
 };
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
@@ -87,6 +101,13 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         if(lua_gettop(L)!=2 || lua_type(L,1)!=LUA_TNUMBER || lua_type(L,2)!=LUA_TNUMBER) return false;
         double advisor=lua_tonumber(L,2);
         return advisor>=0 && advisor<NUM_ADVISOR_TYPES && advisor==(int)advisor;
+    }
+    // CL21 item 4: CultureOverview's great-work reads; CvGameCulture indexes its vector by the argument after an upper-bound
+    // test only, so the index must be a nonnegative int32.
+    if(!strcmp(type,"Game") && (!strcmp(name,"GetGreatWorkCreator") || !strcmp(name,"GetGreatWorkEraShort"))) {
+        if(lua_gettop(L)!=1 || lua_type(L,1)!=LUA_TNUMBER) return false;
+        double index=lua_tonumber(L,1);
+        return index>=0 && index<=INT_MAX && index==(int)index;
     }
     for(unsigned i=0;i<sizeof cl16WindowReads/sizeof *cl16WindowReads;++i)
         if(!strcmp(type,cl16WindowReads[i].type) && strstr(cl16WindowReads[i].names,(" "+std::string(name)+" ").c_str())) return true;

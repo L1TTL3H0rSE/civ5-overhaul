@@ -116,3 +116,10 @@ def loaded_gamecore():
     path=c.create_unicode_buffer(32768);assert kernel.GetModuleFileNameW(module,path,len(path))
     assert Path(path.value).resolve()==(BUNDLE/'CvGameCore_Expansion2.dll').resolve(),path.value
     return c.CDLL('CvGameCore_Expansion2.dll',handle=module)
+
+
+# CL21 item 1: CvCity::m_aiStaticCityYield of every city through City:GetYieldRateTimes100 (it returns the cached
+# static yield: CvCity::getYieldRateTimes100 with bUseCachedValue = true), idle read.
+STATIC_YIELDS = ('local r={} for p=0,63 do local pl=Players[p] if pl and pl:IsEverAlive() then for c in pl:Cities() do local y={} '
+    'for i=0,16 do local ok,v=pcall(c.GetYieldRateTimes100,c,i) y[#y+1]=ok and v or false end '
+    'r[#r+1]={player=p,city=c:GetID(),name=c:GetName(),y=y} end end end return r')

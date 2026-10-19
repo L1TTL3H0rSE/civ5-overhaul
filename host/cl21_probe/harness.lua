@@ -115,6 +115,12 @@ CL16ListenerErrors = {}
 Events = Events or eventTable('Events')
 -- Engine-provided shared table and alias the original UI expects; both hold no game state.
 MapModData = MapModData or {}
+-- CL21: InfoAddict's per-save mod data (Modding.OpenSaveData, a client/mod service, not engine state): an inert stand-in
+-- whose queries return no rows and whose values are unset.
+Modding = Modding or {}
+Modding.OpenSaveData = Modding.OpenSaveData or function()
+	return {Query=function() return function() end end, GetValue=function() return nil end, SetValue=function() end}
+end
 -- CL16: the client's checkedLocaleKey (lua_host.cpp) coerces the key with luaL_checkstring before the core.
 if Locale and not CL16LocaleWrapped then
 	CL16LocaleWrapped = true
@@ -250,6 +256,11 @@ end
 local function query(sql, ...)
 	local args, n = {...}, 0
 	sql = sql:gsub('%?', function() n = n + 1; return sqlLiteral(args[n]) end)
+	-- CL21: SQLite named parameters (CPK.Util.Color `:type`): one parameter per distinct name, in order of first use.
+	if select('#', ...) > n then  -- only when arguments remain after the positional ones
+		local named = {}
+		sql = sql:gsub(':([%a_][%w_]*)', function(name) if not named[name] then n = n + 1; named[name] = n end return sqlLiteral(args[named[name]]) end)
+	end
 	local list = assert(loadstring(CL15Query(sql), '=DB.Query'))(); local i = 0
 	return function() i = i + 1; return list[i] end
 end
