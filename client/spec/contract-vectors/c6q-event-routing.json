@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "suite": "c6q",
+  "evidence_scope": "Supplied inputs only; no game, engine or client execution. Normal queue modes, valid records, stable queue context and no concurrent producers. Callback posts have the listed order and no other effects. Gameplay retained/new batches are supplied outcomes, not an eligibility algorithm. Synchronization outputs identify selected call paths only. No full-frame, AI-phase busy, wait-completion or runtime acceptance claim.",
+  "vectors": [
+    {
+      "id": "C6Q-V01",
+      "rule": "C6Q-ROUTE-01",
+      "operation": "route",
+      "input": {
+        "producer": "native_status",
+        "status": 0
+      },
+      "expected": {
+        "queue": "intermediate",
+        "event": "AIProcessingStartedForPlayer"
+      }
+    },
+    {
+      "id": "C6Q-V02",
+      "rule": "C6Q-ROUTE-01",
+      "operation": "route",
+      "input": {
+        "producer": "native_status",
+        "status": 1
+      },
+      "expected": {
+        "queue": "intermediate",
+        "event": "AIProcessingEndedForPlayer"
+      }
+    },
+    {
+      "id": "C6Q-V03",
+      "rule": "C6Q-ROUTE-01",
+      "operation": "route",
+      "input": {
+        "producer": "native_status",
+        "status": 2
+      },
+      "expected": {
+        "queue": "intermediate",
+        "event": "native_status_2_name_unknown"
+      }
+    },
+    {
+      "id": "C6Q-V04",
+      "rule": "C6Q-ROUTE-01",
+      "operation": "route",
+      "input": {
+        "producer": "native_status",
+        "status": -1
+      },
+      "expected": {
+        "queue": null,
+        "event": null
+      }
+    },
+    {
+      "id": "C6Q-V05",
+      "rule": "C6Q-ROUTE-02",
+      "operation": "route",
+      "input": {
+        "producer": "lua_ai_start"
+      },
+      "expected": {
+        "queue": "intermediate",
+        "event": "AIProcessingStartedForPlayer"
+      }
+    },
+    {
+      "id": "C6Q-V06",
+      "rule": "C6Q-ROUTE-02",
+      "operation": "route",
+      "input": {
+        "producer": "lua_ai_end"
+      },
+      "expected": {
+        "queue": "intermediate",
+        "event": "AIProcessingEndedForPlayer"
+      }
+    },
+    {
+      "id": "C6Q-V07",
+      "rule": "C6Q-ROUTE-03",
+      "operation": "route",
+      "input": {
+        "producer": "native_active_start"
+      },
+      "expected": {
+        "queue": "gameplay",
+        "event": "ActivePlayerTurnStart"
+      }
+    },
+    {
+      "id": "C6Q-V08",
+      "rule": "C6Q-ROUTE-03",
+      "operation": "route",
+      "input": {
+        "producer": "ui_score_setter"
+      },
+      "expected": {
+        "queue": "gameplay",
+        "event": "SerialEventScoreDirty"
+      }
+    },
+    {
+      "id": "C6Q-V09",
+      "rule": "C6Q-MIDDLE-01",
+      "operation": "middle",
+      "input": {
+        "pending": [],
+        "previous_delivery": [],
+        "callback_posts": {},
+        "reenter_from": [],
+        "passes": 1,
+        "lock_available": true
+      },
+      "expected": {
+        "delivery": [
+          []
+        ],
+        "cleared": [
+          []
+        ],
+        "pending": [],
+        "previous_delivery": [],
+        "reentry_delivery": []
+      }
+    },
+    {
+      "id": "C6Q-V10",
+      "rule": "C6Q-MIDDLE-01",
+      "operation": "middle",
+      "input": {
+        "pending": [
+          "A"
+        ],
+        "previous_delivery": [
+          "OLD"
+        ],
+        "callback_posts": {},
+        "reenter_from": [],
+        "passes": 1,
+        "lock_available": false
+      },
+      "expected": {
+        "delivery": [
+          []
+        ],
+        "cleared": [],
+        "pending": [
+          "A"
+        ],
+        "previous_delivery": [
+          "OLD"
+        ],
+        "reentry_delivery": []
+      }
+    },
+    {
+      "id": "C6Q-V11",
+      "rule": "C6Q-MIDDLE-02",
+      "operation": "middle",
+      "input": {
+        "pending": [
+          "A",
+          "B"
+        ],
+        "previous_delivery": [
+          "OLD"
+        ],
+        "callback_posts": {
+          "A": [
+            "C",
+            "D"
+          ],
+          "B": [
+            "E"
+          ]
+        },
+        "reenter_from": [
+          "A"
+        ],
+        "passes": 1,
+        "lock_available": true
+      },
+      "expected": {
+        "delivery": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "cleared": [
+          [
+            "OLD"
+          ]
+        ],
+        "pending": [
+          "C",
+          "D",
+          "E"
+        ],
+        "previous_delivery": [
+          "A",
+          "B"
+        ],
+        "reentry_delivery": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "C6Q-V12",
+      "rule": "C6Q-MIDDLE-02",
+      "operation": "middle",
+      "input": {
+        "pending": [
+          "A"
+        ],
+        "previous_delivery": [
+          "OLD"
+        ],
+        "callback_posts": {
+          "A": [
+            "B"
+          ]
+        },
+        "reenter_from": [],
+        "passes": 2,
+        "lock_available": true
+      },
+      "expected": {
+        "delivery": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "cleared": [
+          [
+            "OLD"
+          ],
+          [
+            "A"
+          ]
+        ],
+        "pending": [],
+        "previous_delivery": [
+          "B"
+        ],
+        "reentry_delivery": []
+      }
+    },
+    {
+      "id": "C6Q-V13",
+      "rule": "C6Q-SYNC-02",
+      "operation": "sync",
+      "input": {
+        "native_busy_result": false,
+        "backend": "shared",
+        "worker_present": false,
+        "same_executor": false
+      },
+      "expected": {
+        "path": "none"
+      }
+    },
+    {
+      "id": "C6Q-V14",
+      "rule": "C6Q-SYNC-02",
+      "operation": "sync",
+      "input": {
+        "native_busy_result": true,
+        "backend": "shared",
+        "worker_present": false,
+        "same_executor": true
+      },
+      "expected": {
+        "path": "none"
+      }
+    },
+    {
+      "id": "C6Q-V15",
+      "rule": "C6Q-SYNC-02",
+      "operation": "sync",
+      "input": {
+        "native_busy_result": true,
+        "backend": "shared",
+        "worker_present": false,
+        "same_executor": false
+      },
+      "expected": {
+        "path": "shared_synchronization_path"
+      }
+    },
+    {
+      "id": "C6Q-V16",
+      "rule": "C6Q-SYNC-02",
+      "operation": "sync",
+      "input": {
+        "native_busy_result": true,
+        "backend": "worker",
+        "worker_present": false,
+        "same_executor": false
+      },
+      "expected": {
+        "path": "none"
+      }
+    },
+    {
+      "id": "C6Q-V17",
+      "rule": "C6Q-SYNC-02",
+      "operation": "sync",
+      "input": {
+        "native_busy_result": true,
+        "backend": "worker",
+        "worker_present": true,
+        "same_executor": true
+      },
+      "expected": {
+        "path": "none"
+      }
+    },
+    {
+      "id": "C6Q-V18",
+      "rule": "C6Q-SYNC-02",
+      "operation": "sync",
+      "input": {
+        "native_busy_result": true,
+        "backend": "worker",
+        "worker_present": true,
+        "same_executor": false
+      },
+      "expected": {
+        "path": "worker_synchronization_path"
+      }
+    },
+    {
+      "id": "C6Q-V19",
+      "rule": "C6Q-SYNC-01",
+      "operation": "gameplay",
+      "input": {
+        "lock_available": false,
+        "retained_after_retirement": [
+          "R"
+        ],
+        "eligible_new": [
+          "A"
+        ],
+        "callback_posts": {}
+      },
+      "expected": {
+        "steps": [
+          "refuse_reentry"
+        ],
+        "delivered": [],
+        "new_pending": []
+      }
+    },
+    {
+      "id": "C6Q-V20",
+      "rule": "C6Q-SYNC-01",
+      "operation": "gameplay",
+      "input": {
+        "lock_available": true,
+        "retained_after_retirement": [],
+        "eligible_new": [],
+        "callback_posts": {}
+      },
+      "expected": {
+        "steps": [
+          "retirement",
+          "eligibility_transfer",
+          "dispatch_suffix",
+          "release_lock"
+        ],
+        "delivered": [],
+        "new_pending": []
+      }
+    },
+    {
+      "id": "C6Q-V21",
+      "rule": "C6Q-SYNC-01",
+      "operation": "gameplay",
+      "input": {
+        "lock_available": true,
+        "retained_after_retirement": [
+          "R"
+        ],
+        "eligible_new": [],
+        "callback_posts": {}
+      },
+      "expected": {
+        "steps": [
+          "retirement",
+          "eligibility_transfer",
+          "core_sync_helper",
+          "dispatch_suffix",
+          "release_lock"
+        ],
+        "delivered": [],
+        "new_pending": []
+      }
+    },
+    {
+      "id": "C6Q-V22",
+      "rule": "C6Q-SYNC-01",
+      "operation": "gameplay",
+      "input": {
+        "lock_available": true,
+        "retained_after_retirement": [
+          "R"
+        ],
+        "eligible_new": [
+          "A",
+          "B"
+        ],
+        "callback_posts": {
+          "R": [
+            "NO"
+          ],
+          "A": [
+            "C"
+          ],
+          "B": [
+            "D"
+          ]
+        }
+      },
+      "expected": {
+        "steps": [
+          "retirement",
+          "eligibility_transfer",
+          "core_sync_helper",
+          "dispatch_suffix",
+          "release_lock"
+        ],
+        "delivered": [
+          "A",
+          "B"
+        ],
+        "new_pending": [
+          "C",
+          "D"
+        ]
+      }
+    },
+    {
+      "id": "C6Q-V23",
+      "rule": "C6Q-ORDER-01",
+      "operation": "local_pump",
+      "input": {
+        "gameplay": [
+          "G"
+        ],
+        "intermediate": [
+          "M"
+        ],
+        "callback_posts": {
+          "G": [
+            [
+              "intermediate",
+              "AI"
+            ],
+            [
+              "gameplay",
+              "G2"
+            ]
+          ],
+          "M": [
+            [
+              "gameplay",
+              "G3"
+            ],
+            [
+              "intermediate",
+              "M2"
+            ]
+          ]
+        },
+        "normal_modes": true,
+        "locks_available": true,
+        "stable_context": true,
+        "no_concurrent_producers": true,
+        "gameplay_batch_eligible": true
+      },
+      "expected": {
+        "queue_calls": [
+          "gameplay",
+          "intermediate",
+          "serial"
+        ],
+        "delivery": [
+          [
+            "gameplay",
+            "G"
+          ],
+          [
+            "intermediate",
+            "M"
+          ],
+          [
+            "intermediate",
+            "AI"
+          ]
+        ],
+        "gameplay_pending": [
+          "G2",
+          "G3"
+        ],
+        "intermediate_pending": [
+          "M2"
+        ]
+      }
+    },
+    {
+      "id": "C6Q-V24",
+      "rule": "C6Q-ORDER-01",
+      "operation": "local_pump",
+      "input": {
+        "gameplay": [],
+        "intermediate": [
+          "AI"
+        ],
+        "callback_posts": {
+          "AI": [
+            [
+              "gameplay",
+              "G"
+            ]
+          ]
+        },
+        "normal_modes": true,
+        "locks_available": true,
+        "stable_context": true,
+        "no_concurrent_producers": true,
+        "gameplay_batch_eligible": true
+      },
+      "expected": {
+        "queue_calls": [
+          "gameplay",
+          "intermediate",
+          "serial"
+        ],
+        "delivery": [
+          [
+            "intermediate",
+            "AI"
+          ]
+        ],
+        "gameplay_pending": [
+          "G"
+        ],
+        "intermediate_pending": []
+      }
+    }
+  ]
+}
