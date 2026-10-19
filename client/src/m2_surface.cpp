@@ -112,6 +112,8 @@ void LuaHost::nativeEnvironment(lua_State *L, Node *node) {
         const J &entry = i->second;
         if (entry["receiver_or_namespace"].str() == "Globals" && entry["kind"].str() == "namespace function") {
             std::string name = entry["name"].str(); if (name == "ipairs") continue;
+            // C5r/CL20 row 29: a global the core installed on the root (IsGameCoreBusy) keeps the engine binding.
+            if (coreGlobals.count(name)) continue;
             closure(L, node, name); lua_setfield(L, env, name.c_str());
         }
     }

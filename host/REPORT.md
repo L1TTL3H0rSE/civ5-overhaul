@@ -84,6 +84,62 @@ C5q main; its own-client provider/runtime/visual checks are separate, and its
 additional M2 connection scope is being coordinated with Fable. No original
 game/NoCEG/native target function was executed for C6x.
 
+---
+
+# C5r
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 19 October 2026, bundle cl20 (cl21 landed at 19:44,
+without a leader-FIFO fix).** C5r wired CL20 rows 29 and 30 in the client and diagnosed dev06's exit 78. It repeated C5q's
+save/reload and repeat on cl20 at the last reachable turn, and dry-ran the M4 controls for the states CL20's engine
+passed.
+
+- **C5b audit on cl20: 4 → 1.** The remaining entry is engine: the UnitPanel update (handler 1988) in the T130
+  returned choice (CL21).
+  - **Row 29 takes effect.** C5q's root install was overwritten: the client's `nativeEnvironment` re-registered the
+    native-surface `Globals.IsGameCoreBusy` after the core globals were copied. Now a global the core installed
+    keeps the engine binding, and NotificationPanel 1403 is gone.
+  - **Row 30 takes effect.** The client's `Network` table now carries the engine's own `SendUpdateCityCitizens`.
+    The R129 CityView enter submits `1 6 129 … 1174 city_update_citizens -1 -1 -` → ok, then Library at
+    sequence 7. Both match CL20's probe.
+- **Exit 78 (dev06, reproduced in dev01): engine.**
+  - T132's original End Turn selects worker 1628. CP InGame.lua:995 `UI.CanSelectionListWork()` is now true
+    (row 32), so InGame.lua:997 calls `player:GetRecommendedWorkerPlots()`.
+  - The DLL then calls `GetEngineUserInterface()->GetSelectedUnits()`, which the core does not implement:
+    `r1_unsupported` → `TerminateProcess(78)` (run/calls.jsonl, last line `unsupported ui.GetSelectedUnits`).
+  - A settler's `GetRecommendedFoundCityPlots` uses the same path. Request: client/spec/c5r-open-questions.md Q1
+    (CL21/CL22).
+- **M4 on cl20: 2/10 turns (T130 → T132).**
+  - T130: production notification → CityView → `UNIT_ARCHER`.
+  - T131: Venice state 28 → DiscussionDialog Button1 → `diplomacy_choice 16 1`.
+  - Stop at T132, at the first worker selection (exit 78). The T133 FIFO stop (C5q Q1, CL22) is behind it.
+- **Save and reload at T132: YES, equal.**
+  - The M3 process saves at T132 through the original TopPanel Menu → GameMenu → SaveMenu (c5rt `6c225553…`).
+  - Fix on the way: one idle frame before SaveMenu. dev02's save point drew TopPanel T131.
+  - reload02: a fresh process loads it through the original LoadMenu, then reloads it in the same process. Both
+    generations PASS and close cleanly, and the owner listing is unchanged.
+  - Save point = fresh load = same-process reload on observation, ui, hud and 15/15 hash-bound journals.
+    hud_controls differ only in `CurrentTime`.
+- **Repeat dev03 = dev04: YES.**
+  - R129 `b45766e9…` and H130 `a0c26a88…` are equal, and equal to C5q's.
+  - All 18 checkpoints, the commands, the live refusals (4/4) and the T132 save checkpoints are equal (clock only).
+- **Gates `c5r-build-01`** (exe d35fc74f): M1 707/707, self-test 0, P2 `8f206612…` ×3, SV 915/22/131, the 7 schema
+  suites with their self-tests, **M2 120/125**, M3 2/2 + 5/5 → H130. The gate audit is 1.
+- **Dry run (6/6 states, no engine delivery; Q3):**
+  - States 28 and 13: DiscussionDialog Button1 → `diplomacy_choice P 1`.
+  - State 12: DiscussionDialog BackButton → `diplomacy_choice P 0`.
+  - State 4: TradeLogic CancelButton (Refuse) → `diplomacy_choice P 0`.
+  - Research: EUI TechTree `TechButton` → `Network.SendResearch` → `research_choice`.
+  - Production: EUI CityView → `Game.CityPushOrder` → `production_push`.
+  - City event: new chooser in CP EventChoicePopupCity, choice `Button` then `ConfirmButton` →
+    `City.DoCityEventChoice` → `city_event_choice`.
+  - A returned mandatory choice is routed by `blocking_type`.
+  - Neither the research nor the city-event chooser met a real choice; both lie beyond T132.
+- **cl21:** landed in E:\civ5-bundles at 19:44 (SHA256SUMS 17/17 verified), after the cl20 work. It was not used,
+  and M4 to T140 is NOT RUN: CL21's README rows 35–47 contain no leader-FIFO fix (C5q Q1 is CL22) and no
+  `GetSelectedUnits`, so T132/T133 would stop as on cl20. CL21 admits UnitPanel 1988 (row 45); the client audit
+  on cl21 was not measured.
+- Evidence `stand/evidence/c5r-m4.json`; previews (1917×1060) in `host/work/astra/20261019-c5r` (E:).
+
 # C6w analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**

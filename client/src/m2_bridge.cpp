@@ -112,6 +112,7 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     if (coreFailure.empty()) {
         providerState["m3_pending"] = reply["status"].str() == "pending_decision";
         providerState["m3_decision_kind"] = reply["decision_kind"];
+        providerState["m3_blocking_type"] = reply["blocking_type"];  // C5r: which chooser answers a returned mandatory choice
         record["after_legal"] = copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle));
         record["after_ui"] = copied(bridge<decltype(&civ5core_ui_state)>("civ5core_ui_state")(coreHandle));
         if (providerState["command_input"].type != J::Null && !providerState["m3_pending"].boolean())

@@ -6,7 +6,8 @@ namespace c3 {
 static const char *privateRoot() {
     const char *c6y = getenv("CIV5_C6Y");
     if (c6y && std::string(c6y) == "1") return "E:/civ5-c6y-20261019/saves";
-    const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K"), *c5l = getenv("CIV5_C5L"), *c5m = getenv("CIV5_C5M"), *c5n = getenv("CIV5_C5N"), *c5o = getenv("CIV5_C5O"), *c5q = getenv("CIV5_C5Q");
+    const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K"), *c5l = getenv("CIV5_C5L"), *c5m = getenv("CIV5_C5M"), *c5n = getenv("CIV5_C5N"), *c5o = getenv("CIV5_C5O"), *c5q = getenv("CIV5_C5Q"), *c5r = getenv("CIV5_C5R");
+    if (c5r && std::string(c5r) == "1") return "E:/civ5-c5r-20261019/saves";
     if (c5q && std::string(c5q) == "1") return "E:/civ5-c5q-20261019/saves";
     if (c5o && std::string(c5o) == "1") return "E:/civ5-c5o-20261019/saves";
     if (c5n && std::string(c5n) == "1") return "E:/civ5-c5n-20261018/saves";
