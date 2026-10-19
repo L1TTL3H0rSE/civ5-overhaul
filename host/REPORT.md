@@ -1,3 +1,42 @@
+# C6x analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
+
+C6x composes a supplied initial uint16 and 0..256 ordered already-covered
+sample updates. Every event retains the scalar RN32 sum/product order,
+lower-only alpha clamp, prior-height normalization, valid signed-i32
+truncation and low16 feedback. No geometry, barycentric construction,
+material, scheduling or original event sequence is inferred. The finite
+profile rejects nonzero subnormal intermediates and invalid conversion;
+genuine IEEE rounding to zero and up to minimum normal is explicit.
+Zero signs are canonical for numeric/raw16 behavior only.
+
+Parent independent review freshly checked 281 paired source bytes, 35 decoded
+facts and 16 constant bytes. A separate integer-dyadic reference reconstructed
+all 36 literal sequences and 42 domain rejects before importing the public
+Fraction-based implementation. It also verified 512 additional ordered
+sequences, 176 rounding boundaries and all 65536 zero-alpha roundtrips
+(512 decrements, first 257 to 256). Input nonmutation, 46 additional semantic
+corruptions, four LF/CRLF combinations and four file-pin corruptions pass.
+The earlier independent private arithmetic review remains distinct evidence.
+
+Author 647d7c3 plus isolated suite hook c0c2342; all five reviewed files are
+pinned in verify_integration.json. Fresh origin/main ee69dc6 and local main
+c698ddb were merged before the full combined checks at 52a356d.
+65/65 commands PASS, 30 suites and all self-tests; unit discovery
+67/148/65/31, skips3/34/2/2 and one expected failure in bench; patches x86 11
+and x64 17 with existing whitespace warnings. Native tests were not enabled
+by these checks. Logs: E:/civ5-c6x-20261019/analysis/integration; independent
+review: analysis/parent-review. Only acceptance prose follows these checks.
+
+This later writer can replace an H9-stage height, so a conditional H9 result
+is not automatically the captured idle raster. No class selection, RNG fit,
+pixel shift or measured target fitting occurred. Named owner generation stays
+0/7. C6y is a separate clean-context measured-table implementation on accepted
+C5q main; its own-client provider/runtime/visual checks are separate, and its
+additional M2 connection scope is being coordinated with Fable. No original
+game/NoCEG/native target function was executed for C6x.
+
 # C6w analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
