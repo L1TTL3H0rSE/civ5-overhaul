@@ -1,0 +1,68 @@
+{
+  "schema": "c6w-class-mask-v1",
+  "status": "BINARY: conditional finite H7 class composition on supplied integer inputs",
+  "input_domain": {
+    "initial_hex": "Exactly 4096 supplied class bytes encoded as 8192 lowercase hex characters; no implicit clear",
+    "periods": "Two integers in [1,16384]",
+    "bounds": "[xmin,ymin,xmax,ymax], nonnegative half-open rectangle inside periods, each extent at most 64; empty rectangles allowed",
+    "points": "Two integers each in [-32768,32768]; no floats or booleans",
+    "polylines": "At most 32 write groups and 32 fill groups, 1..4096 vertices per group; total inclusive segment visits at most 131072",
+    "seeds": "At most 16 explicit seeds",
+    "labels": "Bytes 0..255; filling and explicit seed labels must differ from 4; direct label 4 allowed",
+    "final_sweep_side": "Supplied integer in [0,64]",
+    "stack_capacity": "Supplied integer in [4096,1048576] with valid preallocated storage",
+    "shape": "Exact documented object fields and list lengths; resource limits bound this checker, not native validation"
+  },
+  "assumptions": [
+    "Normal sequential completion with valid class and stack storage, stable disjoint metadata, no concurrent writes or allocation failures",
+    "All geometry and labels are supplied; integer endpoints are not reconstructed from live floating-point inputs",
+    "The stack starts empty; capacity admits all 4096 possible marked cells, so allocation growth is outside this contract",
+    "The supplied final sweep side does not establish the original provider return or its execution phase"
+  ],
+  "rules": {
+    "stage_order": "All direct polylines; each fill polyline followed by a full drain; each explicit seed followed by a full drain; final physical sweep",
+    "segments": "Adjacent vertex pairs only, both endpoints included; one vertex produces no segment",
+    "line": "Swap axes only when abs(dy)>abs(dx), order endpoints by increasing major coordinate, initialize error=floor(dx/2), visit then subtract abs(dy); step minor coordinate and add dx only if error<0",
+    "mapping": "For each axis use signed remainder (100*period+coordinate) rem period with truncation toward zero, then test the half-open bounds",
+    "storage": "After mapping, physical index=(mapped_y mod 64)*64+(mapped_x mod 64)",
+    "direct_write": "Every admitted segment visit writes the supplied byte, including redundant writes and label 4",
+    "line_fill": "Admitted class-4 line points are marked before push and queue mapped coordinates; collect all segment seeds of the group before draining",
+    "explicit_seed": "An admitted class-4 seed is marked before push and queues the supplied raw coordinate",
+    "drain": "LIFO pop; attempt neighbors in +x,-x,+y,-y order; each admitted class-4 neighbor is marked before push, retaining the attempted coordinate",
+    "final_sweep": "Physical x outer, y inner over [0,side), stride 64; change only class 4 to class 2; ignores periods and logical bounds"
+  },
+  "output": {
+    "classes_hex": "Complete 4096 final bytes as 8192 lowercase hex characters",
+    "ledger": "Complete ordered events: [write,physical_index,label], [push,queued_x,queued_y], [pop,queued_x,queued_y]; includes redundant direct writes and final-sweep writes"
+  },
+  "finite_proof": [
+    "Within a rectangle of extent at most 64 on each axis, modulo-64 storage is injective: distinct admitted coordinates differ by less than 64 on each axis",
+    "After the direct-write stage no operation restores class 4; every fill push marks a distinct cell, so there are at most 4096 pushes across all fill groups and explicit seeds",
+    "Raw seed coordinates have magnitude at most 32768, normalized line seeds at most 16383; a fill path has at most 4096 admissions and one tested neighbor beyond its end",
+    "100*16384+32768+4096 is below signed 32-bit maximum; line deltas, error updates and physical indices also remain in range"
+  ],
+  "evidence": {
+    "source": "Reviewed original/prepared equality for 12 bounded regions totaling 2629 bytes; private provenance retained outside git",
+    "conversion_boundary": "Eight observed scalar single-precision truncating conversions qualify the integer boundary only; no floating-point environment is supplied here",
+    "provider_boundary": "Original and prepared side-provider bytes differ; the prepared constant cannot establish the original return",
+    "prior_review": "83521 closed-form line cases, 512 independent final-map comparisons and 3 trace/bias cases covered the earlier narrower private domain; these counts are not new expanded-domain coverage"
+  },
+  "validation": {
+    "valid_vectors": 30,
+    "domain_rejects": 32,
+    "self_test_corruptions": 12,
+    "oracle": "Literal complete expected maps and ledgers; hashes pin artifacts and are not semantic oracles",
+    "line_endings": "LF and CRLF are normalized before corpus pinning"
+  },
+  "unknown": [
+    "Owner H7 entry geometry, periods, bounds, initial classes, labels, explicit seeds and final sweep side",
+    "Original side-provider result, default value at execution, and phase ordering",
+    "Upstream floating-point geometry and environment, scheduler completion and allocation growth",
+    "Pre-H6 random-state closure, owner class-map production, generated raw16 and full generator equivalence"
+  ],
+  "generation": {
+    "reproduced_raw16": 0,
+    "required_raw16": 7,
+    "boundary": "Supplied conditional composition only; no native execution or owner-entry acceptance"
+  }
+}
