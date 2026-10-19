@@ -220,3 +220,29 @@ Two client decisions, both measured in dev06/dev07:
 
 Bug found and fixed in dev05: the flush names bare events (`SerialEventUnitInfoDirty`), so they were delivered
 to 0 listeners. UnitPanel never refreshed, and the run stopped at the first Fortify.
+
+## Q11. M2 on cl19: 120 → 119 (InGame, `UI.CanSelectionListWork`; CL20/analyst)
+
+On cl19 the client delivers CL19 row 16 (`CL19.UnitSelectionCleared` → `Events.UnitSelectionCleared`). InGame's
+listener `OnUnitSelectionCleared` (CP InGame.lua:1031) calls `UI.CanSelectionListWork()` at line 1036 to clear worker
+recommendations. No contract provides that call: C4-NATIVEUI-10, and ui-api-table-001 marks it UNKNOWN. The
+client's provider therefore stays unavailable, and InGame (manifest 0) loses its M2 completion. The same
+listener calls `UI.CanSelectionListFound` at 1049. The client cannot derive either answer from the published
+selection without the exe's rule, because both depend on the units' build/found abilities. **Request
+(CL20 or an analyst row):** `UI.CanSelectionListWork` and `CanSelectionListFound` over the engine's selection
+list (the exe's semantics), admitted wherever `UnitSelectionCleared` is delivered (idle, and the returned choice).
+cl18 is unaffected: CL18's stream never delivers the event.
+
+## Q12. M4 run 2 (cl19): returned diplomacy through its contract control
+
+The R6 contract row (host/CONTRACT.md "R6 mandatory diplomacy during end_turn") maps DiscussionDialog state 28
+(`DISCUSS_WORK_WITH_US`) to `diplomacy_choice PLAYER BUTTON` through `ResponseDiplomacyFromUI(...
+WORK_WITH_US_RESPONSE, button, 0)`. The installed VP DiscussionDialog.lua gives `OnButton1` → `iButtonID = 1`
+(903) and `OnButton2` → 2 (1066), so Button1 stages `diplomacy_choice 16 1`. Run 1's statement that no
+contract row maps them was wrong. M4 now answers state 28 with the lowest offered button (Button1, B1's
+policy), state 12 with Back and state 4 with Cancel. Any other state stops the run.
+At T131 (dev08), the Venice leader message reached DiscussionDialog (Button1/Button2 rendered). DiploTrade's
+listener was refused at TradeLogic.lua:401 `g_Deal:ClearItems()` while the decision was pending: the engine admits
+ClearItems only in the trade window (CL12–CL14). That refusal is in another context, so it is recorded on the
+step and the owning dialog's control is clicked (build-13). CL20: admit `Deal.ClearItems` on the UI scratch deal for
+non-trade leader states, as the original's DiploTrade hides itself there.
