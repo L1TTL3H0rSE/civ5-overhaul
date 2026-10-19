@@ -1,0 +1,508 @@
+{
+  "schema": 1,
+  "suite": "c6r",
+  "evidence_scope": "Supplied call-time observations only, valid object lifetimes and returning callbacks. This is an ordered projection of selected direct root-entry calls, not a complete execution trace. Mode observations apply only to reached routes. Current-state identity is supplied at its call site. A supplied gate change during the state callback does not add a second root gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and lifecycle continuation are not modeled.",
+  "vectors": [
+    {
+      "id": "C6R-V01",
+      "rule": "C6R-ENTRY-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": false,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 3
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "return_zero_before_queue_state_portion"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V02",
+      "rule": "C6R-ENTRY-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": false,
+        "pending_at_entry": true,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "opaque",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "promote_pending",
+          "clear_pending",
+          "promoted_state_begin",
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "opaque_state_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V03",
+      "rule": "C6R-ENTRY-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": true,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V04",
+      "rule": "C6R-ORDER-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": true,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V05",
+      "rule": "C6R-GATE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": true,
+        "current_state_at_tick": null,
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V06",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 2
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "unsupported_alternate_route",
+        "route": "earlier"
+      }
+    },
+    {
+      "id": "C6R-V07",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 3
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "unsupported_alternate_route",
+        "route": "intermediate"
+      }
+    },
+    {
+      "id": "C6R-V08",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 2
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "unsupported_alternate_route",
+        "route": "gameplay"
+      }
+    },
+    {
+      "id": "C6R-V09",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 3
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": true,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V10",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": false,
+          "flags": 4294967295
+        },
+        "gameplay_mode": {
+          "controller_present": false,
+          "flags": 4294967295
+        },
+        "intermediate_mode": {
+          "controller_present": false,
+          "flags": 4294967295
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V11",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 1
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 1
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 1
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V12",
+      "rule": "C6R-MODE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 4
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 4
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 4
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V13",
+      "rule": "C6R-IDENTITY-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "opaque",
+        "gate_after_state_tick": null
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "opaque_state_tick",
+          "post_state_helper"
+        ]
+      }
+    },
+    {
+      "id": "C6R-V14",
+      "rule": "C6R-GATE-01",
+      "input": {
+        "valid_lifetimes": true,
+        "callbacks_return": true,
+        "current_at_entry": true,
+        "pending_at_entry": false,
+        "earlier_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "gameplay_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "intermediate_mode": {
+          "controller_present": true,
+          "flags": 0
+        },
+        "root_busy_result": false,
+        "state_disable_gate": false,
+        "current_state_at_tick": "game_view",
+        "gate_after_state_tick": true
+      },
+      "expected": {
+        "scope": "normal",
+        "markers": [
+          "earlier_consumer",
+          "root_busy_read",
+          "gameplay_consumer",
+          "intermediate_consumer",
+          "serial_consumer",
+          "game_view_tick",
+          "post_state_helper"
+        ]
+      }
+    }
+  ]
+}

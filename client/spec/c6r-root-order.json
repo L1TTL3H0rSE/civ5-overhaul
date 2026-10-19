@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "task": "C6r",
+  "original_exe_sha256": "5676bbd768f03f5a3b35bacbd9bddb1aa2e1610ed7bf47da14edc15d685c27bf",
+  "prepared_exe_sha256": "a4d263e29809c1ec3d59ab2dab842d6a011e63b3c6886f0d8aea5571899c44d3",
+  "game_engine_client_executed": false,
+  "jvm_executed": false,
+  "input_scope": "Supplied call-time observations only, valid object lifetimes and returning callbacks. This is an ordered projection of selected direct root-entry calls, not a complete execution trace. Mode observations apply only to reached routes. Current-state identity is supplied at its call site. A supplied gate change during the state callback does not add a second root gate read. Other callback effects, nested calls, consumer admission/delivery, rendering and lifecycle continuation are not modeled.",
+  "aliases": {
+    "EXE-C6R-ROOT": "Static enclosing root entry, early state admission, mode and busy branches, direct consumer call order and single state-pair gate. Selected original/prepared bytes matched; no runtime trace.",
+    "EXE-C6R-STATE": "Static view constructor/vtable/tick linkage. Selected original/prepared bytes matched. Prior two same-load idle root/current/view pointer chains rechecked for object identity; full dump hashes inherited from the C6p independent review, not freshly recomputed here.",
+    "PRIOR-C6R-CONTEXT-CANDIDATE": "Private prior C6q parent-frame author audit and existing C2 context exports identify a candidate embedded context-step/SetUpdate field chain. This is only a follow-up source pointer, not an accepted generic UI tick rule."
+  },
+  "rules": [
+    {
+      "id": "C6R-ENTRY-01",
+      "status": "BINARY",
+      "statement": "After its prelude, the root entry checks current state. If current and pending are both absent, it returns zero before the selected queue/state portion. If current is absent and pending exists, it promotes pending to current, clears pending, and invokes the promoted state begin method before continuing. If current exists, a pending state does not replace it at this entry check.",
+      "evidence": [
+        "EXE-C6R-ROOT"
+      ],
+      "limits": "Entry observations are after the prelude, which can run callbacks. Later transitions and callback effects on current/pending are not inferred from these observations."
+    },
+    {
+      "id": "C6R-MODE-01",
+      "status": "BINARY",
+      "statement": "Each reached routed queue selects its normal consumer when its mode controller is absent or its unsigned mode flags have mask 2 clear. Otherwise it selects an alternate body according to mask 1. The earlier queue is a distinct unnamed family; its mode controller and normal consumer receiver are different objects.",
+      "evidence": [
+        "EXE-C6R-ROOT"
+      ],
+      "limits": "The checker accepts only normal reached routes. An unsupported alternate route is a projection-scope result, not a native refusal or error. Gameplay mode is not examined on the root busy skip path. Alternate consumer behavior is excluded."
+    },
+    {
+      "id": "C6R-ORDER-01",
+      "status": "BINARY",
+      "statement": "The selected direct-call order is: earlier queue, native root busy observation, gameplay consumer only if that observation is false, intermediate consumer, serial consumer, then the guarded state/helper pair. The intermediate and serial calls are not gated by that root busy result.",
+      "evidence": [
+        "EXE-C6R-ROOT"
+      ],
+      "limits": "This enclosing root entry differs from the C6q local gameplay/intermediate/serial pump. A consumer call does not establish admission or delivery. Root busy and any later gameplay synchronization busy read are separate observations."
+    },
+    {
+      "id": "C6R-GATE-01",
+      "status": "BINARY",
+      "statement": "After the serial consumer, one read of the root state-disable gate controls two ordered calls: current-state tick, then the post-state helper. If the sampled gate is clear both calls occur; otherwise neither occurs. The root does not re-read that gate between the two calls, so a supplied gate change inside a returning state tick does not suppress the post-state helper.",
+      "evidence": [
+        "EXE-C6R-ROOT"
+      ],
+      "limits": "The projection ends before rendering and lifecycle continuation. A later render helper reads its own gates again; those later observations and behavior are excluded. The post-state helper remains unnamed here."
+    },
+    {
+      "id": "C6R-IDENTITY-01",
+      "status": "BINARY",
+      "statement": "The checked GameViewState constructor installs a vtable whose state-tick slot selects the checked GameViewState tick body. The root dispatches through the current object at the call site. Only a supplied matching identity permits the GameViewState tick marker; any unqualified identity remains an opaque state tick.",
+      "evidence": [
+        "EXE-C6R-STATE"
+      ],
+      "limits": "Pending promotion or an earlier current pointer does not establish the later call-time identity. Two prior same-load idle pointer chains corroborate the object link only, not execution or all state identities."
+    },
+    {
+      "id": "C6R-BOUNDARY-01",
+      "status": "UNKNOWN",
+      "statement": "Whole-frame frequency, complete lifecycle and record/replay behavior, nested callback effects, AI callback busy values, synchronization completion and runtime compatibility are not established by this root-entry projection.",
+      "evidence": [
+        "EXE-C6R-ROOT"
+      ],
+      "limits": "No game, engine or client was executed. These supplied examples are not a captured native frame or a complete replacement scheduling policy."
+    },
+    {
+      "id": "C6R-BOUNDARY-02",
+      "status": "UNKNOWN",
+      "statement": "The post-state helper is not accepted here as a generic ContextPtr:SetUpdate tick rule. Existing private context/embedded-receiver evidence is a separate follow-up pointer; actual Lua callback execution, traversal coverage, wrapper/error behavior and complete UI-update order remain outside this contract.",
+      "evidence": [
+        "EXE-C6R-ROOT",
+        "PRIOR-C6R-CONTEXT-CANDIDATE"
+      ],
+      "limits": "No SetUpdate emulation, callback-post simulation or GameViewState internal scheduler/flush simulation is included."
+    }
+  ]
+}
