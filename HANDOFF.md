@@ -107,6 +107,16 @@ engine: none. Приватные условные расчёты H6/H7 не ра
 world provider/context-7, engine: none. Новые исследования на E: не расширяют
 область принятых контрактов и не являются runtime-проверкой клиента.
 
+## CL21 — движок, 19 октября (PARTIAL)
+
+Поле перезагрузки названо: `CvCity::m_aiStaticCityYield[YIELD_FOOD]` Женевы (2131 → 2106) — кэш урожая, который
+пересчитывает post-load шаг загрузки (`RecalculateLandmasses`, как в exe); тот же шаг в продолжающейся игре даёт
+побайтно равный дамп — правило, строка 47. UnitPanel 1988 в выборе T130: следующее чтение `Game.CanHandleAction`, затем
+геттеры портрета/статов и `UI.GetUnitFlagIcon` — допущены (строка 45; на финальном пакете 1 102 вызова, 0 отказов, состояние не меняется). C6o Q1 — выбор по всему списку через
+`CanWork/CanFound` (строка 35); Q2 — карта busy по окнам, 4 строки INTERIM (36–41); Q3 — отчёт о различиях dirty/насоса без
+переупорядочивания (42–44). Цепочки вне M3: допущены 3/4 с замером (CityBannerManager 1597 — 0 отказов, ветка 1833 в пробе недостижима; TechHelpInclude 677 `HasTech`; CultureOverview 1679); InfoAddict не допущен — его DataManager пишет `SetReplayDataValue`, нужна договорённость о записи в окне. Регрессии 32 PASS / 0 FAIL / 128 NOT RUN (из 117 непрогнанных в CL20 — 32 PASS, 85 NOT RUN по бюджету; 43 PASS CL20 не перепрогонялись). Пакет `E:\civ5-cl21-20261019\host-out\cl21`
+(civ5core64 `33612e8b`, остальное от cl20 по хэшу). Подробно: host/REPORT.md «CL21», host/core/README.md «CL21».
+
 ## C6r/C6s — принята аналитическая волна, 19 октября
 
 [c6r-root-order.md](client/spec/c6r-root-order.md) связывает выбранные действия

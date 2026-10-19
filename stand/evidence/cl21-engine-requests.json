@@ -1,0 +1,4914 @@
+{
+  "task": "CL21",
+  "status": "PARTIAL",
+  "generated_utc": "2026-10-19T16:36:57Z",
+  "branch": "codex/CL21",
+  "launch_head": "c9cfafd",
+  "bundle": {
+    "path": "E:/civ5-cl21-20261019/host-out/cl21",
+    "sha256sums": [
+      "33612e8b39872060a15eb352ac0b83c3cc88ec243ded8f6071c1614806404390  civ5core64.dll",
+      "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+      "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+      "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+      "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+      "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143  civ5host64.exe",
+      "bad86e7daa2874e3ee8fc8ba5d168e2b5aef9a7125f9120ac779da71baa61058  civ5core64.pdb",
+      "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+      "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+      "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+      "90f301c9a478bc40f7ac8c33aa7b39cd43ab8719a1add29ea433405780147201  civ5host64.pdb",
+      "a4fda033f5cc987f5dab510e7377e755306def8e87f637f362042de7beb65c1a  civ5core64.lib",
+      "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+      "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+      "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+      "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+      "3202d6a999b718e7581e34834a895482fa9e8ec0496350a292f59e435e199387  build.json"
+    ]
+  },
+  "runs": [
+    {
+      "name": "state21-01",
+      "status": "FAIL",
+      "receipt": {
+        "path": "E:\\civ5-cl21-20261019\\work\\state21-01\\run.json",
+        "bytes": 10807743,
+        "sha256": "2fba7ea084544bf8985c288b1cbce803965aee7e94f911b1477c6fdd680d3fda"
+      },
+      "binaries": [
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\dev-cl21\\civ5core64.dll",
+          "bytes": 1927168,
+          "sha256": "b18526bbaebc76214b2cca5be7527407f461f51d962cae2d6ca66f323fbfb034"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\dev-cl21\\CvGameCore_Expansion2.dll",
+          "bytes": 17452544,
+          "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\dev-cl21\\civ5host64.exe",
+          "bytes": 1421824,
+          "sha256": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\dev-cl21\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+        }
+      ],
+      "context_load": {
+        "CityView": {
+          "ok": true,
+          "err": "nil"
+        },
+        "LeaderHeadRoot": {
+          "ok": true,
+          "err": "nil"
+        },
+        "NotificationPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "TopPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "RandomVCPopup": {
+          "ok": true,
+          "err": "nil"
+        },
+        "ActionInfoPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "UnitPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "CityBannerManager": {
+          "ok": true,
+          "err": "nil"
+        },
+        "TechPanel": {
+          "ok": false,
+          "err": "...ch\\Core Files\\Overrides\\Includes\\TechHelpInclude.lua:7: Failed to resolve property \"CPK.Text.Color\" using file \"CPK.Text.Color.lua\".\n\tDB.Query:1: CL15 DB.Query: Incorrect number of bindings supplied. The current statement uses 1, and there are 0 supplied."
+        },
+        "CultureOverview": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictDataManager": {
+          "ok": false,
+          "err": "...on 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictLogger.lua:31: attempt to call field 'OpenSaveData' (a nil value)"
+        },
+        "InfoAddictHistoricalData": {
+          "ok": false,
+          "err": "...on 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictLogger.lua:31: attempt to call field 'OpenSaveData' (a nil value)"
+        },
+        "InfoAddictCivRelations": {
+          "ok": false,
+          "err": "...on 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictLogger.lua:31: attempt to call field 'OpenSaveData' (a nil value)"
+        },
+        "InfoAddictFactBook": {
+          "ok": false,
+          "err": "...on 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictLogger.lua:31: attempt to call field 'OpenSaveData' (a nil value)"
+        }
+      },
+      "reload": {
+        "saved": {
+          "state": {
+            "sha256": "222c7407a96fefee3920cc6865ce991e55ee34366e58d812a718bcf034c6ebf1",
+            "bytes": 51364727
+          },
+          "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+          "file": {
+            "path": "E:\\civ5-cl21-20261019\\work\\state21-01\\saves\\T140.c5rt",
+            "bytes": 4320830,
+            "sha256": "aa3baad8effff508ee200128d77a7ea1dffa4eaf1e78fd078a3f1eb5857b2ade"
+          }
+        },
+        "reload": {
+          "name": "state21-01-reload",
+          "exit": 0,
+          "status": "PASS",
+          "state": {
+            "sha256": "feb11c0d6901517026ed29fc0356d72c44bc0555dd26b9de63b87c0d380cc850",
+            "bytes": 51364727
+          },
+          "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+          "error": null
+        },
+        "reload_state_equal": false,
+        "reload_observation_equal": true,
+        "reload_rule_equal": null,
+        "reload_state_diff": {
+          "changed_bytes": 1,
+          "sections": {
+            "players": 1
+          },
+          "spans": [
+            {
+              "offset": 47146803,
+              "end": 47146804,
+              "section": "players",
+              "before": "53",
+              "after": "3a",
+              "context_before": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000S\b\u0000\u0000\u0015\t\u0000\u0000\u0014\u0005\u0000\u0000~\u0005\u0000\u0000\u0001\u0000\u0000X\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000X\u0002\u0000\u0000\u0000",
+              "context_after": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000:\b\u0000\u0000\u0015\t\u0000\u0000\u0014\u0005\u0000\u0000~\u0005\u0000\u0000\u0001\u0000\u0000X\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000X\u0002\u0000\u0000\u0000"
+            }
+          ],
+          "sizes": [
+            51364727,
+            51364727
+          ]
+        },
+        "static_yield_differences": null,
+        "post_load_step": null,
+        "trace_continuing": {
+          "receipt": {
+            "path": "E:\\civ5-cl21-20261019\\work\\state21-01\\core\\save_trace_sym.txt",
+            "bytes": 6046,
+            "sha256": "1cd1ad3efff170540322d94d45da04f041539f6db4ad8d21ceacf3b745ff934c"
+          },
+          "rows": [
+            "  47146603 x49     00000000         streamWrite@r2_stream.h:11 <- std::for_each@algorithm:29 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32406",
+            "  47146799 x1      11000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32407",
+            "  47146803 x17     53080000         streamWrite@r2_stream.h:11 <- std::for_each@algorithm:29 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32407",
+            "  47146871 x1      00000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32408 <- CvCity::write@CvCity.cpp:32700",
+            "  47146875 x1      00000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32409 <- CvCity::write@CvCity.cpp:32700",
+            "  47146879 x1      00000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32410 <- CvCity::write@CvCity.cpp:32700"
+          ]
+        },
+        "trace_reload": {
+          "receipt": {
+            "path": "E:\\civ5-cl21-20261019\\work\\state21-01-reload\\core\\save_trace_sym.txt",
+            "bytes": 6046,
+            "sha256": "49f61507da09a86dadf0edf628a35396e2d9a99891d138c4f797d785e0fc5087"
+          },
+          "rows": [
+            "  47146603 x49     00000000         streamWrite@r2_stream.h:11 <- std::for_each@algorithm:29 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32406",
+            "  47146799 x1      11000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32407",
+            "  47146803 x17     3a080000         streamWrite@r2_stream.h:11 <- std::for_each@algorithm:29 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32407",
+            "  47146871 x1      00000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32408 <- CvCity::write@CvCity.cpp:32700",
+            "  47146875 x1      00000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32409 <- CvCity::write@CvCity.cpp:32700",
+            "  47146879 x1      00000000         streamWrite@r2_stream.h:11 <- CvCity::Serialize<const CvCity,CvStreamSaveVisitor>@CvCity.cpp:32410 <- CvCity::write@CvCity.cpp:32700"
+          ]
+        }
+      },
+      "m4": {
+        "status": "FAIL",
+        "start_turn": 130,
+        "reached_turn": 140,
+        "stop": null,
+        "commands": [
+          "1 14 130 human_active 0 2655 production_push 1 4 BUILDING_FORGE",
+          "1 17 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+          "1 18 132 human_active 0 1628 sleep -1 -1 -",
+          "1 21 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+          "1 22 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+          "1 23 134 human_active 0 0 research_choice 0 -1 TECH_CONSTRUCTION",
+          "1 26 136 human_active 0 1967 production_push 1 4 BUILDING_BARRACKS",
+          "1 27 136 human_active 0 3531 sleep -1 -1 -",
+          "1 30 138 human_active 0 1174 production_push 1 4 BUILDING_BARRACKS",
+          "1 32 139 human_active 0 2655 city_event_choice 32 72 -",
+          "1 34 139 diplomacy 0 -1 diplomacy_choice 7 0 -"
+        ]
+      },
+      "unitpanel_t130": {
+        "rows": {
+          "as_loaded": {
+            "ok": false,
+            "err": "CL8 operation refused during a mandatory human choice",
+            "head": 1003.0,
+            "natives": 40,
+            "native_names": {
+              "Player.GetUnitByID": 4,
+              "UI.GetSelectedUnitID": 4,
+              "Unit.MovesLeft": 4,
+              "Unit.GetMaxHitPoints": 3,
+              "Unit.MaxMoves": 3,
+              "Unit.GetDamage": 3,
+              "Unit.GetBuildType": 3,
+              "Unit.IsEmbarked": 2,
+              "Unit.IsAutomated": 2,
+              "Unit.GetActivityType": 2,
+              "Unit.IsEverFortifyable": 2,
+              "Unit.GetPlot": 2,
+              "Plot.GetBuildProgress": 1,
+              "Plot.GetBuildTime": 1,
+              "Plot.GetBuildTurnsLeft": 1,
+              "UI.GetHeadSelectedUnit": 1,
+              "Unit.GetID": 1,
+              "Game.CanHandleAction": 1
+            },
+            "refused": {
+              "Game.CanHandleAction: CL8 operation refused during a mandatory human choice": 1
+            },
+            "selected_unit": null,
+            "select_refused": null
+          },
+          "census": {
+            "ok": false,
+            "err": "[string \"-- CL15 harness for installed original UI L...\"]:122: text arguments must be numbers or strings",
+            "head": 1003.0,
+            "natives": 594,
+            "native_names": {
+              "Game.CanHandleAction": 543,
+              "Player.GetUnitByID": 4,
+              "UI.GetSelectedUnitID": 4,
+              "Unit.MovesLeft": 4,
+              "Unit.GetMaxHitPoints": 3,
+              "Unit.MaxMoves": 3,
+              "Unit.GetDamage": 3,
+              "Unit.GetBuildType": 3,
+              "Unit.IsEmbarked": 2,
+              "Unit.IsAutomated": 2,
+              "Unit.GetActivityType": 2,
+              "Unit.IsEverFortifyable": 2,
+              "Unit.GetPlot": 2,
+              "Locale.ToUpper": 2,
+              "Locale.ConvertTextKey": 2,
+              "Plot.GetBuildProgress": 1,
+              "Plot.GetBuildTime": 1,
+              "Plot.GetBuildTurnsLeft": 1,
+              "UI.GetHeadSelectedUnit": 1,
+              "Unit.GetID": 1,
+              "Unit.HasName": 1,
+              "Unit.IsGreatPerson": 1,
+              "Unit.GetName": 1,
+              "Unit.IsTrade": 1,
+              "Unit.IsCombatUnit": 1,
+              "Unit.GetExperience": 1,
+              "Unit.GetLevel": 1,
+              "Unit.ExperienceNeeded": 1
+            },
+            "refused": {
+              "Game.CanHandleAction: CL8 operation refused during a mandatory human choice": 543,
+              "Unit.HasName: CL8 operation refused during a mandatory human choice": 1,
+              "Unit.IsGreatPerson: CL8 operation refused during a mandatory human choice": 1,
+              "Unit.GetName: CL8 operation refused during a mandatory human choice": 1,
+              "Locale.ToUpper: case conversion requires one checked string": 2,
+              "Locale.ConvertTextKey: [string \"-- CL15 harness for installed original UI L...\"]:122: ConvertTextKey requires a key and at most 32 arguments": 1,
+              "Unit.GetExperience: CL8 operation refused during a mandatory human choice": 1,
+              "Unit.GetLevel: CL8 operation refused during a mandatory human choice": 1,
+              "Unit.ExperienceNeeded: CL8 operation refused during a mandatory human choice": 1,
+              "Locale.ConvertTextKey: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments must be numbers or strings": 1
+            },
+            "selected_unit": null,
+            "select_refused": null
+          },
+          "selected": {
+            "ok": null,
+            "err": "",
+            "head": null,
+            "natives": 0,
+            "native_names": {},
+            "refused": {},
+            "selected_unit": 1002,
+            "select_refused": "core calls cannot reenter an engine operation"
+          }
+        },
+        "state_equal": true,
+        "before": {
+          "sha256": "ec341fa7743572232428bbaad38d8c0f35e9535eb53749d0183041ef1efbd74e",
+          "bytes": 50430227
+        },
+        "after": {
+          "sha256": "ec341fa7743572232428bbaad38d8c0f35e9535eb53749d0183041ef1efbd74e",
+          "bytes": 50430227
+        }
+      },
+      "q1_selection": {
+        "queries": [
+          {
+            "turn": 132,
+            "unit": 1628,
+            "found_args": [
+              true,
+              false
+            ],
+            "found": false,
+            "work_args": [
+              true,
+              true
+            ],
+            "work": true,
+            "type": 1.0,
+            "empty": {
+              "work": false,
+              "found": false
+            }
+          },
+          {
+            "turn": 136,
+            "unit": 3531,
+            "found_args": [
+              true,
+              true
+            ],
+            "found": true,
+            "work_args": [
+              true,
+              false
+            ],
+            "work": false,
+            "type": 0.0,
+            "empty": {
+              "work": false,
+              "found": false
+            }
+          }
+        ],
+        "r129_selection_cleared": [
+          {
+            "work": false,
+            "found": false,
+            "turn": 129.0
+          },
+          {
+            "work": false,
+            "found": false,
+            "turn": 129.0
+          }
+        ]
+      },
+      "q2_busy": {
+        "ai_progress": [
+          {
+            "label": "T128->T129",
+            "calls": 44.0,
+            "busy_true": 44.0,
+            "update_ticks": 44.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T129->T130",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T130->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T131->",
+            "calls": 18.0,
+            "busy_true": 18.0,
+            "update_ticks": 18.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T132->",
+            "calls": 72.0,
+            "busy_true": 72.0,
+            "update_ticks": 72.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T133->",
+            "calls": 16.0,
+            "busy_true": 16.0,
+            "update_ticks": 16.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T134->",
+            "calls": 74.0,
+            "busy_true": 74.0,
+            "update_ticks": 74.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T135->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T136->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T137->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T138->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T139->",
+            "calls": 9.0,
+            "busy_true": 9.0,
+            "update_ticks": 9.0,
+            "update_refusals": 0.0
+          }
+        ],
+        "returned": [
+          {
+            "turn": 130,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 131,
+            "kind": "diplomacy",
+            "state": 28,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "kind": "diplomacy",
+            "state": 13,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "kind": "diplomacy",
+            "state": 4,
+            "busy": 0
+          },
+          {
+            "turn": 134,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 136,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 138,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "kind": "diplomacy",
+            "state": 12,
+            "busy": 0
+          }
+        ],
+        "idle": [
+          {
+            "turn": 130,
+            "busy": 0
+          },
+          {
+            "turn": 131,
+            "busy": 0
+          },
+          {
+            "turn": 132,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "busy": 0
+          },
+          {
+            "turn": 134,
+            "busy": 0
+          },
+          {
+            "turn": 135,
+            "busy": 0
+          },
+          {
+            "turn": 136,
+            "busy": 0
+          },
+          {
+            "turn": 137,
+            "busy": 0
+          },
+          {
+            "turn": 138,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "busy": 0
+          }
+        ],
+        "arity": {
+          "one": 0.0,
+          "value": false,
+          "zero": 1.0,
+          "one_ok": true
+        }
+      },
+      "q3_dirty": [
+        {
+          "step": "cl18_r129",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 2905,
+            "engine_score_dirty": 9,
+            "pending_merge_score_dirty": 1,
+            "pending_true_ascending": [
+              0,
+              2,
+              4,
+              6,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              21,
+              24,
+              31,
+              33,
+              35,
+              36
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {
+              "intermediate": 82,
+              "gameplay": 10
+            },
+            "unclassified": 2220,
+            "inversions": 820,
+            "last_inverted_event": "Events.AIProcessingStartedForPlayer"
+          },
+          "refused": 329,
+          "natives": 14410.0
+        },
+        {
+          "step": "cl18_resume",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 17,
+            "engine_score_dirty": 1,
+            "pending_merge_score_dirty": 1,
+            "pending_true_ascending": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              11,
+              12,
+              14,
+              18,
+              19,
+              21,
+              24
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {
+              "gameplay": 1
+            },
+            "unclassified": 9,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4256.0
+        },
+        {
+          "step": "cl18_click_endturn_select0",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 19.0
+        },
+        {
+          "step": "cl18_select0",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 2,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4272.0
+        },
+        {
+          "step": "cl18_click_fortify0",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified0",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4271.0
+        },
+        {
+          "step": "cl18_fortified0_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified0_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_cycleleft1",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 0.0
+        },
+        {
+          "step": "cl18_select1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 8,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 2,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4276.0
+        },
+        {
+          "step": "cl18_click_fortify1",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4272.0
+        },
+        {
+          "step": "cl18_fortified1_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified1_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_cycleleft2",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 0.0
+        },
+        {
+          "step": "cl18_select2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 8,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 2,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4308.0
+        },
+        {
+          "step": "cl18_click_fortify2",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 4,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4316.0
+        },
+        {
+          "step": "cl18_fortified2_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified2_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_endturn",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 11.0
+        }
+      ],
+      "chains_r129": {
+        "TechPanel": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "InfoAddictHistoricalData": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "InfoAddictFactBook": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "InfoAddictCivRelations": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "CultureOverview": {
+          "calls": 6.0,
+          "natives": 477.0,
+          "refused": {
+            "SerialEventCityInfoDirty Game.GetNumArchaeologySites: CL8 operation refused during a mandatory human choice": 4.0,
+            "SerialEventGreatWorksScreenDirty Player.GetGreatWorks: CL8 operation refused during a mandatory human choice": 1.0,
+            "SerialEventGreatWorksScreenDirty Locale.Lookup: [string \"-- CL15 harness for installed original UI L...\"]:122: ConvertTextKey re": 1.0,
+            "SerialEventGreatWorksScreenDirty Game.GetGreatWorkCreator: CL8 operation refused during a mandatory human choice": 1.0,
+            "SerialEventCityInfoDirty Locale.ConvertTextKey: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments mu": 2.0,
+            "SerialEventGreatWorksScreenDirty Game.GetGreatWorkEraShort: CL8 operation refused during a mandatory human choice": 1.0,
+            "SerialEventGreatWorksScreenDirty Player.GetSwappableGreatWriting: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "City.IsHasBuilding": 240.0,
+            "City.GetID": 50.0,
+            "City.IsThemingBonusPossible": 44.0,
+            "City.GetBuildingGreatWork": 16.0,
+            "City.GetThemingTooltip": 12.0,
+            "City.GetYieldRateTimes100": 12.0,
+            "City.GetThemingBonus": 12.0,
+            "Locale.ConvertTextKey": 10.0,
+            "Game.GetActivePlayer": 7.0,
+            "City.GetNumGreatWorks": 6.0,
+            "City.GetMaxHitPoints": 6.0,
+            "City.GetYieldRateTooltip": 6.0,
+            "Game.GetNumArchaeologySites": 6.0,
+            "City.IsCapital": 6.0,
+            "City.GetName": 6.0,
+            "City.GetTotalSlotsTooltip": 6.0,
+            "City.GetDamage": 6.0,
+            "Locale.Compare": 4.0,
+            "City.IsOccupied": 4.0,
+            "City.IsPuppet": 4.0,
+            "Player.GetCivilizationType": 2.0,
+            "Player.Cities": 2.0,
+            "Locale.Lookup": 2.0,
+            "Player.GetID": 2.0,
+            "Game.GetGreatWorkEraShort": 1.0,
+            "Player.GetGreatWorks": 1.0,
+            "Player.GetSwappableGreatWriting": 1.0,
+            "Game.GetGreatWorkCreator": 1.0,
+            "Game.GetGreatWorkTooltip": 1.0,
+            "Player.GetLeaderType": 1.0
+          },
+          "errors": [
+            "SerialEventCityInfoDirty: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments must be numbers or strings",
+            "SerialEventGreatWorksScreenDirty: ... Vox Populi\\Core Files\\Overrides\\CultureOverview.lua:1655: attempt to index field 'Name' (a nil value)",
+            "SerialEventCityInfoDirty: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments must be numbers or strings"
+          ]
+        },
+        "CityBannerManager": {
+          "calls": 331.0,
+          "natives": 1956.0,
+          "refused": {
+            "SpecificCityInfoDirty Plot.GetPlotIndex: CL8 operation refused during a mandatory human choice": 321.0
+          },
+          "names": {
+            "City.Plot": 528.0,
+            "Plot.GetPlotIndex": 472.0,
+            "Player.GetCityByID": 322.0,
+            "Plot.IsRevealed": 206.0,
+            "Player.IsAlive": 128.0,
+            "City.GetTeam": 103.0,
+            "Player.IsObserver": 101.0,
+            "Player.Cities": 82.0,
+            "Locale.ConvertTextKey": 8.0,
+            "Game.GetActiveTeam": 2.0,
+            "Game.GetActivePlayer": 2.0,
+            "UI.GetScratchDeal": 1.0,
+            "Game.IsDebugMode": 1.0
+          },
+          "errors": []
+        },
+        "InfoAddictDataManager": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        }
+      },
+      "chains_run": {
+        "TechPanel": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "InfoAddictHistoricalData": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "InfoAddictFactBook": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "InfoAddictCivRelations": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        },
+        "CultureOverview": {
+          "calls": 6.0,
+          "natives": 477.0,
+          "refused": {
+            "SerialEventCityInfoDirty Game.GetNumArchaeologySites: CL8 operation refused during a mandatory human choice": 4.0,
+            "SerialEventGreatWorksScreenDirty Player.GetGreatWorks: CL8 operation refused during a mandatory human choice": 1.0,
+            "SerialEventGreatWorksScreenDirty Locale.Lookup: [string \"-- CL15 harness for installed original UI L...\"]:122: ConvertTextKey re": 1.0,
+            "SerialEventGreatWorksScreenDirty Game.GetGreatWorkCreator: CL8 operation refused during a mandatory human choice": 1.0,
+            "SerialEventCityInfoDirty Locale.ConvertTextKey: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments mu": 2.0,
+            "SerialEventGreatWorksScreenDirty Game.GetGreatWorkEraShort: CL8 operation refused during a mandatory human choice": 1.0,
+            "SerialEventGreatWorksScreenDirty Player.GetSwappableGreatWriting: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "City.IsHasBuilding": 240.0,
+            "City.GetID": 50.0,
+            "City.IsThemingBonusPossible": 44.0,
+            "City.GetBuildingGreatWork": 16.0,
+            "City.GetThemingTooltip": 12.0,
+            "City.GetYieldRateTimes100": 12.0,
+            "City.GetThemingBonus": 12.0,
+            "Locale.ConvertTextKey": 10.0,
+            "Game.GetActivePlayer": 7.0,
+            "City.GetNumGreatWorks": 6.0,
+            "City.GetMaxHitPoints": 6.0,
+            "City.GetYieldRateTooltip": 6.0,
+            "Game.GetNumArchaeologySites": 6.0,
+            "City.IsCapital": 6.0,
+            "City.GetName": 6.0,
+            "City.GetTotalSlotsTooltip": 6.0,
+            "City.GetDamage": 6.0,
+            "Locale.Compare": 4.0,
+            "City.IsOccupied": 4.0,
+            "City.IsPuppet": 4.0,
+            "Player.GetCivilizationType": 2.0,
+            "Player.Cities": 2.0,
+            "Locale.Lookup": 2.0,
+            "Player.GetID": 2.0,
+            "Game.GetGreatWorkEraShort": 1.0,
+            "Player.GetGreatWorks": 1.0,
+            "Player.GetSwappableGreatWriting": 1.0,
+            "Game.GetGreatWorkCreator": 1.0,
+            "Game.GetGreatWorkTooltip": 1.0,
+            "Player.GetLeaderType": 1.0
+          },
+          "errors": [
+            "SerialEventCityInfoDirty: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments must be numbers or strings",
+            "SerialEventGreatWorksScreenDirty: ... Vox Populi\\Core Files\\Overrides\\CultureOverview.lua:1655: attempt to index field 'Name' (a nil value)",
+            "SerialEventCityInfoDirty: [string \"-- CL15 harness for installed original UI L...\"]:122: text arguments must be numbers or strings"
+          ]
+        },
+        "CityBannerManager": {
+          "calls": 331.0,
+          "natives": 1956.0,
+          "refused": {
+            "SpecificCityInfoDirty Plot.GetPlotIndex: CL8 operation refused during a mandatory human choice": 321.0
+          },
+          "names": {
+            "City.Plot": 528.0,
+            "Plot.GetPlotIndex": 472.0,
+            "Player.GetCityByID": 322.0,
+            "Plot.IsRevealed": 206.0,
+            "Player.IsAlive": 128.0,
+            "City.GetTeam": 103.0,
+            "Player.IsObserver": 101.0,
+            "Player.Cities": 82.0,
+            "Locale.ConvertTextKey": 8.0,
+            "Game.GetActiveTeam": 2.0,
+            "Game.GetActivePlayer": 2.0,
+            "UI.GetScratchDeal": 1.0,
+            "Game.IsDebugMode": 1.0
+          },
+          "errors": []
+        },
+        "InfoAddictDataManager": {
+          "calls": 0.0,
+          "natives": 0.0,
+          "refused": {},
+          "names": {},
+          "errors": []
+        }
+      }
+    },
+    {
+      "name": "state21-03",
+      "status": "FAIL",
+      "receipt": {
+        "path": "E:\\civ5-cl21-20261019\\work\\state21-03\\run.json",
+        "bytes": 10972024,
+        "sha256": "6c1a79a82d90b710a26aa9bfa852c7ffa1b2078f31ed1e0f0630acc77e083fee"
+      },
+      "binaries": [
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\civ5core64.dll",
+          "bytes": 1928192,
+          "sha256": "2964709bf639c272ab7bca62ec7e44a145261380daeed1d432333e052e9d55ca"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\CvGameCore_Expansion2.dll",
+          "bytes": 17452544,
+          "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\civ5host64.exe",
+          "bytes": 1421824,
+          "sha256": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+        }
+      ],
+      "context_load": {
+        "CityView": {
+          "ok": true,
+          "err": "nil"
+        },
+        "LeaderHeadRoot": {
+          "ok": true,
+          "err": "nil"
+        },
+        "NotificationPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "TopPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "RandomVCPopup": {
+          "ok": true,
+          "err": "nil"
+        },
+        "ActionInfoPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "UnitPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "CityBannerManager": {
+          "ok": true,
+          "err": "nil"
+        },
+        "TechPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "CultureOverview": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictDataManager": {
+          "ok": false,
+          "err": "...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:470: attempt to call field 'GetVersionInfo' (a nil value)"
+        },
+        "InfoAddictHistoricalData": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictCivRelations": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictFactBook": {
+          "ok": true,
+          "err": "nil"
+        }
+      },
+      "reload": {
+        "saved": {
+          "state": {
+            "sha256": "7e02e431e8572d60a1eb50bf9b2ec5cfe1be01388f0740db86f0c293c27fdb8a",
+            "bytes": 51365367
+          },
+          "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+          "file": {
+            "path": "E:\\civ5-cl21-20261019\\work\\state21-03\\saves\\T140.c5rt",
+            "bytes": 4320987,
+            "sha256": "298b7f59e8af2cbf5e09f9227a63b027af4d37e29878bfecee9de61ae453aa77"
+          }
+        },
+        "reload": {
+          "name": "state21-03-reload",
+          "exit": 0,
+          "status": "PASS",
+          "state": {
+            "sha256": "9806bfac389c52e7769a8d49f50557da5ebbff39fa3076faedfe3dd14f4d3e4d",
+            "bytes": 51365367
+          },
+          "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+          "error": null
+        },
+        "reload_state_equal": false,
+        "reload_observation_equal": true,
+        "reload_rule_equal": null,
+        "reload_state_diff": {
+          "changed_bytes": 1,
+          "sections": {
+            "players": 1
+          },
+          "spans": [
+            {
+              "offset": 47147443,
+              "end": 47147444,
+              "section": "players",
+              "before": "53",
+              "after": "3a",
+              "context_before": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000S\b\u0000\u0000\u0015\t\u0000\u0000\u0014\u0005\u0000\u0000~\u0005\u0000\u0000\u0001\u0000\u0000X\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000X\u0002\u0000\u0000\u0000",
+              "context_after": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000:\b\u0000\u0000\u0015\t\u0000\u0000\u0014\u0005\u0000\u0000~\u0005\u0000\u0000\u0001\u0000\u0000X\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000X\u0002\u0000\u0000\u0000"
+            }
+          ],
+          "sizes": [
+            51365367,
+            51365367
+          ]
+        },
+        "static_yield_differences": [
+          {
+            "player": 55.0,
+            "city": 1166.0,
+            "name": "Geneva",
+            "changed": {
+              "0": [
+                2131.0,
+                2106.0
+              ]
+            }
+          }
+        ],
+        "post_load_step": {
+          "state": {
+            "sha256": "9806bfac389c52e7769a8d49f50557da5ebbff39fa3076faedfe3dd14f4d3e4d",
+            "bytes": 51365367
+          },
+          "equal_to_reload": true,
+          "static_yields_equal_to_reload": true,
+          "diff_to_reload": null
+        },
+        "trace_continuing": null,
+        "trace_reload": null
+      },
+      "m4": {
+        "status": "FAIL",
+        "start_turn": 130,
+        "reached_turn": 140,
+        "stop": null,
+        "commands": [
+          "1 14 130 human_active 0 2655 production_push 1 4 BUILDING_FORGE",
+          "1 17 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+          "1 18 132 human_active 0 1628 sleep -1 -1 -",
+          "1 21 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+          "1 22 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+          "1 23 134 human_active 0 0 research_choice 0 -1 TECH_CONSTRUCTION",
+          "1 26 136 human_active 0 1967 production_push 1 4 BUILDING_BARRACKS",
+          "1 27 136 human_active 0 3531 sleep -1 -1 -",
+          "1 30 138 human_active 0 1174 production_push 1 4 BUILDING_BARRACKS",
+          "1 32 139 human_active 0 2655 city_event_choice 32 72 -",
+          "1 34 139 diplomacy 0 -1 diplomacy_choice 7 0 -"
+        ]
+      },
+      "unitpanel_t130": {
+        "rows": {
+          "as_loaded": {
+            "ok": false,
+            "err": "CL9 UI operation refused during a mandatory human choice",
+            "head": 1003.0,
+            "natives": 602,
+            "native_names": {
+              "Game.CanHandleAction": 550,
+              "Player.GetUnitByID": 4,
+              "UI.GetSelectedUnitID": 4,
+              "Unit.MovesLeft": 4,
+              "Unit.GetMaxHitPoints": 3,
+              "Unit.MaxMoves": 3,
+              "Unit.GetDamage": 3,
+              "Unit.GetBuildType": 3,
+              "Unit.IsEmbarked": 2,
+              "Unit.IsAutomated": 2,
+              "Unit.GetActivityType": 2,
+              "Unit.IsEverFortifyable": 2,
+              "Unit.GetPlot": 2,
+              "Locale.ToUpper": 2,
+              "Locale.ConvertTextKey": 2,
+              "Plot.GetBuildProgress": 1,
+              "Plot.GetBuildTime": 1,
+              "Plot.GetBuildTurnsLeft": 1,
+              "UI.GetHeadSelectedUnit": 1,
+              "Unit.GetID": 1,
+              "Unit.HasName": 1,
+              "Unit.IsGreatPerson": 1,
+              "Unit.GetName": 1,
+              "Unit.IsTrade": 1,
+              "Unit.IsCombatUnit": 1,
+              "Unit.GetExperience": 1,
+              "Unit.GetLevel": 1,
+              "Unit.ExperienceNeeded": 1,
+              "UI.GetUnitFlagIcon": 1
+            },
+            "refused": {
+              "UI.GetUnitFlagIcon: CL9 UI operation refused during a mandatory human choice": 1
+            },
+            "selected_unit": null,
+            "select_refused": null
+          },
+          "census": {
+            "ok": true,
+            "err": "table: 000002D312164040",
+            "head": 1003.0,
+            "natives": 1102,
+            "native_names": {
+              "Game.CanHandleAction": 550,
+              "Unit.IsHasPromotion": 450,
+              "Locale.ConvertTextKey": 22,
+              "Unit.MovesLeft": 6,
+              "Unit.MaxMoves": 5,
+              "Unit.GetDamage": 5,
+              "Unit.GetPromotionDuration": 5,
+              "Player.GetUnitByID": 4,
+              "UI.GetSelectedUnitID": 4,
+              "Unit.GetMaxHitPoints": 4,
+              "Unit.GetBuildType": 4,
+              "Unit.IsEmbarked": 4,
+              "Unit.IsAutomated": 3,
+              "Unit.GetActivityType": 3,
+              "Unit.IsEverFortifyable": 3,
+              "Unit.GetDomainType": 3,
+              "Unit.GetPlot": 2,
+              "Unit.IsTrade": 2,
+              "Locale.ToUpper": 2,
+              "Plot.GetBuildProgress": 1,
+              "Plot.GetBuildTime": 1,
+              "Plot.GetBuildTurnsLeft": 1,
+              "UI.GetHeadSelectedUnit": 1,
+              "Unit.GetID": 1,
+              "Unit.HasName": 1,
+              "Unit.IsGreatPerson": 1,
+              "Unit.GetName": 1,
+              "Unit.IsCombatUnit": 1,
+              "Unit.GetExperience": 1,
+              "Unit.GetLevel": 1,
+              "Unit.ExperienceNeeded": 1,
+              "UI.GetUnitFlagIcon": 1,
+              "Unit.GetOwner": 1,
+              "UI.GetUnitPortraitIcon": 1,
+              "Unit.GetCivilizationType": 1,
+              "Unit.GetBaseCombatStrength": 1,
+              "Unit.GetBaseRangedCombatStrength": 1,
+              "Unit.GetSpreadsLeft": 1,
+              "Unit.GetChargesLeft": 1,
+              "Unit.GetBuilderStrength": 1
+            },
+            "refused": {
+              "UI.GetUnitFlagIcon: CL9 UI operation refused during a mandatory human choice": 1
+            },
+            "selected_unit": null,
+            "select_refused": null
+          },
+          "selected": {
+            "ok": null,
+            "err": "",
+            "head": null,
+            "natives": 0,
+            "native_names": {},
+            "refused": {},
+            "selected_unit": 1002,
+            "select_refused": "core calls cannot reenter an engine operation"
+          }
+        },
+        "state_equal": true,
+        "before": {
+          "sha256": "98e10e774b0443561ab9872baafdbcbeb80246a40f4438d421d1ccde3f8d6db8",
+          "bytes": 50430867
+        },
+        "after": {
+          "sha256": "98e10e774b0443561ab9872baafdbcbeb80246a40f4438d421d1ccde3f8d6db8",
+          "bytes": 50430867
+        }
+      },
+      "q1_selection": {
+        "queries": [
+          {
+            "turn": 132,
+            "unit": 1628,
+            "found_args": [
+              true,
+              false
+            ],
+            "found": false,
+            "work_args": [
+              true,
+              true
+            ],
+            "work": true,
+            "type": 1.0,
+            "empty": {
+              "work": false,
+              "found": false
+            }
+          },
+          {
+            "turn": 136,
+            "unit": 3531,
+            "found_args": [
+              true,
+              true
+            ],
+            "found": true,
+            "work_args": [
+              true,
+              false
+            ],
+            "work": false,
+            "type": 0.0,
+            "empty": {
+              "work": false,
+              "found": false
+            }
+          }
+        ],
+        "r129_selection_cleared": [
+          {
+            "work": false,
+            "found": false,
+            "turn": 129.0
+          },
+          {
+            "work": false,
+            "found": false,
+            "turn": 129.0
+          }
+        ]
+      },
+      "q2_busy": {
+        "ai_progress": [
+          {
+            "label": "T128->T129",
+            "calls": 44.0,
+            "busy_true": 44.0,
+            "update_ticks": 44.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T129->T130",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T130->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T131->",
+            "calls": 18.0,
+            "busy_true": 18.0,
+            "update_ticks": 18.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T132->",
+            "calls": 72.0,
+            "busy_true": 72.0,
+            "update_ticks": 72.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T133->",
+            "calls": 16.0,
+            "busy_true": 16.0,
+            "update_ticks": 16.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T134->",
+            "calls": 74.0,
+            "busy_true": 74.0,
+            "update_ticks": 74.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T135->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T136->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T137->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T138->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T139->",
+            "calls": 9.0,
+            "busy_true": 9.0,
+            "update_ticks": 9.0,
+            "update_refusals": 0.0
+          }
+        ],
+        "returned": [
+          {
+            "turn": 130,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 131,
+            "kind": "diplomacy",
+            "state": 28,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "kind": "diplomacy",
+            "state": 13,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "kind": "diplomacy",
+            "state": 4,
+            "busy": 0
+          },
+          {
+            "turn": 134,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 136,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 138,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "kind": "diplomacy",
+            "state": 12,
+            "busy": 0
+          }
+        ],
+        "idle": [
+          {
+            "turn": 130,
+            "busy": 0
+          },
+          {
+            "turn": 131,
+            "busy": 0
+          },
+          {
+            "turn": 132,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "busy": 0
+          },
+          {
+            "turn": 134,
+            "busy": 0
+          },
+          {
+            "turn": 135,
+            "busy": 0
+          },
+          {
+            "turn": 136,
+            "busy": 0
+          },
+          {
+            "turn": 137,
+            "busy": 0
+          },
+          {
+            "turn": 138,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "busy": 0
+          }
+        ],
+        "arity": {
+          "one": 0.0,
+          "value": false,
+          "zero": 1.0,
+          "one_ok": true
+        }
+      },
+      "q3_dirty": [
+        {
+          "step": "cl18_r129",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 2905,
+            "engine_score_dirty": 9,
+            "pending_merge_score_dirty": 1,
+            "pending_true_ascending": [
+              0,
+              2,
+              4,
+              6,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              21,
+              24,
+              31,
+              33,
+              35,
+              36
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {
+              "intermediate": 82,
+              "gameplay": 10
+            },
+            "unclassified": 2220,
+            "inversions": 820,
+            "last_inverted_event": "Events.AIProcessingStartedForPlayer"
+          },
+          "refused": 884,
+          "natives": 21590.0
+        },
+        {
+          "step": "cl18_resume",
+          "changed_bytes": 3294073,
+          "dirty": {
+            "set_dirty": 17,
+            "engine_score_dirty": 1,
+            "pending_merge_score_dirty": 1,
+            "pending_true_ascending": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              11,
+              12,
+              14,
+              18,
+              19,
+              21,
+              24
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {
+              "gameplay": 1
+            },
+            "unclassified": 9,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 16175.0
+        },
+        {
+          "step": "cl18_click_endturn_select0",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 19.0
+        },
+        {
+          "step": "cl18_select0",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 2,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4272.0
+        },
+        {
+          "step": "cl18_click_fortify0",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified0",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4271.0
+        },
+        {
+          "step": "cl18_fortified0_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified0_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_cycleleft1",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 0.0
+        },
+        {
+          "step": "cl18_select1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 8,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 2,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4276.0
+        },
+        {
+          "step": "cl18_click_fortify1",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4272.0
+        },
+        {
+          "step": "cl18_fortified1_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified1_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_cycleleft2",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 0.0
+        },
+        {
+          "step": "cl18_select2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 8,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 2,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4308.0
+        },
+        {
+          "step": "cl18_click_fortify2",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 4,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4318.0
+        },
+        {
+          "step": "cl18_fortified2_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified2_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_endturn",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 11.0
+        }
+      ],
+      "chains_r129": {
+        "TechPanel": {
+          "calls": 49.0,
+          "natives": 263.0,
+          "refused": {
+            "SerialEventGameDataDirty Player.HasTech: CL8 operation refused during a mandatory human choice": 5.0
+          },
+          "names": {
+            "Game.GetActivePlayer": 96.0,
+            "Player.IsObserver": 41.0,
+            "Locale.Lookup": 28.0,
+            "Player.GetResearchCost": 14.0,
+            "Player.GetResearchProgressTimes100": 14.0,
+            "Player.GetTeam": 7.0,
+            "TeamTech.GetLastTechAcquired": 7.0,
+            "Player.GetCurrentResearch": 7.0,
+            "Player.GetScienceTimes100": 7.0,
+            "Player.GetCivilizationType": 7.0,
+            "Team.GetTeamTechs": 7.0,
+            "Player.HasTech": 7.0,
+            "Locale.ToUpper": 7.0,
+            "Player.GetResearchTurnsLeft": 7.0,
+            "Game.GetActiveLeague": 7.0
+          },
+          "errors": []
+        },
+        "InfoAddictHistoricalData": {
+          "calls": 1.0,
+          "natives": 177.0,
+          "refused": {
+            "ActivePlayerTurnStart Player.GetPlayerColors: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetTeam": 44.0,
+            "Player.IsMinorCiv": 44.0,
+            "Player.IsEverAlive": 44.0,
+            "Game.GetActiveTeam": 21.0,
+            "Team.IsHasMet": 21.0,
+            "Game.GetActivePlayer": 1.0,
+            "Player.GetID": 1.0,
+            "Player.GetPlayerColors": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ...ation 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictLib.lua:300: attempt to index local 'primaryColor' (a nil value)"
+          ]
+        },
+        "InfoAddictFactBook": {
+          "calls": 1.0,
+          "natives": 679.0,
+          "refused": {
+            "ActivePlayerTurnStart Player.GetNumPlots: CL8 operation refused during a mandatory human choice": 1.0,
+            "ActivePlayerTurnStart Player.GetRealPopulation: CL8 operation refused during a mandatory human choice": 15.0
+          },
+          "names": {
+            "Player.GetTeam": 129.0,
+            "Player.IsEverAlive": 129.0,
+            "Player.IsMinorCiv": 129.0,
+            "Game.GetActiveTeam": 60.0,
+            "Team.IsHasMet": 60.0,
+            "Locale.ConvertTextKey": 44.0,
+            "Player.GetID": 43.0,
+            "Player.IsAlive": 31.0,
+            "Player.GetCivilizationType": 16.0,
+            "Player.GetNumCities": 15.0,
+            "Player.GetRealPopulation": 15.0,
+            "PreGame.GetCivilizationShortDescription": 1.0,
+            "Player.GetNickName": 1.0,
+            "Player.GetDominantPolicyBranchForTitle": 1.0,
+            "Locale.ToNumber": 1.0,
+            "Player.GetLeaderType": 1.0,
+            "PreGame.GetLeaderName": 1.0,
+            "Game.IsNetworkMultiPlayer": 1.0,
+            "Player.GetNumPlots": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ... 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictFactBook.lua:117: attempt to perform arithmetic on a nil value"
+          ]
+        },
+        "InfoAddictCivRelations": {
+          "calls": 1.0,
+          "natives": 3723.0,
+          "refused": {},
+          "names": {
+            "Player.GetTeam": 729.0,
+            "Player.IsMinorCiv": 547.0,
+            "Player.IsEverAlive": 547.0,
+            "Player.IsDenouncedPlayer": 343.0,
+            "Team.IsAllowsOpenBordersToTeam": 336.0,
+            "Locale.ConvertTextKey": 252.0,
+            "Player.GetCivilizationType": 196.0,
+            "Game.GetActiveTeam": 179.0,
+            "Team.IsHasMet": 179.0,
+            "Player.IsAlive": 133.0,
+            "Team.IsAtWar": 91.0,
+            "Player.IsDoF": 88.0,
+            "Team.IsDefensivePact": 88.0,
+            "Player.GetName": 14.0,
+            "Locale.ToNumber": 1.0
+          },
+          "errors": []
+        },
+        "CultureOverview": {
+          "calls": 6.0,
+          "natives": 925.0,
+          "refused": {
+            "SerialEventCityInfoDirty City.GetNumGreatWorks: CL8 operation refused during a mandatory human choice": 6.0,
+            "SerialEventCityInfoDirty City.GetTotalSlotsTooltip: CL8 operation refused during a mandatory human choice": 6.0
+          },
+          "names": {
+            "City.IsHasBuilding": 480.0,
+            "City.GetID": 100.0,
+            "City.IsThemingBonusPossible": 88.0,
+            "City.GetBuildingGreatWork": 32.0,
+            "City.GetThemingTooltip": 24.0,
+            "City.GetYieldRateTimes100": 24.0,
+            "City.GetThemingBonus": 24.0,
+            "Locale.ConvertTextKey": 16.0,
+            "City.GetNumGreatWorks": 12.0,
+            "City.GetMaxHitPoints": 12.0,
+            "City.GetYieldRateTooltip": 12.0,
+            "City.IsCapital": 12.0,
+            "City.GetName": 12.0,
+            "City.GetTotalSlotsTooltip": 12.0,
+            "City.GetDamage": 12.0,
+            "Game.GetActivePlayer": 9.0,
+            "Locale.Compare": 8.0,
+            "City.IsOccupied": 8.0,
+            "City.IsPuppet": 8.0,
+            "Player.GetCivilizationType": 4.0,
+            "Game.GetNumArchaeologySites": 4.0,
+            "Player.Cities": 4.0,
+            "Player.GetID": 4.0,
+            "Player.GetGreatWorks": 1.0,
+            "Locale.Lookup": 1.0,
+            "Player.GetSwappableGreatWriting": 1.0,
+            "Player.GetLeaderType": 1.0
+          },
+          "errors": [
+            "SerialEventGreatWorksScreenDirty: ... Vox Populi\\Core Files\\Overrides\\CultureOverview.lua:1655: attempt to index field 'Name' (a nil value)"
+          ]
+        },
+        "CityBannerManager": {
+          "calls": 331.0,
+          "natives": 1956.0,
+          "refused": {},
+          "names": {
+            "City.Plot": 528.0,
+            "Plot.GetPlotIndex": 472.0,
+            "Player.GetCityByID": 322.0,
+            "Plot.IsRevealed": 206.0,
+            "Player.IsAlive": 128.0,
+            "City.GetTeam": 103.0,
+            "Player.IsObserver": 101.0,
+            "Player.Cities": 82.0,
+            "Locale.ConvertTextKey": 8.0,
+            "Game.GetActiveTeam": 2.0,
+            "Game.GetActivePlayer": 2.0,
+            "UI.GetScratchDeal": 1.0,
+            "Game.IsDebugMode": 1.0
+          },
+          "errors": []
+        },
+        "InfoAddictDataManager": {
+          "calls": 89.0,
+          "natives": 14137.0,
+          "refused": {
+            "SerialEventEndTurnDirty Player.CalculateTotalYield: CL8 operation refused during a mandatory human choice": 172.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromCities: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetMilitaryMight: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetNumWorldWonders: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromMinorCivs: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetRealPopulation: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.CalculateGrossGold: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetScience: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetNumPlots: CL8 operation refused during a mandatory human choice": 86.0
+          },
+          "names": {
+            "Player.IsMinorCiv": 5633.0,
+            "Player.IsEverAlive": 5633.0,
+            "Player.CalculateTotalYield": 212.0,
+            "Locale.ToNumber": 142.0,
+            "Player.GetMilitaryMight": 106.0,
+            "Player.GetScore": 106.0,
+            "Player.GetNumPolicies": 106.0,
+            "Player.GetFaithPerTurnFromMinorCivs": 106.0,
+            "Player.CalculateGrossGold": 106.0,
+            "Player.GetID": 106.0,
+            "Player.CalculateGoldRate": 106.0,
+            "Player.GetGold": 106.0,
+            "Player.GetName": 106.0,
+            "Team.GetTeamTechs": 106.0,
+            "TeamTech.GetNumTechsKnown": 106.0,
+            "Player.GetFaith": 106.0,
+            "Player.GetTeam": 106.0,
+            "Player.GetTotalJONSCulturePerTurn": 106.0,
+            "Player.GetExcessHappiness": 106.0,
+            "Player.GetScience": 106.0,
+            "Player.GetFaithPerTurnFromCities": 106.0,
+            "Player.GetRealPopulation": 106.0,
+            "Player.GetNumPlots": 106.0,
+            "Player.GetNumWorldWonders": 106.0,
+            "Player.GetNumCities": 106.0,
+            "Game.GetGameTurn": 90.0,
+            "Player.SetReplayDataValue": 80.0,
+            "Player.GetNumCivsInfluentialOn": 20.0,
+            "Player.GetNumInternationalTradeRoutesUsed": 20.0,
+            "Player.IsAlive": 20.0,
+            "Player.GetTourism": 20.0,
+            "Player.GetNumGreatWorks": 20.0,
+            "Player.GetFaithPerTurnFromReligion": 20.0,
+            "Game.GetStartTurn": 1.0
+          },
+          "errors": [
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value"
+          ]
+        }
+      },
+      "chains_run": {
+        "TechPanel": {
+          "calls": 49.0,
+          "natives": 263.0,
+          "refused": {
+            "SerialEventGameDataDirty Player.HasTech: CL8 operation refused during a mandatory human choice": 5.0
+          },
+          "names": {
+            "Game.GetActivePlayer": 96.0,
+            "Player.IsObserver": 41.0,
+            "Locale.Lookup": 28.0,
+            "Player.GetResearchCost": 14.0,
+            "Player.GetResearchProgressTimes100": 14.0,
+            "Player.GetTeam": 7.0,
+            "TeamTech.GetLastTechAcquired": 7.0,
+            "Player.GetCurrentResearch": 7.0,
+            "Player.GetScienceTimes100": 7.0,
+            "Player.GetCivilizationType": 7.0,
+            "Team.GetTeamTechs": 7.0,
+            "Player.HasTech": 7.0,
+            "Locale.ToUpper": 7.0,
+            "Player.GetResearchTurnsLeft": 7.0,
+            "Game.GetActiveLeague": 7.0
+          },
+          "errors": []
+        },
+        "InfoAddictHistoricalData": {
+          "calls": 1.0,
+          "natives": 177.0,
+          "refused": {
+            "ActivePlayerTurnStart Player.GetPlayerColors: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetTeam": 44.0,
+            "Player.IsMinorCiv": 44.0,
+            "Player.IsEverAlive": 44.0,
+            "Game.GetActiveTeam": 21.0,
+            "Team.IsHasMet": 21.0,
+            "Game.GetActivePlayer": 1.0,
+            "Player.GetID": 1.0,
+            "Player.GetPlayerColors": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ...ation 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictLib.lua:300: attempt to index local 'primaryColor' (a nil value)"
+          ]
+        },
+        "InfoAddictFactBook": {
+          "calls": 1.0,
+          "natives": 679.0,
+          "refused": {
+            "ActivePlayerTurnStart Player.GetNumPlots: CL8 operation refused during a mandatory human choice": 1.0,
+            "ActivePlayerTurnStart Player.GetRealPopulation: CL8 operation refused during a mandatory human choice": 15.0
+          },
+          "names": {
+            "Player.GetTeam": 129.0,
+            "Player.IsEverAlive": 129.0,
+            "Player.IsMinorCiv": 129.0,
+            "Game.GetActiveTeam": 60.0,
+            "Team.IsHasMet": 60.0,
+            "Locale.ConvertTextKey": 44.0,
+            "Player.GetID": 43.0,
+            "Player.IsAlive": 31.0,
+            "Player.GetCivilizationType": 16.0,
+            "Player.GetNumCities": 15.0,
+            "Player.GetRealPopulation": 15.0,
+            "PreGame.GetCivilizationShortDescription": 1.0,
+            "Player.GetNickName": 1.0,
+            "Player.GetDominantPolicyBranchForTitle": 1.0,
+            "Locale.ToNumber": 1.0,
+            "Player.GetLeaderType": 1.0,
+            "PreGame.GetLeaderName": 1.0,
+            "Game.IsNetworkMultiPlayer": 1.0,
+            "Player.GetNumPlots": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ... 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictFactBook.lua:117: attempt to perform arithmetic on a nil value"
+          ]
+        },
+        "InfoAddictCivRelations": {
+          "calls": 1.0,
+          "natives": 3723.0,
+          "refused": {},
+          "names": {
+            "Player.GetTeam": 729.0,
+            "Player.IsMinorCiv": 547.0,
+            "Player.IsEverAlive": 547.0,
+            "Player.IsDenouncedPlayer": 343.0,
+            "Team.IsAllowsOpenBordersToTeam": 336.0,
+            "Locale.ConvertTextKey": 252.0,
+            "Player.GetCivilizationType": 196.0,
+            "Game.GetActiveTeam": 179.0,
+            "Team.IsHasMet": 179.0,
+            "Player.IsAlive": 133.0,
+            "Team.IsAtWar": 91.0,
+            "Player.IsDoF": 88.0,
+            "Team.IsDefensivePact": 88.0,
+            "Player.GetName": 14.0,
+            "Locale.ToNumber": 1.0
+          },
+          "errors": []
+        },
+        "CultureOverview": {
+          "calls": 6.0,
+          "natives": 925.0,
+          "refused": {
+            "SerialEventCityInfoDirty City.GetNumGreatWorks: CL8 operation refused during a mandatory human choice": 6.0,
+            "SerialEventCityInfoDirty City.GetTotalSlotsTooltip: CL8 operation refused during a mandatory human choice": 6.0
+          },
+          "names": {
+            "City.IsHasBuilding": 480.0,
+            "City.GetID": 100.0,
+            "City.IsThemingBonusPossible": 88.0,
+            "City.GetBuildingGreatWork": 32.0,
+            "City.GetThemingTooltip": 24.0,
+            "City.GetYieldRateTimes100": 24.0,
+            "City.GetThemingBonus": 24.0,
+            "Locale.ConvertTextKey": 16.0,
+            "City.GetNumGreatWorks": 12.0,
+            "City.GetMaxHitPoints": 12.0,
+            "City.GetYieldRateTooltip": 12.0,
+            "City.IsCapital": 12.0,
+            "City.GetName": 12.0,
+            "City.GetTotalSlotsTooltip": 12.0,
+            "City.GetDamage": 12.0,
+            "Game.GetActivePlayer": 9.0,
+            "Locale.Compare": 8.0,
+            "City.IsOccupied": 8.0,
+            "City.IsPuppet": 8.0,
+            "Player.GetCivilizationType": 4.0,
+            "Game.GetNumArchaeologySites": 4.0,
+            "Player.Cities": 4.0,
+            "Player.GetID": 4.0,
+            "Player.GetGreatWorks": 1.0,
+            "Locale.Lookup": 1.0,
+            "Player.GetSwappableGreatWriting": 1.0,
+            "Player.GetLeaderType": 1.0
+          },
+          "errors": [
+            "SerialEventGreatWorksScreenDirty: ... Vox Populi\\Core Files\\Overrides\\CultureOverview.lua:1655: attempt to index field 'Name' (a nil value)"
+          ]
+        },
+        "CityBannerManager": {
+          "calls": 331.0,
+          "natives": 1956.0,
+          "refused": {},
+          "names": {
+            "City.Plot": 528.0,
+            "Plot.GetPlotIndex": 472.0,
+            "Player.GetCityByID": 322.0,
+            "Plot.IsRevealed": 206.0,
+            "Player.IsAlive": 128.0,
+            "City.GetTeam": 103.0,
+            "Player.IsObserver": 101.0,
+            "Player.Cities": 82.0,
+            "Locale.ConvertTextKey": 8.0,
+            "Game.GetActiveTeam": 2.0,
+            "Game.GetActivePlayer": 2.0,
+            "UI.GetScratchDeal": 1.0,
+            "Game.IsDebugMode": 1.0
+          },
+          "errors": []
+        },
+        "InfoAddictDataManager": {
+          "calls": 89.0,
+          "natives": 14137.0,
+          "refused": {
+            "SerialEventEndTurnDirty Player.CalculateTotalYield: CL8 operation refused during a mandatory human choice": 172.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromCities: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetMilitaryMight: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetNumWorldWonders: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromMinorCivs: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetRealPopulation: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.CalculateGrossGold: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetScience: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetNumPlots: CL8 operation refused during a mandatory human choice": 86.0
+          },
+          "names": {
+            "Player.IsMinorCiv": 5633.0,
+            "Player.IsEverAlive": 5633.0,
+            "Player.CalculateTotalYield": 212.0,
+            "Locale.ToNumber": 142.0,
+            "Player.GetMilitaryMight": 106.0,
+            "Player.GetScore": 106.0,
+            "Player.GetNumPolicies": 106.0,
+            "Player.GetFaithPerTurnFromMinorCivs": 106.0,
+            "Player.CalculateGrossGold": 106.0,
+            "Player.GetID": 106.0,
+            "Player.CalculateGoldRate": 106.0,
+            "Player.GetGold": 106.0,
+            "Player.GetName": 106.0,
+            "Team.GetTeamTechs": 106.0,
+            "TeamTech.GetNumTechsKnown": 106.0,
+            "Player.GetFaith": 106.0,
+            "Player.GetTeam": 106.0,
+            "Player.GetTotalJONSCulturePerTurn": 106.0,
+            "Player.GetExcessHappiness": 106.0,
+            "Player.GetScience": 106.0,
+            "Player.GetFaithPerTurnFromCities": 106.0,
+            "Player.GetRealPopulation": 106.0,
+            "Player.GetNumPlots": 106.0,
+            "Player.GetNumWorldWonders": 106.0,
+            "Player.GetNumCities": 106.0,
+            "Game.GetGameTurn": 90.0,
+            "Player.SetReplayDataValue": 80.0,
+            "Player.GetNumCivsInfluentialOn": 20.0,
+            "Player.GetNumInternationalTradeRoutesUsed": 20.0,
+            "Player.IsAlive": 20.0,
+            "Player.GetTourism": 20.0,
+            "Player.GetNumGreatWorks": 20.0,
+            "Player.GetFaithPerTurnFromReligion": 20.0,
+            "Game.GetStartTurn": 1.0
+          },
+          "errors": [
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value"
+          ]
+        }
+      }
+    },
+    {
+      "name": "state21-04",
+      "status": "PASS",
+      "receipt": {
+        "path": "E:\\civ5-cl21-20261019\\work\\state21-04\\run.json",
+        "bytes": 10952894,
+        "sha256": "ad289800ed90ad2cadc126ff875ac747f54bb676bfbcd6aaeb3a5b3e3101fa61"
+      },
+      "binaries": [
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\civ5core64.dll",
+          "bytes": 1928192,
+          "sha256": "33612e8b39872060a15eb352ac0b83c3cc88ec243ded8f6071c1614806404390"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\CvGameCore_Expansion2.dll",
+          "bytes": 17452544,
+          "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\civ5host64.exe",
+          "bytes": 1421824,
+          "sha256": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+        },
+        {
+          "path": "E:\\civ5-cl21-20261019\\host-out\\cl21\\r1_lua.dll",
+          "bytes": 126464,
+          "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+        }
+      ],
+      "context_load": {
+        "CityView": {
+          "ok": true,
+          "err": "nil"
+        },
+        "LeaderHeadRoot": {
+          "ok": true,
+          "err": "nil"
+        },
+        "NotificationPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "TopPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "RandomVCPopup": {
+          "ok": true,
+          "err": "nil"
+        },
+        "ActionInfoPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "UnitPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "CityBannerManager": {
+          "ok": true,
+          "err": "nil"
+        },
+        "TechPanel": {
+          "ok": true,
+          "err": "nil"
+        },
+        "CultureOverview": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictDataManager": {
+          "ok": false,
+          "err": "...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:470: attempt to call field 'GetVersionInfo' (a nil value)"
+        },
+        "InfoAddictHistoricalData": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictCivRelations": {
+          "ok": true,
+          "err": "nil"
+        },
+        "InfoAddictFactBook": {
+          "ok": true,
+          "err": "nil"
+        }
+      },
+      "reload": {
+        "saved": {
+          "state": {
+            "sha256": "7e02e431e8572d60a1eb50bf9b2ec5cfe1be01388f0740db86f0c293c27fdb8a",
+            "bytes": 51365367
+          },
+          "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+          "file": {
+            "path": "E:\\civ5-cl21-20261019\\work\\state21-04\\saves\\T140.c5rt",
+            "bytes": 4320987,
+            "sha256": "ecd296fb01f5c20c4b3cd71c0691bc4c2cffb75bb40e7ac838cf7c2d02e2115c"
+          }
+        },
+        "reload": {
+          "name": "state21-04-reload",
+          "exit": 0,
+          "status": "PASS",
+          "state": {
+            "sha256": "9806bfac389c52e7769a8d49f50557da5ebbff39fa3076faedfe3dd14f4d3e4d",
+            "bytes": 51365367
+          },
+          "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+          "error": null
+        },
+        "reload_state_equal": false,
+        "reload_observation_equal": true,
+        "reload_rule_equal": true,
+        "reload_state_diff": {
+          "changed_bytes": 1,
+          "sections": {
+            "players": 1
+          },
+          "spans": [
+            {
+              "offset": 47147443,
+              "end": 47147444,
+              "section": "players",
+              "before": "53",
+              "after": "3a",
+              "context_before": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000S\b\u0000\u0000\u0015\t\u0000\u0000\u0014\u0005\u0000\u0000~\u0005\u0000\u0000\u0001\u0000\u0000X\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000X\u0002\u0000\u0000\u0000",
+              "context_after": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0011\u0000\u0000\u0000:\b\u0000\u0000\u0015\t\u0000\u0000\u0014\u0005\u0000\u0000~\u0005\u0000\u0000\u0001\u0000\u0000X\u0002\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000X\u0002\u0000\u0000\u0000"
+            }
+          ],
+          "sizes": [
+            51365367,
+            51365367
+          ]
+        },
+        "static_yield_differences": [
+          {
+            "player": 55.0,
+            "city": 1166.0,
+            "name": "Geneva",
+            "changed": {
+              "0": [
+                2131.0,
+                2106.0
+              ]
+            }
+          }
+        ],
+        "post_load_step": {
+          "state": {
+            "sha256": "9806bfac389c52e7769a8d49f50557da5ebbff39fa3076faedfe3dd14f4d3e4d",
+            "bytes": 51365367
+          },
+          "equal_to_reload": true,
+          "static_yields_equal_to_reload": true,
+          "diff_to_reload": null
+        },
+        "trace_continuing": null,
+        "trace_reload": null
+      },
+      "m4": {
+        "status": "PASS",
+        "start_turn": 130,
+        "reached_turn": 140,
+        "stop": null,
+        "commands": [
+          "1 14 130 human_active 0 2655 production_push 1 4 BUILDING_FORGE",
+          "1 17 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+          "1 18 132 human_active 0 1628 sleep -1 -1 -",
+          "1 21 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+          "1 22 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+          "1 23 134 human_active 0 0 research_choice 0 -1 TECH_CONSTRUCTION",
+          "1 26 136 human_active 0 1967 production_push 1 4 BUILDING_BARRACKS",
+          "1 27 136 human_active 0 3531 sleep -1 -1 -",
+          "1 30 138 human_active 0 1174 production_push 1 4 BUILDING_BARRACKS",
+          "1 32 139 human_active 0 2655 city_event_choice 32 72 -",
+          "1 34 139 diplomacy 0 -1 diplomacy_choice 7 0 -"
+        ]
+      },
+      "unitpanel_t130": {
+        "rows": {
+          "as_loaded": {
+            "ok": true,
+            "err": "table: 000001F5FB9BDD90",
+            "head": 1003.0,
+            "natives": 1102,
+            "native_names": {
+              "Game.CanHandleAction": 550,
+              "Unit.IsHasPromotion": 450,
+              "Locale.ConvertTextKey": 22,
+              "Unit.MovesLeft": 6,
+              "Unit.MaxMoves": 5,
+              "Unit.GetDamage": 5,
+              "Unit.GetPromotionDuration": 5,
+              "Player.GetUnitByID": 4,
+              "UI.GetSelectedUnitID": 4,
+              "Unit.GetMaxHitPoints": 4,
+              "Unit.GetBuildType": 4,
+              "Unit.IsEmbarked": 4,
+              "Unit.IsAutomated": 3,
+              "Unit.GetActivityType": 3,
+              "Unit.IsEverFortifyable": 3,
+              "Unit.GetDomainType": 3,
+              "Unit.GetPlot": 2,
+              "Unit.IsTrade": 2,
+              "Locale.ToUpper": 2,
+              "Plot.GetBuildProgress": 1,
+              "Plot.GetBuildTime": 1,
+              "Plot.GetBuildTurnsLeft": 1,
+              "UI.GetHeadSelectedUnit": 1,
+              "Unit.GetID": 1,
+              "Unit.HasName": 1,
+              "Unit.IsGreatPerson": 1,
+              "Unit.GetName": 1,
+              "Unit.IsCombatUnit": 1,
+              "Unit.GetExperience": 1,
+              "Unit.GetLevel": 1,
+              "Unit.ExperienceNeeded": 1,
+              "UI.GetUnitFlagIcon": 1,
+              "Unit.GetOwner": 1,
+              "UI.GetUnitPortraitIcon": 1,
+              "Unit.GetCivilizationType": 1,
+              "Unit.GetBaseCombatStrength": 1,
+              "Unit.GetBaseRangedCombatStrength": 1,
+              "Unit.GetSpreadsLeft": 1,
+              "Unit.GetChargesLeft": 1,
+              "Unit.GetBuilderStrength": 1
+            },
+            "refused": {},
+            "selected_unit": null,
+            "select_refused": null
+          },
+          "census": {
+            "ok": true,
+            "err": "table: 000001F5FB9BDD90",
+            "head": 1003.0,
+            "natives": 1102,
+            "native_names": {
+              "Game.CanHandleAction": 550,
+              "Unit.IsHasPromotion": 450,
+              "Locale.ConvertTextKey": 22,
+              "Unit.MovesLeft": 6,
+              "Unit.MaxMoves": 5,
+              "Unit.GetDamage": 5,
+              "Unit.GetPromotionDuration": 5,
+              "Player.GetUnitByID": 4,
+              "UI.GetSelectedUnitID": 4,
+              "Unit.GetMaxHitPoints": 4,
+              "Unit.GetBuildType": 4,
+              "Unit.IsEmbarked": 4,
+              "Unit.IsAutomated": 3,
+              "Unit.GetActivityType": 3,
+              "Unit.IsEverFortifyable": 3,
+              "Unit.GetDomainType": 3,
+              "Unit.GetPlot": 2,
+              "Unit.IsTrade": 2,
+              "Locale.ToUpper": 2,
+              "Plot.GetBuildProgress": 1,
+              "Plot.GetBuildTime": 1,
+              "Plot.GetBuildTurnsLeft": 1,
+              "UI.GetHeadSelectedUnit": 1,
+              "Unit.GetID": 1,
+              "Unit.HasName": 1,
+              "Unit.IsGreatPerson": 1,
+              "Unit.GetName": 1,
+              "Unit.IsCombatUnit": 1,
+              "Unit.GetExperience": 1,
+              "Unit.GetLevel": 1,
+              "Unit.ExperienceNeeded": 1,
+              "UI.GetUnitFlagIcon": 1,
+              "Unit.GetOwner": 1,
+              "UI.GetUnitPortraitIcon": 1,
+              "Unit.GetCivilizationType": 1,
+              "Unit.GetBaseCombatStrength": 1,
+              "Unit.GetBaseRangedCombatStrength": 1,
+              "Unit.GetSpreadsLeft": 1,
+              "Unit.GetChargesLeft": 1,
+              "Unit.GetBuilderStrength": 1
+            },
+            "refused": {},
+            "selected_unit": null,
+            "select_refused": null
+          },
+          "selected": {
+            "ok": null,
+            "err": "",
+            "head": null,
+            "natives": 0,
+            "native_names": {},
+            "refused": {},
+            "selected_unit": 1002,
+            "select_refused": "core calls cannot reenter an engine operation"
+          }
+        },
+        "state_equal": true,
+        "before": {
+          "sha256": "98e10e774b0443561ab9872baafdbcbeb80246a40f4438d421d1ccde3f8d6db8",
+          "bytes": 50430867
+        },
+        "after": {
+          "sha256": "98e10e774b0443561ab9872baafdbcbeb80246a40f4438d421d1ccde3f8d6db8",
+          "bytes": 50430867
+        }
+      },
+      "q1_selection": {
+        "queries": [
+          {
+            "turn": 132,
+            "unit": 1628,
+            "found_args": [
+              true,
+              false
+            ],
+            "found": false,
+            "work_args": [
+              true,
+              true
+            ],
+            "work": true,
+            "type": 1.0,
+            "empty": {
+              "work": false,
+              "found": false
+            }
+          },
+          {
+            "turn": 136,
+            "unit": 3531,
+            "found_args": [
+              true,
+              true
+            ],
+            "found": true,
+            "work_args": [
+              true,
+              false
+            ],
+            "work": false,
+            "type": 0.0,
+            "empty": {
+              "work": false,
+              "found": false
+            }
+          }
+        ],
+        "r129_selection_cleared": [
+          {
+            "work": false,
+            "found": false,
+            "turn": 129.0
+          },
+          {
+            "work": false,
+            "found": false,
+            "turn": 129.0
+          }
+        ]
+      },
+      "q2_busy": {
+        "ai_progress": [
+          {
+            "label": "T128->T129",
+            "calls": 44.0,
+            "busy_true": 44.0,
+            "update_ticks": 44.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T129->T130",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T130->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T131->",
+            "calls": 18.0,
+            "busy_true": 18.0,
+            "update_ticks": 18.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T132->",
+            "calls": 72.0,
+            "busy_true": 72.0,
+            "update_ticks": 72.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T133->",
+            "calls": 16.0,
+            "busy_true": 16.0,
+            "update_ticks": 16.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T134->",
+            "calls": 74.0,
+            "busy_true": 74.0,
+            "update_ticks": 74.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T135->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T136->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T137->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T138->",
+            "calls": 45.0,
+            "busy_true": 45.0,
+            "update_ticks": 45.0,
+            "update_refusals": 0.0
+          },
+          {
+            "label": "T139->",
+            "calls": 9.0,
+            "busy_true": 9.0,
+            "update_ticks": 9.0,
+            "update_refusals": 0.0
+          }
+        ],
+        "returned": [
+          {
+            "turn": 130,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 131,
+            "kind": "diplomacy",
+            "state": 28,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "kind": "diplomacy",
+            "state": 13,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "kind": "diplomacy",
+            "state": 4,
+            "busy": 0
+          },
+          {
+            "turn": 134,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 136,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 138,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "kind": "mandatory_choice",
+            "state": null,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "kind": "diplomacy",
+            "state": 12,
+            "busy": 0
+          }
+        ],
+        "idle": [
+          {
+            "turn": 130,
+            "busy": 0
+          },
+          {
+            "turn": 131,
+            "busy": 0
+          },
+          {
+            "turn": 132,
+            "busy": 0
+          },
+          {
+            "turn": 133,
+            "busy": 0
+          },
+          {
+            "turn": 134,
+            "busy": 0
+          },
+          {
+            "turn": 135,
+            "busy": 0
+          },
+          {
+            "turn": 136,
+            "busy": 0
+          },
+          {
+            "turn": 137,
+            "busy": 0
+          },
+          {
+            "turn": 138,
+            "busy": 0
+          },
+          {
+            "turn": 139,
+            "busy": 0
+          }
+        ],
+        "arity": {
+          "one": 0.0,
+          "value": false,
+          "zero": 1.0,
+          "one_ok": true
+        }
+      },
+      "q3_dirty": [
+        {
+          "step": "cl18_r129",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 2905,
+            "engine_score_dirty": 9,
+            "pending_merge_score_dirty": 1,
+            "pending_true_ascending": [
+              0,
+              2,
+              4,
+              6,
+              11,
+              12,
+              13,
+              14,
+              18,
+              19,
+              21,
+              24,
+              31,
+              33,
+              35,
+              36
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {
+              "intermediate": 82,
+              "gameplay": 10
+            },
+            "unclassified": 2220,
+            "inversions": 820,
+            "last_inverted_event": "Events.AIProcessingStartedForPlayer"
+          },
+          "refused": 705,
+          "natives": 23057.0
+        },
+        {
+          "step": "cl18_resume",
+          "changed_bytes": 3294073,
+          "dirty": {
+            "set_dirty": 17,
+            "engine_score_dirty": 1,
+            "pending_merge_score_dirty": 1,
+            "pending_true_ascending": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              11,
+              12,
+              14,
+              18,
+              19,
+              21,
+              24
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {
+              "gameplay": 1
+            },
+            "unclassified": 9,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 16175.0
+        },
+        {
+          "step": "cl18_click_endturn_select0",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 19.0
+        },
+        {
+          "step": "cl18_select0",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 2,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4272.0
+        },
+        {
+          "step": "cl18_click_fortify0",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified0",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4271.0
+        },
+        {
+          "step": "cl18_fortified0_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified0_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_cycleleft1",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 0.0
+        },
+        {
+          "step": "cl18_select1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 8,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 2,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4276.0
+        },
+        {
+          "step": "cl18_click_fortify1",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 1,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4272.0
+        },
+        {
+          "step": "cl18_fortified1_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified1_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_cycleleft2",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 0.0
+        },
+        {
+          "step": "cl18_select2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 8,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 2,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4308.0
+        },
+        {
+          "step": "cl18_click_fortify2",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4.0
+        },
+        {
+          "step": "cl18_fortified2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 14,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [
+              2,
+              5,
+              6,
+              19
+            ],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 4,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 4318.0
+        },
+        {
+          "step": "cl18_fortified2_frame1",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_fortified2_frame2",
+          "changed_bytes": 0,
+          "dirty": {
+            "set_dirty": 0,
+            "engine_score_dirty": 0,
+            "pending_merge_score_dirty": 0,
+            "pending_true_ascending": [],
+            "pending_false_last": []
+          },
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 3202.0
+        },
+        {
+          "step": "cl18_click_endturn",
+          "changed_bytes": 0,
+          "dirty": null,
+          "pump": {
+            "classified": {},
+            "unclassified": 0,
+            "inversions": 0,
+            "last_inverted_event": null
+          },
+          "refused": 0,
+          "natives": 11.0
+        }
+      ],
+      "chains_r129": {
+        "TechPanel": {
+          "calls": 49.0,
+          "natives": 263.0,
+          "refused": {},
+          "names": {
+            "Game.GetActivePlayer": 96.0,
+            "Player.IsObserver": 41.0,
+            "Locale.Lookup": 28.0,
+            "Player.GetResearchCost": 14.0,
+            "Player.GetResearchProgressTimes100": 14.0,
+            "Player.GetTeam": 7.0,
+            "TeamTech.GetLastTechAcquired": 7.0,
+            "Player.GetCurrentResearch": 7.0,
+            "Player.GetScienceTimes100": 7.0,
+            "Player.GetCivilizationType": 7.0,
+            "Team.GetTeamTechs": 7.0,
+            "Player.HasTech": 7.0,
+            "Locale.ToUpper": 7.0,
+            "Player.GetResearchTurnsLeft": 7.0,
+            "Game.GetActiveLeague": 7.0
+          },
+          "errors": []
+        },
+        "InfoAddictHistoricalData": {
+          "calls": 1.0,
+          "natives": 569.0,
+          "refused": {
+            "ActivePlayerTurnStart Game.GetStartTurn: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetTeam": 129.0,
+            "Player.IsMinorCiv": 129.0,
+            "Player.IsEverAlive": 129.0,
+            "Game.GetActiveTeam": 60.0,
+            "Team.IsHasMet": 60.0,
+            "Player.GetCivilizationType": 15.0,
+            "Locale.ConvertTextKey": 15.0,
+            "Player.GetID": 14.0,
+            "Player.GetPlayerColors": 14.0,
+            "Game.GetStartTurn": 1.0,
+            "Locale.ToNumber": 1.0,
+            "Game.GetActivePlayer": 1.0,
+            "Game.GetGameTurn": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ...S\\InfoAddict (v 22)\\Lua\\InfoAddictHistoricalData.lua:348: attempt to compare two nil values"
+          ]
+        },
+        "InfoAddictFactBook": {
+          "calls": 1.0,
+          "natives": 1754.0,
+          "refused": {
+            "ActivePlayerTurnStart Player.CalculateGrossGold: CL8 operation refused during a mandatory human choice": 15.0,
+            "ActivePlayerTurnStart Player.GetMilitaryMight: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetTeam": 344.0,
+            "Player.IsEverAlive": 344.0,
+            "Player.IsMinorCiv": 344.0,
+            "Game.GetActiveTeam": 160.0,
+            "Team.IsHasMet": 160.0,
+            "Player.GetID": 113.0,
+            "Player.IsAlive": 106.0,
+            "Locale.ConvertTextKey": 49.0,
+            "Player.GetCivilizationType": 16.0,
+            "Player.CalculateGrossGold": 15.0,
+            "Player.GetNumInternationalTradeRoutesUsed": 15.0,
+            "Player.GetGold": 15.0,
+            "Player.CalculateGoldRate": 15.0,
+            "Player.GetNumCities": 15.0,
+            "Player.GetRealPopulation": 15.0,
+            "Player.GetNumPlots": 15.0,
+            "Locale.ToNumber": 6.0,
+            "PreGame.GetCivilizationShortDescription": 1.0,
+            "Player.GetMilitaryMight": 1.0,
+            "Player.GetNickName": 1.0,
+            "Player.GetDominantPolicyBranchForTitle": 1.0,
+            "Player.GetLeaderType": 1.0,
+            "PreGame.GetLeaderName": 1.0,
+            "Game.IsNetworkMultiPlayer": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ... 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictFactBook.lua:120: bad argument #1 to 'sqrt' (number expected, got nil)"
+          ]
+        },
+        "InfoAddictCivRelations": {
+          "calls": 1.0,
+          "natives": 3723.0,
+          "refused": {},
+          "names": {
+            "Player.GetTeam": 729.0,
+            "Player.IsMinorCiv": 547.0,
+            "Player.IsEverAlive": 547.0,
+            "Player.IsDenouncedPlayer": 343.0,
+            "Team.IsAllowsOpenBordersToTeam": 336.0,
+            "Locale.ConvertTextKey": 252.0,
+            "Player.GetCivilizationType": 196.0,
+            "Game.GetActiveTeam": 179.0,
+            "Team.IsHasMet": 179.0,
+            "Player.IsAlive": 133.0,
+            "Team.IsAtWar": 91.0,
+            "Player.IsDoF": 88.0,
+            "Team.IsDefensivePact": 88.0,
+            "Player.GetName": 14.0,
+            "Locale.ToNumber": 1.0
+          },
+          "errors": []
+        },
+        "CultureOverview": {
+          "calls": 6.0,
+          "natives": 925.0,
+          "refused": {},
+          "names": {
+            "City.IsHasBuilding": 480.0,
+            "City.GetID": 100.0,
+            "City.IsThemingBonusPossible": 88.0,
+            "City.GetBuildingGreatWork": 32.0,
+            "City.GetThemingTooltip": 24.0,
+            "City.GetYieldRateTimes100": 24.0,
+            "City.GetThemingBonus": 24.0,
+            "Locale.ConvertTextKey": 16.0,
+            "City.GetNumGreatWorks": 12.0,
+            "City.GetMaxHitPoints": 12.0,
+            "City.GetYieldRateTooltip": 12.0,
+            "City.IsCapital": 12.0,
+            "City.GetName": 12.0,
+            "City.GetTotalSlotsTooltip": 12.0,
+            "City.GetDamage": 12.0,
+            "Game.GetActivePlayer": 9.0,
+            "Locale.Compare": 8.0,
+            "City.IsOccupied": 8.0,
+            "City.IsPuppet": 8.0,
+            "Player.GetCivilizationType": 4.0,
+            "Game.GetNumArchaeologySites": 4.0,
+            "Player.Cities": 4.0,
+            "Player.GetID": 4.0,
+            "Player.GetGreatWorks": 1.0,
+            "Locale.Lookup": 1.0,
+            "Player.GetSwappableGreatWriting": 1.0,
+            "Player.GetLeaderType": 1.0
+          },
+          "errors": [
+            "SerialEventGreatWorksScreenDirty: ... Vox Populi\\Core Files\\Overrides\\CultureOverview.lua:1655: attempt to index field 'Name' (a nil value)"
+          ]
+        },
+        "CityBannerManager": {
+          "calls": 331.0,
+          "natives": 1956.0,
+          "refused": {},
+          "names": {
+            "City.Plot": 528.0,
+            "Plot.GetPlotIndex": 472.0,
+            "Player.GetCityByID": 322.0,
+            "Plot.IsRevealed": 206.0,
+            "Player.IsAlive": 128.0,
+            "City.GetTeam": 103.0,
+            "Player.IsObserver": 101.0,
+            "Player.Cities": 82.0,
+            "Locale.ConvertTextKey": 8.0,
+            "Game.GetActiveTeam": 2.0,
+            "Game.GetActivePlayer": 2.0,
+            "UI.GetScratchDeal": 1.0,
+            "Game.IsDebugMode": 1.0
+          },
+          "errors": []
+        },
+        "InfoAddictDataManager": {
+          "calls": 89.0,
+          "natives": 14137.0,
+          "refused": {
+            "SerialEventEndTurnDirty Player.CalculateTotalYield: CL8 operation refused during a mandatory human choice": 172.0,
+            "SerialEventEndTurnDirty Player.CalculateGrossGold: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetMilitaryMight: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromCities: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetNumWorldWonders: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetScience: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromMinorCivs: CL8 operation refused during a mandatory human choice": 86.0
+          },
+          "names": {
+            "Player.IsMinorCiv": 5633.0,
+            "Player.IsEverAlive": 5633.0,
+            "Player.CalculateTotalYield": 212.0,
+            "Locale.ToNumber": 142.0,
+            "Player.GetMilitaryMight": 106.0,
+            "Player.GetScore": 106.0,
+            "Player.GetNumPolicies": 106.0,
+            "Player.GetFaithPerTurnFromMinorCivs": 106.0,
+            "Player.CalculateGrossGold": 106.0,
+            "Player.GetID": 106.0,
+            "Player.CalculateGoldRate": 106.0,
+            "Player.GetGold": 106.0,
+            "Player.GetName": 106.0,
+            "Team.GetTeamTechs": 106.0,
+            "TeamTech.GetNumTechsKnown": 106.0,
+            "Player.GetFaith": 106.0,
+            "Player.GetTeam": 106.0,
+            "Player.GetTotalJONSCulturePerTurn": 106.0,
+            "Player.GetExcessHappiness": 106.0,
+            "Player.GetScience": 106.0,
+            "Player.GetFaithPerTurnFromCities": 106.0,
+            "Player.GetRealPopulation": 106.0,
+            "Player.GetNumPlots": 106.0,
+            "Player.GetNumWorldWonders": 106.0,
+            "Player.GetNumCities": 106.0,
+            "Game.GetGameTurn": 90.0,
+            "Player.SetReplayDataValue": 80.0,
+            "Player.GetNumCivsInfluentialOn": 20.0,
+            "Player.GetNumInternationalTradeRoutesUsed": 20.0,
+            "Player.IsAlive": 20.0,
+            "Player.GetTourism": 20.0,
+            "Player.GetNumGreatWorks": 20.0,
+            "Player.GetFaithPerTurnFromReligion": 20.0,
+            "Game.GetStartTurn": 1.0
+          },
+          "errors": [
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value"
+          ]
+        }
+      },
+      "chains_run": {
+        "TechPanel": {
+          "calls": 49.0,
+          "natives": 263.0,
+          "refused": {},
+          "names": {
+            "Game.GetActivePlayer": 96.0,
+            "Player.IsObserver": 41.0,
+            "Locale.Lookup": 28.0,
+            "Player.GetResearchCost": 14.0,
+            "Player.GetResearchProgressTimes100": 14.0,
+            "Player.GetTeam": 7.0,
+            "TeamTech.GetLastTechAcquired": 7.0,
+            "Player.GetCurrentResearch": 7.0,
+            "Player.GetScienceTimes100": 7.0,
+            "Player.GetCivilizationType": 7.0,
+            "Team.GetTeamTechs": 7.0,
+            "Player.HasTech": 7.0,
+            "Locale.ToUpper": 7.0,
+            "Player.GetResearchTurnsLeft": 7.0,
+            "Game.GetActiveLeague": 7.0
+          },
+          "errors": []
+        },
+        "InfoAddictHistoricalData": {
+          "calls": 1.0,
+          "natives": 569.0,
+          "refused": {
+            "ActivePlayerTurnStart Game.GetStartTurn: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetTeam": 129.0,
+            "Player.IsMinorCiv": 129.0,
+            "Player.IsEverAlive": 129.0,
+            "Game.GetActiveTeam": 60.0,
+            "Team.IsHasMet": 60.0,
+            "Player.GetCivilizationType": 15.0,
+            "Locale.ConvertTextKey": 15.0,
+            "Player.GetID": 14.0,
+            "Player.GetPlayerColors": 14.0,
+            "Game.GetStartTurn": 1.0,
+            "Locale.ToNumber": 1.0,
+            "Game.GetActivePlayer": 1.0,
+            "Game.GetGameTurn": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ...S\\InfoAddict (v 22)\\Lua\\InfoAddictHistoricalData.lua:348: attempt to compare two nil values"
+          ]
+        },
+        "InfoAddictFactBook": {
+          "calls": 1.0,
+          "natives": 1754.0,
+          "refused": {
+            "ActivePlayerTurnStart Player.CalculateGrossGold: CL8 operation refused during a mandatory human choice": 15.0,
+            "ActivePlayerTurnStart Player.GetMilitaryMight: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetTeam": 344.0,
+            "Player.IsEverAlive": 344.0,
+            "Player.IsMinorCiv": 344.0,
+            "Game.GetActiveTeam": 160.0,
+            "Team.IsHasMet": 160.0,
+            "Player.GetID": 113.0,
+            "Player.IsAlive": 106.0,
+            "Locale.ConvertTextKey": 49.0,
+            "Player.GetCivilizationType": 16.0,
+            "Player.CalculateGrossGold": 15.0,
+            "Player.GetNumInternationalTradeRoutesUsed": 15.0,
+            "Player.GetGold": 15.0,
+            "Player.CalculateGoldRate": 15.0,
+            "Player.GetNumCities": 15.0,
+            "Player.GetRealPopulation": 15.0,
+            "Player.GetNumPlots": 15.0,
+            "Locale.ToNumber": 6.0,
+            "PreGame.GetCivilizationShortDescription": 1.0,
+            "Player.GetMilitaryMight": 1.0,
+            "Player.GetNickName": 1.0,
+            "Player.GetDominantPolicyBranchForTitle": 1.0,
+            "Player.GetLeaderType": 1.0,
+            "PreGame.GetLeaderName": 1.0,
+            "Game.IsNetworkMultiPlayer": 1.0
+          },
+          "errors": [
+            "ActivePlayerTurnStart: ... 5\\MODS\\InfoAddict (v 22)\\Lua\\InfoAddictFactBook.lua:120: bad argument #1 to 'sqrt' (number expected, got nil)"
+          ]
+        },
+        "InfoAddictCivRelations": {
+          "calls": 1.0,
+          "natives": 3723.0,
+          "refused": {},
+          "names": {
+            "Player.GetTeam": 729.0,
+            "Player.IsMinorCiv": 547.0,
+            "Player.IsEverAlive": 547.0,
+            "Player.IsDenouncedPlayer": 343.0,
+            "Team.IsAllowsOpenBordersToTeam": 336.0,
+            "Locale.ConvertTextKey": 252.0,
+            "Player.GetCivilizationType": 196.0,
+            "Game.GetActiveTeam": 179.0,
+            "Team.IsHasMet": 179.0,
+            "Player.IsAlive": 133.0,
+            "Team.IsAtWar": 91.0,
+            "Player.IsDoF": 88.0,
+            "Team.IsDefensivePact": 88.0,
+            "Player.GetName": 14.0,
+            "Locale.ToNumber": 1.0
+          },
+          "errors": []
+        },
+        "CultureOverview": {
+          "calls": 6.0,
+          "natives": 925.0,
+          "refused": {},
+          "names": {
+            "City.IsHasBuilding": 480.0,
+            "City.GetID": 100.0,
+            "City.IsThemingBonusPossible": 88.0,
+            "City.GetBuildingGreatWork": 32.0,
+            "City.GetThemingTooltip": 24.0,
+            "City.GetYieldRateTimes100": 24.0,
+            "City.GetThemingBonus": 24.0,
+            "Locale.ConvertTextKey": 16.0,
+            "City.GetNumGreatWorks": 12.0,
+            "City.GetMaxHitPoints": 12.0,
+            "City.GetYieldRateTooltip": 12.0,
+            "City.IsCapital": 12.0,
+            "City.GetName": 12.0,
+            "City.GetTotalSlotsTooltip": 12.0,
+            "City.GetDamage": 12.0,
+            "Game.GetActivePlayer": 9.0,
+            "Locale.Compare": 8.0,
+            "City.IsOccupied": 8.0,
+            "City.IsPuppet": 8.0,
+            "Player.GetCivilizationType": 4.0,
+            "Game.GetNumArchaeologySites": 4.0,
+            "Player.Cities": 4.0,
+            "Player.GetID": 4.0,
+            "Player.GetGreatWorks": 1.0,
+            "Locale.Lookup": 1.0,
+            "Player.GetSwappableGreatWriting": 1.0,
+            "Player.GetLeaderType": 1.0
+          },
+          "errors": [
+            "SerialEventGreatWorksScreenDirty: ... Vox Populi\\Core Files\\Overrides\\CultureOverview.lua:1655: attempt to index field 'Name' (a nil value)"
+          ]
+        },
+        "CityBannerManager": {
+          "calls": 331.0,
+          "natives": 1956.0,
+          "refused": {},
+          "names": {
+            "City.Plot": 528.0,
+            "Plot.GetPlotIndex": 472.0,
+            "Player.GetCityByID": 322.0,
+            "Plot.IsRevealed": 206.0,
+            "Player.IsAlive": 128.0,
+            "City.GetTeam": 103.0,
+            "Player.IsObserver": 101.0,
+            "Player.Cities": 82.0,
+            "Locale.ConvertTextKey": 8.0,
+            "Game.GetActiveTeam": 2.0,
+            "Game.GetActivePlayer": 2.0,
+            "UI.GetScratchDeal": 1.0,
+            "Game.IsDebugMode": 1.0
+          },
+          "errors": []
+        },
+        "InfoAddictDataManager": {
+          "calls": 89.0,
+          "natives": 14137.0,
+          "refused": {
+            "SerialEventEndTurnDirty Player.CalculateTotalYield: CL8 operation refused during a mandatory human choice": 172.0,
+            "SerialEventEndTurnDirty Player.CalculateGrossGold: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetMilitaryMight: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromCities: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetNumWorldWonders: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetScience: CL8 operation refused during a mandatory human choice": 86.0,
+            "SerialEventEndTurnDirty Player.GetFaithPerTurnFromMinorCivs: CL8 operation refused during a mandatory human choice": 86.0
+          },
+          "names": {
+            "Player.IsMinorCiv": 5633.0,
+            "Player.IsEverAlive": 5633.0,
+            "Player.CalculateTotalYield": 212.0,
+            "Locale.ToNumber": 142.0,
+            "Player.GetMilitaryMight": 106.0,
+            "Player.GetScore": 106.0,
+            "Player.GetNumPolicies": 106.0,
+            "Player.GetFaithPerTurnFromMinorCivs": 106.0,
+            "Player.CalculateGrossGold": 106.0,
+            "Player.GetID": 106.0,
+            "Player.CalculateGoldRate": 106.0,
+            "Player.GetGold": 106.0,
+            "Player.GetName": 106.0,
+            "Team.GetTeamTechs": 106.0,
+            "TeamTech.GetNumTechsKnown": 106.0,
+            "Player.GetFaith": 106.0,
+            "Player.GetTeam": 106.0,
+            "Player.GetTotalJONSCulturePerTurn": 106.0,
+            "Player.GetExcessHappiness": 106.0,
+            "Player.GetScience": 106.0,
+            "Player.GetFaithPerTurnFromCities": 106.0,
+            "Player.GetRealPopulation": 106.0,
+            "Player.GetNumPlots": 106.0,
+            "Player.GetNumWorldWonders": 106.0,
+            "Player.GetNumCities": 106.0,
+            "Game.GetGameTurn": 90.0,
+            "Player.SetReplayDataValue": 80.0,
+            "Player.GetNumCivsInfluentialOn": 20.0,
+            "Player.GetNumInternationalTradeRoutesUsed": 20.0,
+            "Player.IsAlive": 20.0,
+            "Player.GetTourism": 20.0,
+            "Player.GetNumGreatWorks": 20.0,
+            "Player.GetFaithPerTurnFromReligion": 20.0,
+            "Game.GetStartTurn": 1.0
+          },
+          "errors": [
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value",
+            "SerialEventEndTurnDirty: ...MODS\\InfoAddict (v 22)\\Lua\\InfoAddictDataManager.lua:370: attempt to perform arithmetic on a nil value"
+          ]
+        }
+      }
+    }
+  ],
+  "regressions": {
+    "counts": {
+      "PASS": 32,
+      "FAIL": 0,
+      "NOT RUN": 128
+    },
+    "receipt": {
+      "path": "E:\\civ5-cl21-20261019\\work\\final-ledger.json",
+      "bytes": 89096,
+      "sha256": "e9efc41eb8be033b5a5c924fd91a5f5c503630414de3801955b3f0b55039351f"
+    },
+    "rows": [
+      {
+        "name": "cl5-interactive",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-policy_branch",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-production",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-reformation",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-religion_enhance",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-religion_found",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-research",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-research_steal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-choice-tenet",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-private-refusals",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-reward-faith-refusals",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-reward-free-refusals",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl9-tutorial",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl6-data",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl6-diplomacy",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-policy",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-policy_branch",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-production",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-production_process",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-production_project",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-promotion",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-reformation",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-religion_enhance",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-religion_found",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-research_queue",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-research_steal",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-skip_append",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl5-case-units",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-city_annex",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-city_liberate",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-city_puppet",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-espionage",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "cl7-case-minor_bully_gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-minor_bully_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-minor_gift_gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-minor_gift_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-religion_remove",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-trade_home",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-trade_land",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-trade_mission",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-trade_sea",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-accept-hostile",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-edit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-edit-full",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-editor",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-embassy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-embassy-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gift",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-gpt",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-malformed",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-t139-accept",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-alert",
+        "status": "NOT RUN",
+        "reason": "Admission budget expired before this row completed"
+      },
+      {
+        "name": "unit-attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_camp",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_farm",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_fort",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_lumbermill",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_mine",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_quarry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_railroad",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove_forest",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove_jungle",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_remove_marsh",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_repair",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_road",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_scrub_fallout",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_trading_post",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_villa",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_well",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-disembark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-canonical",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-fresh-reload",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-mods",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-pregame",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl6-selection",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-player-state",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl2",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch"
+      },
+      {
+        "name": "cl3-deadline-telemetry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl3-t130",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl4-a",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl4-b",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-academy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-citadel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_management",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-city_raze",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-culture_bomb",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-customs_house",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-discover",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_religious_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-faith_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-gold_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-gold_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-golden_age",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-great_work",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-holy_site",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-hurry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-manufactory",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-religion_spread",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl7-case-tile_purchase",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-city_ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-embark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-fortify",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-heal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-pillage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-ranged_attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-sleep",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-upgrade",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-wake",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-ai-progress",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-original-handlers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-pending",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-city_event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-faith_great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_abstain",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_sequence",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_sequence_refusal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-choice-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-mandatory-checkpoint",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl9-readbacks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-hooks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-providers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl8-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl3-t129",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-build_append",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-group_move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-mission_cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-mission_cancel_all",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-notifications",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "cl5-case-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "trade-counter",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_pasture",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      },
+      {
+        "name": "unit-build_plantation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve"
+      }
+    ]
+  }
+}
