@@ -2393,7 +2393,9 @@ after the Library response, and the End Turn button for the first selection.
 
 ### Regressions
 
-@@REGRESSIONS@@
+**49 PASS / 0 FAIL / 111 NOT RUN** on the final bundle (one native slot; batches cl19-batch-1 02:33–04:21 and cl19-batch-2 04:21–05:03 local, each within 110 minutes; queue started 2 h 49 min before the deadline). CL18's 110 unrun rows first: 49 PASS, 0 FAIL, 61 NOT RUN (budget; cl2 missing inputs); CL18's 50 PASS rows: 50 NOT RUN (budget).
+
+Memory: 1388 gate records, 21 waits (20 cl3-open-core, 1 cl3-load-caller-dlls during regressions, each retried after 60 s), minimum free commit 1198 MB (in-process gate, minimum 1024). Disk: 2509 records, 0 waits, minimum E 382.4 GB, C 109.1 GB. E: use 30 GB (intermediate probe snapshots hashed and deleted). Nothing was killed by me (the harness stopped the first probe, state19-01, at its 10-minute background limit); Docker untouched; nothing written to C: (besides the worktree) or D:.
 
 ### Reproduction
 
