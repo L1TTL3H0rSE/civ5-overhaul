@@ -568,7 +568,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (!lua.providerState["m3_pending"].boolean()) { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
         m3Interact(ui, lua, renderer); diagnostics(ui, lua);
         // C5q: save at the last reached M4 turn through the original GameMenu/SaveMenu (C7d private providers).
-        if (getenv("CIV5_C5Q_SAVE") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) m4Interact(ui, lua, renderer, scene, "m3-save");
+        if (getenv("CIV5_C5Q_SAVE") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
+            lua.providerState["m4_view"]["enabled"] = strategicView;  // the checkpoint records the HUD view, as the --m4 path does
+            m4Interact(ui, lua, renderer, scene, "m3-save");
+        }
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return 2;
     } else if (args.count("--m4")) {
         lua.providerState["m4_view"]["enabled"] = strategicView;
