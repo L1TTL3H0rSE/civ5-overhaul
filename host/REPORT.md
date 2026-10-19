@@ -1,3 +1,39 @@
+# C6w analytical integration
+
+**PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
+
+The supplied H7 composition now connects an explicit4096-byte class buffer,
+integer direct/fill polylines and explicit seeds to a complete final map and
+ordered write/push/pop ledger. The finite domain covers periods up to16384,
+coordinates±32768, injective rectangles with extent≤64, at most131072 inclusive
+line visits, and preallocated stack capacity≥4096. Initial values, upstream
+geometry, labels, periods/bounds, side0..64 and normal stable completion remain
+supplied conditions. C6w can feed C6v only after those inputs are qualified.
+
+Independent review freshly compared12 original/prepared source regions2629B,
+52 instruction facts and8 endpoint conversions. New numerical checks include
+28561 small and102 large closed-form line cases,4160 residue/extent cases,
+256 BFS final maps,144 complete randomized compositions, exact4096 stack and
+131072/131073 visit boundaries. All30 complete literal outputs and32 domain
+rejects were independently reconstructed;57 additional semantic corruptions
+were rejected. Actual LF/CRLF copies pass normal and12-corruption self-tests.
+Earlier narrow-domain83521/512 checks are prior evidence, not new counts.
+
+Five reviewed blobs (author d5177a0 plus isolated hook c398d32) are unchanged.
+Fresh origin/main18eede4 was merged before integration.63/63 commands PASS,
+29 suites and all self-tests; unit discovery67/148/65/31, skips3/34/2/2 and one
+expected failure in bench;11 x86 and17 x64 patches with existing whitespace
+warnings. Native checks were not enabled. Logs and independent-pin verification:
+E:/civ5-c6w-20261019/analysis/integration and verify_integration.json.
+Only acceptance prose changes follow the completed code checks.
+
+The original side-provider return at H7 entry remains unqualified; two idle64
+observations and original-loaded code do not prove a universal return. Owner
+geometry, class production, scheduler completion, upstream FP and pre-H6 RNG
+remain separate frontiers. No native game/client/engine/NoCEG execution occurred.
+Generated named raw16 stays0/7. Measured-height implementation still waits for
+Fable's accepted C5q main/reply3, world-provider/context7 ownership, engine:none.
+
 # C6v analytical integration
 
 **PARTIAL — ANALYST 14a, Astra, 19 October 2026.**
