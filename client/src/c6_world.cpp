@@ -123,4 +123,82 @@ J c6HoverPlane(const J &a,const J &b,double scale) {
     for(int i=0;i<3;++i) out["hit"].add(a[i].num()+t*(b[i].num()-a[i].num()));out["terrain_raycast"]=false;out["plane_z"]=plane;return out;
 }
 J c6Flow(const J &values) { require(values.a.size()==3,"C6 flow arguments");return numbers(f32(f32(integer(values[0].num()))*f32(.01)),f32(f32(integer(values[1].num()))*f32(.01)),f32(integer(values[2].num()))); }
+static const char *measuredSave="613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff";
+static const char *measuredPhase="Turn 129 (775 BC) idle after loading m2ref-T128-613bc25e.Civ5Save, France Back, Venice Refuse, CHOOSE PRODUCTION pending, no further input";
+static Bytes measuredBytes(const J &table,const char *field,const char *digest,const char *expected,size_t length) {
+    const std::string text=table[field].str(), alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    require(text.size()==4*((length+2)/3),"C6k encoded length");Bytes result;
+    for(size_t i=0;i<text.size();i+=4) {
+        unsigned value=0;int padding=0;
+        for(int j=0;j<4;++j) {
+            size_t digit=alphabet.find(text[i+j]);
+            if(text[i+j]=='=') { require(i+4==text.size() && j>=2,"C6k base64 padding");++padding;digit=0; }
+            else require(!padding && digit!=std::string::npos,"C6k base64 digit");
+            value=(value<<6)|(unsigned)digit;
+        }
+        require(padding<=2 && (padding==0 || (value&((1u<<(padding*8))-1))==0),"C6k canonical base64 padding");
+        result.push_back((Byte)(value>>16));if(padding<2) result.push_back((Byte)(value>>8));if(!padding) result.push_back((Byte)value);
+    }
+    require(result.size()==length && table[digest].str()==expected && hash(result)==expected,"C6k measured length/digest");return result;
+}
+bool C6MeasuredSnapshot::load(const J &table) {
+    raw.clear();x.clear();y.clear();diagnostic.clear();
+    try {
+        require(table["schema"].str()=="c6k-height-table/1" && table["phase"].str()==measuredPhase,"C6k table schema/phase");
+        require(table["inputs"]["save_sha256"].str()==measuredSave,"C6k table reference save");
+        require(table["grid"].dump()==parseJson("{\"width\":166,\"height\":118,\"plots\":19588,\"wrap_x\":false,\"order\":\"row-major, index = y*166 + x\"}").dump(),"C6k measured grid");
+        Bytes r=measuredBytes(table,"raw16_le_base64","sha256_raw16_le","67e9ffa95f99641ae01fcb5ad93fb602786e7bf65106d7987dddafd910469f71",19588*2);
+        Bytes a=measuredBytes(table,"world_x_f32_le_base64","sha256_world_x_f32_le","2af951390273a4be4aa28c67dd99bce9cfe0aac41ffa02e63119664d25a40d63",19588*4);
+        Bytes b=measuredBytes(table,"world_y_f32_le_base64","sha256_world_y_f32_le","61bad77c6995658a55d6779559ccfcd626f69b27f1593b9cf828d50bfe5295d2",19588*4), z;
+        require(table["transform"]["sz"].num()==f32(.2) && table["transform"]["inv255_bits"].str()=="0x3b808081","C6k Z transform");
+        for(size_t i=0;i<19588;++i) { float value=f32(f32(u16(r,i*2)*f32(1./255))*f32(.2));const Byte *p=(const Byte *)&value;z.insert(z.end(),p,p+4); }
+        const char *zHash="fe28b3dace9f64b2b8625f513ad66baec6a5eeecb57c247477584f7e00787bfe";
+        require(hash(z)==zHash && table["z_f32_le_sha256"].str()==zHash,"C6k computed Z digest");
+        raw.swap(r);x.swap(a);y.swap(b);return true;
+    } catch(const std::exception &e) { diagnostic=e.what();return false; }
+}
+J c6MeasuredBinding(const std::string &saveHash,const J &resume,const J &plots,const J &legal,int blocker) {
+    J binding=J::object();binding["status"]="UNRESOLVED-Z";
+    try {
+        require(saveHash==measuredSave,"C6k source save differs");
+        require(resume["resume_api"].str()=="CL3 synchronous on CL5; unchanged T129 capture state" && resume["resume_reply"]["status"].str()=="ok","C6k idle resume unproved");
+        require(resume["commands"].type==J::Array && resume["commands"].a.empty() && !resume.has("mandatory_resume_command"),"C6k later input");
+        const J &loaded=resume["loaded_legal"], &answers=resume["diplomacy"];
+        require(loaded["phase"].str()=="human_active" && loaded["turn"].num(-1)==128 && loaded["player"].num(-1)==0 && loaded["next_sequence"].num(-1)==1 && answers.a.size()==2,"C6k initial load/answer receipts differ");
+        for(int i=0;i<2;++i) {
+            int speaker=i ? 16 : 9, state=i ? 4 : 12;
+            const J &answer=answers[i];
+            // The synchronous resume consumes its end_turn envelope before either dialogue answer.
+            std::string request="1 "+J(i+2).dump()+" 128 diplomacy 0 -1 diplomacy_choice "+J(speaker).dump()+" 0 -";
+            require(answer["dialogue"]["from"].num(-1)==speaker && answer["dialogue"]["state"].num(-1)==state && answer["request"].str()==request && answer["reply"]["status"].str()=="ok","C6k exact Back/Refuse receipts differ");
+        }
+        require(legal["phase"].str()=="human_active" && legal["turn"].num(-1)==129 && legal["player"].num(-1)==0 && legal["next_sequence"].num(-1)==4 && blocker==2,"C6k production-pending phase unproved");
+        const J &checkpoint=plots["checkpoint"];
+        require(checkpoint["turn"].num(-1)==129 && checkpoint["year"].num()==-775 && checkpoint["active_player"].num(-1)==0 && checkpoint["team"].num(-1)==0 && checkpoint["human"].boolean() && checkpoint["turn_active"].boolean(),"C6k observer checkpoint differs");
+        require(plots["width"].num()==166 && plots["height"].num()==118 && plots["wrap_x"].type==J::Bool && !plots["wrap_x"].boolean() && plots["wrap_y"].type==J::Bool && !plots["wrap_y"].boolean() && plots["plots"].a.size()==19588,"C6k observer map differs");
+        std::string visible;
+        for(int i=0;i<19588;++i) {
+            const J &plot=plots["plots"][i];
+            require(plot["index"].num(-1)==i && plot["x"].num(-1)==i%166 && plot["y"].num(-1)==i/166 && plot["visible"].type==J::Bool && plot["revealed"].type==J::Bool && (!plot["visible"].boolean() || plot["revealed"].boolean()),"C6k observer plot identity");
+            visible+=plot["visible"].boolean() ? '1' : '0';
+        }
+        binding["status"]="MEASURED-SNAPSHOT";binding["source_save_sha256"]=saveHash;binding["phase"]=measuredPhase;
+        binding["legal"]=legal;binding["visible"]=visible;
+    } catch(const std::exception &e) { binding["reason"]=e.what(); }
+    return binding;
+}
+J C6MeasuredSnapshot::grid(double gx,double gy,const J &binding,const J &currentLegal) const {
+    if(raw.empty() || !_finite(gx) || !_finite(gy) || gx<0 || gx>=166 || gy<0 || gy>=118 || floor(gx)!=gx || floor(gy)!=gy) return J();
+    if(binding["status"].str()!="MEASURED-SNAPSHOT" || binding["source_save_sha256"].str()!=measuredSave || binding["phase"].str()!=measuredPhase || binding["legal"].dump()!=currentLegal.dump()) return J();
+    size_t index=(size_t)gy*166+(size_t)gx;
+    if(binding["visible"].s.size()!=19588 || binding["visible"].s[index]!='1') return J();
+    float wx,wy;memcpy(&wx,&x[index*4],4);memcpy(&wy,&y[index*4],4);
+    return numbers(wx,wy,f32(f32(u16(raw,index*2)*f32(1./255))*f32(.2)),1);
+}
+J C6MeasuredSnapshot::cube(const J &position,const J &binding,const J &currentLegal) const {
+    if(position.a.size()!=3) return J();
+    for(int i=0;i<3;++i) if(position[i].type!=J::Number || !_finite(position[i].num()) || floor(position[i].num())!=position[i].num()) return J();
+    double q=position[0].num(),r=position[1].num(),s=position[2].num();
+    if(q+r+s!=0) return J();return grid(q+floor(r/2),r,binding,currentLegal);
+}
 }
