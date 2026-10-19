@@ -147,13 +147,20 @@ floor import thunk. Its independently written rational/register-flow oracle
 verified 149 cases, 1219 admitted samples and 16 domain rejects. That review
 is distinct from this public checker and does not execute target code.
 
-The public corpus contains **25 complete synthetic results**, including both
+The public corpus contains **29 complete synthetic results**, including both
 windings, signed bounds, cumulative-rounding sensitivity, shared edges,
-duplicates, area thresholds, empty input and resource boundaries, plus **38
-domain rejects**. Results come from that independently reviewed oracle, with
-prior sealed hashes checked before public-checker import. Hashes pin artifacts;
+duplicates, area thresholds, empty input and resource boundaries, plus **40
+domain rejects**. Results come from that independently reviewed oracle. The
+first 25 prior sealed hashes were rechecked, and four new boundary results
+were calculated before revised public-checker import. Hashes pin artifacts;
 they do not establish numerical truth. A new public integration review remains
-separate from the earlier private source review.
+separate from the earlier private source review. The public review found an
+uncovered minimum-normal rounding boundary in the earlier private model:
+`2^-126 * (1-2^-24)` must round ties-even to bits `00800000`. The public
+checker uses IEEE's fixed subnormal quantization step before applying its
+normal-only admission rule. Four positive/negative carry or minimum-normal
+cases and two below-boundary rejects qualify this correction; the historical
+private review's counts do not constitute validation of that earlier defect.
 
 ```
 python -B client/tools/c6z_coverage_check.py

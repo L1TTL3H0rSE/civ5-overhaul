@@ -7,10 +7,10 @@ import json
 from pathlib import Path
 import re
 
-CONTRACT_HASH = "230209585310b9881c6bd53933dfcfb7ee0046d6a741ea68ea345dc92e91fcbc"
-VECTOR_HASH = "ccf170f12ef76ee70e35f946324cc656856ba601a369c4cf9ed67cc701a28e8b"
-VALID_COUNT = 25
-REJECT_COUNT = 38
+CONTRACT_HASH = "03db886000051e2fbaa1e1c3e3e30562705d544f355833351bf4f43af1e01a11"
+VECTOR_HASH = "1a3b15d710683b1965947e1b457f62cd85e97dab87c7a5aef627d5be47957505"
+VALID_COUNT = 29
+REJECT_COUNT = 40
 AREA_EPSILON = Fraction(5902958103587057, 1 << 69)
 
 
@@ -44,14 +44,20 @@ def rounded(number, precision=24):
     exponent = n.bit_length() - d.bit_length()
     if (n < d << exponent) if exponent >= 0 else (n << -exponent < d):
         exponent -= 1
-    shift = precision - 1 - exponent
+    low, high = (-126, 127) if precision == 24 else (-1022, 1023)
+    # Below the normal range, IEEE rounding uses the fixed subnormal step.
+    # The resulting word may still carry into minimum normal; accept that
+    # case, while retaining this contract's rejection of subnormals/true UF0.
+    shift = precision - 1 - max(exponent, low)
     n, d = (n << shift, d) if shift >= 0 else (n, d << -shift)
     significand, remainder = divmod(n, d)
     significand += int(2 * remainder > d or (2 * remainder == d and significand & 1))
-    if significand == 1 << precision:
+    if exponent < low:
+        require(significand == 1 << (precision - 1), "normal-or-exact-zero arithmetic profile")
+        exponent = low
+    elif significand == 1 << precision:
         significand >>= 1
         exponent += 1
-    low, high = (-126, 127) if precision == 24 else (-1022, 1023)
     require(low <= exponent <= high, "normal-or-exact-zero arithmetic profile")
     shift = exponent - (precision - 1)
     return sign * (Fraction(significand << shift) if shift >= 0

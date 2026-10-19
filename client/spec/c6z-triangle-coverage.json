@@ -78,8 +78,8 @@
     "source_locations": "Private analysis only; no binary/source listing or captured asset is included in this public contract"
   },
   "validation": {
-    "valid_vectors": 25,
-    "domain_rejects": 38,
+    "valid_vectors": 29,
+    "domain_rejects": 40,
     "self_test_corruptions": 16,
     "oracle": "Synthetic literal complete outputs from prior independent rational/register-flow oracle, prior sealed hashes rechecked before public SUT import; new public review separate",
     "line_endings": "LF and CRLF normalized before text corpus pinning"

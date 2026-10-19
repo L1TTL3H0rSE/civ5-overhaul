@@ -20919,6 +20919,358 @@
         "visited_candidates": 21,
         "preflight_candidates": 21
       }
+    },
+    {
+      "id": "C6Z-V26",
+      "case": "minimum_normal_3f7fffff_reverse_False",
+      "input": {
+        "vertices_xy_bits": [
+          [
+            "00000000",
+            "00000000"
+          ],
+          [
+            "3f7fffff",
+            "00000000"
+          ],
+          [
+            "00000000",
+            "00800000"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "row_limit": 1
+      },
+      "expected": {
+        "triangles": [
+          {
+            "triangle": 0,
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "coefficient_byte_offset": 0,
+            "scan_bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "bbox_candidate_count": 1,
+            "relative_xy_bits": [
+              [
+                "00000000",
+                "00000000"
+              ],
+              [
+                "3f7fffff",
+                "00000000"
+              ],
+              [
+                "00000000",
+                "00800000"
+              ]
+            ],
+            "edge_a_bits": [
+              "80800000",
+              "00800000",
+              "00000000"
+            ],
+            "edge_b_bits": [
+              "bf7fffff",
+              "00000000",
+              "3f7fffff"
+            ],
+            "edge_c_bits": [
+              "00800000",
+              "00000000",
+              "00000000"
+            ],
+            "area_bits": "00800000",
+            "skipped_small_area": true,
+            "reciprocal_bits": null,
+            "visited": 0,
+            "edge_pass": 0,
+            "row_pass": 0,
+            "sample_start": 0,
+            "sample_count": 0
+          }
+        ],
+        "samples": [],
+        "visited_candidates": 0,
+        "preflight_candidates": 1
+      }
+    },
+    {
+      "id": "C6Z-V27",
+      "case": "minimum_normal_3f7fffff_reverse_True",
+      "input": {
+        "vertices_xy_bits": [
+          [
+            "00000000",
+            "00000000"
+          ],
+          [
+            "3f7fffff",
+            "00000000"
+          ],
+          [
+            "00000000",
+            "00800000"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "row_limit": 1
+      },
+      "expected": {
+        "triangles": [
+          {
+            "triangle": 0,
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "coefficient_byte_offset": 0,
+            "scan_bbox": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "bbox_candidate_count": 1,
+            "relative_xy_bits": [
+              [
+                "00000000",
+                "00000000"
+              ],
+              [
+                "00000000",
+                "00800000"
+              ],
+              [
+                "3f7fffff",
+                "00000000"
+              ]
+            ],
+            "edge_a_bits": [
+              "00800000",
+              "00000000",
+              "80800000"
+            ],
+            "edge_b_bits": [
+              "3f7fffff",
+              "bf7fffff",
+              "00000000"
+            ],
+            "edge_c_bits": [
+              "80800000",
+              "00000000",
+              "00000000"
+            ],
+            "area_bits": "80800000",
+            "skipped_small_area": true,
+            "reciprocal_bits": null,
+            "visited": 0,
+            "edge_pass": 0,
+            "row_pass": 0,
+            "sample_start": 0,
+            "sample_count": 0
+          }
+        ],
+        "samples": [],
+        "visited_candidates": 0,
+        "preflight_candidates": 1
+      }
+    },
+    {
+      "id": "C6Z-V28",
+      "case": "minimum_normal_3f800000_reverse_False",
+      "input": {
+        "vertices_xy_bits": [
+          [
+            "00000000",
+            "00000000"
+          ],
+          [
+            "3f800000",
+            "00000000"
+          ],
+          [
+            "00000000",
+            "00800000"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "row_limit": 1
+      },
+      "expected": {
+        "triangles": [
+          {
+            "triangle": 0,
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "coefficient_byte_offset": 0,
+            "scan_bbox": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "bbox_candidate_count": 2,
+            "relative_xy_bits": [
+              [
+                "00000000",
+                "00000000"
+              ],
+              [
+                "3f800000",
+                "00000000"
+              ],
+              [
+                "00000000",
+                "00800000"
+              ]
+            ],
+            "edge_a_bits": [
+              "80800000",
+              "00800000",
+              "00000000"
+            ],
+            "edge_b_bits": [
+              "bf800000",
+              "00000000",
+              "3f800000"
+            ],
+            "edge_c_bits": [
+              "00800000",
+              "00000000",
+              "00000000"
+            ],
+            "area_bits": "00800000",
+            "skipped_small_area": true,
+            "reciprocal_bits": null,
+            "visited": 0,
+            "edge_pass": 0,
+            "row_pass": 0,
+            "sample_start": 0,
+            "sample_count": 0
+          }
+        ],
+        "samples": [],
+        "visited_candidates": 0,
+        "preflight_candidates": 2
+      }
+    },
+    {
+      "id": "C6Z-V29",
+      "case": "minimum_normal_3f800000_reverse_True",
+      "input": {
+        "vertices_xy_bits": [
+          [
+            "00000000",
+            "00000000"
+          ],
+          [
+            "3f800000",
+            "00000000"
+          ],
+          [
+            "00000000",
+            "00800000"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "row_limit": 1
+      },
+      "expected": {
+        "triangles": [
+          {
+            "triangle": 0,
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "coefficient_byte_offset": 0,
+            "scan_bbox": [
+              0,
+              0,
+              2,
+              1
+            ],
+            "bbox_candidate_count": 2,
+            "relative_xy_bits": [
+              [
+                "00000000",
+                "00000000"
+              ],
+              [
+                "00000000",
+                "00800000"
+              ],
+              [
+                "3f800000",
+                "00000000"
+              ]
+            ],
+            "edge_a_bits": [
+              "00800000",
+              "00000000",
+              "80800000"
+            ],
+            "edge_b_bits": [
+              "3f800000",
+              "bf800000",
+              "00000000"
+            ],
+            "edge_c_bits": [
+              "80800000",
+              "00000000",
+              "00000000"
+            ],
+            "area_bits": "80800000",
+            "skipped_small_area": true,
+            "reciprocal_bits": null,
+            "visited": 0,
+            "edge_pass": 0,
+            "row_pass": 0,
+            "sample_start": 0,
+            "sample_count": 0
+          }
+        ],
+        "samples": [],
+        "visited_candidates": 0,
+        "preflight_candidates": 2
+      }
     }
   ],
   "rejects": [
@@ -24232,6 +24584,62 @@
           ]
         ],
         "row_limit": 32768
+      }
+    },
+    {
+      "id": "C6Z-R39",
+      "case": "below_minimum_normal_tie_reverse_False",
+      "input": {
+        "vertices_xy_bits": [
+          [
+            "00000000",
+            "00000000"
+          ],
+          [
+            "3f7ffffe",
+            "00000000"
+          ],
+          [
+            "00000000",
+            "00800000"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "row_limit": 1
+      }
+    },
+    {
+      "id": "C6Z-R40",
+      "case": "below_minimum_normal_tie_reverse_True",
+      "input": {
+        "vertices_xy_bits": [
+          [
+            "00000000",
+            "00000000"
+          ],
+          [
+            "3f7ffffe",
+            "00000000"
+          ],
+          [
+            "00000000",
+            "00800000"
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            2,
+            1
+          ]
+        ],
+        "row_limit": 1
       }
     }
   ]
