@@ -71,7 +71,9 @@ def main():
           ActivateNotification=true,RemoveNotification=true,
           -- CL18: the CL15-CL17 choice-window UI admissions (cl9UiNames, CL16 leave/proposal reads).
           AltKeyDown=true,ShiftKeyDown=true,CtrlKeyDown=true,GetUnitPortraitIcon=true,GetHeadSelectedUnit=true,
-          ClearSelectedCities=true,GetLastSelectedUnit=true,HasMadeProposal=true,GetLeaderHeadRootUp=true,SetLeaderHeadRootUp=true}
+          ClearSelectedCities=true,GetLastSelectedUnit=true,HasMadeProposal=true,GetLeaderHeadRootUp=true,SetLeaderHeadRootUp=true,
+          -- CL19/CL20: GetSelectedUnitID (UnitPanel ribbon), GetInterfaceMode and the selection-list queries (cl9UiNames).
+          GetSelectedUnitID=true,GetInterfaceMode=true,CanSelectionListWork=true,CanSelectionListFound=true}
           local names={};for name,f in pairs(UI) do if type(f)=='function' and not allowed[name] then
             local ok,err=pcall(f);assert(not ok and err:find('CL9 UI operation refused',1,true),name..': '..tostring(err))
             names[#names+1]=name end end;table.sort(names);return names''',1)[0]
@@ -81,8 +83,9 @@ def main():
             names[#names+1]=name end;return names''',1)[0]
         report['unwrapped_network_refusals']=core.execute('''local names={};
           for name,f in pairs(Network) do if type(f)=='function' then
+            -- CL20 (CONTRACT row 30): SendUpdateCityCitizens is admitted outside a transaction; without its city ID it refuses before executing.
             local ok,err=pcall(f);local expected=name=='CL9Unlisted' and
-              'CL9 Network operation refused' or 'original handler transaction'
+              'CL9 Network operation refused' or name=='SendUpdateCityCitizens' and 'requires one city ID' or 'original handler transaction'
             assert(not ok and err:find(expected,1,true),name..': '..tostring(err));
             names[#names+1]=name end end;table.sort(names);return names''',1)[0]
         assert core.execute('return CL9UnlistedCalls',1)==[1]

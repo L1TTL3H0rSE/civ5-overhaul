@@ -26,6 +26,14 @@ bool cl10CacheRead(const std::string& type,const char* name) {
         || (type=="Deal" && !strcmp(name,"GetRenewDealMessage"))
         || (type=="Game" && !strcmp(name,"SetAdvisorRecommenderCity"));
 }
+bool cl20LeaderNotTrade(int state) {
+    static const int trades[]={DIPLO_UI_STATE_TRADE,DIPLO_UI_STATE_TRADE_AI_MAKES_DEMAND,DIPLO_UI_STATE_TRADE_AI_MAKES_REQUEST,
+        DIPLO_UI_STATE_TRADE_HUMAN_OFFERS_CONCESSIONS,DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER,DIPLO_UI_STATE_TRADE_AI_ACCEPTS_OFFER,
+        DIPLO_UI_STATE_TRADE_AI_REJECTS_OFFER,DIPLO_UI_STATE_HUMAN_DEMAND,DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER};
+    if(state<0 || state>=NUM_DIPLO_UI_STATES) return false;
+    for(unsigned i=0;i<sizeof trades/sizeof *trades;++i) if(state==trades[i]) return false;
+    return true;
+}
 bool cl8Suspended() {
     return core && core->turnFiber && core->pendingDiplomacy && GetCurrentFiber() == core->callerFiber;
 }
@@ -59,7 +67,9 @@ const Cl8ReadList cl16WindowReads[] = {
     // (TopPanel.lua:3183), the AIProcessingStartedForPlayer listener (C5P-TURN-05) in the same frame; CvPlayer::isObserver.
     {"Player"," GetUnitByID IsObserver "},
     // CL19: the ribbon's updateSmallUnitIcons (UnitPanel.lua:415-481) on each ribbon unit; CvUnit/CvPlot const getters.
-    {"Unit"," GetMaxHitPoints MovesLeft MaxMoves IsCombatUnit IsOutOfAttacks GetDamage GetBuildType GetPlot IsEmbarked IsAutomated IsWork IsTrade GetActivityType IsEverFortifyable "},
+    {"Unit"," GetMaxHitPoints MovesLeft MaxMoves IsCombatUnit IsOutOfAttacks GetDamage GetBuildType GetPlot IsEmbarked IsAutomated IsWork IsTrade GetActivityType IsEverFortifyable IsDead GetID "},
+    // CL20: IsDead (UnitMemberOverlay.lua:568 OnDimEvent, UnitShouldDimFlag in the R129 frame; C5o Q6) and GetID
+    // (EUI UnitPanel.lua:2002 update, the T130 returned-choice frame; C5o Q1 b'): CvUnit::IsDead / GetID, const getters.
     {"Plot"," GetBuildProgress GetBuildTime GetBuildTurnsLeft "},
     {"City"," GetUnitFaithPurchaseCost GetBuildingFaithPurchaseCost GetExtraSpecialistPoints GetGreatPeopleRateModifier GetSpecialistCityModifier "}
 };
@@ -209,8 +219,11 @@ int cl8NativeCall(lua_State* L) {
             if(cl8AnswerName(type,name)) { cl8NativeAnswer(L,type,name); return 0; }
             opinion=cl11OpinionRead(type,name);
             bool spies=!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies");
+            // CL20 (C5o Q12): the CL12-CL14 rule extended to every leader state that is not a trade. EUI TradeLogic's
+            // LeaderMessageHandler clears its scratch deal (UI.GetScratchDeal, TradeLogic.lua:48) and hides itself in
+            // these states (TradeLogic.lua:401); the trade states are those its handler opens the trade screen for.
             bool clear=!strcmp(type,"Deal") && !strcmp(name,"ClearItems")
-                && g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION && !core->engine.response.active;
+                && cl20LeaderNotTrade(g.diplomacyState) && !core->engine.response.active;
             bool parties=!strcmp(type,"Deal") && (!strcmp(name,"SetFromPlayer") || !strcmp(name,"SetToPlayer"))
                 && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
             requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name),"CL8 operation refused while pending");
