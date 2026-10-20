@@ -1,3 +1,63 @@
+# CL28
+
+**DONE (static) — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 161: a full static list of what the
+original UI of a long game (after T140) will call without an engine provider, instead of discovering one window per
+session. No native core run, no build, no package (free commit ~3–4 GB; the slot belongs to C5v and CL27). Tool
+`host/lua_audit/audit.py` (+ `test_audit.py`, 5 tests OK); evidence `stand/evidence/cl28-lua-api-audit.json` (865 KB);
+project rows 70–84 in the single table of [CONTRACT](CONTRACT.md).
+
+- **Scope.** Every Lua file of the 183 contexts in `client/spec/m2-contexts.json` (the InGame tree, add-ins, InfoAddict;
+  the inputs of the client's `m2Ownership` table) plus the leader-screen roots outside the InGame tree (C5e:
+  LeaderHeadRoot, DiscussionDialog, DiploTrade), closed over `include` (C4j winners, C7c selections, C4l all-match
+  patterns such as GenericPopup's `PopupsGeneric\%w+Popup.lua`; 10 requests stay unresolved: tutorials, calendar
+  overrides, `IntrigueHelper`, IGE's `RSD_Utils`). Installed game + VP mods read only; hashes equal to the C4 records
+  (0 drift). **259 Lua files, 2,663 names, 19,199 call sites.**
+- **Method (CL10's).** The client's Lua lexer (`client/tools/ui_catalog.py`): calls only, cached aliases
+  (`local f = Game.X`), receiver hints for `pPlayer:`/`pCity:`/`Map.GetPlot():` chains, `Events/LuaEvents/GameEvents`,
+  `GameInfo*`. Providers from source: VP `Method(...)` registrations (CvLua*.cpp); host/core window lists (every
+  `Cl8ReadList`, the argument-checked `strcmp(type,..)/strcmp(name,..)` tests per function, cache/answer/opinion
+  functions, `cl9UiNames`, the `cl9UiCall` rule names, `UI.SelectCity` installed after the wrap); core-installed
+  UI/Network/Locale/PreGame names; the client's handler literals (client/src, command maps) and the exe surface
+  (`m2-ui-surface*`).
+- **Statuses** (in the returned mandatory choice, where popups are delivered; the leader windows use the diplomacy
+  status): **есть 1,457; частично (аргументы) 26** (admitted for table IDs/player slots only); **частично (окно) 82**
+  (a provider exists but the window wrapper refuses it: `cl9UiCall`, `cl9OtherNetwork`, or a list of another window);
+  **нет 1,098**. Without a provider in the window: **1,206** names (engine 1,141, client 65); 1,123 of them are VP
+  natives that pass in the idle state (no pending decision) — the refusals appear only inside a returned choice.
+- **Window map: 80 windows** (20 blocking, 59 informational, 1 IGE editor add-in). A window is a context whose own Lua
+  compares a `ButtonPopupTypes` value with the popup type (or keys `PopupLayouts`), or a leader-screen root. The VP raise
+  site (file:line, function, notification case) is in the evidence; **blocking** = a raise under a notification case of
+  `CvNotifications::GetEndTurnBlockingType`, or R6 diplomacy. Gaps are split into the window's own files and its
+  includes. **Blocking windows: 70 names without provider in their own files, 182 more only in their includes**
+  (mostly CP InfoTooltipInclude / EUI tooltip libraries and EUI_core_library's compatibility `Deal.Add*` branch).
+- **Blocking windows, by own gaps:** CityView production (15: purchase/sell/focus/buy-plot mutations), leader screen
+  DiscussionDialog (17 VP diplomacy getters for message states not met by T140) and LeaderHeadRoot (5), ChooseArchaeology
+  (12), PuppetCityPopup city fate (7), ChooseMayaBonus (5, Maya only), LeagueOverview World Congress (5),
+  EspionageChoicePopup (3), DiploVotePopup (3), TechPanel (1), EventChoicePopupCity (1). **No own gap:** TechTree,
+  SocialPolicyPopup, ChooseIdeology, ChoosePantheon, ChooseReligion, ChooseFreeItem, ChooseFaithGreatPerson,
+  EventChoicePopup, DiploTrade (TechTree: consistent with CL24's measured 0 refusals).
+- **Informational, by own gaps:** CityStateDiploPopup 48, NotificationPanel 41, Espionage 37, VictoryProgress 32,
+  Vassalage 28, Culture 24, Religion 23, Corporations 22, DeclareWarPopup 22, international trade route 20, … ;
+  WonderPopup, NewEra, GoldenAge, NaturalWonder, GreatPersonReward, TechAward, GoodyHut, BarbarianCamp, TextPopup:
+  0 own (only the shared tooltips).
+- **Project rows 70–84** (CONTRACT): League (70), city fate (71), archaeology (72), the shared tooltip include (73),
+  event choices (74), Maya (75), UN vote (76), CityView mutations (77), leader-screen branches (78), the gap-free
+  blocking choosers to confirm (79), NotificationPanel (80), city-states (81), war/peace confirmations (82),
+  splashes (83), player-opened overviews (84) — each with the calls it covers and the save/turn measurement that
+  admits it. None is admitted.
+- **Reconciliation with CL10 and rows 48–60: 1 divergence.** 241 CL10-admitted names + 71 names from rows 48–60:
+  289 consistent (`есть` in the choice or leader window), 19 in their admitted argument-checked form, 3 named by row 59
+  itself as not admitted (`Game.GetBuildingYieldChange/Modifier`, `Player.GetScalingNationalPopulationRequired`),
+  0 absent from the loaded UI. The one divergence: row 50's `Player.GetRecommendedWorkerPlots` is an idle-state call
+  (worker selection) — not in any window list, so the audit's window status is `нет` (it works idle, as row 50
+  measured).
+- **Limits.** Static: reachability is not claimed (conditional and startup-only sites are included); receiver hints can
+  misattribute a method that two VP classes register (3 names stay `ambiguous`); the client column is literal-based
+  (a handler literal is not proof of argument coverage); the "window" is assumed to be the returned mandatory choice for
+  every popup — a popup delivered while idle sees all natives. Rows 70–84 are designs; their numbering follows CL27's
+  61–69 and will need a merge of the single table.
+- Disk: E:\civ5-cl28-20261020 69 KB (drafts, patch scripts); C 99 GB, E 368 GB free; nothing run natively.
+
 # CL26
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 158: regressions first, C5u's engine request,
