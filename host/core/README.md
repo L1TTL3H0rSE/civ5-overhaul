@@ -2813,6 +2813,85 @@ Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL24_BUNDLE` absolute (
 listeners as a chain census). Evidence: `evidence24.py --status S --run N… --ledger L`. Regressions: `regressions.py
 --workers 1 --bundle … --out … --deadline-utc …`, then `ledger.py --batch …/summary.json`.
 
+## CL27
+
+CL27 answers decision 160: C5v's engine requests, the regression queue from `unit-build_remove`, the reload and repeat
+pair on cl26, and TechPanel's last three reads (row 59). Row 59 (extended) of the single table in
+[CONTRACT](../CONTRACT.md); the bounded [evidence](../../stand/evidence/cl27-regressions-reload-techpanel.json) indexes
+the runs. Probe: `host/cl27_probe` (cl26_probe with CL27 paths; `CIV5_CL27_BUNDLE` absolute).
+
+### 0. Watching the client's questions
+
+C5v's `client/spec/c5v-open-questions.md` (C5v worktree, read only; main had no copy) was watched by SHA-256 every 60 s
+(log `E:\civ5-cl27-20261020\work\watch\c5v-watch.log`, each version copied beside it). The file appeared at 20:17
+(`0ee718ad…`): Q1 Stack wrapping (client fix), Q2 camera edge/arrow keys (client), Q3 unit hot keys (client, analyst
+question), Q4 row 60 on the client's T138 path — the client copies the engine's `UI.SelectCity` into each context's `UI`
+table; its measurement (m01/m02) is the client's. **No CL-запрос** (the only occurrence is the header's explanation). Unchanged
+to the status. `UI.SelectCity` on the client's path: not measured by the client before the status — NO.
+
+### 1. Regressions
+
+Queue (`host/cl27_probe/regressions.py`): CL26's order without CL26's 13 PASS rows (146 rows, cl2 not queued), first
+`unit-build_remove`. Batch 1 (`cl27-batch-1`, 18:35–20:25, its own background command running regressions.py directly,
+started 3 min after launch) on the cl26 binaries (`E:\civ5-bundles\cl26` copied by hash to `host-out\cl26-base`,
+civ5core64 `ec212765…`): 11 PASS, 0 FAIL; cl5-canonical admitted, waited 37 min for memory and was cut by the batch's
+admission deadline (NOT RUN). Ledger `E:\civ5-cl27-20261020\work\ledger-batch1-cl26base.json` (manifest
+`cl26-base-source-manifest.json`). Batch 2 NOT RUN: the session stood still from 20:44 to about 22:13 (no process output, the
+system's next events at 22:13), which also stopped state27-01; the remaining time went to the TechPanel measurement.
+
+Row durations (minutes; memory waits = gate WAIT records × 60 s):
+
+| row | status | min | memory waits |
+| --- | --- | --- | --- |
+| unit-build_remove | PASS | 24.4 | 22 |
+| unit-build_remove_forest | PASS | 2.0 | 0 |
+| unit-build_remove_jungle | PASS | 2.1 | 0 |
+| unit-build_remove_marsh | PASS | 2.2 | 0 |
+| unit-build_repair | PASS | 2.0 | 0 |
+| unit-build_road | PASS | 2.0 | 0 |
+| unit-build_scrub_fallout | PASS | 2.0 | 0 |
+| unit-build_trading_post | PASS | 2.1 | 0 |
+| unit-build_villa | PASS | 21.9 | 19 |
+| unit-build_well | PASS | 2.4 | 0 |
+| unit-disembark | PASS | 2.3 | 0 |
+| cl5-canonical | NOT RUN | 45.3 | 37 |
+
+**Where the long rows' time goes** (CL26 receipts, gate timelines): trade-embassy-duplicate 57 min = 43 min memory waits
+(`cl3-open-reload`) + 10 AI turns; trade-gold 30 min = 25 min memory waits (`cl3-load-caller-dlls`), its own work ~5 min
+(trade-gpt, same shape, 5 min with no waits); trade-gift 39 min = its check plays 28 AI turns (`--turns 28`; 630 s of turn
+time) with a pending-copy snapshot/audit and a legal query after each turn (~15 min) plus 6 min of memory waits. In CL27
+unit-build_remove (24 min) and unit-build_villa (22 min) are 2-minute rows that waited 22 and 19 min. **Proposals
+(owner's decision):** (a) run batches when no client process holds ~10 GB of commit (C5v's `client` held 9.8 GB; the 4096 MB
+native-start gate then waits) — or give the regression slot the window between client runs; (b) trade-gift: keep the 28
+turns but take the pending snapshot/audit and the legal query at the deal's decision turns and the last turn instead of every
+turn (the persisted-gift check reads the final state; ~10 min saved); (c) start long rows only when ≥ their typical length
+remains before the admission deadline (cl5-canonical was admitted 45 min before it and cut).
+
+### 2. Reload and repeat pair on cl26
+
+state26-01's T140 save (`T140.c5rt` `4c996303…`, copied by hash with its journals to `work\state26-01-copy`) reloaded in a
+fresh process on the cl26 binaries (`state26-01-reload27`, 20:26–20:37, 10 min of memory waits): PASS, state
+`4f048e3b…` and observation `0e361433…` — the observation equals the saved one and the state equals CL25's reload of the
+same T140 state (`a9ef66f3…` → `4f048e3b…`, row 47's one-byte post-load rule). **Reload YES.** Repeat pair on cl26: NOT RUN
+(no native slot left after the stall).
+
+### 3. TechPanel (row 59)
+
+Admitted (host/core/lua_bridge_pending.cpp `cl16WindowRead`, declared in `window_reads`): `Game.GetBuildingYieldChange` /
+`Game.GetBuildingYieldModifier` (building, yield) — `GC.getBuildingInfo`/`getYieldInfo` then `CvBuildingEntry::GetYieldChange/
+GetYieldModifier(yield)` index per-yield arrays → Buildings and Yields IDs only; `Player.GetScalingNationalPopulationRequired`
+(building) → a Buildings ID only. Measured on the final bundle (state27-02, cl27, from 22:42): T130 census **63/63**, state equal
+(client forms admitted; `GetBuildingYieldChange(-1, 0)`, yield 100000, yield 0.5 and `GetScalingNationalPopulationRequired(-1)`
+refused). TechPanel's `SerialEventGameDataDirty` then reaches **`Player.HasReachedEra`** (12 calls, not admitted — no build and
+measure cycle left): **0 refusals NO**. M4 not blocked. state27-01 (20:37, same bundle) was stopped by the stall before T130.
+
+### 4. Bundle
+
+`E:\civ5-cl27-20261020\host-out\cl27`: civ5core64 `7d65bc4d…` (build-03: `db_x64 civ5core64 civ5core64-link-final`; build-01
+compiled without linking, build-02 linked without db_x64 — both discarded), everything else = `E:\civ5-bundles\cl26` by hash
+(`reuse_cl26.py`; CvGameCore_Expansion2 `5acc5e02…`, civ5host64 `f32a7043…`, r1_lua `6811db72…`, r1_sqlite, zlib1, libs,
+manifest). SHA256SUMS with bare names, 17/17 OK. Not copied to `E:\civ5-bundles` (lead's step).
+
 ## CL26
 
 CL26 answers decision 158: the regression debt (two one-slot batches), C5u's engine request (Q3), and the rest of

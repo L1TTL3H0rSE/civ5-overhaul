@@ -1,0 +1,4330 @@
+{
+  "task": "CL27",
+  "generated_utc": "2026-10-20T20:02:43Z",
+  "branch": "codex/CL27",
+  "launch_head": "b69f87e",
+  "bundle": {
+    "path": "E:/civ5-cl27-20261020/host-out/cl27",
+    "sha256sums": [
+      "7d65bc4d4967e1b6d12422251085eb19fd0fcd81bfebe0d90deb65876f9c207c  civ5core64.dll",
+      "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+      "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+      "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+      "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+      "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143  civ5host64.exe",
+      "b0002b9e02f9e8436131e11a0e1d879799d0a3384e2d49f19fd2f4c7a924d67c  civ5core64.pdb",
+      "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+      "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+      "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+      "90f301c9a478bc40f7ac8c33aa7b39cd43ab8719a1add29ea433405780147201  civ5host64.pdb",
+      "a4fda033f5cc987f5dab510e7377e755306def8e87f637f362042de7beb65c1a  civ5core64.lib",
+      "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+      "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+      "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+      "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+      "5f4cf02a16d88895e4f73aedaba25051f499709f214e42a34bae97201f2ae7e4  build.json"
+    ]
+  },
+  "regressions": {
+    "counts": {
+      "PASS": 11,
+      "FAIL": 0,
+      "NOT RUN": 149
+    },
+    "ledgers": {
+      "ledger-batch1-cl26base": {
+        "info": {
+          "path": "E:\\civ5-cl27-20261020\\work\\ledger-batch1-cl26base.json",
+          "bytes": 48171,
+          "sha256": "0637f5a858173d678181c7aae8a74bc486537410568fee4e53d9582b2fe17921"
+        },
+        "counts": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT RUN": 149
+        },
+        "binaries": [
+          {
+            "path": "E:\\civ5-cl27-20261020\\host-out\\cl26-base\\civ5core64.dll",
+            "bytes": 1956864,
+            "sha256": "ec212765ab7823f03e438461849cb0b1b5c0552ad0c9402681b25ef5e4d3139d"
+          },
+          {
+            "path": "E:\\civ5-cl27-20261020\\host-out\\cl26-base\\civ5host64.exe",
+            "bytes": 1421824,
+            "sha256": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+          },
+          {
+            "path": "E:\\civ5-cl27-20261020\\host-out\\cl26-base\\CvGameCore_Expansion2.dll",
+            "bytes": 17452544,
+            "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+          },
+          {
+            "path": "E:\\civ5-cl27-20261020\\host-out\\cl26-base\\r1_lua.dll",
+            "bytes": 126464,
+            "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "name": "cl2",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl3-deadline-telemetry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl3-t129",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl3-t130",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl4-a",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl4-b",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-canonical",
+        "status": "NOT RUN",
+        "reason": "Admission budget expired before this row completed",
+        "seconds": 2720.545478105545,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-build_append",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-group_move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-mission_cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-mission_cancel_all",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-notifications",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-production_process",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-production_project",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-promotion",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-research_queue",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-skip_append",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-case-units",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-fresh-reload",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl5-interactive",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl6-data",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl6-diplomacy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl6-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl6-mods",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl6-pregame",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl6-selection",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-academy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-citadel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-city_annex",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-city_liberate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-city_management",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-city_puppet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-city_raze",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-culture_bomb",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-customs_house",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-discover",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-espionage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-faith_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-faith_religious_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-faith_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-gold_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-gold_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-golden_age",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-great_work",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-holy_site",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-hurry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-manufactory",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-minor_bully_gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-minor_bully_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-minor_gift_gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-minor_gift_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-religion_remove",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-religion_spread",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-tile_purchase",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-trade_home",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-trade_land",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-trade_mission",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-case-trade_sea",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl7-player-state",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-ai-progress",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-hooks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-original-handlers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-pending",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-providers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl8-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-city_event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-faith_great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_abstain",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_sequence",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_sequence_refusal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-research",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-choice-tenet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-mandatory-checkpoint",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-private-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-readbacks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-reward-faith-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-reward-free-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "cl9-tutorial",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-accept-hostile",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-counter",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-edit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-edit-full",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-editor",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-embassy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-embassy-duplicate",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-gift",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-gold",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-gpt",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-malformed",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "trade-t139-accept",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-alert",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_camp",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_farm",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_fort",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_lumbermill",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_mine",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_pasture",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_plantation",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_quarry",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_railroad",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_remove",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 1461.935875415802,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_remove_forest",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 122.69769191741943,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_remove_jungle",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 127.54221773147583,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_remove_marsh",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 129.8974986076355,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_repair",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 117.8393919467926,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_road",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 118.34302973747253,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_scrub_fallout",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 120.24766659736633,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_trading_post",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 123.71018028259277,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_villa",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 1315.917002439499,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-build_well",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 144.64805936813354,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-city_ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-disembark",
+        "status": "PASS",
+        "reason": null,
+        "seconds": 135.8092746734619,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-embark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-fortify",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-heal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-pillage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-ranged_attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-sleep",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-upgrade",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      },
+      {
+        "name": "unit-wake",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "seconds": null,
+        "ledger": "ledger-batch1-cl26base"
+      }
+    ]
+  },
+  "c5v_watch": [
+    "2026-10-20 18:35:35 civ5-c5v missing",
+    "2026-10-20 18:35:35 civ5 missing",
+    "2026-10-20 20:17:05 civ5-c5v 0ee718ada1e5c5083d26fbc9f037b75b95fb392c3d72595bce2f2f5cb071f23f"
+  ],
+  "cl26_reload": {
+    "status": "PASS",
+    "save": {
+      "path": "E:\\civ5-cl27-20261020\\work\\state26-01-copy\\saves\\T140.c5rt",
+      "bytes": 4321151,
+      "sha256": "4c996303e3317c5f6ed9cb9f865734fae24d0ab59c213f26f0a0589fc4eab577"
+    },
+    "started": 1792517186.997109,
+    "binaries": [
+      {
+        "path": "E:\\civ5-cl27-20261020\\host-out\\cl26-base\\civ5core64.dll",
+        "bytes": 1956864,
+        "sha256": "ec212765ab7823f03e438461849cb0b1b5c0552ad0c9402681b25ef5e4d3139d"
+      },
+      {
+        "path": "E:\\civ5-cl27-20261020\\host-out\\cl26-base\\CvGameCore_Expansion2.dll",
+        "bytes": 17452544,
+        "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+      }
+    ],
+    "load": {
+      "open_seconds": 0.856116299983114,
+      "load_seconds": 20.26363369997125,
+      "private_loaded_bytes": 349876224,
+      "cl4_ui_enabled": true
+    },
+    "static_yields": [
+      {
+        "y": [
+          627.0,
+          2185.0,
+          1200.0,
+          1838.0,
+          700.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 0.0,
+        "city": 1174.0,
+        "name": "Rome"
+      },
+      {
+        "y": [
+          1976.0,
+          1886.0,
+          1100.0,
+          100.0,
+          300.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 0.0,
+        "city": 1967.0,
+        "name": "Antium"
+      },
+      {
+        "y": [
+          1935.0,
+          1771.0,
+          700.0,
+          200.0,
+          200.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 0.0,
+        "city": 2655.0,
+        "name": "Cumae"
+      },
+      {
+        "y": [
+          0.0,
+          4260.0,
+          1600.0,
+          1938.0,
+          1200.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 1.0,
+        "city": 1175.0,
+        "name": "Istanbul"
+      },
+      {
+        "y": [
+          54.0,
+          1600.0,
+          1900.0,
+          600.0,
+          700.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 1.0,
+        "city": 1769.0,
+        "name": "Edirne"
+      },
+      {
+        "y": [
+          -30.0,
+          600.0,
+          900.0,
+          100.0,
+          500.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 1.0,
+        "city": 2359.0,
+        "name": "Ankara"
+      },
+      {
+        "y": [
+          612.0,
+          500.0,
+          0.0,
+          100.0,
+          100.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 1.0,
+        "city": 2860.0,
+        "name": "Bursa"
+      },
+      {
+        "y": [
+          918.0,
+          200.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 1.0,
+        "city": 3266.0,
+        "name": "Konya"
+      },
+      {
+        "y": [
+          612.0,
+          100.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 1.0,
+        "city": 3639.0,
+        "name": "Samsun"
+      },
+      {
+        "y": [
+          1833.0,
+          1800.0,
+          2800.0,
+          2838.0,
+          2100.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 2.0,
+        "city": 1139.0,
+        "name": "Athens"
+      },
+      {
+        "y": [
+          917.0,
+          960.0,
+          700.0,
+          100.0,
+          600.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 2.0,
+        "city": 1759.0,
+        "name": "Sparta"
+      },
+      {
+        "y": [
+          216.0,
+          1800.0,
+          1700.0,
+          300.0,
+          1000.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 2.0,
+        "city": 2436.0,
+        "name": "Corinth"
+      },
+      {
+        "y": [
+          936.0,
+          120.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 2.0,
+        "city": 2780.0,
+        "name": "Argos"
+      },
+      {
+        "y": [
+          208.0,
+          1080.0,
+          200.0,
+          300.0,
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 2.0,
+        "city": 3198.0,
+        "name": "Knossos"
+      },
+      {
+        "y": [
+          1417.0,
+          2500.0,
+          2100.0,
+          2106.0,
+          1900.0,
+          800.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 3.0,
+        "city": 1140.0,
+        "name": "Marrakech"
+      },
+      {
+        "y": [
+          0.0,
+          1475.0,
+          1300.0,
+          100.0,
+          300.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 3.0,
+        "city": 1741.0,
+        "name": "Rabat"
+      },
+      {
+        "y": [
+          300.0,
+          500.0,
+          600.0,
+          0.0,
+          300.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 3.0,
+        "city": 1993.0,
+        "name": "Fes"
+      },
+      {
+        "y": [
+          500.0,
+          400.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 3.0,
+        "city": 2438.0,
+        "name": "Casablanca"
+      },
+      {
+        "y": [
+          500.0,
+          400.0,
+          100.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 3.0,
+        "city": 3174.0,
+        "name": "Tangier"
+      },
+      {
+        "y": [
+          1690.0,
+          1900.0,
+          2300.0,
+          1072.0,
+          800.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 4.0,
+        "city": 1141.0,
+        "name": "Berlin"
+      },
+      {
+        "y": [
+          0.0,
+          1725.0,
+          500.0,
+          100.0,
+          700.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 4.0,
+        "city": 1936.0,
+        "name": "Hamburg"
+      },
+      {
+        "y": [
+          877.0,
+          1100.0,
+          500.0,
+          100.0,
+          600.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 4.0,
+        "city": 2554.0,
+        "name": "Munich"
+      },
+      {
+        "y": [
+          660.0,
+          1000.0,
+          0.0,
+          0.0,
+          400.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 4.0,
+        "city": 3111.0,
+        "name": "Cologne"
+      },
+      {
+        "y": [
+          300.0,
+          700.0,
+          1000.0,
+          0.0,
+          400.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 4.0,
+        "city": 3322.0,
+        "name": "Aarhus"
+      },
+      {
+        "y": [
+          330.0,
+          700.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 4.0,
+        "city": 3536.0,
+        "name": "Frankfurt"
+      },
+      {
+        "y": [
+          2950.0,
+          2875.0,
+          1800.0,
+          2408.0,
+          1400.0,
+          881.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 5.0,
+        "city": 1142.0,
+        "name": "Moscow"
+      },
+      {
+        "y": [
+          715.0,
+          2461.0,
+          2300.0,
+          500.0,
+          300.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          625.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 5.0,
+        "city": 1801.0,
+        "name": "St. Petersburg"
+      },
+      {
+        "y": [
+          0.0,
+          1662.0,
+          2000.0,
+          100.0,
+          300.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          375.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 5.0,
+        "city": 2158.0,
+        "name": "Novgorod"
+      },
+      {
+        "y": [
+          520.0,
+          875.0,
+          1300.0,
+          100.0,
+          500.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          625.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 5.0,
+        "city": 2781.0,
+        "name": "Rostov"
+      },
+      {
+        "y": [
+          800.0,
+          460.0,
+          300.0,
+          0.0,
+          200.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          250.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 5.0,
+        "city": 3330.0,
+        "name": "Yaroslavl'"
+      },
+      {
+        "y": [
+          800.0,
+          345.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 5.0,
+        "city": 3484.0,
+        "name": "Yekaterinburg"
+      },
+      {
+        "y": [
+          1120.0,
+          1200.0,
+          1600.0,
+          2838.0,
+          1300.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          3600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 6.0,
+        "city": 1143.0,
+        "name": "Lisbon"
+      },
+      {
+        "y": [
+          770.0,
+          1100.0,
+          1300.0,
+          600.0,
+          600.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 6.0,
+        "city": 1919.0,
+        "name": "Porto"
+      },
+      {
+        "y": [
+          550.0,
+          1200.0,
+          1300.0,
+          200.0,
+          1000.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 6.0,
+        "city": 2160.0,
+        "name": "Braga"
+      },
+      {
+        "y": [
+          728.0,
+          600.0,
+          500.0,
+          100.0,
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 6.0,
+        "city": 3020.0,
+        "name": "Coimbra"
+      },
+      {
+        "y": [
+          4560.0,
+          2593.0,
+          2842.0,
+          1674.0,
+          800.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 7.0,
+        "city": 1176.0,
+        "name": "Vienna"
+      },
+      {
+        "y": [
+          1710.0,
+          1000.0,
+          1200.0,
+          500.0,
+          650.0,
+          650.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          650.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 7.0,
+        "city": 1692.0,
+        "name": "Salzburg"
+      },
+      {
+        "y": [
+          440.0,
+          920.0,
+          2111.0,
+          400.0,
+          600.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 7.0,
+        "city": 2106.0,
+        "name": "Graz"
+      },
+      {
+        "y": [
+          636.0,
+          1380.0,
+          700.0,
+          200.0,
+          300.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 7.0,
+        "city": 2939.0,
+        "name": "Linz"
+      },
+      {
+        "y": [
+          1020.0,
+          345.0,
+          300.0,
+          0.0,
+          50.0,
+          50.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          50.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 7.0,
+        "city": 3489.0,
+        "name": "Klagenfurt"
+      },
+      {
+        "y": [
+          1390.0,
+          1800.0,
+          2900.0,
+          3206.0,
+          2200.0,
+          1200.0,
+          200.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          5800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 8.0,
+        "city": 1144.0,
+        "name": "Amsterdam"
+      },
+      {
+        "y": [
+          1484.0,
+          600.0,
+          900.0,
+          100.0,
+          200.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 8.0,
+        "city": 2073.0,
+        "name": "Rotterdam"
+      },
+      {
+        "y": [
+          636.0,
+          1100.0,
+          700.0,
+          100.0,
+          300.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 8.0,
+        "city": 2868.0,
+        "name": "Utrecht"
+      },
+      {
+        "y": [
+          520.0,
+          400.0,
+          600.0,
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 8.0,
+        "city": 3223.0,
+        "name": "Groningen"
+      },
+      {
+        "y": [
+          2608.0,
+          1600.0,
+          1700.0,
+          1372.0,
+          1000.0,
+          300.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 9.0,
+        "city": 1177.0,
+        "name": "Paris"
+      },
+      {
+        "y": [
+          864.0,
+          700.0,
+          1000.0,
+          0.0,
+          700.0,
+          100.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 9.0,
+        "city": 2038.0,
+        "name": "Orleans"
+      },
+      {
+        "y": [
+          318.0,
+          600.0,
+          1100.0,
+          100.0,
+          500.0,
+          100.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 9.0,
+        "city": 2708.0,
+        "name": "Lyon"
+      },
+      {
+        "y": [
+          424.0,
+          600.0,
+          300.0,
+          100.0,
+          500.0,
+          100.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 9.0,
+        "city": 3201.0,
+        "name": "Troyes"
+      },
+      {
+        "y": [
+          560.0,
+          400.0,
+          100.0,
+          0.0,
+          300.0,
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 9.0,
+        "city": 3490.0,
+        "name": "Hastings"
+      },
+      {
+        "y": [
+          1952.0,
+          3080.0,
+          2400.0,
+          1506.0,
+          1000.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 10.0,
+        "city": 1178.0,
+        "name": "Attila's Court"
+      },
+      {
+        "y": [
+          458.0,
+          1300.0,
+          1300.0,
+          200.0,
+          500.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 10.0,
+        "city": 1955.0,
+        "name": "Birmingham"
+      },
+      {
+        "y": [
+          416.0,
+          900.0,
+          500.0,
+          100.0,
+          300.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 10.0,
+        "city": 2337.0,
+        "name": "Manchester"
+      },
+      {
+        "y": [
+          520.0,
+          700.0,
+          200.0,
+          300.0,
+          400.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 10.0,
+        "city": 2757.0,
+        "name": "Faro"
+      },
+      {
+        "y": [
+          605.0,
+          1600.0,
+          2400.0,
+          1104.0,
+          700.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 11.0,
+        "city": 1145.0,
+        "name": "London"
+      },
+      {
+        "y": [
+          645.0,
+          1200.0,
+          1600.0,
+          200.0,
+          300.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 11.0,
+        "city": 1942.0,
+        "name": "York"
+      },
+      {
+        "y": [
+          510.0,
+          800.0,
+          800.0,
+          0.0,
+          200.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 11.0,
+        "city": 2316.0,
+        "name": "Nottingham"
+      },
+      {
+        "y": [
+          1834.0,
+          1600.0,
+          1800.0,
+          1174.0,
+          600.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 12.0,
+        "city": 1146.0,
+        "name": "Copenhagen"
+      },
+      {
+        "y": [
+          1032.0,
+          800.0,
+          600.0,
+          200.0,
+          400.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 12.0,
+        "city": 2342.0,
+        "name": "Kaupang"
+      },
+      {
+        "y": [
+          2289.0,
+          1210.0,
+          1870.0,
+          2426.0,
+          2640.0,
+          770.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          6680.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 13.0,
+        "city": 1147.0,
+        "name": "Warsaw"
+      },
+      {
+        "y": [
+          1400.0,
+          800.0,
+          1900.0,
+          200.0,
+          500.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 13.0,
+        "city": 1806.0,
+        "name": "Krakow"
+      },
+      {
+        "y": [
+          600.0,
+          500.0,
+          400.0,
+          200.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 13.0,
+        "city": 2320.0,
+        "name": "Lodz"
+      },
+      {
+        "y": [
+          625.0,
+          1000.0,
+          800.0,
+          100.0,
+          500.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 13.0,
+        "city": 2740.0,
+        "name": "Wroclaw"
+      },
+      {
+        "y": [
+          1239.0,
+          2675.0,
+          3600.0,
+          1138.0,
+          1800.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 14.0,
+        "city": 1148.0,
+        "name": "Madrid"
+      },
+      {
+        "y": [
+          1326.0,
+          3780.0,
+          1300.0,
+          300.0,
+          300.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 14.0,
+        "city": 2057.0,
+        "name": "Barcelona"
+      },
+      {
+        "y": [
+          661.0,
+          1900.0,
+          1700.0,
+          200.0,
+          700.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 14.0,
+        "city": 2405.0,
+        "name": "Seville"
+      },
+      {
+        "y": [
+          86.0,
+          1400.0,
+          600.0,
+          400.0,
+          200.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 14.0,
+        "city": 2850.0,
+        "name": "Cordoba"
+      },
+      {
+        "y": [
+          998.0,
+          1300.0,
+          800.0,
+          300.0,
+          200.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 14.0,
+        "city": 2975.0,
+        "name": "Toledo"
+      },
+      {
+        "y": [
+          254.0,
+          400.0,
+          100.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 14.0,
+        "city": 3580.0,
+        "name": "Santiago"
+      },
+      {
+        "y": [
+          1957.0,
+          2340.0,
+          1500.0,
+          2204.0,
+          1500.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          4000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 1149.0,
+        "name": "Thebes"
+      },
+      {
+        "y": [
+          0.0,
+          1750.0,
+          800.0,
+          200.0,
+          100.0,
+          600.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 1830.0,
+        "name": "Memphis"
+      },
+      {
+        "y": [
+          1016.0,
+          1000.0,
+          400.0,
+          700.0,
+          500.0,
+          500.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 2027.0,
+        "name": "Heliopolis"
+      },
+      {
+        "y": [
+          0.0,
+          800.0,
+          1000.0,
+          100.0,
+          400.0,
+          100.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 2346.0,
+        "name": "Elephantine"
+      },
+      {
+        "y": [
+          100.0,
+          700.0,
+          900.0,
+          100.0,
+          700.0,
+          100.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 2894.0,
+        "name": "Alexandria"
+      },
+      {
+        "y": [
+          1000.0,
+          800.0,
+          200.0,
+          100.0,
+          100.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 3136.0,
+        "name": "Pi-Ramesses"
+      },
+      {
+        "y": [
+          1300.0,
+          400.0,
+          200.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 15.0,
+        "city": 3459.0,
+        "name": "Giza"
+      },
+      {
+        "y": [
+          2598.0,
+          2750.0,
+          3190.0,
+          3786.0,
+          3740.0,
+          880.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          8880.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 16.0,
+        "city": 1150.0,
+        "name": "Venice"
+      },
+      {
+        "y": [
+          434.0,
+          2380.0,
+          757.0,
+          250.0,
+          250.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1450.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 16.0,
+        "city": 1778.0,
+        "name": "Cattaro"
+      },
+      {
+        "y": [
+          812.0,
+          700.0,
+          817.0,
+          0.0,
+          250.0,
+          250.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          750.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 16.0,
+        "city": 3258.0,
+        "name": "Corfu"
+      },
+      {
+        "y": [
+          5397.0,
+          2125.0,
+          2740.0,
+          1608.0,
+          500.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 17.0,
+        "city": 1151.0,
+        "name": "Edinburgh"
+      },
+      {
+        "y": [
+          1050.0,
+          2000.0,
+          1000.0,
+          500.0,
+          200.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 17.0,
+        "city": 1710.0,
+        "name": "Cardiff"
+      },
+      {
+        "y": [
+          0.0,
+          2200.0,
+          1300.0,
+          300.0,
+          200.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 17.0,
+        "city": 2141.0,
+        "name": "Truro"
+      },
+      {
+        "y": [
+          1600.0,
+          1250.0,
+          1200.0,
+          400.0,
+          200.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 17.0,
+        "city": 2588.0,
+        "name": "Nantes"
+      },
+      {
+        "y": [
+          1125.0,
+          700.0,
+          300.0,
+          300.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 17.0,
+        "city": 3101.0,
+        "name": "Douglas"
+      },
+      {
+        "y": [
+          800.0,
+          700.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 17.0,
+        "city": 3464.0,
+        "name": "Glasgow"
+      },
+      {
+        "y": [
+          3233.0,
+          2600.0,
+          3800.0,
+          1924.0,
+          950.0,
+          450.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1150.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 18.0,
+        "city": 1152.0,
+        "name": "Carthage"
+      },
+      {
+        "y": [
+          0.0,
+          2675.0,
+          2400.0,
+          500.0,
+          500.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 18.0,
+        "city": 1808.0,
+        "name": "Utique"
+      },
+      {
+        "y": [
+          1368.0,
+          1955.0,
+          2500.0,
+          600.0,
+          700.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 18.0,
+        "city": 2011.0,
+        "name": "Hippo Regius"
+      },
+      {
+        "y": [
+          540.0,
+          1955.0,
+          1600.0,
+          500.0,
+          300.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 18.0,
+        "city": 2350.0,
+        "name": "Gades"
+      },
+      {
+        "y": [
+          1166.0,
+          1495.0,
+          800.0,
+          700.0,
+          200.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 18.0,
+        "city": 3261.0,
+        "name": "Saguntum"
+      },
+      {
+        "y": [
+          2363.0,
+          2400.0,
+          1400.0,
+          1240.0,
+          1000.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 19.0,
+        "city": 1153.0,
+        "name": "Stockholm"
+      },
+      {
+        "y": [
+          1908.0,
+          2040.0,
+          1200.0,
+          0.0,
+          500.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 19.0,
+        "city": 1879.0,
+        "name": "Sigtuna"
+      },
+      {
+        "y": [
+          1590.0,
+          1000.0,
+          200.0,
+          0.0,
+          400.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 19.0,
+        "city": 3143.0,
+        "name": "Birka"
+      },
+      {
+        "y": [
+          848.0,
+          400.0,
+          0.0,
+          0.0,
+          200.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 19.0,
+        "city": 3675.0,
+        "name": "Uppsala"
+      },
+      {
+        "y": [
+          3380.0,
+          2320.0,
+          1400.0,
+          1474.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 43.0,
+        "city": 1154.0,
+        "name": "Kyiv"
+      },
+      {
+        "y": [
+          600.0,
+          2600.0,
+          2000.0,
+          2072.0,
+          900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1100.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 44.0,
+        "city": 1155.0,
+        "name": "Genoa"
+      },
+      {
+        "y": [
+          1235.0,
+          1940.0,
+          1400.0,
+          1338.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 45.0,
+        "city": 1156.0,
+        "name": "Florence"
+      },
+      {
+        "y": [
+          900.0,
+          1300.0,
+          800.0,
+          1040.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 46.0,
+        "city": 1157.0,
+        "name": "Valletta"
+      },
+      {
+        "y": [
+          1650.0,
+          2600.0,
+          1600.0,
+          1372.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 47.0,
+        "city": 1158.0,
+        "name": "Yerevan"
+      },
+      {
+        "y": [
+          1400.0,
+          1140.0,
+          1600.0,
+          1038.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 48.0,
+        "city": 1159.0,
+        "name": "Monaco"
+      },
+      {
+        "y": [
+          1400.0,
+          1320.0,
+          1800.0,
+          1074.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 49.0,
+        "city": 1160.0,
+        "name": "Riga"
+      },
+      {
+        "y": [
+          1400.0,
+          2180.0,
+          1500.0,
+          1006.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 50.0,
+        "city": 1161.0,
+        "name": "Helsinki"
+      },
+      {
+        "y": [
+          1912.0,
+          3450.0,
+          1900.0,
+          1440.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 51.0,
+        "city": 1162.0,
+        "name": "Milan"
+      },
+      {
+        "y": [
+          2237.0,
+          3150.0,
+          1700.0,
+          1440.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          700.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 52.0,
+        "city": 1163.0,
+        "name": "Zurich"
+      },
+      {
+        "y": [
+          1140.0,
+          2560.0,
+          1500.0,
+          1472.0,
+          1000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1200.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 53.0,
+        "city": 1164.0,
+        "name": "Belgrade"
+      },
+      {
+        "y": [
+          3600.0,
+          1600.0,
+          1500.0,
+          1808.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 54.0,
+        "city": 1165.0,
+        "name": "Antwerp"
+      },
+      {
+        "y": [
+          2106.0,
+          2325.0,
+          1300.0,
+          1406.0,
+          400.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 55.0,
+        "city": 1166.0,
+        "name": "Geneva"
+      },
+      {
+        "y": [
+          3293.0,
+          2375.0,
+          2200.0,
+          1474.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 56.0,
+        "city": 1167.0,
+        "name": "Wittenberg"
+      },
+      {
+        "y": [
+          1700.0,
+          1700.0,
+          1800.0,
+          1340.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 57.0,
+        "city": 1168.0,
+        "name": "Oslo"
+      },
+      {
+        "y": [
+          2300.0,
+          1100.0,
+          2300.0,
+          1740.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 58.0,
+        "city": 1169.0,
+        "name": "Budapest"
+      },
+      {
+        "y": [
+          1820.0,
+          2480.0,
+          2300.0,
+          1406.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 59.0,
+        "city": 1170.0,
+        "name": "Jerusalem"
+      },
+      {
+        "y": [
+          1800.0,
+          1320.0,
+          2000.0,
+          1074.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 60.0,
+        "city": 1171.0,
+        "name": "Dublin"
+      },
+      {
+        "y": [
+          200.0,
+          2300.0,
+          1300.0,
+          1270.0,
+          600.0,
+          400.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          800.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 61.0,
+        "city": 1172.0,
+        "name": "Ragusa"
+      },
+      {
+        "y": [
+          0.0,
+          2380.0,
+          1400.0,
+          1236.0,
+          300.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "player": 62.0,
+        "city": 1173.0,
+        "name": "Byblos"
+      }
+    ],
+    "state": {
+      "sha256": "4f048e3b8eda0fd0e2deb80b76dc6496043b71ec1d5347cb66264d342e5cbcc7",
+      "bytes": 51366007
+    },
+    "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+    "finished": 1792517844.8312926
+  },
+  "techpanel": {
+    "run": "state27-02",
+    "census": {
+      "passed": 63,
+      "total": 63,
+      "state_equal": true,
+      "rows": [
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1536 GetTradeBuildingModifier",
+          "call": "Players[0]:GetTradeBuildingModifier()",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetTradeBuildingModifier": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "false",
+          "label": "TP InfoTooltipInclude.lua:1535 IsWorldWonderClass",
+          "call": "Game.IsWorldWonderClass(GameInfoTypes.BUILDINGCLASS_PYRAMID)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class -1",
+          "call": "Game.IsWorldWonderClass(-1)",
+          "expected": "refused",
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class past the table",
+          "call": "Game.IsWorldWonderClass(100000)",
+          "expected": "refused",
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class 0.5",
+          "call": "Game.IsWorldWonderClass(0.5)",
+          "expected": "refused",
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1882 GetStartEra",
+          "call": "Game.GetStartEra()",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Game.GetStartEra": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1667 GetNumTimesAccomplishmentCompleted",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(0)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetNumTimesAccomplishmentCompleted": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused accomplishment -1",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetNumTimesAccomplishmentCompleted: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetNumTimesAccomplishmentCompleted": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused accomplishment past the table",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(100000)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetNumTimesAccomplishmentCompleted: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetNumTimesAccomplishmentCompleted": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "95",
+          "label": "TP InfoTooltipInclude.lua:1890 Player GetBuildingProductionNeeded",
+          "call": "Players[0]:GetBuildingProductionNeeded(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "95",
+          "label": "TP InfoTooltipInclude.lua:1889 City GetBuildingProductionNeeded",
+          "call": "Players[0]:GetCapitalCity():GetBuildingProductionNeeded(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetCapitalCity": 1.0,
+            "City.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "3",
+          "label": "TP InfoTooltipInclude.lua:1944 GetBuildingClassCount",
+          "call": "Players[0]:GetBuildingClassCount(GameInfoTypes.BUILDINGCLASS_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetBuildingClassCount": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1945 GetBuildingClassMaking",
+          "call": "Players[0]:GetBuildingClassMaking(GameInfoTypes.BUILDINGCLASS_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetBuildingClassMaking": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused building -1",
+          "call": "Players[0]:GetBuildingProductionNeeded(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetBuildingProductionNeeded: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused city building past the table",
+          "call": "Players[0]:GetCapitalCity():GetBuildingProductionNeeded(100000)",
+          "expected": "refused",
+          "refused": {
+            "City.GetBuildingProductionNeeded: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetCapitalCity": 1.0,
+            "City.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class count -1",
+          "call": "Players[0]:GetBuildingClassCount(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetBuildingClassCount: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetBuildingClassCount": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class making 0.5",
+          "call": "Players[0]:GetBuildingClassMaking(0.5)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetBuildingClassMaking: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetBuildingClassMaking": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "2",
+          "label": "TP InfoTooltipInclude GetBuildingYieldChange",
+          "call": "Game.GetBuildingYieldChange(GameInfoTypes.BUILDING_MONUMENT, YieldTypes.YIELD_CULTURE)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Game.GetBuildingYieldChange": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude GetBuildingYieldModifier",
+          "call": "Game.GetBuildingYieldModifier(GameInfoTypes.BUILDING_MONUMENT, YieldTypes.YIELD_CULTURE)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Game.GetBuildingYieldModifier": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude GetScalingNationalPopulationRequired",
+          "call": "Players[0]:GetScalingNationalPopulationRequired(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetScalingNationalPopulationRequired": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused yield building -1",
+          "call": "Game.GetBuildingYieldChange(-1, 0)",
+          "expected": "refused",
+          "refused": {
+            "Game.GetBuildingYieldChange: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.GetBuildingYieldChange": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused yield past the table",
+          "call": "Game.GetBuildingYieldModifier(GameInfoTypes.BUILDING_MONUMENT, 100000)",
+          "expected": "refused",
+          "refused": {
+            "Game.GetBuildingYieldModifier: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.GetBuildingYieldModifier": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused yield 0.5",
+          "call": "Game.GetBuildingYieldChange(GameInfoTypes.BUILDING_MONUMENT, 0.5)",
+          "expected": "refused",
+          "refused": {
+            "Game.GetBuildingYieldChange: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.GetBuildingYieldChange": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused national population building -1",
+          "call": "Players[0]:GetScalingNationalPopulationRequired(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetScalingNationalPopulationRequired: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetScalingNationalPopulationRequired": 1.0
+          },
+          "pass": true
+        }
+      ]
+    },
+    "listeners": {
+      "SerialEventGameDataDirty": {
+        "ok": true,
+        "err": "nil",
+        "errors": {},
+        "contexts": {
+          "TechPanel": {
+            "calls": 1.0,
+            "refused": {
+              "SerialEventGameDataDirty Player.HasReachedEra: CL8 operation refused during a mandatory human choice": 12.0
+            }
+          }
+        }
+      },
+      "SerialEventGreatWorksScreenDirty": {
+        "ok": true,
+        "err": "nil",
+        "errors": {},
+        "contexts": {
+          "CultureOverview": {
+            "calls": 1.0,
+            "refused": {}
+          }
+        }
+      }
+    },
+    "m4": {
+      "saved": null,
+      "reload": null,
+      "reload_rule_equal": null,
+      "select_city": null,
+      "select_city_attempts": null
+    }
+  },
+  "row_durations": [
+    "unit-build_remove            PASS     24.4 min  memory waits  22 min",
+    "unit-build_remove_forest     PASS      2.0 min  memory waits   0 min",
+    "unit-build_remove_jungle     PASS      2.1 min  memory waits   0 min",
+    "unit-build_remove_marsh      PASS      2.2 min  memory waits   0 min",
+    "unit-build_repair            PASS      2.0 min  memory waits   0 min",
+    "unit-build_road              PASS      2.0 min  memory waits   0 min",
+    "unit-build_scrub_fallout     PASS      2.0 min  memory waits   0 min",
+    "unit-build_trading_post      PASS      2.1 min  memory waits   0 min",
+    "unit-build_villa             PASS     21.9 min  memory waits  19 min",
+    "unit-build_well              PASS      2.4 min  memory waits   0 min",
+    "unit-disembark               PASS      2.3 min  memory waits   0 min",
+    "cl5-canonical                NOT RUN  45.3 min  memory waits  37 min"
+  ],
+  "long_rows_cl26": {
+    "trade-embassy-duplicate": "57 min: 43 min memory waits (cl3-open-reload) + 10 AI turns",
+    "trade-gold": "30 min: 25 min memory waits (cl3-load-caller-dlls); trade-gpt, same shape, 5 min with no waits",
+    "trade-gift": "39 min: 28 AI turns (--turns 28, 630 s turn time) with per-turn pending snapshot/audit and legal query, 6 min memory waits"
+  },
+  "stall": "no process output 20:44 to ~22:13 (system events resume 22:13); state27-01 stopped by it before T130; batch 2 not started",
+  "repeat_pair_cl26": "NOT RUN",
+  "c5v": {
+    "requests": 0,
+    "file_sha256": "0ee718ada1e5c5083d26fbc9f037b75b95fb392c3d72595bce2f2f5cb071f23f",
+    "select_city_client_path": "not measured by the client before the status"
+  }
+}
