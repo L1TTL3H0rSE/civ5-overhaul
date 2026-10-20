@@ -2658,7 +2658,7 @@ ordinary `TeamCityBanner` (1041); no banner is created, so `g_cityBanners` stays
 
 52 PASS / 0 FAIL / 108 NOT RUN on the final bundle (one native slot, cl22-batch-1 22:17–00:05 local, within 110 minutes;
 queue started 3 h 03 min before the 01:21 deadline). CL21's 128 unrun rows first: 52 PASS, 0 FAIL, 76 NOT RUN (budget;
-cl2 outside the batch); CL21's 32 PASS rows: NOT RUN (budget). Ledger `E:\civ5-cl22-20261019\workinal-ledger.json`.
+cl2 outside the batch); CL21's 32 PASS rows: NOT RUN (budget). Ledger `E:\civ5-cl22-20261019\work\final-ledger.json`.
 
 ### Reproduction
 
@@ -2745,7 +2745,8 @@ bounded [evidence](../../stand/evidence/cl24-techtree-requests.json) indexes the
 `E:\civ5-cl24-20261020\work\c5s-watch.log`, every version copied there). Changes: 05:17 (Q7, save/reload at T133), 05:48
 (Q7 "Repeat: YES", line endings), 05:58 (the C5s worktree was removed at its merge; the same file in main is equal to the
 05:48 copy). From 06:03 the watcher covers main's file and C5t's `client/spec/c5t-open-questions.md` (created 07:01).
-None adds an engine request. C5t Q1 notes that Map reads are refused inside a returned decision: in the returned
+None of these adds an engine request; at 08:52 C5t added Q4 "CL-запрос" (move offers for a fortified or sleeping
+head unit) — NOT RUN, row 57 holds the design. C5t Q1 notes that Map reads are refused inside a returned decision: in the returned
 mandatory choice they are admitted now (row 56); inside a returned diplomacy decision they stay refused (unchanged).
 
 ### 1. TechTree on the client's path (row 55, request 1)
@@ -2795,7 +2796,7 @@ city-screen loop / contexts in the engine probe).
 
 ### 3. Regressions
 
-REGRESSIONS_RESULT
+**PASS 9 / FAIL 0 / NOT RUN 151** of 160 (CL23's 131 NOT RUN rows: 9 / 0 / 122; CL23's 29 PASS rows not queued). One native slot, cl24-batch-1 07:37–09:10 local (93 min, capped at 09:10); the queue started 2 h 01 min before the 09:38 deadline — later than the 2.5 h rule, because the final-bundle run state24-04 (the item-1 measurement) went first. Ledger `E:\civ5-cl24-20261020\work\final-ledger.json` (receipt host/work/cl8/cl24-batch-1/summary.json).
 
 ### 4. Bundle
 

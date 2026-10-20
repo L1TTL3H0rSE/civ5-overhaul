@@ -1,6 +1,6 @@
 # CL24
 
-**STATUS_WORD — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 154: the client's M4 stop at T134 (C5s Q4,
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 154: the client's M4 stop at T134 (C5s Q4,
 EUI TechTree in the returned research choice) and the other C5s Q5 requests. Details: [core/README.md](core/README.md#cl24);
 rows 54 (status), 55–56 in the single table of [CONTRACT](CONTRACT.md); evidence `stand/evidence/cl24-techtree-requests.json`.
 
@@ -25,8 +25,9 @@ rows 54 (status), 55–56 in the single table of [CONTRACT](CONTRACT.md); eviden
 - **Probe fidelity fixes:** exe text services `Locale.Length`/`TruncateString`; GameInfo table conditions as the engine's
   SQL (case-insensitive columns, booleans 1/0); the probe's `UI.GetUnitPortraitIcon` returns the unit's portrait.
 - **Questions files watched by hash** (C5s, then main's copy after its merge, and C5t's): changes at 05:17, 05:48, 05:58
-  (merge), 07:01 (C5t created); no engine request in any of them.
-- **Regressions:** REGRESSIONS_LINE
+  (merge), 07:01 (C5t created) without engine requests; 08:52 C5t Q4 "CL-запрос" (move offers for a fortified/sleeping
+  head) — **NOT RUN**, design in row 57 (our legal list gates path commands on `ReadyToSelect`; VP's MOVE_TO wakes the unit).
+- **Regressions:** **PASS 9 / FAIL 0 / NOT RUN 151** of 160 (CL23's 131 NOT RUN rows: 9 / 0 / 122; CL23's 29 PASS rows not queued). One native slot, cl24-batch-1 07:37–09:10 local (93 min, capped at 09:10); the queue started 2 h 01 min before the 09:38 deadline — later than the 2.5 h rule, because the final-bundle run state24-04 (the item-1 measurement) went first. Ledger `E:\civ5-cl24-20261020\work\final-ledger.json` (receipt host/work/cl8/cl24-batch-1/summary.json).
 - **Bundle `E:\civ5-cl24-20261020\host-out\cl24`:** civ5core64 `3348ee8d…` (build-02, the only rebuilt binary); the rest =
   cl23 by hash; SHA256SUMS with bare names. build-01's package kept beside it as `cl24-build01` (civ5core64 `3c154690…`).
 
