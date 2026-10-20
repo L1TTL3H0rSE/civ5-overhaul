@@ -621,6 +621,12 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
             lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
             lua.effects["c5t_map_click"] = c5tMapClick(ui, lua, renderer); diagnostics(ui, lua);
         }
+        // C5v stage 3: camera controls and unit hot keys on the reached idle turn (opt-in; before any save).
+        const char *stage3 = getenv("CIV5_C5V_STAGE3");
+        if (liveWorld && stage3 && std::string(stage3) == "1" && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
+            lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+            lua.effects["c5v_stage3"] = c5vStage3(ui, lua, renderer); diagnostics(ui, lua);
+        }
         // C5q: save at the last reached M4 turn through the original GameMenu/SaveMenu (C7d private providers).
         if (getenv("CIV5_C5Q_SAVE") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
             lua.providerState["m4_view"]["enabled"] = strategicView;  // the checkpoint records the HUD view, as the --m4 path does
