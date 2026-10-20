@@ -2744,8 +2744,9 @@ bounded [evidence](../../stand/evidence/cl24-techtree-requests.json) indexes the
 `client/spec/c5s-open-questions.md` was read at 04:38 and then watched by SHA-256 every 60 s (not by a literal marker; log
 `E:\civ5-cl24-20261020\work\c5s-watch.log`, every version copied there). Changes: 05:17 (Q7, save/reload at T133), 05:48
 (Q7 "Repeat: YES", line endings), 05:58 (the C5s worktree was removed at its merge; the same file in main is equal to the
-05:48 copy). None adds an engine request. From 06:03 the watcher covers main's file and C5t's
-`client/spec/c5t-open-questions.md` (absent so far).
+05:48 copy). From 06:03 the watcher covers main's file and C5t's `client/spec/c5t-open-questions.md` (created 07:01).
+None adds an engine request. C5t Q1 notes that Map reads are refused inside a returned decision: in the returned
+mandatory choice they are admitted now (row 56); inside a returned diplomacy decision they stay refused (unchanged).
 
 ### 1. TechTree on the client's path (row 55, request 1)
 
@@ -2761,22 +2762,34 @@ the response. The popup runs twice: as delivered, and with TechTree's full refre
 224 `IsCorporationFounded`, 381 `GetSpecificUnitType`, 455 `GetCivilizationBuilding`).
 
 Core: those reads join `cl16WindowRead` with argument checks (row 55). Probe fixes found on the way: the exe's
-`Locale.Length`/`Locale.TruncateString` (TechTree.lua:100/362; state24-01 stopped TechTree's init there) and GameInfo
+`Locale.Length`/`Locale.TruncateString` (TechTree.lua:100/362; state24-01 stopped TechTree's init there); GameInfo
 table conditions evaluated as the engine's SQL (case-insensitive column names, boolean = 1/0 — VP's `Units.PrereqTech`
-against TechButtonInclude's `{PreReqTech=…}`; before the fix the unit/building loops of the chain were empty in the probe).
+against TechButtonInclude's `{PreReqTech=…}`; before the fix the chain's unit/building loops were empty in the probe);
+the probe's `UI.GetUnitPortraitIcon` returns the unit's own portrait (CL18 returned an empty atlas, and VPUI_core.lua:133
+`IconHookupOrDefault` then indexed a nil atlas inside TechTree's init — state24-03).
 
 Measured: state24-02 (dev bundle = cl24 binaries by hash, TechTree listeners as a chain census): 0 refusals in both popup
 deliveries (773 / 1,152 natives), 82 TechButtons with a click callback, the click submits `research_choice 0 -1
 TECH_CONSTRUCTION` (the CL5 policy's choice) with 0 refusals; M4 continues T135 → T140 and the T140 private save reloads
 equal in a fresh process (row-47 rule). T140 state `a9ef66f3…` differs from CL23's `f60016c3…`: the client's
-`notification_activate` now precedes the answer. state24-03: S3_RESULT
+`notification_activate` now precedes the answer.
+
+Final bundle (build-02), TechTree listeners as the client's (state24-04, T130 → T135): the popup as delivered (773
+natives) and the full refresh (1,805 natives: `GetCivilizationBuilding` 231, `GetSpecificUnitType` 182, `AnyoneHasWonder`
+155, `UI.GetUnitPortraitIcon` 95, `IsCorporationFounded` 8) have **0 refusals** and 0 listener errors; 82 buttons are
+clickable; the click submits `research_choice 0 -1 TECH_CONSTRUCTION`; T135 save and fresh-process reload are equal by
+the row-47 rule. T135 state `c3dd296b…` equals state24-03's (build-01). No T140 run on build-02 (budget: one native slot,
+the regression batch followed).
 
 ### 2. The other requests (row 56)
 
 Request 5's call is `Player.GetOthersGreatWorks` at CultureOverview.lua:1796 (`DisplayOthersWorks`), not inside
 `SelectOthersWork`. Requests 2, 4–10 are admitted (plain getters, or argument-checked where VP indexes unchecked) and
-measured in the T130 returned choice: the client's call forms admitted, the out-of-bounds forms refused or nil, 27/27,
-state equal; TechPanel and CultureOverview listeners 0 refusals. Listener-level measurement of CityBannerManager,
+measured in the T130 returned choice: the client's call forms admitted, the out-of-bounds forms refused or nil, 27/27
+(build-01), 32/32 with request 2's next reads (build-02: TechPanel's unit tooltip `Player/City.GetUnitProductionNeeded`,
+`Player.GetUnitUpgradeCost`, Units IDs only), state equal. CultureOverview's listener has 0 refusals; TechPanel's now
+reaches its building tooltip and meets `Player.GetTradeBuildingModifier` and `Game.IsWorldWonderClass` there (not
+admitted in CL24; the listener fails, M4 is not blocked). Listener-level measurement of CityBannerManager,
 PlotHelpManager, YieldIconManager, CityView 1865, Destination and Squads stays with the client (no banners / mouse-over /
 city-screen loop / contexts in the engine probe).
 
@@ -2786,15 +2799,15 @@ REGRESSIONS_RESULT
 
 ### 4. Bundle
 
-`E:\civ5-cl24-20261020\host-out\cl24`: civ5core64 `3c154690…` (build-01, the only rebuilt binary; its pdb, lib and
-build.json differ from cl23); civ5host64 `f32a7043…`, CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…`, r1_sqlite
+`E:\civ5-cl24-20261020\host-out\cl24`: civ5core64 `3348ee8d…` (build-02, the only rebuilt binary; its pdb, lib and
+build.json differ from cl23; build-01's package `3c154690…` is kept as `cl24-build01`); civ5host64 `f32a7043…`, CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…`, r1_sqlite
 `2e6fcab7…`, zlib1 `cb7ab378…` and the other pdbs/libs equal cl23's by hash (`reuse_cl23.py` from `E:\civ5-bundles\cl23`).
 SHA256SUMS with bare names.
 
 ### Reproduction
 
 `prepare.py`, `reuse_cl23.py`, `prepare_regressions.py` (host/work/historical → `E:\civ5-cl10-20261016\historical`, read
-only); build `build.py --name build-01 --jobs 2 db_x64 civ5core64 civ5core64-link-final`, package `finish.py build-01`.
+only); build `build.py --name build-02 --jobs 2 db_x64 civ5core64 civ5core64-link-final`, package `finish.py build-02`.
 Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL24_BUNDLE` absolute (`CIV5_CL24_TECHTREE_CENSUS=1` runs TechTree's
 listeners as a chain census). Evidence: `evidence24.py --status S --run N… --ledger L`. Regressions: `regressions.py
 --workers 1 --bundle … --out … --deadline-utc …`, then `ledger.py --batch …/summary.json`.
