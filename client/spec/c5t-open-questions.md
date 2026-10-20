@@ -39,7 +39,7 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
 - Needed (analyst, §9b): the native pairing (which world samples the strategic start-up calibrates with) and a measured
   strategic frame with banners at a known camera.
 
-## Q3. Map click: InGame ClickSelect reaches `UI.LocationSelect` (exe-native UI, no contract)
+## Q3. Map click: InGame ClickSelect reaches `UI.LocationSelect` (bounded source answer below)
 
 - **Route:** posted messages on the own HWND → HUD hit test (`UI::mouse`) → if no control consumes the message, the
   contexts' input handlers (`UI::input`). This is CP InGame.lua:320 `InputHandler`; in SELECTION mode, LButtonUp calls
@@ -47,7 +47,7 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
   - `ClickSelect` calls `ProcessStrategicViewMouseClick()` (C6 provider, `click_consumed = false`), then
     `Map.GetPlot(UI.GetMouseOverHex())`, then `UI.LocationSelect(plot, ctrl, alt, shift)`.
 - **`UI.LocationSelect` is an exe function. It is not in the DLL Lua (CvLuaGame/CvLuaUnit have none) and has no
-  contract.** C5t serves only the C6f map-selection rule, which was accepted in C6f:
+  complete runtime contract.** C5t serves only the C6f map-selection rule, which was accepted in C6f:
   - exactly one visible own unit on the plot → CL4 native selection (`civ5core_ui_select_unit`);
   - a stack, a city plot without a single unit, or a modifier → nothing changes, and the case is recorded as UNKNOWN in
     `c5t_location_select`.
@@ -55,8 +55,22 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
   to the engine's selection-list move: the head unit's one current legal offer to the hovered plot (`move_to`, the
   MISSION_MOVE_TO offer; else a single-step `move`). It is submitted through `LuaHost::coreCommand`, the path every
   HUD command takes. Nothing is submitted without exactly one offer.
-- Needed (analyst): the native `UI.LocationSelect` semantics (stack order, city plot, modifiers, cycling), and the
-  native right-button move rule (queueing with Shift, attack/embark targets).
+- The bounded source answer below supplies part of the left-click mechanism. Implementation and runtime qualification
+  remain open, as does the native right-button move rule (queueing with Shift, attack/embark targets).
+
+### Analyst answer, 20 October: source mechanism and concrete provider boundary
+
+Current implementation is still the accepted C6f fallback: one visible own unit can be selected through CL4; ambiguous stacks, modifiers and unsupported paths retain an explicit UNKNOWN/refusal. That fallback is not the original stack-selection rule.
+
+New bounded source evidence establishes the ordinary native sequence. With the city screen down and the special mode/hover override inactive, the handler first calls `CyclePlotUnits(plot,true,false,-1)`, then `UpdateCenterUnit()`, then reads `GetCenterUnit()`. Outside the minor-city popup branch, only an own center unit becomes the candidate. A current head with a different two-field ID causes a list clear; a null or equal head causes another cycle and a transient no-cycle flag. Both paths then call `SelectGroup(candidate,false,ctrl,alt)` using the retained candidate. The group adapter clears that transient flag before forwarding to the core. Shift is read by the Lua wrapper but not used by this handler. The wrapper returns one Boolean; false does not guarantee absence of earlier cycling, popup or camera effects.
+
+Public SDK source supplies the downstream meaning: cycle uses native plot linked-list order and starts from an already selected node; without one it returns false. Ctrl selects eligible own units of the candidate's type; Alt selects eligible own units across types and takes precedence over Ctrl. Movement and simultaneous-turn eligibility still apply to group selection. Center-unit refresh depends on real selection, visibility and graphics-initialized state; a sorted client snapshot cannot substitute for it. These SDK bodies are pinned source, not a fresh installed-DLL/runtime qualification.
+
+City clicks remain layered. An already-open native city screen plus a clicked own city takes the city-helper route; its handled Boolean does not prove a new screen opened. Separately, CP `InGame.ClickSelect` already applies its own-city `GetBestDefender`/`UI.SelectUnit` fallback after `LocationSelect` when no selected unit is on that plot. That fallback has no modifier guard and must not be duplicated or replaced with automatic open-city behavior.
+
+**Next CL boundary:** implement the required UI callback modes and ordered selection-list state together with the shared-core click operation. A new forwarding export alone is insufficient: current `host/host.cpp` stores one selected owner/unit pair and rejects the exact downstream no-modifier tuple `selectUnit(candidate,true,false,true)` because `sound=true`; Ctrl/Alt reaches `InsertIntoSelectionList(unit,true,false,true,false,true)`, rejected for `group=true`/`minimal=true`. `host/stubs.h` also leaves UI `selectGroup` unsupported, while `host/core/lua_bridge_adapters.h` enumerates at most one selected unit and delegates `selectUnit` to that rejecting callback. The implementation must retain the real candidate, selected identities, native node order and eligibility, and provide consistent list readback. Keep unsupported modes guarded until those concrete callbacks and state are implemented; the current C6f fallback remains unchanged.
+
+**Still open:** active special mode/hover override; current provider/center/graphics state; city-helper eligibility and popup delivery; synchronization of Lua/native city-screen state; actual effective Lua/input delivery; repeated-stack/modifier/city runtime behavior through real mouse clicks. Keep unsupported guards explicit. The evidence does not close all A04, does not address right-click orders, and does not turn source-level parity into original-client runtime acceptance.
 
 ## Q4. CL-запрос: move offers for a selected fortified or sleeping unit
 
