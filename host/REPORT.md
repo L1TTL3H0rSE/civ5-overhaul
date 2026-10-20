@@ -1,3 +1,26 @@
+# LG1
+
+**DONE — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 164: when each CL28 long-game window (CONTRACT rows
+70–84) first appears in the owner's game and which save measures it. Static (modded.db, VP Lua/DB rules, CL28 map, owner
+state T128–T140); nothing native ran. Details and full table: [stand/longgame/README.md](../stand/longgame/README.md);
+evidence `stand/evidence/lg1-window-map.json`; tool `stand/longgame/windows.py` (+ 5 tests).
+
+- **80/80 windows with a condition, 68 with a first-turn estimate, 12 NOT REACHABLE**, 12 reachable only after T189.
+  Owner T140: Classical, 14 techs, 21.4 science/turn; projection (+2 %/turn, cost ×1.57): Medieval T191 (boundary,
+  T184–T203), Renaissance T243, Printing Press T257 (leading AI T216), Archaeology T323.
+- **Row 76 (UN vote) NOT REACHABLE:** `NOTIFICATION_DIPLO_VOTE` is never added in VP, no building has DiplomaticVoting,
+  Buildings has no DiploVoteType → VoteSources inactive; diplomatic victory goes through the League (row 70).
+  **Row 75 (Maya) NOT REACHABLE** for Rome. Also without a raise site: VoteResults, BarbarianRansom, LiberateMinor,
+  MinorCivEnterTerritory, MinorCivGold, CityPlotManagement.
+- **Row 70 (Congress) not before T189:** founded by the first civ that met everyone and has TECH_PRINTING_PRESS
+  (AllowsWorldCongress) — ~T216 (AI) / T257 (owner); R12's organic run saw none up to T189. Measure on the existing
+  cl9-choice-league_* / cl5-case-league_* labs (astra-cl0 T139). Row 72 (archaeology, TECH_ARCHAEOLOGY Industrial) ~T323.
+- **Order (by first appearance):** 78, 79, 80 (T128) → 77 (T129) → 73, 83 (T134) → 74 (T139) → 71, 81, 82, 84 (on demand
+  from T140) → 70 (~T216) → 72 (~T323); 75, 76 not reachable.
+- **Saves:** existing save/lab covers rows 70, 73, 77, 79, 80, 81, 82, 84 (8); new lab needed for 71 (combat capture: city
+  at 1 HP + attack_city in r12_unit_cases.lua), 72 (archaeology lab), 74 (espionage event), 78 (unseen AI messages),
+  83 (new era / own wonder) (5). Every DLL lab needs astra-cl0 T139; no natural late-game save loads (Casimir T371 fails).
+
 # S2a
 
 **DONE — CLIENT 3D preparation (Claude Code, Opus 5.5), 20 October 2026.** S2 steps 1–3 of `client/spec/3d/c6i-handoff.md`
