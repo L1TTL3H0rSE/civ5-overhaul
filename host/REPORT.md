@@ -1,3 +1,28 @@
+# S2a
+
+**DONE — CLIENT 3D preparation (Claude Code, Opus 5.5), 20 October 2026.** S2 steps 1–3 of `client/spec/3d/c6i-handoff.md`
+as renderer-independent data and checks; no render code, no stack choice (S1d stays open). Details:
+[client/s2/README.md](../client/s2/README.md); questions: `client/s2/s2a-open-questions.md` (12); evidence
+`stand/evidence/s2a-summary.json`.
+
+- **Step 1 — world basis: YES, vectors PASS 111/111** (c6h-world 66, c6h-pick3d 31, c6i owner_anchor 3 + source_height 11),
+  recomputed by `client/s2/world.py`: C6h Z-up basis, odd-row parity, 166×118 without wrap (installed EuroGiant header
+  read: v12, flags 6), seven anchors within 0.0005 of C6h with loaded Z `null`. All 19 588 owner plots pick back to
+  themselves. The single axis boundary is `to_renderer/from_renderer` (`native-z-up`, `y-up-rh`); S1d picks the entry.
+- **Step 2 — knowledge: YES, 204 visible / 2800 hidden / 16 584 unrevealed** from the CL5 canonical T128 viewer-0 v2
+  observation (`132bc203…`). It is qualified by its run record: PASS, byte-equal to the independent host, save
+  `613bc25e…`. Hidden plots keep `current: null` and only the remembered owner/improvement/route. No audit/snapshot.
+  Output on E: with viewer, map/save identity and observation generation.
+- **Step 3 — tables and candidates: YES, 253 candidates, 3 unresolved.** IDs resolve through the client `modded.db`
+  (`91a08161…`, = C6h's DB; C6i used `0e65f626…`), with 0 ID errors. The per-type tags match C6i exactly. Landmarks:
+  36 client-DB rows are not in the C6i catalog, and none of them is used at T128. 99 FXSXML models / 107 candidates are
+  closed through the C6i request catalogs (1696 references). Unresolved: a whale FX trigger, a pillaged olive texture
+  and one TerrainDef heightmap. Art continent: explicit request, `available: false`.
+- **Tests:** `client/s2/test_s2a.py` 10 tests OK, including 15 mutated expectations that must fail. `--suite c6h`/`c6i`
+  and their self-tests PASS (spec unchanged). 172 later-step vectors are reported as not in scope, not as PASS.
+- **Not run:** the native core, the game, any renderer or GPU work, C++ builds. Disk: about 14 MB on E:, C: untouched.
+  Role 14a: contracts/vectors only.
+
 # CL26
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 158: regressions first, C5u's engine request,
