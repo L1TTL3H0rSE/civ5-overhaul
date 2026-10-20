@@ -214,6 +214,14 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
     // computations that dereference GC.getUnitInfo(unit) unchecked -> Units IDs only.
     if((!strcmp(type,"Player") || !strcmp(type,"City")) && !strcmp(name,"GetUnitProductionNeeded"))
         return lua_gettop(L)==2 && cl24TableId(L,2,"Units");
+    // CL26 (row 59's remainder): the building tooltip's production section (InfoTooltipInclude.lua:1889/1890, 1944/1945).
+    // Player/City GetBuildingProductionNeeded(building): const costs that dereference GC.getBuildingInfo(building)
+    // unchecked -> Buildings IDs; Player GetBuildingClassCount/GetBuildingClassMaking(class) read
+    // m_paiBuildingClass*[class] behind PRECONDITIONs only -> BuildingClasses IDs.
+    if((!strcmp(type,"Player") || !strcmp(type,"City")) && !strcmp(name,"GetBuildingProductionNeeded"))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"Buildings");
+    if(!strcmp(type,"Player") && (!strcmp(name,"GetBuildingClassCount") || !strcmp(name,"GetBuildingClassMaking")))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"BuildingClasses");
     if(!strcmp(type,"Player") && !strcmp(name,"GetUnitUpgradeCost"))
         return lua_gettop(L)==3 && cl24TableId(L,2,"Units") && cl24TableId(L,3,"Units");
     // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.

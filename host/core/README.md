@@ -2813,6 +2813,72 @@ Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL24_BUNDLE` absolute (
 listeners as a chain census). Evidence: `evidence24.py --status S --run N… --ledger L`. Regressions: `regressions.py
 --workers 1 --bundle … --out … --deadline-utc …`, then `ledger.py --batch …/summary.json`.
 
+## CL26
+
+CL26 answers decision 158: the regression debt (two one-slot batches), C5u's engine request (Q3), and the rest of
+TechPanel's tooltip reads (row 59). Rows 59 (extended) and 60 of the single table in [CONTRACT](../CONTRACT.md); the
+bounded [evidence](../../stand/evidence/cl26-regressions-techpanel.json) indexes the runs.
+
+### 0. Watching the client's questions
+
+C5u's `client/spec/c5u-open-questions.md` (C5u worktree, read only; main has no copy yet) was read at 14:00 and watched
+by SHA-256 every 60 s (log `E:\civ5-cl26-20261020\work\watch\c5u-watch.log`, every version copied beside it). Changes:
+14:52 (Q2: the T134 TechButton click through the engine's `Network.SendResearch`, no request; **Q3: CL-запрос** —
+`UI.SelectCity` in the returned production choice), 16:27 (Q4: cl25 rows 57/58 on the client's path, no request; Q5:
+camera input, an analyst question). 17:49 the same file appeared in main (identical content), 17:54 the C5u worktree was removed; main's copy watched to the status.
+
+### 1. Regressions (decision 158)
+
+One native slot, each batch its own background command (no waiting wrapper). Queue (host/cl26_probe/regressions.py):
+CL25's interrupted row (trade-embassy-duplicate), then the 67 rows not run since CL21 or earlier (earlier-stage PASS
+first), then the PASS rows of CL22, CL23, CL24, CL25 (oldest first); cl2 is not queued (missing baseline input). Batch 1
+ran on the cl25 binaries (`E:\civ5-bundles\cl25` copied by hash to `host-out\cl25-base`, civ5core64 `ed4fb2a2…`),
+batch 2 on the final cl26 bundle; each has its own ledger (`--manifest`), the evidence combines them (a completed result
+replaces an earlier NOT RUN). Batch 1 (13:59–15:45): trade-embassy-duplicate PASS (57 min; CL25's interrupted row), trade-gift PASS (39 min), trade-gold cut at the admission deadline (NOT RUN, `Admission budget expired before this row completed`). Batch 2 (17:16–18:25, after state26-01): trade-gold, trade-gpt, trade-malformed, trade-t139-accept and seven unit-build rows (fort, lumbermill, mine, pasture, plantation, quarry, railroad) PASS — 11 PASS, 0 FAIL; the admission deadline (18:25) left the rest NOT RUN. **Combined: PASS 13 / FAIL 0 / NOT RUN 147** (160 rows); ledgers `E:\civ5-cl26-20261020\work\ledger-batch1-cl25base.json`, `ledger-batch2-cl26.json` (receipts host/work/cl8/cl26-batch-1, -2). The queue for the next stage continues at unit-build_remove.
+
+### 2. `UI.SelectCity` in the returned production choice (row 60, C5u Q3)
+
+EUI CityView's list click in a CHOOSEPRODUCTION popup (CityView.lua:1178–1190) runs `handleBuildOrder` (the staged
+`production_push`) and then, for the next own city with an empty queue, `UI.SelectCity(city)` and
+`UI.LookAtSelectionPlot()`. The client's entry had no provider (C4-NATIVEUI-10), so the original handler failed at T138.
+The core now installs `UI.SelectCity` with the CL9 choice surface (`cl26SelectCity`): an own, non-puppet native City.
+Inside a returned-choice response it is staged once and applied only after the staged answer returns ok, as the shared
+`city_select` (the `DoSelectCityAtPlot` command: head-selected city, city screen, the native production prompt for an
+empty queue) — the same pattern as CL18's staged `UI.SelectUnit`; its reply is appended to `choice_commands`, and the
+response's one-answer rule (`exact`) is unchanged. A second call, a foreign city or no argument invalidates the response
+(nothing submitted). Outside a response it is that `city_select` at once. `UI.LookAtSelectionPlot` is admitted in the
+choice window (camera; the client records it). Both are declared in `civ5core_choice_lua_operations` `ui`.
+
+**Measurement: NOT RUN.** The probe step (host/cl26_probe/m4.py `select_city`, from T138: refused forms, then
+CityPushOrder + SelectCity + LookAtSelectionPlot through `civ5core_lua_pending_response`) found no other own city with an
+empty queue at the probe's T138 production choice (the probe's earlier answers differ from the client's), so it did not
+run. It needs the client's T138 path (C5u m4b) or a probe city with an empty queue.
+
+### 3. TechPanel's tooltip (row 59)
+
+The four reads CL25 left are admitted with argument checks: `Player.GetBuildingProductionNeeded` and
+`City.GetBuildingProductionNeeded` (InfoTooltipInclude.lua:1890/1889; `GC.getBuildingInfo(building)` dereferenced
+unchecked → Buildings IDs), `Player.GetBuildingClassCount` and `Player.GetBuildingClassMaking` (1944/1945;
+`m_paiBuildingClass*[class]` behind PRECONDITIONs only → BuildingClasses IDs). The probe-harness `Locale.Lookup` "text
+arguments must be numbers or strings" was not a harness check: `AddTooltip` received the refused calls' nil results; it
+is gone with the admissions. state26-01 (cl26), T130 census **56/56**, state dump equal; refused forms
+`GetBuildingProductionNeeded(-1 / 100000)`, `GetBuildingClassCount(-1)`, `GetBuildingClassMaking(0.5)`.
+**Not yet 0 refusals:** the tooltip now reaches `Game.GetBuildingYieldChange` (12 calls), `Game.GetBuildingYieldModifier`
+(12) and `Player.GetScalingNationalPopulationRequired` (1). M4 is not blocked.
+
+### 4. M4 on cl26 (state26-01)
+
+T130 → T140 through the same decisions as CL25 (T134 TechTree click `TECH_CONSTRUCTION`, PASS); T140 state
+`a9ef66f3…` (= CL24, CL25), private save `T140.c5rt` `4c996303…`. The fresh-process reload is NOT RUN: the run waited
+~40 min for memory at start (C5u's client) and my 90-minute background limit stopped it after the save.
+
+### 5. Bundle `E:\civ5-cl26-20261020\host-out\cl26`
+
+civ5core64.dll `ec212765ab7823f03e438461849cb0b1b5c0552ad0c9402681b25ef5e4d3139d` (build-02, the only rebuilt binary;
+pdb and build.json differ), everything else = cl25 by hash (host/cl26_probe/reuse_cl25.py from `E:\civ5-bundles\cl25`):
+civ5host64 `f32a7043…`, CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…`, r1_sqlite, zlib1, libs, manifest.
+SHA256SUMS with bare names. build-01 (TechPanel reads only, `ebc76167…`) kept as `host-out\cl26-build01`.
+
 ## CL25
 
 CL25 answers decision 156: C5t's engine requests (Q4 move offers for a fortified/sleeping head, Q1 Map reads inside a

@@ -71,7 +71,8 @@ const char* cl9NetworkNames[]={"SendResearch","SendUpdatePolicies","SendIdeology
     "SendLeagueVoteEnact","SendLeagueVoteRepeal","SendLeagueVoteAbstain","SendLeagueProposeEnact","SendLeagueProposeRepeal"};
 // CL15: CityView reads in the choice window: handleBuildOrder key state (client input snapshot) and
 // the refresh's unit portrait / head-unit reads (presentation; no game state).
-const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetUnitFlagIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID GetInterfaceMode CanSelectionListWork CanSelectionListFound ";
+const char* cl9UiNames=" GetHeadSelectedCity DoSelectCityAtPlot IsCityScreenUp SetCityScreenUp IsPopupUp incTurnTimerSemaphore decTurnTimerSemaphore AltKeyDown ShiftKeyDown CtrlKeyDown GetUnitPortraitIcon GetUnitFlagIcon GetHeadSelectedUnit ClearSelectedCities GetLastSelectedUnit GetSelectedUnitID GetInterfaceMode CanSelectionListWork CanSelectionListFound LookAtSelectionPlot ";
+// CL26 (C5u Q3): LookAtSelectionPlot is the camera (EUI CityView.lua:1190 after UI.SelectCity); the client records it, no game state.
 // CL20: GetInterfaceMode (CP InGame.lua:926 OnActivePlayerTurnStart, Bombardment.lua:267 OnCityInfoDirty) and the selection-list
 // queries (CP InGame.lua:1036/1049 OnUnitSelectionCleared, C5o Q11) are reads of the engine UI state in the returned choice.
 // CL19: GetSelectedUnitID is read by EUI UnitPanel's ribbon refresh (UnitPanel.lua updateItem) in the delivered R129 frame (the CL4 selected unit).
@@ -204,6 +205,30 @@ int cl20UpdateCitizens(lua_State* L) {
     if(failed) return luaL_error(L,"%s",coreError.c_str());
     return 0;
 }
+// CL26 (C5u Q3, row 60): UI.SelectCity(city), EUI CityView.lua:1187-1189 after handleBuildOrder in a CHOOSEPRODUCTION popup
+// (the next own city with an empty queue). Inside a returned-choice response it is staged and applied only after the
+// staged answer returns ok, as the shared city_select (DoSelectCityAtPlot's command: head-selected city, city screen,
+// the native production prompt for an empty queue); elsewhere it is that command now. Own, non-puppet cities only.
+int cl26SelectCity(lua_State* L) {
+    bool failed=false,staged=false;int x=-1,y=-1;
+    try {
+        staged=cl9ChoiceWindow() && core->engine.choiceResponseActive;
+        checkClientLua(bridgeHandle(L),L,true);
+        requireCore(lua_gettop(L)==1,"SelectCity requires one native City");int id=cl9City(L,1);
+        CvInterfacePtr<ICvCity1> city(CvInterfacePtr<ICvPlayer1>(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)core->player))->GetCity(id));
+        requireCore(city && !city->IsPuppet(),"SelectCity requires an own, non-puppet city");x=city->GetX();y=city->GetY();
+        if(staged) {requireCore(core->engine.choiceSelectCity<0,"SelectCity is staged once per choice response");core->engine.choiceSelectCity=id;}
+    } catch(const std::exception& error) {
+        if(staged && core) core->engine.choiceResponseInvalid=true;
+        coreError=error.what();failed=true;
+    }
+    if(failed) return luaL_error(L,"%s",coreError.c_str());
+    if(staged) return 0;
+    const char* reply=civ5core_ui_select_city_at_plot(bridgeHandle(L),x,y);
+    if(!reply) return luaL_error(L,"%s",coreError.c_str());
+    if(!strstr(reply,"\"status\":\"ok\"")) return luaL_error(L,"%s",reply);
+    return 0;
+}
 int cl9InstallChoices(lua_State* L) {
     lua_getglobal(L,"UI");if(!lua_istable(L,-1)) return luaL_error(L,"CL9 requires the native UI table");
     lua_pushnil(L);
@@ -215,6 +240,7 @@ int cl9InstallChoices(lua_State* L) {
         }
         lua_pop(L,1);
     }
+    uiMethod(L,"SelectCity",cl26SelectCity);  // CL26: replaces the client's provider-less entry (C4-NATIVEUI-10)
     lua_pop(L,1);
     lua_getglobal(L,"Network");if(lua_isnil(L,-1)) {lua_pop(L,1);lua_newtable(L);lua_pushvalue(L,-1);lua_setglobal(L,"Network");}
     if(!lua_istable(L,-1)) return luaL_error(L,"Network must be a table");
@@ -257,7 +283,7 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         requireCore(!core->engine.choiceResponseActive && !core->engine.response.active,"nested choice response refused");
         requireCore(lua_isfunction(L,callback)!=0,"choice callback must be a function");
-        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=-1;core->engine.choiceRequests.clear();entered=true;
+        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=core->engine.choiceSelectCity=-1;core->engine.choiceRequests.clear();entered=true;
         lua_pushvalue(L,callback);
         if(lua_pcall(L,0,0,0)) {std::string error=lua_tostring(L,-1)?lua_tostring(L,-1):"choice handler failed";lua_pop(L,1);throw std::runtime_error(error);}
         requireCore(!core->engine.choiceResponseInvalid && !core->engine.choiceRequests.empty(),"choice response was refused or did not select an answer");
@@ -286,11 +312,18 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
                 core->engine.ui.selectKeepList=true;core->engine.ui.selectUnit(unit.get(),true,false,false);core->engine.ui.selectKeepList=false;
                 requireCore(g.status!="fail",g.errMsg.c_str());}
         }
+        // CL26 (C5u Q3): the staged UI.SelectCity follows an accepted answer only, as one more audited city_select.
+        int selectCity=core->engine.choiceSelectCity;core->engine.choiceSelectCity=-1;
+        if(selectCity>=0 && last.find("\"status\":\"ok\"")!=std::string::npos) {
+            CvInterfacePtr<ICvCity1> city(CvInterfacePtr<ICvPlayer1>(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetPlayer((PlayerTypes)core->player))->GetCity(selectCity));
+            const char* reply=city?civ5core_ui_select_city_at_plot(id,city->GetX(),city->GetY()):NULL;
+            replies+=std::string(submitted?",":"")+"{\"request\":\"UI.SelectCity "+num(selectCity)+"\",\"reply\":"+(reply?std::string(reply):"{\"status\":\"refused\",\"error\":"+jstr(city?coreError:"city absent")+"}")+"}";
+        }
         replies+=']';requireCore(!last.empty() && last[last.size()-1]=='}',"invalid choice command response");
         coreJson=last.substr(0,last.size()-1)+",\"choice_commands\":"+replies+",\"unsubmitted\":"+num((int)(requests.size()-submitted))+"}";return coreJson.c_str();
     } catch(const std::exception& error) {
         if(entered) {core->engine.choiceResponseActive=false;core->engine.choiceRequests.clear();}
-        if(core) {core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=-1;}
+        if(core) {core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=core->engine.choiceSelectCity=-1;}
         coreError=error.what();return NULL;
     }
 }
@@ -319,12 +352,12 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
         coreJson+="],\"cache_reads\":[\"Player.GetTotalValueToMe\",\"Player.GetTotalValueToMeNormal\",\"Player.IsTradeItemValuedImpossible\",\"Deal.GetRenewDealMessage\",\"Player.GetUnhappinessForecast\",\"Game.SetAdvisorRecommenderCity\",\"Player.CanMajorBullyGold\",\"Player.GetMajorBullyValue\",\"Player.CanMajorStartProtection\",\"Player.CountAggressiveMilitaryScore\",\"Player.GetFriendshipChangePerTurnTimes100\"],\"answers\":[\"Game.CityPushOrder\",\"Player.DoEventChoice\",\"City.DoCityEventChoice\",\"UI.ActivateNotification\",\"UI.RemoveNotification\"";
         for(unsigned i=0;i<sizeof cl9NetworkNames/sizeof *cl9NetworkNames;++i) coreJson+=","+jstr(std::string("Network.")+cl9NetworkNames[i]);
         coreJson+=",\"Network.SendUpdateCityCitizens\"";
-        coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\",\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"]";
+        coreJson+="],\"ui\":[\"UI.GetHeadSelectedCity\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\",\"UI.SetCityScreenUp\",\"UI.IsPopupUp\",\"UI.incTurnTimerSemaphore\",\"UI.decTurnTimerSemaphore\",\"UI.SelectCity\",\"UI.LookAtSelectionPlot\"],\"optional\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\",\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"]";
         // CL18 (additive): the reads cl16WindowRead admits in the returned choice outside a transaction (CL16/CL17),
         // listed so refusal inventories know them; the receiver/argument-checked ones refuse other forms.
         coreJson+=",\"window_reads\":[\"Player.GetEspionageSpies\",\"Game.IsUnitRecommended\",\"Game.IsBuildingRecommended\",\"Game.IsProjectRecommended\",\"Player.GetCivilizationBuilding\",\"Game.AnyoneHasWonder\",\"Player.GetSpecificUnitType\",\"Plot.IsVisibleEnemyUnit\",\"Player.GetUnitProductionNeeded\",\"City.GetUnitProductionNeeded\",\"Player.GetUnitUpgradeCost\"";
-        // CL25: IsWorldWonderClass (BuildingClasses IDs) and the client's snapshot reads (cl25SnapshotRead; the team-checked ones).
-        coreJson+=",\"Game.IsWorldWonderClass\",\"Player.GetNumTimesAccomplishmentCompleted\""+std::string(cl25SnapshotChecked);
+        // CL25: IsWorldWonderClass (BuildingClasses IDs); CL26: the tooltip production reads (Buildings / BuildingClasses IDs); and the client's snapshot reads (cl25SnapshotRead; the team-checked ones).
+        coreJson+=",\"Game.IsWorldWonderClass\",\"Player.GetNumTimesAccomplishmentCompleted\",\"Player.GetBuildingProductionNeeded\",\"City.GetBuildingProductionNeeded\",\"Player.GetBuildingClassCount\",\"Player.GetBuildingClassMaking\""+std::string(cl25SnapshotChecked);
         for(int group=0;group<3;++group) {
             const Cl8ReadList* rows=group==2?cl25SnapshotReads:group?cl16WindowReads:cl12CallbackReads;
             unsigned count=group==2?sizeof cl25SnapshotReads/sizeof *cl25SnapshotReads:group?sizeof cl16WindowReads/sizeof *cl16WindowReads:sizeof cl12CallbackReads/sizeof *cl12CallbackReads;
