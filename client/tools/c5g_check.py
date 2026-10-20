@@ -17,6 +17,17 @@ BRANCH = 'codex/C5Q' if TASK == 'c5q' else 'codex/C5' + TASK[-1]  # C5q's branch
 STORAGE = Path('E:/civ5-' + TASK + ('-20261020' if TASK in ('c5s', 'c5t', 'c5u', 'c5v', 'c5w') else '-20261019' if TASK in ('c5o', 'c5q', 'c5r') else '-20261018' if TASK in ('c5j', 'c5k', 'c5l', 'c5m', 'c5n') else '-20261017'))
 
 
+
+def memory_summary(out):
+    """C5w: peak private/commit of the client from its c5w-memory.jsonl; the cap stop (exit 86) with its reason."""
+    rows = [json.loads(line) for line in (out / 'c5w-memory.jsonl').read_text().splitlines()] if (out / 'c5w-memory.jsonl').exists() else []
+    if not rows:
+        return dict(status='NO JOURNAL')
+    gate = next((r['gate'] for r in rows if 'gate' in r), None)
+    return dict(peak_private_mb=max(r['private_mb'] for r in rows), peak_commit_mb=max(r['peak_commit_mb'] for r in rows),
+                cap_mb=next((r['cap_mb'] for r in rows if 'cap_mb' in r), None), samples=len(rows), gate=gate)
+
+
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
@@ -132,6 +143,7 @@ def main():
         raise
     finally:
         receipt['storage_bytes'] = usage()
+        receipt['memory'] = memory_summary(out)  # C5w: client peak memory and the cap stop of all commands
         write(destination, receipt)
         print(receipt['status'], args.step, flush=True)
 

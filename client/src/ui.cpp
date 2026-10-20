@@ -674,6 +674,9 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     if (!n->defer) {
         composite(n);
         append(n, n->xml.children, false);
+        // C5w: the children are built; nothing reads a built node's child XML again (deferred contexts re-read the
+        // manifest XML in setHide), and every node kept a deep copy of its whole subtree (~320 MB at T128).
+        std::vector<Xml>().swap(n->xml.children);
     }
     try {
         calculate(n);
@@ -900,6 +903,7 @@ void UI::setHide(Node *n, bool hide) {
         Xml x = vfs.xml((*record)["xml"].str());
         apply(n, x);
         append(n, x.children, false);
+        std::vector<Xml>().swap(n->xml.children);  // C5w: see create()
         const J &lua = (*record)["paired_lua_candidates"];
         if (lua.a.size() == 1)
             n->luaSource = vfs.resolve(lua[0].str());

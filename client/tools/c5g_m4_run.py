@@ -8,7 +8,7 @@ import time
 
 from asset_inventory import GAME, MODS
 from c4b_profile import OUT, REPO, identity
-from c5g_check import BRANCH, TASK, usage
+from c5g_check import BRANCH, TASK, memory_summary, usage
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
@@ -87,6 +87,7 @@ def main():
         receipt['ui_result'] = ui_result(out, args.scenario)
     except (OSError, ValueError, KeyError) as error:
         receipt['ui_result'] = dict(status='FAIL', error=str(error))
+    receipt['memory'] = memory_summary(out)  # C5w: client peak memory / cap stop
     write(OUT / (TASK + '-m4-run-' + args.name + '.json'), receipt)
     print(json.dumps(receipt, indent=2))
     assert result.returncode in (0, 2), str(log)

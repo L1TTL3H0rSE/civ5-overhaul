@@ -124,7 +124,9 @@ class Core {
         memoryGate("M2 core open");
         report["memory_before_open"] = processMemory();
         double start = seconds();
+        c5wAttributeLoaded();  // C5w measurement (env-gated): civ5core64 before open
         handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
+        c5wAttributeLoaded();  // and the gamecore/SQLite it loaded
         if (!handle) throw std::runtime_error(error());
         if(profile.has("private_generation")) { std::ostringstream id;id<<handle;report["generation_handle"]=id.str(); }
         report["open_seconds"] = seconds() - start;

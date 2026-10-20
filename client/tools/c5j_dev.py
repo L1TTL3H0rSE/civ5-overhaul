@@ -8,19 +8,9 @@ import time
 
 from asset_inventory import GAME, MODS
 from c4b_profile import OUT, identity
-from c5g_check import usage
+from c5g_check import memory_summary, usage
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
-
-
-def memory_summary(out):
-    """C5w: peak private/commit of the client from its c5w-memory.jsonl; the cap stop (exit 86) with its reason."""
-    rows = [json.loads(line) for line in (out / 'c5w-memory.jsonl').read_text().splitlines()] if (out / 'c5w-memory.jsonl').exists() else []
-    if not rows:
-        return dict(status='NO JOURNAL')
-    gate = next((r['gate'] for r in rows if 'gate' in r), None)
-    return dict(peak_private_mb=max(r['private_mb'] for r in rows), peak_commit_mb=max(r['peak_commit_mb'] for r in rows),
-                cap_mb=next((r['cap_mb'] for r in rows if 'cap_mb' in r), None), samples=len(rows), gate=gate)
 
 
 def main():

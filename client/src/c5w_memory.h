@@ -8,4 +8,6 @@ void c5wMemoryStart(Renderer *renderer);
 J c5wMemoryMark(const std::string &stage, LuaHost *lua, UI *ui, Renderer *renderer, const J *report = NULL);
 J c5wMemorySummary();
 void c5wCompact(LuaHost &lua);
+double c5wJBytes(const J &value);
+void c5wAttributeLoaded();
 } // namespace c3

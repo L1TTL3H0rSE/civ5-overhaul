@@ -7,7 +7,9 @@
 #include "lua_host.h"
 #include "render.h"
 #include <psapi.h>
+#include <intrin.h>
 namespace c3 {
+J c5tWorldMemory();
 static CRITICAL_SECTION lock;
 static Renderer *gpu = NULL;
 static double capBytes = 8192. * 1024 * 1024, peakPrivate = 0, started = 0;
@@ -50,13 +52,96 @@ void c5wMemoryStart(Renderer *renderer) {
     require(capBytes >= 512. * 1024 * 1024, "CIV5_CLIENT_MEMORY_CAP_MB must be at least 512");
     J row = processRow(); row["kind"] = "start"; row["cap_mb"] = capBytes / 1048576; append(row);
     CloseHandle(CreateThread(NULL, 0, sampler, NULL, 0, NULL));
+    c5wAttributeLoaded();
+}
+// C5w measurement only (CIV5_C5W_ALLOC_ATTRIBUTION=1): every loaded module importing the shared MSVCR90 heap gets its
+// malloc/calloc/realloc/free/_strdup/operator new/delete imports routed through counters keyed by the calling module
+// (return address), so the heap's live bytes split into client.exe / civ5core64 / gamecore / Lua / SQLite. Net bytes
+// since attribution began (allocations made before it and freed after count negative; _aligned_malloc is not counted).
+struct AllocModule { ULONG_PTR lo, hi; volatile LONG64 bytes; char name[64]; };
+static AllocModule allocModules[48]; static volatile LONG allocCount = 0; static volatile LONG64 allocOther = 0;
+static void *(__cdecl *realMalloc)(size_t), *(__cdecl *realCalloc)(size_t, size_t), *(__cdecl *realRealloc)(void *, size_t);
+static void (__cdecl *realFree)(void *); static size_t (__cdecl *realMsize)(void *); static char *(__cdecl *realStrdup)(const char *);
+static void *(__cdecl *realNew)(size_t), *(__cdecl *realNewArray)(size_t); static void (__cdecl *realDelete)(void *), (__cdecl *realDeleteArray)(void *);
+static void count(void *ra, LONG64 delta) {
+    ULONG_PTR a = (ULONG_PTR)ra; LONG n = allocCount;
+    for (LONG i = 0; i < n; ++i) if (a >= allocModules[i].lo && a < allocModules[i].hi) { InterlockedAdd64(&allocModules[i].bytes, delta); return; }
+    InterlockedAdd64(&allocOther, delta);
+}
+static size_t msize(void *p) { return p ? realMsize(p) : 0; }
+static void *__cdecl hMalloc(size_t n) { void *p = realMalloc(n); if (p) count(_ReturnAddress(), (LONG64)msize(p)); return p; }
+static void *__cdecl hCalloc(size_t n, size_t s) { void *p = realCalloc(n, s); if (p) count(_ReturnAddress(), (LONG64)msize(p)); return p; }
+static void *__cdecl hRealloc(void *p, size_t n) {
+    LONG64 before = (LONG64)msize(p); void *q = realRealloc(p, n);
+    if (q) count(_ReturnAddress(), (LONG64)msize(q) - before); else if (!n) count(_ReturnAddress(), -before);
+    return q;
+}
+static void __cdecl hFree(void *p) { if (p) count(_ReturnAddress(), -(LONG64)msize(p)); realFree(p); }
+static char *__cdecl hStrdup(const char *s) { char *p = realStrdup(s); if (p) count(_ReturnAddress(), (LONG64)msize(p)); return p; }
+static void *__cdecl hNew(size_t n) { void *p = realNew(n); if (p) count(_ReturnAddress(), (LONG64)msize(p)); return p; }
+static void *__cdecl hNewArray(size_t n) { void *p = realNewArray(n); if (p) count(_ReturnAddress(), (LONG64)msize(p)); return p; }
+static void __cdecl hDelete(void *p) { if (p) count(_ReturnAddress(), -(LONG64)msize(p)); realDelete(p); }
+static void __cdecl hDeleteArray(void *p) { if (p) count(_ReturnAddress(), -(LONG64)msize(p)); realDeleteArray(p); }
+static bool attribution() { static int on = -1; if (on < 0) { const char *e = getenv("CIV5_C5W_ALLOC_ATTRIBUTION"); on = e && std::string(e) == "1"; } return on == 1; }
+static void patchModule(HMODULE m) {
+    BYTE *base = (BYTE *)m; IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    IMAGE_DATA_DIRECTORY dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    if (!dir.VirtualAddress) return;
+    bool imports = false;
+    static const char *hooked[] = {"malloc", "calloc", "realloc", "free", "_strdup", "??2@YAPEAX_K@Z", "??_U@YAPEAX_K@Z", "??3@YAXPEAX@Z", "??_V@YAXPEAX@Z"};
+    void *hooks[] = {(void *)hMalloc, (void *)hCalloc, (void *)hRealloc, (void *)hFree, (void *)hStrdup, (void *)hNew, (void *)hNewArray, (void *)hDelete, (void *)hDeleteArray};
+    for (IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + dir.VirtualAddress); d->Name; ++d) {
+        if (_stricmp((const char *)(base + d->Name), "MSVCR90.dll") != 0 || !d->OriginalFirstThunk) continue;
+        imports = true;
+        IMAGE_THUNK_DATA *names = (IMAGE_THUNK_DATA *)(base + d->OriginalFirstThunk), *slots = (IMAGE_THUNK_DATA *)(base + d->FirstThunk);
+        for (; names->u1.AddressOfData; ++names, ++slots) {
+            if (IMAGE_SNAP_BY_ORDINAL(names->u1.Ordinal)) continue;
+            const char *name = (const char *)((IMAGE_IMPORT_BY_NAME *)(base + names->u1.AddressOfData))->Name;
+            for (int k = 0; k < 9; ++k) if (strcmp(name, hooked[k]) == 0) {
+                DWORD old; VirtualProtect(&slots->u1.Function, sizeof(void *), PAGE_READWRITE, &old);
+                slots->u1.Function = (ULONG_PTR)hooks[k]; VirtualProtect(&slots->u1.Function, sizeof(void *), old, &old);
+            }
+        }
+    }
+    if (!imports || allocCount >= 48) return;
+    AllocModule &row = allocModules[allocCount]; row.lo = (ULONG_PTR)base; row.hi = row.lo + nt->OptionalHeader.SizeOfImage; row.bytes = 0;
+    wchar_t path[MAX_PATH] = {0}; GetModuleFileNameW(m, path, MAX_PATH); const wchar_t *file = wcsrchr(path, L'\\');
+    WideCharToMultiByte(CP_UTF8, 0, file ? file + 1 : path, -1, row.name, sizeof(row.name) - 1, NULL, NULL);
+    InterlockedIncrement(&allocCount);
+}
+void c5wAttributeLoaded() {
+    if (!attribution()) return;
+    HMODULE crt = GetModuleHandleW(L"msvcr90.dll"); if (!crt) return;
+    if (!realMalloc) {
+        realMalloc = (void *(__cdecl *)(size_t))GetProcAddress(crt, "malloc"); realCalloc = (void *(__cdecl *)(size_t, size_t))GetProcAddress(crt, "calloc");
+        realRealloc = (void *(__cdecl *)(void *, size_t))GetProcAddress(crt, "realloc"); realFree = (void (__cdecl *)(void *))GetProcAddress(crt, "free");
+        realMsize = (size_t (__cdecl *)(void *))GetProcAddress(crt, "_msize"); realStrdup = (char *(__cdecl *)(const char *))GetProcAddress(crt, "_strdup");
+        realNew = (void *(__cdecl *)(size_t))GetProcAddress(crt, "??2@YAPEAX_K@Z"); realNewArray = (void *(__cdecl *)(size_t))GetProcAddress(crt, "??_U@YAPEAX_K@Z");
+        realDelete = (void (__cdecl *)(void *))GetProcAddress(crt, "??3@YAXPEAX@Z"); realDeleteArray = (void (__cdecl *)(void *))GetProcAddress(crt, "??_V@YAXPEAX@Z");
+        require(realMalloc && realCalloc && realRealloc && realFree && realMsize && realStrdup && realNew && realNewArray && realDelete && realDeleteArray, "C5w allocation attribution: MSVCR90 exports");
+    }
+    HMODULE list[512]; DWORD bytes = 0;
+    if (!K32EnumProcessModules(GetCurrentProcess(), list, sizeof(list), &bytes)) return;
+    for (DWORD i = 0; i < bytes / sizeof(HMODULE) && i < 512; ++i) {
+        bool known = false;
+        for (LONG k = 0; k < allocCount; ++k) known |= allocModules[k].lo == (ULONG_PTR)list[i];
+        if (!known && list[i] != crt) patchModule(list[i]);
+    }
+}
+static J allocByModule() {
+    J row = J::object(); if (!attribution()) return row;
+    for (LONG i = 0; i < allocCount; ++i) row[allocModules[i].name] = std::floor((double)allocModules[i].bytes / 104857.6) / 10;
+    row["other"] = std::floor((double)allocOther / 104857.6) / 10;
+    return row;
 }
 // Approximate heap bytes of the client's owned trees (MSVC x64: map node ~ 48 + key/value, vector by capacity).
-static double jBytes(const J &v) {
+double c5wJBytes(const J &v);
+static double jBytes(const J &v) { return c5wJBytes(v); }
+double c5wJBytes(const J &v) {
     double b = (double)v.s.capacity() + (double)v.a.capacity() * sizeof(J);
-    for (size_t i = 0; i < v.a.size(); ++i) b += jBytes(v.a[i]);
+    for (size_t i = 0; i < v.a.size(); ++i) b += c5wJBytes(v.a[i]);
     for (std::map<std::string, J>::const_iterator i = v.o.begin(); i != v.o.end(); ++i)
-        b += 48 + sizeof(J) + sizeof(std::string) + i->first.capacity() + jBytes(i->second);
+        b += 48 + sizeof(J) + sizeof(std::string) + i->first.capacity() + c5wJBytes(i->second);
     return b;
 }
 static double xmlBytes(const Xml &x) {
@@ -138,7 +223,8 @@ J c5wMemoryMark(const std::string &stage, LuaHost *lua, UI *ui, Renderer *render
         row["ui_mb"] = u;
     }
     if (report) { row["report_mb"] = mb(jBytes(*report)); row["report_top"] = top(*report, 6); }
-    row["memory_map"] = heaps();
+    c5wAttributeLoaded();
+    row["memory_map"] = heaps(); row["world_mb"] = c5tWorldMemory(); row["alloc_by_module_mb"] = allocByModule();
     gate(row); append(row);
     return row;
 }
@@ -155,6 +241,19 @@ void c5wCompact(LuaHost &lua) {
         if (!c.has("exit_sequence") || (c.has("completed") && !c["completed"].boolean()) ||
             (c.has("diagnostic") && c["diagnostic"].type != J::Null)) continue;
         J kept = J::object(); kept["exit_sequence"] = c["exit_sequence"]; kept["compacted"] = true; c = kept;
+    }
+    // The engine's drained event/callback streams and the CL4 callback rows are append-only histories nothing in the
+    // client reads back (~390 MB per AI turn at T130): they move to client/out/c5w-spill-<name>.jsonl in order.
+    static const char *spill[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks", "cl4_callbacks"};
+    for (int k = 0; k < 3; ++k) {
+        if (!lua.effects.has(spill[k]) || lua.effects[spill[k]].type != J::Array || lua.effects[spill[k]].a.empty()) continue;
+        J &rows = lua.effects[spill[k]]; std::string text;
+        for (size_t i = 0; i < rows.a.size(); ++i) { rows.a[i].dumpTo(text); text += '\n'; }
+        std::string path = std::string("client/out/c5w-spill-") + spill[k] + ".jsonl";
+        FILE *f = fopen(path.c_str(), "ab"); require(f != NULL, "C5w spill open " + path);
+        bool ok = fwrite(text.data(), 1, text.size(), f) == text.size(); ok = fclose(f) == 0 && ok; require(ok, "C5w spill write " + path);
+        J &spilled = lua.effects["c5w_spilled"][spill[k]]; spilled = spilled.num() + (double)rows.a.size();
+        rows = J::array();
     }
     HANDLE list[256]; DWORD n = GetProcessHeaps(256, list);
     for (DWORD i = 0; i < n && i < 256; ++i) HeapCompact(list[i], 0);
