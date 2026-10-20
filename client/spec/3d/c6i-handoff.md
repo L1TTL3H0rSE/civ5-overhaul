@@ -19,6 +19,22 @@ remains conditional; this does not establish effect playback or close the 18 top
 The same correction retains both loose and packed candidates for the already-resolved Trading Post trigger;
 identical payloads do not establish the original's physical file choice.
 
+**S2b Q3 — Gibraltar:** retain both TerrainDef tables. The Shared loose table is the
+conditional winner for the ordinary C4j request; actual renderer admission remains
+UNKNOWN. S2a `materials()` retains both tables, and S2b G02 correctly reports the missing
+`Generic_Gibraltar_H.dds` with `skip-with-reason`, preserving the packed row as a diagnostic
+alternative. At continent 0 / material 54, Shared requests that missing key with scale
+0.1; the packed table requests `Euro_Mountain_Base_H.dds` with scale 0.2. Neither is an
+alias or an authorized fallback for the other. A fresh bounded read matched all 41 rows
+of each known source to the accepted catalog and reproduced the existing consumer output.
+
+C6j/C6m admission of the compiled TerrainPiecesLibrary concerns geometry-piece channels;
+it does not select TerrainDef or supply its missing material texture. The next necessary
+observation is the table source/payload actually reaching the native material reader,
+its registered row 0/54, and the resulting height-resource load. That would unblock
+table-specific material binding; native table choice, missing-resource behavior and
+visual effect remain unmeasured. No catalog or consumer algorithm change is required.
+
 ## Build order
 
 1. **World and map identity.** Apply C6h's native Z-up basis, global odd-row parity, map dimensions and wrapping. Keep renderer axis conversion at a single boundary, including normals, culling and picking. The T128 profile is 166×118, neither axis wraps. Check the seven inherited named anchors and keep their loaded ground Z unavailable. Camera/viewport qualification follows C6h and the S1 protocol.
