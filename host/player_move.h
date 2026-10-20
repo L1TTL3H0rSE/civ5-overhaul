@@ -27,10 +27,24 @@ static bool playerMovePaths(Engine& engine, int player, int unit, std::vector<Pl
     error="native visible move paths require the x64 profile"; return false;
 #endif
 }
+// CL25 (C5t Q4, row 57): the selection-list move head. VP CvGame::selectionListMove / selectionListGameNetMessage need
+// only an own, not busy head; PushMission(MISSION_MOVE_TO) clears the queue, so a sleeping/fortified (ACTIVITY_SLEEP) or
+// alert (ACTIVITY_SENTRY) unit is woken by the move. Otherwise ReadyToSelect's conditions (moves, empty queue, not
+// automated, not delayed death, not a linked follower). Heal and other activities stay excluded.
+static bool moveHeadReady(Engine& engine, int player, ICvUnit1* unit) {
+    if(!unit || unit->IsBusy() || unit->MovesLeft()<=0) return false;
+    if(unit->ReadyToSelect()) return true;
+    CvInterfacePtr<ICvMissionData1> head(unit->GetHeadMissionData());
+    if(head) return false;
+    std::string lu="Players["+num(player)+"]:GetUnitByID("+num(unit->GetID())+")";
+    int ok=0;
+    return readOnlyScalar(engine.script.state(),"(function(u) local a=u:GetActivityType() return (a==ActivityTypes.ACTIVITY_SLEEP or a==ActivityTypes.ACTIVITY_SENTRY)"
+        " and u:CanMove() and not u:IsAutomated() and not u:IsDelayedDeath() and not (u:IsLinked() and not u:IsLinkedLeader()) end)("+lu+")",ok) && ok==1;
+}
 static bool checkPlayerMove(ICvGameContext1* ctx, Engine& engine, const Action& a, std::string& error, const std::vector<PlayerMovePath>* candidates=NULL) {
     CvInterfacePtr<ICvPlayer1> player(CvInterfacePtr<ICvGame1>(ctx->GetGame())->GetPlayer((PlayerTypes)a.player));
     CvInterfacePtr<ICvUnit1> unit(player->GetUnit(a.unit));
-    if(!unit || !unit->ReadyToSelect() || unit->IsBusy() || unit->MovesLeft()<=0) { error="move_to requires an owned ready unit with movement"; return false; }
+    if(!moveHeadReady(engine,a.player,unit.get())) { error="move_to requires an owned ready (or sleeping/fortified/alert) unit with movement"; return false; }
     std::vector<PlayerMovePath> paths;
     if(!candidates && !playerMovePaths(engine,a.player,a.unit,paths,error)) return false;
     const std::vector<PlayerMovePath>& native=candidates?*candidates:paths;

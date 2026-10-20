@@ -323,8 +323,11 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
         // CL18 (additive): the reads cl16WindowRead admits in the returned choice outside a transaction (CL16/CL17),
         // listed so refusal inventories know them; the receiver/argument-checked ones refuse other forms.
         coreJson+=",\"window_reads\":[\"Player.GetEspionageSpies\",\"Game.IsUnitRecommended\",\"Game.IsBuildingRecommended\",\"Game.IsProjectRecommended\",\"Player.GetCivilizationBuilding\",\"Game.AnyoneHasWonder\",\"Player.GetSpecificUnitType\",\"Plot.IsVisibleEnemyUnit\",\"Player.GetUnitProductionNeeded\",\"City.GetUnitProductionNeeded\",\"Player.GetUnitUpgradeCost\"";
-        for(int group=0;group<2;++group) {
-            const Cl8ReadList* rows=group?cl16WindowReads:cl12CallbackReads;unsigned count=group?sizeof cl16WindowReads/sizeof *cl16WindowReads:sizeof cl12CallbackReads/sizeof *cl12CallbackReads;
+        // CL25: IsWorldWonderClass (BuildingClasses IDs) and the client's snapshot reads (cl25SnapshotRead; the team-checked ones).
+        coreJson+=",\"Game.IsWorldWonderClass\",\"Player.GetNumTimesAccomplishmentCompleted\""+std::string(cl25SnapshotChecked);
+        for(int group=0;group<3;++group) {
+            const Cl8ReadList* rows=group==2?cl25SnapshotReads:group?cl16WindowReads:cl12CallbackReads;
+            unsigned count=group==2?sizeof cl25SnapshotReads/sizeof *cl25SnapshotReads:group?sizeof cl16WindowReads/sizeof *cl16WindowReads:sizeof cl12CallbackReads/sizeof *cl12CallbackReads;
             for(unsigned i=0;i<count;++i) {std::istringstream names(rows[i].names);std::string name;
                 while(names>>name) coreJson+=","+jstr(std::string(rows[i].type)+"."+name);
             }

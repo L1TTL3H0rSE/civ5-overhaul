@@ -55,6 +55,8 @@ def cl10_cache_reads(operations):
 
 def native_refusals(core, operations, cl10=False, cl11=False, cl12=False):
     allowed = set(operations['reads']+operations['answers'])
+    # CL25 (additive): the core's declared snapshot reads in the leader window (absent before CL25); unlisted calls stay refused.
+    allowed.update(operations.get('decision_snapshot_reads', []))
     if cl10:allowed.update(cl10_cache_reads(operations))
     if cl11:
         expected=['Player.GetOpinionTable']

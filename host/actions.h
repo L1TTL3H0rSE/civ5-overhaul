@@ -250,7 +250,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
     }
     if (a.type == "move" || a.type == "skip" || a.type == "found" || a.type == "build" || attackAction(a.type)) {
         CvInterfacePtr<ICvUnit1> u(pl->GetUnit(a.unit));
-        if (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0) { err = "unit missing or command not applicable"; return false; }
+        if (a.type == "move" ? !moveHeadReady(engine, a.player, u.get()) : (!u || !u->ReadyToSelect() || u->IsBusy() || u->MovesLeft() <= 0)) { err = "unit missing or command not applicable"; return false; }
         if (attackAction(a.type)) {
             CvInterfacePtr<ICvPlayer1> enemy(game->GetPlayer((PlayerTypes)a.targetPlayer));
             CvInterfacePtr<ICvUnit1> target(enemy ? enemy->GetUnit(a.targetUnit) : NULL);

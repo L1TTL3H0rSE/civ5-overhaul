@@ -232,9 +232,13 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
             commands.add("continue_mission", units[i]);
             const char* orders[]={"fortify","sleep","alert","wake","heal","upgrade","pillage"};
             for(int order=0;order<7;++order) commands.add(orders[order],units[i]);
-            if (!unit->ReadyToSelect() || unit->IsBusy() || unit->MovesLeft() <= 0) continue;
-            commands.add("skip", units[i]); commands.add("found", units[i]);
-            commands.registry("build", "Builds", units[i], unit->GetX(), unit->GetY());
+            // CL25 (row 57): path commands for a sleeping/fortified/alert head as the native selection-list move.
+            if (!moveHeadReady(engine, active, unit.get())) continue;
+            bool ready = unit->ReadyToSelect();
+            if (ready) {
+                commands.add("skip", units[i]); commands.add("found", units[i]);
+                commands.registry("build", "Builds", units[i], unit->GetX(), unit->GetY());
+            }
             std::vector<PlayerMovePath> paths; std::string pathError;
             if(!playerMovePaths(engine,active,units[i],paths,pathError)) throw std::runtime_error(pathError);
             for(size_t p=0;p<paths.size();++p) {
@@ -251,6 +255,7 @@ static std::string coreLegalCommands(ICvGameContext1* ctx, Engine& engine, int n
                     int x, y; to->GetPosition(x, y); commands.add("move", units[i], x, y,"-",&paths);
                 }
             }
+            if (!ready) continue;
             for (size_t j = 0; j < targets.size(); ++j) {
                 const CoreCommandTarget& target = targets[j]; std::string symbol = num(target.player) + ":" + num(target.unit);
                 commands.add("attack", units[i], target.x, target.y, symbol);

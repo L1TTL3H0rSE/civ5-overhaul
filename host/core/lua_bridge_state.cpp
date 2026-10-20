@@ -11,7 +11,10 @@ int pushSelected(civ5core_handle id, lua_State* L, int kind) {
     coreError.clear();
     try {
         // CL17: the head and last-selected units too (CityView exit listener, CityView.lua:2762-2764), UI selection reads like the city.
-        checkClientLua(id, L, kind!=2 && cl9ChoiceWindow());
+        // CL25 (item 2): the head unit also in the leader/reply window outside a response (the client's sv_snapshot.lua selection).
+        bool leader = kind==0 && core && core->busy && core->turnFiber && core->pendingDiplomacy && GetCurrentFiber()==core->callerFiber
+            && (g.diplomacyFrom>=0 || core->engine.replyPlayer>=0) && !core->engine.response.active;  // cl8Suspended() and the leader or reply window
+        checkClientLua(id, L, (kind!=2 && cl9ChoiceWindow()) || leader);
         core->engine.ui.clientUiEnabled = true;
         ICvUnknown* object = NULL;
         if (kind == 0) {
