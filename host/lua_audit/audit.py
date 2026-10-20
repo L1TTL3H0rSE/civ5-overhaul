@@ -78,6 +78,9 @@ def core_lists():
                 else:  # `(type A || type B) && name` tests both types
                     kinds = ([] if named else kinds) + [m[1] or m[2]]
                     named = False
+            if func == 'cl9UiCall':  # names the window wrapper passes by its own rule (stage, leave, reply window)
+                for n in re.findall(r'strcmp\(name,"(\w+)"\)', body):
+                    lists['UI.'+n].add('cl9UiCall rule')
             if func == 'cl9InstallChoices':  # installed after the cl9UiCall wrap loop: not wrapped in the window
                 for n in re.findall(r'uiMethod\(L,"(\w+)"', body):
                     lists['UI.'+n].add('cl9InstallChoices (installed after the wrap)')
