@@ -451,6 +451,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
                 require(hash(v.read(f->first))==f->second.str(),"C7c LoadScreen DATA identity changed");
     }
     if (args.count("--m3")) m3LoadDiplomacy(lua);
+    if (liveWorld) {  // C5t: EUI TechTree.lua:63 reads this option at chunk load; its TechButton clicks depend on it
+        try { lua.effects["c5t_no_science_option"] = svRoot(lua, "local id=GameOptionTypes and GameOptionTypes.GAMEOPTION_NO_SCIENCE; return {id=id, is_option=id and Game.IsOption(id), pregame=id and PreGame.GetGameOption(id)}"); }
+        catch (const std::exception &e) { lua.effects["c5t_no_science_option"] = e.what(); }
+        writeText("client/out/c5t-no-science.json", lua.effects["c5t_no_science_option"].dump() + "\n");
+    }
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
     if (ui.leaderRoot) ui.initialize(ui.leaderRoot);
