@@ -222,6 +222,13 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         return lua_gettop(L)==2 && cl24TableId(L,2,"Buildings");
     if(!strcmp(type,"Player") && (!strcmp(name,"GetBuildingClassCount") || !strcmp(name,"GetBuildingClassMaking")))
         return lua_gettop(L)==2 && cl24TableId(L,2,"BuildingClasses");
+    // CL27 (row 59): the building tooltip's yield and national-population lines. Game GetBuildingYieldChange/Modifier(building,
+    // yield): GC.getBuildingInfo/getYieldInfo then CvBuildingEntry::GetYieldChange/GetYieldModifier(yield) index per-yield arrays
+    // -> Buildings and Yields IDs; Player GetScalingNationalPopulationRequired(building) reads the building's info -> a Buildings ID.
+    if(!strcmp(type,"Game") && (!strcmp(name,"GetBuildingYieldChange") || !strcmp(name,"GetBuildingYieldModifier")))
+        return lua_gettop(L)==2 && cl24TableId(L,1,"Buildings") && cl24TableId(L,2,"Yields");
+    if(!strcmp(type,"Player") && !strcmp(name,"GetScalingNationalPopulationRequired"))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"Buildings");
     if(!strcmp(type,"Player") && !strcmp(name,"GetUnitUpgradeCost"))
         return lua_gettop(L)==3 && cl24TableId(L,2,"Units") && cl24TableId(L,3,"Units");
     // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.
