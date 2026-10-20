@@ -1,5 +1,6 @@
-"""One native slot, prepared inputs. CL24 order (cheapest first inside each tier): CL23's 131 NOT RUN rows - the 79 rows
-not run since CL21 (rows that passed in an earlier stage first), then CL22's 52 PASS rows; CL23's 29 PASS rows are not queued."""
+"""One native slot, prepared inputs. CL25 order (cheapest first inside each tier): CL24's 151 NOT RUN rows - the rows not
+run since CL21 (rows that passed in an earlier stage first), then CL22's PASS rows, then CL23's PASS rows; CL24's 9 PASS
+rows are not queued."""
 import argparse
 import sys
 from common import ROOT,WORK,BUNDLE,cl3,configure
@@ -40,13 +41,16 @@ assert len(cl22)==160 and len(cl22_pass)==52 and len(cl22_not_run)==108
 cl23=cl3.read(ROOT/'stand/evidence/cl23-repeat-turnyear.json')['regressions']['rows']
 cl23_pass={r['name'] for r in cl23 if r['status']=='PASS'};cl23_not_run={r['name'] for r in cl23 if r['status']=='NOT RUN'}
 assert len(cl23)==160 and len(cl23_pass)==29 and len(cl23_not_run)==131 and cl22_pass<=cl23_not_run
+cl24=cl3.read(ROOT/'stand/evidence/cl24-techtree-requests.json')['regressions']['rows']
+cl24_pass={r['name'] for r in cl24 if r['status']=='PASS'};cl24_not_run={r['name'] for r in cl24 if r['status']=='NOT RUN'}
+assert len(cl24)==160 and len(cl24_pass)==9 and len(cl24_not_run)==151
 
 
 def tasks(bundle,out,original):
     rows=previous.tasks(bundle,out,original)
     assert {r['name'] for r in rows}=={r['name'] for r in prior}
     for row in rows:
-        row['argv']=[a.replace('host/cl10_probe/inherited.py','host/cl24_probe/inherited.py') for a in row['argv']]
+        row['argv']=[a.replace('host/cl10_probe/inherited.py','host/cl25_probe/inherited.py') for a in row['argv']]
         if row['name'] in ('cl8-pending','cl8-original-handlers','cl8-ai-progress','cl8-refusals'):
             row['argv']+=['--cl11','--cl12']
     return rows
@@ -54,8 +58,8 @@ def tasks(bundle,out,original):
 
 def priority(row):
     name=row['name']
-    # CL23 not run: the rows not run since CL21 first (earlier-stage PASS first), then CL22's PASS rows; CL23's PASS rows last.
-    tier=3 if name in cl23_pass else 2 if name in cl22_pass else 0 if name in passed|cl14_pass|cl15_pass|cl16_pass|cl17_pass|cl18_pass|cl19_pass|cl20_pass|cl21_pass else 1
+    # CL24 not run: the rows not run since CL21 first (earlier-stage PASS first), then CL22's PASS rows, CL23's PASS rows last.
+    tier=3 if name in cl23_pass else 2 if name in cl22_pass-cl24_pass else 0 if name in passed|cl14_pass|cl15_pass|cl16_pass|cl17_pass|cl18_pass|cl19_pass|cl20_pass|cl21_pass else 1
     return (tier,previous.priority(row),name)
 
 
@@ -70,5 +74,5 @@ if __name__=='__main__':
         print('Rows',len(result),'missing inputs',sum(bool(r['missing']) for r in result),
             'prior PASS missing',sum(bool(r['missing']) and r['prior_pass'] for r in result))
     else:
-        if '--only' not in sys.argv:sys.argv+=['--only',*[r['name'] for r in prior if r['name']!='cl2' and r['name'] in cl23_not_run]]
+        if '--only' not in sys.argv:sys.argv+=['--only',*[r['name'] for r in prior if r['name']!='cl2' and r['name'] in cl24_not_run]]
         raise SystemExit(ledger.main())

@@ -129,6 +129,7 @@ const Cl8ReadList cl25SnapshotReads[] = {
     {"Unit"," IsDelayedDeath GetOwner GetID GetUnitType GetX GetY IsCombatUnit IsTrade IsEmbarked IsGarrisoned GetDomainType IsBusy GetActivityType GetCurrHitPoints GetMaxHitPoints "},
     {"City"," GetX GetY GetID GetOwner GetName GetPopulation "}
 };
+const char* cl25SnapshotChecked=",\"Plot.IsRevealed\",\"Plot.IsVisible\",\"Plot.GetRevealedOwner\",\"Plot.GetRevealedImprovementType\",\"Plot.GetRevealedRouteType\",\"Plot.GetResourceType\",\"Unit.IsInvisible\"";
 bool cl25SnapshotRead(lua_State* L,const char* type,const char* name) {
     // (team, debug=false): a team slot 0..MAX_TEAMS-1; no debug (all-seeing) form.
     if((!strcmp(type,"Plot") && (!strcmp(name,"IsRevealed") || !strcmp(name,"IsVisible") || !strcmp(name,"GetRevealedOwner")
@@ -598,6 +599,12 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
         for(unsigned i=0;i<sizeof cl8Reads/sizeof *cl8Reads;++i) {
             std::istringstream names(cl8Reads[i].names); std::string name;
             while(names>>name) { if(coreJson[coreJson.size()-1]!='[') coreJson+=","; coreJson+=jstr(std::string(cl8Reads[i].type)+"."+name); }
+        }
+        // CL25 (additive): the client's snapshot reads admitted in the leader/reply window outside a response (team-checked ones listed too).
+        coreJson+="],\"decision_snapshot_reads\":[\"Game.GetActivePlayer\""+std::string(cl25SnapshotChecked);
+        for(unsigned i=0;i<sizeof cl25SnapshotReads/sizeof *cl25SnapshotReads;++i) {
+            std::istringstream names(cl25SnapshotReads[i].names);std::string name;
+            while(names>>name) coreJson+=","+jstr(std::string(cl25SnapshotReads[i].type)+"."+name);
         }
         coreJson+="],\"cache_reads\":[\"Player.GetTotalValueToMe\",\"Player.GetTotalValueToMeNormal\",\"Player.IsTradeItemValuedImpossible\",\"Deal.GetRenewDealMessage\",\"Player.GetUnhappinessForecast\",\"Game.SetAdvisorRecommenderCity\",\"Player.CanMajorBullyGold\",\"Player.GetMajorBullyValue\",\"Player.CanMajorStartProtection\",\"Player.CountAggressiveMilitaryScore\",\"Player.GetFriendshipChangePerTurnTimes100\"],\"answers\":[\"UI.RequestLeaveLeader\",\"Game.DoFromUIDiploEvent\",\"Player.DoTradeScreenClosed\",\"UI.DoProposeDeal\",\"UI.DoEqualizeDealWithHuman\",\"Deal.AddGoldTrade\",\"Deal.ChangeGoldTrade\",\"Deal.AddGoldPerTurnTrade\",\"Deal.ChangeGoldPerTurnTrade\",\"Deal.AddAllowEmbassy\",\"Deal.AddOpenBorders\",\"Deal.RemoveByType\"],\"ui\":[\"UI.GetScratchDeal\",\"UI.GetLeaderHeadRootUp\",\"UI.SetLeaderHeadRootUp\",\"UI.GetOfferTradeRepeatCount\"],\"response_only\":[\"Deal.ClearItems\",\"UI.SetOfferTradeRepeatCount(0)\",\"UI.RequestLeaveLeader after offer refusal\"],\"pregame_if_installed\":[\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"],\"locale_if_installed\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\"],\"mandatory_choice\":[\"Player.GetCityByID\",\"City.Plot\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\"]}";
         return coreJson.c_str();
