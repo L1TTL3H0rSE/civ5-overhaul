@@ -67,3 +67,26 @@ from the pin in `s2a.py`:
 Evidence: [stand/evidence/s2a-summary.json](../../stand/evidence/s2a-summary.json) (input/output hashes, vector
 results, summaries). Role 14a: only `client/spec` contracts/vectors, the observation and the client inputs were read.
 No analysis artifacts were used.
+
+# S2b — the static rest of S2a (G02, G03, G04, A07)
+
+**DONE as data and checks, still no renderer and no stack choice.** `s2b.py` reruns S2a's steps 2–3 into its own `out/`
+(same pinned inputs) and adds four results to `out/s2b-t128-p0.json`. Installed game/mod files are only listed: loose
+names plus the FPK entry tables through the repository reader `client/tools/fpk_probe.py` (no payload is read).
+
+| Item | Result |
+|---|---|
+| G02: the three unresolved closure files | **3/3 diagnosed, 0/3 exist under the exact mounted key** (46 327 installed names, every FPK table). All three give `skip-with-reason`. The olive texture has a **permuted twin** `pil_olive_trees_diff.dds`, which is imported by VP (C4j import row). The Gibraltar heightmap is asked for only by the Shared loose TerrainDef row (continent 0, material 54); the packed table's row resolves `Euro_Mountain_Base_H.dds`. The whale trigger is declared by both whale FXSXML and shipped nowhere. |
+| G03: improvement and route art, visible plots only | 7 improvement types on 16 plots, 1 route type (road) on 6 plots, 0 ID errors. `Improvements.ArtDefineTag` → `ArtDefine_Landmarks.ImprovementType` gives 341 rows. Each row carries a `resource_relation` annotation (plot-resource / all / none / other-resource), and no row is chosen. 269 FXSXML models / 270 candidates; the roads are `RoadsandRails_new.gr2` (`Road_*` parts), `bridges.gr2` and `decal_filenames.xml`. **278 candidates, 23 unresolved against the C6i catalogs:** 18 top-level models are client-DB rows outside C6i (A07), 2 are G02 files, and 3 FX triggers are a **C6i index gap** (installed loose under `DLC/Shared/Buildings`, exact key). |
+| G04: data rules | `check_generation` (every knowledge file names producer/point/turn/file of its observation, turn = identity turn, observation SHA, viewer/map/save) and `same_generation` (different generations never mix: a new point means a new file). `check_wrap`: X wrap = `flags & 1`, the header has no Y bit, so bits 2/4 never wrap. The save record decides, and any disagreement is reported. **2 rules**; both pass on the T128 file (flags 6 → no wrap = save). |
+| A07: the 36 client-DB landmark rows outside C6i | **5/36 closed** through the C6i catalogs (Lake Fish ×4 and Victoria Falls → `Feature_Sri_Pada.fxsxml`, which has one dead `.psd` reference). 31 are `not-cataloged`, and each of them has its FXSXML installed under the exact key. Their declared dependencies are not cataloged, which is a question for Astra/the lead. |
+
+```powershell
+python client/s2/test_s2b.py                                        # 10 tests, < 1 s
+python client/s2/s2b.py --evidence stand/evidence/s2b-summary.json  # ~5 s with a warm file cache
+```
+
+Outputs (`out/` → `E:\civ5-s2b-20261020\out`, deterministic, two runs give the same hashes): `s2b-t128-p0.json`
+and `installed-names.txt` (the name index, kept off git), plus S2a's knowledge/assets files regenerated in place.
+`knowledge-t128-p0.json` differs from S2a's copy only in the input path it records.
+Questions: [s2b-open-questions.md](s2b-open-questions.md).
