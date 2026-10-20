@@ -42,7 +42,7 @@ def main():
     with (out / 'c5j-dev.log').open('w', encoding='utf-8') as log:
         result = subprocess.run(list(map(str, command)), cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT)
     assert identity(Path(save['path'])) == save, 'input save copy changed'
-    receipt = dict(name=name, executable=identity(out / 'client.exe'), exit=result.returncode, seconds=time.time() - started,
+    receipt = dict(name=name, bundle=os.environ.get('CIV5_C5H_BUNDLE', 'cl23'), executable=identity(out / 'client.exe'), exit=result.returncode, seconds=time.time() - started,
                    root=str(root), scope='M3-only iteration run; M1/SV/suites gates are separate')
     report = out / 'm3-ui-run.json'
     if report.exists():

@@ -188,14 +188,17 @@ class MapClick {
         int action = (int)svRoot(lua, "local a; for id,v in pairs(GameInfoActions) do if v.Type=='" + mission + "' then assert(not a); a=id end end; return assert(a)").num();
         lua.pump(); ui.tick(ui.root, 0); lua.pump(); ui.layout(ui.root);
         std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false); Node *button = NULL; int matches = 0;
+        row["action"] = action; row["seen"] = J::array();
         for (size_t i = 0; i < items.size(); ++i) {
             Node *n = items[i].node;
-            if (!n->owner || basename(n->owner->source) != "unitpanel.xml" || n->id != "UnitActionButton" || n->void1 != action) continue;
+            if (!n->owner || basename(n->owner->source) != "unitpanel.xml" || n->id != "UnitActionButton") continue;
+            if (row["seen"].a.size() < 40) { J s = J::object(); s["void1"] = n->void1; s["disabled"] = n->disabled; s["visible"] = n->visible(); s["callback"] = n->callbacks.count(0) != 0; row["seen"].add(s); }
+            if (n->void1 != action) continue;
             if (n->disabled || !n->visible() || !n->callbacks.count(0) || m2Ownership(n) != "screen-hud") continue;
             if (button != n) { button = n; ++matches; }
         }
         row["matches"] = matches;
-        require(matches == 1, "C5t: original UnitPanel " + mission + " button not exactly once");
+        if (matches != 1) { report["clicks"].add(row); throw std::runtime_error("C5t: original UnitPanel " + mission + " button not exactly once"); }
         size_t commands = lua.effects["cl5_commands"].a.size();
         Vec centre(button->rect.x + button->rect.w/2, button->rect.y + button->rect.h/2);
         Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; Rect all(0, 0, ui.screen.x, ui.screen.y);
@@ -249,7 +252,8 @@ class MapClick {
                 }
                 c["moves_before_wake"] = moves; c["wake_offered"] = wake;
                 if (!moves && wake) {
-                    J w = hudAction("wake-" + J(id).dump(), "COMMAND_WAKE"); c["wake_commands"] = (int)w["commands"].a.size();
+                    try { J w = hudAction("wake-" + J(id).dump(), "COMMAND_WAKE"); c["wake_commands"] = (int)w["commands"].a.size(); }
+                    catch (const std::exception &e) { c["wake_error"] = e.what(); considered.add(c); continue; }
                     fresh = core(lua, "civ5core_legal_commands");
                 }
                 for (size_t k = 0; k < fresh["commands"].a.size(); ++k) {
