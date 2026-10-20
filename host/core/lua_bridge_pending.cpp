@@ -116,7 +116,9 @@ const Cl8ReadList cl16WindowReads[] = {
     {"Game"," IsCorporationFounded "},
     // CL25 (item 3): CP TechPanel's building tooltip (InfoTooltipInclude.lua:1536 GetHelpTextForBuilding):
     // Player.GetTradeBuildingModifier -> CvPlayerTraits::GetTradeBuildingModifier, a const getter, no argument.
-    {"Player"," GetTradeBuildingModifier "}
+    {"Player"," GetTradeBuildingModifier "},
+    // CL25 (item 3, the tooltip's next read, census state25-02): InfoTooltipInclude.lua:1882 Game.GetStartEra -> CvGame::getStartEra.
+    {"Game"," GetStartEra "}
 };
 // CL25 (item 2, C5t Q1 "stale_in_decision"): the client's team-knowledge snapshot (C5t client/src/sv_snapshot.lua), read
 // inside a returned decision. Const getters only; reads that index per-team arrays with the argument unchecked
@@ -168,6 +170,10 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
     // (bounds-checked, with a PRECONDITION) -> a BuildingClasses ID.
     if(!strcmp(type,"Game") && !strcmp(name,"IsWorldWonderClass"))
         return lua_gettop(L)==1 && cl24TableId(L,1,"BuildingClasses");
+    // InfoTooltipInclude.lua:1667/3749 Player.GetNumTimesAccomplishmentCompleted(accomplishment) -> CvPlayer reads
+    // m_aiAccomplishments[accomplishment] unchecked -> an Accomplishments ID.
+    if(!strcmp(type,"Player") && !strcmp(name,"GetNumTimesAccomplishmentCompleted"))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"Accomplishments");
     if(!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies")) {
         if(lua_gettop(L)!=1) return false;
         lua_getglobal(L,"Players");lua_rawgeti(L,-1,core->player);bool active=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
