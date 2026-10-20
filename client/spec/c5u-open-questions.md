@@ -65,26 +65,36 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
   not move state), audit C5b 0. On cl24 and older the old rule stays (stale, named).
 - **Save at T137** through GameMenu → SaveMenu: PASS ("C5q T137 32524", c5rt `721c2674…`). Reload: see the status.
 
-## Q5. Stage 3 camera input (item 4): NOT RUN, and the original route is exe-side
+## Q5. Stage 3 camera input (item 4): runtime response still NOT RUN
 
-- CP InGame.lua's only camera handlers are the edge controls `ScrollTop/Bottom/Left/Right` (1248–1259): mouse enter/exit
-  → `Events.SerialEventCameraStartMoving{Forward,Back,Left,Right}` / `StopMoving*`. Arrow keys and the zoom wheel have no
-  InGame Lua handler (`DefaultMessageHandler` handles only Escape / debug keys); they are exe camera input.
-- No contract gives the strategic camera's response to these events (pan speed per frame, zoom steps in render mode 2);
-  C6n measures one 3D camera state only. Analyst question (§9b): the native strategic pan/zoom response to the four
-  `SerialEventCamera*Moving*` events, arrow keys and the wheel, as measurable rules. Not run in C5u for time.
+- CP InGame.lua's edge controls `ScrollTop/Bottom/Left/Right` send
+  `Events.SerialEventCameraStartMoving{Forward,Back,Left,Right}` / `StopMoving*`.
+  The earlier inference that arrows must be EXE-only because InGame has no handler was incomplete:
+  installed VP WorldView.lua has arrow handlers. The accepted `owner-nine-active` VFS profile derives this
+  WorldView source as its winner; effective original-game loading and delivery still need runtime evidence.
+- No calibrated contract gives strategic pan speed per frame or zoom steps in render mode 2. C6n measures
+  one 3D camera state only. C5u did not run the input experiment.
 
-### Analytical update, 20 October: static dependency established; runtime still open
+### Analytical update, 20 October: producers and static dependency established
 
-- Independent source review connects the eight original edge start/stop events to direction state on the main-view
-  camera controller, its frame update, and the strategic camera refresh. These callbacks carry direction state,
-  not a numerical speed. Original UI guards still apply; this does not establish unconditional event delivery.
-- Native movement depends on actual camera height, movement gain and frame delta. The strategic consumer derives
-  position and zoom from the resulting camera state. Clearing a direction does not prove immediate visual stop:
-  target and actual pose can differ. Opposite directions are not guaranteed to cancel at movement bounds.
-- Actual mode-2 pose, gain, time units, zoom parameters, calibration and refreshed consumer state remain unmeasured.
-  Arrow-key routing and wheel units/direction also remain open. Do not use the C6n mode-1 sample for these values.
+- Independent source review connects the eight edge start/stop events to direction state on the main-view
+  controller, its frame update, and strategic refresh. These callbacks carry direction state, not a speed.
+  Native movement depends on actual camera height, movement gain and frame delta. Target and actual pose
+  can differ, so clearing a direction does not prove an immediate visual stop.
+- In WorldView's default arrow KeyDown path, each key first stops its opposite direction, then starts its
+  own. KeyUp stops its own direction; it does not restore an opposite key still physically held. This is
+  conditional on delivery to that handler. Interface-mode handlers have precedence; a false return from
+  one does not invoke the default handler inside WorldView.
+- WorldView also registers a separate `Events.KeyUpEvent` listener with no local mode/focus guard.
+  Its global delivery order, repeat behavior and interaction with consuming UI remain unqualified.
+- The identified native wheel path reads the signed high word of the delivered message: negative selects
+  CameraOut, zero/positive CameraIn, with event magnitude 1.0. This is a guarded local rule, not a physical
+  notch-to-zoom calibration. Its mode-2 branch can also refresh and recenter the strategic camera;
+  direct zoom-event injection does not exercise that complete wheel path. Actual branch flags, cached
+  cursor coordinates, subscriber execution and visible response still need a qualified trace.
+- Actual mode-2 pose, gain, time units, zoom parameters, calibration and refreshed consumer state remain
+  unmeasured. Do not use the C6n mode-1 sample for these values.
 - **C5w handoff:** retain C5v's explicitly declared constants. This result supplies no replacement numerical
-  contract, client integration or visual acceptance. Next: an independently qualified mode-2 input/consumer trace,
-  with a screen anchor paired to freshly updated camera state. Successful G0 height-input capture is not a
-  prerequisite; access to a working owned game session is a separate operational dependency.
+  calibration, client integration or visual acceptance. Next: a qualified mode-2 delivery → controller →
+  refreshed strategic consumer → screen-anchor trace, preserving loaded-source identity and UI consumption.
+  Successful G0 height-input capture is not a prerequisite; a working owned game session is a separate dependency.
