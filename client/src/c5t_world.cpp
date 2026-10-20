@@ -145,16 +145,20 @@ class MapClick {
         if (right && !hud && !handled) {
             // Engine default for an unhandled right release: the head unit's single legal move to the hovered plot.
             J head = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1}");
-            J legal = core(lua, "civ5core_legal_commands"), &grid = row["pick"]["plot"]; std::string offer; int count = 0;
-            for (size_t i = 0; i < legal["commands"].a.size(); ++i) {
-                const J &c = legal["commands"][i];
-                if (c["type"].str() == "move" && c["unit"].num() == head["id"].num() && c["x"].dump() == grid[0].dump() && c["y"].dump() == grid[1].dump()) { offer = c["request"].str(); ++count; }
-            }
-            row["head"] = head["id"]; row["offers"] = count;
+            J legal = core(lua, "civ5core_legal_commands"), &grid = row["pick"]["plot"]; std::string offer, type; int count = 0;
+            // The engine's selection-list move pushes MISSION_MOVE_TO (the "move_to" offer); a single-step "move" offer is
+            // used only when no move_to is offered for that plot.
+            const char *types[] = {"move_to", "move"};
+            for (int t = 0; t < 2 && !count; ++t)
+                for (size_t i = 0; i < legal["commands"].a.size(); ++i) {
+                    const J &c = legal["commands"][i];
+                    if (c["type"].str() == types[t] && c["unit"].num() == head["id"].num() && c["x"].dump() == grid[0].dump() && c["y"].dump() == grid[1].dump()) { offer = c["request"].str(); type = types[t]; ++count; }
+                }
+            row["head"] = head["id"]; row["offers"] = count; row["offer"] = offer;
             require(row["pick"]["accepted"].boolean() && count == 1, "C5t map move: no single current legal move offer for the head unit to the hovered plot");
             std::string symbol = offer.substr(offer.rfind(' ') + 1);
             lua.providerState["command_origin"] = "C5t map right-click (engine selection-list move of the head unit)";
-            lua.coreCommand("move", (int)head["id"].num(), (int)grid[0].num(), (int)grid[1].num(), symbol);
+            lua.coreCommand(type, (int)head["id"].num(), (int)grid[0].num(), (int)grid[1].num(), symbol);
             lua.providerState.o.erase("command_origin");
         }
         row["commands"] = J::array();
@@ -180,20 +184,27 @@ class MapClick {
             // First own unit (snapshot order) alone on a visible on-screen plot with a legal adjacent move whose target is
             // also on screen and not HUD-owned at either point.
             int player = (int)worldSnapshot["active_player"].num(), unit = -1, ux = 0, uy = 0, tx = 0, ty = 0;
+            J considered = J::array(), &census = report["move_offers"]; census = J::object();
+            for (size_t c = 0; c < legal["commands"].a.size(); ++c) {
+                const J &o = legal["commands"][c]; std::string t = o["type"].str();
+                if (t == "move" || t == "move_to") census[o["unit"].dump()+" "+t] = census[o["unit"].dump()+" "+t].num() + 1;
+            }
             for (size_t i = 0; i < worldSnapshot["plots"].a.size() && unit < 0; ++i) {
                 const J &p = worldSnapshot["plots"][i]; int own = 0, id = -1;
                 for (size_t u = 0; u < p["units"].a.size(); ++u) if (p["units"][u]["owner"].num() == player) { ++own; id = (int)p["units"][u]["id"].num(); }
+                if (own) { J c = J::object(); c["unit"] = id; c["own"] = own; c["plot"] = numbers(p["x"].num(), p["y"].num()); c["city"] = p.has("city"); c["screen"] = screen((int)p["x"].num(), (int)p["y"].num()).json(); considered.add(c); }
                 if (own != 1 || !p["visible"].boolean() || p.has("city")) continue;
                 Vec from = screen((int)p["x"].num(), (int)p["y"].num());
                 if (from.x < 0 || from.y < 0 || from.x >= renderer.width || from.y >= renderer.height) continue;
                 for (size_t c = 0; c < legal["commands"].a.size(); ++c) {
                     const J &o = legal["commands"][c];
-                    if (o["type"].str() != "move" || o["unit"].num() != id) continue;
+                    if ((o["type"].str() != "move" && o["type"].str() != "move_to") || o["unit"].num() != id) continue;
                     Vec to = screen((int)o["x"].num(), (int)o["y"].num());
                     if (to.x < 0 || to.y < 0 || to.x >= renderer.width || to.y >= renderer.height) continue;
                     unit = id; ux = (int)p["x"].num(); uy = (int)p["y"].num(); tx = (int)o["x"].num(); ty = (int)o["y"].num(); break;
                 }
             }
+            report["considered"] = considered;
             require(unit >= 0, "C5t map click: no own single unit with an on-screen legal move");
             report["unit"] = unit; report["from"] = numbers(ux, uy); report["to"] = numbers(tx, ty);
             J select = press("select", screen(ux, uy), false);
