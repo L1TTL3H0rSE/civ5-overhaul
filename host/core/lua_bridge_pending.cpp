@@ -113,8 +113,38 @@ const Cl8ReadList cl16WindowReads[] = {
     {"Map"," GetPlotByIndex GetPlot PlotXYWithRangeCheck "},
     {"Player"," GetOthersGreatWorks "},
     {"Unit"," LastMissionPlot GetSquadNumber "},
-    {"Game"," IsCorporationFounded "}
+    {"Game"," IsCorporationFounded "},
+    // CL25 (item 3): CP TechPanel's building tooltip (InfoTooltipInclude.lua:1536 GetHelpTextForBuilding):
+    // Player.GetTradeBuildingModifier -> CvPlayerTraits::GetTradeBuildingModifier, a const getter, no argument.
+    {"Player"," GetTradeBuildingModifier "}
 };
+// CL25 (item 2, C5t Q1 "stale_in_decision"): the client's team-knowledge snapshot (C5t client/src/sv_snapshot.lua), read
+// inside a returned decision. Const getters only; reads that index per-team arrays with the argument unchecked
+// (CvPlot isRevealed/isVisible/getRevealed*/getResourceType, CvUnit::isInvisible) are checked by cl25SnapshotRead.
+const Cl8ReadList cl25SnapshotReads[] = {
+    {"Game"," GetActivePlayer GetActiveTeam IsDebugMode GetGameTurn GetGameTurnYear "},
+    {"Player"," GetTeam IsHuman IsObserver GetCapitalCity IsTurnActive GetPlayerColor IsMinorCiv "},
+    {"Map"," GetGridSize IsWrapX IsWrapY GetPlotByIndex "},
+    {"Plot"," GetX GetY GetPlotType GetTerrainType GetFeatureType IsNEOfRiver IsWOfRiver IsNWOfRiver GetRiverEFlowDirection GetRiverSEFlowDirection GetRiverSWFlowDirection GetNumUnits GetUnit GetPlotCity "},
+    {"Unit"," IsDelayedDeath GetOwner GetID GetUnitType GetX GetY IsCombatUnit IsTrade IsEmbarked IsGarrisoned GetDomainType IsBusy GetActivityType GetCurrHitPoints GetMaxHitPoints "},
+    {"City"," GetX GetY GetID GetOwner GetName GetPopulation "}
+};
+bool cl25SnapshotRead(lua_State* L,const char* type,const char* name) {
+    // (team, debug=false): a team slot 0..MAX_TEAMS-1; no debug (all-seeing) form.
+    if((!strcmp(type,"Plot") && (!strcmp(name,"IsRevealed") || !strcmp(name,"IsVisible") || !strcmp(name,"GetRevealedOwner")
+            || !strcmp(name,"GetRevealedImprovementType") || !strcmp(name,"GetRevealedRouteType") || !strcmp(name,"GetResourceType")))
+        || (!strcmp(type,"Unit") && !strcmp(name,"IsInvisible"))) {
+        int top=lua_gettop(L);
+        if(top<2 || top>4 || lua_type(L,2)!=LUA_TNUMBER) return false;
+        double team=lua_tonumber(L,2);
+        if(team<0 || team>=MAX_TEAMS || team!=(int)team) return false;
+        if(top>=3 && !(lua_isboolean(L,3) && !lua_toboolean(L,3)) && !lua_isnil(L,3)) return false;
+        return top<4 || !strcmp(name,"IsInvisible");
+    }
+    for(unsigned i=0;i<sizeof cl25SnapshotReads/sizeof *cl25SnapshotReads;++i)
+        if(!strcmp(type,cl25SnapshotReads[i].type) && strstr(cl25SnapshotReads[i].names,(" "+std::string(name)+" ").c_str())) return true;
+    return false;
+}
 // CL24: an int32 argument that is an ID row of the given table (VP indexes its arrays with a lower-bound test only).
 bool cl24TableId(lua_State* L,int index,const char* table) {
     if(lua_type(L,index)!=LUA_TNUMBER) return false;
@@ -132,7 +162,11 @@ bool cl22ReplayWrite(lua_State* L,const char* type,const char* name) {
 }
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
     if(!cl15ChoiceIdle()) return false;
-    if(cl12CallbackRead(type,name)) return true;
+    if(cl12CallbackRead(type,name) || cl25SnapshotRead(L,type,name)) return true;
+    // CL25 (item 3): InfoTooltipInclude.lua:1535 Game.IsWorldWonderClass(buildingClass) -> GC.getBuildingClassInfo
+    // (bounds-checked, with a PRECONDITION) -> a BuildingClasses ID.
+    if(!strcmp(type,"Game") && !strcmp(name,"IsWorldWonderClass"))
+        return lua_gettop(L)==1 && cl24TableId(L,1,"BuildingClasses");
     if(!strcmp(type,"Player") && !strcmp(name,"GetEspionageSpies")) {
         if(lua_gettop(L)!=1) return false;
         lua_getglobal(L,"Players");lua_rawgeti(L,-1,core->player);bool active=lua_rawequal(L,1,-1)!=0;lua_pop(L,2);
@@ -368,7 +402,9 @@ int cl8NativeCall(lua_State* L) {
                 && cl20LeaderNotTrade(leaderState) && !core->engine.response.active;
             bool parties=!strcmp(type,"Deal") && (!strcmp(name,"SetFromPlayer") || !strcmp(name,"SetToPlayer"))
                 && leaderState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
-            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name),"CL8 operation refused while pending");
+            // CL25 (item 2): the client's snapshot reads outside a response transaction (the leader/reply window as returned).
+            bool snapshot=!core->engine.response.active && cl25SnapshotRead(L,type,name);
+            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name) || snapshot,"CL8 operation refused while pending");
             if(spies) {
                 requireCore(lua_gettop(L)==1,"CL12 espionage read requires only the pending recipient receiver");
                 lua_getglobal(L,"Players");lua_rawgeti(L,-1,recipient);
