@@ -1,3 +1,47 @@
+# C5u
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 20 October 2026, bundles cl24 then cl25.**
+- cl24: SHA256SUMS 0 failures, civ5core64 `3348ee8d…` (17/17).
+- cl25: landed 13:52, SHA256SUMS 17/17, 0 failures, civ5core64 `ed4fb2a2…`; CONTRACT rows 57 (in force), 58, 59.
+
+Decision 157: the client's T134 TechTree stop (C5t Q5), the gates C5t did not run, cl25's map moves and decision
+snapshots. Questions: [c5u-open-questions.md](../client/spec/c5u-open-questions.md) (Q1–Q4); evidence
+`stand/evidence/c5u-m4.json`.
+
+- **TechTree T134 clickable: YES. The cause was the client's.**
+  - Per-button census inside the T134 window (d01/d02): TechTree's own locals, read through its CloseButton handler's
+    upvalues, equal the active player's reads for all 82 techs. `g_activePlayer` is the active player and science is
+    enabled. 68 TechButtons carry the left click (3 available + 65 unavailable, shift-clickable).
+  - `m2Ownership` did not list `techtree.xml` (nor `eventchoicepopupcity.xml`) as screen HUD, so the opened chooser
+    was never drawn and `find()` rejected its clickable buttons. The bounded rejection list was filled by researched
+    buttons ("no click callback"), which hid the reason. Both files are now screen-HUD owned.
+  - Inside the returned choice the click needs the engine's own CL9 `Network.SendResearch` (row 55). The client now
+    hands the call to it (plain submit is refused there). m4b: Optics TechButton → one `research_choice`, ok.
+- **M4 8/10 on cl24 (T130–T137): TechTree at T134, production at T135 and T137.**
+  - **T138 stops: CL-запрос (Q3).** EUI CityView.lua:1189 calls `UI.SelectCity` after the production click (another
+    city has no order). Neither the client nor the core (cl24, cl25) provides it; C4-NATIVEUI-10 forbids a stand-in.
+  - T139 city event, (7,12) Back, the T140 save, both reloads and the repeat pair: NOT RUN on the T140 path.
+- **Gates (build-07, exe `1ec4a028…`, cl24): PASS.**
+  - M1 707/707, self-test 0, P2 `8f206612…` ×3; SV 915/22/131 (unchanged); 7 schema suites + self-tests 14/14.
+  - M2 120/125 (lost 0, add-ins 21/19); M3 2/2 decisions + 5/5 actions → H130.
+  - R129 `b45766e9…`, H130 `a0c26a88…` = C5s/C5t in the gate and in d01, d02, m4a, m4b. Audit C5b 0 in all.
+  - `--sv-camera` stays opt-in: the gate's M2/M3 runs take the plain path.
+- **cl25 used: YES (run w25, M4 T130–T136 + idle T137; previews 34).**
+  - **Map → command: YES (row 57).** The map click selects fortified warrior 1758 on (67,31) (InGame `ClickSelect` →
+    `UI.LocationSelect`). The core offers 5 path commands without a wake, the right release over (67,30) submits the
+    offer, outcome ok, and the unit stands on (67,30).
+  - **Row 58: `stale_in_decision` removed for CL25+ bundles.** The snapshot is re-read once on entering a returned
+    decision. 44 world frames, 0 stale, 29 from in-decision snapshots, 0 errors; R129/H130 unchanged, audit 0.
+  - **Save at T137** (GameMenu → SaveMenu, c5rt `721c2674…`) and **reload (r25, `fresh-reload`): YES.** Fresh-process
+    load (gen 0) and same-process reload (gen 1) PASS and close cleanly; owner listing equal. Save = fresh = reload on
+    observation, ui and hud, hash-bound journals equal; `hud_controls` differ only in `CurrentTime` (as C5s).
+  - **Repeat (w25b vs w25):** **YES.** w25 = w25b (same exe, cl25) on all 37 checkpoints, R129/H130 included; w25b repeats the map move (1758 → (67,30)) and the T137 save (save file bytes differ by the save name/time; state checkpoints equal); audit 0.
+  - T138 stops on cl25 as on cl24 (Q3), so the save point is T137, not T140.
+- **Camera (item 4): NOT RUN** (time). CP InGame's only camera handlers are the edge controls
+  `ScrollTop/Bottom/Left/Right` (mouse enter/exit → `Events.SerialEventCameraStartMoving*/StopMoving*`). Arrow keys and
+  the zoom wheel have no InGame Lua handler (exe camera). No contract gives the strategic pan/zoom response.
+- **Previews** (1917×1060): host/work/astra/20261020-c5u (E:).
+
 # CL24
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 154: the client's M4 stop at T134 (C5s Q4,
