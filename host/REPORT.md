@@ -1,3 +1,48 @@
+# LA1
+
+**DONE (static) — Claude Code, Opus 5.5, 20 October 2026.** Decision 164: the constant and enumeration tables the
+original Lua of a long game reads, against who defines them — so the next chooser does not stop on a nil constant the
+way TechTree stopped on `PopupPriority.InGameUtmost` at T134 (C5s Q3.3). No native core, no build. Tool
+`host/lua_audit/constants.py` (+ `la1_gaps.py` hand notes, `test_constants.py`: 5 tests; with CL28's 10 OK); evidence
+`stand/evidence/la1-constants-audit.json` (468 KB); handoff for C5w `host/lua_audit/la1-handoff.md`.
+
+- **Scope and method.** CL28's input and lexer (259 Lua files, include-closed). A read is `T.K` / `T[*]` / `pairs(T)` on a
+  global `T` — locals, parameters and loop variables excluded, `local PopupPriority = PopupPriority` style aliases followed
+  (EUI SocialPolicyPopup/CityStateDiploPopup). Providers from source: VP `CvLuaEnums.cpp`/`CvLuaGameInfo.cpp` (registered on
+  the root by `civ5core_lua_attach`, copied into every context after the client's constants, so they win), the client's
+  constant builders (`ui.cpp constants()`, `environment.cpp menuConstants()`, `lua_host.cpp` additions with their profile
+  conditions), globals the original Lua assigns, and the `PopupPriority` enumeration of `client/spec/c7c-popup-data.json`.
+  DB-built keys checked against the owner's VP debug database (read-only, sha256 in the evidence).
+- **66 tables, 934 keys read (5,281 sites):** есть 568, built from the DB 263, Lua-defined 2, nil 101 — **83 the client's**
+  (67 keys of exe tables the client stands in for + 16 keys of 3 tables nobody defines), **18 nil in the original too**
+  (Civ BE leftovers in DLL/DB tables, two original typos, 2 `PopupPriority` names outside the enumeration).
+- **The 45 DLL tables are complete** for what the UI reads (ButtonPopupTypes 75 keys, InterfaceModeTypes, NotificationTypes
+  from the DB …). ContextPtr: 16 methods, all handled.
+- **Client nil, in blocking windows: 8 names in 10 windows.** `PopupPriority` — the client sets 17 of 70 values;
+  `SocialPolicy` (SocialPolicyPopup, ChooseIdeology, ChoosePantheon, ChooseReligion, ChooseArchaeology), `eUtmost`
+  (ChooseFreeItem), `DiploVote`, `VoteResults` (Congress), `GenericPopup` (city fate) are nil and passed to
+  `UIManager:QueuePopup` — the TechTree stop again. Plus `Keys.H/VK_LEFT/VK_RIGHT` in CityView (silent compares).
+  29 `PopupPriority` keys are nil in all, 21 of them in informational windows.
+- **Contract mismatch found:** the surface contract converts the `QueuePopup` priority with `lua_tointeger` (nil → 0,
+  C2-POPUP-02), the client uses `luaL_checknumber` (`lua_host.cpp:1267`) — the original queues nil-priority popups
+  (`GreatWorkPopup`, `Priority_GreatPersonReward`) at 0, the client raises.
+- **Missing tables:** `GameViewTypes` (InGame.lua:1307, every view change), `EndGameTypes` (EndGameMenu: the end of the
+  game), `NetKicked` (MP). Values are exe-only — a contract request for the analyst. `Keys`: 38 keys missing (Win32
+  values); `WorldView.lua:189 wParam >= Keys["0"]` raises on every key press with the Squads mod on.
+- **CL28's 65 client gaps, annotated 65/65:** 21 already have a provider (CL28's `"UI.X"` literal scan missed m2_yield,
+  m2_nativeui stems, the core's `CL6_PREGAME_READERS` X-macro, m2_settings); in the long game 15 client effects, 8 core
+  routes, 4 to measure (no stubs: PLACE_UNIT, SaveMap, replay); 17 MP/hotseat/debug only. Blocking-window ones:
+  `UI.UpdateCityScreen` (CityView), `UI.OnHumanDemand`, `UI.OnHumanOpenedTradeScreen` (leader root),
+  `UI.ChangeStartDiploRepeatCount` (Congress), `UI.AddPopup`, `UI.DoWhatDoesAIWant/DoWhatWillAIGive` (DiploTrade).
+- **E25, 3 ambiguous receivers:** 2 resolved (`IsWater` → Plot, `GetOriginalOwner` → City); `CanRangeStrikeAt` stays
+  City *and* Unit — a real runtime alternative in Bombardment.lua, engine side.
+- **Limits.** Static (reachability not claimed); exe tables without a contract (Keys, Mouse, the three missing tables): a
+  key is assumed to exist because the original UI reads it, minus evident typos; the client-table parser knows three C++
+  forms; the DB is the owner's 19 October cache, not the client profile's snapshot.
+- Disk: E:\civ5-la1-20261020 (drafts, ~60 KB); nothing written on C: except the worktree files; nothing run natively.
+
+---
+
 # S2a
 
 **DONE — CLIENT 3D preparation (Claude Code, Opus 5.5), 20 October 2026.** S2 steps 1–3 of `client/spec/3d/c6i-handoff.md`
