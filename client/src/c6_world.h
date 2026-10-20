@@ -29,4 +29,5 @@ class C6MeasuredSnapshot {
 class LuaHost;
 struct Node;
 J c6MeasuredWorldTuple(LuaHost &host, const J &cube, lua_State *L, Node *context);
+J c6MeasuredCamera(const J &binding, double physicalW, double physicalH);
 }

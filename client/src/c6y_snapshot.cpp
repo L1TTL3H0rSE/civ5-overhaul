@@ -41,4 +41,27 @@ J c6MeasuredWorldTuple(LuaHost &host,const J &cube,lua_State *L,Node *context) {
     entry["count"]=entry["count"].num()+1;
     return result;
 }
+// C5s (stage 3): the C6n measured main camera as an explicitly named fixture (A6-r5c-idle-1), served only beside a
+// MEASURED-SNAPSHOT C6k binding (same save, same T129 idle phase). The measured viewport is 1914x1051; the stored
+// matrices are kept and NDC is mapped to this client's physical renderer size (aspect differs, open question Q-C5S-3).
+J c6MeasuredCamera(const J &binding,double physicalW,double physicalH) {
+    require(binding["status"].str()=="MEASURED-SNAPSHOT","C6n camera fixture needs the qualified C6k snapshot");
+    Bytes bytes=readFile("client/spec/c6n-camera.json");J camera=parseJson(std::string(bytes.begin(),bytes.end()));
+    require(camera["schema"].str()=="c6n-camera-snapshot/1" && camera["inputs"]["save_sha256"].str()=="613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff","C6n camera snapshot identity");
+    const J &snapshot=camera["snapshots"][0],&v=snapshot["values"];
+    require(snapshot["id"].str()=="A6-r5c-idle-1" && v["camera_image_count"].num()==1 && !v["wrap_x"].boolean(),"C6n one nonwrapping camera image");
+    J out=J::object();
+    const char *names[]={"view","projection"};
+    for(int m=0;m<2;++m) {
+        const J &flat=v[names[m]];require(flat.a.size()==16,"C6n flat 4x4 matrix");J rows=J::array();
+        for(int r=0;r<4;++r) rows.add(numbers(flat[4*r].num(),flat[4*r+1].num(),flat[4*r+2].num(),flat[4*r+3].num()));
+        out[names[m]]=rows;
+    }
+    out["viewport"]=numbers(physicalW,physicalH);out["extents"]=numbers(0,0,0,0);out["render_in_world"]=false;
+    out["copy_translations"]=J::array();out["copy_translations"].add(v["camera_image_translation"]);
+    out["fixture"]=snapshot["id"];out["semantic_sha256"]=snapshot["semantic_sha256"];
+    out["measured_viewport"]=numbers(v["viewport"]["width"].num(),v["viewport"]["height"].num());
+    return out;
 }
+}
+

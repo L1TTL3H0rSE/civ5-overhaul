@@ -162,7 +162,9 @@ class M3Input {
         bool diplomacy = before["phase"].str() == "diplomacy"; row["diplomacy"] = diplomacy;
         bool choice = lua.providerState["m3_pending"].boolean() && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
         row["mandatory_choice"] = choice;
-        row["stamp"] = diplomacy ? m3PendingStamp(before, lua.coreHandle) : commandStamp(before, lua.coreHandle);
+        // CL22 reply window: no command is offered (phase "initial"); its BackButton click carries no command stamp.
+        bool reply = lua.providerState["cl22_reply_window"].boolean(); row["cl22_reply_window"] = reply;
+        row["stamp"] = diplomacy ? m3PendingStamp(before, lua.coreHandle) : reply ? J() : commandStamp(before, lua.coreHandle);
         if (diplomacy) {
             // R6/CL8: DiscussionDialog ButtonK stages iButtonID K (DiscussionDialog.lua OnButtonK); Back/Cancel stage 0.
             int matches = 0, button = control->id.size() > 6 && control->id.compare(0, 6, "Button") == 0 ? atoi(control->id.c_str()+6) : 0;
@@ -190,7 +192,7 @@ class M3Input {
                     manager["ctrl"] = (message.wParam&MK_CONTROL) != 0; manager["shift"] = (message.wParam&MK_SHIFT) != 0;
                     manager["num_pointers"] = 1;
                     input["mouse_pos"] = logical.json(); input["num_pointers"] = 1;
-                    if (!diplomacy && !choice) lua.syncCoreInput(); windowInput(ui, message);
+                    if (!diplomacy && !choice && !reply) lua.syncCoreInput(); windowInput(ui, message);
                 }
                 TranslateMessage(&message); DispatchMessageW(&message);
             }
@@ -307,6 +309,32 @@ class M3Input {
         dry["end_turn"] = query("actioninfopanel.xml","EndTurnButton",0,0,false,false);
         dry["resume_rows"] = lua.effects["c5n_resume_rows"];
         return dry;
+    }
+    // CL22 (CONTRACT row 48): an answer whose speaker replied opens the reply window (CL22.LeaderReplyOpened) instead
+    // of leaving the leader view. The reply reaches the original DiscussionDialog through dispatch; its own BackButton
+    // (OnBack -> UI.RequestLeaveLeader, no command) closes it; only then does the turn continue.
+    void continueAfterAnswer(const std::string &tag, J &step) {
+        J opened = m3ReplyOpened(lua);
+        if (opened.type == J::Object) {
+            J reply = J::object(); reply["opened"] = opened; reply["dispatch"] = J::array();
+            for (int i = 0; i < 8; ++i) { int r = m3DispatchReply(lua); reply["dispatch"].add(r); if (!r) break; }
+            require(reply["dispatch"].a.size() >= 2 && reply["dispatch"][0].num() == 1 && reply["dispatch"].a.back().num() == 0, "CL22 reply delivery did not end with 0: " + reply["dispatch"].dump());
+            reply["legal"] = readCore(lua, "civ5core_legal_commands"); reply["ui_state"] = readCore(lua, "civ5core_ui_state");
+            reply["dialog"] = J::object();
+            const char *ids[] = {"LeaderSpeech", "BackButton", "Button1"};
+            for (int i = 0; i < 3; ++i) reply["dialog"][ids[i]] = control("discussiondialog.xml", ids[i]);
+            step["reply"] = reply; checkpoint(tag+"-reply"); frame(tag+"-reply"); save();
+            lua.providerState["cl22_reply_window"] = true;
+            try { click(tag+"-reply-back", find("discussiondialog.xml","BackButton",0,0,false,false), "", false); }
+            catch (...) { lua.providerState["cl22_reply_window"] = false; throw; }
+            lua.providerState["cl22_reply_window"] = false;
+            m3ReplyOpened(lua);
+            J closed = J(); J &rows = lua.effects["civ5core_ui_drain_callbacks"];
+            for (size_t i = 0; i < rows.a.size(); ++i) if (rows[i]["name"].str() == "CL22.LeaderReplyClosed") closed = rows[i];
+            require(closed.type == J::Object, "CL22 reply BackButton did not close the reply window");
+            step["reply"]["closed"] = closed; step["reply"]["leaving"] = lua.providerState["cl8_leaving"]; save();
+        }
+        m3ContinueTurn(lua);
     }
     // C5o M4: a returned T130+ production choice, answered as Library at R129: the original production
     // notification opens CityView, then the first rendered, enabled original list item (train/construct) is clicked.
@@ -434,12 +462,15 @@ class M3Input {
                             if (id && legal["phase"].str() == "diplomacy" && owner) {
                                 steps.a.back()["answer"] = std::string(xml) + " " + id;
                                 click(tag+"-answer", find(xml, id, 0,0,false,false), "diplomacy_choice", true);
-                                m3ContinueTurn(lua); continue;
+                                continueAfterAnswer(tag, steps.a.back()); continue;
                             }
                             throw std::runtime_error("C5o M4 UNANSWERABLE: returned decision " + lua.providerState["m3_decision_kind"].dump() +
                                 " " + legal["diplomacy"].dump() + " offered " + steps.a.back()["offered"].dump() +
                                 "; the C5d answer gate needs the offered request each original control stages (no contract row maps them)");
                         }
+                        // C5s: as at R129 (C5j), the returned choice first gets the copied callbacks only, so the original
+                        // NotificationPanel has built the blocking notification's button before it is clicked.
+                        if (lua.providerState["c5s_choice_after_continuation"].boolean()) { lua.providerState.o.erase("c5s_choice_after_continuation"); lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); frame(tag+"-returned"); }
                         // C5r: a returned research (1) or city-event (26) choice opens through its blocking notification.
                         int returned = (int)lua.providerState["m3_blocking_type"].num(2);
                         if (returned == 1 || returned == 26) { answerNotification(tag, steps, returned); continue; }
@@ -499,7 +530,7 @@ class M3Input {
     M3Input(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) {}
     void run() {
         report["schema"] = "C5d-original-controls-1"; report["status"] = "RUNNING"; report["actions_completed"] = 0;
-        report["decisions_completed"] = 0; report["live_refusals"] = J::array();
+        report["decisions_completed"] = 0; report["live_refusals"] = J::array(); report["cl22_replies"] = J::array();
         report["attempts"] = J::array(); report["input_path"] = "PostMessageW(own HWND) -> shared windowInput -> UI::mouse -> original registered Lua handler";
         report["real_game_reference"] = "NOT RUN"; report["native_cross_buffer_timing"] = "NOT VERIFIED";
         try {
@@ -536,12 +567,14 @@ class M3Input {
                     // The answered France decision is still the suspended boundary: resend its own request.
                     refusal("duplicate", J(), lua.providerState["last_command_request"].str());
                 }
-                m3ContinueTurn(lua);
+                J step = J::object(); continueAfterAnswer(phase, step);
+                if (step.has("reply")) report["cl22_replies"].add(step["reply"]);
             }
             bool choice = lua.providerState["m3_pending"].boolean() && lua.providerState["m3_decision_kind"].str() == "mandatory_choice";
             report["r129_decision_kind"] = lua.providerState["m3_decision_kind"];
             // C5j: the returned mandatory choice keeps the T128 operation open; deliver the copied
             // callbacks only (no raw input/notification update/HUD refresh outside the response).
+            lua.providerState.o.erase("c5s_choice_after_continuation");  // R129 gets its delivery here
             if (choice) { lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); }
             else { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
             J leftover = J::object();

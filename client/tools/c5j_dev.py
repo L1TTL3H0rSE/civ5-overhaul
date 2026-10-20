@@ -27,7 +27,8 @@ def main():
     save = identity(Path(profile['core']['save']['path']))
     command = [out / 'client.exe', '--m2', '--profile', out / profile_name, '--install', GAME, '--mods', MODS,
                '--physical', physical, '--save', save['path'], '--core-output', core] + (
-               [] if 'hud' in sys.argv[4:] else ['--m2-resume', '--m3'])  # C5o: 'hud' = T128 HUD frames only (H08)
+               [] if 'hud' in sys.argv[4:] else ['--m2-resume'] if 'resume' in sys.argv[4:] else ['--m2-resume', '--m3'])
+    # C5o: 'hud' = T128 HUD frames only (H08); C5s: 'resume' = the static T129 resume (C6y's qualified snapshot, stage 3)
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0', CIV5_STATE_DUMP='1')
     disk_gate('core')
     started = time.time()
