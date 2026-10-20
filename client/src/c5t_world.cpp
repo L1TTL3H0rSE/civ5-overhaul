@@ -244,7 +244,7 @@ class MapClick {
     // C5v stage 3 (a): the original camera controls - CP InGame edge buttons (mouse move onto them -> eMouseEnter ->
     // SerialEventCameraStartMoving*, back to the centre -> eMouseExit -> Stop*) and VP WorldView arrow keys.
     template<class Start, class Stop> J hold(const std::string &name, Start start, Stop stop, int updates) {
-        J row = J::object(); row["step"] = name; size_t events = lua.effects["native_event_requests"].a.size();
+        J row = J::object(); row["step"] = name; size_t events = lua.effects["native_event_requests"].a.size(), calls = lua.calls.a.size();
         Vec pan0 = svPair(worldCamera["pan"]); J banners0 = c5tBannersDrawn(ui);
         start(); lua.pump(); row["motion_after_start"] = lua.providerState["c5v_camera_motion"];
         for (int i = 0; i < updates; ++i) { c5tWorldUpdate(ui, lua); lua.pump(); }
@@ -258,19 +258,36 @@ class MapClick {
         Vec pan1 = svPair(report["frames"][name]["camera_pan"]); row["pan_before"] = pan0.json(); row["pan_after"] = pan1.json();
         row["pan_delta"] = numbers(pan1.x - pan0.x, pan1.y - pan0.y);
         J banners1 = report["frames"][name]["banners"]; row["banner_shift"] = J::array();
-        for (size_t i = 0; i < banners0["banners"].a.size(); ++i)
-            for (size_t k = 0; k < banners1["banners"].a.size(); ++k)
-                if (banners0["banners"][i]["instance"].dump() == banners1["banners"][k]["instance"].dump()) {
-                    const J &a = banners0["banners"][i]["screen"], &b = banners1["banners"][k]["screen"];
-                    if (a.a.size() >= 2 && b.a.size() >= 2) row["banner_shift"].add(numbers(b[0].num() - a[0].num(), b[1].num() - a[1].num()));
-                }
+        for (size_t i = 0; i < banners0["banners"].a.size() && i < banners1["banners"].a.size(); ++i) {
+            const J &a = banners0["banners"][i]["screen"], &b = banners1["banners"][i]["screen"];
+            if (a.a.size() >= 2 && b.a.size() >= 2) row["banner_shift"].add(numbers(b[0].num() - a[0].num(), b[1].num() - a[1].num()));
+        }
+        row["callbacks"] = J::array();
+        for (size_t i = calls; i < lua.calls.a.size(); ++i)
+            if (lua.calls[i]["api"].str() == "Lua.callback" && row["callbacks"].a.size() < 8) row["callbacks"].add(lua.calls[i]);
+        row["edges"] = J::array(); edgeState(ui.root, row["edges"]);
         return row;
     }
     void move(Vec logical) {
         Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
         lua.providerState["native_ui"]["mouse_pos"] = logical.json(); ui.mouse(receiver, WM_MOUSEMOVE, logical, Rect(0, 0, ui.screen.x, ui.screen.y));
     }
-    bool key(unsigned msg, int vk) { Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; return ui.input(receiver, msg, vk, 0); }
+    // Keys go to the contexts' input handlers in UI::input order (as the C5t map messages): UI::input itself ends at the
+    // first visible ConsumeMouse control, so in the HUD no key reaches WorldView (open question in c5v-open-questions.md).
+    J lastKey;
+    bool key(unsigned msg, int vk) {
+        Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; bool handled = false;
+        Node *h = inputHandlers(ui, receiver, msg, vk, 0, handled);
+        lastKey = J::object(); lastKey["handler"] = h ? J(h->instance) : J(); lastKey["handled"] = handled;
+        return handled;
+    }
+    static void edgeState(Node *n, J &out) {
+        if (n->id.compare(0, 6, "Scroll") == 0 && n->id.size() <= 12 && (n->id == "ScrollTop" || n->id == "ScrollBottom" || n->id == "ScrollLeft" || n->id == "ScrollRight")) {
+            J e = J::object(); e["id"] = n->id; e["rect"] = n->rect.json(); e["visible"] = n->visible(); e["hover"] = n->hover;
+            e["enter"] = n->callbacks.count(5) != 0; e["exit"] = n->callbacks.count(6) != 0; e["void1"] = n->void1; out.add(e);
+        }
+        for (size_t i = 0; i < n->children.size(); ++i) edgeState(n->children[i], out);
+    }
     J camera() {
         J out = J::object(), steps = J::array(); const int updates = 8;
         Vec centre(floor(ui.screen.x / 2), floor(ui.screen.y / 2));
@@ -282,7 +299,9 @@ class MapClick {
         }
         struct Arrow { const char *name; int vk; } arrows[] = {{"left", VK_LEFT}, {"up", VK_UP}};
         for (const Arrow &a : arrows) {
-            int vk = a.vk; steps.add(hold(std::string("camera-key-") + a.name, [&] { key(WM_KEYDOWN, vk); }, [&] { key(WM_KEYUP, vk); }, updates));
+            int vk = a.vk; J downKey, upKey;
+            J row = hold(std::string("camera-key-") + a.name, [&] { key(WM_KEYDOWN, vk); downKey = lastKey; }, [&] { key(WM_KEYUP, vk); upKey = lastKey; }, updates);
+            row["key_down"] = downKey; row["key_up"] = upKey; steps.add(row);
         }
         out["steps"] = steps; out["updates_per_hold"] = updates; out["declared_pan_per_update"] = C5V_PAN_PER_UPDATE;
         out["zoom"] = worldCamera["zoom"]; return out;
@@ -297,8 +316,11 @@ class MapClick {
             "priority=v.HotKeyPriority or 0,hotkey_alt=v.HotKeyAlt} end end table.sort(out,function(a,b) return a.id<b.id end) return out");
     }
     static int vkOf(const std::string &hotkey) {
-        if (hotkey.compare(0, 3, "KB_") != 0) return -1;
-        std::string k = hotkey.substr(3);
+        std::string k = hotkey;
+        if (k.find('-') != std::string::npos && k.size() > 1) k = k.substr(k.rfind('-') + 1);  // modifiers are separate columns
+        if (k == "Space Key") return VK_SPACE;
+        if (k == "Backspace") return VK_BACK;
+        if (k.compare(0, 3, "KB_") == 0) k = k.substr(3);
         if (k.size() == 1 && ((k[0] >= 'A' && k[0] <= 'Z') || (k[0] >= '0' && k[0] <= '9'))) return k[0];
         if (k == "SPACE") return VK_SPACE;
         if (k == "BACKSPACE") return VK_BACK;
@@ -311,7 +333,7 @@ class MapClick {
         J row = J::object(); row["step"] = name; row["vk"] = vk;
         size_t commands = lua.effects["cl5_commands"].a.size();
         row["head"] = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1}")["id"];
-        bool handled = key(WM_KEYDOWN, vk); key(WM_KEYUP, vk); lua.pump(); row["lua_handled"] = handled;
+        bool handled = key(WM_KEYDOWN, vk); row["key_down"] = lastKey; key(WM_KEYUP, vk); lua.pump(); row["lua_handled"] = handled;
         if (!handled) {
             J ids = J::array();
             for (size_t i = 0; i < keys.a.size(); ++i)
