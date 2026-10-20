@@ -9,8 +9,15 @@ struct Fpk {
     Bytes data;
     std::vector<Entry> entries;
     size_t tableEnd;
-    explicit Fpk(const std::string &path);
+    // C5w: the VFS maps packages read-only (file-backed pages, not private commit); data stays empty then.
+    const Byte *base;
+    size_t length;
+    void *mapping;
+    explicit Fpk(const std::string &path, bool mapped = false);
     explicit Fpk(const Bytes &bytes);
+    ~Fpk();
+    Fpk(const Fpk &) = delete;
+    Fpk &operator=(const Fpk &) = delete;
     void parse();
     Bytes extract(const std::string &name) const;
 };
@@ -68,6 +75,7 @@ class Vfs {
     Font &font(const std::string &name);
     Xml xml(const std::string &path);
     const J *context(const std::string &instance) const;
+    J memoryStats() const; // C5w: whole FPK files and decoded textures kept (MB)
 };
 J orderMounts(const J &registered);
 int namedStyleIndex(const std::vector<std::string> &names, const std::string &requested);

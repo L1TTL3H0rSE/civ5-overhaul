@@ -1,25 +1,45 @@
 #include "assets.h"
 namespace c3 {
-Fpk::Fpk(const std::string &path) : data(readFile(path)) {
+Fpk::Fpk(const std::string &path, bool mapped) : base(NULL), length(0), mapping(NULL) {
+    if (mapped) {
+        HANDLE file = CreateFileW(wide(path).c_str(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+        require(file != INVALID_HANDLE_VALUE, "FPK open " + path);
+        LARGE_INTEGER size; BOOL sized = GetFileSizeEx(file, &size);
+        mapping = sized && size.QuadPart > 0 ? CreateFileMappingW(file, NULL, PAGE_READONLY, 0, 0, NULL) : NULL;
+        CloseHandle(file);
+        require(mapping != NULL, "FPK mapping " + path);
+        base = (const Byte *)MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, 0); length = (size_t)size.QuadPart;
+        require(base != NULL, "FPK view " + path);
+    } else {
+        data = readFile(path); base = data.empty() ? NULL : &data[0]; length = data.size();
+    }
     parse();
 }
-Fpk::Fpk(const Bytes &bytes) : data(bytes) {
+Fpk::Fpk(const Bytes &bytes) : data(bytes), base(bytes.empty() ? NULL : &data[0]), length(data.size()), mapping(NULL) {
     parse();
+}
+Fpk::~Fpk() {
+    if (mapping) { UnmapViewOfFile(base); CloseHandle(mapping); }
+}
+static unsigned le32(const Byte *b, size_t size, size_t at) {
+    require(at + 4 <= size, "FPK u32 bounds");
+    return b[at] | b[at + 1] << 8 | b[at + 2] << 16 | (unsigned)b[at + 3] << 24;
 }
 void Fpk::parse() {
-    require(data.size() >= 14 && u32(data, 0) == 6 && memcmp(&data[4], "FPK_", 4) == 0 && u16(data, 8) == 0,
+    const Byte *d = base; const size_t size = length;
+    require(size >= 14 && le32(d, size, 0) == 6 && memcmp(d + 4, "FPK_", 4) == 0 && (le32(d, size, 8) & 0xffff) == 0,
             "unsupported FPK header");
-    unsigned count = u32(data, 10);
-    require(count <= data.size() / 20, "FPK entry count");
+    unsigned count = le32(d, size, 10);
+    require(count <= size / 20, "FPK entry count");
     size_t p = 14;
     std::set<std::string> names;
     for (unsigned i = 0; i < count; ++i) {
         Entry e;
         e.table = (unsigned)p;
-        unsigned n = u32(data, p);
+        unsigned n = le32(d, size, p);
         p += 4;
-        require(n && n <= 4096 && p + n <= data.size(), "FPK name bounds");
-        e.name = std::string(data.begin() + p, data.begin() + p + n);
+        require(n && n <= 4096 && p + n <= size, "FPK name bounds");
+        e.name = std::string((const char *)d + p, n);
         p += n;
         require(e.name.find_first_of("/\\\0", 0, 3) == std::string::npos && e.name == lower(e.name) &&
                     names.insert(e.name).second,
@@ -28,11 +48,11 @@ void Fpk::parse() {
             require((Byte)e.name[k] < 128, "unmeasured FPK non-ASCII name");
         unsigned pad = (-n) & 3;
         for (unsigned j = 0; j < pad; ++j)
-            require(p < data.size() && data[p++] == (j ? 0 : pad), "FPK name padding");
-        e.low = u32(data, p);
-        e.high = u32(data, p + 4);
-        e.size = u32(data, p + 8);
-        e.offset = u32(data, p + 12);
+            require(p < size && d[p++] == (j ? 0 : pad), "FPK name padding");
+        e.low = le32(d, size, p);
+        e.high = le32(d, size, p + 4);
+        e.size = le32(d, size, p + 8);
+        e.offset = le32(d, size, p + 12);
         p += 16;
         entries.push_back(e);
     }
@@ -40,22 +60,21 @@ void Fpk::parse() {
     size_t expected = (p + 3) & ~size_t(3);
     for (size_t i = 0; i < entries.size(); ++i) {
         const Entry &e = entries[i];
-        require(e.offset == expected && e.offset <= data.size() && e.size <= data.size() - e.offset,
+        require(e.offset == expected && e.offset <= size && e.size <= size - e.offset,
                 "FPK payload range/order");
         for (; p < e.offset; ++p)
-            require(data[p] == 0, "FPK alignment bytes");
+            require(d[p] == 0, "FPK alignment bytes");
         p = (size_t)e.offset + e.size;
         expected = (p + 3) & ~size_t(3);
     }
-    require(expected == data.size(), "FPK final length");
-    for (; p < data.size(); ++p)
-        require(data[p] == 0, "FPK final padding");
+    require(expected == size, "FPK final length");
+    for (; p < size; ++p)
+        require(d[p] == 0, "FPK final padding");
 }
 Bytes Fpk::extract(const std::string &name) const {
     for (size_t i = 0; i < entries.size(); ++i)
         if (entries[i].name == name)
-            return Bytes(data.begin() + entries[i].offset,
-                         data.begin() + entries[i].offset + entries[i].size);
+            return Bytes(base + entries[i].offset, base + entries[i].offset + entries[i].size);
     throw std::runtime_error("FPK missing entry " + name);
 }
 static std::string hexBytes(const Bytes &b, size_t at, size_t count) {
@@ -492,7 +511,7 @@ Bytes Vfs::read(const std::string &path) {
         std::string pkg = path.substr(0, sep);
         Fpk *&p = packages[pkg];
         if (!p)
-            p = new Fpk(physical(pkg));
+            p = new Fpk(physical(pkg), true);  // C5w: mapped, not copied into private memory
         data = p->extract(path.substr(sep + 2));
     } else
         data = readFile(physical(path));
@@ -696,3 +715,24 @@ void assetSelfTest() {
             "ggxml defaults and fallback");
 }
 } // namespace c3
+namespace c3 {
+static double textureBytes(const Texture &t) {
+    double b = (double)t.raw.capacity() + (double)t.rgba.capacity();
+    for (size_t i = 0; i < t.rgbaMips.size(); ++i) b += (double)t.rgbaMips[i].capacity();
+    return b;
+}
+J Vfs::memoryStats() const {
+    double fpk = 0, decoded = 0;
+    for (std::map<std::string, Fpk *>::const_iterator i = packages.begin(); i != packages.end(); ++i) if (i->second) fpk += (double)i->second->data.capacity();  // mapped packages: 0 private bytes
+    for (std::map<std::string, Texture *>::const_iterator i = images.begin(); i != images.end(); ++i) if (i->second) decoded += textureBytes(*i->second);
+    J row = J::object(); row["fpk_files"] = (double)packages.size(); row["fpk_mb"] = std::floor(fpk / 104857.6) / 10;
+    row["images"] = (double)images.size(); row["images_mb"] = std::floor(decoded / 104857.6) / 10;
+    return row;
+}
+double svArtTextureBytes(const std::map<std::string, std::vector<Texture> > &textures) {
+    double b = 0;
+    for (std::map<std::string, std::vector<Texture> >::const_iterator i = textures.begin(); i != textures.end(); ++i)
+        for (size_t k = 0; k < i->second.size(); ++k) b += textureBytes(i->second[k]);
+    return b;
+}
+}

@@ -25,11 +25,12 @@ def main():
     out.mkdir(exist_ok=True)
     disk_gate('client build')
     env = dict(os.environ, INCLUDE=f'{sdk / "Include"};{vc / "include"};{args.lua_include}')
+    # C5w: SegmentHeap — the process and MSVCR90 heaps return freed memory (the NT/LFH heap kept 1.2-2.9 GB committed free)
     manifest = out / 'client.manifest'
     manifest.write_text('''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
 <dependency><dependentAssembly><assemblyIdentity type="win32" name="Microsoft.VC90.CRT" version="9.0.30729.9635" processorArchitecture="amd64" publicKeyToken="1fc8b3b9a1e18e3b"/></dependentAssembly></dependency>
-<application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware></windowsSettings></application>
+<application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true</dpiAware><heapType xmlns="http://schemas.microsoft.com/SMI/2020/WindowsSettings">SegmentHeap</heapType></windowsSettings></application>
 </assembly>''', encoding='utf-8')
     previous = json.loads((out / 'build.json').read_text()) if args.incremental and (out / 'build.json').exists() else {}
     report = dict(started=time.time(), completed=False, commands=[], inputs={}, memory_gates=[], objects={})

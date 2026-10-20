@@ -148,3 +148,7 @@ J svArtVector(Vfs &v,LuaHost &lua,const J &in) {
     return out;
 }
 }
+namespace c3 {
+double svArtTextureBytes(const std::map<std::string, std::vector<Texture> > &textures);
+double SvArt::textureBytes() const { return svArtTextureBytes(textures); }
+}

@@ -220,7 +220,7 @@ J c5wMemoryMark(const std::string &stage, LuaHost *lua, UI *ui, Renderer *render
         row["nodes"] = n;
         J u = J::object(); u["missing"] = mb(jBytes(ui->missing)); u["contextLoads"] = mb(jBytes(ui->contextLoads));
         u["animationEvents"] = mb(jBytes(ui->animationEvents)); u["tooltipRefresh"] = mb(jBytes(ui->tooltipRefresh));
-        row["ui_mb"] = u;
+        row["ui_mb"] = u; row["vfs"] = ui->vfs.memoryStats();
     }
     if (report) { row["report_mb"] = mb(jBytes(*report)); row["report_top"] = top(*report, 6); }
     c5wAttributeLoaded();
