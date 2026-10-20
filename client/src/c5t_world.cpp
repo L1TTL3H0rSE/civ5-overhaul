@@ -59,14 +59,16 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     if (!worldScene) return J();
     J row = J::object();
     bool pending = lua.providerState["m3_pending"].boolean();
-    double key = (double)lua.effects["cl5_commands"].a.size();
-    // Team knowledge is re-read only outside a returned decision (its Map reads are refused there, CL8) and only after a
-    // command; otherwise the last snapshot is drawn and named as such.
-    if (!pending && lua.coreFailure.empty() && key != worldKey) {
+    // C5u: CONTRACT row 58 (bundle CL25+) admits the snapshot's reads inside a returned decision; there the snapshot is
+    // re-read once on entering the decision. Older bundles refuse them (CL8): the last snapshot is drawn, named stale.
+    const std::string abi = ui.vfs.profile["core"]["abi"].str();
+    bool decisionReads = abi.compare(0, 2, "CL") == 0 && atoi(abi.c_str() + 2) >= 25;
+    double key = 2.0 * lua.effects["cl5_commands"].a.size() + (pending && decisionReads ? 1 : 0);
+    if ((!pending || decisionReads) && lua.coreFailure.empty() && key != worldKey) {
         try { worldSnapshot = svPlotSnapshot(lua); worldKey = key; worldScene->prepare(ui, worldSnapshot, worldCamera); }
         catch (const std::exception &e) { row["snapshot_error"] = e.what(); }
     }
-    row["snapshot_turn"] = worldSnapshot["turn"]; row["snapshot_commands"] = worldKey; row["stale_in_decision"] = pending && worldKey >= 0;
+    row["snapshot_turn"] = worldSnapshot["turn"]; row["snapshot_commands"] = worldKey; row["stale_in_decision"] = pending && !decisionReads && worldKey >= 0; row["decision_reads"] = decisionReads;
     row["snapshot_counts"] = worldSnapshot["counts"]; row["layers"] = worldScene->report["layers"];
     row["render_mode"] = lua.providerState["loaded_state"]["render_mode"];
     if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection")) {
