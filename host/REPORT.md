@@ -23,6 +23,42 @@ as renderer-independent data and checks; no render code, no stack choice (S1d st
 - **Not run:** the native core, the game, any renderer or GPU work, C++ builds. Disk: about 14 MB on E:, C: untouched.
   Role 14a: contracts/vectors only.
 
+---
+
+# RG1
+
+**PARTIAL — standing regression runner (Claude Code, Opus 5.5), 20 October 2026.** Roadmap §6a, stage 3: the regression
+ledger becomes a standing check that outlives sessions. Details: [stand/regress/README.md](../stand/regress/README.md); dry-run
+evidence `stand/evidence/rg1-dryrun-regressions.json`.
+
+- **Runner (`stand/regress/runner.py`).** It starts detached (`Win32_Process.Create` through pythonw, like
+  `launch_claude.py`, with a pid file and a log) and runs one row per probe batch. The probe's own `regressions.py` (cl8
+  ledger contract) supplies the queue, its order and how each row runs. The runner gets the queue with
+  `--only __rg1_queue__` and then runs each row with `--only <row>`. It waits at `host/memory_gate.py` at 4096 MB before
+  each native start; the 1024 MB check inside the process is the engine's own. The ledger is written before and after
+  every row. It records seconds, the runner's memory wait, the probe's own memory waits in the row window, core seconds,
+  status, reason and the receipt hash.
+- **Resuming.** A restart reads the ledger and continues. If the runner was killed while its probe was alive, it waits
+  for that probe and records its result; there is never a second native process. If both were killed, the row is
+  queued again and the interrupted attempt is kept.
+- **Disk (decision 99).** The runner caps its own usage at 40 GiB including a 2 GiB row reserve; at the cap it stops
+  with a reason. After each row only reports remain, and every pruned file's sha256 goes to `pruned.jsonl`.
+- **Slot protocol.** While the PAUSE file exists (path in `config.json`; default `stand/regress/PAUSE`) no new row starts
+  and the running one finishes. `<data>/STOP` ends the runner after the current row. Nothing is ever killed.
+- **`status.py` / `report.py`.** `status.py` shows counts, whether the runner is alive, PAUSE, the current and last row,
+  mean and max durations, total memory waits and a queue estimate. `report.py` writes `stand/evidence/<tag>-regressions.json`
+  in the `regressions` shape of `cl26-regressions-techpanel.json`.
+- **Tests: 6/6 PASS** (`stand/regress/test_runner.py` on the stand-in `fake_core.py`, no native core).
+- **Dry run on the stand-in core: PASS.** 5 queued rows at 45 s each, plus cl2 excluded, started detached. The runner
+  was killed during row-b while its core was alive; after the restart it waited for that core and recorded row-b FAIL
+  (the planted failure). PAUSE was then held for 30 s and no row started. Runner and core were both killed during the
+  dependent pair; after the restart the interrupted attempt was recorded and the pair ran again. Final result
+  PASS 4 / FAIL 1 / NOT RUN 1 (cl2). Data is in `E:\civ5-rg1-20261020`, 73 KB in total.
+- **Real row: NOT RUN.** Free commit was 8.7 GB at 16:35 UTC, but `host/cl26_probe/common.py` only runs from
+  `C:\Dev\_Personal\_Mods\civ5-cl26`. That worktree was removed after the merge, and its storage is
+  `E:\civ5-cl26-20261020`. Recreating it is outside RG1's files. The lead runs the first real batch after CL27, with
+  CL27's probe and bundle (command in the README).
+
 # CL26
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 158: regressions first, C5u's engine request,

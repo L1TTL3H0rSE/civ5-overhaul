@@ -1,0 +1,106 @@
+{
+ "task": "RG1 dry run (stand-in core stand/regress/fake_core.py, no native core)",
+ "generated_utc": "2026-10-20T16:34:34Z",
+ "branch": "",
+ "launch_head": "",
+ "bundle": {
+  "path": "E:\\civ5-rg1-20261020\\dry\\root\\bundle",
+  "sha256sums": null
+ },
+ "regressions": {
+  "counts": {
+   "PASS": 4,
+   "FAIL": 1,
+   "NOT RUN": 1
+  },
+  "runner": {
+   "status": "DONE",
+   "reason": "Queue empty"
+  },
+  "ledgers": {
+   "dry1": {
+    "info": {
+     "path": "E:\\civ5-rg1-20261020\\out\\dry1\\ledger.json",
+     "bytes": 11665,
+     "sha256": "90d039bdf4931d5bb9e536474a357eb1a72a1c2a36c64c647c3cb5c46da2e0b4"
+    },
+    "counts": {
+     "PASS": 4,
+     "FAIL": 1,
+     "NOT RUN": 1
+    },
+    "binaries": [
+     {
+      "path": "E:\\civ5-rg1-20261020\\dry\\root\\bundle\\core.dll",
+      "sha256": "fake"
+     }
+    ]
+   }
+  },
+  "rows": [
+   {
+    "name": "cl2",
+    "status": "NOT RUN",
+    "reason": "Excluded from the runner queue",
+    "ledger": "dry1",
+    "attempts": 0
+   },
+   {
+    "name": "row-a",
+    "status": "PASS",
+    "reason": null,
+    "ledger": "dry1",
+    "seconds": 45.0015287399292,
+    "memory_wait_seconds": 0.9802374839782715,
+    "inner_memory_wait_seconds": 60,
+    "core_seconds": -14.9984712600708,
+    "attempts": 1
+   },
+   {
+    "name": "row-b",
+    "status": "FAIL",
+    "reason": null,
+    "ledger": "dry1",
+    "seconds": 45.001529693603516,
+    "memory_wait_seconds": 0.8843927383422852,
+    "inner_memory_wait_seconds": 60,
+    "core_seconds": -14.998470306396484,
+    "error": "fake failure",
+    "attempts": 1
+   },
+   {
+    "name": "cl5-canonical",
+    "status": "PASS",
+    "reason": null,
+    "ledger": "dry1",
+    "seconds": 45.001654863357544,
+    "memory_wait_seconds": 0.8512370586395264,
+    "inner_memory_wait_seconds": 60,
+    "core_seconds": -14.998345136642456,
+    "attempts": 2
+   },
+   {
+    "name": "cl5-fresh-reload",
+    "status": "PASS",
+    "reason": null,
+    "ledger": "dry1",
+    "seconds": 45.002079486846924,
+    "memory_wait_seconds": 0.8512370586395264,
+    "inner_memory_wait_seconds": 60,
+    "core_seconds": -14.997920513153076,
+    "attempts": 2
+   },
+   {
+    "name": "row-c",
+    "status": "PASS",
+    "reason": null,
+    "ledger": "dry1",
+    "seconds": 45.002145290374756,
+    "memory_wait_seconds": 0.9029560089111328,
+    "inner_memory_wait_seconds": 60,
+    "core_seconds": -14.997854709625244,
+    "attempts": 1
+   }
+  ]
+ }
+}
