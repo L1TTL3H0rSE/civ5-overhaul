@@ -1,0 +1,2121 @@
+{
+ "schema": "lg1-window-map/1",
+ "goal_turn": 189,
+ "db": "E:\\civ5-cl11-20261016\\client-runtime\\client\\out\\core\\modded.db",
+ "cl28": "stand\\evidence\\cl28-lua-api-audit.json",
+ "owner": {
+  "turn": 140,
+  "start_turn": 0,
+  "era": "ERA_CLASSICAL",
+  "classical_known": [
+   "TECH_WRITING",
+   "TECH_MATHEMATICS"
+  ],
+  "beakers": 21.4,
+  "growth": 0.02,
+  "cost_scale": 1.57,
+  "known": [
+   "TECH_AGRICULTURE",
+   "TECH_ANIMAL_HUSBANDRY",
+   "TECH_ARCHERY",
+   "TECH_BRONZE_WORKING",
+   "TECH_CALENDAR",
+   "TECH_HORSEBACK_RIDING",
+   "TECH_MASONRY",
+   "TECH_MATHEMATICS",
+   "TECH_MINING",
+   "TECH_POTTERY",
+   "TECH_SAILING",
+   "TECH_THE_WHEEL",
+   "TECH_TRAPPING",
+   "TECH_WRITING"
+  ]
+ },
+ "lead_ai": {
+  "turn": 128,
+  "start_turn": 0,
+  "era": "ERA_CLASSICAL",
+  "classical_known": [
+   "TECH_WRITING",
+   "TECH_MATHEMATICS",
+   "TECH_CONSTRUCTION",
+   "TECH_IRON_WORKING",
+   "TECH_OPTICS",
+   "TECH_PHILOSOPHY"
+  ],
+  "beakers": 37.0,
+  "growth": 0.02,
+  "cost_scale": 1.57
+ },
+ "era_projection": {
+  "ERA_MEDIEVAL": {
+   "via": "TECH_EDUCATION",
+   "beakers": 1853,
+   "owner_turn": 191,
+   "lead_ai_turn": 154
+  },
+  "ERA_RENAISSANCE": {
+   "via": "TECH_BANKING",
+   "beakers": 7120,
+   "owner_turn": 243,
+   "lead_ai_turn": 203
+  },
+  "ERA_INDUSTRIAL": {
+   "via": "TECH_RIFLING",
+   "beakers": 30639,
+   "owner_turn": 312,
+   "lead_ai_turn": 272
+  },
+  "ERA_MODERN": {
+   "via": "TECH_BIOLOGY",
+   "beakers": 73578,
+   "owner_turn": 355,
+   "lead_ai_turn": 315
+  }
+ },
+ "tech_projection": {
+  "TECH_PRINTING_PRESS": {
+   "owner_turn": 257,
+   "lead_ai_turn": 216
+  },
+  "TECH_CIVIL_SERVICE": {
+   "owner_turn": 223,
+   "lead_ai_turn": 182
+  },
+  "TECH_ARCHAEOLOGY": {
+   "owner_turn": 323,
+   "lead_ai_turn": 283
+  },
+  "TECH_CORPORATIONS": {
+   "owner_turn": 372,
+   "lead_ai_turn": 332
+  }
+ },
+ "summary": {
+  "windows": 80,
+  "with_condition": 80,
+  "with_turn": 68,
+  "not_reachable": 12,
+  "after_goal": 12,
+  "rows": 15,
+  "rows_covered": 8,
+  "rows_needing_save": 5,
+  "rows_not_reachable": 2
+ },
+ "windows": [
+  {
+   "window": "EspionageChoicePopup.lua",
+   "context": "InGame/@addin/d1b6328c-ff44-4b0d-aad7-c657f83610cd/Core Files/New UI/EspionageChoicePopup.lua",
+   "row": 74,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_EVENT_CHOICE"
+   ],
+   "popups": [
+    "BUTTONPOPUP_MODDER_12"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_12": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "era",
+   "condition": "espionage city event (CityEvents.EspionageSetup, 1 row): an own spy (Buildings.ExtraSpies: Scrivener/Great Wall/Parthenon 0.5, White Tower TECH_CIVIL_SERVICE 2) placed in a city; owner bound: first Medieval spy building",
+   "first_turn": 191,
+   "estimate": "ERA_MEDIEVAL via TECH_EDUCATION",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "EventChoicePopup.lua",
+   "context": "InGame/@addin/d1b6328c-ff44-4b0d-aad7-c657f83610cd/Core Files/New UI/EventChoicePopup.lua",
+   "row": 74,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_EVENT_CHOICE"
+   ],
+   "popups": [
+    "BUTTONPOPUP_MODDER_10"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_10": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "organic",
+   "condition": "VP player event (24 Events, 20 without RequiredEra; Eras.EventChancePerTurn 2 Classical / 4 Medieval; EVENT_MIN_DURATION_BETWEEN 10); random",
+   "first_turn": 178,
+   "estimate": "OBSERVED T178 on the R12 organic continuation",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EventChoicePopupCity.lua",
+   "context": "InGame/@addin/d1b6328c-ff44-4b0d-aad7-c657f83610cd/Core Files/New UI/EventChoicePopupCity.lua",
+   "row": 74,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_EVENT_CHOICE"
+   ],
+   "popups": [
+    "BUTTONPOPUP_MODDER_8"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_8": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "seen",
+   "condition": "VP city event (37 CityEvents, CITY_EVENT_MIN_DURATION_BETWEEN 25): CITY_EVENT_NOMADS in Cumae at T139 -> ENDTURN_BLOCKING_EVENT_CHOICE",
+   "first_turn": 139,
+   "estimate": "SEEN T139 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ChooseArchaeology",
+   "context": "InGame/BulkUI/ChooseArchaeology",
+   "row": 72,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_CHOOSE_ARCHAEOLOGY"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_ARCHAEOLOGY"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_ARCHAEOLOGY": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "tech",
+   "condition": "Archaeologist (Units.PrereqTech TECH_ARCHAEOLOGY, Industrial, cost 5150) finishes a dig on RESOURCE_ARTIFACTS (Resources.TechReveal TECH_ARCHAEOLOGY; Technologies.TriggersArchaeologicalSites) -> ENDTURN_BLOCKING_CHOOSE_ARCHAEOLOGY",
+   "first_turn": 323,
+   "estimate": "TECH_ARCHAEOLOGY: 22 techs to research",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "ChooseFaithGreatPerson",
+   "context": "InGame/BulkUI/ChooseFaithGreatPerson",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_FAITH_GREAT_PERSON"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_FAITH_GREAT_PERSON"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_FAITH_GREAT_PERSON": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "era",
+   "condition": "faith great person purchase (Industrial; earlier only via a belief/policy grant)",
+   "first_turn": 312,
+   "estimate": "ERA_INDUSTRIAL via TECH_RIFLING",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "ChooseFreeItem",
+   "context": "InGame/BulkUI/ChooseFreeItem",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_FREE_ITEMS"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "now",
+   "condition": "free great person (policy finisher, wonder, belief); none scheduled",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ChooseIdeology",
+   "context": "InGame/BulkUI/ChooseIdeology",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_CHOOSE_IDEOLOGY"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_IDEOLOGY"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_IDEOLOGY": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "era",
+   "condition": "IDEOLOGY_PREREQ_ERA 4 (Industrial) or 18 policies in 3 branches (owner has 4)",
+   "first_turn": 312,
+   "estimate": "ERA_INDUSTRIAL via TECH_RIFLING",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "ChooseMayaBonus",
+   "context": "InGame/BulkUI/ChooseMayaBonus",
+   "row": 75,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_MAYA_LONG_COUNT"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_MAYA_BONUS"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_MAYA_BONUS": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "never",
+   "condition": "TRAIT_LONG_COUNT (MayaCalendarBonuses) belongs only to CIVILIZATION_MAYA; the owner plays Rome",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "ChoosePantheon",
+   "context": "InGame/BulkUI/ChoosePantheon",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_ADD_REFORMATION_BELIEF",
+    "ENDTURN_BLOCKING_FOUND_PANTHEON"
+   ],
+   "popups": [
+    "BUTTONPOPUP_FOUND_PANTHEON"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_FOUND_PANTHEON": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "era",
+   "condition": "pantheon already founded ~T66 (faith 75 -> 5); the remaining trigger is the reformation belief: an own religion + the Piety finisher (PolicyBranchTypes.EraPrereq ERA_MEDIEVAL)",
+   "first_turn": 191,
+   "estimate": "ERA_MEDIEVAL via TECH_EDUCATION",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "ChooseReligion",
+   "context": "InGame/BulkUI/ChooseReligion",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_ENHANCE_RELIGION",
+    "ENDTURN_BLOCKING_FOUND_RELIGION"
+   ],
+   "popups": [
+    "BUTTONPOPUP_FOUND_RELIGION"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_FOUND_RELIGION": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "faith",
+   "condition": "found religion: a Great Prophet (RELIGION_MIN_FAITH_FIRST_PROPHET 800 x Epic 150 % = 1200; ~917 faith at T140, 16/turn) and a free slot (huge: 7 religions; unknown how many are left)",
+   "first_turn": 158,
+   "estimate": "faith projection T158",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "CityView",
+   "context": "InGame/BulkUI/CityView",
+   "row": 77,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_PRODUCTION"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSEPRODUCTION"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSEPRODUCTION": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "seen",
+   "condition": "production chooser, ENDTURN_BLOCKING_PRODUCTION at T129/T130/T136/T138; city screen controls (purchase, buy plot, sell, focus) on demand",
+   "first_turn": 129,
+   "estimate": "SEEN T129 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "DiploVotePopup",
+   "context": "InGame/BulkUI/DiploVotePopup",
+   "row": 76,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_DIPLO_VOTE"
+   ],
+   "popups": [
+    "BUTTONPOPUP_DIPLO_VOTE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DIPLO_VOTE": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "never",
+   "condition": "NOTIFICATION_DIPLO_VOTE is never added in VP (handled only in CvNotifications); no building has DiplomaticVoting=1 and Buildings has no DiploVoteType, so VoteSources stay inactive; VP diplomatic victory is a League resolution (row 70)",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "PuppetCityPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/PuppetCityPopup.lua",
+   "row": 71,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_CHOOSE_CITY_FATE"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CITY_CAPTURED"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CITY_CAPTURED": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "now",
+   "condition": "human captures a city: needs a war (only Barbarians at T140) and a won city attack; NOTIFICATION -> ENDTURN_BLOCKING_CHOOSE_CITY_FATE",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "LeagueOverviewPopup",
+   "context": "InGame/BulkUI/LeagueOverviewPopup",
+   "row": 70,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_LEAGUE_CALL_FOR_PROPOSALS",
+    "ENDTURN_BLOCKING_LEAGUE_CALL_FOR_VOTES"
+   ],
+   "popups": [
+    "BUTTONPOPUP_LEAGUE_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_LEAGUE_OVERVIEW": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "after",
+   "condition": "NOTIFICATION_LEAGUE_CALL_FOR_PROPOSALS/_VOTES -> ENDTURN_BLOCKING_LEAGUE_CALL_FOR_PROPOSALS/VOTES; first at the founding session, then every 18 turns; special sessions at ERA_INDUSTRIAL / ERA_MODERN (LeagueSpecialSessions.EraTrigger)",
+   "first_turn": 216,
+   "estimate": "LeagueSplash + 0",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "SocialPolicyPopup",
+   "context": "InGame/BulkUI/SocialPolicyPopup",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_FREE_POLICY",
+    "ENDTURN_BLOCKING_POLICY"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSEPOLICY"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSEPOLICY": [
+     "CvGame::doControl",
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "organic",
+   "condition": "ENDTURN_BLOCKING_POLICY: 5th policy (culture 842.6/903 at T140, 12/turn)",
+   "first_turn": 143,
+   "estimate": "OBSERVED T143 on the R12 organic continuation",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "TechTree",
+   "context": "InGame/BulkUI/TechTree",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_FREE_TECH",
+    "ENDTURN_BLOCKING_RESEARCH",
+    "ENDTURN_BLOCKING_STEAL_TECH"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSETECH",
+    "BUTTONPOPUP_CHOOSE_TECH_TO_STEAL",
+    "BUTTONPOPUP_TECH_TREE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSETECH": [
+     "CvNotifications::Activate"
+    ],
+    "BUTTONPOPUP_CHOOSE_TECH_TO_STEAL": [
+     "CvNotifications::Activate"
+    ],
+    "BUTTONPOPUP_TECH_TREE": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "seen",
+   "condition": "research choice / free tech / steal tech",
+   "first_turn": 134,
+   "estimate": "SEEN T134 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "TechPanel",
+   "context": "InGame/BulkUI/WorldView/InfoCorner/TechPanel",
+   "row": 73,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_FREE_TECH",
+    "ENDTURN_BLOCKING_RESEARCH",
+    "ENDTURN_BLOCKING_STEAL_TECH"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSETECH",
+    "BUTTONPOPUP_CHOOSE_TECH_TO_STEAL"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSETECH": [
+     "CvNotifications::Activate"
+    ],
+    "BUTTONPOPUP_CHOOSE_TECH_TO_STEAL": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "seen",
+   "condition": "research choice, ENDTURN_BLOCKING_RESEARCH at T134 (row 59/73 census point T130)",
+   "first_turn": 134,
+   "estimate": "SEEN T134 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EUI.DiploTrade",
+   "context": "LeaderHeadRoot/EUI.DiploTrade",
+   "row": 79,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_PENDING_DEAL / R6 mandatory diplomacy (AILeaderMessage)"
+   ],
+   "popups": [],
+   "raised_by": {},
+   "kind": "seen",
+   "condition": "AI deal offers T128 (Venice), T131 (renew DoF), T133 (open borders)",
+   "first_turn": 128,
+   "estimate": "SEEN T128 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EUI.Root",
+   "context": "LeaderHeadRoot/EUI.Root",
+   "row": 78,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_PENDING_DEAL / R6 mandatory diplomacy (AILeaderMessage)"
+   ],
+   "popups": [],
+   "raised_by": {},
+   "kind": "seen",
+   "condition": "AI leader messages T128/T131/T133/T139; unseen branches (demand, denounce warning, stop converting/digging/spying) have no producer; coop war request organic T162",
+   "first_turn": 128,
+   "estimate": "SEEN T128 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "VP.Discussion",
+   "context": "LeaderHeadRoot/VP.Discussion",
+   "row": 78,
+   "priority": "blocking",
+   "blocking": [
+    "ENDTURN_BLOCKING_PENDING_DEAL / R6 mandatory diplomacy (AILeaderMessage)"
+   ],
+   "popups": [],
+   "raised_by": {},
+   "kind": "seen",
+   "condition": "as EUI.Root; stop-digging needs archaeology, stop-converting needs a religion",
+   "first_turn": 128,
+   "estimate": "SEEN T128 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "CorporationsOverview.xml",
+   "context": "InGame/@addin/8411a7a8-dad3-4622-a18e-fcc18324c799/Core Files/New UI/CorporationsOverview.xml",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MODDER_5"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_5": []
+   },
+   "kind": "tech",
+   "condition": "Technologies.CorporationsEnabled",
+   "first_turn": 372,
+   "estimate": "TECH_CORPORATIONS: 35 techs to research",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "RandomVCPopup.xml",
+   "context": "InGame/@addin/8411a7a8-dad3-4622-a18e-fcc18324c799/Core Files/New UI/RandomVCPopup.xml",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MODDER_4"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_4": [
+     "CvGame::doVictoryRandomization"
+    ]
+   },
+   "kind": "never",
+   "condition": "CvGame::doVictoryRandomization: the random-victory game option only",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "VassalageOverview.xml",
+   "context": "InGame/@addin/8411a7a8-dad3-4622-a18e-fcc18324c799/Core Files/New UI/VassalageOverview.xml",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MODDER_11"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_11": []
+   },
+   "kind": "era",
+   "condition": "Eras.VassalageEnabled (ERA_MEDIEVAL); opened by the player",
+   "first_turn": 191,
+   "estimate": "ERA_MEDIEVAL via TECH_EDUCATION",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "CityEventPopup.lua",
+   "context": "InGame/@addin/d1b6328c-ff44-4b0d-aad7-c657f83610cd/Core Files/New UI/CityEventPopup.lua",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MODDER_7"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_7": [
+     "CvCity::DoStartEvent"
+    ]
+   },
+   "kind": "seen",
+   "condition": "city event notice (CvCity::DoStartEvent)",
+   "first_turn": 139,
+   "estimate": "SEEN T139 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EventOverview.xml",
+   "context": "InGame/@addin/d1b6328c-ff44-4b0d-aad7-c657f83610cd/Core Files/New UI/EventOverview.xml",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MODDER_6"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_6": []
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EventPopup.lua",
+   "context": "InGame/@addin/d1b6328c-ff44-4b0d-aad7-c657f83610cd/Core Files/New UI/EventPopup.lua",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MODDER_9"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MODDER_9": [
+     "CvPlayer::DoStartEvent"
+    ]
+   },
+   "kind": "organic",
+   "condition": "player event without a choice (CvPlayer::DoStartEvent)",
+   "first_turn": 178,
+   "estimate": "OBSERVED T178 on the R12 organic continuation",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "AdvisorCounselPopup",
+   "context": "InGame/BulkUI/AdvisorCounselPopup",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_ADVISOR_COUNSEL"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_ADVISOR_COUNSEL": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "AdvisorInfoPopup",
+   "context": "InGame/BulkUI/AdvisorInfoPopup",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_ADVISOR_INFO"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_ADVISOR_INFO": []
+   },
+   "kind": "now",
+   "condition": "advisor link (Advisors.lua)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "AdvisorModal",
+   "context": "InGame/BulkUI/AdvisorModal",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_ADVISOR_MODAL"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_ADVISOR_MODAL": [
+     "CvUnitMission::ContinueMission"
+    ]
+   },
+   "kind": "now",
+   "condition": "city attack / bad combat prediction with the tutorial on (CvUnitMission)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "BarbarianCampPopup",
+   "context": "InGame/BulkUI/BarbarianCampPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_BARBARIAN_CAMP_REWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_BARBARIAN_CAMP_REWARD": [
+     "CvBarbarians::DoBarbCampCleared"
+    ]
+   },
+   "kind": "now",
+   "condition": "barbarian camp cleared (at war with Barbarians)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ChooseAdmiralNewPort",
+   "context": "InGame/BulkUI/ChooseAdmiralNewPort",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_ADMIRAL_PORT"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_ADMIRAL_PORT": [
+     "CvGame::handleAction"
+    ]
+   },
+   "kind": "now",
+   "condition": "Great Admiral changes port (needs an admiral)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ChooseGoodyHutRewardPopup",
+   "context": "InGame/BulkUI/ChooseGoodyHutRewardPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD": [
+     "CvPlayer::doGoody"
+    ]
+   },
+   "kind": "now",
+   "condition": "choose-goody ruin (CvPlayer::doGoody), only if a ruin remains",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ChooseInternationalTradeRoute",
+   "context": "InGame/BulkUI/ChooseInternationalTradeRoute",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_INTERNATIONAL_TRADE_ROUTE": [
+     "CvGame::handleAction"
+    ]
+   },
+   "kind": "now",
+   "condition": "trade unit chooses a route",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ChooseTradeRouteNewHome",
+   "context": "InGame/BulkUI/ChooseTradeRouteNewHome",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CHOOSE_TRADE_UNIT_NEW_HOME"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSE_TRADE_UNIT_NEW_HOME": [
+     "CvGame::handleAction"
+    ]
+   },
+   "kind": "now",
+   "condition": "trade unit changes home city",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "CityStateDiploPopup",
+   "context": "InGame/BulkUI/CityStateDiploPopup",
+   "row": 81,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CITY_STATE_DIPLO",
+    "BUTTONPOPUP_CITY_STATE_GREETING",
+    "BUTTONPOPUP_CITY_STATE_MESSAGE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CITY_STATE_DIPLO": [],
+    "BUTTONPOPUP_CITY_STATE_GREETING": [
+     "CvMinorCivAI::DoFirstContactWithMajor"
+    ],
+    "BUTTONPOPUP_CITY_STATE_MESSAGE": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "now",
+   "condition": "greeting on first contact with one of 11 unmet city-states; diplo screen on demand",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "CultureOverview",
+   "context": "InGame/BulkUI/CultureOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CULTURE_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CULTURE_OVERVIEW": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player / great work notification",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "DeclareWarPopup",
+   "context": "InGame/BulkUI/DeclareWarPopup",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DECLAREWARMOVE",
+    "BUTTONPOPUP_DECLAREWARRANGESTRIKE",
+    "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DECLAREWARMOVE": [
+     "CvUnit::CheckDOWNeededForMove"
+    ],
+    "BUTTONPOPUP_DECLAREWARRANGESTRIKE": [],
+    "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE": []
+   },
+   "kind": "now",
+   "condition": "move/range strike/plunder against a neutral major (CheckDOWNeededForMove)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "Demographics",
+   "context": "InGame/BulkUI/Demographics",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DEMOGRAPHICS"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DEMOGRAPHICS": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "DiploOverview",
+   "context": "InGame/BulkUI/DiploOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DIPLOMATIC_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DIPLOMATIC_OVERVIEW": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EconomicOverview",
+   "context": "InGame/BulkUI/EconomicOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_ECONOMIC_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_ECONOMIC_OVERVIEW": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "EndGameDemographics",
+   "context": "InGame/BulkUI/EndGameMenu/EndGameDemographics",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DEMOGRAPHICS"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DEMOGRAPHICS": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "never",
+   "condition": "end-game screen only",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "EspionageOverview",
+   "context": "InGame/BulkUI/EspionageOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_ESPIONAGE_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_ESPIONAGE_OVERVIEW": [
+     "CvGame::doControl",
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "after",
+   "condition": "opened by the player once spies exist",
+   "first_turn": 191,
+   "estimate": "EspionageChoicePopup.lua + 0",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "AnnexCityPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/AnnexCityPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_ANNEX_CITY"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_ANNEX_CITY": []
+   },
+   "kind": "after",
+   "condition": "click a puppet banner (CityBannerManager.lua)",
+   "first_turn": 141,
+   "estimate": "PuppetCityPopup.lua + 1",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "BarbarianRansomPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/BarbarianRansomPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_BARBARIAN_RANSOM"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_BARBARIAN_RANSOM": []
+   },
+   "kind": "never",
+   "condition": "no raise site of BUTTONPOPUP_BARBARIAN_RANSOM in VP or Lua",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "CityPlotManagementPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/CityPlotManagementPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CITY_PLOT_MANAGEMENT"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CITY_PLOT_MANAGEMENT": []
+   },
+   "kind": "never",
+   "condition": "no raise site in VP or Lua",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "ConfirmCityTaskPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/ConfirmCityTaskPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CONFIRM_CITY_TASK"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CONFIRM_CITY_TASK": []
+   },
+   "kind": "now",
+   "condition": "city screen task confirmation (CityView.lua)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ConfirmCommandPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/ConfirmCommandPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CONFIRMCOMMAND"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CONFIRMCOMMAND": [
+     "CvGame::handleAction"
+    ]
+   },
+   "kind": "now",
+   "condition": "confirmable unit command (CvGame::handleAction), e.g. disband",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ConfirmGiftPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/ConfirmGiftPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_GIFT_CONFIRM"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_GIFT_CONFIRM": []
+   },
+   "kind": "now",
+   "condition": "gift a unit to a city-state (InGame.lua)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ConfirmImprovementRebuildPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/ConfirmImprovementRebuildPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CONFIRM_IMPROVEMENT_REBUILD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CONFIRM_IMPROVEMENT_REBUILD": [
+     "CvGame::handleAction"
+    ]
+   },
+   "kind": "now",
+   "condition": "build over an existing improvement",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ConfirmPolicyBranchPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/ConfirmPolicyBranchPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_CONFIRM_POLICY_BRANCH_SWITCH"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CONFIRM_POLICY_BRANCH_SWITCH": []
+   },
+   "kind": "after",
+   "condition": "switch policy branch (SocialPolicyPopup)",
+   "first_turn": 143,
+   "estimate": "SocialPolicyPopup + 0",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "DeclareWarMovePopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/DeclareWarMovePopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DECLAREWARMOVE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DECLAREWARMOVE": [
+     "CvUnit::CheckDOWNeededForMove"
+    ]
+   },
+   "kind": "now",
+   "condition": "as DeclareWarPopup (GenericPopup layout)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "DeclareWarPlunderTradeRoutePopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/DeclareWarPlunderTradeRoutePopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DECLAREWARMOVE",
+    "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DECLAREWARMOVE": [
+     "CvUnit::CheckDOWNeededForMove"
+    ],
+    "BUTTONPOPUP_DECLAREWAR_PLUNDER_TRADE_ROUTE": []
+   },
+   "kind": "now",
+   "condition": "plunder a neutral trade route",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "DeclareWarRangeStrikePopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/DeclareWarRangeStrikePopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_DECLAREWARRANGESTRIKE"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_DECLAREWARRANGESTRIKE": []
+   },
+   "kind": "now",
+   "condition": "range strike on a neutral (WorldView.lua)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "LiberateMinorPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/LiberateMinorPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_LIBERATE_MINOR"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_LIBERATE_MINOR": []
+   },
+   "kind": "never",
+   "condition": "no raise site in VP or Lua (liberation goes through PuppetCityPopup)",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "MinorCivEnterTerritoryPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/MinorCivEnterTerritoryPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MINOR_CIV_ENTER_TERRITORY"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MINOR_CIV_ENTER_TERRITORY": []
+   },
+   "kind": "never",
+   "condition": "no raise site in VP or Lua",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "MinorCivGoldPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/MinorCivGoldPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MINOR_GOLD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MINOR_GOLD": []
+   },
+   "kind": "never",
+   "condition": "no raise site in VP or Lua",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "NetworkKickedPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/NetworkKickedPopup.lua",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_KICKED"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_KICKED": []
+   },
+   "kind": "never",
+   "condition": "multiplayer kick only (InGame.lua/WorldView.lua)",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "ReturnCivilianPopup.lua",
+   "context": "InGame/BulkUI/GenericPopup/ReturnCivilianPopup.lua",
+   "row": 82,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_RETURN_CIVILIAN"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_RETURN_CIVILIAN": [
+     "CvUnit::getCaptureDefinition"
+    ]
+   },
+   "kind": "now",
+   "condition": "recapture a civilian (CvUnit::getCaptureDefinition); needs a war",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "GoldenAgePopup",
+   "context": "InGame/BulkUI/GoldenAgePopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_GOLDEN_AGE_REWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_GOLDEN_AGE_REWARD": [
+     "CvPlayer::DoProcessGoldenAge"
+    ]
+   },
+   "kind": "now",
+   "condition": "golden age starts (none on the path)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "GoodyHutPopup",
+   "context": "InGame/BulkUI/GoodyHutPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_GOODY_HUT_REWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_GOODY_HUT_REWARD": [
+     "CvPlayer::receiveGoody"
+    ]
+   },
+   "kind": "now",
+   "condition": "an ancient ruin entered (only if one remains unexplored)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "GreatPersonRewardPopup",
+   "context": "InGame/BulkUI/GreatPersonRewardPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_GREAT_PERSON_REWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_GREAT_PERSON_REWARD": [
+     "CvCityCitizens::DoSpawnGreatPerson"
+    ]
+   },
+   "kind": "now",
+   "condition": "a great person is born in an own city",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "GreatWorkSplash",
+   "context": "InGame/BulkUI/GreatWorkSplash",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_GREAT_WORK_COMPLETED_ACTIVE_PLAYER"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_GREAT_WORK_COMPLETED_ACTIVE_PLAYER": [
+     "CvNotifications::Activate",
+     "CvPlayer::DoFreeGreatWorkOnConquest",
+     "CvPlayerEspionage::DoStealGW",
+     "CvUnit::createGreatWork"
+    ]
+   },
+   "kind": "now",
+   "condition": "great work created by a great writer/artist/musician",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "LeagueProjectPopup",
+   "context": "InGame/BulkUI/LeagueProjectPopup",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_LEAGUE_PROJECT_COMPLETED"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_LEAGUE_PROJECT_COMPLETED": [
+     "CvLeague::CheckProjectsProgress",
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "after",
+   "condition": "League project completed (an enacted project, >= 2 sessions after founding)",
+   "first_turn": 252,
+   "estimate": "LeagueSplash + 36",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "LeagueSplash",
+   "context": "InGame/BulkUI/LeagueSplash",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_LEAGUE_SPLASH"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_LEAGUE_SPLASH": [
+     "CvGameLeagues::FoundLeague",
+     "CvLeague::CheckStartSpecialSession"
+    ]
+   },
+   "kind": "anytech",
+   "condition": "League founded: first civ that met every civ and has the AllowsWorldCongress tech (TECH_PRINTING_PRESS, Renaissance; LeagueOverview.lua TXT_KEY_LEAGUE_NOT_FOUNDED); founding special session splash",
+   "first_turn": 216,
+   "estimate": "TECH_PRINTING_PRESS: owner T257 (13 techs), leading AI T216",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "MilitaryOverview",
+   "context": "InGame/BulkUI/MilitaryOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_MILITARY_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_MILITARY_OVERVIEW": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "NaturalWonderPopup",
+   "context": "InGame/BulkUI/NaturalWonderPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_NATURAL_WONDER_REWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_NATURAL_WONDER_REWARD": [
+     "CvPlot::setRevealed"
+    ]
+   },
+   "kind": "now",
+   "condition": "first sight of a natural wonder (exploration)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "NewEraPopup",
+   "context": "InGame/BulkUI/NewEraPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_NEW_ERA"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_NEW_ERA": [
+     "CvTeam::SetCurrentEra"
+    ]
+   },
+   "kind": "era",
+   "condition": "team enters a new era (CvTeam::SetCurrentEra)",
+   "first_turn": 191,
+   "estimate": "ERA_MEDIEVAL via TECH_EDUCATION",
+   "reachable": true,
+   "before_goal": false
+  },
+  {
+   "window": "NotificationLogPopup",
+   "context": "InGame/BulkUI/NotificationLogPopup",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_NOTIFICATION_LOG"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_NOTIFICATION_LOG": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ReligionOverview",
+   "context": "InGame/BulkUI/ReligionOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_RELIGION_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_RELIGION_OVERVIEW": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "SetCityName",
+   "context": "InGame/BulkUI/SetCityName",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_RENAME_CITY"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_RENAME_CITY": []
+   },
+   "kind": "now",
+   "condition": "rename a city",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "SetUnitName",
+   "context": "InGame/BulkUI/SetUnitName",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_RENAME_UNIT"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_RENAME_UNIT": []
+   },
+   "kind": "now",
+   "condition": "rename a unit",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "TechAwardPopup",
+   "context": "InGame/BulkUI/TechAwardPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_TECH_AWARD"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_TECH_AWARD": [
+     "CvNotifications::Activate",
+     "CvTeam::setHasTech"
+    ]
+   },
+   "kind": "seen",
+   "condition": "tech acquired (CvTeam::setHasTech): Archery T134",
+   "first_turn": 134,
+   "estimate": "SEEN T134 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "TextPopup",
+   "context": "InGame/BulkUI/TextPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_TEXT"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_TEXT": [
+     "CvPlayer::DoCivilianReturnLogic"
+    ]
+   },
+   "kind": "after",
+   "condition": "civilian return (CvPlayer::DoCivilianReturnLogic)",
+   "first_turn": 140,
+   "estimate": "ReturnCivilianPopup.lua + 0",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "TradeRouteOverview",
+   "context": "InGame/BulkUI/TradeRouteOverview",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_TRADE_ROUTE_OVERVIEW"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_TRADE_ROUTE_OVERVIEW": []
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "VictoryProgress",
+   "context": "InGame/BulkUI/VictoryProgress",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_VICTORY_INFO"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_VICTORY_INFO": [
+     "CvGame::doControl"
+    ]
+   },
+   "kind": "now",
+   "condition": "opened by the player",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "VoteResultsPopup",
+   "context": "InGame/BulkUI/VoteResultsPopup",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_VOTE_RESULTS"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_VOTE_RESULTS": []
+   },
+   "kind": "never",
+   "condition": "BUTTONPOPUP_VOTE_RESULTS has no raise site in VP (CL28 map: none; only its own Lua receives it): vanilla UN results; BNW/VP results come through LeagueOverview",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  },
+  {
+   "window": "WhosWinningPopup",
+   "context": "InGame/BulkUI/WhosWinningPopup",
+   "row": 84,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_WHOS_WINNING"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_WHOS_WINNING": [
+     "CvGame::doTurn"
+    ]
+   },
+   "kind": "every",
+   "condition": "CvGame::doTurn: elapsed turns % 37 == 0 (single player, no static tutorial)",
+   "first_turn": 148,
+   "estimate": "every 37 elapsed turns",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "WonderPopup",
+   "context": "InGame/BulkUI/WonderPopup",
+   "row": 83,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [
+    "BUTTONPOPUP_WONDER_COMPLETED_ACTIVE_PLAYER"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_WONDER_COMPLETED_ACTIVE_PLAYER": [
+     "CvCityBuildings::SetNumRealBuildingTimed",
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "now",
+   "condition": "own wonder completed (Rome owns 2; none completed on the path)",
+   "first_turn": 140,
+   "estimate": "ON DEMAND from T140 (player action)",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "NotificationPanel",
+   "context": "InGame/BulkUI/WorldView/ActionInfoPanel/NotificationPanel",
+   "row": 80,
+   "priority": "informational",
+   "blocking": [],
+   "popups": [],
+   "raised_by": {},
+   "kind": "seen",
+   "condition": "every turn; 9 city-states met (quests already possible)",
+   "first_turn": 128,
+   "estimate": "SEEN T128 on the owner path",
+   "reachable": true,
+   "before_goal": true
+  },
+  {
+   "window": "ProductionPopup",
+   "context": "InGame/@addin/170c8ed1-b516-4fe2-b571-befeac39d220/IGE_Loader.lua/Window/Container/BulkUI_Over/ProductionPopup",
+   "row": 77,
+   "priority": "editor (IGE add-in, conditional)",
+   "blocking": [
+    "ENDTURN_BLOCKING_PRODUCTION"
+   ],
+   "popups": [
+    "BUTTONPOPUP_CHOOSEPRODUCTION"
+   ],
+   "raised_by": {
+    "BUTTONPOPUP_CHOOSEPRODUCTION": [
+     "CvNotifications::Activate"
+    ]
+   },
+   "kind": "never",
+   "condition": "IGE editor add-in panel; only if the owner opens the editor",
+   "first_turn": null,
+   "estimate": "NOT REACHABLE",
+   "reachable": false,
+   "before_goal": false
+  }
+ ],
+ "rows": [
+  {
+   "row": 78,
+   "first_turn": 128,
+   "windows": {
+    "EUI.Root": 128,
+    "VP.Discussion": 128
+   },
+   "save": {
+    "have": [
+     "cl22 leader reply: E:\\civ5-cl22-20261019\\work\\state22-0x\\saves\\T140.c5rt",
+     "cl6-diplomacy (two introductions) on AutoSave_Post_0128 T128",
+     "R12 organic continuation from astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs): coop-war request state 30 at T162 (D:\\civ5-r12, not rechecked)",
+     "R6 diplomacy: tiny_map new game, state 28 at T52"
+    ],
+    "need": "demand / denounce warning / stop converting/digging/spying: no producer; a CL5-style native lab per AI message",
+    "from_t140": null
+   }
+  },
+  {
+   "row": 79,
+   "first_turn": 128,
+   "windows": {
+    "ChooseFaithGreatPerson": 312,
+    "ChooseFreeItem": 140,
+    "ChooseIdeology": 312,
+    "ChoosePantheon": 191,
+    "ChooseReligion": 158,
+    "SocialPolicyPopup": 143,
+    "TechTree": 134,
+    "EUI.DiploTrade": 128
+   },
+   "save": {
+    "have": [
+     "owner path T128->T140 (AutoSave_Post_0128 BC-0800 + M4 ledger, state26-01; deterministic: T140 a9ef66f3): research T134, deal offers T128-T133",
+     "labs cl9-choice-{research,research_free,research_steal,policy,policy_branch,ideology,tenet,ideology_switch,pantheon,religion_found,religion_enhance,reformation,great_person,faith_great_person} on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs)"
+    ],
+    "need": "none (each blocking chooser has a lab); natural policy ~T143",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 80,
+   "first_turn": 128,
+   "windows": {
+    "NotificationPanel": 128
+   },
+   "save": {
+    "have": [
+     "owner path T128->T140 (AutoSave_Post_0128 BC-0800 + M4 ledger, state26-01; deterministic: T140 a9ef66f3) (CL12/CL16 method)",
+     "E:\\civ5-cl26-20261020\\work\\state26-01\\saves\\T140.c5rt"
+    ],
+    "need": "none (a new city-state quest arrives naturally after T140)",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 77,
+   "first_turn": 129,
+   "windows": {
+    "CityView": 129,
+    "ProductionPopup": null
+   },
+   "save": {
+    "have": [
+     "owner path T128->T140 (AutoSave_Post_0128 BC-0800 + M4 ledger, state26-01; deterministic: T140 a9ef66f3): production blocks T129/T130/T136/T138",
+     "lab cl9-choice-production on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs)"
+    ],
+    "need": "none",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 73,
+   "first_turn": 134,
+   "windows": {
+    "TechPanel": 134
+   },
+   "save": {
+    "have": [
+     "owner path T128->T140 (AutoSave_Post_0128 BC-0800 + M4 ledger, state26-01; deterministic: T140 a9ef66f3) (T130 returned choice, TechPanel/TechTree refresh; CL24/CL26 census method)"
+    ],
+    "need": "none",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 83,
+   "first_turn": 134,
+   "windows": {
+    "RandomVCPopup.xml": null,
+    "CityEventPopup.lua": 139,
+    "EventPopup.lua": 178,
+    "BarbarianCampPopup": 140,
+    "ChooseGoodyHutRewardPopup": 140,
+    "GoldenAgePopup": 140,
+    "GoodyHutPopup": 140,
+    "GreatPersonRewardPopup": 140,
+    "GreatWorkSplash": 140,
+    "LeagueSplash": 216,
+    "NaturalWonderPopup": 140,
+    "NewEraPopup": 191,
+    "TechAwardPopup": 134,
+    "TextPopup": 140,
+    "WonderPopup": 140
+   },
+   "save": {
+    "have": [
+     "lab cl7-case-golden_age (artist), cl7-case-great_work (writer) on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs)",
+     "owner path T128->T140 (AutoSave_Post_0128 BC-0800 + M4 ledger, state26-01; deterministic: T140 a9ef66f3): TechAward T134, city event T139"
+    ],
+    "need": "new era: Medieval projection or a lab Team:SetHasTech(a Medieval tech); wonder: own wonder build (Lua SetNumRealBuilding lab); natural wonder: reveal plot lab",
+    "from_t140": "1 turn with labs"
+   }
+  },
+  {
+   "row": 74,
+   "first_turn": 139,
+   "windows": {
+    "EspionageChoicePopup.lua": 191,
+    "EventChoicePopup.lua": 178,
+    "EventChoicePopupCity.lua": 139
+   },
+   "save": {
+    "have": [
+     "owner path T128->T140 (AutoSave_Post_0128 BC-0800 + M4 ledger, state26-01; deterministic: T140 a9ef66f3): CITY_EVENT_NOMADS at T139 (natural)",
+     "lab cl9-choice-event_choice / city_event_choice on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs)",
+     "R6 events: B1 AutoSave_Initial_0000 (T0) player event at T5 (host/check_r6_events.py)",
+     "lab cl7-case-espionage on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs) (spy created, majors met)"
+    ],
+    "need": "espionage choice: extend cl7-case-espionage to move the spy into a foreign city and start the EspionageSetup city event (CvCity::DoStartEvent lab)",
+    "from_t140": "1 turn with the lab"
+   }
+  },
+  {
+   "row": 71,
+   "first_turn": 140,
+   "windows": {
+    "PuppetCityPopup.lua": 140
+   },
+   "save": {
+    "have": [
+     "lab cl7-case-city_{annex,puppet,liberate} on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs) (acquireCity conquest, no war/combat; city_fate_popup still unqualified, CL10)"
+    ],
+    "need": "a combat capture: extend host/fixtures/r12_unit_cases.lua (player 1 declares war, unit next to its capital) with the city at 1 HP (City:SetDamage) and one attack_city -> BUTTONPOPUP_CITY_CAPTURED; natural from T140: a war + siege (>= 10-20 turns), no declare_war command today",
+    "from_t140": "1 turn with the Lua lab"
+   }
+  },
+  {
+   "row": 81,
+   "first_turn": 140,
+   "windows": {
+    "CityStateDiploPopup": 140
+   },
+   "save": {
+    "have": [
+     "lab cl7-case-minor_{gift_gold,gift_unit,bully_gold,bully_unit} on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs) (meets the first peaceful city-state -> greeting)"
+    ],
+    "need": "none",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 82,
+   "first_turn": 140,
+   "windows": {
+    "DeclareWarPopup": 140,
+    "AnnexCityPopup.lua": 141,
+    "BarbarianRansomPopup.lua": null,
+    "CityPlotManagementPopup.lua": null,
+    "ConfirmCityTaskPopup.lua": 140,
+    "ConfirmCommandPopup.lua": 140,
+    "ConfirmGiftPopup.lua": 140,
+    "ConfirmImprovementRebuildPopup.lua": 140,
+    "ConfirmPolicyBranchPopup.lua": 143,
+    "DeclareWarMovePopup.lua": 140,
+    "DeclareWarPlunderTradeRoutePopup.lua": 140,
+    "DeclareWarRangeStrikePopup.lua": 140,
+    "LiberateMinorPopup.lua": null,
+    "MinorCivEnterTerritoryPopup.lua": null,
+    "MinorCivGoldPopup.lua": null,
+    "ReturnCivilianPopup.lua": 140
+   },
+   "save": {
+    "have": [
+     "unit-attack_city Lua lab (host/fixtures/r12_unit_cases.lua, AI declares war)",
+     "E:\\civ5-cl26-20261020\\work\\state26-01\\saves\\T140.c5rt"
+    ],
+    "need": "none for the popup: a human move into a closed-border major from T140 (DeclareWarMove); the answer needs a declare_war command, absent from host/core/commands.h",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 84,
+   "first_turn": 140,
+   "windows": {
+    "CorporationsOverview.xml": 372,
+    "VassalageOverview.xml": 191,
+    "EventOverview.xml": 140,
+    "AdvisorCounselPopup": 140,
+    "AdvisorInfoPopup": 140,
+    "AdvisorModal": 140,
+    "ChooseAdmiralNewPort": 140,
+    "ChooseInternationalTradeRoute": 140,
+    "ChooseTradeRouteNewHome": 140,
+    "CultureOverview": 140,
+    "Demographics": 140,
+    "DiploOverview": 140,
+    "EconomicOverview": 140,
+    "EndGameDemographics": null,
+    "EspionageOverview": 191,
+    "NetworkKickedPopup.lua": null,
+    "LeagueProjectPopup": 252,
+    "MilitaryOverview": 140,
+    "NotificationLogPopup": 140,
+    "ReligionOverview": 140,
+    "SetCityName": 140,
+    "SetUnitName": 140,
+    "TradeRouteOverview": 140,
+    "VictoryProgress": 140,
+    "VoteResultsPopup": null,
+    "WhosWinningPopup": 148
+   },
+   "save": {
+    "have": [
+     "E:\\civ5-cl26-20261020\\work\\state26-01\\saves\\T140.c5rt",
+     "any T128/T139 load"
+    ],
+    "need": "none (player-opened); Corporations/Vassalage/Espionage only after their tech/era",
+    "from_t140": 0
+   }
+  },
+  {
+   "row": 70,
+   "first_turn": 216,
+   "windows": {
+    "LeagueOverviewPopup": 216
+   },
+   "save": {
+    "have": [
+     "lab cl9-choice-league_{proposal,proposal_repeal,vote,repeal,abstain,sequence} / cl5-case-league_* on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs): CIV5_CL9_LAB_CASE -> Civ5CL5Lab meets all, FoundLeague(0), human host, proposes, session on + NOTIFICATION_LEAGUE_CALL_FOR_VOTES/PROPOSALS",
+     "R6 congress: new tiny_map game started in ERA_INDUSTRIAL (host/check_r6_congress.py), blocking 20 within 30 turns"
+    ],
+    "need": "none for the census (lab). Natural: not before the Renaissance (see first_turn); T371 Casimir save does not import (R6 limit)",
+    "from_t140": null
+   }
+  },
+  {
+   "row": 72,
+   "first_turn": 323,
+   "windows": {
+    "ChooseArchaeology": 323
+   },
+   "save": {
+    "have": [],
+    "need": "lab on astra-cl0-20261010.Civ5Save T139 (host/work/r12/inputs): grant TECH_ARCHAEOLOGY (Team:SetHasTech), place RESOURCE_ARTIFACTS on an own plot, init UNIT_ARCHAEOLOGIST there, dig (build) until it completes; natural: Industrial era",
+    "from_t140": "dig turns (~6-9 Epic) with the lab"
+   }
+  },
+  {
+   "row": 75,
+   "first_turn": null,
+   "windows": {
+    "ChooseMayaBonus": null
+   },
+   "save": {
+    "have": [],
+    "need": "NOT REACHABLE for Rome; only a Maya test game (new game, Maya, TECH_MATHEMATICS, a baktun)",
+    "from_t140": null
+   }
+  },
+  {
+   "row": 76,
+   "first_turn": null,
+   "windows": {
+    "DiploVotePopup": null
+   },
+   "save": {
+    "have": [],
+    "need": "NOT REACHABLE (no vote source in VP)",
+    "from_t140": null
+   }
+  }
+ ],
+ "unmapped": [],
+ "after_goal": [
+  "ChooseArchaeology",
+  "ChooseFaithGreatPerson",
+  "ChooseIdeology",
+  "ChoosePantheon",
+  "CorporationsOverview.xml",
+  "EspionageChoicePopup.lua",
+  "EspionageOverview",
+  "LeagueOverviewPopup",
+  "LeagueProjectPopup",
+  "LeagueSplash",
+  "NewEraPopup",
+  "VassalageOverview.xml"
+ ],
+ "not_reachable": [
+  "BarbarianRansomPopup.lua",
+  "ChooseMayaBonus",
+  "CityPlotManagementPopup.lua",
+  "DiploVotePopup",
+  "EndGameDemographics",
+  "LiberateMinorPopup.lua",
+  "MinorCivEnterTerritoryPopup.lua",
+  "MinorCivGoldPopup.lua",
+  "NetworkKickedPopup.lua",
+  "ProductionPopup",
+  "RandomVCPopup.xml",
+  "VoteResultsPopup"
+ ]
+}
