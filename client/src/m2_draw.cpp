@@ -16,7 +16,9 @@ std::string m2Ownership(Node *node) {
     const char *screen[] = {"actioninfopanel.xml", "infocorner.xml", "newturn.xml", "turnprocessing.xml",
         "mpturnpanel.xml", "enemyunitpanel.xml", "minimappanel.xml", "techpanel.xml", "toppanel.xml",
         "diplocorner.xml", "notificationpanel.xml", "unitpanel.xml", "ige_window.xml", "cityview.xml", "productionpopup.xml",
-        "leaderheadroot.xml", "discussiondialog.xml", "diplotrade.xml", "discussleader.xml"};
+        "leaderheadroot.xml", "discussiondialog.xml", "diplotrade.xml", "discussleader.xml",
+        // C5u (C5t Q5): the M4 choosers; without them the opened TechTree/EventChoicePopupCity are never drawn or clickable
+        "techtree.xml", "eventchoicepopupcity.xml"};
     for (int i = 0; i < sizeof(screen)/sizeof(*screen); ++i) if (source == screen[i]) return "screen-hud";
     const char *menus[] = {"gamemenu.xml", "savemenu.xml", "loadmenu.xml", "loadscreen.xml"};
     for (int i = 0; i < sizeof(menus)/sizeof(*menus); ++i) if (source == menus[i]) return "screen-menu";
