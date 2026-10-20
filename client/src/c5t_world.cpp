@@ -182,6 +182,32 @@ class MapClick {
         row["selection_after"] = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1,x=u and u:GetX() or -1,y=u and u:GetY() or -1}");
         report["clicks"].add(row); return row;
     }
+    // The original UnitPanel action button (UnitActionButton, void1 = action id) clicked at its centre through UI::mouse.
+    J hudAction(const std::string &name, const std::string &mission) {
+        J row = J::object(); row["step"] = name; row["mission"] = mission;
+        int action = (int)svRoot(lua, "local a; for id,v in pairs(GameInfoActions) do if v.Type=='" + mission + "' then assert(not a); a=id end end; return assert(a)").num();
+        lua.pump(); ui.tick(ui.root, 0); lua.pump(); ui.layout(ui.root);
+        std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false); Node *button = NULL; int matches = 0;
+        for (size_t i = 0; i < items.size(); ++i) {
+            Node *n = items[i].node;
+            if (!n->owner || basename(n->owner->source) != "unitpanel.xml" || n->id != "UnitActionButton" || n->void1 != action) continue;
+            if (n->disabled || !n->visible() || !n->callbacks.count(0) || m2Ownership(n) != "screen-hud") continue;
+            if (button != n) { button = n; ++matches; }
+        }
+        row["matches"] = matches;
+        require(matches == 1, "C5t: original UnitPanel " + mission + " button not exactly once");
+        size_t commands = lua.effects["cl5_commands"].a.size();
+        Vec centre(button->rect.x + button->rect.w/2, button->rect.y + button->rect.h/2);
+        Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; Rect all(0, 0, ui.screen.x, ui.screen.y);
+        J &input = lua.providerState["native_ui"]; input["mouse_pos"] = centre.json(); input["num_pointers"] = 1;
+        lua.syncCoreInput();
+        bool down = ui.mouse(receiver, WM_LBUTTONDOWN, centre, all), up = ui.mouse(receiver, WM_LBUTTONUP, centre, all);
+        row["consumed"] = down && up; lua.pump();
+        row["commands"] = J::array();
+        for (size_t i = commands; i < lua.effects["cl5_commands"].a.size(); ++i) row["commands"].add(lua.effects["cl5_commands"][i]);
+        lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+        report["clicks"].add(row); return row;
+    }
     void frame(const std::string &name) {
         J world = c5tWorldUpdate(ui, lua); ui.layout(ui.root);
         renderer.begin(); c5tWorldDraw(renderer); ui.draw(renderer, ui.root);
@@ -214,6 +240,18 @@ class MapClick {
                 c["hud_consumed"] = select["hud_consumed"]; c["selected"] = select["selection_after"]["id"].num() == id;
                 if (!c["selected"].boolean()) { c["skipped"] = "map click did not select it"; considered.add(c); continue; }
                 J fresh = core(lua, "civ5core_legal_commands"); std::set<std::string> adjacent; J chosen;
+                // A fortified/sleeping head gets no move offer from the core, only "wake" (open question Q4); the player's
+                // original route is the UnitPanel Wake button, then the map move.
+                bool moves = false, wake = false;
+                for (size_t k = 0; k < fresh["commands"].a.size(); ++k) {
+                    const J &o = fresh["commands"][k]; if (o["unit"].num() != id) continue;
+                    moves |= o["type"].str() == "move" || o["type"].str() == "move_to"; wake |= o["type"].str() == "wake";
+                }
+                c["moves_before_wake"] = moves; c["wake_offered"] = wake;
+                if (!moves && wake) {
+                    J w = hudAction("wake-" + J(id).dump(), "MISSION_WAKE"); c["wake_commands"] = (int)w["commands"].a.size();
+                    fresh = core(lua, "civ5core_legal_commands");
+                }
                 for (size_t k = 0; k < fresh["commands"].a.size(); ++k) {
                     const J &o = fresh["commands"][k];
                     if (o["type"].str() == "move" && o["unit"].num() == id) adjacent.insert(o["x"].dump() + "," + o["y"].dump());
