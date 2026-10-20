@@ -167,33 +167,41 @@ static std::string quote(const std::string &s) {
     return out + '"';
 }
 std::string J::dump() const {
-    if (type == Null)
-        return "null";
-    if (type == Bool)
-        return n ? "true" : "false";
-    if (type == Number) {
+    std::string out;
+    dumpTo(out);
+    return out;
+}
+void J::dumpTo(std::string &out) const {
+    if (type == Null) {
+        out += "null";
+    } else if (type == Bool) {
+        out += n ? "true" : "false";
+    } else if (type == Number) {
         require(_finite(n) != 0, "nonfinite JSON");
         char b[64];
         sprintf(b, "%.17g", n);
-        return b;
-    }
-    if (type == String)
-        return quote(s);
-    std::string out = type == Array ? "[" : "{";
-    if (type == Array) {
+        out += b;
+    } else if (type == String) {
+        out += quote(s);
+    } else if (type == Array) {
+        out += '[';
         for (size_t i = 0; i < a.size(); ++i) {
             if (i)
                 out += ',';
-            out += a[i].dump();
+            a[i].dumpTo(out);
         }
+        out += ']';
     } else {
+        out += '{';
         for (std::map<std::string, J>::const_iterator i = o.begin(); i != o.end(); ++i) {
             if (i != o.begin())
                 out += ',';
-            out += quote(i->first) + ':' + i->second.dump();
+            out += quote(i->first);
+            out += ':';
+            i->second.dumpTo(out);
         }
+        out += '}';
     }
-    return out + (type == Array ? "]" : "}");
 }
 struct JsonReader {
     const std::string &s;

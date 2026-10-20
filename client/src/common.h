@@ -82,6 +82,7 @@ struct J {
     bool boolean(bool fallback = false) const { return type == Bool ? n != 0 : fallback; }
     std::string str(const std::string &fallback = "") const { return type == String ? s : fallback; }
     std::string dump() const;
+    void dumpTo(std::string &out) const; // C5w: appends; one output buffer instead of a string per nested value
 };
 J parseJson(const std::string &text);
 J jsonFile(const std::string &path);

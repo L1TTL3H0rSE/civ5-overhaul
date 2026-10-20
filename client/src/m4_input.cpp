@@ -289,7 +289,7 @@ class M4Input {
         if(capture) {
             std::string path="client/out/m4-frame-"+name+".png";render.screenshot(path);
             J row=J::object();row["path"]=path;row["sha256"]=hash(readFile(path));row["physical"]=numbers(render.width,render.height);
-            report["frames"][name]=row;c5wMemoryMark("m4 frame "+name,&lua,&ui,&render,&report);report["memory"]=c5wMemorySummary();writeText("client/out/m4-tree-"+name+".json",ui.dump(ui.root).dump()+"\n");record();
+            report["frames"][name]=row;c5wCompact(lua);c5wMemoryMark("m4 frame "+name,&lua,&ui,&render,&report);report["memory"]=c5wMemorySummary();writeText("client/out/m4-tree-"+name+".json",ui.dump(ui.root).dump()+"\n");record();
         }
         render.present();
     }

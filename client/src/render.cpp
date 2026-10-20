@@ -367,14 +367,14 @@ J Renderer::memoryStats() {
 }
 J Renderer::videoMemory() {
     J row = J::object();
-    // IDXGIAdapter3::QueryVideoMemoryInfo by vtable slot 16 (the toolchain has no dxgi1_4.h).
+    // IDXGIAdapter3::QueryVideoMemoryInfo by vtable slot 14 (the toolchain has no dxgi1_4.h).
     static const GUID adapter3Id = {0x645967a4, 0x1392, 0x4310, {0xa7, 0x98, 0x80, 0x53, 0xce, 0x3e, 0x93, 0xfd}};
     struct VideoMemoryInfo { unsigned long long budget, usage, available, reservation; };
     typedef HRESULT (STDMETHODCALLTYPE *Query)(IUnknown *, UINT, int, VideoMemoryInfo *);
     IDXGIDevice *dxgi = NULL; IDXGIAdapter *adapter = NULL; IUnknown *adapter3 = NULL;
     if (SUCCEEDED(device->QueryInterface(__uuidof(IDXGIDevice), (void **)&dxgi)) && SUCCEEDED(dxgi->GetAdapter(&adapter)) &&
         SUCCEEDED(adapter->QueryInterface(adapter3Id, (void **)&adapter3))) {
-        Query query = (Query)(*(void ***)adapter3)[16];
+        Query query = (Query)(*(void ***)adapter3)[14];
         VideoMemoryInfo local = {}, shared = {};
         query(adapter3, 0, 0, &local); query(adapter3, 0, 1, &shared);
         row["gpu_local_bytes"] = (double)local.usage; row["gpu_shared_bytes"] = (double)shared.usage;
