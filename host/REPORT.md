@@ -39,7 +39,7 @@ way TechTree stopped on `PopupPriority.InGameUtmost` at T134 (C5s Q3.3). No nati
 - **Limits.** Static (reachability not claimed); exe tables without a contract (Keys, Mouse, the three missing tables): a
   key is assumed to exist because the original UI reads it, minus evident typos; the client-table parser knows three C++
   forms; the DB is the owner's 19 October cache, not the client profile's snapshot.
-- Disk: E:\civ5-la1-20261020 (drafts, ~60 KB); nothing written on C: except the worktree files; nothing run natively.
+- Disk: E:\civ5-la1-20261020 (drafts, 43 KB); nothing written on C: except the worktree files; nothing run natively.
 
 ---
 
