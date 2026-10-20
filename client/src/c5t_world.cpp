@@ -249,7 +249,7 @@ class MapClick {
                 }
                 c["moves_before_wake"] = moves; c["wake_offered"] = wake;
                 if (!moves && wake) {
-                    J w = hudAction("wake-" + J(id).dump(), "MISSION_WAKE"); c["wake_commands"] = (int)w["commands"].a.size();
+                    J w = hudAction("wake-" + J(id).dump(), "COMMAND_WAKE"); c["wake_commands"] = (int)w["commands"].a.size();
                     fresh = core(lua, "civ5core_legal_commands");
                 }
                 for (size_t k = 0; k < fresh["commands"].a.size(); ++k) {

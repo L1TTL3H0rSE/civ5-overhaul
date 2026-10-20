@@ -57,3 +57,18 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
   HUD command takes. Nothing is submitted without exactly one offer.
 - Needed (analyst): the native `UI.LocationSelect` semantics (stack order, city plot, modifiers, cycling), and the
   native right-button move rule (queueing with Shift, attack/embark targets).
+
+## Q4. CL-запрос: move offers for a selected fortified or sleeping unit
+
+- **Measured** (dev04, cl23, T133 idle after M4 T130–T132):
+  - The map click selects warriors 1758 and 1002 and worker 1628 through InGame `ClickSelect` → `UI.LocationSelect` →
+    CL4 (`up_handler` InGame, `result` selected).
+  - With such a head, `civ5core_legal_commands` offers no `move` or `move_to` for it. It offers `wake` (and fortify,
+    sleep and so on).
+  - At T132 the awake head (worker, selected by End Turn) had 80 `move_to` and 5 `move` offers.
+  - So the core offers moves only for the head-selected unit, and only when that unit has no fortify or sleep activity.
+- **Client route meanwhile:** the original UnitPanel Wake button (COMMAND_WAKE, HUD path, `wake` command), then the map
+  right-click `move_to`.
+- **Request to the engine:** does the native selection-list move (right-click, MISSION_MOVE_TO) accept a fortified or
+  sleeping head, waking it implicitly? If it does, the legal list should offer `move_to`/`move` for that head as well
+  (VP `CvUnit::CanMoveOrAttackInto` / `CvGame::selectionListMove`). Please answer with a contract row.
