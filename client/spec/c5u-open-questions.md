@@ -73,3 +73,18 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
 - No contract gives the strategic camera's response to these events (pan speed per frame, zoom steps in render mode 2);
   C6n measures one 3D camera state only. Analyst question (§9b): the native strategic pan/zoom response to the four
   `SerialEventCamera*Moving*` events, arrow keys and the wheel, as measurable rules. Not run in C5u for time.
+
+### Analytical update, 20 October: static dependency established; runtime still open
+
+- Independent source review connects the eight original edge start/stop events to direction state on the main-view
+  camera controller, its frame update, and the strategic camera refresh. These callbacks carry direction state,
+  not a numerical speed. Original UI guards still apply; this does not establish unconditional event delivery.
+- Native movement depends on actual camera height, movement gain and frame delta. The strategic consumer derives
+  position and zoom from the resulting camera state. Clearing a direction does not prove immediate visual stop:
+  target and actual pose can differ. Opposite directions are not guaranteed to cancel at movement bounds.
+- Actual mode-2 pose, gain, time units, zoom parameters, calibration and refreshed consumer state remain unmeasured.
+  Arrow-key routing and wheel units/direction also remain open. Do not use the C6n mode-1 sample for these values.
+- **C5w handoff:** retain C5v's explicitly declared constants. This result supplies no replacement numerical
+  contract, client integration or visual acceptance. Next: an independently qualified mode-2 input/consumer trace,
+  with a screen anchor paired to freshly updated camera state. Successful G0 height-input capture is not a
+  prerequisite; access to a working owned game session is a separate operational dependency.
