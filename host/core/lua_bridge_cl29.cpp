@@ -20,8 +20,15 @@ bool cl29ChoiceRead(lua_State* L,const char* type,const char* name) {
     const int top=lua_gettop(L);
     // Row 70 LeagueOverview.lua:1039 IsProcessingMessages (gDLL getter); row 79 CP TechPanel GetObserverUIOverridePlayer.
     if(cl29Is(type,name,"Game"," IsProcessingMessages GetObserverUIOverridePlayer ")) return top==0;
-    // Row 72 ChooseArchaeologyPopup.lua:116 GetArtifactName(plot): CultureHelpers::GetArtifact dereferences the plot -> a native Plot.
-    if(!strcmp(type,"Game") && !strcmp(name,"GetArtifactName")) return top==1 && cl29Native(L,1,"Plot");
+    // Row 72 ChooseArchaeologyPopup.lua:116 GetArtifactName(plot): CultureHelpers::GetArtifact dereferences the plot and, for a
+    // plot without an archaeological record, writes one (AddArchaeologicalRecord) -> a native Plot whose record exists (the dig
+    // plot). Its pick is SQL Random() over GreatWorks, not the game RNG.
+    if(!strcmp(type,"Game") && !strcmp(name,"GetArtifactName")) {
+        if(top!=1 || !cl29Native(L,1,"Plot")) return false;
+        lua_getfield(L,1,"GetArchaeologyArtifactType");lua_pushvalue(L,1);
+        if(lua_pcall(L,1,1,0)) {lua_pop(L,1);return false;}
+        bool record=lua_type(L,-1)==LUA_TNUMBER && lua_tonumber(L,-1)>=0;lua_pop(L,1);return record;
+    }
     // Row 72 (CvPlayerCulture getters), row 75 (CvPlayerTraits getters): receiver only.
     if(cl29Is(type,name,"Player"," GetNextDigCompletePlot GetWrittenArtifactCulture GetNumMayaBoosts IsFreeMayaGreatPersonChoice IsProphetValid ")) return top==1;
     // Row 72 :97-98 HasAvailableGreatWorkSlot(slot) -> a GreatWorkSlots ID; row 75 ChooseMayaBonus.lua:42 GetUnitBaktun(unit) -> a Units ID.
