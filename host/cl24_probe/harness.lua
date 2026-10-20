@@ -154,7 +154,18 @@ local function gameInfoTable(name)
 				list = {}
 				for _, r in ipairs(all) do
 					local match = true
-					for ck, cv in pairs(condition) do if r[ck] ~= cv then match = false break end end
+					-- CL24: the engine's table condition is SQL (`WHERE col = ?`): column names match case-insensitively
+					-- (TechButtonInclude's Units{PreReqTech=...} against VP's PrereqTech) and a boolean column equals 1/0.
+					for ck, cv in pairs(condition) do
+						local v = r[ck]
+						if v == nil and type(ck) == 'string' then
+							local lk = ck:lower()
+							for rk, rv in pairs(r) do if type(rk) == 'string' and rk:lower() == lk then v = rv break end end
+						end
+						if type(v) == 'boolean' then v = v and 1 or 0 end
+						if type(cv) == 'boolean' then cv = cv and 1 or 0 end
+						if v ~= cv then match = false break end
+					end
 					if match then list[#list+1] = r end
 				end
 			end
