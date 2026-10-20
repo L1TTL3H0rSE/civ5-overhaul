@@ -22,7 +22,8 @@ def main():
         if report.exists():
             run = read(report)
             evidence['m4'][r['name']] = m4_summary(run.get('m4'))
-            evidence['m4'][r['name']]['replies'] = [s.get('reply') for t in (run.get('m4') or {}).get('turns', []) for s in t.get('steps', []) if s.get('reply')] + run.get('cl22_replies', [])
+            evidence['m4'][r['name']]['replies'] = [{k: v.get(k) for k in ('opened', 'dispatch', 'dialog', 'closed', 'leaving')} | dict(phase=(v.get('legal') or {}).get('phase'), commands=len((v.get('legal') or {}).get('commands') or []))
+                for v in [s.get('reply') for t in (run.get('m4') or {}).get('turns', []) for s in t.get('steps', []) if s.get('reply')] + run.get('cl22_replies', [])]
         ui = Path(r['root']) / 'client/out/m4-ui.json'
         if ui.exists():
             u = read(ui)

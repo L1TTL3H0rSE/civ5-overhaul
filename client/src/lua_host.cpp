@@ -428,6 +428,7 @@ void LuaHost::environment(Node *n) {
         all["PopupPriority"]["SaveMenu"] = 56;
         all["PopupPriority"]["LoadMenu"] = 57;
         all["PopupPriority"]["SaveMapMenu"] = 58;
+        all["PopupPriority"]["InGameUtmost"] = 62;  // C5s: EUI TechTree.lua:702 queues itself at InGameUtmost (T134 research)
     }
     if (nativeEnabled()) {
         // C4-SESSION-05 and public CvEnums.h slot values consumed by the loaded UI.
