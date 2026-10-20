@@ -17,11 +17,13 @@ SPEC = ROOT / "client" / "spec"
 FILES = {
     "c6h-world": SPEC / "contract-vectors" / "c6h-world.json",
     "c6h-pick3d": SPEC / "contract-vectors" / "c6h-pick3d.json",
+    "c6h-camera3d": SPEC / "contract-vectors" / "c6h-camera3d.json",
     "c6i-terrain3d": SPEC / "3d" / "c6i-terrain3d-vectors.json",
     "c6i-fog3d": SPEC / "3d" / "c6i-fog3d-vectors.json",
     "c6i-riverroad3d": SPEC / "3d" / "c6i-riverroad3d-vectors.json",
     "c6i-feature3d": SPEC / "3d" / "c6i-feature3d-vectors.json",
     "c6i-material3d": SPEC / "3d" / "c6i-material3d-vectors.json",
+    "c6i-water3d": SPEC / "3d" / "c6i-water3d-vectors.json",
 }
 STEP1 = ("c6h-world", "c6h-pick3d", "c6i-terrain3d:owner_anchor", "c6i-terrain3d:source_height")
 STEP2 = ("c6i-fog3d:observation_knowledge", "c6i-riverroad3d:river_observation_coverage", "c6i-feature3d:qualified_resource")
