@@ -53,7 +53,7 @@ class Locale {
     std::string lookup(const std::string &format, const J &args, int depth = 0) const;
 };
 struct Node {
-    std::string type, id, instance, source, luaSource, font, fontStyle, text, texture, stretch, growth;
+    std::string type, id, instance, source, luaSource, font, fontStyle, text, texture, stretch, growth, wrapGrowth;
     Xml xml, grid;
     Node *parent;
     Node *owner;
@@ -107,7 +107,7 @@ struct Node {
         needsMouse, consume, consumeButton, consumeOver, consumeWheel, noStateChange, assigned;
     bool outsideX, outsideY;
     char anchorX, anchorY;
-    double alpha, padding, wrap, truncate, leading;
+    double alpha, padding, wrap, truncate, leading, wrapPadding;
     int void1, void2;
     bool checked, vertical, autoScrollBar, hideScrollBar, autoSizePopup, spaceForScroll;
     double value, gutter, wheelSteps, scrollThreshold;

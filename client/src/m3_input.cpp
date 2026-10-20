@@ -70,6 +70,7 @@ void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context) {
 class M3Input {
     UI &ui; LuaHost &lua; Renderer &renderer;
     J report; std::vector<Node *> ordered;  // C5o: the last find()'s matches in draw order
+    std::map<Node *, Vec> clickPoints;  // C5v: the unoccluded logical point find() chose for a control
     void save() { writeText("client/out/m3-ui-run.json", report.dump()+"\n"); }
     J checkpoint(const std::string &name) {
         J result = J::object();
@@ -123,6 +124,7 @@ class M3Input {
         try { find(context, id, first, second, matchFirst, matchSecond); } catch (const std::exception &) {}
         result = report["last_control_query"]; report["last_control_query"] = saved; return result;
     }
+    static bool isDescendant(Node *node, Node *ancestor) { for (Node *p = node; p; p = p->parent) if (p == ancestor) return true; return false; }
     Node *find(const std::string &context, const std::string &id, int first, int second, bool matchFirst, bool matchSecond) {
         std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
         std::set<Node *> matches; J rejected = J::array(); ordered.clear();
@@ -141,8 +143,17 @@ class M3Input {
                 if (area.w <= 0 || area.h <= 0 || !n->visible()) why = "clipped or hidden";
                 else if (!hit(n->rect, point, items[i].clip)) why = "center outside clip";
                 else {
-                    Node *target = mouseTarget(receiver, point, Rect(0,0,ui.screen.x,ui.screen.y), ui.screen);
-                    if (target == n) { if (matches.insert(n).second) ordered.push_back(n); continue; }
+                    // C5v: the centre first; when an own child button covers it (EUI TechTree small buttons once the Stack
+                    // wraps), the left-middle (portrait) and top-middle (name strip) points of the same control.
+                    Vec points[] = {point, Vec(n->rect.x+std::min(32.0, n->rect.w/2), point.y), Vec(point.x, n->rect.y+std::min(10.0, n->rect.h/2))};
+                    Node *target = NULL; bool found = false;
+                    for (int k = 0; k < 3 && !found; ++k) {
+                        if (!hit(n->rect, points[k], items[i].clip)) continue;
+                        target = mouseTarget(receiver, points[k], Rect(0,0,ui.screen.x,ui.screen.y), ui.screen);
+                        if (target == n) { found = true; clickPoints[n] = points[k]; }
+                        if (!k && target != n && !(target && target->parent && isDescendant(target, n))) break;  // occluded by another control
+                    }
+                    if (found) { if (matches.insert(n).second) ordered.push_back(n); continue; }
                     why = "occluded by " + (target ? target->instance+"/"+target->id : std::string("nothing")) + " (receiver " + receiver->instance + ")";
                 }
             }
@@ -180,7 +191,8 @@ class M3Input {
             require(matches == 1, "C5d the clicked control's answer is not offered exactly once");
         }
         lua.providerState["command_input"] = row;
-        Vec point(floor((control->rect.x+control->rect.w/2)*ui.scale), floor((control->rect.y+control->rect.h/2)*ui.scale));
+        Vec logicalPoint = clickPoints.count(control) ? clickPoints[control] : Vec(control->rect.x+control->rect.w/2, control->rect.y+control->rect.h/2);
+        Vec point(floor(logicalPoint.x*ui.scale), floor(logicalPoint.y*ui.scale));
         row["physical_click"] = point.json(); report["attempts"].add(row); save();
         try {
             postClick(renderer.window, point); MSG message; int delivered = 0;
