@@ -36,6 +36,17 @@ original CityBannerManager places and draws the Rome city banner.
   - In the M3/M4 path, 47 banners are created with unresolved Z, so none is drawn. There, line 1833 (96–285 core calls)
     and the branch after 1597 (`UpdateRangeIcons`, 7–13) run.
 - **CL requests: 10** (Q5). All are refusals in the returned mandatory choice. #1 blocks M4.
+- **Save and reload at T133 (the last idle turn before the stop): YES, equal.**
+  - dev07 saves through the original TopPanel Menu → GameMenu → SaveMenu (c5rt `6fa3349b…`, "Turn: 133 675 BC").
+  - reload01: a fresh process loads it through LoadMenu, then it is reloaded in the same process. Both generations PASS,
+    and the owner listing is unchanged.
+  - Save point = fresh = reload on observation, ui, hud and 15/15 hash-bound journals; hud_controls differ only in
+    `CurrentTime`.
+  - T140 was not reached, so its save is NOT RUN.
+- **Repeat dev07 = dev08: YES.**
+  - All 23 checkpoints are equal, R129/H130 included, and so are the commands.
+  - Live refusals PASS 4/4, and the audit is 0 in both runs.
+  - The save checkpoints are equal except `CurrentTime`.
 - **Gates `c5s-build-01`** (exe `ac8b5f7d…`):
   - M1 707/707, self-test 0, P2 `8f206612…` ×3, SV 915/22/131.
   - The 7 schema suites with their self-tests: 14/14 exit 0.

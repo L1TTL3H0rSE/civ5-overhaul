@@ -115,3 +115,24 @@ Pre-existing listener limits outside this list are unchanged since C5o:
   `c5s_banners.py profile client/spec/c5s-venice-offer.txt` writes `m2-profile-resume.json` with France Back and Venice
   Refuse. The comparison needs the dialogue messages; Venice's offer text includes the offered items. `m2-profile.json`
   itself is unchanged.
+
+## Q7. Save and reload at the last reached idle turn (T133); T140 was not reached
+
+- **Save (dev07, exe `ac8b5f7d…`, `CIV5_C5O_M4_TURNS=3`).** T130–T132 are answered as in Q1/Q2, and T133 is idle.
+  - The save goes through the original TopPanel Menu → GameMenu Save → SaveMenu NameBox + Return.
+  - Private c5rt `6fa3349b…`, client metadata `94277268…`, TopPanel "Turn: 133 675 BC".
+  - The name keeps C5q's label ("C5q T133 …"); this is cosmetic.
+  - The C7d autosave banner (C5r Q4) is unchanged.
+- **Reload (reload01, `fresh-reload`).**
+  - A fresh process loads the checkpoint through the original LoadMenu (generation 0), then reloads it through LoadMenu
+    in the same process (generation 1).
+  - Both generations PASS and close cleanly. The owner Saves/ModdedSaves listing is equal before and after.
+- **Equality.** The save point, the fresh load and the same-process reload were compared pairwise with the c7d_compare
+  rules (`c5s_reload_compare.py`).
+  - observation, ui and hud are equal, and 15/15 hash-bound journals are equal.
+  - hud_controls differs only in `CurrentTime`.
+  - The save point's journals are dev07's `run/*.jsonl` after close, as in C5q/C5r.
+- **Repeat: YES.** dev07 and dev08 ran the same exe through the same M3 + M4 path and saved at T133.
+  - All 23 checkpoints are equal, R129 `b45766e9…` and H130 `a0c26a88…` included (equal to C5r's).
+  - The commands are equal, and the live refusals stale / wrong_speaker / duplicate / escape PASS 4/4 in both runs.
+  - The audit is 0 in both. The T133 save checkpoints are equal except `CurrentTime`.
