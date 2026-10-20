@@ -186,6 +186,13 @@ int LuaHost::nativeEventCall(lua_State *L, Node *node, const std::string &name) 
     pendingEvent.request["phase"] = method == "CallImmediate" ? "immediate" : "post"; pendingEvent.request["sequence"] = sequence++;
     if (!effects.has("native_event_requests")) effects["native_event_requests"] = J::array();
     effects["native_event_requests"].add(pendingEvent.request);
+    // C5v: the camera move requests (CP InGame edge controls, VP WorldView arrow keys) drive the client's strategic
+    // camera (c5t_world.cpp); the native response (speed, acceleration) is UNKNOWN (C6-INPUT-08 contracts the requests only).
+    static const char *const verbs[] = {"Start", "Stop"};
+    for (const char *verb : verbs) {
+        std::string prefix = std::string("Events.SerialEventCamera") + verb + "Moving";
+        if (event.compare(0, prefix.size(), prefix) == 0) providerState["c5v_camera_motion"][event.substr(prefix.size())] = verb[2] == 'a';
+    }
     // C5o (CL17 client item 2, CL18 client item 3): the Lua-fired SerialEventExitCityScreen (CityView ExitCityScreen)
     // reaches its listeners synchronously, i.e. inside the Library response where CL18 stages the selection.
     bool exitCity = event == "Events.SerialEventExitCityScreen" && (method == "__call" || method == "Call");

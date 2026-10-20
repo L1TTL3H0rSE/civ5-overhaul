@@ -3,6 +3,7 @@
 #include "sv_click.h"
 #include "sv_layers.h"
 #include "sv_geometry.h"
+#include "sv_terrain.h"
 #include "lua_host.h"
 #include "../../host/core/civ5core64.h"
 namespace c3 {
@@ -55,9 +56,28 @@ static void anchors(LuaHost &lua, Node *n, J &counts) {
     }
     for (size_t i = 0; i < n->children.size(); ++i) anchors(lua, n->children[i], counts);
 }
+// C5v: while a SerialEventCamera*Moving* request is active (m2_signals.cpp) the client pans its strategic camera by a
+// declared constant per world update; the native pan speed/acceleration is UNKNOWN (C6-INPUT-08, C5u Q5). X wraps by
+// C6-CAMERA-03; the anchor projection follows the same pan.
+static const double C5V_PAN_PER_UPDATE = 96;  // artwork units at zoom 1 (DECLARED)
+static J cameraTick(UI &ui, LuaHost &lua) {
+    const J &motion = lua.providerState["c5v_camera_motion"];
+    if (motion.type != J::Object || worldSnapshot.type != J::Object) return J();
+    double dx = (double)motion["Right"].boolean() - motion["Left"].boolean(), dy = (double)motion["Back"].boolean() - motion["Forward"].boolean();
+    if (!dx && !dy) return J();
+    Vec pan = svPair(worldCamera["pan"]); double step = C5V_PAN_PER_UPDATE / worldCamera["zoom"].num();
+    pan = Vec(pan.x + dx * step, pan.y + dy * step);
+    if (worldSnapshot["wrap_x"].boolean()) pan = svWrapPan(pan, (int)worldSnapshot["width"].num());
+    worldCamera["pan"] = pan.json();
+    if (lua.providerState.has("world_anchor_projection")) lua.providerState["world_anchor_projection"]["pan"] = worldCamera["pan"];
+    worldScene->prepare(ui, worldSnapshot, worldCamera);
+    J row = J::object(); row["pan"] = worldCamera["pan"]; row["direction"] = numbers(dx, dy); return row;
+}
 J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     if (!worldScene) return J();
     J row = J::object();
+    J moved = cameraTick(ui, lua);
+    if (moved.type == J::Object) row["camera_moved"] = moved;
     bool pending = lua.providerState["m3_pending"].boolean();
     // C5u: CONTRACT row 58 (bundle CL25+) admits the snapshot's reads inside a returned decision; there the snapshot is
     // re-read once on entering the decision. Older bundles refuse them (CL8): the last snapshot is drawn, named stale.
@@ -218,9 +238,145 @@ class MapClick {
         renderer.begin(); c5tWorldDraw(renderer); ui.draw(renderer, ui.root);
         std::string path = "client/out/c5t-map-" + name + ".png"; renderer.screenshot(path); renderer.present();
         J row = J::object(); row["path"] = path; row["sha256"] = hash(readFile(path)); row["world"] = world; row["banners"] = c5tBannersDrawn(ui);
+        row["camera_pan"] = worldCamera["pan"];
         report["frames"][name] = row;
     }
+    // C5v stage 3 (a): the original camera controls - CP InGame edge buttons (mouse move onto them -> eMouseEnter ->
+    // SerialEventCameraStartMoving*, back to the centre -> eMouseExit -> Stop*) and VP WorldView arrow keys.
+    template<class Start, class Stop> J hold(const std::string &name, Start start, Stop stop, int updates) {
+        J row = J::object(); row["step"] = name; size_t events = lua.effects["native_event_requests"].a.size(), calls = lua.calls.a.size();
+        Vec pan0 = svPair(worldCamera["pan"]); J banners0 = c5tBannersDrawn(ui);
+        start(); lua.pump(); row["motion_after_start"] = lua.providerState["c5v_camera_motion"];
+        for (int i = 0; i < updates; ++i) { c5tWorldUpdate(ui, lua); lua.pump(); }
+        frame(name); stop(); lua.pump(); row["motion_after_stop"] = lua.providerState["c5v_camera_motion"];
+        J again = c5tWorldUpdate(ui, lua); row["moved_after_stop"] = again.has("camera_moved");
+        row["camera_events"] = J::array();
+        for (size_t i = events; i < lua.effects["native_event_requests"].a.size(); ++i) {
+            std::string e = lua.effects["native_event_requests"][i]["event"].str();
+            if (e.find("SerialEventCamera") != std::string::npos) row["camera_events"].add(e);
+        }
+        Vec pan1 = svPair(report["frames"][name]["camera_pan"]); row["pan_before"] = pan0.json(); row["pan_after"] = pan1.json();
+        row["pan_delta"] = numbers(pan1.x - pan0.x, pan1.y - pan0.y);
+        J banners1 = report["frames"][name]["banners"]; row["banner_shift"] = J::array();
+        for (size_t i = 0; i < banners0["banners"].a.size() && i < banners1["banners"].a.size(); ++i) {
+            const J &a = banners0["banners"][i]["screen"], &b = banners1["banners"][i]["screen"];
+            if (a.a.size() >= 2 && b.a.size() >= 2) row["banner_shift"].add(numbers(b[0].num() - a[0].num(), b[1].num() - a[1].num()));
+        }
+        row["callbacks"] = J::array();
+        for (size_t i = calls; i < lua.calls.a.size(); ++i)
+            if (lua.calls[i]["api"].str() == "Lua.callback" && row["callbacks"].a.size() < 8) row["callbacks"].add(lua.calls[i]);
+        row["edges"] = J::array(); edgeState(ui.root, row["edges"]);
+        return row;
+    }
+    void move(Vec logical) {
+        Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
+        lua.providerState["native_ui"]["mouse_pos"] = logical.json(); ui.mouse(receiver, WM_MOUSEMOVE, logical, Rect(0, 0, ui.screen.x, ui.screen.y));
+    }
+    // Keys go to the contexts' input handlers in UI::input order (as the C5t map messages): UI::input itself ends at the
+    // first visible ConsumeMouse control, so in the HUD no key reaches WorldView (open question in c5v-open-questions.md).
+    J lastKey;
+    bool key(unsigned msg, int vk) {
+        Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; bool handled = false;
+        Node *h = inputHandlers(ui, receiver, msg, vk, 0, handled);
+        lastKey = J::object(); lastKey["handler"] = h ? J(h->instance) : J(); lastKey["handled"] = handled;
+        return handled;
+    }
+    static void edgeState(Node *n, J &out) {
+        if (n->id.compare(0, 6, "Scroll") == 0 && n->id.size() <= 12 && (n->id == "ScrollTop" || n->id == "ScrollBottom" || n->id == "ScrollLeft" || n->id == "ScrollRight")) {
+            J e = J::object(); e["id"] = n->id; e["rect"] = n->rect.json(); e["visible"] = n->visible(); e["hover"] = n->hover;
+            e["enter"] = n->callbacks.count(5) != 0; e["exit"] = n->callbacks.count(6) != 0; e["void1"] = n->void1; out.add(e);
+        }
+        for (size_t i = 0; i < n->children.size(); ++i) edgeState(n->children[i], out);
+    }
+    J camera() {
+        J out = J::object(), steps = J::array(); const int updates = 8;
+        Vec centre(floor(ui.screen.x / 2), floor(ui.screen.y / 2));
+        move(centre); frame("camera-before");
+        struct Edge { const char *name; Vec at; } edges[] = {{"left", Vec(0, centre.y)}, {"right", Vec(ui.screen.x - 1, centre.y)},
+            {"top", Vec(centre.x, 0)}, {"bottom", Vec(centre.x, ui.screen.y - 1)}};
+        for (const Edge &e : edges) {
+            Vec at = e.at; steps.add(hold(std::string("camera-edge-") + e.name, [&] { move(at); }, [&] { move(centre); }, updates));
+        }
+        struct Arrow { const char *name; int vk; } arrows[] = {{"left", VK_LEFT}, {"up", VK_UP}};
+        for (const Arrow &a : arrows) {
+            int vk = a.vk; J downKey, upKey;
+            J row = hold(std::string("camera-key-") + a.name, [&] { key(WM_KEYDOWN, vk); downKey = lastKey; }, [&] { key(WM_KEYUP, vk); upKey = lastKey; }, updates);
+            row["key_down"] = downKey; row["key_up"] = upKey; steps.add(row);
+        }
+        out["steps"] = steps; out["updates_per_hold"] = updates; out["declared_pan_per_update"] = C5V_PAN_PER_UPDATE;
+        out["zoom"] = worldCamera["zoom"]; return out;
+    }
+    // C5v stage 3 (b): unit action hot keys. No original Lua context handles them (census in c5v-open-questions.md);
+    // a key the contexts leave unhandled goes to the client's declared exe rule: the GameInfoActions row whose HotKey
+    // names the key (no modifiers, CanHandleAction true; highest HotKeyPriority, then lowest ID) -> Game.HandleAction,
+    // the provider the UnitPanel button calls.
+    J actionKeys() {
+        return svRoot(lua, "local out={} for id,v in pairs(GameInfoActions) do if type(v)=='table' and v.HotKey and v.HotKey~='' then "
+            "out[#out+1]={id=id,type=v.Type,hotkey=v.HotKey,ctrl=v.CtrlDown and true or false,alt=v.AltDown and true or false,shift=v.ShiftDown and true or false,"
+            "priority=v.HotKeyPriority or 0,hotkey_alt=v.HotKeyAlt} end end table.sort(out,function(a,b) return a.id<b.id end) return out");
+    }
+    static int vkOf(const std::string &hotkey) {
+        std::string k = hotkey;
+        if (k.find('-') != std::string::npos && k.size() > 1) k = k.substr(k.rfind('-') + 1);  // modifiers are separate columns
+        if (k == "Space Key") return VK_SPACE;
+        if (k == "Backspace") return VK_BACK;
+        if (k.compare(0, 3, "KB_") == 0) k = k.substr(3);
+        if (k.size() == 1 && ((k[0] >= 'A' && k[0] <= 'Z') || (k[0] >= '0' && k[0] <= '9'))) return k[0];
+        if (k == "SPACE") return VK_SPACE;
+        if (k == "BACKSPACE") return VK_BACK;
+        if (k == "DELETE") return VK_DELETE;
+        if (k == "RETURN") return VK_RETURN;
+        if (k[0] == 'F' && k.size() <= 3 && atoi(k.c_str() + 1) >= 1 && atoi(k.c_str() + 1) <= 12) return VK_F1 - 1 + atoi(k.c_str() + 1);
+        return -1;
+    }
+    J hotkey(const std::string &name, int vk, const J &keys) {
+        J row = J::object(); row["step"] = name; row["vk"] = vk;
+        size_t commands = lua.effects["cl5_commands"].a.size();
+        row["head"] = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1}")["id"];
+        bool handled = key(WM_KEYDOWN, vk); row["key_down"] = lastKey; key(WM_KEYUP, vk); lua.pump(); row["lua_handled"] = handled;
+        if (!handled) {
+            J ids = J::array();
+            for (size_t i = 0; i < keys.a.size(); ++i)
+                if (vkOf(keys[i]["hotkey"].str()) == vk && !keys[i]["ctrl"].boolean() && !keys[i]["alt"].boolean() && !keys[i]["shift"].boolean()) ids.add(keys[i]["id"]);
+            row["candidates"] = ids;
+            row["dispatched"] = svRoot(lua, "local best,bp for _,id in ipairs(" + ids.dump() + ") do local v=GameInfoActions[id] if Game.CanHandleAction(id) then "
+                "local p=v.HotKeyPriority or 0 if not best or p>bp then best,bp=id,p end end end "
+                "if best then Game.HandleAction(best) end return {id=best or -1,type=best and GameInfoActions[best].Type or ''}");
+        }
+        lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+        row["commands"] = J::array();
+        for (size_t i = commands; i < lua.effects["cl5_commands"].a.size(); ++i) row["commands"].add(lua.effects["cl5_commands"][i]);
+        return row;
+    }
+    J hotkeys() {
+        J out = J::object(), keys = actionKeys(); out["action_hotkeys"] = keys; out["steps"] = J::array();
+        // the head unit's original panel buttons (action id = button void1), to compare the key's action with the button's
+        lua.pump(); ui.tick(ui.root, 0); lua.pump(); ui.layout(ui.root);
+        std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false); J buttons = J::array(); std::set<int> seen;
+        for (size_t i = 0; i < items.size(); ++i) {
+            Node *n = items[i].node;
+            if (n->owner && basename(n->owner->source) == "unitpanel.xml" && n->id == "UnitActionButton" && n->visible() && !n->disabled &&
+                n->callbacks.count(0) && seen.insert(n->void1).second) buttons.add(n->void1);
+        }
+        out["head_buttons"] = buttons;
+        J f = hotkey("key-F", 'F', keys); out["steps"].add(f);
+        bool same = false;
+        for (size_t i = 0; i < buttons.a.size(); ++i) same |= buttons[i].dump() == f["dispatched"]["id"].dump();
+        out["key_action_is_a_panel_button"] = same;
+        frame("hotkey-F");
+        return out;
+    }
   public:
+    J stage3() {
+        J out = J::object();
+        try {
+            require(worldScene && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty(), "C5v stage 3 needs the idle live world");
+            out["turn"] = core(lua, "civ5core_legal_commands")["turn"];
+            out["camera"] = camera(); out["hotkeys"] = hotkeys(); out["status"] = "DONE";
+        } catch (const std::exception &e) { out["status"] = "FAIL"; out["reason"] = e.what(); }
+        out["frames"] = report["frames"];
+        writeText("client/out/c5v-stage3.json", out.dump() + "\n"); return out;
+    }
     MapClick(UI &u, LuaHost &l, Renderer &r) : ui(u), lua(l), renderer(r), report(J::object()) { report["clicks"] = J::array(); report["frames"] = J::object(); }
     J run() {
         try {
@@ -293,4 +449,5 @@ class MapClick {
     }
 };
 J c5tMapClick(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).run(); }
+J c5vStage3(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).stage3(); }
 }

@@ -296,14 +296,27 @@ void stackAttachment(Node *n) {
     if (vertical && !n->outsideY) n->anchorY = 'T';
     if (!vertical && !n->outsideX) n->anchorX = 'L';
 }
-static Vec stackFlow(Node *stack, Node *child, double &cursor) {
+// C5v (DECLARED; wrapping is UNKNOWN in C2-STACK-07/C4-QSTACK-08): with WrapWidth > 0 a Stack starts a new row when the
+// next child's growth extent would pass WrapWidth; rows advance along WrapGrowth (perpendicular to growth) by the previous
+// row's largest cross extent plus WrapPadding. Without WrapWidth the C4-QSTACK-03 flow is unchanged.
+struct StackRow { double cross = 0, extent = 0; bool any = false; };
+static bool wrapsNegative(const Node *stack) { return stack->wrapGrowth == "Top" || stack->wrapGrowth == "Left"; }
+static Vec stackFlow(Node *stack, Node *child, double &cursor, StackRow &row) {
     bool vertical = stack->growth == "Bottom" || stack->growth == "Top";
     double sign = stack->growth == "Left" || stack->growth == "Top" ? -1 : 1;
-    double advance = sign * ((vertical ? child->size.y + child->offset.y : child->size.x + child->offset.x) + stack->padding);
+    double along = vertical ? child->size.y + child->offset.y : child->size.x + child->offset.x;
+    double across = vertical ? child->size.x : child->size.y;
+    bool wraps = stack->type == "Stack" && stack->wrap > 0 && vertical != (stack->wrapGrowth == "Bottom" || stack->wrapGrowth == "Top");
+    if (wraps && row.any && fabs(cursor) + along > stack->wrap) {
+        row.cross += row.extent + stack->wrapPadding; row.extent = 0; cursor = 0;
+    }
+    row.any = true; row.extent = std::max(row.extent, across);
+    double advance = sign * (along + stack->padding);
     double flow = cursor;
     cursor += sign * fabs(advance);
     if (advance < 0) flow = cursor;
-    return vertical ? Vec(0, flow) : Vec(flow, 0);
+    double cross = !wraps ? 0 : wrapsNegative(stack) ? -(row.cross + across) : row.cross;
+    return vertical ? Vec(cross, flow) : Vec(flow, cross);
 }
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
@@ -544,6 +557,9 @@ void UI::apply(Node *n, const Xml &source) {
         n->padding = atof(x.get("Padding", "0").c_str());
         char c = (char)toupper(x.get("StackGrowth", "Bottom")[0]);
         n->growth = c == 'R' ? "Right" : c == 'L' ? "Left" : c == 'T' || c == 'U' ? "Top" : "Bottom";
+        c = (char)toupper(x.get("WrapGrowth", "Left")[0]);
+        n->wrapGrowth = c == 'R' ? "Right" : c == 'L' ? "Left" : c == 'T' || c == 'U' ? "Top" : "Bottom";
+        n->wrapPadding = atof(x.get("WrapPadding", "0").c_str());
     }
     n->grid = x;
     const Xml *gd = x.child("GridData");
@@ -719,12 +735,13 @@ void UI::calculate(Node *n) {
         (n->parent->type == "CheckBox" || n->parent->type == "RadioButton")) n->size = n->run.size;
     if (n->type == "Stack") {
         double cursor = 0;
+        StackRow row;
         Vec low, high;
         for (size_t i = 0; i < n->children.size(); ++i) {
             Node *c = n->children[i];
             if (!c->flow())
                 continue;
-            Vec flow = stackFlow(n, c, cursor);
+            Vec flow = stackFlow(n, c, cursor, row);
             low.x = std::min(low.x, flow.x); low.y = std::min(low.y, flow.y);
             high.x = std::max(high.x, flow.x + c->size.x + fabs(c->offset.x));
             high.y = std::max(high.y, flow.y + c->size.y + fabs(c->offset.y));
@@ -761,13 +778,15 @@ void UI::layout(Node *n) {
         n->rect.y = n->worldAnchor["screen_position"][1].num()/scale;
     }
     double cursor = 0;
+    StackRow row;
     for (size_t i = 0; i < n->children.size(); ++i) {
         Node *c = n->children[i];
         if (n->type == "Stack" && c->flow()) {
-            Vec flow = stackFlow(n, c, cursor);
+            Vec flow = stackFlow(n, c, cursor, row);
             Vec saved = c->offset;
-            c->offset = Vec(saved.x + flow.x + (n->growth == "Left" ? n->size.x : 0),
-                            saved.y + flow.y + (n->growth == "Top" ? n->size.y : 0));
+            bool back = n->wrap > 0 && wrapsNegative(n);  // rows growing Up/Left start from the far edge, like Top/Left growth
+            c->offset = Vec(saved.x + flow.x + (n->growth == "Left" || (back && n->wrapGrowth == "Left") ? n->size.x : 0),
+                            saved.y + flow.y + (n->growth == "Top" || (back && n->wrapGrowth == "Top") ? n->size.y : 0));
             layout(c);
             c->offset = saved;
         } else layout(c);
@@ -1031,8 +1050,17 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
             return true;
     }
     bool inside = hit(n->rect, p, clip);
-    if (msg == 512)
+    if (msg == 512) {
+        // C5v (DECLARED; C2-INPUT-07 leaves enter/exit timing UNKNOWN): a hover change on a mouse move invokes the
+        // registered eMouseEnter (5) / eMouseExit (6) callback with the C2-INPUT-03 arguments (CP InGame edge scrolling).
+        int slot = inside && !n->hover ? 5 : !inside && n->hover ? 6 : -1;
         n->hover = inside;
+        if (slot >= 0 && hooks && n->callbacks.count(slot)) {
+            J a = J::array(); a.add(n->void1); a.add(n->void2);
+            J control = J::object(); control["control"] = n->id; a.add(control); a.add(p.x - n->rect.x); a.add(p.y - n->rect.y);
+            hooks->invoke(n, n->callbacks[slot], a);
+        }
+    }
     if (n->button() && !n->disabled) {
         if (msg == 513 && inside) {
             n->armed = true;
@@ -1403,6 +1431,15 @@ J constants() {
     int vals[] = {27, 13, 9, 32, 38, 40};
     for (int i = 0; i < 6; ++i)
         c["Keys"][keys[i]] = vals[i];
+    // C5v (DECLARED): the in-game handlers (VP WorldView.lua:158-227 camera keys, Squads digits) compare the raw
+    // WM_KEYDOWN wParam with further Keys names; they carry the Win32 virtual-key codes, as the six menu constants do.
+    const char *more[] = {"VK_LEFT", "VK_RIGHT", "VK_PRIOR", "VK_NEXT", "VK_OEM_PLUS", "VK_OEM_MINUS", "VK_OEM_3", "VK_BACK", "VK_DELETE", "VK_HOME", "VK_END"};
+    int moreVals[] = {37, 39, 33, 34, 187, 189, 192, 8, 46, 36, 35};
+    for (int i = 0; i < 11; ++i) c["Keys"][more[i]] = moreVals[i];
+    for (char k = 'A'; k <= 'Z'; ++k) c["Keys"][std::string(1, k)] = (int)k;
+    for (char k = '0'; k <= '9'; ++k) c["Keys"][std::string(1, k)] = (int)k;
+    for (int k = 1; k <= 12; ++k) c["Keys"]["VK_F" + J(k).dump()] = 111 + k;
+    for (int k = 0; k <= 9; ++k) c["Keys"]["VK_NUMPAD" + J(k).dump()] = 96 + k;
     const char *state[] = {"eNormal", "eMouseOver", "eMouseDown", "eDisabled"};
     for (int i = 0; i < 4; ++i)
         c["ButtonStates"][state[i]] = i;
