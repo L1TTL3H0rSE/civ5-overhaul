@@ -2836,8 +2836,8 @@ Queue (`host/cl27_probe/regressions.py`): CL26's order without CL26's 13 PASS ro
 started 3 min after launch) on the cl26 binaries (`E:\civ5-bundles\cl26` copied by hash to `host-out\cl26-base`,
 civ5core64 `ec212765…`): 11 PASS, 0 FAIL; cl5-canonical admitted, waited 37 min for memory and was cut by the batch's
 admission deadline (NOT RUN). Ledger `E:\civ5-cl27-20261020\work\ledger-batch1-cl26base.json` (manifest
-`cl26-base-source-manifest.json`). Batch 2 NOT RUN: the session stood still from 20:44 to about 22:13 (no process output, the
-system's next events at 22:13), which also stopped state27-01; the remaining time went to the TechPanel measurement.
+`cl26-base-source-manifest.json`). Batch 2 NOT RUN: the session stood still from 20:44 to 22:40 (no output from my processes — likely a session pause; the
+background commands were ended at resume), which also stopped state27-01; the remaining time went to the TechPanel measurement.
 
 Row durations (minutes; memory waits = gate WAIT records × 60 s):
 

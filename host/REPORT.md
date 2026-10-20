@@ -9,7 +9,7 @@ from unit-build_remove, the reload and repeat pair on cl26, TechPanel's last thr
   CL-запрос); unchanged to the status. `UI.SelectCity` on the client's T138 path: not measured by the client yet (NO).
 - **Regressions: PASS 11 / FAIL 0 / NOT RUN 149** (batch 1, 18:35–20:25, cl26 binaries): unit-build_remove … unit-build_well
   and unit-disembark PASS; cl5-canonical cut by the admission deadline after 37 min of memory waits. Batch 2 NOT RUN (the
-  session stood still 20:44–~22:13). Long rows: almost all memory waits (C5v's client held ~9.8 GB commit); trade-gift's 39
+  session stood still 20:44–22:40, likely a session pause). Long rows: almost all memory waits (C5v's client held ~9.8 GB commit); trade-gift's 39
   min are its 28 AI turns with per-turn evidence — proposals in the README.
 - **Reload on cl26: YES** — state26-01's T140 save in a fresh process: state `4f048e3b…` (= CL25's reload of the same
   `a9ef66f3…`, row 47 rule), observation `0e361433…` = saved. Repeat pair on cl26: NOT RUN.

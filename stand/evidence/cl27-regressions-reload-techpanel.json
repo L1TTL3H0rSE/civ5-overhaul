@@ -1,6 +1,6 @@
 {
   "task": "CL27",
-  "generated_utc": "2026-10-20T20:10:13Z",
+  "generated_utc": "2026-10-20T20:10:40Z",
   "branch": "codex/CL27",
   "launch_head": "b69f87e",
   "bundle": {
@@ -4347,7 +4347,7 @@
     "trade-gold": "30 min: 25 min memory waits (cl3-load-caller-dlls); trade-gpt, same shape, 5 min with no waits",
     "trade-gift": "39 min: 28 AI turns (--turns 28, 630 s turn time) with per-turn pending snapshot/audit and legal query, 6 min memory waits"
   },
-  "stall": "no process output 20:44 to ~22:13 (system events resume 22:13); state27-01 stopped by it before T130; batch 2 not started",
+  "stall": "no output from my processes 20:44 to 22:40 (likely a session pause; background commands ended at resume); state27-01 stopped by it before T130; batch 2 not started",
   "repeat_pair_cl26": "NOT RUN",
   "c5v": {
     "requests": 0,
