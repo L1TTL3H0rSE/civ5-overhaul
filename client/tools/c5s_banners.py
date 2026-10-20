@@ -22,7 +22,26 @@ def rows(path):
                 yield json.loads(line)
 
 
+FRANCE = ('Your friendship with The Netherlands is an example to us all, and I want to be a part of it. '
+          'I hope that others will see the benefit of such cooperation.')
+# Venice's offer text carries the offered items; pass it as a file (observation 'diplomacy' message of the loaded state).
+VENICE = Path(sys.argv[2]).read_text(encoding='utf-8') if len(sys.argv) > 2 and sys.argv[1] == 'profile' else None
+
+
+def resume_profile():
+    # The static T129 resume needs the recorded T128 answers (CL3/C5d: France state 12 Back -> 9 0, Venice state 4
+    # Refuse -> 16 0); the CL11 runtime profiles carry none. A separate profile; m2-profile.json stays unchanged.
+    profile = json.loads((OUT / 'm2-profile.json').read_text(encoding='utf-8'))
+    profile['sv_resume_choices'] = [
+        dict(diplomacy=dict(**{'from': 9}, state=12, message=FRANCE), choice=dict(type='diplomacy_choice', x=9, y=0), provenance='C5d/CL3 France Back'),
+        dict(diplomacy=dict(**{'from': 16}, state=4, **({'message': VENICE} if VENICE else {})), choice=dict(type='diplomacy_choice', x=16, y=0), provenance='C5d/CL14 Venice Refuse')]
+    (OUT / 'm2-profile-resume.json').write_text(json.dumps(profile), encoding='utf-8')
+    print('wrote', OUT / 'm2-profile-resume.json')
+
+
 def main():
+    if sys.argv[1] == 'profile':
+        return resume_profile()
     out, name = Path(sys.argv[1]), sys.argv[2]
     built, anchors, diagnostics = collections.Counter(), collections.Counter(), collections.Counter()
     for r in rows(out / 'm2-execution.jsonl'):
