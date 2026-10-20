@@ -66,8 +66,11 @@ def main():
         evidence['suites'] = dict(receipt=identity(suites), passed=sum(r['exit'] == 0 for r in rows), total=len(rows),
                                   failed=[r for r in rows if r['exit']])
     evidence['run_bundles'] = {p.stem[8:]: 'cl22' for p in OUT.glob('c5j-dev-*.json')}
-    if (OUT / 'c5s-exit78.json').exists():
-        evidence['exit78'] = dict(read(OUT / 'c5s-exit78.json'), receipt=identity(OUT / 'c5s-exit78.json'))
+    for path in sorted(OUT.glob('c5s-banners-*.json')):
+        b = read(path)
+        evidence.setdefault('banners', {})[path.stem[12:]] = {k: b.get(k) for k in (
+            'banners', 'team_or_other_created', 'anchors', 'diagnostics', 'line_1597', 'line_1833', 'after_1597_update_range_icons',
+            'heights', 'height_binding', 'camera', 'camera_failure')} | dict(drawn_rows=sum(r['count'] for r in b.get('drawn', [])), receipt=identity(path))
     target = REPO / 'stand/evidence/c5s-m4.json'
     if target.exists():  # keep summaries of runs whose directories were pruned after hashing
         previous = read(target)

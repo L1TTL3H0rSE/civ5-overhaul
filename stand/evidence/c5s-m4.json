@@ -1,0 +1,4124 @@
+{
+ "task": "C5s",
+ "role": "IMPLEMENTER 14a (Claude Code, Opus 5.5)",
+ "branch": "codex/C5s",
+ "bundles": {
+  "cl22": {
+   "sums": {
+    "path": "E:\\civ5-bundles\\cl22\\SHA256SUMS",
+    "bytes": 1408,
+    "sha256": "a887f3d8e96e8cbc34f4c4f95f6f746c011f172f19de71367a9dac49b639acc5"
+   },
+   "preparation": {
+    "path": "E:\\civ5-c5s-20261020\\out\\c5h-preparation-cl22.json",
+    "bytes": 15950,
+    "sha256": "7972e402b86244a423de236d09f67087821878d5bf23fedddc3d87798964ea0a"
+   }
+  }
+ },
+ "dev": {
+  "ban01": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\ban01\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "exit": 1,
+   "status": null,
+   "reason": null,
+   "decisions": null,
+   "actions": null,
+   "report": null
+  },
+  "ban02": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\ban02\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "exit": 1,
+   "status": null,
+   "reason": null,
+   "decisions": null,
+   "actions": null,
+   "report": null
+  },
+  "ban03": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\ban03\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "exit": 1,
+   "status": null,
+   "reason": null,
+   "decisions": null,
+   "actions": null,
+   "report": null
+  },
+  "ban04": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\ban04\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "exit": 1,
+   "status": null,
+   "reason": null,
+   "decisions": null,
+   "actions": null,
+   "report": null
+  },
+  "ban05": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\ban05\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "exit": 2,
+   "status": null,
+   "reason": null,
+   "decisions": null,
+   "actions": null,
+   "report": null
+  },
+  "dev01": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev01\\client\\out\\client.exe",
+    "bytes": 13221376,
+    "sha256": "57ab3d27772629d68a3488b930d10a70c07f84db0ecc2ca5a9e5d58a7b31bbe4"
+   },
+   "exit": 2,
+   "status": "PASS",
+   "reason": null,
+   "decisions": 2,
+   "actions": 9,
+   "report": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev01\\client\\out\\m3-ui-run.json",
+    "bytes": 26431284,
+    "sha256": "a9403f99297e2bdb3b1b57f962f0df938ab899bff442e4041ca4d35be3119d72"
+   }
+  },
+  "dev02": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev02\\client\\out\\client.exe",
+    "bytes": 13223424,
+    "sha256": "f23ca6f5f019b446a6863d465dc6673f8be443b42d65762ab46f6676929813e7"
+   },
+   "exit": 2,
+   "status": "PASS",
+   "reason": null,
+   "decisions": 2,
+   "actions": 14,
+   "report": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev02\\client\\out\\m3-ui-run.json",
+    "bytes": 30231780,
+    "sha256": "0f97e609b78950d6114d6558039b01ad3af6e6a5682e19f038989c631734a06f"
+   }
+  },
+  "dev03": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev03\\client\\out\\client.exe",
+    "bytes": 13224448,
+    "sha256": "38fc817ab6e47cbd15ac0305ffe37bc799a025b3883e577e610e4cb581953bde"
+   },
+   "exit": 2,
+   "status": "PASS",
+   "reason": null,
+   "decisions": 2,
+   "actions": 14,
+   "report": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev03\\client\\out\\m3-ui-run.json",
+    "bytes": 30232169,
+    "sha256": "304449360d10560319395a22981cdd9a598cc62b5de143cb4834360a51a9b0e0"
+   }
+  },
+  "dev04": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev04\\client\\out\\client.exe",
+    "bytes": 13228544,
+    "sha256": "c7a52a2881904ba670d89cd2c49a1d1b5c75a82be3b8d5cfe5dd4cae5aad42e9"
+   },
+   "exit": 2,
+   "status": "PASS",
+   "reason": null,
+   "decisions": 2,
+   "actions": 14,
+   "report": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev04\\client\\out\\m3-ui-run.json",
+    "bytes": 30231819,
+    "sha256": "566944dd48e4262370dc45d132cceed9f30e18e429be470f0049f0ba28fc00c0"
+   }
+  },
+  "dev05": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev05\\client\\out\\client.exe",
+    "bytes": 13229056,
+    "sha256": "8c568cce0dfd61a8c5d7023d2201acac2a8ede1ee9208879f2f9ac86e8d500de"
+   },
+   "exit": 2,
+   "status": "PASS",
+   "reason": null,
+   "decisions": 2,
+   "actions": 14,
+   "report": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev05\\client\\out\\m3-ui-run.json",
+    "bytes": 30361510,
+    "sha256": "99754a5fe0ffd4bbc3193aadc49e39143ea719c28277b46fbb70f59b4eadbde2"
+   }
+  },
+  "dev06": {
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev06\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "exit": 2,
+   "status": "PASS",
+   "reason": null,
+   "decisions": 2,
+   "actions": 14,
+   "report": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\dev06\\client\\out\\m3-ui-run.json",
+    "bytes": 30362372,
+    "sha256": "6c25dcd28a0e57c68fd11796ed98f70748de590fac6ab6d825f9f159fcff8764"
+   }
+  }
+ },
+ "audits": {
+  "c5s-build-01-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 5,
+   "path_failures": 0,
+   "by_site": []
+  },
+  "c5s-dev01-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 9,
+   "path_failures": 0,
+   "by_site": []
+  },
+  "c5s-dev02-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 14,
+   "path_failures": 0,
+   "by_site": []
+  },
+  "c5s-dev03-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 14,
+   "path_failures": 0,
+   "by_site": []
+  },
+  "c5s-dev04-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 14,
+   "path_failures": 0,
+   "by_site": []
+  },
+  "c5s-dev05-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 14,
+   "path_failures": 0,
+   "by_site": []
+  },
+  "c5s-dev06-audit": {
+   "status": "PASS",
+   "reason": null,
+   "actions": 14,
+   "path_failures": 0,
+   "by_site": []
+  }
+ },
+ "m4": {
+  "dev06": {
+   "status": "STOPPED",
+   "stop": "C5q M4 UNANSWERABLE: no rendered, enabled, researchable TechTree TechButton (popups [\"InGame/TechTree\"])",
+   "turns_completed": 3,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": ".../Core Files/Overrides/Includes/TechButtonInclude.lua:381: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/New Lua/Destination",
+       "diagnostic": "...) Community Patch/Core Files/New Lua/Destination.lua:59: CL8 operation refused during a mandatory human choice",
+       "line": 56
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:438: CL8 operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    },
+    {
+     "turn": 132,
+     "end_turn": 133,
+     "steps": [
+      {
+       "step": "m4-T132-0",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-1",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-2",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 133,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T133-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T133-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 14,
+        "message": "I recommend that you not get too close with Venice. If so... we might have problems getting along.",
+        "state": 13
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 2 -"
+       ]
+      },
+      {
+       "step": "m4-T133-2",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 18,
+        "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18}]",
+        "state": 4
+       },
+       "dispatch": "PASS",
+       "answer": "diplotrade.xml CancelButton",
+       "offered": [
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 1 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 0 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 1 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 18",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 18"
+       ]
+      },
+      {
+       "step": "m4-T134-3",
+       "kind": "research",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 333,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ],
+   "replies": [
+    {
+     "opened": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyOpened",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "count",
+        "type": "int",
+        "value": 1
+       }
+      ],
+      "seq": 30796
+     },
+     "dispatch": [
+      1,
+      0
+     ],
+     "dialog": {
+      "BackButton": {
+       "disabled": false,
+       "hidden": false,
+       "text": "",
+       "visible": true
+      },
+      "Button1": {
+       "disabled": false,
+       "hidden": true,
+       "text": "",
+       "visible": false
+      },
+      "LeaderSpeech": {
+       "disabled": false,
+       "hidden": false,
+       "text": "Fantastic.",
+       "visible": true
+      }
+     },
+     "closed": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyClosed",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "how",
+        "type": "const char*",
+        "value": "RequestLeaveLeader"
+       }
+      ],
+      "seq": 30797
+     },
+     "leaving": true,
+     "phase": "initial",
+     "commands": 0
+    }
+   ]
+  },
+  "dev05": {
+   "status": "STOPPED",
+   "stop": "C5q M4 UNANSWERABLE: no rendered, enabled, researchable TechTree TechButton (popups [])",
+   "turns_completed": 3,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": ".../Core Files/Overrides/Includes/TechButtonInclude.lua:381: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/New Lua/Destination",
+       "diagnostic": "...) Community Patch/Core Files/New Lua/Destination.lua:59: CL8 operation refused during a mandatory human choice",
+       "line": 56
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:438: CL8 operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    },
+    {
+     "turn": 132,
+     "end_turn": 133,
+     "steps": [
+      {
+       "step": "m4-T132-0",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-1",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-2",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 133,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T133-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T133-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 14,
+        "message": "I recommend that you not get too close with Venice. If so... we might have problems getting along.",
+        "state": 13
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 2 -"
+       ]
+      },
+      {
+       "step": "m4-T133-2",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 18,
+        "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18}]",
+        "state": 4
+       },
+       "dispatch": "PASS",
+       "answer": "diplotrade.xml CancelButton",
+       "offered": [
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 1 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 0 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 1 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 18",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 18"
+       ]
+      },
+      {
+       "step": "m4-T134-3",
+       "kind": "research",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 333,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ],
+   "replies": [
+    {
+     "opened": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyOpened",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "count",
+        "type": "int",
+        "value": 1
+       }
+      ],
+      "seq": 30796
+     },
+     "dispatch": [
+      1,
+      0
+     ],
+     "dialog": {
+      "BackButton": {
+       "disabled": false,
+       "hidden": false,
+       "text": "",
+       "visible": true
+      },
+      "Button1": {
+       "disabled": false,
+       "hidden": true,
+       "text": "",
+       "visible": false
+      },
+      "LeaderSpeech": {
+       "disabled": false,
+       "hidden": false,
+       "text": "Fantastic.",
+       "visible": true
+      }
+     },
+     "closed": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyClosed",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "how",
+        "type": "const char*",
+        "value": "RequestLeaveLeader"
+       }
+      ],
+      "seq": 30797
+     },
+     "leaving": true,
+     "phase": "initial",
+     "commands": 0
+    }
+   ]
+  },
+  "dev04": {
+   "status": "STOPPED",
+   "stop": "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: {\"context\":\"notificationpanel.xml\",\"id\":\"\",\"rejected\":[{\"id\":\"Tech\",\"rect\":[1829,732,88,88],\"why\":\"not drawn\"}],\"rendered_enabled_unoccluded_matches\":0,\"void1\":333,\"void2\":null}",
+   "turns_completed": 3,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": ".../Core Files/Overrides/Includes/TechButtonInclude.lua:381: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/New Lua/Destination",
+       "diagnostic": "...) Community Patch/Core Files/New Lua/Destination.lua:59: CL8 operation refused during a mandatory human choice",
+       "line": 56
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:438: CL8 operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    },
+    {
+     "turn": 132,
+     "end_turn": 133,
+     "steps": [
+      {
+       "step": "m4-T132-0",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-1",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-2",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 133,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T133-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T133-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 14,
+        "message": "I recommend that you not get too close with Venice. If so... we might have problems getting along.",
+        "state": 13
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 2 -"
+       ]
+      },
+      {
+       "step": "m4-T133-2",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 18,
+        "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18}]",
+        "state": 4
+       },
+       "dispatch": "PASS",
+       "answer": "diplotrade.xml CancelButton",
+       "offered": [
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 1 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 0 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 1 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 18",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 18"
+       ]
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ],
+   "replies": [
+    {
+     "opened": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyOpened",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "count",
+        "type": "int",
+        "value": 1
+       }
+      ],
+      "seq": 30796
+     },
+     "dispatch": [
+      1,
+      0
+     ],
+     "dialog": {
+      "BackButton": {
+       "disabled": false,
+       "hidden": false,
+       "text": "",
+       "visible": true
+      },
+      "Button1": {
+       "disabled": false,
+       "hidden": true,
+       "text": "",
+       "visible": false
+      },
+      "LeaderSpeech": {
+       "disabled": false,
+       "hidden": false,
+       "text": "Fantastic.",
+       "visible": true
+      }
+     },
+     "closed": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyClosed",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "how",
+        "type": "const char*",
+        "value": "RequestLeaveLeader"
+       }
+      ],
+      "seq": 30797
+     },
+     "leaving": true,
+     "phase": "initial",
+     "commands": 0
+    }
+   ]
+  },
+  "dev03": {
+   "status": "STOPPED",
+   "stop": "C5B-CONTROL: expected exactly one rendered, enabled, unoccluded original control: {\"context\":\"notificationpanel.xml\",\"id\":\"\",\"rejected\":[],\"rendered_enabled_unoccluded_matches\":0,\"void1\":333,\"void2\":null}",
+   "turns_completed": 3,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": ".../Core Files/Overrides/Includes/TechButtonInclude.lua:381: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/New Lua/Destination",
+       "diagnostic": "...) Community Patch/Core Files/New Lua/Destination.lua:59: CL8 operation refused during a mandatory human choice",
+       "line": 56
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:438: CL8 operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    },
+    {
+     "turn": 132,
+     "end_turn": 133,
+     "steps": [
+      {
+       "step": "m4-T132-0",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-1",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-2",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 133,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T133-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T133-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 14,
+        "message": "I recommend that you not get too close with Venice. If so... we might have problems getting along.",
+        "state": 13
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 2 -"
+       ]
+      },
+      {
+       "step": "m4-T133-2",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 18,
+        "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18}]",
+        "state": 4
+       },
+       "dispatch": "PASS",
+       "answer": "diplotrade.xml CancelButton",
+       "offered": [
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 1 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 0 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 1 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 18",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 18"
+       ]
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ],
+   "replies": [
+    {
+     "opened": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyOpened",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "count",
+        "type": "int",
+        "value": 1
+       }
+      ],
+      "seq": 30796
+     },
+     "dispatch": [
+      1,
+      0
+     ],
+     "dialog": {
+      "BackButton": {
+       "disabled": false,
+       "hidden": false,
+       "text": "",
+       "visible": true
+      },
+      "Button1": {
+       "disabled": false,
+       "hidden": true,
+       "text": "",
+       "visible": false
+      },
+      "LeaderSpeech": {
+       "disabled": false,
+       "hidden": false,
+       "text": "Fantastic.",
+       "visible": true
+      }
+     },
+     "closed": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyClosed",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "how",
+        "type": "const char*",
+        "value": "RequestLeaveLeader"
+       }
+      ],
+      "seq": 30797
+     },
+     "leaving": true,
+     "phase": "initial",
+     "commands": 0
+    }
+   ]
+  },
+  "dev01": {
+   "status": "STOPPED",
+   "stop": "C5b command requires human_active phase",
+   "turns_completed": 1,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": ".../Core Files/Overrides/Includes/TechButtonInclude.lua:381: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/New Lua/Destination",
+       "diagnostic": "...) Community Patch/Core Files/New Lua/Destination.lua:59: CL8 operation refused during a mandatory human choice",
+       "line": 56
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:438: CL8 operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ],
+   "replies": [
+    {
+     "opened": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyOpened",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "count",
+        "type": "int",
+        "value": 1
+       }
+      ],
+      "seq": 30796
+     },
+     "dispatch": [
+      1,
+      0
+     ],
+     "dialog": {
+      "BackButton": {
+       "disabled": false,
+       "hidden": false,
+       "text": "",
+       "visible": true
+      },
+      "Button1": {
+       "disabled": false,
+       "hidden": true,
+       "text": "",
+       "visible": false
+      },
+      "LeaderSpeech": {
+       "disabled": false,
+       "hidden": false,
+       "text": "Fantastic.",
+       "visible": true
+      }
+     },
+     "closed": null,
+     "leaving": null,
+     "phase": "initial",
+     "commands": 0
+    }
+   ]
+  },
+  "dev02": {
+   "status": "STOPPED",
+   "stop": "C5o M4 UNANSWERABLE: mandatory choice without a native production notification",
+   "turns_completed": 3,
+   "policy": "End Turn button for the next mandatory item; Fortify on a presented unit; production = first original list item",
+   "turns": [
+    {
+     "turn": 130,
+     "end_turn": 131,
+     "steps": [
+      {
+       "step": "m4-T130-0",
+       "kind": "production",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": 326,
+       "chosen": [
+        0,
+        81
+       ],
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T130-1",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/WorldView/InfoCorner/TechPanel",
+       "diagnostic": ".../Core Files/Overrides/Includes/TechButtonInclude.lua:381: CL8 operation refused during a mandatory human choice",
+       "line": 47
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:523: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityView",
+       "diagnostic": "...s/(3a) VP - EUI Compatibility Files/LUA/CityView.lua:1865: CL8 operation refused during a mandatory human choice",
+       "line": 2461
+      },
+      {
+       "context": "InGame/YieldIconManager",
+       "diagnostic": "...nity Patch/Core Files/Overrides/YieldIconManager.lua:552: CL8 operation refused during a mandatory human choice",
+       "line": 581
+      },
+      {
+       "context": "InGame/PlotHelpManager",
+       "diagnostic": "...VP - EUI Compatibility Files/LUA/PlotHelpManager.lua:1225: CL8 operation refused during a mandatory human choice",
+       "line": 1212
+      },
+      {
+       "context": "InGame/CityBannerManager",
+       "diagnostic": "... - EUI Compatibility Files/LUA/CityBannerManager.lua:981: CL8 operation refused during a mandatory human choice",
+       "line": 969
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(1) Community Patch\\Core Files/New Lua/Destination",
+       "diagnostic": "...) Community Patch/Core Files/New Lua/Destination.lua:59: CL8 operation refused during a mandatory human choice",
+       "line": 56
+      },
+      {
+       "context": "InGame/C:\\Users\\Maks\\Documents\\My Games\\Sid Meier's Civilization 5\\MODS\\(4a) Squads for VP\\UI/Squads",
+       "diagnostic": "mods/(4a) Squads for VP/UI/Squads.lua:438: CL8 operation refused during a mandatory human choice",
+       "line": 416
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 131,
+     "end_turn": 132,
+     "steps": [
+      {
+       "step": "m4-T131-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T131-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 16,
+        "message": "We have shown the world that cooperation is possible. Come, let us show them again. Shall we renew our Declaration of Friendship?",
+        "state": 28
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 1 -",
+        "1 20 131 diplomacy 0 -1 diplomacy_choice 16 2 -"
+       ]
+      }
+     ],
+     "failed_callbacks": []
+    },
+    {
+     "turn": 132,
+     "end_turn": 133,
+     "steps": [
+      {
+       "step": "m4-T132-0",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1003,
+       "head_type": "UNIT_SHOSHONE_PATHFINDER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-1",
+       "kind": null,
+       "blocking": 3,
+       "end_turn_text": "A UNIT NEEDS ORDERS",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T132-2",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      }
+     ],
+     "failed_callbacks": [
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      },
+      {
+       "context": "InGame/StagingRoom",
+       "diagnostic": "CL-C4G-SESSION: session presence provider unavailable",
+       "line": 902
+      }
+     ]
+    },
+    {
+     "turn": 133,
+     "end_turn": null,
+     "steps": [
+      {
+       "step": "m4-T133-0",
+       "kind": null,
+       "blocking": -1,
+       "end_turn_text": "NEXT TURN",
+       "head": 1628,
+       "head_type": "UNIT_WORKER",
+       "notification": -1,
+       "chosen": null,
+       "diplomacy": null,
+       "dispatch": null,
+       "answer": null,
+       "offered": null
+      },
+      {
+       "step": "m4-T133-1",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 14,
+        "message": "I recommend that you not get too close with Venice. If so... we might have problems getting along.",
+        "state": 13
+       },
+       "dispatch": "PASS",
+       "answer": "discussiondialog.xml Button1",
+       "offered": [
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 24 133 diplomacy 0 -1 diplomacy_choice 14 2 -"
+       ]
+      },
+      {
+       "step": "m4-T133-2",
+       "kind": "diplomacy",
+       "blocking": null,
+       "end_turn_text": null,
+       "head": null,
+       "head_type": null,
+       "notification": null,
+       "chosen": null,
+       "diplomacy": {
+        "from": 18,
+        "message": "I believe it's in our mutual interest to allow free passage between our two great empires.\nOffered items: [{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18},{\"type\":5,\"duration\":70,\"final_turn\":-1,\"data1\":0,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":0},{\"type\":1,\"duration\":70,\"final_turn\":-1,\"data1\":1,\"data2\":0,\"data3\":0,\"flag\":false,\"from\":18}]",
+        "state": 4
+       },
+       "dispatch": "PASS",
+       "answer": "diplotrade.xml CancelButton",
+       "offered": [
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 1 -",
+        "1 25 133 diplomacy 0 -1 diplomacy_choice 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 0 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 1 -",
+        "1 25 133 diplomacy 0 -1 deal_remove 18 2 -",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 1 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gold 18 2 0",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 1 18",
+        "1 25 133 diplomacy 0 -1 deal_gpt 18 2 18"
+       ]
+      }
+     ],
+     "failed_callbacks": null
+    }
+   ],
+   "replies": [
+    {
+     "opened": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyOpened",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "count",
+        "type": "int",
+        "value": 1
+       }
+      ],
+      "seq": 30796
+     },
+     "dispatch": [
+      1,
+      0
+     ],
+     "dialog": {
+      "BackButton": {
+       "disabled": false,
+       "hidden": false,
+       "text": "",
+       "visible": true
+      },
+      "Button1": {
+       "disabled": false,
+       "hidden": true,
+       "text": "",
+       "visible": false
+      },
+      "LeaderSpeech": {
+       "disabled": false,
+       "hidden": false,
+       "text": "Fantastic.",
+       "visible": true
+      }
+     },
+     "closed": {
+      "kind": "engine",
+      "name": "CL22.LeaderReplyClosed",
+      "payload": [
+       {
+        "name": "player",
+        "type": "PlayerTypes",
+        "value": 16
+       },
+       {
+        "name": "how",
+        "type": "const char*",
+        "value": "RequestLeaveLeader"
+       }
+      ],
+      "seq": 30797
+     },
+     "leaving": true,
+     "phase": "initial",
+     "commands": 0
+    }
+   ]
+  }
+ },
+ "save": {},
+ "reload": {},
+ "equality": {},
+ "gates": {
+  "c5s-build-01": {
+   "status": "PASS",
+   "executable": {
+    "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\checks-build-01\\client\\out\\client.exe",
+    "bytes": 13230592,
+    "sha256": "ac8b5f7d7be9aa59584c352f3e153a0e6fcb6ad412010c79054dcb9f4f6b9691"
+   },
+   "m1": {
+    "vectors": {
+     "total": 707,
+     "actual_outcomes": 707,
+     "PASS": 707,
+     "FAIL": 0
+    },
+    "self_test_exit": 0,
+    "frames": [
+     {
+      "file": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 3699653506930,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-2.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 3699671207405,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     },
+     {
+      "file": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\checks-build-01\\client\\out\\c3g\\c4b-build-01\\menu-3.png",
+      "qpc_frequency": 10000000,
+      "qpc_ticks": 3699686470557,
+      "sha256": "8f206612ae6381604f3708893e2fdcb8c286476ea109e60d3d28bfcf0996157d"
+     }
+    ],
+    "matches_c3f": true
+   },
+   "sv": {
+    "PASS": 915,
+    "FAIL": 22,
+    "NOT RUN": 131
+   },
+   "m3": {
+    "status": "PASS",
+    "reason": null,
+    "decisions": 2,
+    "actions": 5,
+    "report": {
+     "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\checks-build-01\\client\\out\\m2-build-01-m3\\m3-ui-run.json",
+     "bytes": 24150813,
+     "sha256": "e40ae1891d01a03f5390a34d3a81f610c288f19074b98bd135b0c9f8a861894f"
+    },
+    "pending_observation": {
+     "path": "E:\\civ5-c5s-20261020\\runs\\core\\runs\\checks-build-01\\client\\out\\core\\runs\\build-01-m3\\client\\out\\run\\obs_step_1_p0.json",
+     "bytes": 399344,
+     "sha256": "53d231f7dc8af8488fbb51b0a815b4aaa472bdbaddf1ea65c021a3e36cdea3ac"
+    }
+   },
+   "error": null,
+   "frames": [
+    {
+     "controls_path": "client/out/m2-controls-frame-1.json",
+     "controls_sha256": "648014754bc42ec73eccc30a6133dd9977b3b4838aba9fb9a75adfd4cea948ba",
+     "path": "client/out/m2-frame-1.png",
+     "qpc_seconds": 370143.222085,
+     "sha256": "ed94fc257f27333de4ef5d004bdc27fb25c508eb7517c7ed0a44d036b6bcf8f1",
+     "utc": 1792458987.3475337
+    },
+    {
+     "controls_path": "client/out/m2-controls-frame-2.json",
+     "controls_sha256": "648014754bc42ec73eccc30a6133dd9977b3b4838aba9fb9a75adfd4cea948ba",
+     "path": "client/out/m2-frame-2.png",
+     "qpc_seconds": 370157.9483844,
+     "sha256": "ed94fc257f27333de4ef5d004bdc27fb25c508eb7517c7ed0a44d036b6bcf8f1",
+     "utc": 1792458998.749771
+    },
+    {
+     "controls_path": "client/out/m2-controls-frame-3.json",
+     "controls_sha256": "648014754bc42ec73eccc30a6133dd9977b3b4838aba9fb9a75adfd4cea948ba",
+     "path": "client/out/m2-frame-3.png",
+     "qpc_seconds": 370169.3503727,
+     "sha256": "ed94fc257f27333de4ef5d004bdc27fb25c508eb7517c7ed0a44d036b6bcf8f1",
+     "utc": 1792459009.9591286
+    }
+   ],
+   "m2": {
+    "count": 120,
+    "gained": [
+     1
+    ],
+    "lost": [],
+    "addins_executed": 21,
+    "addins_completed": 19
+   }
+  }
+ },
+ "repeat": {},
+ "c7d": {},
+ "frames": {
+  "c5s-frames-ban05": [
+   {
+    "phase": "1",
+    "source": "8a93a5ed0ffcec1a94ba3fe9c15da0af653141215d1b34c355a99b434f95d4cd",
+    "preview": "5e5230e71701aaedfdd906315a14e9194aa365c3205f29e10366bbcc5343c448",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "7378e60599acaf94ebbcbfe3827025e9ed2027a9fecb3315b34257b5651714a9",
+    "preview": "9b2c3bd0c90600aa0070f072184ec55341d9ededc61efdeeeeab326f772af277",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "6d96d3dc8ddb9abbbb530715f347fe5011037a56ccec60dc4b2dc65da5a471fb",
+    "preview": "0a31b48fbf2ee88c11c00140ed518b0b39257c3559a1c54f30bbb94f71a4f82c",
+    "preview_path": "m2-preview-3.png"
+   }
+  ],
+  "c5s-frames-dev01": [
+   {
+    "phase": "m4-T130-0-notification",
+    "source": "64509f748a2abef6f9fd34d200aac4d978d825b2f3a25d527f1f43c019ede73f",
+    "preview": "2313c387b84ecb7320fdb269c6d1bda00733e04135008493cb439139a85e9002",
+    "preview_path": "m3-preview-m4-T130-0-notification.png"
+   },
+   {
+    "phase": "m4-T130-0-production",
+    "source": "1b5b8621af04498ed7a47a46dd6e3bd6928ef42335ac85f09634e77167fd72e9",
+    "preview": "28b51401db8ce2ea02f479fbd4585c590c19caa0f00e303f7312afb3852b7959",
+    "preview_path": "m3-preview-m4-T130-0-production.png"
+   },
+   {
+    "phase": "m4-T130-1-end-turn",
+    "source": "99f71ba2d1979991b275ec2383bf7a75cce003068f2b308c33183a93ab1bf53c",
+    "preview": "ca5267414f6a41803b9ee10e35ec6746fbccccd0db60c8cba61ba8be884fd6d6",
+    "preview_path": "m3-preview-m4-T130-1-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-0-end-turn",
+    "source": "def2f5d5ab7766f8cf44ad8de4f500a54f699364b2c6c759d431ec7d26ecfb0d",
+    "preview": "436e7ef605ef71f608d8862179b8cfe1f5d2f80478f9404530db92021f41f85d",
+    "preview_path": "m3-preview-m4-T131-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-1-answer",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-answer.png"
+   },
+   {
+    "phase": "m4-T131-1-pending",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-pending.png"
+   },
+   {
+    "phase": "m4-T131-1-reply",
+    "source": "a99aaf968a6ee92c0deafc7eae6a6b04d182c0bb4dc6ae23c06b6a278d412165",
+    "preview": "b36de07288766bdfd140d1763375b22fe9c69cac526a16f012f8bfc7f5590ff4",
+    "preview_path": "m3-preview-m4-T131-1-reply.png"
+   },
+   {
+    "phase": "1",
+    "source": "08b9a2f1fc6cfb1e3f7605c26b341b6f484852a03aad03e279a9e436c84fa92a",
+    "preview": "9f2500afad3c4e9ff80dde525458d2798eda9138b7ed515654b7a6c81e0f671c",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "08b9a2f1fc6cfb1e3f7605c26b341b6f484852a03aad03e279a9e436c84fa92a",
+    "preview": "9f2500afad3c4e9ff80dde525458d2798eda9138b7ed515654b7a6c81e0f671c",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "08b9a2f1fc6cfb1e3f7605c26b341b6f484852a03aad03e279a9e436c84fa92a",
+    "preview": "9f2500afad3c4e9ff80dde525458d2798eda9138b7ed515654b7a6c81e0f671c",
+    "preview_path": "m2-preview-3.png"
+   }
+  ],
+  "c5s-frames-dev02": [
+   {
+    "phase": "m4-T130-0-notification",
+    "source": "12167a7fde6f8e2ed8b6360f0915148dd019379909f71c028cfc5c06539e1509",
+    "preview": "5a0b3bdf96023f041de4816399fb4ec335e13f21cda210b1c9b15570e58bf70b",
+    "preview_path": "m3-preview-m4-T130-0-notification.png"
+   },
+   {
+    "phase": "m4-T130-0-production",
+    "source": "59e836188451c19930e60d494476b4fad2e07592f1e5eb5b9756c471f270fe64",
+    "preview": "f4fe0f76e513eb79fcce5679652a0dda766268f36e4fc92d854741be3d6608cf",
+    "preview_path": "m3-preview-m4-T130-0-production.png"
+   },
+   {
+    "phase": "m4-T130-1-end-turn",
+    "source": "fd14a44c81bbc35c764ea1351d643ba5769f2e744c53187383a6b78a0ac63dbb",
+    "preview": "eb1666b1384becbff2f690c0c439ac498787ce218e7fd608937446f4906292c1",
+    "preview_path": "m3-preview-m4-T130-1-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-0-end-turn",
+    "source": "47f34cf5969c3facf43be36c473dfa7a3ffbab121bf044950613b2f46c346d56",
+    "preview": "07ee0fcece10b28080eda075fd3b0151933590aaf245335de03ce828682b184c",
+    "preview_path": "m3-preview-m4-T131-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-1-answer",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-answer.png"
+   },
+   {
+    "phase": "m4-T131-1-pending",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-pending.png"
+   },
+   {
+    "phase": "m4-T131-1-reply-back",
+    "source": "8d715a5fe025855902015e3e26c243615387383aa474df36a74658dee9912f73",
+    "preview": "bc32dc9763272e49651ffca9681d5ab10fe081483e616f5e39d0b084d660f7d8",
+    "preview_path": "m3-preview-m4-T131-1-reply-back.png"
+   },
+   {
+    "phase": "m4-T131-1-reply",
+    "source": "a99aaf968a6ee92c0deafc7eae6a6b04d182c0bb4dc6ae23c06b6a278d412165",
+    "preview": "b36de07288766bdfd140d1763375b22fe9c69cac526a16f012f8bfc7f5590ff4",
+    "preview_path": "m3-preview-m4-T131-1-reply.png"
+   },
+   {
+    "phase": "m4-T132-0-select",
+    "source": "e614fb52c64869a7d376873e2146868a2f07d46fc270f8f6ce0a96ac2bfac252",
+    "preview": "0bdb152f7616dbd390814dd5cbe6aff92dc802b619aa3c6b0602657998fd8ecb",
+    "preview_path": "m3-preview-m4-T132-0-select.png"
+   },
+   {
+    "phase": "m4-T132-1-sleep-1628",
+    "source": "086ee430e0f5cd5a516124192cffc9be3d109ad0de699fab8e2953184d43e25f",
+    "preview": "839e89f62cc1897d5a1d785534ba9c5114079c9b94acf4d8c8594d109ce45c96",
+    "preview_path": "m3-preview-m4-T132-1-sleep-1628.png"
+   },
+   {
+    "phase": "m4-T132-2-end-turn",
+    "source": "5b95682852e4cce7da8e93bb20a9ae011f919e807b63ef32da27570becfd70ba",
+    "preview": "7b2c75b0c861db9fafa283130d25346ad6ab43887e57a21bca86329b2862b43f",
+    "preview_path": "m3-preview-m4-T132-2-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-0-end-turn",
+    "source": "c962190164e8e56e322d53258215c2af7126e0ed551714bf5efd0bf506cc1ca4",
+    "preview": "b0f5a8527c0e2e31ac9002ca916f6b705bb07e77a5ad860ccd561ecb66ba8b67",
+    "preview_path": "m3-preview-m4-T133-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-1-answer",
+    "source": "70f8f46c1ecba53e67425392e8b425cbd6a5c3138041063ed67ebb7c7d2db225",
+    "preview": "cf516c252eab618568ed150174005ae95be09a6fadfa60aea8335b417c1d25bf",
+    "preview_path": "m3-preview-m4-T133-1-answer.png"
+   },
+   {
+    "phase": "m4-T133-1-pending",
+    "source": "0a5fb94d311942bfe858eff6bb53534cf306276b9c8e1cd807e1f839ccd6fad7",
+    "preview": "2999f6d7e612023bffadf69a3a8dfad6a35e7fc5ecedfec35fca83303339277b",
+    "preview_path": "m3-preview-m4-T133-1-pending.png"
+   },
+   {
+    "phase": "m4-T133-2-answer",
+    "source": "075ae7612520da664d06135dfd482861bafb6cb4f698b15334659f87475f9fc4",
+    "preview": "fbb5db041346ca0049b863eae306b34cae1798afdebcbaf0997f17fa02282671",
+    "preview_path": "m3-preview-m4-T133-2-answer.png"
+   },
+   {
+    "phase": "m4-T133-2-pending",
+    "source": "23bfcde940971561937ba79389b0f0b16fcc79d9bf6b527de596ae08846a7eac",
+    "preview": "5c7b74fd95fe63075d81428411bda3fbce75a8015736106edf88c7db63e03115",
+    "preview_path": "m3-preview-m4-T133-2-pending.png"
+   },
+   {
+    "phase": "1",
+    "source": "3520e48115c211f7365af3caa5f9d9d5fedb775db92ecdaed4e768915717d74f",
+    "preview": "9c5dd8e79a2e3896efc83feec00147c3a701200cd800298dad6cca6677167139",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "3520e48115c211f7365af3caa5f9d9d5fedb775db92ecdaed4e768915717d74f",
+    "preview": "9c5dd8e79a2e3896efc83feec00147c3a701200cd800298dad6cca6677167139",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "51262d7c18ab6196873af422ec6b2256a3e56a6e19806882b00ba5ddd157e0df",
+    "preview": "169a53cc37e8140839e279ee588a330776fcc9f31634ac1962cfe04e485847bc",
+    "preview_path": "m2-preview-3.png"
+   }
+  ],
+  "c5s-frames-dev03": [
+   {
+    "phase": "m4-T130-0-notification",
+    "source": "26b15c61fa78f57c51e07274b49adc7b7abc1f7c6aae698b47e15c1a2f205e6d",
+    "preview": "06fb375ff465b110e2560af1e2843765fd2c69579903663836bdc413ad46784d",
+    "preview_path": "m3-preview-m4-T130-0-notification.png"
+   },
+   {
+    "phase": "m4-T130-0-production",
+    "source": "706d9363e8653abcd7f70ed720bc169dc1eb0eb6223a20ca85dac4ad08401684",
+    "preview": "74ac301a1c954efb888ac240a0e275482577cd9f522d4f601b366a456e601646",
+    "preview_path": "m3-preview-m4-T130-0-production.png"
+   },
+   {
+    "phase": "m4-T130-1-end-turn",
+    "source": "5303e4cb3708c13bf4e8f6a2997a1fcf140460f7edd1bad2117566e93a661f01",
+    "preview": "2e4f0f16b7bc109b1f00dcae88d8c6889bacbe5552b7eaa8e5cf45bd892f1828",
+    "preview_path": "m3-preview-m4-T130-1-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-0-end-turn",
+    "source": "08c4e4c51d298ee25427aaf485caa6d311c627b68c0656cb9ad546a6f514067e",
+    "preview": "60455d8535906fa5ea02d62b5fa2f6ee9e4c04d5c1ac14d632cae1b6f04238dd",
+    "preview_path": "m3-preview-m4-T131-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-1-answer",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-answer.png"
+   },
+   {
+    "phase": "m4-T131-1-pending",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-pending.png"
+   },
+   {
+    "phase": "m4-T131-1-reply-back",
+    "source": "8d715a5fe025855902015e3e26c243615387383aa474df36a74658dee9912f73",
+    "preview": "bc32dc9763272e49651ffca9681d5ab10fe081483e616f5e39d0b084d660f7d8",
+    "preview_path": "m3-preview-m4-T131-1-reply-back.png"
+   },
+   {
+    "phase": "m4-T131-1-reply",
+    "source": "a99aaf968a6ee92c0deafc7eae6a6b04d182c0bb4dc6ae23c06b6a278d412165",
+    "preview": "b36de07288766bdfd140d1763375b22fe9c69cac526a16f012f8bfc7f5590ff4",
+    "preview_path": "m3-preview-m4-T131-1-reply.png"
+   },
+   {
+    "phase": "m4-T132-0-select",
+    "source": "23e8904ca972c8b378df6f020e542288d248c24e1a03bab0cd69d5192863b820",
+    "preview": "de03208f12835784b28182563261972a8c5611a6b113cf063dbde1976af8a3f8",
+    "preview_path": "m3-preview-m4-T132-0-select.png"
+   },
+   {
+    "phase": "m4-T132-1-sleep-1628",
+    "source": "eea58a24243b750374d90a4c6570fde957167cfe103dc9c4aeea353a82fbca13",
+    "preview": "d3a8e665510c0a317f82411a197d844dbe5e2137cc2f3137e72dcd787961b854",
+    "preview_path": "m3-preview-m4-T132-1-sleep-1628.png"
+   },
+   {
+    "phase": "m4-T132-2-end-turn",
+    "source": "a81fda9b7146d55e945cd437a20ef7be1020e5aeb06684b5a34fd728d97950b0",
+    "preview": "65b2b6fe18bb1d83e1f008baf6b7720181682947f9b891bda8d0a1fed6e62a28",
+    "preview_path": "m3-preview-m4-T132-2-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-0-end-turn",
+    "source": "c1093895bb3db88f3b9e6d047ed0b08d2dc146a1a7d435f10974b1b12322fda1",
+    "preview": "ff797575dc1f918485bc477c7547d643447fd9629beed0d6b4a93e4f7c436d61",
+    "preview_path": "m3-preview-m4-T133-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-1-answer",
+    "source": "70f8f46c1ecba53e67425392e8b425cbd6a5c3138041063ed67ebb7c7d2db225",
+    "preview": "cf516c252eab618568ed150174005ae95be09a6fadfa60aea8335b417c1d25bf",
+    "preview_path": "m3-preview-m4-T133-1-answer.png"
+   },
+   {
+    "phase": "m4-T133-1-pending",
+    "source": "0a5fb94d311942bfe858eff6bb53534cf306276b9c8e1cd807e1f839ccd6fad7",
+    "preview": "2999f6d7e612023bffadf69a3a8dfad6a35e7fc5ecedfec35fca83303339277b",
+    "preview_path": "m3-preview-m4-T133-1-pending.png"
+   },
+   {
+    "phase": "m4-T133-2-answer",
+    "source": "075ae7612520da664d06135dfd482861bafb6cb4f698b15334659f87475f9fc4",
+    "preview": "fbb5db041346ca0049b863eae306b34cae1798afdebcbaf0997f17fa02282671",
+    "preview_path": "m3-preview-m4-T133-2-answer.png"
+   },
+   {
+    "phase": "m4-T133-2-pending",
+    "source": "23bfcde940971561937ba79389b0f0b16fcc79d9bf6b527de596ae08846a7eac",
+    "preview": "5c7b74fd95fe63075d81428411bda3fbce75a8015736106edf88c7db63e03115",
+    "preview_path": "m3-preview-m4-T133-2-pending.png"
+   },
+   {
+    "phase": "1",
+    "source": "d3ae4e99024abdfe0dd319f154573be74cbd4877e41e313417a91e178043b4a6",
+    "preview": "a713f983ab3ae7b84e4ba3df58e280a1a7d187948d5fd3d0ac01b908b6ff7cfb",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "d3ae4e99024abdfe0dd319f154573be74cbd4877e41e313417a91e178043b4a6",
+    "preview": "a713f983ab3ae7b84e4ba3df58e280a1a7d187948d5fd3d0ac01b908b6ff7cfb",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "d3ae4e99024abdfe0dd319f154573be74cbd4877e41e313417a91e178043b4a6",
+    "preview": "a713f983ab3ae7b84e4ba3df58e280a1a7d187948d5fd3d0ac01b908b6ff7cfb",
+    "preview_path": "m2-preview-3.png"
+   }
+  ],
+  "c5s-frames-dev04": [
+   {
+    "phase": "m4-T130-0-notification",
+    "source": "2eab4dd882e38ade69da0733c55a315ba409f4b0b89db9da8efd78bbb5bc70b0",
+    "preview": "59b2b87fc1386f6eabd84b947482fd0e14089a4ccade2a9a0bd36949ca7c5a54",
+    "preview_path": "m3-preview-m4-T130-0-notification.png"
+   },
+   {
+    "phase": "m4-T130-0-production",
+    "source": "8a6c534997cda791a89678f6199ae08747c71d132839cc2c36cc09ca75132970",
+    "preview": "55875ded1dcb013ae136de533caca49b8c8ee25e19727ae622cf358323bf7031",
+    "preview_path": "m3-preview-m4-T130-0-production.png"
+   },
+   {
+    "phase": "m4-T130-1-end-turn",
+    "source": "30c49c560123f2cd837604dcf99cf6319f4bb62b239410527d59a4a521eb13f9",
+    "preview": "21b7f9b2d97733dcfe1f22e8f1dcb71aa2118d5dff60866d5999a0f65b472207",
+    "preview_path": "m3-preview-m4-T130-1-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-0-end-turn",
+    "source": "3c4db2d9644cae386f72d647b3a6ac231394b11c12e13056920779f15adbcf54",
+    "preview": "f2eac111c729695e53f0f203cdfc4538e6f1927ee94b03ea76bd3e13524df47f",
+    "preview_path": "m3-preview-m4-T131-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-1-answer",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-answer.png"
+   },
+   {
+    "phase": "m4-T131-1-pending",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-pending.png"
+   },
+   {
+    "phase": "m4-T131-1-reply-back",
+    "source": "8d715a5fe025855902015e3e26c243615387383aa474df36a74658dee9912f73",
+    "preview": "bc32dc9763272e49651ffca9681d5ab10fe081483e616f5e39d0b084d660f7d8",
+    "preview_path": "m3-preview-m4-T131-1-reply-back.png"
+   },
+   {
+    "phase": "m4-T131-1-reply",
+    "source": "a99aaf968a6ee92c0deafc7eae6a6b04d182c0bb4dc6ae23c06b6a278d412165",
+    "preview": "b36de07288766bdfd140d1763375b22fe9c69cac526a16f012f8bfc7f5590ff4",
+    "preview_path": "m3-preview-m4-T131-1-reply.png"
+   },
+   {
+    "phase": "m4-T132-0-select",
+    "source": "2517ef2d4e7eb45d8a8f897ac3849cf24d6bf4b9ccd6dac98f57448b3494c4b1",
+    "preview": "0f8d9c25d74b819e23957a3aec9d9c2dc98cdc512a66f842342accd1a345b682",
+    "preview_path": "m3-preview-m4-T132-0-select.png"
+   },
+   {
+    "phase": "m4-T132-1-sleep-1628",
+    "source": "f82b26a3973e4a0fe390f3c140f2fda57eab82334e7767f84474c70a39c632c0",
+    "preview": "3fb54d1bcce8cb0d435557b2efb152763b596d65f8815cb9514891e4fd23d8b5",
+    "preview_path": "m3-preview-m4-T132-1-sleep-1628.png"
+   },
+   {
+    "phase": "m4-T132-2-end-turn",
+    "source": "644513c5e2ca26465d60cd3dd1103f35e9bd33eed4f3cd1fb5e5f3c109cd152a",
+    "preview": "366eeb4dcd31d37952f5991609ad6f09b4776303cddb220d7fd7fd97fba6a8b7",
+    "preview_path": "m3-preview-m4-T132-2-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-0-end-turn",
+    "source": "d26dea09af0c148b8f6db313250ec071bdd842e3e00293c31541f7c0609c192f",
+    "preview": "718bebad3140e019fa60e73c0b99a19441cc60c80f6ba2cc38b5240316ac4ffa",
+    "preview_path": "m3-preview-m4-T133-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-1-answer",
+    "source": "70f8f46c1ecba53e67425392e8b425cbd6a5c3138041063ed67ebb7c7d2db225",
+    "preview": "cf516c252eab618568ed150174005ae95be09a6fadfa60aea8335b417c1d25bf",
+    "preview_path": "m3-preview-m4-T133-1-answer.png"
+   },
+   {
+    "phase": "m4-T133-1-pending",
+    "source": "0a5fb94d311942bfe858eff6bb53534cf306276b9c8e1cd807e1f839ccd6fad7",
+    "preview": "2999f6d7e612023bffadf69a3a8dfad6a35e7fc5ecedfec35fca83303339277b",
+    "preview_path": "m3-preview-m4-T133-1-pending.png"
+   },
+   {
+    "phase": "m4-T133-2-answer",
+    "source": "075ae7612520da664d06135dfd482861bafb6cb4f698b15334659f87475f9fc4",
+    "preview": "fbb5db041346ca0049b863eae306b34cae1798afdebcbaf0997f17fa02282671",
+    "preview_path": "m3-preview-m4-T133-2-answer.png"
+   },
+   {
+    "phase": "m4-T133-2-pending",
+    "source": "23bfcde940971561937ba79389b0f0b16fcc79d9bf6b527de596ae08846a7eac",
+    "preview": "5c7b74fd95fe63075d81428411bda3fbce75a8015736106edf88c7db63e03115",
+    "preview_path": "m3-preview-m4-T133-2-pending.png"
+   },
+   {
+    "phase": "1",
+    "source": "acd227d557799cef90580e5010f95dffe934f5c534f6447c35544b338dd00105",
+    "preview": "ae57a110535e468bb90743f68582f0ae0f4ba029e6c7c1d97d60e5f8f4ca2654",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "acd227d557799cef90580e5010f95dffe934f5c534f6447c35544b338dd00105",
+    "preview": "ae57a110535e468bb90743f68582f0ae0f4ba029e6c7c1d97d60e5f8f4ca2654",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "acd227d557799cef90580e5010f95dffe934f5c534f6447c35544b338dd00105",
+    "preview": "ae57a110535e468bb90743f68582f0ae0f4ba029e6c7c1d97d60e5f8f4ca2654",
+    "preview_path": "m2-preview-3.png"
+   }
+  ],
+  "c5s-frames-dev05": [
+   {
+    "phase": "m4-T130-0-notification",
+    "source": "17d12571e6f357487985a78d7dc7b49b1770ecb779f6bc2dd2bc9d881f05d9ad",
+    "preview": "238d010bb25aacbb73bc552f5a546b7bb534875f2f8ac475cce9e85e266cff72",
+    "preview_path": "m3-preview-m4-T130-0-notification.png"
+   },
+   {
+    "phase": "m4-T130-0-production",
+    "source": "b3a22bb3f60f2dec1b1e53704efee6ad2a46b138c87475af4f142c02a71f3d20",
+    "preview": "885e5860057639b77944bed2483e7d4696d77b721659d7aaa8a0d1126b9c1f97",
+    "preview_path": "m3-preview-m4-T130-0-production.png"
+   },
+   {
+    "phase": "m4-T130-1-end-turn",
+    "source": "4c7857075dcb7f38c3170465c346a0172150e367f0037e1d0e229d7027a624d6",
+    "preview": "e95badfe60b5d374a7fae2d3140a07aac638d17d47fd6df724b038da14487f40",
+    "preview_path": "m3-preview-m4-T130-1-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-0-end-turn",
+    "source": "472af43cecff22286e5319a91666721e8501eaed2a648902acd3ed6d9c10d16c",
+    "preview": "ce6f63e472492f561b04f7b9b3a732b0cb81d7e12d2e471d6b792a86efc07e9c",
+    "preview_path": "m3-preview-m4-T131-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-1-answer",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-answer.png"
+   },
+   {
+    "phase": "m4-T131-1-pending",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-pending.png"
+   },
+   {
+    "phase": "m4-T131-1-reply-back",
+    "source": "8d715a5fe025855902015e3e26c243615387383aa474df36a74658dee9912f73",
+    "preview": "bc32dc9763272e49651ffca9681d5ab10fe081483e616f5e39d0b084d660f7d8",
+    "preview_path": "m3-preview-m4-T131-1-reply-back.png"
+   },
+   {
+    "phase": "m4-T131-1-reply",
+    "source": "a99aaf968a6ee92c0deafc7eae6a6b04d182c0bb4dc6ae23c06b6a278d412165",
+    "preview": "b36de07288766bdfd140d1763375b22fe9c69cac526a16f012f8bfc7f5590ff4",
+    "preview_path": "m3-preview-m4-T131-1-reply.png"
+   },
+   {
+    "phase": "m4-T132-0-select",
+    "source": "fb3b63c96ce002500bff8edd68f687d71d0959ea17dc0efd3688c7898830c692",
+    "preview": "d8d1425f3f7e78bc5784fbf621a2a423f4db82b99695b5e30064ebb6fe2bbf74",
+    "preview_path": "m3-preview-m4-T132-0-select.png"
+   },
+   {
+    "phase": "m4-T132-1-sleep-1628",
+    "source": "7a5078b5a38ca613ce0969f90865a35da02ffffed929bf7c484e8e99f59f33fc",
+    "preview": "c5247723f1fe9a9c366500a5ebb99059a8666d4f8f260229d3b60d53e3c2de6d",
+    "preview_path": "m3-preview-m4-T132-1-sleep-1628.png"
+   },
+   {
+    "phase": "m4-T132-2-end-turn",
+    "source": "65af51174ab09199c04f0e2204ee28afc0d37994fe8c0615277a8a8d99fe0e5e",
+    "preview": "7247f742ed5e4140cb23dc896f28915db8f16aaf8329108687aecda7f6677cca",
+    "preview_path": "m3-preview-m4-T132-2-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-0-end-turn",
+    "source": "fc1a416c70ad16e3b383b17b30101db8d1c88be5a9d656a31fc2d637239fbd16",
+    "preview": "9198d56dc03d9b57bfaac401154ce117228a589b740993db4100f2f141e6f4c6",
+    "preview_path": "m3-preview-m4-T133-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-1-answer",
+    "source": "70f8f46c1ecba53e67425392e8b425cbd6a5c3138041063ed67ebb7c7d2db225",
+    "preview": "cf516c252eab618568ed150174005ae95be09a6fadfa60aea8335b417c1d25bf",
+    "preview_path": "m3-preview-m4-T133-1-answer.png"
+   },
+   {
+    "phase": "m4-T133-1-pending",
+    "source": "0a5fb94d311942bfe858eff6bb53534cf306276b9c8e1cd807e1f839ccd6fad7",
+    "preview": "2999f6d7e612023bffadf69a3a8dfad6a35e7fc5ecedfec35fca83303339277b",
+    "preview_path": "m3-preview-m4-T133-1-pending.png"
+   },
+   {
+    "phase": "m4-T133-2-answer",
+    "source": "075ae7612520da664d06135dfd482861bafb6cb4f698b15334659f87475f9fc4",
+    "preview": "fbb5db041346ca0049b863eae306b34cae1798afdebcbaf0997f17fa02282671",
+    "preview_path": "m3-preview-m4-T133-2-answer.png"
+   },
+   {
+    "phase": "m4-T133-2-pending",
+    "source": "23bfcde940971561937ba79389b0f0b16fcc79d9bf6b527de596ae08846a7eac",
+    "preview": "5c7b74fd95fe63075d81428411bda3fbce75a8015736106edf88c7db63e03115",
+    "preview_path": "m3-preview-m4-T133-2-pending.png"
+   },
+   {
+    "phase": "m4-T134-3-notification",
+    "source": "192c0f30678819295d567dcd2652ef831a07791e2b96d4b1a24c10b73294a6d7",
+    "preview": "6f76a1750a240f2d194e9faa404ad6be6bf894c3c7f17a2ec072a86d3d92a1e8",
+    "preview_path": "m3-preview-m4-T134-3-notification.png"
+   },
+   {
+    "phase": "m4-T134-3-returned",
+    "source": "a62becd419c8148fb700c2b098c680ffc535159bcaef5f0a2d0bce8bf57dc1e9",
+    "preview": "c075141bfdb08cd66e08fadf1f1ac19488df5fd6188c51ea7b00c7bcef8b470d",
+    "preview_path": "m3-preview-m4-T134-3-returned.png"
+   },
+   {
+    "phase": "1",
+    "source": "266b715bb46328852c35388d65728847389e2ed1b861a40b220369f7650b1c7f",
+    "preview": "387315169b8757916d7a4ed4afcb8eea7c49fcb855823af0bc239760431a8668",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "266b715bb46328852c35388d65728847389e2ed1b861a40b220369f7650b1c7f",
+    "preview": "387315169b8757916d7a4ed4afcb8eea7c49fcb855823af0bc239760431a8668",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "266b715bb46328852c35388d65728847389e2ed1b861a40b220369f7650b1c7f",
+    "preview": "387315169b8757916d7a4ed4afcb8eea7c49fcb855823af0bc239760431a8668",
+    "preview_path": "m2-preview-3.png"
+   }
+  ],
+  "c5s-frames-dev06": [
+   {
+    "phase": "m4-T130-0-notification",
+    "source": "b1770930fcf2177a1fddae57940b87de27687b0658b41cd9b93588b4f31aed64",
+    "preview": "72c2790efa00fdbc7a0720fe19fcb0d5da0ae3be8b2c41ceb260f7b3c06d2ba8",
+    "preview_path": "m3-preview-m4-T130-0-notification.png"
+   },
+   {
+    "phase": "m4-T130-0-production",
+    "source": "6a90fa02c5f88ef051d78a235887b2d7a722238b317806bc67c56035dcfac6a8",
+    "preview": "ac35305659570658af568f6b2df0fd351689aefbf9e6a973ec892d8275fd5273",
+    "preview_path": "m3-preview-m4-T130-0-production.png"
+   },
+   {
+    "phase": "m4-T130-1-end-turn",
+    "source": "37cffe5b51b525325452468a694e992814f6e9efa0b684988b31cef01e54b8f4",
+    "preview": "1cda0301cd1e577e3849783b267b1a1d3dad02b2dd1dfa2a15b761ed237c0714",
+    "preview_path": "m3-preview-m4-T130-1-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-0-end-turn",
+    "source": "57e4cd99ec2531bd3aea862f5adb45e104f09e3d4f3474fc67636961ec586dc8",
+    "preview": "b7c5faf10bf9a7c1800151ba18acb7e5731064b918cacd0602f502571125059c",
+    "preview_path": "m3-preview-m4-T131-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T131-1-answer",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-answer.png"
+   },
+   {
+    "phase": "m4-T131-1-pending",
+    "source": "9aa674e1758f803cfdd0ebba9831c5030af6c7199aef2768fc0d3dc6f28d4b38",
+    "preview": "f6f4662b732e9b546998246c9deb4046dc99780963eb01210ae7226e9abb8874",
+    "preview_path": "m3-preview-m4-T131-1-pending.png"
+   },
+   {
+    "phase": "m4-T131-1-reply-back",
+    "source": "8d715a5fe025855902015e3e26c243615387383aa474df36a74658dee9912f73",
+    "preview": "bc32dc9763272e49651ffca9681d5ab10fe081483e616f5e39d0b084d660f7d8",
+    "preview_path": "m3-preview-m4-T131-1-reply-back.png"
+   },
+   {
+    "phase": "m4-T131-1-reply",
+    "source": "a99aaf968a6ee92c0deafc7eae6a6b04d182c0bb4dc6ae23c06b6a278d412165",
+    "preview": "b36de07288766bdfd140d1763375b22fe9c69cac526a16f012f8bfc7f5590ff4",
+    "preview_path": "m3-preview-m4-T131-1-reply.png"
+   },
+   {
+    "phase": "m4-T132-0-select",
+    "source": "39407affea828068c4c0b48c921f01079af4006b2385695443937f46f8c7d326",
+    "preview": "d41fafd59ec97aebc23a6e7d33f706a1876d6f8a325f36ec2ef0e69ea6dbad7d",
+    "preview_path": "m3-preview-m4-T132-0-select.png"
+   },
+   {
+    "phase": "m4-T132-1-sleep-1628",
+    "source": "a22daf114ee93cdf1b30db5d9f15ea161d4ab45df5a0a74ce115c224d15ac5dd",
+    "preview": "2ef730043e0d01659575109b891150c95081e87bc4b12c9c6e5aa7d64d9776a0",
+    "preview_path": "m3-preview-m4-T132-1-sleep-1628.png"
+   },
+   {
+    "phase": "m4-T132-2-end-turn",
+    "source": "8ac16ee4ef485f87ca559fa5058ac50d936e0cead0138df1fd412042497659fa",
+    "preview": "badce7b99277a24eae8eb260e74d6303b98b1e5e3ba0d96c549d20437997825c",
+    "preview_path": "m3-preview-m4-T132-2-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-0-end-turn",
+    "source": "2e40fad0e6c0fa07f1a1137f122bdc2be3316e517e2c3dc7d334c11a65843f6c",
+    "preview": "d37f0b3cca19e534362071a42d1584b65e4c1f905f65a15318e0ab0ab6d893de",
+    "preview_path": "m3-preview-m4-T133-0-end-turn.png"
+   },
+   {
+    "phase": "m4-T133-1-answer",
+    "source": "70f8f46c1ecba53e67425392e8b425cbd6a5c3138041063ed67ebb7c7d2db225",
+    "preview": "cf516c252eab618568ed150174005ae95be09a6fadfa60aea8335b417c1d25bf",
+    "preview_path": "m3-preview-m4-T133-1-answer.png"
+   },
+   {
+    "phase": "m4-T133-1-pending",
+    "source": "0a5fb94d311942bfe858eff6bb53534cf306276b9c8e1cd807e1f839ccd6fad7",
+    "preview": "2999f6d7e612023bffadf69a3a8dfad6a35e7fc5ecedfec35fca83303339277b",
+    "preview_path": "m3-preview-m4-T133-1-pending.png"
+   },
+   {
+    "phase": "m4-T133-2-answer",
+    "source": "075ae7612520da664d06135dfd482861bafb6cb4f698b15334659f87475f9fc4",
+    "preview": "fbb5db041346ca0049b863eae306b34cae1798afdebcbaf0997f17fa02282671",
+    "preview_path": "m3-preview-m4-T133-2-answer.png"
+   },
+   {
+    "phase": "m4-T133-2-pending",
+    "source": "23bfcde940971561937ba79389b0f0b16fcc79d9bf6b527de596ae08846a7eac",
+    "preview": "5c7b74fd95fe63075d81428411bda3fbce75a8015736106edf88c7db63e03115",
+    "preview_path": "m3-preview-m4-T133-2-pending.png"
+   },
+   {
+    "phase": "m4-T134-3-notification",
+    "source": "f9d546064e37fcd19e63796395e008a59e400a67b51a0620ae74e925af552242",
+    "preview": "91e95f1e459d87c5625d76d4464bb59e1350d4cd523d85645f8ca77d28a10bb7",
+    "preview_path": "m3-preview-m4-T134-3-notification.png"
+   },
+   {
+    "phase": "m4-T134-3-returned",
+    "source": "af47648be4121bffb05f13a626db44713f7282b6345e2ababd593782c2d6cf8a",
+    "preview": "4c2c6d1ff284f7b530985e47debff21c657334b985408217d08f8ec36e5e6e98",
+    "preview_path": "m3-preview-m4-T134-3-returned.png"
+   },
+   {
+    "phase": "1",
+    "source": "29093ff9fc3b0879abb529506e81c3a32dd5134edeafea8e33c9761b2ffd1309",
+    "preview": "ce143a18bcaa24d82eda61e50a049fd024f132b9dc4be6e240ac338385752f59",
+    "preview_path": "m2-preview-1.png"
+   },
+   {
+    "phase": "2",
+    "source": "47a760a75e2489af0296c0b18db1c2f9393c099ad1e9e3379318e92739cd7d57",
+    "preview": "d180478d99743e9cf71454a13fa323a4ce59d8a4bdab891e5df90168294a6084",
+    "preview_path": "m2-preview-2.png"
+   },
+   {
+    "phase": "3",
+    "source": "47a760a75e2489af0296c0b18db1c2f9393c099ad1e9e3379318e92739cd7d57",
+    "preview": "d180478d99743e9cf71454a13fa323a4ce59d8a4bdab891e5df90168294a6084",
+    "preview_path": "m2-preview-3.png"
+   }
+  ]
+ },
+ "run_bundles": {
+  "ban01": "cl22",
+  "ban02": "cl22",
+  "ban03": "cl22",
+  "ban04": "cl22",
+  "ban05": "cl22",
+  "dev01": "cl22",
+  "dev02": "cl22",
+  "dev03": "cl22",
+  "dev04": "cl22",
+  "dev05": "cl22",
+  "dev06": "cl22"
+ },
+ "banners": {
+  "ban05-resume": {
+   "banners": {
+    "OtherCityBanner ok": 44,
+    "SVRangeStrikeButton ok": 3,
+    "TeamCityBanner ok": 3
+   },
+   "team_or_other_created": 47,
+   "anchors": [
+    {
+     "line": 1041,
+     "outcome": "ok",
+     "count": 47
+    },
+    {
+     "line": 1009,
+     "outcome": "ok",
+     "count": 3
+    }
+   ],
+   "diagnostics": [],
+   "line_1597": 642,
+   "line_1833": 0,
+   "after_1597_update_range_icons": 0,
+   "heights": [
+    {
+     "line": 998,
+     "status": "UNRESOLVED-Z",
+     "calls": 43
+    },
+    {
+     "line": 998,
+     "status": "MEASURED-SNAPSHOT",
+     "calls": 4
+    }
+   ],
+   "height_binding": {
+    "status": "MEASURED-SNAPSHOT",
+    "reason": null,
+    "visible_plots": 144
+   },
+   "camera": {
+    "fixture": "A6-r5c-idle-1",
+    "semantic_sha256": "f6fed3ad519cafde3d4c2a92b173393c50d5b1d5eaee6693e2838e39b8c723dd",
+    "viewport": [
+     3834,
+     2120
+    ],
+    "measured_viewport": [
+     1914,
+     1051
+    ]
+   },
+   "camera_failure": null,
+   "drawn_rows": 34,
+   "receipt": {
+    "path": "E:\\civ5-c5s-20261020\\out\\c5s-banners-ban05-resume.json",
+    "bytes": 3706,
+    "sha256": "672712ea8474a888a2e8b61b1f5db8a12f3ea5a831e448deca13bd8a85935b27"
+   }
+  },
+  "dev01-m3": {
+   "banners": {
+    "OtherCityBanner ok": 44,
+    "SVRangeStrikeButton ok": 3,
+    "TeamCityBanner ok": 3
+   },
+   "team_or_other_created": 47,
+   "anchors": [
+    {
+     "line": 1041,
+     "outcome": "ok",
+     "count": 47
+    },
+    {
+     "line": 1009,
+     "outcome": "ok",
+     "count": 3
+    }
+   ],
+   "diagnostics": [],
+   "line_1597": 1528,
+   "line_1833": 96,
+   "after_1597_update_range_icons": 7,
+   "heights": [
+    {
+     "line": 998,
+     "status": "UNRESOLVED-Z",
+     "calls": 47
+    }
+   ],
+   "height_binding": {
+    "status": "UNRESOLVED-Z",
+    "reason": "qualified static M2 capture absent",
+    "visible_plots": null
+   },
+   "camera": {
+    "fixture": null,
+    "semantic_sha256": null,
+    "viewport": null,
+    "measured_viewport": null
+   },
+   "camera_failure": null,
+   "drawn_rows": 0,
+   "receipt": {
+    "path": "E:\\civ5-c5s-20261020\\out\\c5s-banners-dev01-m3.json",
+    "bytes": 2011,
+    "sha256": "44c626750dbf641f0c9df08e6fe188e6d4b29d92fe588e17c0a5ad3e4a16e6e8"
+   }
+  },
+  "dev02-m3": {
+   "banners": {
+    "OtherCityBanner ok": 44,
+    "SVRangeStrikeButton ok": 3,
+    "TeamCityBanner ok": 3
+   },
+   "team_or_other_created": 47,
+   "anchors": [
+    {
+     "line": 1041,
+     "outcome": "ok",
+     "count": 47
+    },
+    {
+     "line": 1009,
+     "outcome": "ok",
+     "count": 3
+    }
+   ],
+   "diagnostics": [],
+   "line_1597": 2364,
+   "line_1833": 284,
+   "after_1597_update_range_icons": 13,
+   "heights": [
+    {
+     "line": 998,
+     "status": "UNRESOLVED-Z",
+     "calls": 47
+    }
+   ],
+   "height_binding": {
+    "status": "UNRESOLVED-Z",
+    "reason": "qualified static M2 capture absent",
+    "visible_plots": null
+   },
+   "camera": {
+    "fixture": null,
+    "semantic_sha256": null,
+    "viewport": null,
+    "measured_viewport": null
+   },
+   "camera_failure": null,
+   "drawn_rows": 0,
+   "receipt": {
+    "path": "E:\\civ5-c5s-20261020\\out\\c5s-banners-dev02-m3.json",
+    "bytes": 2055,
+    "sha256": "52d3601c43703c2f421cf8330d730fd04a52f2abd8bc9ee7665c9f982ad264fa"
+   }
+  },
+  "dev06-m3": {
+   "banners": {
+    "OtherCityBanner ok": 44,
+    "SVRangeStrikeButton ok": 3,
+    "TeamCityBanner ok": 3
+   },
+   "team_or_other_created": 47,
+   "anchors": [
+    {
+     "line": 1041,
+     "outcome": "ok",
+     "count": 47
+    },
+    {
+     "line": 1009,
+     "outcome": "ok",
+     "count": 3
+    }
+   ],
+   "diagnostics": [],
+   "line_1597": 2572,
+   "line_1833": 285,
+   "after_1597_update_range_icons": 13,
+   "heights": [
+    {
+     "line": 998,
+     "status": "UNRESOLVED-Z",
+     "calls": 47
+    }
+   ],
+   "height_binding": {
+    "status": "UNRESOLVED-Z",
+    "reason": "qualified static M2 capture absent",
+    "visible_plots": null
+   },
+   "camera": {
+    "fixture": null,
+    "semantic_sha256": null,
+    "viewport": null,
+    "measured_viewport": null
+   },
+   "camera_failure": null,
+   "drawn_rows": 0,
+   "receipt": {
+    "path": "E:\\civ5-c5s-20261020\\out\\c5s-banners-dev06-m3.json",
+    "bytes": 2055,
+    "sha256": "be75e797f64a26c5d8c1ba876c2916f1d13930ad5413c2030be7771bb924dd12"
+   }
+  }
+ }
+}

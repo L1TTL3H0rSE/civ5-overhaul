@@ -1,3 +1,48 @@
+# C5s
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 20 October 2026, bundle cl22 (SHA256SUMS 17/17,
+civ5core64 `cbdb95e9…`).** C5s wired CL22 rows 48–50 in the client. M4 now runs through the original UI from T130 to the
+T134 research choice, where an engine refusal stops it. C5s also started stage 3: with the measured C6n camera, the
+original CityBannerManager places and draws the Rome city banner.
+
+- **Row 48 (reply window): YES.**
+  - The answer is followed by `CL22.LeaderReplyOpened` from `civ5core_ui_drain_callbacks`.
+  - Dispatch delivers the reply to the original DiscussionDialog: `[1, 0]`, "Fantastic.", BackButton visible.
+  - A click on the original BackButton runs `OnBack` → `UI.RequestLeaveLeader` as a plain Lua call, with no command.
+    The engine answers `LeaderReplyClosed(16, RequestLeaveLeader)` and `LeavingLeaderViewMode`, and the turn continues.
+  - Measured in dev02–dev06.
+- **Row 50 (exit 78): closed.** The T132 worker selection gives `GetRecommendedWorkerPlots` → a table. InGame highlights
+  (66,38), the worker sleeps, and T132 ends.
+- **C5b audit on cl22: 0** in all six dev runs (UnitPanel 1988 gone). Row 49 (InfoAddict) adds no audit entry; its
+  next read, `Game.GetTurnYear`, is refused (CL request).
+- **M4: T130 → T134 (4/10 turns answered; evidence counter 3).**
+  - T130: production `UNIT_ARCHER`.
+  - T131: Venice Button1 + reply window + Back.
+  - T132: pathfinder and worker orders.
+  - T133: Venice (14, 13) Button1 and (18, 4) TradeLogic Cancel.
+  - T134: the research notification opens EUI TechTree, but its display listener stops at TechButtonInclude.lua:154
+    (`Player.GetCivilizationBuilding` refused in the returned choice). No TechButton gets a click callback. This is
+    engine work (client/spec/c5s-open-questions.md Q4, CL request 1).
+- **Client fixes on the way** (Q3):
+  - A continuation's `blocking_type` routes the chooser.
+  - A returned choice gets the copied callbacks and a drawn frame before its notification is clicked.
+  - `PopupPriority.InGameUtmost = 62` (c7c-popup-data) for EUI TechTree.
+- **Stage 3** (Q6):
+  - In the qualified static T129 resume (ban05), the C6n camera snapshot `A6-r5c-idle-1` is served as a named fixture,
+    only beside the C6k MEASURED-SNAPSHOT binding.
+  - C6y's SVRangeStrikeButton stop at 1009 is gone. TeamCityBanner is created (1019) and placed (1041), and the
+    **Rome banner is drawn** (34 drawn banner rows, preview `ban05/m2-preview-3.png`).
+  - The world itself is still black.
+  - In the M3/M4 path, 47 banners are created with unresolved Z, so none is drawn. There, line 1833 (96–285 core calls)
+    and the branch after 1597 (`UpdateRangeIcons`, 7–13) run.
+- **CL requests: 10** (Q5). All are refusals in the returned mandatory choice. #1 blocks M4.
+- **Gates `c5s-build-01`** (exe `ac8b5f7d…`):
+  - M1 707/707, self-test 0, P2 `8f206612…` ×3, SV 915/22/131.
+  - The 7 schema suites with their self-tests: 14/14 exit 0.
+  - **M2 120/125** (lost 0, add-ins 21/19).
+  - M3 2/2 + 5/5 → H130, audit 0.
+  - R129 `b45766e9…` and H130 `a0c26a88…` equal C5r's.
+
 # C6y measured-snapshot integration
 
 **Accepted bounded integration; client PARTIAL, visual BLOCKED — Astra,
