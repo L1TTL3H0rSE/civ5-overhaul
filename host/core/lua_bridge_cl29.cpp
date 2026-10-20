@@ -1,0 +1,169 @@
+// CL29 (decision 163, project rows 70-78 of CL28): providers for the blocking long-game windows. Reads are the popups' own
+// const getters, argument-checked where VP indexes with the argument unchecked; mutations are only the native command of
+// the returned decision, staged inside the original handler's transaction (CL9) like UI.SelectCity in row 60.
+namespace {
+bool cl29Integer(lua_State* L,int index,double low,double high) {
+    if(lua_type(L,index)!=LUA_TNUMBER) return false;
+    double n=lua_tonumber(L,index);
+    return n>=low && n<high && n==(int)n;
+}
+bool cl29Native(lua_State* L,int index,const char* type) {
+    if(!lua_istable(L,index) || !lua_getmetatable(L,index)) return false;
+    lua_getglobal(L,"LuaTypes");lua_getfield(L,-1,type);bool same=lua_rawequal(L,-1,-3)!=0;lua_pop(L,3);
+    return same;
+}
+bool cl29Is(const char* type,const char* name,const char* wantType,const char* names) {
+    return !strcmp(type,wantType) && strstr(names,(" "+std::string(name)+" ").c_str())!=NULL;
+}
+// Rows 70-77: the blocking popups' reads in the returned mandatory choice (as delivered and inside the answer).
+bool cl29ChoiceRead(lua_State* L,const char* type,const char* name) {
+    const int top=lua_gettop(L);
+    // Row 70 LeagueOverview.lua:1039 IsProcessingMessages (gDLL getter); row 79 CP TechPanel GetObserverUIOverridePlayer.
+    if(cl29Is(type,name,"Game"," IsProcessingMessages GetObserverUIOverridePlayer ")) return top==0;
+    // Row 72 ChooseArchaeologyPopup.lua:116 GetArtifactName(plot): CultureHelpers::GetArtifact dereferences the plot -> a native Plot.
+    if(!strcmp(type,"Game") && !strcmp(name,"GetArtifactName")) return top==1 && cl29Native(L,1,"Plot");
+    // Row 72 (CvPlayerCulture getters), row 75 (CvPlayerTraits getters): receiver only.
+    if(cl29Is(type,name,"Player"," GetNextDigCompletePlot GetWrittenArtifactCulture GetNumMayaBoosts IsFreeMayaGreatPersonChoice IsProphetValid ")) return top==1;
+    // Row 72 :97-98 HasAvailableGreatWorkSlot(slot) -> a GreatWorkSlots ID; row 75 ChooseMayaBonus.lua:42 GetUnitBaktun(unit) -> a Units ID.
+    if(!strcmp(type,"Player") && !strcmp(name,"HasAvailableGreatWorkSlot")) return top==2 && cl24TableId(L,2,"GreatWorkSlots");
+    if(!strcmp(type,"Player") && !strcmp(name,"GetUnitBaktun")) return top==2 && cl24TableId(L,2,"Units");
+    // Row 71 PuppetCityPopup.lua:56/72: (owner, city, [isCapital | active player], [to player]); GET_PLAYER(owner) unchecked
+    // -> a civ slot; the city must be native; the optional receiver argument 5 is NO_PLAYER or a civ slot.
+    if(!strcmp(type,"Player") && (!strcmp(name,"GetLiberationPreviewString") || !strcmp(name,"GetWarmongerPreviewString"))) {
+        if(top<3 || top>5 || !cl29Integer(L,2,0,MAX_CIV_PLAYERS) || !cl29Native(L,3,"City")) return false;
+        if(top>=4 && !lua_isboolean(L,4) && !lua_isnil(L,4) && !cl29Integer(L,4,-1,MAX_CIV_PLAYERS)) return false;
+        return top<5 || lua_isnil(L,5) || cl29Integer(L,5,-1,MAX_CIV_PLAYERS);
+    }
+    if(!strcmp(type,"City") && !strcmp(name,"GetPreviousOwner")) return top==1;
+    // Row 72: CvPlot archaeological-record getters and HasWrittenArtifact.
+    if(cl29Is(type,name,"Plot"," GetArchaeologyArtifactEra GetArchaeologyArtifactPlayer1 GetArchaeologyArtifactPlayer2 GetArchaeologyArtifactType GetArchaeologyArtifactWork HasWrittenArtifact ")) return top==1;
+    // Row 76 DiploVotePopup.lua:42/53: CvTeam getters.
+    if(cl29Is(type,name,"Team"," GetLeaderID IsEverAlive ")) return top==1;
+    return false;
+}
+// Row 78: the leader window's reads of VP DiscussionDialog / EUI LeaderHeadRoot branches not met on T130-T140. CvDiplomacyAI
+// per-player getters index MAX_MAJOR_CIVS arrays with the argument -> a major slot; CvPlayerEspionage intrigue reads carry a
+// PRECONDITION 0..MAX_MAJOR_CIVS; the coop-war target is any civ slot; CvTeam::GetNumTurnsLockedIntoWar(team) a team slot.
+bool cl29LeaderRead(lua_State* L,const char* type,const char* name) {
+    const int top=lua_gettop(L);
+    if(cl29Is(type,name,"Game"," GetBorderPromiseDuration GetExpansionPromiseDuration GetMilitaryPromiseDuration ")) return top==0;
+    if(cl29Is(type,name,"Player"," GetNegativeArchaeologyPoints GetNegativeReligiousConversionPoints GetRecentIntrigueInfo HasRecentIntrigueAbout IsActHostileTowardsHuman IsAskedToStopConverting IsAskedToStopDigging IsDenounceMessageTooSoon IsDoFMessageTooSoon IsDontSettleMessageTooSoon IsStopSpyingMessageTooSoon MoveRequestTooSoon "))
+        return top==2 && cl29Integer(L,2,0,MAX_MAJOR_CIVS);
+    if(!strcmp(type,"Player") && !strcmp(name,"CanRequestCoopWar")) return top==3 && cl29Integer(L,2,0,MAX_MAJOR_CIVS) && cl29Integer(L,3,0,MAX_CIV_PLAYERS);
+    if(!strcmp(type,"Player") && !strcmp(name,"OwnsReligion")) return top==1;
+    if(!strcmp(type,"Team") && !strcmp(name,"GetNumTurnsLockedIntoWar")) return top==2 && cl29Integer(L,2,0,MAX_TEAMS);
+    return false;
+}
+const char* cl29ChoiceReadNames=" Game.IsProcessingMessages Game.GetObserverUIOverridePlayer Game.GetArtifactName Player.GetNextDigCompletePlot Player.GetWrittenArtifactCulture Player.GetNumMayaBoosts Player.IsFreeMayaGreatPersonChoice Player.IsProphetValid Player.HasAvailableGreatWorkSlot Player.GetUnitBaktun Player.GetLiberationPreviewString Player.GetWarmongerPreviewString City.GetPreviousOwner Plot.GetArchaeologyArtifactEra Plot.GetArchaeologyArtifactPlayer1 Plot.GetArchaeologyArtifactPlayer2 Plot.GetArchaeologyArtifactType Plot.GetArchaeologyArtifactWork Plot.HasWrittenArtifact Team.GetLeaderID Team.IsEverAlive ";
+const char* cl29LeaderReadNames=" Game.GetBorderPromiseDuration Game.GetExpansionPromiseDuration Game.GetMilitaryPromiseDuration Player.GetNegativeArchaeologyPoints Player.GetNegativeReligiousConversionPoints Player.GetRecentIntrigueInfo Player.HasRecentIntrigueAbout Player.IsActHostileTowardsHuman Player.IsAskedToStopConverting Player.IsAskedToStopDigging Player.IsDenounceMessageTooSoon Player.IsDoFMessageTooSoon Player.IsDontSettleMessageTooSoon Player.IsStopSpyingMessageTooSoon Player.MoveRequestTooSoon Player.CanRequestCoopWar Player.OwnsReligion Team.GetNumTurnsLockedIntoWar ";
+
+// Row 77 (EUI CityView purchase buttons) and row 71 (PuppetCityPopup.lua:64 after the annex): Game/City answers.
+bool cl29NativeAnswerName(const std::string& type,const char* name) {
+    return (type=="Game" && (!strcmp(name,"CityPurchaseUnit") || !strcmp(name,"CityPurchaseBuilding") || !strcmp(name,"CityPurchaseProject")))
+        || (type=="City" && !strcmp(name,"ChooseProduction"));
+}
+int cl29ChooseProductionCity=-1;  // the city whose staged annex PuppetCityPopup follows with ChooseProduction
+bool cl29AnnexStaged(int city) {
+    for(size_t i=0;i<core->engine.choiceRequests.size();++i)
+        if(core->engine.choiceRequests[i].find(" "+num(city)+" city_annex ")!=std::string::npos) return true;
+    return false;
+}
+int cl29NativeAnswer(lua_State* L,const std::string& type,const char* name) {
+    requireCore(cl9ChoiceWindow() && core->engine.choiceResponseActive,"CL29 answer requires an original handler transaction");
+    int city=cl9City(L,1);
+    if(type=="City") {
+        // CvCity::chooseProduction posts the production notification for the human; it runs after the staged annex is applied.
+        requireCore(lua_gettop(L)==1 && cl29AnnexStaged(city) && cl29ChooseProductionCity<0,"ChooseProduction only follows a staged annex of the same city");
+        cl29ChooseProductionCity=city;return 0;
+    }
+    // Game.CityPurchaseUnit/Building(city, type, yield) -> the CL7 city_purchase (x 0 unit / 1 building, y the yield).
+    requireCore(lua_gettop(L)==3,"city purchase requires city,type,yield");
+    requireCore(strcmp(name,"CityPurchaseProject")!=0,"project purchase has no shared command (CL7 city_purchase: units and buildings)");
+    bool unit=!strcmp(name,"CityPurchaseUnit");int yield=cl8Integer(L,3);
+    requireCore(yield==YIELD_GOLD || yield==YIELD_FAITH,"purchase yield must be gold or faith");
+    cl9Stage("city_purchase",city,unit?0:1,yield,cl9Symbol(unit?"Units":"Buildings",cl8Integer(L,2)));
+    return 0;
+}
+// Rows 71, 72, 75, 76, 77: the window's Network answers. In the returned mandatory choice they are staged inside the
+// original handler's transaction as one shared command each; elsewhere the caller's provider (if any) runs unchanged.
+int cl29Network(lua_State* L) {
+    bool failed=false,window=false;
+    try {
+        checkClientLua(bridgeHandle(L),L,true);window=cl9ChoiceWindow();
+        if(window) {
+            requireCore(core->engine.choiceResponseActive,"CL29 Network answer requires an original handler transaction");
+            const char* name=lua_tostring(L,lua_upvalueindex(2));int count=lua_gettop(L);
+            if(!strcmp(name,"SendArchaeologyChoice")) {
+                // ChooseArchaeologyPopup.lua:359 (player, unit index, choice); the exe sends (player, choice).
+                requireCore(count==2 || count==3,"SendArchaeologyChoice requires player[,unit],choice");cl9Player(L,1);
+                cl9Stage("archaeology_choice",-1,cl8Integer(L,count));
+            } else if(!strcmp(name,"SendMayaBonusChoice")) {
+                requireCore(count==2,"SendMayaBonusChoice requires player,unit");cl9Player(L,1);
+                cl9Stage("maya_bonus_choice",-1,-1,-1,cl9Symbol("Units",cl8Integer(L,2)));
+            } else if(!strcmp(name,"SendDiploVote")) {
+                requireCore(count==1,"SendDiploVote requires the voted player");cl9Stage("diplo_vote",-1,cl8Integer(L,1));
+            } else if(!strcmp(name,"SendLiberateMinor")) {
+                requireCore(count==2,"SendLiberateMinor requires player,city");cl9Stage("city_liberate",cl8Integer(L,2),cl8Integer(L,1));
+            } else if(!strcmp(name,"SendCityBuyPlot")) {
+                requireCore(count==3,"SendCityBuyPlot requires city,x,y");cl9Stage("tile_purchase",cl8Integer(L,1),cl8Integer(L,2),cl8Integer(L,3));
+            } else if(!strcmp(name,"SendSetCityAIFocus")) {
+                requireCore(count==2,"SendSetCityAIFocus requires city,focus");cl9Stage("city_focus",cl8Integer(L,1),cl8Integer(L,2));
+            } else if(!strcmp(name,"SendSetCityAvoidGrowth")) {
+                requireCore(count==2,"SendSetCityAvoidGrowth requires city,avoid");cl9Stage("city_avoid_growth",cl8Integer(L,1),cl9Bool(L,2));
+            } else if(!strcmp(name,"SendSellBuilding")) {
+                requireCore(count==2,"SendSellBuilding requires city,building");cl9Stage("city_sell_building",cl8Integer(L,1),-1,-1,cl9Symbol("Buildings",cl8Integer(L,2)));
+            } else {
+                // SendDoTask(city, task, data1, data2, option, alt, shift, ctrl): the tasks with a shared CL7 command.
+                requireCore(count==8,"SendDoTask requires eight arguments");
+                int city=cl8Integer(L,1),task=cl8Integer(L,2),data1=cl8Integer(L,3),data2=cl8Integer(L,4);bool option=cl9Bool(L,5)!=0;
+                requireCore(!cl9Bool(L,6) && !cl9Bool(L,7) && !cl9Bool(L,8),"SendDoTask modifiers have no shared command");
+                if(task==TASK_ANNEX_PUPPET || task==TASK_CREATE_PUPPET || task==TASK_RAZE) {
+                    requireCore(data1==-1 && data2==-1 && !option,"capture task takes no data");
+                    cl9Stage(task==TASK_ANNEX_PUPPET?"city_annex":task==TASK_CREATE_PUPPET?"city_puppet":"city_raze",city);
+                } else if(task==TASK_CHANGE_WORKING_PLOT) {requireCore(data2==-1 && !option,"working plot task takes the plot index only");cl9Stage("worked_tile",city,data1);}
+                else if(task==TASK_NO_AUTO_ASSIGN_SPECIALISTS) {requireCore(data1==-1 && data2==-1,"specialist automation takes the option only");cl9Stage("specialist_auto",city,option?0:1);}
+                else if(task==TASK_ADD_SPECIALIST || task==TASK_REMOVE_SPECIALIST) {
+                    requireCore(!option,"specialist task takes no option");  // doTask reads iData2 (the building) only
+                    cl9Stage(task==TASK_ADD_SPECIALIST?"specialist_add":"specialist_remove",city,-1,-1,cl9Symbol("Buildings",data2));
+                } else requireCore(false,"SendDoTask task has no shared command");
+            }
+            return 0;
+        }
+    } catch(const std::exception& error) {
+        if(core && core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
+        coreError=error.what();failed=true;
+    }
+    if(failed) return luaL_error(L,"%s",coreError.c_str());
+    if(!lua_isfunction(L,lua_upvalueindex(3))) return luaL_error(L,"%s","Network operation has no provider outside the choice window");
+    int count=lua_gettop(L);lua_pushvalue(L,lua_upvalueindex(3));lua_insert(L,1);
+    if(lua_pcall(L,count,LUA_MULTRET,0)) return lua_error(L);
+    return lua_gettop(L);
+}
+const char* cl29NetworkNames[]={"SendArchaeologyChoice","SendMayaBonusChoice","SendDiploVote","SendLiberateMinor","SendCityBuyPlot",
+    "SendSetCityAIFocus","SendSetCityAvoidGrowth","SendSellBuilding","SendDoTask"};
+// Called with the Network table on the stack top (cl9InstallChoices); keeps the existing entry as the outside-window provider.
+void cl29InstallNetwork(lua_State* L) {
+    for(unsigned i=0;i<sizeof cl29NetworkNames/sizeof *cl29NetworkNames;++i) {
+        civ5core_handle* id=(civ5core_handle*)lua_newuserdata(L,sizeof *id);*id=core->id;
+        lua_pushstring(L,cl29NetworkNames[i]);lua_getfield(L,-3,cl29NetworkNames[i]);
+        lua_pushcclosure(L,cl29Network,3);lua_setfield(L,-2,cl29NetworkNames[i]);
+    }
+}
+// civ5core_choice_lua_operations (additive keys).
+void cl29ChoiceOperations(std::string& json) {
+    json+="],\"cl29_reads\":[";
+    std::istringstream names(cl29ChoiceReadNames);std::string n;bool first=true;
+    while(names>>n) {json+=(first?"":",")+jstr(n);first=false;}
+    json+="],\"cl29_answers\":[\"Game.CityPurchaseUnit\",\"Game.CityPurchaseBuilding\",\"City.ChooseProduction (after a staged annex)\"";
+    for(unsigned i=0;i<sizeof cl29NetworkNames/sizeof *cl29NetworkNames;++i) json+=","+jstr(std::string("Network.")+cl29NetworkNames[i]);
+}
+// After an accepted response: PuppetCityPopup's ChooseProduction once the staged annex applied (native, as the original).
+void cl29AfterResponse(bool accepted,std::string& replies,bool comma) {
+    int city=cl29ChooseProductionCity;cl29ChooseProductionCity=-1;
+    if(city<0 || !accepted) return;
+    lua_State* E=core->engine.script.state();int top=lua_gettop(E);
+    bool ok=!luaL_loadstring(E,("Players["+num(core->player)+"]:GetCityByID("+num(city)+"):ChooseProduction()").c_str()) && !lua_pcall(E,0,0,0);
+    lua_settop(E,top);
+    replies+=std::string(comma?",":"")+"{\"request\":\"City.ChooseProduction "+num(city)+"\",\"reply\":{\"status\":"+(ok?"\"ok\"":"\"refused\"")+"}}";
+}
+}

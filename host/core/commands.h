@@ -82,6 +82,7 @@ struct CoreCommandList {
         if(!values) throw std::runtime_error("CL7 native candidates unavailable");
         std::istringstream extra(values);
         while(extra>>type>>entity>>x>>y>>symbol) add(type.c_str(),entity,x,y,symbol);
+        cl29Candidates(*this,engine,player);  // CL29: archaeology / UN vote / Maya answers while their blocker is up
     }
 
     void congress() {

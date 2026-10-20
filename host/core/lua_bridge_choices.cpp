@@ -259,6 +259,7 @@ int cl9InstallChoices(lua_State* L) {
         civ5core_handle* id=(civ5core_handle*)lua_newuserdata(L,sizeof *id);*id=core->id;
         lua_pushstring(L,cl9NetworkNames[i]);lua_pushcclosure(L,cl9Network,2);lua_setfield(L,-2,cl9NetworkNames[i]);
     }
+    cl29InstallNetwork(L);  // CL29: the blocking windows' Network answers (staged in the window, the caller's provider outside)
     civ5core_handle* citizens=(civ5core_handle*)lua_newuserdata(L,sizeof *citizens);*citizens=core->id;
     lua_pushcclosure(L,cl20UpdateCitizens,1);lua_setfield(L,-2,"SendUpdateCityCitizens");
     return 0;
@@ -283,7 +284,7 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
         if(core->engine.choiceResponseActive) core->engine.choiceResponseInvalid=true;
         requireCore(!core->engine.choiceResponseActive && !core->engine.response.active,"nested choice response refused");
         requireCore(lua_isfunction(L,callback)!=0,"choice callback must be a function");
-        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=core->engine.choiceSelectCity=-1;core->engine.choiceRequests.clear();entered=true;
+        core->engine.choiceResponseActive=true;core->engine.choiceResponseInvalid=false;core->engine.choiceClearCities=false;core->engine.choiceSelectPlayer=core->engine.choiceSelectUnit=core->engine.choiceSelectCity=-1;core->engine.choiceRequests.clear();cl29ChooseProductionCity=-1;entered=true;
         lua_pushvalue(L,callback);
         if(lua_pcall(L,0,0,0)) {std::string error=lua_tostring(L,-1)?lua_tostring(L,-1):"choice handler failed";lua_pop(L,1);throw std::runtime_error(error);}
         requireCore(!core->engine.choiceResponseInvalid && !core->engine.choiceRequests.empty(),"choice response was refused or did not select an answer");
@@ -319,6 +320,7 @@ const char* cl9ChoiceResponse(civ5core_handle id,lua_State* L,int callback,size_
             const char* reply=city?civ5core_ui_select_city_at_plot(id,city->GetX(),city->GetY()):NULL;
             replies+=std::string(submitted?",":"")+"{\"request\":\"UI.SelectCity "+num(selectCity)+"\",\"reply\":"+(reply?std::string(reply):"{\"status\":\"refused\",\"error\":"+jstr(city?coreError:"city absent")+"}")+"}";
         }
+        cl29AfterResponse(last.find("\"status\":\"ok\"")!=std::string::npos,replies,submitted>0 || selectCity>=0);
         replies+=']';requireCore(!last.empty() && last[last.size()-1]=='}',"invalid choice command response");
         coreJson=last.substr(0,last.size()-1)+",\"choice_commands\":"+replies+",\"unsubmitted\":"+num((int)(requests.size()-submitted))+"}";return coreJson.c_str();
     } catch(const std::exception& error) {
@@ -365,6 +367,8 @@ extern "C" const char* civ5core_choice_lua_operations(civ5core_handle id) {
                 while(names>>name) coreJson+=","+jstr(std::string(rows[i].type)+"."+name);
             }
         }
+        // CL29 (additive, rows 70-77): the blocking popups' reads (idle and inside the answer) and their staged answers.
+        cl29ChoiceOperations(coreJson);
         coreJson+="],\"window_writes\":[\"Player.SetReplayDataValue\"]}";return coreJson.c_str();
     } catch(const std::exception& error) {coreError=error.what();return NULL;}
 }
