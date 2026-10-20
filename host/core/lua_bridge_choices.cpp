@@ -97,7 +97,7 @@ int cl9UiCall(lua_State* L) {
                 // delivered, DiscussionDialog's BackButton leave; cl8UiAnswer/cl8LeaderRoot apply their own rules.
                 || (cl22ReplyWindow() && (!strcmp(name,"GetLeaderHeadRootUp") || !strcmp(name,"SetLeaderHeadRootUp")
                     || (!strcmp(name,"RequestLeaveLeader") && !core->engine.replyPending && core->engine.replyState>=0)));
-            requireCore(leave || strstr(cl9UiNames,(" "+std::string(name)+" ").c_str())!=NULL,"CL9 UI operation refused during a mandatory human choice");
+            requireCore(leave || strstr(cl9UiNames,(" "+std::string(name)+" ").c_str())!=NULL || cl29UiName(name),"CL9 UI operation refused during a mandatory human choice");
             requireCore(!core->engine.choiceResponseActive || strcmp(name,"DoSelectCityAtPlot"),"city selection must precede the answer handler");
         }
     } catch(const std::exception& error) {

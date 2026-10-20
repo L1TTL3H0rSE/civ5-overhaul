@@ -112,6 +112,13 @@ READS = [
     ('75 ChooseMayaBonus.lua:42 GetUnitBaktun', 'Players[0]:GetUnitBaktun(GameInfoTypes.UNIT_GREAT_GENERAL)', True),
     ('75 refused unit -1', 'Players[0]:GetUnitBaktun(-1)', False),
     ('75 refused unit 0.5', 'Players[0]:GetUnitBaktun(0.5)', False),
+    ('74 EspionageChoicePopup IsCityEventChoiceValidEspionage', 'c:IsCityEventChoiceValidEspionage(0,-1,0,0)', True),
+    ('74 EspionageChoicePopup GetEspionageValues', 'Players[0]:GetEspionageValues(-1,0)', True),
+    ('74 refused spy owner 64', 'c:IsCityEventChoiceValidEspionage(0,-1,0,64)', False),
+    ('74 refused choice past the table', 'c:IsCityEventChoiceValidEspionage(100000,-1,0,0)', False),
+    ('74 refused event -2', 'Players[0]:GetEspionageValues(-2,0)', False),
+    ('72/74 UI.LookAt (camera)', 'UI.LookAt(cp,0)', True),
+    ('71/77 UI.SetCityScreenViewingMode', 'UI.SetCityScreenViewingMode(0)', True),
     ('76 DiploVotePopup.lua:42 IsEverAlive', 't:IsEverAlive()', True),
     ('76 DiploVotePopup.lua:53 GetLeaderID', 't:GetLeaderID()', True),
 ]

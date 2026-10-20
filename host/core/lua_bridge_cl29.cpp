@@ -44,6 +44,14 @@ bool cl29ChoiceRead(lua_State* L,const char* type,const char* name) {
     if(!strcmp(type,"City") && !strcmp(name,"GetPreviousOwner")) return top==1;
     // Row 72: CvPlot archaeological-record getters and HasWrittenArtifact.
     if(cl29Is(type,name,"Plot"," GetArchaeologyArtifactEra GetArchaeologyArtifactPlayer1 GetArchaeologyArtifactPlayer2 GetArchaeologyArtifactType GetArchaeologyArtifactWork HasWrittenArtifact ")) return top==1;
+    // Row 74 CP EspionageChoicePopup: IsCityEventChoiceValidEspionage(choice, event, spy, spyOwner) -> GET_PLAYER(spyOwner)
+    // unchecked (a civ slot), the choice/event looked up by ID (table rows; event -1 = find the parent), the spy by a
+    // bounds-checked GetSpyByID; GetEspionageValues(event, spy) likewise (event -1 = none).
+    if(!strcmp(type,"City") && !strcmp(name,"IsCityEventChoiceValidEspionage"))
+        return top==5 && cl24TableId(L,2,"CityEventChoices") && (cl29Integer(L,3,-1,0) || cl24TableId(L,3,"CityEvents"))
+            && cl29Integer(L,4,-1,INT_MAX) && cl29Integer(L,5,0,MAX_CIV_PLAYERS);
+    if(!strcmp(type,"Player") && !strcmp(name,"GetEspionageValues"))
+        return top==3 && (cl29Integer(L,2,-1,0) || cl24TableId(L,2,"CityEvents")) && cl29Integer(L,3,-1,INT_MAX);
     // Row 76 DiploVotePopup.lua:42/53: CvTeam getters.
     if(cl29Is(type,name,"Team"," GetLeaderID IsEverAlive ")) return top==1;
     return false;
@@ -61,9 +69,13 @@ bool cl29LeaderRead(lua_State* L,const char* type,const char* name) {
     if(!strcmp(type,"Team") && !strcmp(name,"GetNumTurnsLockedIntoWar")) return top==2 && cl29Integer(L,2,0,MAX_TEAMS);
     return false;
 }
-const char* cl29ChoiceReadNames=" Game.IsProcessingMessages Game.GetObserverUIOverridePlayer Game.GetArtifactName Player.GetNextDigCompletePlot Player.GetWrittenArtifactCulture Player.GetNumMayaBoosts Player.IsFreeMayaGreatPersonChoice Player.IsProphetValid Player.HasAvailableGreatWorkSlot Player.GetUnitBaktun Player.GetLiberationPreviewString Player.GetWarmongerPreviewString City.GetPreviousOwner Plot.GetArchaeologyArtifactEra Plot.GetArchaeologyArtifactPlayer1 Plot.GetArchaeologyArtifactPlayer2 Plot.GetArchaeologyArtifactType Plot.GetArchaeologyArtifactWork Plot.HasWrittenArtifact Team.GetLeaderID Team.IsEverAlive ";
+const char* cl29ChoiceReadNames=" City.IsCityEventChoiceValidEspionage Player.GetEspionageValues Game.IsProcessingMessages Game.GetObserverUIOverridePlayer Game.GetArtifactName Player.GetNextDigCompletePlot Player.GetWrittenArtifactCulture Player.GetNumMayaBoosts Player.IsFreeMayaGreatPersonChoice Player.IsProphetValid Player.HasAvailableGreatWorkSlot Player.GetUnitBaktun Player.GetLiberationPreviewString Player.GetWarmongerPreviewString City.GetPreviousOwner Plot.GetArchaeologyArtifactEra Plot.GetArchaeologyArtifactPlayer1 Plot.GetArchaeologyArtifactPlayer2 Plot.GetArchaeologyArtifactType Plot.GetArchaeologyArtifactWork Plot.HasWrittenArtifact Team.GetLeaderID Team.IsEverAlive ";
 const char* cl29LeaderReadNames=" Game.GetBorderPromiseDuration Game.GetExpansionPromiseDuration Game.GetMilitaryPromiseDuration Player.GetNegativeArchaeologyPoints Player.GetNegativeReligiousConversionPoints Player.GetRecentIntrigueInfo Player.HasRecentIntrigueAbout Player.IsActHostileTowardsHuman Player.IsAskedToStopConverting Player.IsAskedToStopDigging Player.IsDenounceMessageTooSoon Player.IsDoFMessageTooSoon Player.IsDontSettleMessageTooSoon Player.IsStopSpyingMessageTooSoon Player.MoveRequestTooSoon Player.CanRequestCoopWar Player.OwnsReligion Team.GetNumTurnsLockedIntoWar ";
 
+// Rows 71/72/74/77: UI.LookAt (ChooseArchaeology, EventChoicePopupCity, EspionageChoicePopup: the camera, as row 60's
+// LookAtSelectionPlot) and UI.SetCityScreenViewingMode (PuppetCityPopup, CityView: the city screen's view mode), client
+// presentation without game state.
+bool cl29UiName(const char* name) { return !strcmp(name,"LookAt") || !strcmp(name,"SetCityScreenViewingMode"); }
 // Row 77 (EUI CityView purchase buttons) and row 71 (PuppetCityPopup.lua:64 after the annex): Game/City answers.
 bool cl29NativeAnswerName(const std::string& type,const char* name) {
     return (type=="Game" && (!strcmp(name,"CityPurchaseUnit") || !strcmp(name,"CityPurchaseBuilding") || !strcmp(name,"CityPurchaseProject")))
@@ -161,7 +173,7 @@ void cl29ChoiceOperations(std::string& json) {
     json+="],\"cl29_reads\":[";
     std::istringstream names(cl29ChoiceReadNames);std::string n;bool first=true;
     while(names>>n) {json+=(first?"":",")+jstr(n);first=false;}
-    json+="],\"cl29_answers\":[\"Game.CityPurchaseUnit\",\"Game.CityPurchaseBuilding\",\"City.ChooseProduction (after a staged annex)\"";
+    json+=",\"UI.LookAt\",\"UI.SetCityScreenViewingMode\"],\"cl29_answers\":[\"Game.CityPurchaseUnit\",\"Game.CityPurchaseBuilding\",\"City.ChooseProduction (after a staged annex)\"";
     for(unsigned i=0;i<sizeof cl29NetworkNames/sizeof *cl29NetworkNames;++i) json+=","+jstr(std::string("Network.")+cl29NetworkNames[i]);
 }
 // After an accepted response: PuppetCityPopup's ChooseProduction once the staged annex applied (native, as the original).

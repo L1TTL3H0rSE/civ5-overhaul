@@ -12,6 +12,7 @@ void cl29InstallNetwork(lua_State*);
 void cl29AfterResponse(bool,std::string&,bool);
 extern int cl29ChooseProductionCity;
 void cl29ChoiceOperations(std::string&);
+bool cl29UiName(const char*);
 extern const char* cl29LeaderReadNames;
 struct Cl8ReadList { const char* type; const char* names; };
 const Cl8ReadList cl8Reads[] = {
