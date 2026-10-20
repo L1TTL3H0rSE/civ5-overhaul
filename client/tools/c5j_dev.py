@@ -24,10 +24,17 @@ def main():
         copy_file(OUT / item, out / item)
     core = out / 'run'
     core.mkdir()
+    world = []
+    if 'world' in sys.argv[4:]:
+        # C5t: the declared C6c test camera with an explicit strategic banner flag (native producer UNKNOWN).
+        camera = json.loads((OUT / 'sv-camera.json').read_text())
+        camera['show_city_banners'] = True
+        write(out / 'c5t-camera.json', camera)
+        world = ['--sv-camera', out / 'c5t-camera.json']
     save = identity(Path(profile['core']['save']['path']))
     command = [out / 'client.exe', '--m2', '--profile', out / profile_name, '--install', GAME, '--mods', MODS,
                '--physical', physical, '--save', save['path'], '--core-output', core] + (
-               [] if 'hud' in sys.argv[4:] else ['--m2-resume'] if 'resume' in sys.argv[4:] else ['--m2-resume', '--m3'])
+               [] if 'hud' in sys.argv[4:] else ['--m2-resume'] if 'resume' in sys.argv[4:] else ['--m2-resume', '--m3'] + world)
     # C5o: 'hud' = T128 HUD frames only (H08); C5s: 'resume' = the static T129 resume (C6y's qualified snapshot, stage 3)
     env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0', CIV5_STATE_DUMP='1')
     disk_gate('core')
@@ -35,7 +42,7 @@ def main():
     with (out / 'c5j-dev.log').open('w', encoding='utf-8') as log:
         result = subprocess.run(list(map(str, command)), cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT)
     assert identity(Path(save['path'])) == save, 'input save copy changed'
-    receipt = dict(name=name, executable=identity(out / 'client.exe'), exit=result.returncode, seconds=time.time() - started,
+    receipt = dict(name=name, bundle=os.environ.get('CIV5_C5H_BUNDLE', 'cl23'), executable=identity(out / 'client.exe'), exit=result.returncode, seconds=time.time() - started,
                    root=str(root), scope='M3-only iteration run; M1/SV/suites gates are separate')
     report = out / 'm3-ui-run.json'
     if report.exists():

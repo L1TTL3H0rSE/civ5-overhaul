@@ -1,4 +1,5 @@
 #include "m3.h"
+#include "c5t_world.h"
 #include "sv_session.h"
 #include "sv_gate.h"
 namespace c3 {
@@ -104,12 +105,14 @@ class M3Input {
         report["checkpoints"][name] = result; save(); return result;
     }
     void frame(const std::string &name) {
+        J world = c5tWorldUpdate(ui, lua);  // C5t: the live strategic world (null when not bound)
         ui.layout(ui.root); if (ui.leaderRoot) ui.layout(ui.leaderRoot);
-        renderer.begin(); ui.draw(renderer, ui.root);
+        renderer.begin(); c5tWorldDraw(renderer); ui.draw(renderer, ui.root);
         std::string path = "client/out/m3-frame-"+name+".png";
         renderer.screenshot(path); renderer.present();
         J row = J::object(); row["path"] = path; row["sha256"] = hash(readFile(path));
         row["physical"] = numbers(renderer.width, renderer.height); row["utc"] = m3Utc(); row["end_turn_text"] = m3EndTurnText(lua);
+        if (world.type != J::Null) { row["world"] = world; row["banners_drawn"] = c5tBannersDrawn(ui); }
         report["frames"][name] = row;
         writeText("client/out/m3-"+name+"-tree.json", ui.dump(ui.root).dump()+"\n"); save();
         if (ui.leaderRoot) writeText("client/out/m3-"+name+"-leader-tree.json", ui.dump(ui.leaderRoot).dump()+"\n");

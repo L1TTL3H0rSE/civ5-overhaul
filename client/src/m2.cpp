@@ -7,6 +7,7 @@
 #include "sv_commands.h"
 #include "sv_gate.h"
 #include "sv_click.h"
+#include "c5t_world.h"
 #include "c6_world.h"
 #include "../../host/core/civ5core64.h"
 #include <psapi.h>
@@ -295,7 +296,9 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     SvScene scene;
     // Compile the strategic shaders at the same pre-load memory boundary as HUD
     // shaders; retain every gate, including reloads, instead of lowering it.
-    if (rendererOwner.get() && args.count("--sv")) scene.initializeRenderer(*rendererOwner);
+    // C5t: --m3 with --sv-camera draws the strategic view as the live session's world (same pre-load shader boundary).
+    const bool liveWorld = args.count("--m3") && args.count("--sv-camera") && !args.count("--sv");
+    if (rendererOwner.get() && (args.count("--sv") || liveWorld)) scene.initializeRenderer(*rendererOwner);
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
     core.bind(lua);
@@ -346,6 +349,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     lua.providerState["world_basis"]=c6WorldBasis((int)mapBasis["width"].num(),(int)mapBasis["height"].num(),mapBasis["wrap_x"].boolean());
     lua.effects["c6h_world_basis"]=lua.providerState["world_basis"];
     lua.effects["c6h_world_basis"]["loaded_terrain"]="UNKNOWN MEASURE-C6H-HEIGHT; no composed raster supplied";
+    J liveCamera;
+    if (liveWorld) {
+        liveCamera = jsonFile(args.find("--sv-camera")->second);
+        require(liveCamera["show_city_banners"].type == J::Bool, "C5t explicit strategic banner flag required; native producer UNKNOWN");
+        lua.providerState["world_anchor_projection"] = c5tStrategicProjection(lua.providerState["world_basis"], liveCamera, (int)mapBasis["height"].num());
+        lua.effects["c5t_strategic_projection"] = lua.providerState["world_anchor_projection"];
+        c5tWorldBind(&scene, liveCamera);
+    }
     SvSession strategic;
     bool strategicView = args.count("--sv") != 0;
     if (strategicView || (args.count("--m2-resume") && !args.count("--m3"))) {
@@ -440,6 +451,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
                 require(hash(v.read(f->first))==f->second.str(),"C7c LoadScreen DATA identity changed");
     }
     if (args.count("--m3")) m3LoadDiplomacy(lua);
+    if (liveWorld) {  // C5t: EUI TechTree.lua:63 reads this option at chunk load; its TechButton clicks depend on it
+        try { lua.effects["c5t_no_science_option"] = svRoot(lua, "local id=GameOptionTypes and GameOptionTypes.GAMEOPTION_NO_SCIENCE; return {id=id, is_option=id and Game.IsOption(id), pregame=id and PreGame.GetGameOption(id)}"); }
+        catch (const std::exception &e) { lua.effects["c5t_no_science_option"] = e.what(); }
+        writeText("client/out/c5t-no-science.json", lua.effects["c5t_no_science_option"].dump() + "\n");
+    }
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
     if (ui.leaderRoot) ui.initialize(ui.leaderRoot);
@@ -505,6 +521,13 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         } catch(const std::exception &e) { probe["status"]="NOT RUN";probe["error"]=e.what();ui.issue("C4m legend source callback",e.what(),ui.root); }
         ui.layout(ui.root);
     }
+    if (liveWorld) {
+        // C5t: the player's strategic-view toggle (the --sv entry), before the resume; the second flag is the camera's.
+        lua.providerState["sv"]["show_city_banners"] = liveCamera["show_city_banners"];
+        lua.evaluate(ui.root, "ToggleStrategicView(); return nil");
+        try { lua.pump(); } catch (const std::exception &e) { ui.issue("C5t view entry", e.what(), ui.root); }
+        ui.layout(ui.root);
+    }
     if (strategicView) {
         require(args.count("--sv-camera"), "restored C6 camera UNKNOWN; provide explicit --sv-camera diagnostic stimulus");
         J camera=profile["private_restore"]["strategic"]["camera"];
@@ -529,6 +552,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         ui.tick(ui.root, now-previous); previous = now;
         lua.pumpCoreCallbacks(true);
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
+        J world = c5tWorldUpdate(ui, lua);
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);
         std::string controls=m2DrawManifest(ui).dump()+"\n",controlsPath="client/out/m2-controls-frame-"+J(i+1).dump()+".json";
@@ -538,6 +562,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         J frame = J::object(); frame["path"] = path; frame["sha256"] = hash(readFile(path)); frame["qpc_seconds"] = now;
         frame["utc"] = m3Utc(); if (args.count("--m3")) frame["end_turn_text"] = m3EndTurnText(lua);
         frame["controls_path"]=controlsPath;frame["controls_sha256"]=hash(readFile(controlsPath));
+        if (world.type != J::Null) { frame["world"] = world; frame["banners_drawn"] = c5tBannersDrawn(ui); }
         renderer.probe["frames"].add(frame);
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
         if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
@@ -590,6 +615,12 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
         if (!lua.providerState["m3_pending"].boolean()) { lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); }
         m3Interact(ui, lua, renderer); diagnostics(ui, lua);
+        // C5t: a map click (select) and a map right-click (move) on the reached idle turn, before any save.
+        const char *mapClick = getenv("CIV5_C5T_MAPCLICK");
+        if (liveWorld && (!mapClick || std::string(mapClick) != "0") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
+            lua.refreshCoreUI(); lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
+            lua.effects["c5t_map_click"] = c5tMapClick(ui, lua, renderer); diagnostics(ui, lua);
+        }
         // C5q: save at the last reached M4 turn through the original GameMenu/SaveMenu (C7d private providers).
         if (getenv("CIV5_C5Q_SAVE") && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
             lua.providerState["m4_view"]["enabled"] = strategicView;  // the checkpoint records the HUD view, as the --m4 path does

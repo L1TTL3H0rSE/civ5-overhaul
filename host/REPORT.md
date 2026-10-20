@@ -31,6 +31,55 @@ rows 54 (status), 55–56 in the single table of [CONTRACT](CONTRACT.md); eviden
 - **Bundle `E:\civ5-cl24-20261020\host-out\cl24`:** civ5core64 `3348ee8d…` (build-02, the only rebuilt binary); the rest =
   cl23 by hash; SHA256SUMS with bare names. build-01's package kept beside it as `cl24-build01` (civ5core64 `3c154690…`).
 
+---
+
+# C5t
+
+**PARTIAL — IMPLEMENTER 14a (Claude Code, Opus 5.5), client track, 20 October 2026, bundles cl23 then cl24.**
+- cl23: SHA256SUMS 0 failures, civ5core64 `bfc8c00c…`.
+- cl24: landed 09:41, SHA256SUMS 0 failures, civ5core64 `3348ee8d…`, CONTRACT row 55.
+
+Stage 3 (§6a): the client's strategic view is now the world of the live M3/M4 session, drawn under the original HUD
+every turn. Questions: [c5t-open-questions.md](../client/spec/c5t-open-questions.md) (Q1–Q5); evidence
+`stand/evidence/c5t-m4.json`.
+
+- **Map in M3/M4: YES — 5 turns (T128–T133 on the M3/M4 path), 11 drawn layers.**
+  - `client.exe --m2 --m2-resume --m3 --sv-camera` (declared C6c camera with `show_city_banners = true`). The client
+    enters strategic view before the resume and draws the C6f scene first in every `m3-frame`, `m4-frame` and
+    `c5t-map` frame.
+  - The scene is rebuilt from a fresh team-knowledge snapshot after every command. Inside a returned decision, where
+    Map reads are refused (CL8), the last snapshot is drawn and named `stale_in_decision`.
+  - Drawn layers at L128: terrain 84, borders 76, fog 157, unknown background 74, relief 23, river 14, ordinary
+    features 11, resources 8, units 6, city bases 2.
+  - Snapshots per turn change with the game: units, cities, borders and fog all follow; T129 terrain draws 73 plots.
+  - Six full runs measured it: dev01–dev06 on cl23, m4a and m4b on cl24.
+- **Banners: 2 drawn (Rome, Cumae) of 50 CityBannerManager anchors.**
+  - In strategic view the C4l branch ignores world Z. The CAMERA-04 calibration pairs the art centres and C6h world
+    X/Y of plots (0,0) and (1,1) (client pairing; native B6 UNKNOWN, Q2).
+  - All 50 anchors are projected every frame (Z stays unresolved and marked). The 2 that are on screen are drawn over
+    their cities in every M3/M4 frame. Pixel-exact placement is not claimed.
+- **Map click → command: NO (selection YES).**
+  - Own-HWND messages go to the HUD hit test, then to the contexts' input handlers. CP InGame `InputHandler` runs
+    `ClickSelect`, which calls `UI.LocationSelect`. The client serves only the C6f rule there (a single own unit →
+    CL4 selection; other cases UNKNOWN, Q3).
+  - Measured: warriors 1758 and 1002 and worker 1628 are selected by map clicks (`up_handler` InGame).
+  - A right-click goes to the engine selection-list move, which takes the `move_to` offer. But the core offers no
+    move for a fortified or sleeping head (Q4, CL-запрос; CL24 row 57 has the design, NOT RUN).
+  - The original UnitPanel has no Wake button (433) for these heads, so no command is submitted.
+- **Audit C5b: 0** in every run (dev01–dev06, m4a, m4b).
+- **R129 `b45766e9…` and H130 `a0c26a88…` equal C5s** in all eight runs, on cl23 and cl24.
+- **cl24 used: YES; M4 4/10.**
+  - The C5s engine stop is gone: TechTree.lua:668 completes with 0 refusals.
+  - The client then stops at T134: every TechButton loses its left-click in `RefreshDisplayOfSpecificTech`
+    (`isClickable` false). Measured: `NO_SCIENCE` = 17 and `IsOption` false, so `g_scienceEnabled` is true (Q5).
+  - T135–T140 and the T140 save/reload/repeat are NOT RUN.
+  - The save at T133 goes through the original GameMenu → SaveMenu (m4b on cl24; dev01–dev06 on cl23).
+- **NOT RUN:** the c5g gate on the final build (M1, SV, schemas, M2 count). M2 ≥ 120/125 is unverified for this build,
+  but the M2-only path is unchanged without `--sv-camera`. Reload compare and repeat pair on cl24 are NOT RUN.
+- **Previews (1917×1060):** host/work/astra/20261020-c5t (E:): dev01 (22), dev04, dev06, m4a (18), m4b (19).
+- **Commits (codex/C5t, local):** 7996d89, 645e9df, 7337887, the input-handler, Wake, cl24 and probe commits, and the
+  final docs commit.
+
 # CL23
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 153: the client's engine requests (C5s),
