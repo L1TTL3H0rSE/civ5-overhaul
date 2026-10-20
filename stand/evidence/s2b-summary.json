@@ -1,0 +1,198 @@
+{
+ "inputs": {
+  "cl5-canonical-run.json": {
+   "sha256": "8231053f22f33c484a090867bcd403b568c5de60f8e93cc539a9ace7d34fe47c",
+   "source": "E:\\civ5-cl9-20261016\\host\\work\\cl5\\r4-final-regressions-cl5-canonical\\run.json"
+  },
+  "modded.db": {
+   "sha256": "91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4",
+   "source": "E:\\civ5-cl11-20261016\\client-runtime\\client\\out\\core\\modded.db"
+  },
+  "obs_initial_p0.json": {
+   "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59",
+   "source": "E:\\civ5-cl9-20261016\\host\\work\\cl5\\r4-final-regressions-cl5-canonical\\core\\obs_initial_p0.json"
+  }
+ },
+ "native": "NOT RUN: no game, engine, native core or renderer started",
+ "outputs": {
+  "assets": {
+   "bytes": 1062344,
+   "path": "E:\\civ5-s2b-20261020\\out\\assets-t128-p0.json",
+   "sha256": "888f5d7a1db76104b8ab8c8bf655600be5a53d51dab3e653fde4e140c2ff187a"
+  },
+  "installed_names": {
+   "count": 46327,
+   "path": "E:\\civ5-s2b-20261020\\out\\installed-names.txt",
+   "sha256": "e1d10c1d1984c9416fcef32e8fba3a7db78076c56ec0095d3fbe171d8d188257"
+  },
+  "knowledge": {
+   "bytes": 941262,
+   "path": "E:\\civ5-s2b-20261020\\out\\knowledge-t128-p0.json",
+   "sha256": "c760514095ecc61571cb20e98882ad513da926baa9446149f6949b0c890cf1b2"
+  },
+  "s2b": {
+   "bytes": 2669231,
+   "path": "E:\\civ5-s2b-20261020\\out\\s2b-t128-p0.json",
+   "sha256": "03c40d959b2f228926f3ced986b5957bb686af19e71f1e2767507296ee8d3d8f"
+  }
+ },
+ "role": "IMPLEMENTER under 14a: client/spec contracts/catalogs and installed names only",
+ "schema": "S2b-evidence-1",
+ "summary": {
+  "a07": {
+   "closed": 5,
+   "closure_unresolved": [
+    "Uluru_Decal_Diff.psd (no-candidate)"
+   ],
+   "outside_catalog_with_installed_candidate": 31,
+   "rows": 36
+  },
+  "g02": [
+   {
+    "installed_exact": 0,
+    "key": "fx_triggers_resource_whale_breach.ftsxml",
+    "loader_action": "skip-with-reason",
+    "near_names": [
+     "fx_triggers_resource_whale.ftsxml",
+     "fx_triggers_resource_deer.ftsxml",
+     "fx_triggers_resource_elephant.ftsxml",
+     "fx_triggers_resource_sheep.ftsxml",
+     "fx_triggers_resource_truffles.ftsxml"
+    ],
+    "owner_question": "declared by the authored FXSXML but shipped nowhere; the declaration is dead unless a capture shows otherwise",
+    "requested_by": 2
+   },
+   {
+    "installed_exact": 0,
+    "key": "olive_trees_pil_diff.dds",
+    "loader_action": "skip-with-reason",
+    "near_names": [
+     "pil_olive_trees_diff.dds",
+     "olive_trees_diff.dds",
+     "citrus_trees_pil_diff.dds",
+     "cocoa_trees_pil_diff.dds"
+    ],
+    "owner_question": "a file with the same name tokens in another order exists (pil_olive_trees_diff.dds); an alias needs an explicit owner/analyst decision",
+    "requested_by": 2
+   },
+   {
+    "installed_exact": 0,
+    "key": "generic_gibraltar_h.dds",
+    "loader_action": "skip-with-reason",
+    "near_names": [
+     "generic_crater_h.dds",
+     "generic_gibraltar_d.dds",
+     "generic_mesa_h.dds",
+     "generic_reef_h.dds",
+     "generic_snow_h.dds"
+    ],
+    "owner_question": "the other material table resolves this slot (Euro_Mountain_Base_H.dds); which table the loader admits is UNKNOWN (C6i)",
+    "requested_by": 1
+   }
+  ],
+  "g03": {
+   "candidates_total": 278,
+   "fxsxml_candidates": 270,
+   "fxsxml_models": 269,
+   "fxsxml_unresolved": 18,
+   "id_errors": 0,
+   "improvement_plots": 16,
+   "improvement_types": 7,
+   "landmark_rows": 341,
+   "references": 4588,
+   "route_candidates": 8,
+   "route_plots": 6,
+   "route_types": 1,
+   "unresolved_distinct": 5,
+   "unresolved_files": [
+    "FX_Triggers_Bison_PL.ftsxml (no-candidate)",
+    "FX_Triggers_PL_IND_Stone_Quarry.ftsxml (no-candidate)",
+    "FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml (no-candidate)",
+    "FX_Triggers_Resource_Whale_Breach.ftsxml (no-candidate)",
+    "Olive_Trees_PIL_DIFF.dds (no-candidate)",
+    "Assets/Buildings/Improvements/Farms/Medieval/Medieval_Farm1.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Farms/Medieval/Medieval_Farm2.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Farms/Medieval/Medieval_Farm3.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Farms/Modern/Modern_Farm1.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Farms/Modern/Modern_Farm2.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Farms/Modern/Modern_Farm3.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Mine/Medieval/Hill/Mine_Med_hill_generic/HB_MED_Mine_Hill.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Mine/Medieval/Hill/Mine_Med_hill_generic/MED_Mine_Hill.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Mine/Medieval/Hill/Mine_Med_hill_generic/PL_MED_Mine_Hill.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Mine/Modern/Hill/Mine_Mod_hill_generic/HB_IND_Mine_Hill.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Mine/Modern/Hill/Mine_Mod_hill_generic/IND_Mine_Hill.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Mine/Modern/Hill/Mine_Mod_hill_generic/PL_IND_Mine_Hill.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Plantation/Industrial/Sugar/HB_Plantation_IND_Sugar.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Plantation/Industrial/Sugar/PL_Plantation_IND_Sugar.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Plantation/Industrial/Sugar/Plantation_IND_Sugar.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Plantation/Medieval/Sugar/HB_Plantation_MID_Sugar.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Plantation/Medieval/Sugar/PL_Plantation_MID_Sugar.fxsxml (top-level)",
+    "Assets/Buildings/Improvements/Plantation/Medieval/Sugar/Plantation_MID_Sugar.fxsxml (top-level)"
+   ],
+   "unresolved_total": 23
+  },
+  "g03_unresolved_diagnostics": [
+   {
+    "catalog_gap": true,
+    "installed_exact": [
+     "game/Assets/DLC/Shared/Buildings/Resources/Bison/FX_Triggers_Bison_PL.ftsxml"
+    ],
+    "key": "fx_triggers_bison_pl.ftsxml",
+    "loader_action": "load-candidate",
+    "near_names": [
+     "fx_triggers_cow_pl.ftsxml",
+     "fx_triggers_horse_pl.ftsxml",
+     "fx_triggers_pl_tipis.ftsxml"
+    ]
+   },
+   {
+    "catalog_gap": true,
+    "installed_exact": [
+     "game/Assets/DLC/Shared/Buildings/Improvements/Stone_Quarry/FX_Triggers_PL_IND_Stone_Quarry.ftsxml"
+    ],
+    "key": "fx_triggers_pl_ind_stone_quarry.ftsxml",
+    "loader_action": "load-candidate",
+    "near_names": [
+     "fx_triggers_pl_ind_quarry.ftsxml",
+     "fx_triggers_pl_anc_quarry.ftsxml",
+     "fx_triggers_pl_ind_academy.ftsxml"
+    ]
+   },
+   {
+    "catalog_gap": true,
+    "installed_exact": [
+     "game/Assets/DLC/Shared/Buildings/Resources/Cocoa/FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml"
+    ],
+    "key": "fx_triggers_plantation_mid_cocoa_pil.ftsxml",
+    "loader_action": "load-candidate",
+    "near_names": [
+     "fx_triggers_plantation_ind_cocoa_pil.ftsxml",
+     "fx_triggers_plantation_mid_citrus_pil.ftsxml",
+     "fx_triggers_pl_plantation_mid_banana.ftsxml"
+    ]
+   },
+   {
+    "catalog_gap": false,
+    "installed_exact": [],
+    "key": "uluru_decal_diff.psd",
+    "loader_action": "skip-with-reason",
+    "near_names": []
+   }
+  ],
+  "g04": {
+   "generation_problems": [],
+   "wrap": {
+    "header_wrap_x": false,
+    "problems": [],
+    "profile_wrap": [
+     false,
+     false
+    ],
+    "save_wrap": [
+     false,
+     false
+    ]
+   }
+  }
+ }
+}

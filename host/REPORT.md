@@ -1,3 +1,31 @@
+# S2b
+
+**DONE — CLIENT 3D preparation, the static rest of S2a (Claude Code, Opus 5.5), 20 October 2026.** G02, G03, G04 and
+A07 (only its client/s2 part) from the P1 registry. They are data and checks in `client/s2/s2b.py`, with no renderer,
+no stack choice and no native core. Details: [client/s2/README.md](../client/s2/README.md) (section S2b). Questions:
+`client/s2/s2b-open-questions.md` (10). Evidence: `stand/evidence/s2b-summary.json`.
+
+- **G02 — 3/3 diagnosed, 0/3 under the exact key.** An index of 46 327 installed names (loose files plus all FPK entry
+  tables, names only) has no exact hit for any of the three, so each one is `skip-with-reason`. Olive: VP ships and
+  imports the permuted `pil_olive_trees_diff.dds`; it is not aliased (owner/A6 question). Gibraltar H: only the Shared
+  loose TerrainDef row asks for it; the packed table's row resolves `Euro_Mountain_Base_H.dds`, and which table is
+  admitted is UNKNOWN. Whale breach trigger: declared by both whale FXSXML and shipped nowhere.
+- **G03 — 278 candidates, 23 unresolved against C6i.** Visible plots only: 7 improvement types on 16 plots and roads on
+  6 plots, with 0 ID errors. 341 `ArtDefine_Landmarks` rows are annotated (no row chosen); 269 FXSXML are closed, and
+  the routes use `RoadsandRails_new.gr2` `Road_*`, `bridges.gr2` and the decals. The 23 unresolved: 18 are client-DB
+  rows outside C6i (the visible farms and the mine join them, so A07 matters at T128), 2 are G02 files, and 3 are a
+  **C6i index gap** (loose `.ftsxml` under `DLC/Shared/Buildings` that are installed under the exact key).
+- **G04 — 2 rules with tests.** Every knowledge file names its observation generation, and generations never mix.
+  X wrap = `flags & 1`, the header has no Y bit, the save decides, and a disagreement is reported. Both rules pass on
+  the T128 file.
+- **A07 — 5/36 closed** through the C6i catalogs. 31 rows are not cataloged, though their FXSXML are installed; the DB
+  choice or a closure extension is for the lead/Astra.
+- **Tests:** `client/s2/test_s2b.py` 10 OK (with rejection cases); `test_s2a.py` 10 OK. Two runs give the same hashes.
+  Not run: the game, the native core, any renderer or build. Disk: about 8 MB on E:, C: untouched apart from git files.
+  Role 14a: contracts/catalogs and installed names only.
+
+---
+
 # S2a
 
 **DONE — CLIENT 3D preparation (Claude Code, Opus 5.5), 20 October 2026.** S2 steps 1–3 of `client/spec/3d/c6i-handoff.md`
