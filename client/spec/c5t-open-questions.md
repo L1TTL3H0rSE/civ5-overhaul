@@ -67,8 +67,43 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
     sleep and so on).
   - At T132 the awake head (worker, selected by End Turn) had 80 `move_to` and 5 `move` offers.
   - So the core offers moves only for the head-selected unit, and only when that unit has no fortify or sleep activity.
-- **Client route meanwhile:** the original UnitPanel Wake button (COMMAND_WAKE, HUD path, `wake` command), then the map
-  right-click `move_to`.
+- **Client route tried:** the original UnitPanel Wake button (COMMAND_WAKE = action 433), then the map right-click
+  `move_to`. **It does not exist.**
+  - m4b (cl24, T133): for each map-selected head, the VP/EUI UnitPanel draws its UnitActionButtons, but none has void1 433.
+    The warriors show 243, 267, 278, 285, 307, 331, 465, 527 and 629; the worker shows 283, 481, 526, 544, 278, 285,
+    333 and 629.
+  - So there is no original UI path that wakes such a head before a move. The map move waits for the engine rule.
+- **Answered by CL24 (CONTRACT row 57, design, NOT RUN):** `civ5core_legal_commands` offers path commands only when
+  `ReadyToSelect`, which requires an awake unit. Natively, `MISSION_MOVE_TO` wakes the unit implicitly. The proposed rule
+  offers `move_to`/`move` for an own unit that is awake, sleeping, fortified or on alert. **CL-запрос: implement and
+  measure row 57.** The client then needs no change: its right-click takes the `move_to` offer.
 - **Request to the engine:** does the native selection-list move (right-click, MISSION_MOVE_TO) accept a fortified or
   sleeping head, waking it implicitly? If it does, the legal list should offer `move_to`/`move` for that head as well
   (VP `CvUnit::CanMoveOrAttackInto` / `CvGame::selectionListMove`). Please answer with a contract row.
+
+## Q5. cl24: M4 still stops at T134, now on the client side (TechTree clickability)
+
+- **Bundle cl24** (E:\civ5-bundles\cl24, SHA256SUMS 0 failures, civ5core64 `3348ee8d…`; CONTRACT row 55 admits the EUI
+  TechTree chain in the T134 window). Run m4a (`CIV5_C5O_M4_TURNS=10`):
+  - T130–T133 pass as on cl23, and R129/H130 are equal to C5s.
+  - At T134 the Tech notification 333 → `notification_activate 333` ok → TechTree is queued (`InGame/TechTree`).
+  - Its `SerialEventGameMessagePopup` handler (TechTree.lua:668) **completes with no refusal and no listener error**.
+    This was the C5s stop, and it is gone.
+- **New stop:** `find("techtree.xml", "TechButton")` returns 0 rendered, enabled buttons with a left-click callback.
+  Every candidate in the bounded diagnostic is "no click callback", so `chooseResearch` is UNANSWERABLE.
+- **Measured (m4b, init):** `GameOptionTypes.GAMEOPTION_NO_SCIENCE = 17` and `Game.IsOption(17) = false`.
+  - So `g_scienceEnabled` (TechTree.lua:63) is true, and AddTechButton registers `Mouse.eLClick` at load (TechTree.lua:584).
+  - The callbacks are therefore removed later: `RefreshDisplayOfSpecificTech` (TechTree.lua:401–405) calls
+    `ClearCallback(Mouse.eLClick)` whenever `isClickable` is false.
+  - In the T134 refresh even the available techs evaluate as not clickable. Their branch needs `g_activePlayer:CanResearch`
+    (TechTree.lua:239/329) or `CanEverResearch` (335) to be true.
+  - CL24's probe counted 82 clickable buttons on the same path, so the difference is on the client side. Candidates:
+    the `g_activePlayer` captured by the client's TechTree environment, or the order of the refresh relative to the
+    popup in the returned window.
+- **Next (client, not yet an engine request):** record, inside the T134 window, per TechButton:
+  - `HasTech`, `GetNumFreeTechs`, `GetCurrentResearch`, `CanResearch` and `CanEverResearch`, as seen from the TechTree
+    context's own environment;
+  - the order of RefreshDisplay calls (popup 668, ResearchDirty 737).
+  Then fix the client, or file a CL-запрос if a core read differs from CL24's probe.
+- **Consequence:** on cl24, M4 = 4/10 (T130–T133 answered, T134 stops). T135–T140 (T136/T138 production, T139 city
+  event, (7,12) Back), the T140 save, both reloads and the repeat pair are NOT RUN.
