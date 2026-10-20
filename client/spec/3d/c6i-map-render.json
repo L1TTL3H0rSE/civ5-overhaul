@@ -3395,8 +3395,8 @@
     },
     {
       "path": "c6i-assets-01.json",
-      "bytes": 632617,
-      "sha256": "8503400acb58450d530d654bd0ea908dd2eb36ceea03d0c73ffbfdc96154590b"
+      "bytes": 633820,
+      "sha256": "b0886ecf7d2e62f405e753ce1b61b7d184de3a40bd589691c0e2390bcaba43e3"
     },
     {
       "path": "c6i-assets-02.json",
@@ -3415,8 +3415,8 @@
     },
     {
       "path": "c6i-asset-requests-02.json",
-      "bytes": 287396,
-      "sha256": "1aac05f196075f72858d0e914b280c102f5e856ee8b5aaba2c23f2e2bcd10041"
+      "bytes": 288231,
+      "sha256": "29d964a61cd3597b07ab97cac50481c18819c59cb951a7ebbe7c9d45db1cee1b"
     },
     {
       "path": "c6i-shader-identities.json",

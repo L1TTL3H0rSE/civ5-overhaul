@@ -213,6 +213,13 @@
       "provenance": "DATA"
     },
     {
+      "path": "game/Assets/DLC/Shared/Buildings/Improvements/Stone_Quarry/FX_Triggers_PL_IND_Stone_Quarry.ftsxml",
+      "bytes": 478,
+      "sha256": "e61eb5b14ccb6f31c27d370465a112e8c0d09dbb870f23f3b284b4e2d1766e27",
+      "role": "C4j eligible loose candidate",
+      "provenance": "DATA"
+    },
+    {
       "path": "game/Assets/DLC/Shared/Buildings/Improvements/Stone_Quarry/HB_Anc_Stone_Quarry.fxsxml",
       "bytes": 582,
       "sha256": "238ef16317d2cbd38fc6ff15b0279905312c32e1eb8375113657c1a67be1f9e5",
@@ -279,6 +286,13 @@
       "path": "game/Assets/DLC/Shared/Buildings/Improvements/Stone_Quarry/PL_IND_Stone_Quarry.gr2",
       "bytes": 89216,
       "sha256": "36090e67ea3f11b2968750d09153f78aaa9ba666cd73a7c001108ccbb27ca6a4",
+      "role": "C4j eligible loose candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Buildings/Improvements/Trading_Post/Medieval/FX_Triggers_PL_MED_Trading_Post.ftsxml",
+      "bytes": 478,
+      "sha256": "e61eb5b14ccb6f31c27d370465a112e8c0d09dbb870f23f3b284b4e2d1766e27",
       "role": "C4j eligible loose candidate",
       "provenance": "DATA"
     },
@@ -661,6 +675,13 @@
       "provenance": "DATA"
     },
     {
+      "path": "game/Assets/DLC/Shared/Buildings/Resources/Bison/FX_Triggers_Bison_PL.ftsxml",
+      "bytes": 527,
+      "sha256": "64002e2c98c3a6b9affc6dc611ec02286a51d8e3bb846e9eeeb2a85f3ae5e335",
+      "role": "C4j eligible loose candidate",
+      "provenance": "DATA"
+    },
+    {
       "path": "game/Assets/DLC/Shared/Buildings/Resources/Bison/Resource_Bison.dds",
       "bytes": 1398228,
       "sha256": "03510c4a0365d9a3417963d047026c0b8119cb2622d50f14b4a73d0807f667d2",
@@ -757,6 +778,13 @@
           4278190080
         ]
       }
+    },
+    {
+      "path": "game/Assets/DLC/Shared/Buildings/Resources/Cocoa/FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml",
+      "bytes": 469,
+      "sha256": "1a98ddad67892d123a835495ec1b593b0925c33d9ac2935b1f6a9094cb36025a",
+      "role": "C4j eligible loose candidate",
+      "provenance": "DATA"
     },
     {
       "path": "game/Assets/DLC/Shared/Buildings/Resources/Cocoa/Plantation_IND_Cocoa.fxsxml",

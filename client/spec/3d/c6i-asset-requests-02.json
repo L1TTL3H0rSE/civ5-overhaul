@@ -1221,10 +1221,11 @@
       "request": "FX_Triggers_PL_MED_Trading_Post.ftsxml",
       "key": "fx_triggers_pl_med_trading_post.ftsxml",
       "candidates": [
+        "game/Assets/DLC/Shared/Buildings/Improvements/Trading_Post/Medieval/FX_Triggers_PL_MED_Trading_Post.ftsxml",
         "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_med_trading_post.ftsxml"
       ],
-      "winner": "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_med_trading_post.ftsxml",
-      "qualification": "sole installed packed candidate; live package admission not measured"
+      "winner": "game/Assets/DLC/Shared/Buildings/Improvements/Trading_Post/Medieval/FX_Triggers_PL_MED_Trading_Post.ftsxml",
+      "qualification": "C4j eligible loose mount order; graphics-loader reopening still conditional"
     },
     {
       "request": "HB_MOD_Trading_Post1.gr2",
@@ -4100,9 +4101,11 @@
     {
       "request": "FX_Triggers_PL_IND_Stone_Quarry.ftsxml",
       "key": "fx_triggers_pl_ind_stone_quarry.ftsxml",
-      "candidates": [],
-      "winner": null,
-      "qualification": "no candidate in audited installed index"
+      "candidates": [
+        "game/Assets/DLC/Shared/Buildings/Improvements/Stone_Quarry/FX_Triggers_PL_IND_Stone_Quarry.ftsxml"
+      ],
+      "winner": "game/Assets/DLC/Shared/Buildings/Improvements/Stone_Quarry/FX_Triggers_PL_IND_Stone_Quarry.ftsxml",
+      "qualification": "C4j eligible loose mount order; graphics-loader reopening still conditional"
     },
     {
       "request": "HB_IND_Stone_Quarry.gr2",
@@ -4197,9 +4200,11 @@
     {
       "request": "FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml",
       "key": "fx_triggers_plantation_mid_cocoa_pil.ftsxml",
-      "candidates": [],
-      "winner": null,
-      "qualification": "no candidate in audited installed index"
+      "candidates": [
+        "game/Assets/DLC/Shared/Buildings/Resources/Cocoa/FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml"
+      ],
+      "winner": "game/Assets/DLC/Shared/Buildings/Resources/Cocoa/FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml",
+      "qualification": "C4j eligible loose mount order; graphics-loader reopening still conditional"
     },
     {
       "request": "Plantation_IND_Cocoa_HB.gr2",
@@ -4285,9 +4290,11 @@
     {
       "request": "FX_Triggers_Bison_PL.ftsxml",
       "key": "fx_triggers_bison_pl.ftsxml",
-      "candidates": [],
-      "winner": null,
-      "qualification": "no candidate in audited installed index"
+      "candidates": [
+        "game/Assets/DLC/Shared/Buildings/Resources/Bison/FX_Triggers_Bison_PL.ftsxml"
+      ],
+      "winner": "game/Assets/DLC/Shared/Buildings/Resources/Bison/FX_Triggers_Bison_PL.ftsxml",
+      "qualification": "C4j eligible loose mount order; graphics-loader reopening still conditional"
     },
     {
       "request": "Archaeological_Dig.gr2",

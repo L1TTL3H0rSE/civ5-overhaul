@@ -23,7 +23,7 @@ Source aliases are `game/`, `mods/`, `owner/`, `save/`, `vp-src/` and `corpus/`.
 
 ## DATA coverage
 
-The read-only inventory indexed **147 FPK containers and 30,557 entries**. This is an inventory denominator, not a claim that every installed entry was semantically decoded. Published closure contains **4,074 file identities and 2,230 logical asset requests**. No original game asset bytes are included in the commits.
+The read-only inventory indexed **147 FPK containers and 30,557 entries**. This is an inventory denominator, not a claim that every installed entry was semantically decoded. Published closure contains **4,078 file identities and 2,230 logical asset requests**, including the four-file correction below. No original game asset bytes are included in the commits.
 
 | Catalog | Established content | Limit |
 |---|---|---|
@@ -33,13 +33,40 @@ The read-only inventory indexed **147 FPK containers and 30,557 entries**. This 
 | [Materials](c6i-materials.json) | Two independently identified 41-row TerrainDef tables and their authored columns | A candidate/eligible table is not an observed graphics-package winner |
 | [Settings](c6i-settings.json) | Thirteen coast styles, nine character files, forest settings, eighteen fluid-fog settings, two ice profiles, ten decal parent groups, distance-fog RGB | Raw units are retained where world/time interpretation is unknown |
 | [Landmarks](c6i-landmarks-01.json) | 631 scoped candidate rows from 667 effective ArtDefine_Landmarks rows | Exact-tag joins retain predicates; ART_DEF_RESOURCE_ALL does not draw all generic improvements |
-| `c6i-dependencies-*.json` | 515 FXSXML declarations and their referenced files | Nineteen missing declarations remain explicit; authoring references need not be runtime requirements |
+| `c6i-dependencies-*.json` | 515 FXSXML declarations and their referenced files | Sixteen unresolved asset requests remain explicit; authoring references need not be runtime requirements |
 | [Model metadata](c6i-models.json) | Ten model graphs: eight forest/jungle `_2` variants, roads/railroads and bridges; names, mesh counts and material references | No vertices, animation curves or original mesh data are distributed; bounds do not establish world widths |
 | [Resource icons](c6i-resource-icons.json) | Twenty-four relevant atlas rows and texture identities | UI atlases are separate from 3D models and icon-toggle state |
 | [Table source candidates](c6i-table-sources.json) | 101 hashed XML/SQL candidates plus the actual effective DB identity | SQL was not replayed; candidate files do not prove effective execution order |
 | [Shader identities](c6i-shader-identities.json) | 187 registered map-related shader identities/profiles and family labels | No shader bytecode/assembly is published; registration is not an observed active draw |
 
 The request catalogs preserve C4j-qualified mod/loose candidates and packed ambiguities. An identical hash across containers establishes payload identity, not the selected physical container. Unbound guessed filenames were excluded from the published request closure. No guessed asset fills the resource tag that has no exact landmark match.
+
+### 20 October: S2b loose-trigger correction
+
+S2b Q4 exposed three existing requests whose exact files were omitted by the original loose-game extension filter:
+`FX_Triggers_Bison_PL.ftsxml`, `FX_Triggers_PL_IND_Stone_Quarry.ftsxml` and
+`FX_Triggers_Plantation_MID_Cocoa_PIL.ftsxml`. Their raw byte identities under `game/Assets/DLC/Shared/Buildings/`
+are now cataloged. The request set and existing FXSXML declarations are unchanged. Loose mod triggers were
+already cataloged through mod imports; this was not an absence of every loose `.ftsxml`.
+
+The fresh installed-name inventory, including FPK tables and mods, gives one exact candidate for each of these
+three keys. Shared's package descriptor and the existing C4j profile qualify the loose winner; graphics-loader
+admission remains conditional. The fourth unresolved trigger request, `FX_Triggers_Resource_Whale_Breach.ftsxml`,
+has no exact installed candidate and remains unresolved. No alias, native loading result or effect playback is inferred.
+
+The same extension filter also omitted the loose `FX_Triggers_PL_MED_Trading_Post.ftsxml` candidate from an
+already-resolved request. Its packed candidate is retained, and their bytes are identical. The request now
+records both physical candidates and the C4j-qualified loose winner with the same conditional loader admission.
+Equal payloads do not prove which physical file the original opened. Other installed trigger keys without an
+existing catalog request are outside this correction.
+
+The unchanged S2b run now resolves five references in the requesting declarations used by its T128 G03 set:
+**20 unresolved requests instead of 23**. A separate catalog-reader check covers all six declaring files, including
+Kuna outside that run's G03 set, for the three newly resolved keys; Trading Post is also outside that G03 set.
+The 18 top-level model gaps remain. Knowledge, DB rows, improvement/route
+candidates, generation/wrap and G02 negative cases are unchanged; S2a's asset result is semantically unchanged.
+Both existing S2 test suites pass with the real staged client DB, including A07. This is catalog-to-consumer
+verification; native and visual acceptance remain NOT RUN. No DB profile, captured height or selection rule changed.
 
 ## Static analysis by area
 

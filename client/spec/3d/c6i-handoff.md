@@ -12,6 +12,13 @@ The manifest pins the executable, T128 save, effective DB snapshot, nine install
 
 All repository catalogs are metadata. The consumer reads asset bytes from the owner's qualified installation and applies the existing VFS policy. Preserve candidate ambiguity, missing declarations and the distinction between identical payloads and a known physical package winner. Do not copy assets into git or change an installed file to match a catalog.
 
+The 20 October correction closes S2b Q4's three loose-game `.ftsxml` gaps in the existing catalogs. Unchanged S2b
+now resolves their declared references, reducing G03's unresolved requests from 23 to 20. C4j loader admission
+remains conditional; this does not establish effect playback or close the 18 top-level model gaps. See
+[the correction's provenance](c6i-provenance.md#20-october-s2b-loose-trigger-correction).
+The same correction retains both loose and packed candidates for the already-resolved Trading Post trigger;
+identical payloads do not establish the original's physical file choice.
+
 ## Build order
 
 1. **World and map identity.** Apply C6h's native Z-up basis, global odd-row parity, map dimensions and wrapping. Keep renderer axis conversion at a single boundary, including normals, culling and picking. The T128 profile is 166×118, neither axis wraps. Check the seven inherited named anchors and keep their loaded ground Z unavailable. Camera/viewport qualification follows C6h and the S1 protocol.
