@@ -75,6 +75,14 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
         tuple.add(lua_toboolean(L, 4) != 0);
         if (!effects.has("research_requested_tuples")) effects["research_requested_tuples"] = J::array();
         effects["research_requested_tuples"].add(tuple);
+        // C5u (CL24 row 55): inside a returned mandatory choice the engine's own CL9 Network.SendResearch stages
+        // research_choice in the response transaction (a plain submit is refused there), as for SendUpdateCityCitizens.
+        if (coreHandle && providerState["m3_pending"].boolean() && providerState["m3_decision_kind"].str() == "mandatory_choice") {
+            lua_settop(L, 4); lua_getglobal(this->state, "Network"); lua_xmove(this->state, L, 1);
+            require(lua_istable(L, -1), "CL9 Network table absent"); lua_getfield(L, -1, "SendResearch"); lua_remove(L, -2);
+            require(lua_isfunction(L, -1), "CL9 Network.SendResearch absent"); lua_insert(L, 1);
+            lua_call(L, 4, 0); return 0;
+        }
         sendResearch(tuple); return 0;
     }
     if (name == "Modding.GetActivatedMods") {
