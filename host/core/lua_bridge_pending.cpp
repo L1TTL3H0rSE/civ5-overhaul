@@ -99,7 +99,11 @@ const Cl8ReadList cl16WindowReads[] = {
     {"Game"," GetStartTurn "},
     {"Player"," CalculateGrossGold GetMilitaryMight GetReplayData CalculateGoldRate GetExcessHappiness GetTotalJONSCulturePerTurn GetScience GetScore CalculateTotalYield GetNumCities GetNumWorldWonders GetNumPolicies GetGold GetFaith GetFaithPerTurnFromCities GetFaithPerTurnFromMinorCivs GetFaithPerTurnFromReligion GetNumInternationalTradeRoutesUsed GetNumGreatWorks GetNumCivsInfluentialOn GetTourism IsEverAlive IsAlive "},
     {"Team"," GetTeamTechs "},
-    {"TeamTech"," GetNumTechsKnown "}
+    {"TeamTech"," GetNumTechsKnown "},
+    // CL23 item 2: InfoAddictHistoricalData's ActivePlayerTurnStart listener (turnStartHandler, 1468 -> DrawGraph) reaches
+    // InfoAddictLib.lua:350 Game.GetTurnYear(turn): CvGame::getTurnYear -> getTurnYearForGame, arithmetic over the game speed's
+    // turn increments and the Months count (no index from the argument, no state write).
+    {"Game"," GetTurnYear "}
 };
 // CL22 item 2 (row 49): the one write of that listener, InfoAddictDataManager.lua:428-431, Player.SetReplayDataValue(dataset,
 // turn, value) -> CvPlayer::setReplayDataValue (the player's replay data map only). Admitted in the returned choice outside
@@ -175,7 +179,14 @@ void cl8Answer(const char* type, int choice, int giver = -1) {
         check.arg("queued_before","int",cl3events::integer((int)queued));
         check.arg("queued_after","int",cl3events::integer((int)queue.size()));
         check.arg("replies","int",cl3events::integer(replies)); check.emit();
-        if(replies && queued==0 && replies==(int)queue.size()) {
+        if(replies) {
+            // CL23 item 4: the other shapes - entries already queued before the answer, or other players' entries posted
+            // inside it. The speaker's entries are the current screen's continuation, so they move to the FIFO head in
+            // posting order; every other entry keeps its order behind them and is dispatched after the close (CL8).
+            std::deque<Cl8LeaderMessage> own;
+            for(size_t i=queue.size();i-- >queued;)
+                if(queue[i].player==speaker) { own.push_front(queue[i]); queue.erase(queue.begin()+i); }
+            queue.insert(queue.begin(),own.begin(),own.end());
             core->engine.replyPlayer=speaker; core->engine.replyState=-1; core->engine.replyPending=replies;
             cl3events::Event event("engine","CL22.LeaderReplyOpened");
             event.arg("player","PlayerTypes",cl3events::integer(speaker));

@@ -2667,3 +2667,68 @@ cl2 outside the batch); CL21's 32 PASS rows: NOT RUN (budget). Ledger `E:\civ5-c
 rest are cl21's by hash). Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL22_BUNDLE` absolute. Evidence:
 `evidence22.py --status S --run N [--ledger L]`. Regressions: `regressions.py --workers 1 --bundle … --out … --deadline-utc …`,
 then `ledger.py`.
+
+
+## CL23
+
+CL23 answers decision 153: the client's engine requests (C5s), InfoAddict's last refusal, a repeat pair on the final
+bundle, the reply window's other shapes and the regression remainder. Rows 48 (amended), 52–53 of the single resume table
+in [CONTRACT](../CONTRACT.md); the bounded [evidence](../../stand/evidence/cl23-repeat-turnyear.json) indexes the runs.
+
+### 0. C5s requests (row 54)
+
+`client/spec/c5s-open-questions.md` (C5s worktree) had no engine request at 01:31 and 03:34; at 04:12 C5s added Q4/Q5
+"CL requests" (ten refusals in the returned choice; request 1, TechButtonInclude.lua:154 `Player.GetCivilizationBuilding`,
+stops M4 at T134 in the TechTree display). My watcher matched only the literal «CL-запрос» and I read it at 04:31, after
+the final bundle, the pair and the regression batch: closed **1/10** (request 3 = `Game.GetTurnYear`, row 52). Row 54 holds the
+admission design from the VP source for the other nine (argument checks where VP indexes unchecked); NOT RUN.
+
+### 1. `Game.GetTurnYear` in the returned choice (row 52)
+
+InfoAddictHistoricalData's `ActivePlayerTurnStart` listener (`turnStartHandler` → `DrawGraph`) reaches InfoAddictLib.lua:350
+`Game.GetTurnYear(turn)`. `CvGame::getTurnYear` → `getTurnYearForGame` is arithmetic over the game speed's turn
+increments and the `Months` count (no index from the argument, no write), so it joins `cl16WindowReads`. Measured: the
+listener's refusal 1 (CL22) → 0 and its follow-on error (`InfoAddictLib.lua:353`, comparing the refused nil) is gone;
+all seven chain contexts have 0 refusals in the R129 frame and the M4 run; T140 state unchanged (`f60016c3…`).
+
+### 2. The reply window's other shapes (row 48)
+
+CL22 opened the window only when the FIFO was empty before the answer and every entry posted inside it was the
+speaker's. CL23 opens it whenever the completing answer posts at least one entry by the speaker: the speaker's entries
+(posting order) move to the FIFO head — the original's synchronous `Events.AILeaderMessage` shows them on the open
+DiscussionDialog — and every other entry (queued before, or another player's posted inside) keeps its order behind them
+and is dispatched after the close by the CL8 rule. On the owner's path neither shape occurs: the four M4 answers
+(T131, T133 ×2, T139) all report `CL22.AnswerCompleted` `queued_before` 0, and only T131 has replies (1 of 1, the
+speaker's); VP's `CvDiplomacyRequests` activates one request at a time. No probe; the T131 window is unchanged on the
+final bundle (delivery, refusals, close, dump `ba8ffbb5…` equal across it).
+
+### 3. Repeat pair on the final bundle (row 53)
+
+CL22's T140 agreement came from two different reply paths (state22-03 retired, state22-05 delivered). CL23 ran the same
+command twice on the final bundle (`CIV5_CL23_BUNDLE=E:\civ5-cl23-20261020\host-out\cl23`): state23-04 and state23-05 are
+**EQUAL** under `repeat.py` (M4 decisions/commands, saved and reloaded state hashes, R129 frame states, deliveries,
+requests, units, final step). T140 state `f60016c3…`, reload after the post-load step `d0e24a4f…`, observation equal. A
+first attempt, state23-03, stopped at T132 on the turn deadline after nine 60-s running-memory waits (free commit
+384 MB, below the 1024 MB in-process floor, while the client track ran); it is excluded, not counted as a pair member.
+
+### 4. Regressions
+
+29 PASS / 0 FAIL / 131 NOT RUN on the final bundle (one native slot, cl23-batch-1 02:41–04:29 local, within 110 minutes;
+queue started 2 h 38 min before the 05:19 deadline). CL22's 108 unrun rows first: 29 PASS, 0 FAIL, 79 NOT RUN (budget;
+cl2 outside the batch); CL22's 52 PASS rows NOT RUN (budget). The batch waited 37 minutes at the 4096 MB native-start
+gate (cl5-case-production 19, cl9-private-refusals 18) while the client track ran. Ledger
+`E:\civ5-cl23-20261020\work\final-ledger.json`.
+
+### 5. Bundle
+
+`E:\civ5-cl23-20261020\host-out\cl23`: civ5core64 `bfc8c00c…` (build-02; GetTurnYear and the reply shapes), its pdb and
+build.json differ from cl22; civ5host64 `f32a7043…`, CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…`, r1_sqlite
+`2e6fcab7…`, zlib1 `cb7ab378…`, the libs and the other pdbs equal cl22's by hash. SHA256SUMS with bare names.
+
+### Reproduction
+
+`prepare.py`, `reuse_cl22.py` (from `E:\civ5-bundles\cl22` by hash), `prepare_regressions.py` (host/work/historical →
+`E:\civ5-cl10-20261016\historical`, read only); build `build.py --name N --jobs 2 db_x64 civ5core64 civ5core64-link-final`,
+package `finish.py N`. Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL23_BUNDLE` absolute; pair `repeat.py A B`.
+Evidence: `evidence23.py --status S --run N… --ledger L --repeat R`. Regressions: `regressions.py --workers 1 --bundle … --out …
+--deadline-utc …`, then `ledger.py --batch …/summary.json`.

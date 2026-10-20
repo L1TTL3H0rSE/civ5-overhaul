@@ -1,3 +1,26 @@
+# CL23
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 153: the client's engine requests (C5s),
+InfoAddict's last refusal, a repeat pair on the final bundle, the reply window's other shapes and the regression
+remainder. Details: [core/README.md](core/README.md#cl23); rows 48 (amended), 52–53 in the single table of
+[CONTRACT](CONTRACT.md); evidence `stand/evidence/cl23-repeat-turnyear.json`.
+
+- **C5s requests: 1/10.** Q5 "CL requests" appeared at 04:12 (read 04:31, after the bundle/pair/regressions; my watcher
+  matched only «CL-запрос»): request 3 is `Game.GetTurnYear` (row 52, closed); the other nine are NOT RUN with an admission
+  design in row 54 — request 1 (`Player.GetCivilizationBuilding`, TechTree display) **stops the client's M4 at T134**.
+- **`Game.GetTurnYear` (row 52): admitted with measurement.** InfoAddictHistoricalData's `ActivePlayerTurnStart` listener
+  in the returned choice: refusal 1 → 0, its follow-on Lua error gone; 0 refusals over all seven chain contexts (R129
+  frame and M4 run); T140 state unchanged `f60016c3…`.
+- **Repeat pair (row 53): EQUAL.** state23-04 and state23-05, `state20.py --chains --m4 10` on the final bundle, client
+  path to T140, save and fresh-process reload: no differing field; T140 `f60016c3…`, reload `d0e24a4f…`. A first attempt
+  (state23-03) stopped at T132 on the turn deadline after nine in-process memory waits (free commit 384 MB) — excluded.
+- **Reply window, other shapes (row 48): rule, no probe.** The speaker's entries posted inside a completing answer always
+  form the window and move to the FIFO head; other entries keep their order and follow the CL8 rule after the close.
+  Not observable on the owner's path (all four M4 answers have an empty FIFO before; one reply, the speaker's).
+- **Regressions:** **29 PASS / 0 FAIL / 131 NOT RUN** on the final bundle (one native slot, cl23-batch-1 02:41–04:29 local, 108 min, queue started 2 h 38 min before the 05:19 deadline; 37 min of native-start memory waits): CL22's 108 unrun rows first — 29 PASS, 79 NOT RUN (budget; cl2 outside the batch); CL22's 52 PASS rows NOT RUN (budget).
+- **Bundle `E:\civ5-cl23-20261020\host-out\cl23`:** civ5core64 `bfc8c00c…` (build-02, the only rebuilt binary); the rest
+  cl22's by hash. Not copied to `E:\civ5-bundles` (lead's step).
+
 # C6y measured-snapshot integration
 
 **Accepted bounded integration; client PARTIAL, visual BLOCKED — Astra,
