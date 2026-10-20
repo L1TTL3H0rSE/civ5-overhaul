@@ -366,9 +366,82 @@ class M3Input {
         click(tag+"-production", chosen, "production_push", true);
         if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
     }
+    // C5u (C5t Q5): per-TechButton census. TechTree's own locals (g_activePlayer, g_activeTeamTechs, g_scienceEnabled, ...)
+    // are read through its CloseButton handler's upvalue chain (CloseTechTree -> InitActivePlayerData -> RefreshDisplay ->
+    // RefreshDisplayOfSpecificTech) and compared per tech with the same reads through Players[Game.GetActivePlayer()].
+    J techCensus(const std::string &stage) {
+        Node *close = NULL; std::map<int, Node *> buttons; std::vector<Node *> stack(1, ui.root);
+        while (!stack.empty()) {
+            Node *n = stack.back(); stack.pop_back();
+            if (n->owner && basename(n->owner->source) == "techtree.xml") {
+                if (n->id == "CloseButton") close = n;
+                if (n->id == "TechButton") buttons[n->void1] = n;
+            }
+            for (size_t i = 0; i < n->children.size(); ++i) stack.push_back(n->children[i]);
+        }
+        J out = J::object(); out["stage"] = stage; out["buttons"] = (int)buttons.size();
+        if (!close || !close->callbacks.count(0)) { out["error"] = "TechTree CloseButton handler absent"; return out; }
+        lua_State *L = lua.state; int base = lua_gettop(L);
+        lua_newtable(L); int found = lua_gettop(L);
+        std::set<const void *> seen; std::vector<std::pair<int, int> > work;  // (stack index of a function, depth)
+        lua_rawgeti(L, LUA_REGISTRYINDEX, close->callbacks[0]); work.push_back(std::make_pair(lua_gettop(L), 0));
+        for (size_t w = 0; w < work.size(); ++w) {
+            int f = work[w].first; if (!seen.insert(lua_topointer(L, f)).second) continue;
+            for (int i = 1; ; ++i) {
+                const char *name = lua_getupvalue(L, f, i); if (!name) break;
+                lua_getfield(L, found, name); bool known = !lua_isnil(L, -1); lua_pop(L, 1);
+                if (!known) { lua_pushvalue(L, -1); lua_setfield(L, found, name); }
+                if (lua_isfunction(L, -1) && !lua_iscfunction(L, -1) && work[w].second < 4) work.push_back(std::make_pair(lua_gettop(L), work[w].second + 1));
+                else lua_pop(L, 1);
+            }
+        }
+        lua_pushvalue(L, found); lua_setglobal(L, "C5uTechTreeLocals"); lua_settop(L, base);
+        try {
+            out["census"] = svRoot(lua,
+                "local U=C5uTechTreeLocals; local P=Players[Game.GetActivePlayer()]; local T=Teams[P:GetTeam()]:GetTeamTechs()\n"
+                "local function v(f) local ok,r=pcall(f); if ok then return r end return 'ERROR '..tostring(r) end\n"
+                "local g=U.g_activePlayer\n"
+                "local r={active_player=Game.GetActivePlayer(), tree_player_id=U.g_activePlayerID, tree_player_is_active=rawequal(g,P),\n"
+                " tree_player_type=type(g), tree_player_team=g and v(function() return g:GetTeam() end), tree_player_ref=g and v(function() return g:GetID() end),\n"
+                " science_enabled=U.g_scienceEnabled, gk_mode=U.gk_mode, espionage=U.g_EspionageViewMode, stealing=U.g_stealingTechTargetPlayer~=nil,\n"
+                " stealing_id=U.g_stealingTechTargetPlayerID, popup_type=U.g_popupInfoType, needs_full_refresh=U.g_NeedsFullRefresh,\n"
+                " free_techs=g and v(function() return g:GetNumFreeTechs() end), free_techs_active=v(function() return P:GetNumFreeTechs() end),\n"
+                " current=g and v(function() return g:GetCurrentResearch() end), current_active=v(function() return P:GetCurrentResearch() end),\n"
+                " locals={}, techs={}}\n"
+                "for k,x in pairs(U) do if type(x)~='function' and type(x)~='table' and type(x)~='userdata' then r.locals[k]=tostring(x) end end\n"
+                "local B=U.g_techButtons or {}\n"
+                "for tech in GameInfo.Technologies() do local id=tech.ID; local b=B[id]\n"
+                " local row={id=id, type=tech.Type, has=g and U.g_activeTeamTechs and v(function() return U.g_activeTeamTechs:HasTech(id) end),\n"
+                "  has_active=v(function() return T:HasTech(id) end), can=g and v(function() return g:CanResearch(id) end),\n"
+                "  can_active=v(function() return P:CanResearch(id) end), ever=g and v(function() return g:CanEverResearch(id) end),\n"
+                "  ever_active=v(function() return P:CanEverResearch(id) end)}\n"
+                " if b then for _,k in ipairs({'AlreadyResearched','FreeTech','CurrentlyResearching','Available','Unavailable','Locked'}) do\n"
+                "  if b[k] then row[k]=v(function() return not b[k]:IsHidden() end) end end end\n"
+                " r.techs[#r.techs+1]=row end\n"
+                "return r");
+        } catch (const std::exception &e) { out["error"] = e.what(); }
+        J clickable = J::array();
+        for (std::map<int, Node *>::iterator i = buttons.begin(); i != buttons.end(); ++i)
+            if (i->second->callbacks.count(0)) clickable.add(i->first);
+        out["clickable"] = clickable;
+        // Why a clickable button is not a find() match: draw item, clip, visibility, draw status, ownership.
+        std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false); J draw = J::object();
+        for (size_t i = 0; i < items.size(); ++i) {
+            Node *n = items[i].node; if (n->id != "TechButton" || !n->callbacks.count(0) || !buttons.count(n->void1) || buttons[n->void1] != n) continue;
+            J row = J::object(); row["rect"] = n->rect.json(); row["clip"] = items[i].clip.json(); row["visible"] = n->visible();
+            row["draw_status"] = n->renderObservation["draw_status"]; row["ownership"] = m2Ownership(n); row["caption"] = items[i].caption ? true : false;
+            draw[J(n->void1).dump()] = row;
+        }
+        out["clickable_draw"] = draw;
+        frame(stage + "-techtree");
+        J mouse = svRoot(lua, "return {l=Mouse and Mouse.eLClick, r=Mouse and Mouse.eRClick}"); out["mouse"] = mouse;
+        report["c5u_tech_census"][stage] = out; save();
+        return out;
+    }
     // C5q M4: the first rendered, enabled original TechTree TechButton (Void1 = tech) whose tech the player can research now;
     // its installed handler stages Network.SendResearch -> research_choice. An open TechTree is closed with its own button.
     void chooseResearch(const std::string &tag, J &steps, int notification) {
+        techCensus(tag);
         try { find("techtree.xml", "TechButton", 0,0,false,false); } catch (const std::exception &) {}
         std::vector<Node *> found = ordered; J candidates = J::array(); Node *chosen = NULL;
         for (size_t i = 0; i < found.size(); ++i) {

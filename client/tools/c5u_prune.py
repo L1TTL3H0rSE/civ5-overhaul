@@ -1,0 +1,34 @@
+"""C5u: hash every file of a finished run into run-hashes.txt (append only), keep chosen small files, then delete the run."""
+import hashlib
+import os
+from pathlib import Path
+import shutil
+import stat
+import sys
+
+STORAGE = Path('E:/civ5-c5u-20261020')
+KEEP = ('m3-ui-run.json', 'c5j-dev.log', 'c5t-no-science.json', 'm4-ui.json', 'm4-reload.json')
+
+
+def main():
+    name = sys.argv[1]
+    assert name.replace('-', '').isalnum()
+    root = STORAGE / 'runs/core/runs' / name
+    assert root.is_dir(), root
+    kept = STORAGE / 'kept' / name
+    kept.mkdir(parents=True, exist_ok=True)
+    with (STORAGE / 'run-hashes.txt').open('a', encoding='utf-8') as out:
+        for path in sorted(p for p in root.rglob('*') if p.is_file()):
+            digest = hashlib.sha256()
+            with path.open('rb') as f:
+                for block in iter(lambda: f.read(1 << 20), b''):
+                    digest.update(block)
+            out.write(f'{digest.hexdigest()} {path.stat().st_size} {path.relative_to(STORAGE)}\n')
+            if path.name in KEEP or path.suffix == '.png' and ('techtree' in path.name or 'T14' in path.name):
+                shutil.copy2(path, kept / path.name)
+    shutil.rmtree(root, onerror=lambda f, p, e: (os.chmod(p, stat.S_IWRITE), f(p)))
+    print('pruned', name)
+
+
+if __name__ == '__main__':
+    main()
