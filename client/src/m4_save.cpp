@@ -6,7 +6,8 @@ namespace c3 {
 static const char *privateRoot() {
     const char *c6y = getenv("CIV5_C6Y");
     if (c6y && std::string(c6y) == "1") return "E:/civ5-c6y-20261019/saves";
-    const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K"), *c5l = getenv("CIV5_C5L"), *c5m = getenv("CIV5_C5M"), *c5n = getenv("CIV5_C5N"), *c5o = getenv("CIV5_C5O"), *c5q = getenv("CIV5_C5Q"), *c5r = getenv("CIV5_C5R"), *c5s = getenv("CIV5_C5S"), *c5t = getenv("CIV5_C5T"), *c5u = getenv("CIV5_C5U"), *c5v = getenv("CIV5_C5V");
+    const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K"), *c5l = getenv("CIV5_C5L"), *c5m = getenv("CIV5_C5M"), *c5n = getenv("CIV5_C5N"), *c5o = getenv("CIV5_C5O"), *c5q = getenv("CIV5_C5Q"), *c5r = getenv("CIV5_C5R"), *c5s = getenv("CIV5_C5S"), *c5t = getenv("CIV5_C5T"), *c5u = getenv("CIV5_C5U"), *c5v = getenv("CIV5_C5V"), *c5w = getenv("CIV5_C5W");
+    if (c5w && std::string(c5w) == "1") return "E:/civ5-c5w-20261020/saves";
     if (c5v && std::string(c5v) == "1") return "E:/civ5-c5v-20261020/saves";
     if (c5u && std::string(c5u) == "1") return "E:/civ5-c5u-20261020/saves";
     if (c5t && std::string(c5t) == "1") return "E:/civ5-c5t-20261020/saves";

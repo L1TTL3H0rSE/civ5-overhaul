@@ -10,6 +10,7 @@
 #include "c5t_world.h"
 #include "c6_world.h"
 #include "../../host/core/civ5core64.h"
+#include "c5w_memory.h"
 #include <psapi.h>
 #include <memory>
 namespace c3 {
@@ -293,6 +294,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // ledger and native game. Both shader and subsequent core-load gates remain.
     std::auto_ptr<Renderer> rendererOwner;
     if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    c5wMemoryStart(rendererOwner.get()); // C5w: memory journal + process cap for every M2/M3/M4 run
     SvScene scene;
     // Compile the strategic shaders at the same pre-load memory boundary as HUD
     // shaders; retain every gate, including reloads, instead of lowering it.

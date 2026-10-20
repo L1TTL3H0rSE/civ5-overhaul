@@ -13,6 +13,16 @@ from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
 
+def memory_summary(out):
+    """C5w: peak private/commit of the client from its c5w-memory.jsonl; the cap stop (exit 86) with its reason."""
+    rows = [json.loads(line) for line in (out / 'c5w-memory.jsonl').read_text().splitlines()] if (out / 'c5w-memory.jsonl').exists() else []
+    if not rows:
+        return dict(status='NO JOURNAL')
+    gate = next((r['gate'] for r in rows if 'gate' in r), None)
+    return dict(peak_private_mb=max(r['private_mb'] for r in rows), peak_commit_mb=max(r['peak_commit_mb'] for r in rows),
+                cap_mb=next((r['cap_mb'] for r in rows if 'cap_mb' in r), None), samples=len(rows), gate=gate)
+
+
 def main():
     # C5o: optional profile (e.g. the scale-1 m2-profile-scale1.json) and physical size.
     name = sys.argv[1]
@@ -44,6 +54,7 @@ def main():
     assert identity(Path(save['path'])) == save, 'input save copy changed'
     receipt = dict(name=name, bundle=os.environ.get('CIV5_C5H_BUNDLE', 'cl23'), executable=identity(out / 'client.exe'), exit=result.returncode, seconds=time.time() - started,
                    root=str(root), scope='M3-only iteration run; M1/SV/suites gates are separate')
+    receipt['memory'] = memory_summary(out)
     report = out / 'm3-ui-run.json'
     if report.exists():
         run = json.loads(report.read_text())

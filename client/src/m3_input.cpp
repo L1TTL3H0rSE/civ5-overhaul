@@ -2,6 +2,7 @@
 #include "c5t_world.h"
 #include "sv_session.h"
 #include "sv_gate.h"
+#include "c5w_memory.h"
 namespace c3 {
 std::string m2Ownership(Node *node);
 static J readCore(LuaHost &lua, const char *name) {
@@ -115,6 +116,7 @@ class M3Input {
         row["physical"] = numbers(renderer.width, renderer.height); row["utc"] = m3Utc(); row["end_turn_text"] = m3EndTurnText(lua);
         if (world.type != J::Null) { row["world"] = world; row["banners_drawn"] = c5tBannersDrawn(ui); }
         report["frames"][name] = row;
+        c5wMemoryMark("frame " + name, &lua, &ui, &renderer, &report); report["memory"] = c5wMemorySummary();
         writeText("client/out/m3-"+name+"-tree.json", ui.dump(ui.root).dump()+"\n"); save();
         if (ui.leaderRoot) writeText("client/out/m3-"+name+"-leader-tree.json", ui.dump(ui.leaderRoot).dump()+"\n");
     }
@@ -503,6 +505,7 @@ class M3Input {
             for (int n = 0; n < limit; ++n) {
                 int start = (int)readCore(lua, "civ5core_legal_commands")["turn"].num();
                 J turn = J::object(); turn["turn"] = start; turn["steps"] = J::array(); m4["turns"].add(turn);
+                c5wMemoryMark("turn " + J(start).dump(), &lua, &ui, &renderer, &report);
                 size_t calls = lua.calls.a.size();
                 for (int step = 0; ; ++step) {
                     J &steps = m4["turns"].a.back()["steps"];

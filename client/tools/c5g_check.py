@@ -12,9 +12,9 @@ from c4h_observe import summarize
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
-TASK = REPO.name[5:] if REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v') else 'c5g'
+TASK = REPO.name[5:] if REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w') else 'c5g'
 BRANCH = 'codex/C5Q' if TASK == 'c5q' else 'codex/C5' + TASK[-1]  # C5q's branch is upper-case
-STORAGE = Path('E:/civ5-' + TASK + ('-20261020' if TASK in ('c5s', 'c5t', 'c5u', 'c5v') else '-20261019' if TASK in ('c5o', 'c5q', 'c5r') else '-20261018' if TASK in ('c5j', 'c5k', 'c5l', 'c5m', 'c5n') else '-20261017'))
+STORAGE = Path('E:/civ5-' + TASK + ('-20261020' if TASK in ('c5s', 'c5t', 'c5u', 'c5v', 'c5w') else '-20261019' if TASK in ('c5o', 'c5q', 'c5r') else '-20261018' if TASK in ('c5j', 'c5k', 'c5l', 'c5m', 'c5n') else '-20261017'))
 
 
 def read(path):

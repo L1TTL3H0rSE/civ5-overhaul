@@ -257,6 +257,7 @@ Node::Node(const std::string &tag)
       anchorX('L'), anchorY('T'), alpha(1), padding(0), wrap(-1), truncate(-1), leading(0), void1(0),
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
+    ++live;
     percent = nextPercent = 0; percentAssigned = nextPercentAssigned = percentUnknown = false;
     progressDirection = "Right"; progressReady = false;
     progressShadowColor = Color(1, 1, 1, .5); progressHistory = J::array();
@@ -275,7 +276,9 @@ Node::Node(const std::string &tag)
     needsMouse = button();
     growth = "Bottom";
 }
+double Node::live = 0;
 Node::~Node() {
+    --live;
     for (size_t i = 0; i < children.size(); ++i)
         delete children[i];
     for (size_t i = 0; i < chrome.size(); ++i) delete chrome[i];
