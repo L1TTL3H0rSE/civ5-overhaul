@@ -190,8 +190,15 @@ def main():
     core.cl21_chains=args.chains;report['cl21_chains_enabled']=args.chains
     import r129 as cl15
     keys=cl15.LUA_CFUNCTION(lambda L:(core.lua.lua_pushboolean(L,0),1)[1]);report['key_state']='UI.AltKeyDown/ShiftKeyDown/CtrlKeyDown: C functions reading an unmodified click (false), as the client snapshot'
+    # CL24: the exe's portrait read returns the unit's own portrait (Units.PortraitIndex/IconAtlas); CL18's empty atlas made
+    # VPUI_core IconHookupOrDefault index a nil atlas once TechButtonInclude builds unit buttons (TechTree init, state24-03).
+    import sqlite3
+    portraits={i:(n,a.encode()) for i,n,a in sqlite3.connect((WORK/'inputs/modded.db').as_uri()+'?mode=ro',uri=True).execute(
+        'SELECT ID,PortraitIndex,IconAtlas FROM Units') if a}
+    cl3.signature(core.lua,'lua_tointeger',c.c_ssize_t,[c.c_void_p,c.c_int])
     def portrait_icon(L):
-        core.lua.lua_pushinteger(L,0);core.lua.lua_pushstring(L,b'');return 2
+        index,atlas=portraits.get(int(core.lua.lua_tointeger(L,1)),(0,b''))
+        core.lua.lua_pushinteger(L,index);core.lua.lua_pushstring(L,atlas);return 2
     portrait=cl15.LUA_CFUNCTION(portrait_icon)
     install_choices=core.dll.civ5core_lua_install_choices
     def keyed_install(handle,state):

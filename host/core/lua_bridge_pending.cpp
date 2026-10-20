@@ -168,6 +168,13 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         Database::Results rows;
         return core->db.Execute(rows,"SELECT 1 FROM UnitClasses WHERE Type=?") && rows.Bind(1,lua_tostring(L,2)) && rows.Step();
     }
+    // CL24 (row 56, request 2's next reads): CP TechPanel's unit tooltip (InfoTooltipInclude GetHelpTextForUnit) after
+    // GetSpecificUnitType: Player/City GetUnitProductionNeeded(unit) and Player GetUnitUpgradeCost(from, to) - const cost
+    // computations that dereference GC.getUnitInfo(unit) unchecked -> Units IDs only.
+    if((!strcmp(type,"Player") || !strcmp(type,"City")) && !strcmp(name,"GetUnitProductionNeeded"))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"Units");
+    if(!strcmp(type,"Player") && !strcmp(name,"GetUnitUpgradeCost"))
+        return lua_gettop(L)==3 && cl24TableId(L,2,"Units") && cl24TableId(L,3,"Units");
     // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.
     if(!strcmp(type,"Plot") && !strcmp(name,"IsVisibleEnemyUnit")) {
         if(lua_gettop(L)!=2 || lua_type(L,2)!=LUA_TNUMBER) return false;
