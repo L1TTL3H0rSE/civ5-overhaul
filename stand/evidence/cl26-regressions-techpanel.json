@@ -1,0 +1,1403 @@
+{
+  "task": "CL26",
+  "generated_utc": "2026-10-20T15:25:02Z",
+  "branch": "codex/CL26",
+  "launch_head": "b561335",
+  "bundle": {
+    "path": "E:/civ5-cl26-20261020/host-out/cl26",
+    "sha256sums": [
+      "ec212765ab7823f03e438461849cb0b1b5c0552ad0c9402681b25ef5e4d3139d  civ5core64.dll",
+      "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+      "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+      "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+      "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+      "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143  civ5host64.exe",
+      "ba7bbf50d51cd5412fc54c9f9443adcd305de447eb0554af0f402c7a41da8a89  civ5core64.pdb",
+      "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+      "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+      "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+      "90f301c9a478bc40f7ac8c33aa7b39cd43ab8719a1add29ea433405780147201  civ5host64.pdb",
+      "a4fda033f5cc987f5dab510e7377e755306def8e87f637f362042de7beb65c1a  civ5core64.lib",
+      "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+      "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+      "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+      "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+      "5ad5d2ec6db4d153541d0e48e16aae1a478e3d4339a0becce83d48c18f2f9fd4  build.json"
+    ]
+  },
+  "regressions": {
+    "counts": {
+      "PASS": 13,
+      "FAIL": 0,
+      "NOT RUN": 147
+    },
+    "ledgers": {
+      "ledger-batch1-cl25base": {
+        "info": {
+          "path": "E:\\civ5-cl26-20261020\\work\\ledger-batch1-cl25base.json",
+          "bytes": 34601,
+          "sha256": "1732015cfcb9f2809b595704b95ca6e41fdf74deb7ea10551789e2a073ed9008"
+        },
+        "counts": {
+          "PASS": 2,
+          "FAIL": 0,
+          "NOT RUN": 158
+        },
+        "binaries": [
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl25-base\\civ5core64.dll",
+            "bytes": 1950720,
+            "sha256": "ed4fb2a24c0e16867d8dcdbd1f48c9784cb2e67a49d0b81a7a6acd679345aa1d"
+          },
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl25-base\\civ5host64.exe",
+            "bytes": 1421824,
+            "sha256": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+          },
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl25-base\\CvGameCore_Expansion2.dll",
+            "bytes": 17452544,
+            "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+          },
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl25-base\\r1_lua.dll",
+            "bytes": 126464,
+            "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+          }
+        ]
+      },
+      "ledger-batch2-cl26": {
+        "info": {
+          "path": "E:\\civ5-cl26-20261020\\work\\ledger-batch2-cl26.json",
+          "bytes": 45971,
+          "sha256": "829116e064fd14e9cfb6c7bba1db7dd46f49b3c8e88ad8aed6a27aada1b04512"
+        },
+        "counts": {
+          "PASS": 11,
+          "FAIL": 0,
+          "NOT RUN": 149
+        },
+        "binaries": [
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl26\\civ5core64.dll",
+            "bytes": 1956864,
+            "sha256": "ec212765ab7823f03e438461849cb0b1b5c0552ad0c9402681b25ef5e4d3139d"
+          },
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl26\\civ5host64.exe",
+            "bytes": 1421824,
+            "sha256": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+          },
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl26\\CvGameCore_Expansion2.dll",
+            "bytes": 17452544,
+            "sha256": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+          },
+          {
+            "path": "E:\\civ5-cl26-20261020\\host-out\\cl26\\r1_lua.dll",
+            "bytes": 126464,
+            "sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+          }
+        ]
+      }
+    },
+    "rows": [
+      {
+        "name": "cl2",
+        "status": "NOT RUN",
+        "reason": "Outside this explicitly selected native batch",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl3-deadline-telemetry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl3-t129",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl3-t130",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl4-a",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl4-b",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-canonical",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-build_append",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-group_move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-mission_cancel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-mission_cancel_all",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-notifications",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-production_process",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-production_project",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-promotion",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-research_queue",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-skip_append",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-case-units",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-fresh-reload",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl5-interactive",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl6-data",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl6-diplomacy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl6-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl6-mods",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl6-pregame",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl6-selection",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-academy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-citadel",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-city_annex",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-city_liberate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-city_management",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-city_puppet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-city_raze",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-culture_bomb",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-customs_house",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-discover",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-espionage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-faith_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-faith_religious_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-faith_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-gold_building",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-gold_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-golden_age",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-great_work",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-holy_site",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-hurry",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-manufactory",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-minor_bully_gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-minor_bully_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-minor_gift_gold",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-minor_gift_unit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-religion_remove",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-religion_spread",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-tile_purchase",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-trade_home",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-trade_land",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-trade_mission",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-case-trade_sea",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-localization",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl7-player-state",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-ai-progress",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-hooks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-original-handlers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-pending",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-providers",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl8-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-city_event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-event_choice",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-faith_great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-great_person",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-ideology",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-ideology_switch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_abstain",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_proposal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_proposal_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_repeal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_sequence",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_sequence_refusal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-league_vote",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-pantheon",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-policy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-policy_branch",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-production",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-reformation",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-religion_enhance",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-religion_found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-research",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-research_free",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-research_steal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-choice-tenet",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-mandatory-checkpoint",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-private-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-readbacks",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-reward-faith-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-reward-free-refusals",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "cl9-tutorial",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-accept-hostile",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-counter",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-duplicate",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-edit",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-edit-full",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-editor",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-embassy",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-embassy-duplicate",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-gift",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "trade-gold",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "trade-gpt",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "trade-malformed",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "trade-t139-accept",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-alert",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_camp",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_farm",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_fort",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_lumbermill",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_mine",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_pasture",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_plantation",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_quarry",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_railroad",
+        "status": "PASS",
+        "reason": null,
+        "ledger": "ledger-batch2-cl26"
+      },
+      {
+        "name": "unit-build_remove",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_remove_forest",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_remove_jungle",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_remove_marsh",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_repair",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_road",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_scrub_fallout",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_trading_post",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_villa",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-build_well",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-city_ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-disembark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-embark",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-fortify",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-found",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-heal",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-move_to",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-pillage",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-ranged_attack",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-ranged_attack_city",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-sleep",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-upgrade",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      },
+      {
+        "name": "unit-wake",
+        "status": "NOT RUN",
+        "reason": "Remaining user budget below run admission reserve",
+        "ledger": "ledger-batch1-cl25base"
+      }
+    ]
+  },
+  "techpanel": {
+    "run": "state26-01",
+    "turn": 130,
+    "census": {
+      "passed": 56,
+      "total": 56,
+      "state_equal": true,
+      "rows": [
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1536 GetTradeBuildingModifier",
+          "call": "Players[0]:GetTradeBuildingModifier()",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetTradeBuildingModifier": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "false",
+          "label": "TP InfoTooltipInclude.lua:1535 IsWorldWonderClass",
+          "call": "Game.IsWorldWonderClass(GameInfoTypes.BUILDINGCLASS_PYRAMID)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class -1",
+          "call": "Game.IsWorldWonderClass(-1)",
+          "expected": "refused",
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class past the table",
+          "call": "Game.IsWorldWonderClass(100000)",
+          "expected": "refused",
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class 0.5",
+          "call": "Game.IsWorldWonderClass(0.5)",
+          "expected": "refused",
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Game.IsWorldWonderClass": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1882 GetStartEra",
+          "call": "Game.GetStartEra()",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Game.GetStartEra": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1667 GetNumTimesAccomplishmentCompleted",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(0)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetNumTimesAccomplishmentCompleted": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused accomplishment -1",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetNumTimesAccomplishmentCompleted: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetNumTimesAccomplishmentCompleted": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused accomplishment past the table",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(100000)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetNumTimesAccomplishmentCompleted: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetNumTimesAccomplishmentCompleted": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "95",
+          "label": "TP InfoTooltipInclude.lua:1890 Player GetBuildingProductionNeeded",
+          "call": "Players[0]:GetBuildingProductionNeeded(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "95",
+          "label": "TP InfoTooltipInclude.lua:1889 City GetBuildingProductionNeeded",
+          "call": "Players[0]:GetCapitalCity():GetBuildingProductionNeeded(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetCapitalCity": 1.0,
+            "City.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "3",
+          "label": "TP InfoTooltipInclude.lua:1944 GetBuildingClassCount",
+          "call": "Players[0]:GetBuildingClassCount(GameInfoTypes.BUILDINGCLASS_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetBuildingClassCount": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": true,
+          "value": "0",
+          "label": "TP InfoTooltipInclude.lua:1945 GetBuildingClassMaking",
+          "call": "Players[0]:GetBuildingClassMaking(GameInfoTypes.BUILDINGCLASS_MONUMENT)",
+          "expected": "admitted",
+          "refused": {},
+          "names": {
+            "Player.GetBuildingClassMaking": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused building -1",
+          "call": "Players[0]:GetBuildingProductionNeeded(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetBuildingProductionNeeded: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused city building past the table",
+          "call": "Players[0]:GetCapitalCity():GetBuildingProductionNeeded(100000)",
+          "expected": "refused",
+          "refused": {
+            "City.GetBuildingProductionNeeded: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetCapitalCity": 1.0,
+            "City.GetBuildingProductionNeeded": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class count -1",
+          "call": "Players[0]:GetBuildingClassCount(-1)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetBuildingClassCount: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetBuildingClassCount": 1.0
+          },
+          "pass": true
+        },
+        {
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "label": "TP refused class making 0.5",
+          "call": "Players[0]:GetBuildingClassMaking(0.5)",
+          "expected": "refused",
+          "refused": {
+            "Player.GetBuildingClassMaking: CL8 operation refused during a mandatory human choice": 1.0
+          },
+          "names": {
+            "Player.GetBuildingClassMaking": 1.0
+          },
+          "pass": true
+        }
+      ]
+    },
+    "listeners": {
+      "SerialEventGameDataDirty": {
+        "ok": true,
+        "err": "nil",
+        "errors": {},
+        "contexts": {
+          "TechPanel": {
+            "calls": 1.0,
+            "refused": {
+              "SerialEventGameDataDirty Game.GetBuildingYieldChange: CL8 operation refused during a mandatory human choice": 12.0,
+              "SerialEventGameDataDirty Game.GetBuildingYieldModifier: CL8 operation refused during a mandatory human choice": 12.0,
+              "SerialEventGameDataDirty Player.GetScalingNationalPopulationRequired: CL8 operation refused during a mandatory human choice": 1.0
+            }
+          }
+        }
+      },
+      "SerialEventGreatWorksScreenDirty": {
+        "ok": true,
+        "err": "nil",
+        "errors": {},
+        "contexts": {
+          "CultureOverview": {
+            "calls": 1.0,
+            "refused": {}
+          }
+        }
+      }
+    }
+  },
+  "c5u_q3": {
+    "status": "NOT RUN",
+    "implemented": "UI.SelectCity staged in the returned-choice response (row 60); UI.LookAtSelectionPlot in the window",
+    "reason": "state26-01 T138 production choice: no other own city with an empty queue on the probe path; the run was then stopped by the 90-min background limit after the T140 save, before the reload",
+    "decisions": [
+      {
+        "turn": 130,
+        "kind": "mandatory_choice",
+        "command": "1 14 130 human_active 0 2655 production_push 1 4 BUILDING_FORGE"
+      },
+      {
+        "turn": 131,
+        "kind": "diplomacy",
+        "command": "1 17 131 diplomacy 0 -1 diplomacy_choice 16 1 -"
+      },
+      {
+        "turn": 133,
+        "kind": "diplomacy",
+        "command": "1 21 133 diplomacy 0 -1 diplomacy_choice 14 1 -"
+      },
+      {
+        "turn": 133,
+        "kind": "diplomacy",
+        "command": "1 22 133 diplomacy 0 -1 diplomacy_choice 18 0 -"
+      },
+      {
+        "turn": 134,
+        "kind": "mandatory_choice",
+        "command": "1 24 134 human_active 0 0 research_choice 0 -1 TECH_CONSTRUCTION"
+      },
+      {
+        "turn": 136,
+        "kind": "mandatory_choice",
+        "command": "1 27 136 human_active 0 1967 production_push 1 4 BUILDING_BARRACKS"
+      },
+      {
+        "turn": 138,
+        "kind": "mandatory_choice",
+        "command": "1 31 138 human_active 0 1174 production_push 1 4 BUILDING_BARRACKS"
+      },
+      {
+        "turn": 139,
+        "kind": "mandatory_choice",
+        "command": "1 33 139 human_active 0 2655 city_event_choice 32 72 -"
+      },
+      {
+        "turn": 139,
+        "kind": "diplomacy",
+        "command": "1 35 139 diplomacy 0 -1 diplomacy_choice 7 0 -"
+      }
+    ]
+  },
+  "m4": {
+    "run": "state26-01",
+    "start": 130,
+    "target": 140,
+    "techtree": [
+      "PASS"
+    ],
+    "saved": {
+      "state": {
+        "sha256": "a9ef66f3d03d5ed333f74c61f3ec8590cf2e139b60e89c27891f1937ea1617b2",
+        "bytes": 51366007
+      },
+      "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+      "file": {
+        "path": "E:\\civ5-cl26-20261020\\work\\state26-01\\saves\\T140.c5rt",
+        "bytes": 4321151,
+        "sha256": "4c996303e3317c5f6ed9cb9f865734fae24d0ab59c213f26f0a0589fc4eab577"
+      }
+    },
+    "reload": "NOT RUN (run stopped after the save)"
+  }
+}

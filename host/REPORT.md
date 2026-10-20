@@ -1,3 +1,29 @@
+# CL26
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 158: regressions first, C5u's engine request,
+the TechPanel remainder. Details: [core/README.md](core/README.md#cl26); rows 59 (extended) and 60 in the single table
+of [CONTRACT](CONTRACT.md); evidence `stand/evidence/cl26-regressions-techpanel.json`.
+
+- **Regressions: PASS 13 / FAIL 0 / NOT RUN 147** in two one-slot batches, each its own background command (no waiting wrapper). Batch 1
+  (13:59–15:45, cl25 binaries): trade-embassy-duplicate (CL25's interrupted row) PASS, trade-gift PASS, trade-gold cut at
+  the admission deadline (NOT RUN, not a failure). Batch 2 (from 17:16, final cl26 bundle): trade-gold, trade-gpt, trade-malformed, trade-t139-accept and seven unit-build rows (fort, lumbermill, mine, pasture, plantation, quarry, railroad) PASS — 11 PASS, 0 FAIL; the admission deadline (18:25) left the rest NOT RUN.
+  Order: the interrupted row, then the rows not run since CL21 or earlier, then CL22–CL25 PASS rows.
+- **C5u Q3 CL-запрос — `UI.SelectCity` in the returned production choice: implemented, measurement NOT RUN (row 60).**
+  The core installs `UI.SelectCity` (own, non-puppet city); inside a returned-choice response it is staged and applied
+  after an accepted answer as the shared `city_select` (head-selected city, city screen, native production prompt for an
+  empty queue), as CL18's staged `UI.SelectUnit`; `UI.LookAtSelectionPlot` admitted in the window. The probe's T138
+  production choice had no other own city with an empty queue, so the step did not run. Q2/Q4 (no request) and Q5
+  (camera, analyst question) need nothing from the engine.
+- **TechPanel 0 refusals: NO (row 59).** `Player/City.GetBuildingProductionNeeded` (Buildings IDs) and
+  `Player.GetBuildingClassCount/Making` (BuildingClasses IDs) admitted, census 56/56, state equal; the `Locale.Lookup`
+  error was the refused calls' nil results and is gone. Next reads: `Game.GetBuildingYieldChange`,
+  `Game.GetBuildingYieldModifier`, `Player.GetScalingNationalPopulationRequired` (not admitted).
+- **M4 on cl26 to T140: YES** (state26-01: T140 `a9ef66f3…` = CL24/CL25, save written); reload NOT RUN (run stopped by
+  my 90-min background limit after the save; it had waited ~40 min for memory at start).
+- **Bundle** `E:\civ5-cl26-20261020\host-out\cl26`: civ5core64 `ec212765…` (build-02), everything else = cl25 by hash.
+  Not copied to `E:\civ5-bundles` (lead's step).
+- Gates/disk: memory (host/memory_gate.py; 6144 builds, 4096 native starts, 1024 in-process) 535 records, 144 waits (C5u's client running; state26-01 waited ~40 min at start), lowest free commit 349 MB (a waited record); disk 765 records, 0 waits, minimum E 345.4 GB, C 99.1 GB; my E: use 11 GB (< 40). Nothing killed by me; C5u's processes and E:\civ5-bundles untouched (read only).
+
 # CL25
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 156: C5t's engine requests, the TechPanel

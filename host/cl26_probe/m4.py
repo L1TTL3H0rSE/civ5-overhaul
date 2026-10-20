@@ -597,6 +597,7 @@ def run(core, out, report, turns):
                 if (getattr(core, 'cl21_chains', False) and action['type'] == 'production_push' and 'cl26_select_city' not in m4
                         and reply['turn'] >= 138):
                     sel = guarded(select_city, core, out, action)
+                    m4.setdefault('cl26_select_city_attempts', []).append(dict(turn=reply['turn'], status=sel.get('status'), reason=sel.get('reason')))
                     if sel.get('status') != 'NOT RUN':
                         m4['cl26_select_city'] = dict(turn=reply['turn'], **sel)
                         if sel.get('status') != 'PASS':
