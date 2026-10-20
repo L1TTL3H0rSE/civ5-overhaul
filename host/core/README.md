@@ -2708,3 +2708,25 @@ command twice on the final bundle (`CIV5_CL23_BUNDLE=E:\civ5-cl23-20261020\host-
 requests, units, final step). T140 state `f60016c3…`, reload after the post-load step `d0e24a4f…`, observation equal. A
 first attempt, state23-03, stopped at T132 on the turn deadline after nine 60-s running-memory waits (free commit
 384 MB, below the 1024 MB in-process floor, while the client track ran); it is excluded, not counted as a pair member.
+
+### 4. Regressions
+
+29 PASS / 0 FAIL / 131 NOT RUN on the final bundle (one native slot, cl23-batch-1 02:41–04:29 local, within 110 minutes;
+queue started 2 h 38 min before the 05:19 deadline). CL22's 108 unrun rows first: 29 PASS, 0 FAIL, 79 NOT RUN (budget;
+cl2 outside the batch); CL22's 52 PASS rows NOT RUN (budget). The batch waited 37 minutes at the 4096 MB native-start
+gate (cl5-case-production 19, cl9-private-refusals 18) while the client track ran. Ledger
+`E:\civ5-cl23-20261020\work\final-ledger.json`.
+
+### 5. Bundle
+
+`E:\civ5-cl23-20261020\host-out\cl23`: civ5core64 `bfc8c00c…` (build-02; GetTurnYear and the reply shapes), its pdb and
+build.json differ from cl22; civ5host64 `f32a7043…`, CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…`, r1_sqlite
+`2e6fcab7…`, zlib1 `cb7ab378…`, the libs and the other pdbs equal cl22's by hash. SHA256SUMS with bare names.
+
+### Reproduction
+
+`prepare.py`, `reuse_cl22.py` (from `E:\civ5-bundles\cl22` by hash), `prepare_regressions.py` (host/work/historical →
+`E:\civ5-cl10-20261016\historical`, read only); build `build.py --name N --jobs 2 db_x64 civ5core64 civ5core64-link-final`,
+package `finish.py N`. Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL23_BUNDLE` absolute; pair `repeat.py A B`.
+Evidence: `evidence23.py --status S --run N… --ledger L --repeat R`. Regressions: `regressions.py --workers 1 --bundle … --out …
+--deadline-utc …`, then `ledger.py --batch …/summary.json`.
