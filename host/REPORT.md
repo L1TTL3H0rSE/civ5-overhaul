@@ -21,7 +21,7 @@ no stack choice and no native core. Details: [client/s2/README.md](../client/s2/
 - **A07 — 5/36 closed** through the C6i catalogs. 31 rows are not cataloged, though their FXSXML are installed; the DB
   choice or a closure extension is for the lead/Astra.
 - **Tests:** `client/s2/test_s2b.py` 10 OK (with rejection cases); `test_s2a.py` 10 OK. Two runs give the same hashes.
-  Not run: the game, the native core, any renderer or build. Disk: about 8 MB on E:, C: untouched apart from git files.
+  Not run: the game, the native core, any renderer or build. Disk: about 20 MB on E: (inputs 12 MB), C: untouched apart from git files.
   Role 14a: contracts/catalogs and installed names only.
 
 ---
