@@ -1,3 +1,36 @@
+# CL24
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 154: the client's M4 stop at T134 (C5s Q4,
+EUI TechTree in the returned research choice) and the other C5s Q5 requests. Details: [core/README.md](core/README.md#cl24);
+rows 54 (status), 55–56 in the single table of [CONTRACT](CONTRACT.md); evidence `stand/evidence/cl24-techtree-requests.json`.
+
+- **TechTree at T134 on the client's path: 0 refusals.** The probe now installs EUI TechTree itself (context loaded at
+  startup) and answers T134 as the client does: NotificationPanel click → `notification_activate` → `BUTTONPOPUP_CHOOSETECH`
+  → TechTree's `SerialEventGameMessagePopup` handler (as delivered and with the full refresh that runs TechButtonInclude's
+  `AddSmallButtonsToTechButton`) → the Construction TechButton click → `research_choice TECH_CONSTRUCTION`. Admitted window
+  reads (row 55): `GetCivilizationBuilding` / `AnyoneHasWonder` only for table IDs, `GetSpecificUnitType` only for a
+  unit-class string, `IsCorporationFounded`. On the final bundle (state24-04, TechTree listeners as the
+  client's): the full refresh reads `GetCivilizationBuilding` 231, `GetSpecificUnitType` 182, `AnyoneHasWonder` 155 times — 0
+  refusals, 82 clickable buttons, the click submits the same `research_choice`.
+- **M4 through TechTree to T140: YES** (state24-02, build-01 binaries; save at T140 and fresh-process reload equal by the
+  row-47 rule). T140 state `a9ef66f3…` ≠ CL23 `f60016c3…` because the client's `notification_activate` now precedes the
+  T134 answer. On the final bundle (build-02) M4 was run to T135 with save/reload (state24-04) — no T140 run on it.
+- **C5s requests: 9/9 admitted with measurement** (rows 55–56): requests 1, 2, 4–10; request 5's call is
+  `Player.GetOthersGreatWorks` (CultureOverview.lua:1796, `DisplayOthersWorks`). T130 returned choice: client call forms
+  admitted, out-of-bounds forms refused or nil, 27/27 (build-01) and 32/32 (build-02), state equal; TechPanel/CultureOverview listeners 0 refusals.
+  Request 2's next reads (TechPanel unit tooltip: `GetUnitProductionNeeded`, `GetUnitUpgradeCost`) admitted for Units IDs.
+  TechPanel's listener still fails further on in its building tooltip (`GetTradeBuildingModifier`,
+  `IsWorldWonderClass`, not admitted). Listener-level checks of CityBannerManager, PlotHelpManager, YieldIconManager, CityView 1865, Destination and Squads
+  stay with the client.
+- **Probe fidelity fixes:** exe text services `Locale.Length`/`TruncateString`; GameInfo table conditions as the engine's
+  SQL (case-insensitive columns, booleans 1/0); the probe's `UI.GetUnitPortraitIcon` returns the unit's portrait.
+- **Questions files watched by hash** (C5s, then main's copy after its merge, and C5t's): changes at 05:17, 05:48, 05:58
+  (merge), 07:01 (C5t created) without engine requests; 08:52 C5t Q4 "CL-запрос" (move offers for a fortified/sleeping
+  head) — **NOT RUN**, design in row 57 (our legal list gates path commands on `ReadyToSelect`; VP's MOVE_TO wakes the unit).
+- **Regressions:** **PASS 9 / FAIL 0 / NOT RUN 151** of 160 (CL23's 131 NOT RUN rows: 9 / 0 / 122; CL23's 29 PASS rows not queued). One native slot, cl24-batch-1 07:37–09:10 local (93 min, capped at 09:10); the queue started 2 h 01 min before the 09:38 deadline — later than the 2.5 h rule, because the final-bundle run state24-04 (the item-1 measurement) went first. Ledger `E:\civ5-cl24-20261020\work\final-ledger.json` (receipt host/work/cl8/cl24-batch-1/summary.json).
+- **Bundle `E:\civ5-cl24-20261020\host-out\cl24`:** civ5core64 `3348ee8d…` (build-02, the only rebuilt binary); the rest =
+  cl23 by hash; SHA256SUMS with bare names. build-01's package kept beside it as `cl24-build01` (civ5core64 `3c154690…`).
+
 # CL23
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 153: the client's engine requests (C5s),
