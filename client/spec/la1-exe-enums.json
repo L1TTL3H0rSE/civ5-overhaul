@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "provenance": "BINARY",
+  "scope": "Fresh original EXE UI enum registration; original/prepared inspected bytes equal",
+  "tables": {
+    "GameViewTypes": {
+      "GAMEVIEW_NONE": 0,
+      "GAMEVIEW_STANDARD": 1,
+      "GAMEVIEW_STRATEGIC": 2
+    },
+    "EndGameTypes": {
+      "Technology": 0,
+      "Culture": 1,
+      "Domination": 2,
+      "Diplomatic": 3,
+      "Time": 4,
+      "Tutorial1": 5,
+      "Tutorial2": 6,
+      "Tutorial3": 7,
+      "Tutorial4": 8,
+      "Tutorial5": 9,
+      "Loss": 10
+    },
+    "NetKicked": {
+      "NONE": 0,
+      "NO_HOST": 1,
+      "BY_HOST": 2,
+      "TIMEOUT": 3,
+      "UNRECOGNIZED": 4,
+      "UNAUTHORIZED": 5,
+      "NO_ROOM": 6
+    }
+  },
+  "limits": [
+    "Plain fresh tables, successful allocation and normal protected-callback completion.",
+    "Existing UIEnumsLibrary bypasses registrar; existing child tables are reused if registrar is called directly.",
+    "Context reference-copy result assumes an ordinary plain destination table; assignment does not bypass destination __newindex, whose behavior is outside this result.",
+    "No claim of all later gamecore/mod/Lua writes or hostile metatable behavior.",
+    "No native/JVM/build or runtime UI acceptance."
+  ]
+}
