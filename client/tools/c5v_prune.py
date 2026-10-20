@@ -7,7 +7,7 @@ import stat
 import sys
 
 STORAGE = Path('E:/civ5-c5v-20261020')
-KEEP = ('m3-ui-run.json', 'c5j-dev.log', 'c5t-no-science.json', 'm4-ui.json', 'm4-reload.json', 'c5t-map-click.json', 'm4-checkpoint-before-save.json')
+KEEP = ('m3-ui-run.json', 'c5j-dev.log', 'c5t-no-science.json', 'm4-ui.json', 'm4-reload.json', 'c5t-map-click.json', 'm4-checkpoint-before-save.json', 'c5v-stage3.json', 'm3-resume.json')
 
 
 def main():

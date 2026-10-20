@@ -478,6 +478,16 @@ void LuaHost::environment(Node *n) {
             }
             lua_pop(L, 1);
         }
+        if (service == "UI" && coreHandle) {
+            // C5v (CONTRACT row 60, CL26+): the engine's own UI.SelectCity (installed with the CL9 choices; staged inside a
+            // returned production choice), replacing the provider-less entry (C4-NATIVEUI-10). Older bundles lack it.
+            lua_getglobal(state, "UI"); lua_xmove(state, L, 1);
+            if (lua_istable(L, -1)) {
+                lua_getfield(L, -1, "SelectCity");
+                if (lua_iscfunction(L, -1)) lua_setfield(L, -3, "SelectCity"); else lua_pop(L, 1);
+            }
+            lua_pop(L, 1);
+        }
         lua_pushvalue(L, -1);
         services[service] = luaL_ref(L, LUA_REGISTRYINDEX);
         if (service == "UIManager") managerRef = services[service];
