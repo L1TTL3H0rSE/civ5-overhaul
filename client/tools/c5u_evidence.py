@@ -49,7 +49,15 @@ def run(name):
                                failed=[dict(context=c.get('context'), source=c.get('handler_source'), line=c.get('handler_line'),
                                             diagnostic=str(c.get('diagnostic'))[:300])
                                        for c in last.get('callbacks', []) if not c.get('completed')][:4])
-    out['map_click'] = d.get('c5t_map_click') or (d.get('effects') or {}).get('c5t_map_click')
+    click = folder / 'c5t-map-click.json'
+    if click.exists():
+        c = json.loads(click.read_text(encoding='utf-8'))
+        out['map_click'] = {k: c.get(k) for k in ('status', 'reason', 'turn', 'unit', 'from', 'to', 'after', 'considered')}
+        out['map_click']['frames'] = {k: v.get('sha256') for k, v in (c.get('frames') or {}).items()}
+    save = folder / 'm4-ui.json'
+    if save.exists():
+        s = json.loads(save.read_text(encoding='utf-8'))
+        out['save'] = {k: s.get(k) for k in ('status', 'error', 'save')}
     worlds = [f.get('world') for f in (d.get('frames') or {}).values() if isinstance(f, dict) and f.get('world')]
     out['world'] = dict(frames=len(worlds), stale_in_decision=sum(1 for w in worlds if w.get('stale_in_decision')),
                         decision_reads=sum(1 for w in worlds if w.get('decision_reads')),
