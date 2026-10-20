@@ -1,6 +1,6 @@
 {
   "task": "CL27",
-  "generated_utc": "2026-10-20T20:02:43Z",
+  "generated_utc": "2026-10-20T20:10:13Z",
   "branch": "codex/CL27",
   "launch_head": "b69f87e",
   "bundle": {
@@ -4294,11 +4294,38 @@
       }
     },
     "m4": {
-      "saved": null,
-      "reload": null,
-      "reload_rule_equal": null,
+      "saved": {
+        "state": {
+          "sha256": "a9ef66f3d03d5ed333f74c61f3ec8590cf2e139b60e89c27891f1937ea1617b2",
+          "bytes": 51366007
+        },
+        "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+        "file": {
+          "path": "E:\\civ5-cl27-20261020\\work\\state27-02\\saves\\T140.c5rt",
+          "bytes": 4321151,
+          "sha256": "f0ac999ce44469a19ce9d22fc594b540a3cf10287a310c0df1828f9127295077"
+        }
+      },
+      "reload": {
+        "name": "state27-02-reload",
+        "exit": 0,
+        "status": "PASS",
+        "state": {
+          "sha256": "4f048e3b8eda0fd0e2deb80b76dc6496043b71ec1d5347cb66264d342e5cbcc7",
+          "bytes": 51366007
+        },
+        "observation_sha256": "0e361433beb2c426c4a59089283decd861e5dffe26bbdd0eaab5e0fa7aecdb14",
+        "error": null
+      },
+      "reload_rule_equal": true,
       "select_city": null,
-      "select_city_attempts": null
+      "select_city_attempts": [
+        {
+          "turn": 138,
+          "status": "NOT RUN",
+          "reason": "no other own city with an empty queue"
+        }
+      ]
     }
   },
   "row_durations": [

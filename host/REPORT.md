@@ -16,6 +16,7 @@ from unit-build_remove, the reload and repeat pair on cl26, TechPanel's last thr
 - **TechPanel 0 refusals: NO (row 59).** `Game.GetBuildingYieldChange/Modifier` (Buildings + Yields IDs) and
   `Player.GetScalingNationalPopulationRequired` (Buildings IDs) admitted; state27-02 census 63/63, state equal; next
   refusal `Player.HasReachedEra` (12).
+- **M4 on cl27 to T140: YES** (state27-02: `a9ef66f3…` = CL24–CL26, save + fresh-process reload equal by row 47).
 - **Bundle** `E:\civ5-cl27-20261020\host-out\cl27`: civ5core64 `7d65bc4d…` (build-03), everything else = cl26 by hash;
   17/17 OK. Not copied to `E:\civ5-bundles`.
 

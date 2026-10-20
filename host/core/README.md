@@ -2884,6 +2884,9 @@ GetYieldModifier(yield)` index per-yield arrays → Buildings and Yields IDs onl
 (client forms admitted; `GetBuildingYieldChange(-1, 0)`, yield 100000, yield 0.5 and `GetScalingNationalPopulationRequired(-1)`
 refused). TechPanel's `SerialEventGameDataDirty` then reaches **`Player.HasReachedEra`** (12 calls, not admitted — no build and
 measure cycle left): **0 refusals NO**. M4 not blocked. state27-01 (20:37, same bundle) was stopped by the stall before T130.
+The same run went on to T140 on cl27 (decisions as CL26; the T138 `select_city` step again NOT RUN — no other own city with an
+empty queue on the probe path): state `a9ef66f3…` (= CL24–CL26), save written, fresh-process reload differs by row 47's one
+byte and the continuing game's post-load step gives the reload's `4f048e3b…` (equal) — the CL27 admissions do not change play.
 
 ### 4. Bundle
 
