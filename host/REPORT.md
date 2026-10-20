@@ -1,3 +1,33 @@
+# CL25
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 156: C5t's engine requests, the TechPanel
+remainder, T140 on the final bundle with a repeat pair, regressions. Details: [core/README.md](core/README.md#cl25); rows
+57 (in force), 58, 59 in the single table of [CONTRACT](CONTRACT.md); evidence `stand/evidence/cl25-moves-snapshot.json`.
+
+- **C5t Q4 — move offers for a fortified/sleeping head: YES (row 57).** The path commands (`move_to`, `move`,
+  embark/disembark) are offered and accepted for a sleeping/fortified (`ACTIVITY_SLEEP`) or alert (`ACTIVITY_SENTRY`) head,
+  as VP's selection-list move (`PushMission(MOVE_TO)` clears the queue and wakes it); skip/found/build/attacks keep
+  `ReadyToSelect`, heal excluded. Measured on the final bundle at T140: fortified warrior 1002 `move_to` and sleeping worker
+  1628 `move` → moved, awake, fortify 0; legal query state-equal. Alert case NOT RUN (no such unit). C5t's right-click
+  now takes the offer directly (Q4 at 11:26: no original Wake button exists).
+- **C5t Q1 — Map reads inside a returned decision: YES (row 58).** Exactly the calls of C5t's `sv_snapshot.lua` (per-team
+  reads only for a team slot, no debug form; `UI.GetHeadSelectedUnit` also in the leader window) are admitted in the
+  returned mandatory choice and the leader/reply window outside responses, and declared in the operation lists. The snapshot
+  inside the T130 choice and the T131 leader message: 0 refusals, 19,588 plots, state equal. The CL8 census still refuses
+  every undeclared native.
+- **TechPanel 0 refusals: NO (row 59).** `GetTradeBuildingModifier`, `IsWorldWonderClass` and the next two
+  (`GetStartEra`, `GetNumTimesAccomplishmentCompleted`) admitted with argument checks, census 48/48; the tooltip then
+  meets `GetBuildingClassMaking`, `GetBuildingClassCount`, Player/City `GetBuildingProductionNeeded` (not admitted —
+  no build/measure cycle left). M4 not blocked.
+- **T140 on the final bundle: YES** (state25-03: T140 `a9ef66f3…` = CL24's, save + fresh-process reload equal by row 47).
+  **Repeat pair: YES** — state25-04 equals state25-03 in every compared field (final step `2a92ecb8…`).
+- **Regressions: PASS 2 / FAIL 1 / NOT RUN 157** (batch from 11:30, ≥ 2.5 h before the deadline; at 12:46 the session's background limit stopped the queue wrapper and the batch with it — trade-embassy-duplicate cut mid-run and recorded FAIL, an interruption, not a product failure; trade-edit-full and trade-embassy PASS).
+- **Bundle** `E:\civ5-cl25-20261020\host-out\cl25`: civ5core64 `ed4fb2a2…` (build-05), everything else = cl24 by hash
+  (civ5host64 `f32a7043…` not rebuilt: the row-57 rule lives in civ5core64). Not copied to `E:\civ5-bundles` (lead's step).
+- **C5t Q5** (10:54, TechTree clickable buttons at T134 on the client): client side, not an engine request; our probe on
+  cl25 again reaches the TechButton click (82 clickable) — the difference stays in the client's TechTree environment.
+- Gates/disk: memory 540 records, 93 waits (C5t's client running), lowest free commit 397 MB (a waited record); disk 1,246 records, 0 waits, minimum E 318.9 GB, C 100.2 GB; my E: use ≤ 16 GB; finished runs' files ≥ 1 MiB hashed into work\pruned-hashes.txt and deleted. Nothing killed; C5t's processes, worktree and `E:\civ5-bundles` untouched.
+
 # CL24
 
 **PARTIAL — ENGINE (Claude Code, Opus 5.5), 20 October 2026.** Decision 154: the client's M4 stop at T134 (C5s Q4,

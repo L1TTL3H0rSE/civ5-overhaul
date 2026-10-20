@@ -2812,3 +2812,81 @@ only); build `build.py --name build-02 --jobs 2 db_x64 civ5core64 civ5core64-lin
 Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL24_BUNDLE` absolute (`CIV5_CL24_TECHTREE_CENSUS=1` runs TechTree's
 listeners as a chain census). Evidence: `evidence24.py --status S --run N… --ledger L`. Regressions: `regressions.py
 --workers 1 --bundle … --out … --deadline-utc …`, then `ledger.py --batch …/summary.json`.
+
+## CL25
+
+CL25 answers decision 156: C5t's engine requests (Q4 move offers for a fortified/sleeping head, Q1 Map reads inside a
+returned decision), CL24's two remaining TechPanel refusals, M4 to T140 on the final bundle with a repeat pair, and the
+regressions CL24 left. Rows 57 (now in force), 58 and 59 of the single table in [CONTRACT](../CONTRACT.md); the bounded
+[evidence](../../stand/evidence/cl25-moves-snapshot.json) indexes the runs.
+
+### 0. Watching the client's questions
+
+C5t's `client/spec/c5t-open-questions.md` (C5t worktree, read only; main has no copy yet) was read at 09:32 and watched by
+SHA-256 every 60 s (log `E:\civ5-cl25-20261020\work\watch\c5t-watch.log`, every version copied beside it). Changes: 10:54
+(Q5: on cl24 the client's TechTree shows no clickable button at T134 — client side, "not yet an engine request"), 11:26
+(Q4 restated: no original UnitPanel Wake button exists for such a head, so "CL-запрос: implement and measure row 57" —
+done here). 11:34 the same file appeared in main (C5t merged), 11:38 the C5t worktree was removed; main's copy watched to 13:35 and later, no further change.
+
+### 1. Move offers for a sleeping, fortified or alert head (row 57, C5t Q4)
+
+VP's selection-list move (`CvGame::selectionListMove` → `selectionListGameNetMessage`) needs only an own, not busy head;
+`CvUnitMission::PushMission(MISSION_MOVE_TO)` clears the mission queue, so the unit's sleep/fortify (`ACTIVITY_SLEEP`) or
+alert (`ACTIVITY_SENTRY`) ends with the move. `moveHeadReady` (host/player_move.h) is now the readiness of the path
+commands (`move_to`, `move`, `embark`, `disembark`) in `civ5core_legal_commands` and in the shared submit check:
+`ReadyToSelect`, or the same conditions with the activity relaxed to sleep/sentry (moves left, empty queue, not
+automated, not delayed death, not a linked follower). `skip`, `found`, `build`, the attacks and `group_move_to` keep
+`ReadyToSelect`; heal stays excluded; `needs_order` is unchanged, so M4's order loop is unchanged.
+
+Measured at the idle T140 after the save (state25-03 on the final bundle, same in state25-02): fortified 1002/1003/1758 and
+sleeping 1628/3531 offer `move_to` (14–83) and `move` (4–6) and nothing ready-only; the legal query leaves the state dump
+equal; `move_to 66 31` for fortified warrior 1002 and `move 67 35` for sleeping worker 1628 are accepted, the units move and
+are awake with fortify turns 0. No alert unit existed (NOT RUN). civ5host64 (the standalone host process) is CL24's by hash
+and does not carry the rule.
+
+### 2. The client's snapshot inside a returned decision (row 58, C5t Q1)
+
+The calls of C5t's `sv_snapshot.lua` are admitted as decision reads (`cl25SnapshotRead`): const getters by name, and the
+per-team reads (`Plot.IsRevealed/IsVisible/GetRevealed*/GetResourceType`, `Unit.IsInvisible`) only for a team slot
+`0..MAX_TEAMS-1` without the debug form. In the returned mandatory choice outside an answer (`cl15ChoiceIdle`) and in the
+leader/reply window outside a response; `UI.GetHeadSelectedUnit` also in the leader/reply window. The core declares them
+(`decision_snapshot_reads`, `window_reads`); the CL8 census of unlisted natives at T128 admits only declared names and still
+requires every other native to be refused (state25-01 stopped on it before the declaration — build-02).
+
+Measured (state25-03): the snapshot as delivered inside the T130 mandatory choice and the T131 leader message (player 16,
+state 28): ok, 19,588 plots, **0 refusals, state equal** in both. So the client can draw a fresh snapshot in a decision
+instead of `stale_in_decision`.
+
+### 3. TechPanel's building tooltip (row 59) — not yet 0 refusals
+
+Admitted: `Player.GetTradeBuildingModifier`, `Game.IsWorldWonderClass` (BuildingClasses IDs), and the next two the
+census found (state25-02): `Game.GetStartEra`, `Player.GetNumTimesAccomplishmentCompleted` (Accomplishments IDs). T130
+census 48/48, state equal. On the final bundle the tooltip goes on to its production lines and meets
+`Player.GetBuildingClassMaking`, `Player.GetBuildingClassCount`, `Player/City.GetBuildingProductionNeeded` (not admitted)
+and a probe-harness `Locale.Lookup` argument check. M4 is not blocked.
+
+### 4. M4 to T140 on the final bundle and the repeat pair
+
+state25-03 (final bundle, 10:46–11:30): T130 → T140 PASS through the client's path (TechTree at T134), T140 state
+`a9ef66f3…` (= CL24's state24-02), private save and fresh-process reload equal by the row-47 rule (reload `4f048e3b…` =
+the continuing game after the load path's post-load step; observation equal). Repeat: state25-04 (final bundle, 12:46–13:47) equals state25-03 in every compared field (repeat.py: commands, delivered events, flushes, states, refusals, raw pair deltas, M4 decisions/commands, save and reload hashes; final `state_step_37` `2a92ecb8…`) — **EQUAL**. state25-02 (build-02) vs
+state25-03: equal in every field except the delivered frames' TechPanel refusal names (the admission change).
+
+### 5. Regressions
+
+**PASS 2 / FAIL 1 / NOT RUN 157** of 160 (CL24's 151 NOT RUN rows: 2 / 1 / 148; CL24's 9 PASS rows not queued; cl2 outside the batch). One native slot, cl25-batch-1 started 11:30:44 local, 3 h 01 min before the 14:32 deadline (rule ≥ 2.5 h kept), cap 13:20. Rows ran long (trade-edit-full 24 min, trade-embassy 38 min, both PASS). At 12:46:40 the session's 2-hour background limit stopped the bash wrapper that had queued the batch at 10:47 (it waited for state25-03), and the batch process ended with it: **trade-embassy-duplicate was cut after 836 s** (its disk-gate PowerShell failed to start, 0xC0000142) and is recorded FAIL — an interruption of the run, not a measured product failure; the rest NOT RUN. The one slot then went to the repeat run state25-04; the batch was not restarted. Ledger `E:\civ5-cl25-20261020\workinal-ledger.json` (receipt host/work/cl8/cl25-batch-1/summary.json).
+
+### 6. Bundle
+
+`E:\civ5-cl25-20261020\host-out\cl25`: civ5core64 `ed4fb2a2…` (build-05, the only rebuilt binary; its pdb, lib and
+build.json differ); civ5host64 `f32a7043…`, CvGameCore_Expansion2 `5acc5e02…`, r1_lua `6811db72…`, r1_sqlite `2e6fcab7…`,
+zlib1 `cb7ab378…` and the other pdbs/libs equal cl24's by hash (`reuse_cl24.py` from `E:\civ5-bundles\cl24`). SHA256SUMS
+with bare names. Earlier packages kept: `cl25-build01` (`9c9d1bad…`), `cl25-build02` (`8e4360d3…`).
+
+### Reproduction
+
+`cl25_probe`: `prepare.py`, `reuse_cl24.py`, `prepare_regressions.py` (host/work/historical → `E:\civ5-cl10-20261016\historical`,
+read only); build `build.py --name build-05 --jobs 2 db_x64 civ5core64 civ5core64-link-final`, package `finish.py build-05`.
+Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL25_BUNDLE` absolute (reads C5t's `sv_snapshot.lua` from the C5t
+worktree, else main). Repeat: `repeat.py A B`. Evidence: `evidence25.py --status S --run N… --repeat R --ledger L`.
+Regressions: `regressions.py --workers 1 --bundle … --out … --deadline-utc …`, then `ledger.py --batch …/summary.json`.
