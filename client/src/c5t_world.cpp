@@ -181,35 +181,46 @@ class MapClick {
             require(worldScene && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty(), "C5t map click needs the idle live world");
             frame("before");
             J legal = core(lua, "civ5core_legal_commands"); report["turn"] = legal["turn"];
-            // First own unit (snapshot order) alone on a visible on-screen plot with a legal adjacent move whose target is
-            // also on screen and not HUD-owned at either point.
+            // The core offers moves for the head-selected unit only, so each candidate (an own unit alone on a visible,
+            // on-screen, non-city plot, snapshot order) is selected by a map click first; the first one whose fresh offers
+            // include an on-screen move target is moved. Adjacent targets (a single-step "move" offer exists) come first.
             int player = (int)worldSnapshot["active_player"].num(), unit = -1, ux = 0, uy = 0, tx = 0, ty = 0;
-            J considered = J::array(), &census = report["move_offers"]; census = J::object();
-            for (size_t c = 0; c < legal["commands"].a.size(); ++c) {
-                const J &o = legal["commands"][c]; std::string t = o["type"].str();
-                if (t == "move" || t == "move_to") census[o["unit"].dump()+" "+t] = census[o["unit"].dump()+" "+t].num() + 1;
-            }
+            J considered = J::array();
             for (size_t i = 0; i < worldSnapshot["plots"].a.size() && unit < 0; ++i) {
                 const J &p = worldSnapshot["plots"][i]; int own = 0, id = -1;
                 for (size_t u = 0; u < p["units"].a.size(); ++u) if (p["units"][u]["owner"].num() == player) { ++own; id = (int)p["units"][u]["id"].num(); }
-                if (own) { J c = J::object(); c["unit"] = id; c["own"] = own; c["plot"] = numbers(p["x"].num(), p["y"].num()); c["city"] = p.has("city"); c["screen"] = screen((int)p["x"].num(), (int)p["y"].num()).json(); considered.add(c); }
-                if (own != 1 || !p["visible"].boolean() || p.has("city")) continue;
-                Vec from = screen((int)p["x"].num(), (int)p["y"].num());
-                if (from.x < 0 || from.y < 0 || from.x >= renderer.width || from.y >= renderer.height) continue;
-                for (size_t c = 0; c < legal["commands"].a.size(); ++c) {
-                    const J &o = legal["commands"][c];
-                    if ((o["type"].str() != "move" && o["type"].str() != "move_to") || o["unit"].num() != id) continue;
-                    Vec to = screen((int)o["x"].num(), (int)o["y"].num());
-                    if (to.x < 0 || to.y < 0 || to.x >= renderer.width || to.y >= renderer.height) continue;
-                    unit = id; ux = (int)p["x"].num(); uy = (int)p["y"].num(); tx = (int)o["x"].num(); ty = (int)o["y"].num(); break;
+                if (!own) continue;
+                int x = (int)p["x"].num(), y = (int)p["y"].num(); Vec from = screen(x, y);
+                J c = J::object(); c["unit"] = id; c["own"] = own; c["plot"] = numbers(x, y); c["city"] = p.has("city"); c["screen"] = from.json();
+                if (own != 1 || !p["visible"].boolean() || p.has("city") || from.x < 0 || from.y < 0 || from.x >= renderer.width || from.y >= renderer.height) {
+                    c["skipped"] = "not a single visible own unit on screen outside a city"; considered.add(c); continue;
                 }
+                J select = press("select-" + J(id).dump(), from, false);
+                c["hud_consumed"] = select["hud_consumed"]; c["selected"] = select["selection_after"]["id"].num() == id;
+                if (!c["selected"].boolean()) { c["skipped"] = "map click did not select it"; considered.add(c); continue; }
+                J fresh = core(lua, "civ5core_legal_commands"); std::set<std::string> adjacent; J chosen;
+                for (size_t k = 0; k < fresh["commands"].a.size(); ++k) {
+                    const J &o = fresh["commands"][k];
+                    if (o["type"].str() == "move" && o["unit"].num() == id) adjacent.insert(o["x"].dump() + "," + o["y"].dump());
+                }
+                int offers = 0;
+                for (int pass = 0; pass < 2 && chosen.type == J::Null; ++pass)
+                    for (size_t k = 0; k < fresh["commands"].a.size(); ++k) {
+                        const J &o = fresh["commands"][k];
+                        if ((o["type"].str() != "move_to" && o["type"].str() != "move") || o["unit"].num() != id) continue;
+                        if (!pass) ++offers;
+                        if (!pass && !adjacent.count(o["x"].dump() + "," + o["y"].dump())) continue;
+                        Vec to = screen((int)o["x"].num(), (int)o["y"].num());
+                        if (to.x < 0 || to.y < 0 || to.x >= renderer.width || to.y >= renderer.height) continue;
+                        chosen = o; break;
+                    }
+                c["move_offers"] = offers; considered.add(c);
+                if (chosen.type == J::Null) continue;
+                unit = id; ux = x; uy = y; tx = (int)chosen["x"].num(); ty = (int)chosen["y"].num();
             }
             report["considered"] = considered;
-            require(unit >= 0, "C5t map click: no own single unit with an on-screen legal move");
+            require(unit >= 0, "C5t map click: no own unit selectable on the map with an on-screen legal move");
             report["unit"] = unit; report["from"] = numbers(ux, uy); report["to"] = numbers(tx, ty);
-            J select = press("select", screen(ux, uy), false);
-            require(!select["hud_consumed"].boolean(), "C5t map click: the HUD owns the unit's screen point");
-            require(select["selection_after"]["id"].num() == unit, "C5t map click did not select the clicked unit: " + select["location_select"].dump());
             frame("selected");
             J move = press("move", screen(tx, ty), true);
             require(move["commands"].a.size() == 1 && move["commands"][0]["outcome"].str() == "ok", "C5t map move command not accepted");
