@@ -2675,11 +2675,13 @@ CL23 answers decision 153: the client's engine requests (C5s), InfoAddict's last
 bundle, the reply window's other shapes and the regression remainder. Rows 48 (amended), 52–53 of the single resume table
 in [CONTRACT](../CONTRACT.md); the bounded [evidence](../../stand/evidence/cl23-repeat-turnyear.json) indexes the runs.
 
-### 0. C5s requests
+### 0. C5s requests (row 54)
 
-`client/spec/c5s-open-questions.md` (C5s worktree, read at 01:31 and hourly after) has no «CL-запрос» line: Q1 is the
-client's wiring of row 48 (dispatch, BackButton → `UI.RequestLeaveLeader`), Q2 a client fix (`m3ContinueTurn` carries the
-blocking type), Q3 the client's projection fixture. Closed 0/0.
+`client/spec/c5s-open-questions.md` (C5s worktree) had no engine request at 01:31 and 03:34; at 04:12 C5s added Q4/Q5
+"CL requests" (ten refusals in the returned choice; request 1, TechButtonInclude.lua:154 `Player.GetCivilizationBuilding`,
+stops M4 at T134 in the TechTree display). My watcher matched only the literal «CL-запрос» and I read it at 04:31, after
+the final bundle, the pair and the regression batch: closed **1/10** (request 3 = `Game.GetTurnYear`, row 52). Row 54 holds the
+admission design from the VP source for the other nine (argument checks where VP indexes unchecked); NOT RUN.
 
 ### 1. `Game.GetTurnYear` in the returned choice (row 52)
 

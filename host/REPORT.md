@@ -5,8 +5,9 @@ InfoAddict's last refusal, a repeat pair on the final bundle, the reply window's
 remainder. Details: [core/README.md](core/README.md#cl23); rows 48 (amended), 52–53 in the single table of
 [CONTRACT](CONTRACT.md); evidence `stand/evidence/cl23-repeat-turnyear.json`.
 
-- **C5s requests: 0/0** — `client/spec/c5s-open-questions.md` (read at 01:31 and hourly after) has no «CL-запрос» line
-  (Q1 client wiring of row 48, Q2 a client fix, Q3 the client's projection fixture).
+- **C5s requests: 1/10.** Q5 "CL requests" appeared at 04:12 (read 04:31, after the bundle/pair/regressions; my watcher
+  matched only «CL-запрос»): request 3 is `Game.GetTurnYear` (row 52, closed); the other nine are NOT RUN with an admission
+  design in row 54 — request 1 (`Player.GetCivilizationBuilding`, TechTree display) **stops the client's M4 at T134**.
 - **`Game.GetTurnYear` (row 52): admitted with measurement.** InfoAddictHistoricalData's `ActivePlayerTurnStart` listener
   in the returned choice: refusal 1 → 0, its follow-on Lua error gone; 0 refusals over all seven chain contexts (R129
   frame and M4 run); T140 state unchanged `f60016c3…`.
