@@ -19,3 +19,33 @@ Engine requests are marked **CL-запрос** (the engine session greps for it;
   buttons as "ownership unresolved". The 12-entry rejection list was filled by the drawn-order researched buttons
   ("no click callback"), which hid the real reason in C5t.
 - **Fix:** `techtree.xml` and `eventchoicepopupcity.xml` (the T139 chooser, same omission) are screen-HUD owned.
+
+## Q2. The T134 TechButton click inside the returned choice: the engine's own `Network.SendResearch` (no request)
+
+- With the TechTree drawn (Q1), m4a (cl24) clicked the Optics TechButton (`TechSelected` → `Network.SendResearch`) and
+  stopped: "submit is unavailable inside a pending response handler". The client's `Network.SendResearch` provider
+  submitted a plain command, which the core refuses inside the response transaction.
+- CONTRACT row 55 (CL24) stages the click through the engine's CL9 `Network.SendResearch` (host/core
+  lua_bridge_choices.cpp `cl9Network`). The client now hands the call to that function when the returned decision is a
+  mandatory choice (client/src/loaded.cpp), as it already does for `SendUpdateCityCitizens` (row 30). Outside a
+  returned choice the CL3 legal-command path is unchanged.
+- m4b (cl24): `m4-T134-3-research` → TechButton void1 12 (Optics) → one `research_choice`, outcome ok (choice response 6);
+  M4 continues: T135 production, T136, T137 production.
+
+## Q3. CL-запрос: `UI.SelectCity` in the returned production choice (CityView.lua:1189) stops M4 at T138
+
+- **Measured** (m4b, cl24, T138): the production notification opens CityView; the client clicks the first original list
+  item (Button void 0/132). EUI CityView.lua:1178 `g_SelectionListCallBacks.Button[Mouse.eLClick]` runs
+  `handleBuildOrder` and then, because the popup was CHOOSEPRODUCTION (`g_isButtonPopupChooseProduction`) and another
+  own city has an empty order queue, calls `UI.SelectCity(cityX)` and `UI.LookAtSelectionPlot()` (1187–1190).
+- `UI.SelectCity` has no provider: the client's native-UI entry fails with "CL-C4G-UI-SELECTION: provider unavailable
+  for UI.SelectCity (C4-NATIVEUI-10)", the original handler fails, and the C5b click check stops M4 ("C5b original Lua
+  handler failed"). C4-NATIVEUI-10 requires forwarding selection to the shared core; neither cl24 nor cl25 installs
+  `UI.SelectCity` (the CL9 window admits `DoSelectCityAtPlot`, not `SelectCity`). The client does not invent it.
+- **CL-запрос:** admit `UI.SelectCity(city)` for an own, non-puppet city inside the returned production choice
+  (the answer transaction, after the staged `production_push`), with the native effect (head-selected city = that city,
+  the city screen follows it, as `DoSelectCityAtPlot`), and measure it on this T138 path: the second city's
+  CHOOSEPRODUCTION then answers through the same CityView list. Also `UI.LookAtSelectionPlot` in that window (the client
+  records camera requests as NOT RUN). Please answer with a contract row.
+- **Consequence on cl24:** M4 = 8/10 (T130–T137 answered, T134 TechTree included); T138–T140 (T139 city event, (7,12)
+  Back), the T140 save, both reloads and the repeat pair are NOT RUN on the T140 path.

@@ -24,7 +24,7 @@ def main():
                 for block in iter(lambda: f.read(1 << 20), b''):
                     digest.update(block)
             out.write(f'{digest.hexdigest()} {path.stat().st_size} {path.relative_to(STORAGE)}\n')
-            if path.name in KEEP or path.suffix == '.png' and ('techtree' in path.name or 'T14' in path.name):
+            if path.name in KEEP or path.suffix == '.png' and path.parent.name == 'out' and path.name.startswith(('m3-frame-m4-', 'c5t-map-', 'm4-frame-')):
                 shutil.copy2(path, kept / path.name)
     shutil.rmtree(root, onerror=lambda f, p, e: (os.chmod(p, stat.S_IWRITE), f(p)))
     print('pruned', name)

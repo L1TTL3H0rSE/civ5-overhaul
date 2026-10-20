@@ -15,7 +15,7 @@ from sv_storage import write
 def main():
     out, name = Path(sys.argv[1]), sys.argv[2]
     patterns = sys.argv[3:] or ['m3-frame-*.png', 'm4-frame-*.png', 'm2-frame-*.png', 'c5t-map-*.png']
-    target = REPO / 'host/work/astra/20261020-c5t' / name
+    target = REPO / 'host/work/astra' / ('20261020-c5u' if REPO.name == 'civ5-c5u' else '20261020-c5t') / name
     assert target.parent.parent.resolve().drive.upper() == 'E:', 'previews belong on E:'
     target.mkdir(parents=True, exist_ok=True)
     rows = []
