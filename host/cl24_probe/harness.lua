@@ -122,6 +122,15 @@ if Locale and not CL16LocaleWrapped then
 	Locale.ConvertTextKey = function(key, ...) if type(key) == 'number' then key = tostring(key) end return convert(key, ...) end
 end
 if Locale and not Locale.Lookup then Locale.Lookup = Locale.ConvertTextKey end
+-- CL24: the exe's text-length services EUI TechTree reads at load (TechTree.lua:100, 362); UTF-8 characters, presentation only.
+if Locale and not Locale.Length then
+	Locale.Length = function(s) local n = 0; for _ in tostring(s):gmatch('[^\128-\191]') do n = n + 1 end; return n end
+	Locale.TruncateString = function(s, n, ellipsis)
+		s = tostring(s); if Locale.Length(s) <= n then return s end
+		local cut = 0; for i = 1, #s do if not s:sub(i, i):find('[\128-\191]') then cut = cut + 1; if cut > n then return s:sub(1, i - 1)..(ellipsis and '...' or '') end end end
+		return s
+	end
+end
 LuaEvents = LuaEvents or eventTable('LuaEvents')
 -- CL16: the probe root has no GameEvents table; registrations are inert here (never fired by the probe).
 GameEvents = GameEvents or eventTable('GameEvents')
