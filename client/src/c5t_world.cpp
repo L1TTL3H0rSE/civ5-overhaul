@@ -113,6 +113,17 @@ int c5tLocationSelect(LuaHost &lua, lua_State *L) {
 // handlers (CP InGame.lua InputHandler: SELECTION LButtonUp = ClickSelect -> UI.LocationSelect). A right button release
 // the Lua leaves unhandled is the engine's selection-list move: the one current legal "move" offer of the head unit to
 // the hovered plot, submitted like every HUD command (LuaHost::coreCommand).
+// A mouse message no control consumed (UI::mouse decided by hit area) goes to the contexts' input handlers in the
+// UI::input order; ConsumeMouse already acted in the hit test, so here it does not end the delivery (it does for keys).
+static Node *inputHandlers(UI &ui, Node *n, unsigned msg, int wp, int lp, bool &handled) {
+    if (!n->visible()) return NULL;
+    for (size_t i = n->children.size(); i > 0; --i) { Node *h = inputHandlers(ui, n->children[i - 1], msg, wp, lp, handled); if (handled) return h; }
+    if (ui.hooks && n->handlers.count("input")) {
+        J a = J::array(); a.add(msg); a.add(wp); a.add(lp);
+        if (ui.hooks->invoke(n, n->handlers["input"], a).boolean()) { handled = true; return n; }
+    }
+    return NULL;
+}
 class MapClick {
     UI &ui; LuaHost &lua; Renderer &renderer; J report;
     Vec screen(int x, int y) { return svScreen(svCenter(x, y, (int)worldSnapshot["height"].num()), Vec(renderer.width, renderer.height), svPair(worldCamera["pan"]), worldCamera["zoom"].num()); }
@@ -136,7 +147,11 @@ class MapClick {
         bool hud = !right && ui.mouse(receiver, down, logical, Rect(0, 0, ui.screen.x, ui.screen.y));
         hud = (!right && ui.mouse(receiver, up, logical, Rect(0, 0, ui.screen.x, ui.screen.y))) || hud;
         row["hud_consumed"] = hud; bool handled = false;
-        if (!hud) { ui.input(receiver, down, 0, (int)l); handled = ui.input(receiver, up, 0, (int)l); }
+        if (!hud) {
+            bool any = false; Node *first = inputHandlers(ui, receiver, down, 0, (int)l, any);
+            row["down_handler"] = first ? J(first->instance) : J();
+            Node *h = inputHandlers(ui, receiver, up, 0, (int)l, handled); row["up_handler"] = h ? J(h->instance) : J();
+        }
         lua.pump(); row["lua_handled"] = handled;
         row["callbacks"] = J::array();
         for (size_t i = calls; i < lua.calls.a.size(); ++i) if (lua.calls[i]["api"].str() == "Lua.callback" && row["callbacks"].a.size() < 16) row["callbacks"].add(lua.calls[i]);
