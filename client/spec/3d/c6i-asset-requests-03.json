@@ -1,0 +1,393 @@
+{
+  "schema": "C6i-catalog-1",
+  "provenance": "DATA",
+  "requests": [
+    {
+      "request": "FX_Triggers_PL_IND_Mine_Hill.ftsxml",
+      "key": "fx_triggers_pl_ind_mine_hill.ftsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_ind_mine_hill.ftsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_ind_mine_hill.ftsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "FX_Triggers_PL_MED_Mine_Hill.ftsxml",
+      "key": "fx_triggers_pl_med_mine_hill.ftsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_med_mine_hill.ftsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_med_mine_hill.ftsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Mine/Modern/Hill/Mine_Mod_hill_generic/HB_IND_Mine_Hill.fxsxml",
+      "key": "hb_ind_mine_hill.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "HB_IND_Mine_Hill.gr2",
+      "key": "hb_ind_mine_hill.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Mine/Medieval/Hill/Mine_Med_hill_generic/HB_MED_Mine_Hill.fxsxml",
+      "key": "hb_med_mine_hill.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "HB_MED_Mine_Hill.gr2",
+      "key": "hb_med_mine_hill.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Plantation/Industrial/Sugar/HB_Plantation_IND_Sugar.fxsxml",
+      "key": "hb_plantation_ind_sugar.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "HB_Plantation_IND_Sugar.gr2",
+      "key": "hb_plantation_ind_sugar.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Plantation/Medieval/Sugar/HB_Plantation_MID_Sugar.fxsxml",
+      "key": "hb_plantation_mid_sugar.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "HB_Plantation_MID_Sugar.gr2",
+      "key": "hb_plantation_mid_sugar.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Mine/Modern/Hill/Mine_Mod_hill_generic/IND_Mine_Hill.fxsxml",
+      "key": "ind_mine_hill.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "IND_Mine_Hill.gr2",
+      "key": "ind_mine_hill.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Mine/Medieval/Hill/Mine_Med_hill_generic/MED_Mine_Hill.fxsxml",
+      "key": "med_mine_hill.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "MED_Mine_Hill.gr2",
+      "key": "med_mine_hill.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Farms/Medieval/Medieval_Farm1.fxsxml",
+      "key": "medieval_farm1.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Medieval_Farm1.gr2",
+      "key": "medieval_farm1.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Farms/Medieval/Medieval_Farm2.fxsxml",
+      "key": "medieval_farm2.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Medieval_Farm2.gr2",
+      "key": "medieval_farm2.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Farms/Medieval/Medieval_Farm3.fxsxml",
+      "key": "medieval_farm3.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Medieval_Farm3.gr2",
+      "key": "medieval_farm3.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Mine_Generic_Decal_D.dds",
+      "key": "mine_generic_decal_d.dds",
+      "candidates": [
+        "game/Resource/DX9/MiscTextures.fpk::mine_generic_decal_d.dds"
+      ],
+      "winner": "game/Resource/DX9/MiscTextures.fpk::mine_generic_decal_d.dds",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Mine_Generic_Decal_H.dds",
+      "key": "mine_generic_decal_h.dds",
+      "candidates": [
+        "game/Resource/DX9/ImprovementTextures.fpk::mine_generic_decal_h.dds"
+      ],
+      "winner": "game/Resource/DX9/ImprovementTextures.fpk::mine_generic_decal_h.dds",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Mine_Generic_Decal_S.dds",
+      "key": "mine_generic_decal_s.dds",
+      "candidates": [
+        "game/Resource/DX9/ImprovementTextures.fpk::mine_generic_decal_s.dds"
+      ],
+      "winner": "game/Resource/DX9/ImprovementTextures.fpk::mine_generic_decal_s.dds",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Farms/Modern/Modern_Farm1.fxsxml",
+      "key": "modern_farm1.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::modern_farm1.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::modern_farm1.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Modern_Farm1.gr2",
+      "key": "modern_farm1.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::modern_farm1.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::modern_farm1.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Farms/Modern/Modern_Farm2.fxsxml",
+      "key": "modern_farm2.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::modern_farm2.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::modern_farm2.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Modern_Farm2.gr2",
+      "key": "modern_farm2.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::modern_farm2.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::modern_farm2.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Farms/Modern/Modern_Farm3.fxsxml",
+      "key": "modern_farm3.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::modern_farm3.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::modern_farm3.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Modern_Farm3.gr2",
+      "key": "modern_farm3.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::modern_farm3.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::modern_farm3.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Mine/Modern/Hill/Mine_Mod_hill_generic/PL_IND_Mine_Hill.fxsxml",
+      "key": "pl_ind_mine_hill.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "PL_IND_Mine_Hill.gr2",
+      "key": "pl_ind_mine_hill.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Mine/Medieval/Hill/Mine_Med_hill_generic/PL_MED_Mine_Hill.fxsxml",
+      "key": "pl_med_mine_hill.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "PL_MED_Mine_Hill.gr2",
+      "key": "pl_med_mine_hill.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "PL_Mine_Generic_Decal_D.dds",
+      "key": "pl_mine_generic_decal_d.dds",
+      "candidates": [
+        "game/Resource/DX9/MiscTextures.fpk::pl_mine_generic_decal_d.dds"
+      ],
+      "winner": "game/Resource/DX9/MiscTextures.fpk::pl_mine_generic_decal_d.dds",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Plantation/Industrial/Sugar/PL_Plantation_IND_Sugar.fxsxml",
+      "key": "pl_plantation_ind_sugar.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "PL_Plantation_IND_Sugar.gr2",
+      "key": "pl_plantation_ind_sugar.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Plantation/Medieval/Sugar/PL_Plantation_MID_Sugar.fxsxml",
+      "key": "pl_plantation_mid_sugar.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "PL_Plantation_MID_Sugar.gr2",
+      "key": "pl_plantation_mid_sugar.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Plantation/Industrial/Sugar/Plantation_IND_Sugar.fxsxml",
+      "key": "plantation_ind_sugar.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Plantation_IND_Sugar.gr2",
+      "key": "plantation_ind_sugar.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Assets/Buildings/Improvements/Plantation/Medieval/Sugar/Plantation_MID_Sugar.fxsxml",
+      "key": "plantation_mid_sugar.fxsxml",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.fxsxml"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.fxsxml",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Plantation_MID_Sugar.gr2",
+      "key": "plantation_mid_sugar.gr2",
+      "candidates": [
+        "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.gr2"
+      ],
+      "winner": "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.gr2",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    },
+    {
+      "request": "Sugar_DIFF.dds",
+      "key": "sugar_diff.dds",
+      "candidates": [
+        "game/Resource/DX9/MiscTextures.fpk::sugar_diff.dds"
+      ],
+      "winner": "game/Resource/DX9/MiscTextures.fpk::sugar_diff.dds",
+      "qualification": "sole installed packed candidate; live package admission not measured"
+    }
+  ]
+}

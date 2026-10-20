@@ -69,11 +69,13 @@
     "asset_identities": [
       "c6i-assets-01.json",
       "c6i-assets-02.json",
-      "c6i-assets-03.json"
+      "c6i-assets-03.json",
+      "c6i-assets-04.json"
     ],
     "asset_requests": [
       "c6i-asset-requests-01.json",
-      "c6i-asset-requests-02.json"
+      "c6i-asset-requests-02.json",
+      "c6i-asset-requests-03.json"
     ],
     "terrain_pieces": [
       "c6i-terrain-pieces-01.json",
@@ -94,7 +96,8 @@
     "fxsxml_dependencies": [
       "c6i-dependencies-01.json",
       "c6i-dependencies-02.json",
-      "c6i-dependencies-03.json"
+      "c6i-dependencies-03.json",
+      "c6i-dependencies-04.json"
     ],
     "models": [
       "c6i-models.json"
@@ -3422,6 +3425,21 @@
       "path": "c6i-shader-identities.json",
       "bytes": 35825,
       "sha256": "e57094d4dab24535402b0a73a293a95f688671c1257c79cf3463de8c2d610dfb"
+    },
+    {
+      "path": "c6i-assets-04.json",
+      "bytes": 12630,
+      "sha256": "7ed682bc32e20b0f8da77247d1de690a22bc8b46c63e79648ff1e5b493bb506a"
+    },
+    {
+      "path": "c6i-asset-requests-03.json",
+      "bytes": 17659,
+      "sha256": "1484f0dfc07ba14c385a80743d16e3a2bdfd838a97e9f6bd54e563cce8b860cd"
+    },
+    {
+      "path": "c6i-dependencies-04.json",
+      "bytes": 54107,
+      "sha256": "9f1d2aefc533c6e6409a0f115966a90765c74581265d5e72d8b46aea7b9ec5d8"
     }
   ],
   "catalog_hash_encoding": "UTF-8 after CRLF-to-LF normalization for repository catalog documents only; asset SHA-256 hashes always describe original raw source bytes."

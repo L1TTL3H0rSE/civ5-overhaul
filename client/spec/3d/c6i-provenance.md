@@ -23,7 +23,7 @@ Source aliases are `game/`, `mods/`, `owner/`, `save/`, `vp-src/` and `corpus/`.
 
 ## DATA coverage
 
-The read-only inventory indexed **147 FPK containers and 30,557 entries**. This is an inventory denominator, not a claim that every installed entry was semantically decoded. Published closure contains **4,078 file identities and 2,230 logical asset requests**, including the four-file correction below. No original game asset bytes are included in the commits.
+The read-only inventory indexed **147 FPK containers and 30,557 entries**. This is an inventory denominator, not a claim that every installed entry was semantically decoded. Published closure contains **4,121 file identities and 2,273 logical asset requests**, including the trigger correction and eighteen-model supplement below. No original game asset bytes are included in the commits.
 
 | Catalog | Established content | Limit |
 |---|---|---|
@@ -33,7 +33,7 @@ The read-only inventory indexed **147 FPK containers and 30,557 entries**. This 
 | [Materials](c6i-materials.json) | Two independently identified 41-row TerrainDef tables and their authored columns | A candidate/eligible table is not an observed graphics-package winner |
 | [Settings](c6i-settings.json) | Thirteen coast styles, nine character files, forest settings, eighteen fluid-fog settings, two ice profiles, ten decal parent groups, distance-fog RGB | Raw units are retained where world/time interpretation is unknown |
 | [Landmarks](c6i-landmarks-01.json) | 631 scoped candidate rows from 667 effective ArtDefine_Landmarks rows | Exact-tag joins retain predicates; ART_DEF_RESOURCE_ALL does not draw all generic improvements |
-| `c6i-dependencies-*.json` | 515 FXSXML declarations and their referenced files | Sixteen unresolved asset requests remain explicit; authoring references need not be runtime requirements |
+| `c6i-dependencies-*.json` | 533 FXSXML declarations and their referenced files | Sixteen unresolved asset requests remain explicit; authoring references need not be runtime requirements |
 | [Model metadata](c6i-models.json) | Ten model graphs: eight forest/jungle `_2` variants, roads/railroads and bridges; names, mesh counts and material references | No vertices, animation curves or original mesh data are distributed; bounds do not establish world widths |
 | [Resource icons](c6i-resource-icons.json) | Twenty-four relevant atlas rows and texture identities | UI atlases are separate from 3D models and icon-toggle state |
 | [Table source candidates](c6i-table-sources.json) | 101 hashed XML/SQL candidates plus the actual effective DB identity | SQL was not replayed; candidate files do not prove effective execution order |
@@ -67,6 +67,37 @@ The 18 top-level model gaps remain. Knowledge, DB rows, improvement/route
 candidates, generation/wrap and G02 negative cases are unchanged; S2a's asset result is semantically unchanged.
 Both existing S2 test suites pass with the real staged client DB, including A07. This is catalog-to-consumer
 verification; native and visual acceptance remain NOT RUN. No DB profile, captured height or selection rule changed.
+
+### 20 October: the eighteen model closures requested by S2b
+
+The next supplement follows the eighteen top-level requests left by the actual G03 consumer: six farm models,
+six generic hill-mine models and six sugar-plantation models. Each exact FXSXML is present in
+`game/Resource/Common/ImprovementModels.fpk`. Their 247 authored file declarations reference 106 distinct keys;
+81 were already cataloged. The eighteen models and 25 new dependency keys add 43 requests and hashed identities.
+The three new shards contain metadata only; existing shards and request results are unchanged.
+
+The pinned client DB (`91a08161…`) and the preserved export of C6i's historical DB (`0e65f626…`) have identical
+multisets of all nine S2 landmark fields: 667 rows, including duplicate counts, with no float32 normalization
+needed. Reapplying C6i's original ResourceType filter reproduces its 631 published rows and row IDs. Thus these
+gaps came from the catalog's scoped seed set. This is equality of that table projection, not interchangeability
+of the whole databases; today's cache is not substituted for the historical source. No DB profile, landmark
+row, row ID or effective selection rule is changed by the supplement.
+
+All 43 new keys have one exact installed packed candidate and no loose or imported alternative. Live package
+admission remains unmeasured. Existing multiple-package requests retain their ambiguity: the two identical-payload
+environment textures and the differing-payload irradiance texture keep `winner: null`. No alias is introduced.
+
+The full unchanged S2b command reproduces the independently reviewed G03/A07 result: all eighteen top-level gaps
+close, G03's unresolved count falls from 20 to 2, and A07 has 23 closed rows out of the same 36 excluded rows.
+The thirteen remaining rows are unchanged. G03 still lacks the whale breach trigger and pillaged olive texture;
+the Gibraltar heightmap and Uluru PSD negative cases also remain unchanged. Knowledge, S2a asset semantics,
+generation/wrap, installed names, improvement/route joins and unchosen-row annotations are preserved.
+
+**Integration pending:** the existing S2 tests still contain two historical absence expectations (Farm1 and
+A07's old count of five). They fail with the new data and require the implementation owner's bounded update
+described in the handoff before combined acceptance. Source review, C6i validation and the full S2b command pass;
+this is not a claim that the complete test suite or a renderer has accepted the supplement. Native row selection,
+asset admission, effect playback and visual acceptance remain open.
 
 ## Static analysis by area
 
