@@ -1,4 +1,4 @@
-"""Verify finalized one-slot receipts against the frozen final CL25 bundle."""
+"""Verify finalized one-slot receipts against a frozen bundle (CL26: batch 1 on cl25-base, batch 2 on cl26)."""
 import argparse
 import json
 from pathlib import Path
@@ -64,7 +64,8 @@ def harness_not_run(report,batches):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--batch',type=Path,action='append',required=True)
-    parser.add_argument('--name',default='final-ledger');args=parser.parse_args();configure()
+    parser.add_argument('--name',default='final-ledger')
+    parser.add_argument('--manifest',default='final-source-manifest.json');args=parser.parse_args();configure()
     ledger.result=result
     # CL20: cl9-readbacks's expected refusal inventory was updated twice (CL19/CL20 choice-window admissions, CONTRACT
     # rows 30-33); its attempts before the final body (batches 1 and 2) are recorded as superseded, not combined.
@@ -84,7 +85,7 @@ def main():
         if not condition and message=='Artifact changed: '+readbacks:versions.add('changed');return
         return require(condition,message)
     cl3.require=tolerant
-    try:report=ledger.combine([p.resolve() for p in args.batch],WORK/'final-source-manifest.json')
+    try:report=ledger.combine([p.resolve() for p in args.batch],WORK/args.manifest)
     finally:cl3.read=read;cl3.require=require
     report['readbacks_versions']=dict(final=cl3.info(readbacks),note='cl9 rows of earlier batches ran with the pre-CL20 readbacks.py (git '+
         'abc7833); only its expectation lists changed; tolerated for this one file' if versions else 'unchanged')

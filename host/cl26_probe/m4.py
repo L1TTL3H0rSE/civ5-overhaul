@@ -473,6 +473,46 @@ def q4_moves(core, out):
 
 
 
+def select_city(core, out, action):
+    """CL26 (C5u Q3, row 60): EUI CityView.lua:1178-1190 inside the returned production choice, staged through the same
+    bridge as the client's list click: Game.CityPushOrder (the policy's production_push), then UI.SelectCity(the next own
+    city with an empty queue) and UI.LookAtSelectionPlot(). Refused forms first (nothing submitted, state equal)."""
+    t = action['request'].split()
+    city, order, flags, symbol = int(t[5]), int(t[7]), int(t[8]), t[9]
+    other = core.execute('for c in Players[0]:Cities() do if c:GetID()~=%d and c:GetOrderQueueLength()==0 and not c:IsPuppet() '
+                         'then return c:GetID() end end return -1' % city, 1)[0]
+    value = dict(status='RUNNING', policy_command=action['request'], city=city, other=other, look_at=core.execute('return UI.LookAtSelectionPlot~=nil', 1)[0])
+    if other is None or other < 0: return dict(value, status='NOT RUN', reason='no other own city with an empty queue')
+    push = 'Game.CityPushOrder(Players[0]:GetCityByID(%d),%d,GameInfoTypes[%s],%s,%s,%s)' % (
+        city, order, json.dumps(symbol), *['true' if flags & b else 'false' for b in (1, 2, 4)])
+    foreign = core.execute('for p=1,21 do local pl=Players[p] if pl and pl:IsAlive() then if pl:GetCapitalCity() then return p end end end return -1', 1)[0]
+    log = out / 'core/core_requests.jsonl'
+    def respond(name, body):
+        core.execute('function %s() %s end' % (name, body))
+        lines = len(log.read_text().splitlines()) if log.is_file() else 0
+        m = mark(core); ok, error = core.respond(name)
+        return dict(returned=ok, error=error or None, trace=core.execute(TRACE_SINCE % m, 1)[0],
+                    submitted=[json.loads(l)['request'] for l in log.read_text().splitlines()[lines:]] if log.is_file() else [])
+    before = state_hash(core, out, 'cl26_select_city_refusals_before')
+    value['refused_forms'] = {
+        'foreign city': respond('CL26SelectForeign', push + ';UI.SelectCity(Players[%d]:GetCapitalCity())' % foreign),
+        'no argument': respond('CL26SelectNone', push + ';UI.SelectCity()'),
+        'twice': respond('CL26SelectTwice', push + ';UI.SelectCity(Players[0]:GetCityByID(%d));UI.SelectCity(Players[0]:GetCityByID(%d))' % (other, other)),
+    }
+    after = state_hash(core, out, 'cl26_select_city_refusals_after')
+    value['refusals_ok'] = all(r['returned'] != 1 and not r['submitted'] for r in value['refused_forms'].values())
+    value['refusals_state_equal'] = before == after
+    look = ';UI.LookAtSelectionPlot()' if value['look_at'] else ''
+    value['answer'] = respond('CL26SelectCity', push + ';UI.SelectCity(Players[0]:GetCityByID(%d))' % other + look)
+    value['head_city'] = core.execute('local c=UI.GetHeadSelectedCity();return c and c:GetID() or -1', 1)[0]
+    sub = value['answer']['submitted']
+    value['status'] = 'PASS' if (value['answer']['returned'] == 1 and len(sub) == 2 and sub[0].split()[-6:] == t[-6:]
+        and sub[1].split()[5:7] == [str(other), 'city_select'] and value['head_city'] == other and value['refusals_ok']
+        and value['refusals_state_equal']) else 'FAIL'
+    print('CL26 SelectCity', value['status'], value['answer'], 'head', value['head_city'], 'refusals', value['refusals_ok'], flush=True)
+    return value
+
+
 def requests_census(core, out, legal):
     """CL24 (row 54): the C5s Q5 requests in the first returned mandatory choice (T130, where the client meets them): the
     client's call form admitted, the out-of-bounds forms refused, the state hash unchanged; then the loaded chain
@@ -554,6 +594,18 @@ def run(core, out, report, turns):
                 if 'cl24_requests' not in m4 and getattr(core, 'cl21_chains', False): m4['cl24_requests'] = guarded(requests_census, core, out, legal)
                 if 'cl25_snapshot_choice' not in m4 and getattr(core, 'cl21_chains', False): m4['cl25_snapshot_choice'] = guarded(snapshot, core, out, 'choice')
                 if 'cl21_unitpanel' not in m4: m4['cl21_unitpanel'] = unitpanel(core, out, legal)
+                if (getattr(core, 'cl21_chains', False) and action['type'] == 'production_push' and 'cl26_select_city' not in m4
+                        and reply['turn'] >= 138):
+                    sel = guarded(select_city, core, out, action)
+                    if sel.get('status') != 'NOT RUN':
+                        m4['cl26_select_city'] = dict(turn=reply['turn'], **sel)
+                        if sel.get('status') != 'PASS':
+                            stop(dict(turn=reply['turn'], kind=kind, reason='CityView SelectCity path: %s' % sel.get('error', sel.get('answer')))); break
+                        row.update(command=sel['answer']['submitted'][0], control='EUI CityView list (CityPushOrder, UI.SelectCity, LookAtSelectionPlot)')
+                        reply = core.json('end_turn_interactive', 90000)
+                        m4['cl26_select_city']['next'] = dict(status=reply.get('status'), kind=reply.get('decision_kind'), turn=reply.get('turn'),
+                                                              head_city=core.execute('local c=UI.GetHeadSelectedCity();return c and c:GetID() or -1', 1)[0])
+                        cl3.write(out / 'm4.json', m4); continue
                 row['command'] = action['request']; submit(action['request'], 'mandatory %s' % action['type'])
                 reply = core.json('end_turn_interactive', 90000)
             elif status == 'pending_decision':
