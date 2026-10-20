@@ -103,8 +103,26 @@ const Cl8ReadList cl16WindowReads[] = {
     // CL23 item 2: InfoAddictHistoricalData's ActivePlayerTurnStart listener (turnStartHandler, 1468 -> DrawGraph) reaches
     // InfoAddictLib.lua:350 Game.GetTurnYear(turn): CvGame::getTurnYear -> getTurnYearForGame, arithmetic over the game speed's
     // turn increments and the Months count (no index from the argument, no state write).
-    {"Game"," GetTurnYear "}
+    {"Game"," GetTurnYear "},
+    // CL24 (row 54, C5s Q5 requests 4-7, 9, 10): CityBannerManager.lua:981/1833 Map.GetPlotByIndex (CvMap::plotByIndex, NULL
+    // outside 0..numPlots-1), PlotHelpManager.lua:1225 / YieldIconManager.lua:523/552 Map.GetPlot / Map.PlotXYWithRangeCheck
+    // (CvMap::plot / plotXYWithRangeCheck, NULL off the map or out of range), CultureOverview.lua:1796 DisplayOthersWorks
+    // Player.GetOthersGreatWorks (a table built from const culture getters), CP Destination.lua:59 Unit.LastMissionPlot and
+    // Squads.lua:438 Unit.GetSquadNumber (const getters); EUI TechTree's corporation button TechButtonInclude.lua:224
+    // Game.IsCorporationFounded (a list scan, no index).
+    {"Map"," GetPlotByIndex GetPlot PlotXYWithRangeCheck "},
+    {"Player"," GetOthersGreatWorks "},
+    {"Unit"," LastMissionPlot GetSquadNumber "},
+    {"Game"," IsCorporationFounded "}
 };
+// CL24: an int32 argument that is an ID row of the given table (VP indexes its arrays with a lower-bound test only).
+bool cl24TableId(lua_State* L,int index,const char* table) {
+    if(lua_type(L,index)!=LUA_TNUMBER) return false;
+    double id=lua_tonumber(L,index);
+    if(id<0 || id>INT_MAX || id!=(int)id) return false;
+    Database::Results rows;
+    return core->db.Execute(rows,(std::string("SELECT 1 FROM ")+table+" WHERE ID=?").c_str()) && rows.Bind(1,(int)id) && rows.Step();
+}
 // CL22 item 2 (row 49): the one write of that listener, InfoAddictDataManager.lua:428-431, Player.SetReplayDataValue(dataset,
 // turn, value) -> CvPlayer::setReplayDataValue (the player's replay data map only). Admitted in the returned choice outside
 // a transaction, where the original's SerialEventEndTurnDirty delivery runs it; the state hash includes the replay data.
@@ -133,6 +151,28 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         if(lua_gettop(L)!=1 || lua_type(L,1)!=LUA_TNUMBER) return false;
         double index=lua_tonumber(L,1);
         return index>=0 && index<=INT_MAX && index==(int)index;
+    }
+    // CL24 (row 54, C5s Q4/Q5 requests 1, 2, 8): EUI TechTree's CHOOSETECH display (TechButtonInclude.lua:154/455
+    // AddSmallButtonsToTechButton, 242 SetupBuildingButton) and CP TechPanel (TechButtonInclude.lua:381), CityView.lua:1865.
+    // GetCivilizationBuilding: CvCivilizationInfo::getCivilizationBuildings tests only i >= 0 -> a BuildingClasses ID.
+    if(!strcmp(type,"Player") && !strcmp(name,"GetCivilizationBuilding"))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"BuildingClasses");
+    // AnyoneHasWonder -> CvCity::HasBuilding indexes per-building arrays unchecked -> a Buildings ID.
+    if(!strcmp(type,"Game") && !strcmp(name,"AnyoneHasWonder"))
+        return lua_gettop(L)==1 && cl24TableId(L,1,"Buildings");
+    // GetSpecificUnitType(type[, civOnly]): GC.getInfoTypeForString resolves any info type, then indexes the civilization's
+    // unit-class array with it -> only a string naming a UnitClasses row.
+    if(!strcmp(type,"Player") && !strcmp(name,"GetSpecificUnitType")) {
+        int top=lua_gettop(L);
+        if(top<2 || top>3 || lua_type(L,2)!=LUA_TSTRING || (top==3 && !lua_isboolean(L,3) && !lua_isnil(L,3))) return false;
+        Database::Results rows;
+        return core->db.Execute(rows,"SELECT 1 FROM UnitClasses WHERE Type=?") && rows.Bind(1,lua_tostring(L,2)) && rows.Step();
+    }
+    // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.
+    if(!strcmp(type,"Plot") && !strcmp(name,"IsVisibleEnemyUnit")) {
+        if(lua_gettop(L)!=2 || lua_type(L,2)!=LUA_TNUMBER) return false;
+        double player=lua_tonumber(L,2);
+        return player>=0 && player<MAX_PLAYERS && player==(int)player;
     }
     for(unsigned i=0;i<sizeof cl16WindowReads/sizeof *cl16WindowReads;++i)
         if(!strcmp(type,cl16WindowReads[i].type) && strstr(cl16WindowReads[i].names,(" "+std::string(name)+" ").c_str())) return true;
