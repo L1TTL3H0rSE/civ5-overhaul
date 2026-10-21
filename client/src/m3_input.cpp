@@ -72,7 +72,7 @@ class M3Input {
     UI &ui; LuaHost &lua; Renderer &renderer;
     J report; std::vector<Node *> ordered;  // C5o: the last find()'s matches in draw order
     std::map<Node *, Vec> clickPoints;  // C5v: the unoccluded logical point find() chose for a control
-    void save() { writeText("client/out/m3-ui-run.json", report.dump()+"\n"); }
+    void save() { writeJson("client/out/m3-ui-run.json", report); }
     J checkpoint(const std::string &name) {
         J result = J::object();
         result["legal"] = readCore(lua, "civ5core_legal_commands");
@@ -99,8 +99,10 @@ class M3Input {
             DWORD end = GetLastError(); FindClose(search);
             require(end == ERROR_NO_MORE_FILES, "M3 checkpoint journal enumeration failed");
             std::string step = J((int)result["legal"]["next_sequence"].num()-1).dump();
-            result["snapshot"] = jsonFile(output+"/snap_step_"+step+".json");
+            // C5x (C5w Q5): the 124 MB snapshot stays on disk; c5g_compare reads snapshot_path and checks this hash.
             result["snapshot_path"] = output+"/snap_step_"+step+".json";
+            require(jsonFile(result["snapshot_path"].str()).type == J::Object, "M3 checkpoint snapshot unreadable");
+            result["snapshot_sha256"] = hash(readFile(result["snapshot_path"].str()));
             result["state_path"] = output+"/state_step_"+step+".bin";
             result["state_sha256"] = hash(readFile(result["state_path"].str()));
         }

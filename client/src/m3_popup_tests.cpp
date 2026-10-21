@@ -6,6 +6,18 @@ void m3PopupSelfTest(UI &ui) {
     const char *leaders[] = {"LeaderHead", "LeaderDiscuss", "LeaderTrade"};
     for (int i = 0; i < 3; ++i) require(priorities[leaders[i]].type == J::Number &&
         priorities[leaders[i]].dump() == expected[leaders[i]].dump(), "C5e source leader priority missing or changed");
+    // C5x (LA1): every c7c contract priority, unconditionally; Keys the in-game UI compares (Win32 VK codes).
+    J contract = jsonFile("client/spec/c7c-popup-data.json")["priorities"];
+    for (size_t i = 0; i < contract.a.size(); ++i)
+        require(priorities[contract[i]["name"].str()].dump() == contract[i]["value"].dump(), "C5x PopupPriority differs from c7c: " + contract[i]["name"].str());
+    J sample = parseJson("{\"a\":[1,2.5,\"x\\\"y\",null,true,{}],\"b\":{\"c\":[]},\"\":\"\"}");
+    for (int i = 0; i < 40000; ++i) sample["big"].add(contract);  // > 1 MB: several streamed pieces
+    writeJson("client/out/c5x-writejson-selftest.json", sample); Bytes written = readFile("client/out/c5x-writejson-selftest.json");
+    require(std::string(written.begin(), written.end()) == sample.dump() + "\n", "C5x writeJson bytes differ from dump()");
+    DeleteFileW(wide("client/out/c5x-writejson-selftest.json").c_str());
+    J keys = constants()["Keys"];
+    require(keys["VK_SHIFT"].num() == 16 && keys["VK_CONTROL"].num() == 17 && keys["0"].num() == 48 && keys["9"].num() == 57 &&
+        keys["VK_F11"].num() == 122 && keys["VK_NUMPAD8"].num() == 104 && keys["VK_OEM_3"].num() == 192 && !keys.has("VS_OEM_MINUS"), "C5x LA1 Keys");
     struct QueueHooks : Hooks {
         UI &queue; J seen;
         QueueHooks(UI &u) : queue(u), seen(J::array()) {}

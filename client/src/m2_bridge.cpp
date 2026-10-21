@@ -74,7 +74,7 @@ void LuaHost::sendResearch(const J &tuple) {
     if (!raw || reply["status"].str() == "error")
         coreFailure = raw ? reply["error"].str("CL3 research failed") : bridge<decltype(&civ5core_last_error)>("civ5core_last_error")();
     if (!coreFailure.empty()) effects["core_failure"] = coreFailure;
-    writeText("client/out/m2-research.json", effects.dump() + "\n");
+    writeJson("client/out/m2-research.json", effects);
     require(coreFailure.empty(), coreFailure);
     require(reply["status"].str() == "ok", "CL3 research refused: " + reply.dump());
 }
@@ -120,7 +120,7 @@ J LuaHost::coreCommand(const std::string &type, int unit, int x, int y, const st
     }
     if (!coreFailure.empty()) record["terminal_error"] = coreFailure;
     effects["cl5_commands"].add(record);
-    writeText("client/out/m3-commands.json", effects["cl5_commands"].dump() + "\n");
+    writeJson("client/out/m3-commands.json", effects["cl5_commands"]);
     require(coreFailure.empty(), coreFailure);
     // C5j: End Turn may return the next turn's mandatory choice (H130); that is the boundary, not a failure.
     if (type == "end_turn" && providerState["m3_pending"].boolean() && reply["decision_kind"].str() == "mandatory_choice" &&
@@ -763,7 +763,7 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         if (!choice) cycleFrame(stage);
     }
     stage = "civ5core_ui_notifications (cache)"; if (!choice) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
-    writeText("client/out/m2-bridges.json", effects.dump() + "\n");
+    writeJson("client/out/m2-bridges.json", effects);
     } catch (const std::exception &e) {
         if (!choice) throw;
         throw std::runtime_error(std::string("C5j pending pump ") + stage + ": " + e.what());

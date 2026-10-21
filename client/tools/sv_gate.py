@@ -12,7 +12,8 @@ C4T = Path(__file__).resolve().parents[2].name == 'civ5-c4t'
 C5F = Path(__file__).resolve().parents[2].name == 'civ5-c5f' or os.environ.get('CIV5_C5F') == '1'
 C7D = Path(__file__).resolve().parents[2].name == 'civ5-c7d' or os.environ.get('CIV5_C7D') == '1'
 C5G = Path(__file__).resolve().parents[2].name == 'civ5-c5g' or os.environ.get('CIV5_C5G') == '1'
-C5W = Path(__file__).resolve().parents[2].name == 'civ5-c5w' or os.environ.get('CIV5_C5W') == '1'
+C5X = Path(__file__).resolve().parents[2].name == 'civ5-c5x' or os.environ.get('CIV5_C5X') == '1'
+C5W = C5X or Path(__file__).resolve().parents[2].name == 'civ5-c5w' or os.environ.get('CIV5_C5W') == '1'
 C5V = C5W or Path(__file__).resolve().parents[2].name == 'civ5-c5v' or os.environ.get('CIV5_C5V') == '1'
 C5U = C5V or Path(__file__).resolve().parents[2].name == 'civ5-c5u' or os.environ.get('CIV5_C5U') == '1'
 C5T = C5U or Path(__file__).resolve().parents[2].name == 'civ5-c5t' or os.environ.get('CIV5_C5T') == '1'
@@ -27,7 +28,9 @@ C5K = C5L or Path(__file__).resolve().parents[2].name == 'civ5-c5k' or os.enviro
 C5J = C5K or Path(__file__).resolve().parents[2].name == 'civ5-c5j' or os.environ.get('CIV5_C5J') == '1'
 C5I = C5J or Path(__file__).resolve().parents[2].name == 'civ5-c5i' or os.environ.get('CIV5_C5I') == '1'
 C5H = C5I or Path(__file__).resolve().parents[2].name == 'civ5-c5h' or os.environ.get('CIV5_C5H') == '1'
-STORAGE_ROOT = 'E:/civ5-c5w-20261020' if C5W else 'E:/civ5-c5v-20261020' if C5V else 'E:/civ5-c5u-20261020' if C5U else 'E:/civ5-c5t-20261020' if C5T else 'E:/civ5-c5s-20261020' if C5S else 'E:/civ5-c5r-20261019' if C5R else 'E:/civ5-c5q-20261019' if C5Q else 'E:/civ5-c5o-20261019' if C5O else 'E:/civ5-c5n-20261018' if C5N else 'E:/civ5-c5m-20261018' if C5M else 'E:/civ5-c5l-20261018' if C5L else 'E:/civ5-c5k-20261018' if C5K else 'E:/civ5-c5j-20261018' if C5J else 'E:/civ5-c5i-20261017' if C5I else 'E:/civ5-c5h-20261017'
+STORAGE_ROOT = 'E:/civ5-c5x-20261021' if C5X else 'E:/civ5-c5w-20261020' if C5W else 'E:/civ5-c5v-20261020' if C5V else 'E:/civ5-c5u-20261020' if C5U else 'E:/civ5-c5t-20261020' if C5T else 'E:/civ5-c5s-20261020' if C5S else 'E:/civ5-c5r-20261019' if C5R else 'E:/civ5-c5q-20261019' if C5Q else 'E:/civ5-c5o-20261019' if C5O else 'E:/civ5-c5n-20261018' if C5N else 'E:/civ5-c5m-20261018' if C5M else 'E:/civ5-c5l-20261018' if C5L else 'E:/civ5-c5k-20261018' if C5K else 'E:/civ5-c5j-20261018' if C5J else 'E:/civ5-c5i-20261017' if C5I else 'E:/civ5-c5h-20261017'
+if C5X:
+    os.environ['CIV5_C5X'] = '1'
 if C5W:
     os.environ['CIV5_C5W'] = '1'
 elif C5V:

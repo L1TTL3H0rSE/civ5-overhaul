@@ -255,6 +255,35 @@ void c5wCompact(LuaHost &lua) {
         J &spilled = lua.effects["c5w_spilled"][spill[k]]; spilled = spilled.num() + (double)rows.a.size();
         rows = J::array();
     }
+    // C5x (C5w Q3): histories with readers. The readers index them by size (cl5_commands, c5j_choice_responses) and
+    // read only rows added inside the current step, the first command (resume gates) and the last CL4 input; so at a
+    // boundary each older row goes whole to client/out/c5x-full-<name>.jsonl and keeps only its small fields in memory.
+    // c5n_resume_rows: read by the idle dry run since the previous boundary only -> spilled like the streams above.
+    static const char *slim[] = {"cl5_commands", "c5j_choice_responses", "cl4_inputs", "c5n_resume_rows"};
+    static const char *heavy[] = {"before_ui", "after_ui", "after_legal", "input", "provider"};
+    static std::map<std::string, size_t> done;
+    for (int k = 0; k < 4; ++k) {
+        if (!lua.effects.has(slim[k]) || lua.effects[slim[k]].type != J::Array) continue;
+        J &rows = lua.effects[slim[k]]; size_t &from = done[slim[k]];
+        if (from > rows.a.size()) from = 0;  // the history was reset (cl4_inputs on a fresh framework)
+        size_t end = k == 2 ? (rows.a.empty() ? 0 : rows.a.size() - 1) : rows.a.size();
+        if (k == 0 && from == 0) from = 1;
+        if (from >= end) continue;
+        std::string text;
+        for (size_t i = from; i < end; ++i) { rows.a[i].dumpTo(text); text += '\n'; }
+        std::string path = std::string("client/out/c5x-full-") + slim[k] + ".jsonl";
+        FILE *f = fopen(path.c_str(), "ab"); require(f != NULL, "C5x spill open " + path);
+        bool ok = fwrite(text.data(), 1, text.size(), f) == text.size(); ok = fclose(f) == 0 && ok; require(ok, "C5x spill write " + path);
+        J &spilled = lua.effects["c5w_spilled"][slim[k]]; spilled = spilled.num() + (double)(end - from);
+        if (k == 3) { rows = J::array(); from = 0; continue; }
+        for (size_t i = from; i < end; ++i) {
+            J &row = rows.a[i];
+            if (k == 2) { row = J::object(); row["spilled"] = true; continue; }
+            for (int h = 0; h < 5; ++h) row.o.erase(heavy[h]);
+            row["spilled"] = true;
+        }
+        from = end;
+    }
     HANDLE list[256]; DWORD n = GetProcessHeaps(256, list);
     for (DWORD i = 0; i < n && i < 256; ++i) HeapCompact(list[i], 0);
 }

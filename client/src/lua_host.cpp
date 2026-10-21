@@ -422,14 +422,6 @@ void LuaHost::environment(Node *n) {
     }
     lua_setfield(L, -2, "Controls");
     J all = menuConstants();
-    if (ui.vfs.profile.has("private_saves")) {
-        // C7c c7c-popup-data.json: context queue priorities, not native popup Types.
-        all["PopupPriority"]["InGameMenu"] = 54;
-        all["PopupPriority"]["SaveMenu"] = 56;
-        all["PopupPriority"]["LoadMenu"] = 57;
-        all["PopupPriority"]["SaveMapMenu"] = 58;
-        all["PopupPriority"]["InGameUtmost"] = 62;  // C5s: EUI TechTree.lua:702 queues itself at InGameUtmost (T134 research)
-    }
     if (nativeEnabled()) {
         // C4-SESSION-05 and public CvEnums.h slot values consumed by the loaded UI.
         all["SlotClaim"] = parseJson("{\"SLOTCLAIM_UNASSIGNED\":0,\"SLOTCLAIM_RESERVED\":1,\"SLOTCLAIM_ASSIGNED\":2}");
@@ -1274,7 +1266,8 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
     }
     if (name == "UIManager.QueuePopup") {
         int at = lua_istable(L, 1) && !luaControl(L, 1) ? 2 : 1;
-        ui.queue(argumentControl(L, at), (unsigned)luaL_checknumber(L, at + 1));
+        // C2-POPUP-02: lua_tointeger, nil -> 0 (original nil keys GreatWorkPopup, Priority_GreatPersonReward queue at 0; QUIRKS)
+        ui.queue(argumentControl(L, at), (unsigned)lua_tointeger(L, at + 1));
         return 0;
     }
     if (name == "UIManager.DequeuePopup") {

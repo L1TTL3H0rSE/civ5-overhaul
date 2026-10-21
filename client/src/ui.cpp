@@ -1440,9 +1440,9 @@ J constants() {
         c["Keys"][keys[i]] = vals[i];
     // C5v (DECLARED): the in-game handlers (VP WorldView.lua:158-227 camera keys, Squads digits) compare the raw
     // WM_KEYDOWN wParam with further Keys names; they carry the Win32 virtual-key codes, as the six menu constants do.
-    const char *more[] = {"VK_LEFT", "VK_RIGHT", "VK_PRIOR", "VK_NEXT", "VK_OEM_PLUS", "VK_OEM_MINUS", "VK_OEM_3", "VK_BACK", "VK_DELETE", "VK_HOME", "VK_END"};
-    int moreVals[] = {37, 39, 33, 34, 187, 189, 192, 8, 46, 36, 35};
-    for (int i = 0; i < 11; ++i) c["Keys"][more[i]] = moreVals[i];
+    const char *more[] = {"VK_LEFT", "VK_RIGHT", "VK_PRIOR", "VK_NEXT", "VK_OEM_PLUS", "VK_OEM_MINUS", "VK_OEM_3", "VK_BACK", "VK_DELETE", "VK_HOME", "VK_END", "VK_SHIFT", "VK_CONTROL"};
+    int moreVals[] = {37, 39, 33, 34, 187, 189, 192, 8, 46, 36, 35, 16, 17};
+    for (int i = 0; i < 13; ++i) c["Keys"][more[i]] = moreVals[i];
     for (char k = 'A'; k <= 'Z'; ++k) c["Keys"][std::string(1, k)] = (int)k;
     for (char k = '0'; k <= '9'; ++k) c["Keys"][std::string(1, k)] = (int)k;
     for (int k = 1; k <= 12; ++k) c["Keys"]["VK_F" + J(k).dump()] = 111 + k;
@@ -1450,13 +1450,9 @@ J constants() {
     const char *state[] = {"eNormal", "eMouseOver", "eMouseDown", "eDisabled"};
     for (int i = 0; i < 4; ++i)
         c["ButtonStates"][state[i]] = i;
-    const char *popup[] = {"MainMenu",       "LegalScreen", "SinglePlayerScreen", "MultiplayerSelectScreen",
-                           "ModsEULAScreen", "OtherMenu",   "OptionsMenu",        "Current",
-                           "Default", "LeaderHead", "LeaderDiscuss", "LeaderTrade"};
-    // C5e popup_priorities: original leader contexts share the ordinary queue.
-    int prio[] = {0, 1, 2, 3, 4, 5, 55, 9999, 10000, 63, 64, 65};
-    for (int i = 0; i < sizeof(popup)/sizeof(*popup); ++i)
-        c["PopupPriority"][popup[i]] = prio[i];
+    // C5x (LA1, UI-C7C-POPUP-ENUM): all 70 queue priorities from the contract, one source, every profile.
+    static const J popups = jsonFile("client/spec/c7c-popup-data.json")["priorities"];
+    for (size_t i = 0; i < popups.a.size(); ++i) c["PopupPriority"][popups[i]["name"].str()] = popups[i]["value"];
     const char *sys[] = {"ScreenResize", "ReloadUI", "ReprocessAnchoring", "BulkHideUI",
                          "BulkShowUI",   "UnloadUI", "RestoreUI"};
     for (int i = 0; i < 7; ++i)
