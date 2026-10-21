@@ -29,11 +29,13 @@ KEEP = 2  # finished run directories kept per data root; the new run makes it th
 
 def latest_bundle():
     tags = [p.name for p in BUNDLES.iterdir() if re.fullmatch(r'cl\d+', p.name) and (p / 'SHA256SUMS').is_file()]
+    assert tags, 'STOP no clNN bundle with SHA256SUMS in ' + str(BUNDLES)
     return max(tags, key=lambda t: int(t[2:]))
 
 
 def verify(bundle):
-    rows = [line.split() for line in (bundle / 'SHA256SUMS').read_text().splitlines() if line.strip()]
+    rows = [line.split(None, 1) for line in (bundle / 'SHA256SUMS').read_text().splitlines() if line.strip()]
+    assert rows and all(len(row) == 2 for row in rows), 'STOP empty or malformed ' + str(bundle / 'SHA256SUMS')
     for digest, name in rows:
         actual = hashlib.sha256((bundle / name.lstrip('*')).read_bytes()).hexdigest()
         assert actual == digest, 'STOP bundle file differs from SHA256SUMS: ' + str(bundle / name)
@@ -42,10 +44,13 @@ def verify(bundle):
 
 def junction(out):
     link = REPO / 'client/out'
-    if link.exists() or link.is_junction():
-        assert link.resolve() == out.resolve(), ('STOP client/out points to ' + str(link.resolve()) + ', not ' + str(out) +
-                                                 '; pass --data for that root or remove the junction')
-        return
+    if link.is_junction():  # another bundle or data root: re-point; the old target keeps its data
+        if link.resolve() == out.resolve():
+            return
+        print('client/out re-pointed from', link.resolve(), flush=True)
+        os.rmdir(link)  # the junction only
+    else:
+        assert not link.exists(), 'STOP client/out is a real directory; rename or remove it once (play keeps its data on E:)'
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(out)], check=True, capture_output=True)
 
@@ -118,10 +123,10 @@ def main():
         return run_out, code
 
     # Decision 99: a run is ~1.2 GB; keep the newest KEEP runs of this root (only play's own run directories).
-    links = sorted((out / 'core/runs').glob('*-20*'), key=lambda p: p.name.split('-', 1)[1])
+    links = sorted((p for p in (out / 'core/runs').glob('*-20*') if p.is_junction() and p.resolve().is_relative_to(root / 'runs')),
+                   key=lambda p: p.name.split('-', 1)[1])
     for link in links[:max(0, len(links) - KEEP)]:
         target = link.resolve()
-        assert target.is_relative_to(root / 'runs'), 'refuse to remove outside the play root: ' + str(target)
         os.rmdir(link)  # the junction only
         shutil.rmtree(target)
         print('removed old run', target, flush=True)
@@ -135,7 +140,9 @@ def main():
     frames = sorted(run_out.glob('m4-frame-*.png')) + sorted(run_out.glob('m3-frame-*.png'))
     print('exit %d after %.0f s; %d frames in %s; log %s' % (code, time.time() - started, len(frames), run_out, log), flush=True)
     if args.mode == 'game':  # the client exits 2 after a completed M4 scenario too; its UI receipt carries the result
-        ui = json.loads((run_out / 'm4-ui.json').read_text(encoding='utf-8'))
+        receipt = run_out / 'm4-ui.json'
+        ui = (json.loads(receipt.read_text(encoding='utf-8')) if receipt.exists()
+              else dict(status='FAIL', error='no %s (client exit %d)' % (receipt, code)))
         print('LoadMenu -> save -> world:', ui.get('status'), ui.get('error') or '', flush=True)
         return 0 if ui.get('status') == 'PASS' else 1
     return code

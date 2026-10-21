@@ -1,3 +1,29 @@
+# T1
+
+**DONE — checks for the owner's launch path (Claude Code, Opus 5.5), 21 October 2026, branch codex/T1.** Decision 175:
+`python -m unittest client.tools.test_play` runs 21 tests in about 1 s, with no network, native core or build. Scratch
+data goes to E:\civ5-t1-20261021 and is removed after each test.
+
+- **play.py (14 tests):** bundle choice (highest clNN by number; no SHA256SUMS = not a bundle; empty E:\civ5-bundles,
+  changed file, empty/malformed SHA256SUMS and missing listed file all refuse), the client/out junction rule (create;
+  a real directory stops untouched; a junction elsewhere is re-pointed and the old data stays), and `main()` with recording
+  fakes for prepare, build, disk/memory/native-slot gates and the client. Covered: the order prepare → build → disk_gate('core')
+  → disk_wait → memory wait → client, prepare/build/seed skipped on a prepared root, a seed only when there is no manual save
+  (auto/quick saves do not count), `--memory-cap-mb` in the client environment, the `--mode measure` flags, the m4-ui
+  result (PASS 0, FAIL 1, missing receipt FAIL 1), and retention (oldest own run removed, foreign entries kept).
+- **Shared hooks (7 tests):** c5h_prepare in PLAY mode (OUT against the play root from any checkout; private root from
+  `CIV5_PRIVATE_SAVES`), sv_gate in PLAY mode (STORAGE_ROOT, C7D/C4P, `CIV5_CLIENT_RUNS_ROOT`), c7d_fonts in PLAY mode
+  (any checkout). Without PLAY the behaviour is unchanged: the civ5-c5w worktree is admitted, a non-listed checkout is refused,
+  and a plain checkout sets no flags.
+- **Defects fixed in play.py (5):** (1) a client/out junction to another root stopped the launch, so every new clNN
+  bundle needed manual junction removal; it is now re-pointed. (2) An empty E:\civ5-bundles raised a bare `max()` error.
+  (3) An empty SHA256SUMS verified 0 files and passed, and a malformed line or a file name with spaces raised an unpack
+  error. (4) Retention aborted the launch on any foreign `*-20*` entry in out/core/runs; only play's own junctions into
+  `ROOTuns` are now counted and removed. (5) A missing m4-ui.json raised a traceback; it is now a FAIL with a reason.
+  The shared hooks had no defects.
+- **Not testable here:** the client picks the newest manual save itself (`--m4 fresh`, client/src); play.py only decides
+  whether to seed.
+
 # C5w
 
 **PARTIAL — CLIENT memory (Claude Code, Opus 5.5), 20–21 October 2026.** Decision 166: the client of C5v's M4 run grew
