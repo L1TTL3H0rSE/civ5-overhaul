@@ -225,7 +225,7 @@ qualified pending player_v1 mapping** at the launch HEAD:
 | Root control | Original BNW call | Evidence |
 |---|---|---|
 | Discuss | E(FROM_UI_DIPLO_EVENT_HUMAN_WANTS_DISCUSSION,S,0,0), enum2 | EUI.Root:535-540 |
-| Trade | Players[S]:DoTradeScreenOpened(), then UI.OnHumanOpenedTradeScreen(S) | EUI.Root:544-552 |
+| Trade | Players[S]:DoTradeScreenOpened(), then UI.OnHumanOpenedTradeScreen(S); [producer and provider boundary now specified](c5e-human-trade.md), integration still open | EUI.Root:544-552 |
 | Demand | UI.OnHumanDemand(S) | EUI.Root:556-562 |
 | War, currently at war | E(FROM_UI_DIPLO_EVENT_HUMAN_NEGOTIATE_PEACE,S,0,0), enum1 | EUI.Root:566-582 |
 | War, currently at peace | UI.AddPopup with BUTTONPOPUP_DECLAREWARMOVE, Data1=AI team, Option1=true | EUI.Root:575-576 |

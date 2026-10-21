@@ -13,11 +13,15 @@ no route to call; nothing is stubbed. Request: a shared command (or an admitted 
 (a) the human's demand to an AI with the current scratch deal, (b) «what does the AI want» / «what will the AI give»
 equalisation of the scratch deal, each with its reply and the deal state after it.
 
-## Q2 — `UI.OnHumanOpenedTradeScreen` (analyst, not CL)
+## Q2 — `UI.OnHumanOpenedTradeScreen` (source answered; provider integration open)
 
-LeaderHeadRoot «Trade» calls `Players[ai]:DoTradeScreenOpened()` then `UI.OnHumanOpenedTradeScreen(ai)`. What the exe
-does next (which leader-head state, which `Events.*` opens DiploTrade for a human-initiated trade) is not in the
-contract; LA1 calls it «purely client» but names no event. Not implemented (no guessing). Needs a contract row.
+**Source answer, 21 October:** [human Trade opening](c5e-human-trade.md). After native preparation, the exe obtains
+the AI's actual diplomacy text and invokes the existing five-field `AILeaderMessage` with state `TRADE=3`,
+animation `LETS_HEAR_IT=15`, data `-1`. The original DiploTrade consumer is identified. LA1's «purely client»
+description is insufficient: preparation can mutate peace/deal state and speech comes from the core.
+**Integration remains open:** the current provider neither admits the preparation/navigation transition nor
+accepts state3 through its pending/reply boundary; an opening must not be fabricated as a terminal answer.
+The linked answer supplies source bounds and real-provider/consumer/visual acceptance cases; none is a new runtime PASS.
 
 ## Q3 — exe tables without values
 
