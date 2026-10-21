@@ -37,6 +37,20 @@
    "native_slot_wait_s": 2848,
    "client_to_world_s": 322,
    "note": "waited 47 min for the C5x client c01 (one native core at a time); nothing terminated"
+  },
+  "game3": {
+   "status": "PASS",
+   "play_exit": 0,
+   "command_start": "09:25:00",
+   "client_start": "09:53:26",
+   "menu": "09:53:30",
+   "world": "09:57:47",
+   "exit": "09:58:37",
+   "native_slot_wait_s": 1680,
+   "client_to_world_s": 261,
+   "note": "after the prune/status change (94edc5a); removed the oldest run first; waited 28 min for the C5x client c02",
+   "load_menu_frame_sha256_prefix": "f9b080a5831a",
+   "load_auto_filter_frame_sha256_prefix": "bcc58eacfb71"
   }
  },
  "repeat": {
@@ -44,7 +58,12 @@
   "load_menu_frame_sha256": "f9b080a5831a339cc1a993d7c726049abf93a0e13cddf652528972be5436fb9e",
   "world_difference": "TopPanel clock strip only (bbox 2534,0-3661,68 of 3834x2120: CurrentTime 08:26 vs 09:20)",
   "load_screen_difference": "original LoadScreen random tip text only (bbox 2870,1621-3780,1711)",
-  "load_menu_preview_sha256": "9e5ea89cbbbc21de5fffb78c07fd289205610d8636e8582a98e5ec96d2672ebe"
+  "load_menu_preview_sha256": "9e5ea89cbbbc21de5fffb78c07fd289205610d8636e8582a98e5ec96d2672ebe",
+  "runs_with_equal_menu": [
+   "game1",
+   "game2",
+   "game3"
+  ]
  },
  "frames": {
   "seed": [

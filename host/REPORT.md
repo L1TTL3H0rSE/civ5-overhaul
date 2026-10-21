@@ -16,7 +16,9 @@ stand/evidence/c5y-play.json.
   world 317 s. The first launch took 1067 s from the command to the world (prepare 15 s, client build 300 s, seed).
   Game 2 (same command) PASS: menu 10 s, world 322 s after the client starts. Before that it waited 47 min for the
   native slot (the C5x client c01). Nothing was terminated.
-- **Repeat:** the LoadMenu frames are byte-equal (`load-menu` f9b080a5…, `load-auto-filter` bcc58eac…). The world
+- Game 3 (after the prune and status change) PASS, play.py exit 0: menu 4 s, world 261 s after the client starts,
+  after a 28 min wait for the C5x client c02. The oldest run was removed first.
+- **Repeat:** the LoadMenu frames are byte-equal in all three game runs (`load-menu` f9b080a5…, `load-auto-filter` bcc58eac…). The world
   frames differ only in the TopPanel clock strip (y < 68: CurrentTime 08:26 vs 09:20). The LoadScreen frames differ only
   in the original random tip text.
 - **Memory cap:** `CIV5_CLIENT_MEMORY_CAP_MB` (default 8192, `--memory-cap-mb`) is passed. The client reads it only
