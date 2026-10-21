@@ -240,6 +240,10 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         return lua_gettop(L)==2 && cl24TableId(L,1,"Buildings") && cl24TableId(L,2,"Yields");
     if(!strcmp(type,"Player") && !strcmp(name,"GetScalingNationalPopulationRequired"))
         return lua_gettop(L)==2 && cl24TableId(L,2,"Buildings");
+    // CL30 (row 59, the last TechPanel refusal): InfoTooltipInclude.lua:3713 Player.HasReachedEra(#Eras - 1) ->
+    // CvPlayer::HasReachedEra compares the team's current era with the argument (no index) -> an Eras ID.
+    if(!strcmp(type,"Player") && !strcmp(name,"HasReachedEra"))
+        return lua_gettop(L)==2 && cl24TableId(L,2,"Eras");
     if(!strcmp(type,"Player") && !strcmp(name,"GetUnitUpgradeCost"))
         return lua_gettop(L)==3 && cl24TableId(L,2,"Units") && cl24TableId(L,3,"Units");
     // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.

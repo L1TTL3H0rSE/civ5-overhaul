@@ -10,7 +10,12 @@ with `--only <row>` per row. Rows are admitted by host/memory_gate.py (4096 MB b
   runner.py run --data D          the same loop in the foreground (what `start` launches detached)
 
 Slot protocol: while <PAUSE> exists no new row starts; the running row finishes. The path is fixed in config.json at the
-first start: CIV5_REGRESS_PAUSE of that shell, else stand/regress/PAUSE next to this file. <data>/STOP ends the runner after the running row. Nothing is ever killed by the runner."""
+first start: CIV5_REGRESS_PAUSE of that shell, else stand/regress/PAUSE next to this file. <data>/STOP ends the runner after the running row. Nothing is ever killed by the runner.
+
+Window (decision 170 (c), CL30): while <data>/UNTIL holds an ISO UTC time, a row (a dependent pair: both) is admitted only
+when its typical length fits before that time; a longer row stays queued and the next one that fits runs. When none fits
+the runner waits as under PAUSE. Typical length: the row's last own duration in this ledger, else the median of its
+durations in the --history files, else the mean of this ledger's finished rows (unknown -> admitted)."""
 import argparse
 import ctypes as c
 from datetime import datetime, timedelta, timezone
@@ -19,6 +24,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import statistics
 import tempfile
 import time
 
@@ -76,6 +82,25 @@ def alive(identity):
     return bool(identity) and process_identity(identity[0]) == list(identity)
 
 
+def durations(paths):
+    """{row: [seconds, ...]} from any ledger/summary/evidence JSON: every dict with a 'name' and numeric 'seconds',
+    or a 'name' whose 'attempts' carry them."""
+    found = {}
+    def visit(value, name=None):
+        if isinstance(value, dict):
+            own = value.get('name') if isinstance(value.get('name'), str) else name
+            if own and isinstance(value.get('seconds'), (int, float)) and not isinstance(value.get('attempts'), list):
+                found.setdefault(own, []).append(value['seconds'])  # a runner row repeats its last attempt's seconds
+            for key, child in value.items():
+                visit(child, own if key == 'attempts' else None)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child, name)
+    for path in paths:
+        visit(read(path))
+    return found
+
+
 def usage(paths):
     total = 0
     for root in paths:
@@ -93,6 +118,37 @@ class Runner:
         self.root = Path(self.config['root'])
         self.ledger_path = self.data/'ledger.json'
         self.pause = Path(self.config['pause'])
+        self.history = {n: statistics.median(v) for n, v in durations(self.config.get('history', [])).items()}
+
+    def typical(self, ledger, name):
+        own = [a['seconds'] for r in ledger['results'] if r['name'] == name for a in r['attempts'] if a.get('seconds') is not None]
+        if own:
+            return own[-1]
+        if name in self.history:
+            return self.history[name]
+        done = [a['seconds'] for r in ledger['results'] for a in r['attempts'] if a.get('seconds') is not None]
+        return sum(done)/len(done) if done else 0
+
+    def until(self):
+        """End of the current slot window from <data>/UNTIL (ISO UTC), else None."""
+        path = self.data/'UNTIL'
+        if not path.is_file():
+            return None
+        value = datetime.fromisoformat(path.read_text(encoding='utf-8').strip())
+        return (value if value.tzinfo else value.replace(tzinfo=timezone.utc)).timestamp()
+
+    def batch(self, ledger, queued):
+        """The first queued row (with its dependents) whose typical length fits before UNTIL; None when none fits."""
+        until = self.until()
+        for row in queued:
+            names = [row['name']]+[n for n in DEPENDENTS.get(row['name'], []) if any(r['name'] == n for r in queued)]
+            if until is None or time.time()+sum(self.typical(ledger, n) for n in names) <= until:
+                return names
+            if row['name'] not in self.skipped:
+                self.skipped.add(row['name'])
+                log('window: skip', names, f'typical {sum(self.typical(ledger, n) for n in names):.0f}s > '
+                    f'{until-time.time():.0f}s left before UNTIL')
+        return None
 
     def probe(self, out, names, stdout):
         deadline = datetime.now(timezone.utc)+timedelta(hours=self.config['row_hours'])
@@ -220,6 +276,7 @@ class Runner:
         ledger.update(status='RUNNING', reason=None)
         self.resume(ledger)
         paused = False
+        self.skipped = set()
         while ledger['status'] == 'RUNNING':
             queued = [r for r in ledger['results'] if r['state'] == 'queued']
             if not queued:
@@ -232,12 +289,16 @@ class Runner:
                     ledger.update(paused_utc=now()); self.save(ledger)
                 paused = True; time.sleep(POLL); continue
             if paused:
-                log('PAUSE removed'); paused = False
+                log('resumed'); paused = False
             used = usage(self.own_paths(ledger))/1024**3
             if used >= self.config['cap_gb']-self.config['reserve_gb']:
                 ledger.update(status='STOPPED', reason=f'Own E: usage {used:.2f} GiB plus row reserve reaches the cap'); break
-            row = queued[0]
-            names = [row['name']]+[n for n in DEPENDENTS.get(row['name'], []) if any(r['name'] == n for r in queued)]
+            names = self.batch(ledger, queued)
+            if names is None:
+                if not paused:
+                    log('window: no queued row fits before UNTIL - waiting')
+                paused = True; time.sleep(POLL); continue
+            row = next(r for r in queued if r['name'] == names[0])
             rows = [r for r in ledger['results'] if r['name'] in names]
             began = time.time()
             memory_gate.wait('rg1-'+row['name'], self.data/'memory-gates.jsonl', self.config['memory_mb'])
@@ -302,6 +363,7 @@ def main(argv=None):
     parser.add_argument('--cap-gb', type=float, default=40)
     parser.add_argument('--reserve-gb', type=float, default=2)
     parser.add_argument('--row-hours', type=float, default=8, help='admission deadline handed to each probe batch')
+    parser.add_argument('--history', nargs='*', default=[], help='earlier ledgers/evidence with row durations (UNTIL window)')
     parser.add_argument('--log', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     data = args.data.resolve()
@@ -311,7 +373,8 @@ def main(argv=None):
         write(data/'config.json', dict(root=str(args.root.resolve()), command=args.command, bundle=args.bundle,
             batch_dir=str((args.batch_dir or args.root/'host/work/cl8').resolve()), prefix=args.prefix,
             exclude=args.exclude, env=dict(e.split('=', 1) for e in args.env), gate_logs=args.gate_logs,
-            pause=str(PAUSE), memory_mb=args.memory_mb, cap_gb=args.cap_gb, reserve_gb=args.reserve_gb, row_hours=args.row_hours))
+            pause=str(PAUSE), memory_mb=args.memory_mb, cap_gb=args.cap_gb, reserve_gb=args.reserve_gb, row_hours=args.row_hours,
+            history=[str(Path(p).resolve()) for p in args.history]))
     elif args.root or args.command:
         print('config.json exists: continuing with it; --root/--command ignored', file=sys.stderr)
     if args.action == 'start':
