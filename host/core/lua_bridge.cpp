@@ -125,3 +125,4 @@ extern "C" const char* civ5core_ui_read(civ5core_handle id) {
 #include "lua_bridge_locale.cpp"
 #include "lua_bridge_city_select.cpp"
 #include "lua_bridge_choices.cpp"
+#include "lua_bridge_cl29.cpp"

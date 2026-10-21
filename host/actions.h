@@ -28,6 +28,7 @@ static bool actionTypeKey(const std::string& key, const char* prefix) {
     return key.size() > strlen(prefix) && key.compare(0, strlen(prefix), prefix) == 0 &&
         key.size() <= 96 && key.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") == std::string::npos;
 }
+#include "cl29_commands.h"
 
 static bool parseAction(const std::string& line, int next, bool humanPhase,
                         const std::vector<Action>& history, Action& a, std::string& err) {
@@ -41,12 +42,13 @@ static bool parseAction(const std::string& line, int next, bool humanPhase,
         (a.phase != "initial" && a.phase != "human_active") ||
         (a.type != "checkpoint" && a.type != "skip" && a.type != "move" && a.type != "continue_mission" && a.type != "end_turn" &&
          a.type != "found" && a.type != "research" && a.type != "production" && a.type != "policy_branch" &&
-         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal" && a.type != "city_select" && a.type != "city_update_citizens" && !unitOrderAction(a.type) && !playerMoveAction(a.type) && !cityAttackAction(a.type) && !cl5Action(a.type) && !cl7Action(a.type))) {
+         a.type != "train" && a.type != "build" && a.type != "attack" && a.type != "promote" && a.type != "policy" && a.type != "project" && a.type != "process" && a.type != "promotion" && a.type != "ranged_attack" && a.type != "event_choice" && a.type != "league_enact" && a.type != "league_repeal" && a.type != "city_select" && a.type != "city_update_citizens" && !unitOrderAction(a.type) && !playerMoveAction(a.type) && !cityAttackAction(a.type) && !cl5Action(a.type) && !cl7Action(a.type) && !cl29Action(a.type))) {
         err = "invalid action sequence, turn, player, phase or type"; return false;
     }
     bool parameters = false;
     if(a.type=="city_select") parameters=a.unit>=0 && a.x>=0 && a.y>=0 && a.checkpoint=="-";
     else if(a.type=="city_update_citizens") parameters=a.unit>=0 && a.x==-1 && a.y==-1 && a.checkpoint=="-";
+    else if(cl29Action(a.type)) parameters=cl29Parameters(a);
     else if(cl5Action(a.type) || cl7Action(a.type)) parameters=a.checkpoint.size()<=(a.type=="religion_found"?320:96) && a.checkpoint.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_:@-")==std::string::npos;
     else if(playerMoveAction(a.type)) parameters=a.unit>=0 && a.x>=0 && a.y>=0 && a.checkpoint=="-";
     else if (a.type == "league_enact" || a.type == "league_repeal") parameters = a.unit == -1 && a.x >= 0 && (a.type == "league_enact" ? a.y >= -1 : a.y == -1) && a.checkpoint == "-";
@@ -174,6 +176,7 @@ static bool checkAction(ICvGameContext1* ctx, Engine& engine, const Action& a, s
     if(a.type=="group_move_to" && !checkPlayerMove(ctx,engine,a,err,paths)) return false;
     if(cl5Action(a.type)) return cl5Command(a,false,err);
     if(cl7Action(a.type)) return cl7Command(a,false,err);
+    if(cl29Action(a.type)) return cl29Command(ctx,engine,a,false,err);
     if(a.type=="city_select") return cl8CitySelect(ctx,engine,a,false,err);
     // CL20 (C5o Q5): CityView's enter listener (EUI CityView.lua:2733-2736) sends Network.SendUpdateCityCitizens for the
     // head city when it is not a puppet; the DLL answers with ResponseUpdateCityCitizens (DoVerifyWorkingPlots, DoReallocateCitizens).
@@ -348,6 +351,10 @@ static bool executeAction(ICvGameContext1* ctx, Engine& engine, const Action& a,
     } else if(a.type=="city_update_citizens") {
         if(!journal(ctx,a.phase.c_str(),a.player,a.unit,a.type.c_str(),"{}")) return false;
         ctx->GetNetMessageHandler()->ResponseUpdateCityCitizens((PlayerTypes)a.player,a.unit);
+    } else if(cl29Action(a.type)) {
+        if(!journal(ctx,a.phase.c_str(),a.player,a.unit,a.type.c_str(),"{\"x\":"+num(a.x)+",\"symbol\":"+jstr(a.checkpoint)+"}")) return false;
+        if(!cl29Command(ctx,engine,a,true,err)) return false;
+        engine.update(game);
     } else if (cl5Action(a.type) || cl7Action(a.type)) {
         bool trackedUnit=false;
         if(cl7Action(a.type) && g.movedUnit==a.unit) {

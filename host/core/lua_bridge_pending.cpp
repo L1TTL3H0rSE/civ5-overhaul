@@ -3,6 +3,17 @@ namespace {
 bool cl9ReadAllowed(const std::string&,const char*);
 bool cl9NativeAnswerName(const std::string&,const char*);
 int cl9NativeAnswer(lua_State*,const std::string&,const char*);
+// CL29 (lua_bridge_cl29.cpp): the blocking long-game windows' reads and answers.
+bool cl29ChoiceRead(lua_State*,const char*,const char*);
+bool cl29LeaderRead(lua_State*,const char*,const char*);
+bool cl29NativeAnswerName(const std::string&,const char*);
+int cl29NativeAnswer(lua_State*,const std::string&,const char*);
+void cl29InstallNetwork(lua_State*);
+void cl29AfterResponse(bool,std::string&,bool);
+extern int cl29ChooseProductionCity;
+void cl29ChoiceOperations(std::string&);
+bool cl29UiName(const char*);
+extern const char* cl29LeaderReadNames;
 struct Cl8ReadList { const char* type; const char* names; };
 const Cl8ReadList cl8Reads[] = {
     {"Game", " IsNetworkMultiPlayer GetActivePlayer GetActiveTeam GetGameTurn GetGameState GetGameSpeedType GetDealDuration GetPeaceDuration GetNumActiveLeagues GetActiveLeague GetSpyThreshold GetVassalageEnabledEra IsGameMultiPlayer IsHotSeat IsInternetGame IsOption IsUnitedNationsActive IsVictoryValid GetMinimumVassalTurns GetMinimumVoluntaryVassalTurns GetResearchAgreementCost GetRenewDeal GetRenewDealGoldPerTurn GetRenewDealResourceCount IsExeWantForceResyncAvailable "},
@@ -165,7 +176,7 @@ bool cl22ReplayWrite(lua_State* L,const char* type,const char* name) {
 }
 bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
     if(!cl15ChoiceIdle()) return false;
-    if(cl12CallbackRead(type,name) || cl25SnapshotRead(L,type,name)) return true;
+    if(cl12CallbackRead(type,name) || cl25SnapshotRead(L,type,name) || cl29ChoiceRead(L,type,name)) return true;
     // CL25 (item 3): InfoTooltipInclude.lua:1535 Game.IsWorldWonderClass(buildingClass) -> GC.getBuildingClassInfo
     // (bounds-checked, with a PRECONDITION) -> a BuildingClasses ID.
     if(!strcmp(type,"Game") && !strcmp(name,"IsWorldWonderClass"))
@@ -373,14 +384,16 @@ int cl8NativeCall(lua_State* L) {
         const char* type=lua_tostring(L,lua_upvalueindex(3));
         const char* name=lua_tostring(L,lua_upvalueindex(4));
         bool windowRead=core->engine.choiceLuaEnabled && core->busy && cl16WindowRead(L,type,name);
-        if(core->engine.choiceLuaEnabled && (!core->busy || cl9ChoiceWindow()) && (cl9ReadAllowed(type,name) || windowRead)) {
+        bool cl29Read=core->engine.choiceLuaEnabled && core->busy && cl9ChoiceWindow() && cl29ChoiceRead(L,type,name);
+        if(core->engine.choiceLuaEnabled && (!core->busy || cl9ChoiceWindow()) && (cl9ReadAllowed(type,name) || windowRead || cl29Read)) {
             readScope=(ReadScope)GetProcAddress(core->module,"Civ5CL9ReadOnlyYieldCache");
             requireCore(readScope!=NULL,"CL9 read-cache patch is absent");
         }
         if(core->engine.choiceResponseActive) {
             requireCore(cl9ChoiceWindow(),"CL9 answer requires the returned mandatory-choice window");
             if(cl9NativeAnswerName(type,name)) return cl9NativeAnswer(L,type,name);
-            requireCore(cl9ReadAllowed(type,name) || cl10CacheRead(type,name),"CL9 operation refused inside a mandatory-choice response");
+            if(cl29NativeAnswerName(type,name)) return cl29NativeAnswer(L,type,name);
+            requireCore(cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || cl29Read,"CL9 operation refused inside a mandatory-choice response");
         } else if(core->engine.choiceLuaEnabled && cl9NativeAnswerName(type,name)) {
             requireCore(false,"CL9 choice answer requires civ5core_lua_choice_response");
         }
@@ -426,7 +439,7 @@ int cl8NativeCall(lua_State* L) {
                 && leaderState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
             // CL25 (item 2): the client's snapshot reads outside a response transaction (the leader/reply window as returned).
             bool snapshot=!core->engine.response.active && cl25SnapshotRead(L,type,name);
-            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name) || snapshot,"CL8 operation refused while pending");
+            requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name) || snapshot || cl29LeaderRead(L,type,name),"CL8 operation refused while pending");
             if(spies) {
                 requireCore(lua_gettop(L)==1,"CL12 espionage read requires only the pending recipient receiver");
                 lua_getglobal(L,"Players");lua_rawgeti(L,-1,recipient);
@@ -627,6 +640,8 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
             std::istringstream names(cl25SnapshotReads[i].names);std::string name;
             while(names>>name) coreJson+=","+jstr(std::string(cl25SnapshotReads[i].type)+"."+name);
         }
+        // CL29 (additive, row 78): the leader window's argument-checked branch reads.
+        coreJson+="],\"cl29_leader_reads\":[";{std::istringstream names(cl29LeaderReadNames);std::string n;bool first=true;while(names>>n){coreJson+=(first?"":",")+jstr(n);first=false;}}
         coreJson+="],\"cache_reads\":[\"Player.GetTotalValueToMe\",\"Player.GetTotalValueToMeNormal\",\"Player.IsTradeItemValuedImpossible\",\"Deal.GetRenewDealMessage\",\"Player.GetUnhappinessForecast\",\"Game.SetAdvisorRecommenderCity\",\"Player.CanMajorBullyGold\",\"Player.GetMajorBullyValue\",\"Player.CanMajorStartProtection\",\"Player.CountAggressiveMilitaryScore\",\"Player.GetFriendshipChangePerTurnTimes100\"],\"answers\":[\"UI.RequestLeaveLeader\",\"Game.DoFromUIDiploEvent\",\"Player.DoTradeScreenClosed\",\"UI.DoProposeDeal\",\"UI.DoEqualizeDealWithHuman\",\"Deal.AddGoldTrade\",\"Deal.ChangeGoldTrade\",\"Deal.AddGoldPerTurnTrade\",\"Deal.ChangeGoldPerTurnTrade\",\"Deal.AddAllowEmbassy\",\"Deal.AddOpenBorders\",\"Deal.RemoveByType\"],\"ui\":[\"UI.GetScratchDeal\",\"UI.GetLeaderHeadRootUp\",\"UI.SetLeaderHeadRootUp\",\"UI.GetOfferTradeRepeatCount\"],\"response_only\":[\"Deal.ClearItems\",\"UI.SetOfferTradeRepeatCount(0)\",\"UI.RequestLeaveLeader after offer refusal\"],\"pregame_if_installed\":[\"PreGame.GetCivilization\",\"PreGame.GetCivilizationColor\",\"PreGame.GetCivilizationShortDescription\",\"PreGame.GetGameSpeed\",\"PreGame.GetLeaderName\",\"PreGame.IsInternetGame\",\"PreGame.IsMultiplayerGame\",\"PreGame.IsVictory\"],\"locale_if_installed\":[\"Locale.ConvertTextKey\",\"Locale.ToNumber\",\"Locale.ToUpper\",\"Locale.ToLower\"],\"mandatory_choice\":[\"Player.GetCityByID\",\"City.Plot\",\"UI.DoSelectCityAtPlot\",\"UI.IsCityScreenUp\"]}";
         return coreJson.c_str();
     } catch(const std::exception& error) { coreError=error.what(); return NULL; }
