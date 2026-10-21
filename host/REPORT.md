@@ -77,6 +77,35 @@ and host/core, the 38 VP patches with `host/check_v3_patches.py`, this report an
 
 ---
 
+# C5y
+
+**PARTIAL — one-command client launch (Claude Code, Opus 5.5), 21 October 2026, branch codex/C5y.** `python
+client\tools\play.py` (or `client\tools\play.cmd`) picks the highest `clNN` in E:\civ5-bundles and verifies its
+SHA256SUMS (cl27: 17/17). Data goes to `E:\civ5-play\clNN`, and client/out becomes a junction to it. On the first
+launch it prepares the inputs through the unchanged `c5h_prepare.py` (new hook `CIV5_PLAY_ROOT` in sv_gate,
+c5h_prepare and c7d_fonts; no code copied) and builds the client. It then waits on the memory, disk and native-slot
+gates and opens the original **LoadMenu → owner's save → LoadScreen → world under the original HUD** (`--m4 fresh`).
+The first launch on an empty root seeds one manual save from the owner save copy through the original GameMenu →
+SaveMenu (`--m4 save`). `--mode measure` runs the C5u/C5v path (`--m2 --m2-resume --m3 --sv-camera`, not run here).
+The script keeps the two newest run directories (about 1.2 GB each). Details: [client/README.md](../client/README.md)
+(section «Запуск одной командой»). Questions: client/spec/c5y-open-questions.md (6). Evidence:
+stand/evidence/c5y-play.json.
+
+- **cl27, owner save:** seed PASS (manual "C7d T128 34952", 393 s). Game 1 PASS: menu 45 s after the client starts,
+  world 317 s. The first launch took 1067 s from the command to the world (prepare 15 s, client build 300 s, seed).
+  Game 2 (same command) PASS: menu 10 s, world 322 s after the client starts. Before that it waited 47 min for the
+  native slot (the C5x client c01). Nothing was terminated.
+- Game 3 (after the prune and status change) PASS, play.py exit 0: menu 4 s, world 261 s after the client starts,
+  after a 28 min wait for the C5x client c02. The oldest run was removed first.
+- **Repeat:** the LoadMenu frames are byte-equal in all three game runs (`load-menu` f9b080a5…, `load-auto-filter` bcc58eac…). The world
+  frames differ only in the TopPanel clock strip (y < 68: CurrentTime 08:26 vs 09:20). The LoadScreen frames differ only
+  in the original random tip text.
+- **Memory cap:** `CIV5_CLIENT_MEMORY_CAP_MB` (default 8192, `--memory-cap-mb`) is passed. The client reads it only
+  after C5w (codex/C5w 0b6619d) is merged; main's client ignores it.
+- **Limits (client/src, not edited — C5x):** the private-save root is built into the client (Q1), so play uses
+  `E:\civ5-c7d-20261016\saves`. The window closes after the load because there is no idle play loop (Q2). Frames are
+  always written (Q3). There is no save-choice argument (Q4). The flow starts at LoadMenu, not MainMenu (Q5).
+
 # S2b
 
 **DONE — CLIENT 3D preparation, the static rest of S2a (Claude Code, Opus 5.5), 20 October 2026.** G02, G03, G04 and

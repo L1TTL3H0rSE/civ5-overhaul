@@ -1,0 +1,171 @@
+{
+ "task": "C5y",
+ "bundle": "cl27",
+ "bundle_sums_verified": 17,
+ "mode": "game (--m4 fresh; seed --m4 save once)",
+ "command": "python client\\tools\\play.py --data E:\\civ5-c5y-20261021\\play",
+ "runs": {
+  "seed": {
+   "status": "PASS",
+   "client_seconds": 393,
+   "save": {
+    "name": "C7d T128 34952",
+    "kind": "manual",
+    "sha256": "65377e1d51131953a1a9d8ebbf76a86cdf744c14f53cc5b8653ad1e0b3b793b3"
+   }
+  },
+  "game1": {
+   "status": "PASS",
+   "command_start": "08:08:55",
+   "client_start": "08:21:25",
+   "menu": "08:22:10",
+   "load_screen": "08:24:41",
+   "world": "08:26:42",
+   "exit": "08:27:38",
+   "command_to_world_s": 1067,
+   "client_to_world_s": 317,
+   "note": "first launch: prepare 15 s, client build 300 s, seed 393 s"
+  },
+  "game2": {
+   "status": "PASS",
+   "command_start": "08:28:30",
+   "client_start": "09:15:58",
+   "menu": "09:16:08",
+   "load_screen": "09:19:01",
+   "world": "09:21:20",
+   "exit": "09:22:08",
+   "native_slot_wait_s": 2848,
+   "client_to_world_s": 322,
+   "note": "waited 47 min for the C5x client c01 (one native core at a time); nothing terminated"
+  },
+  "game3": {
+   "status": "PASS",
+   "play_exit": 0,
+   "command_start": "09:25:00",
+   "client_start": "09:53:26",
+   "menu": "09:53:30",
+   "world": "09:57:47",
+   "exit": "09:58:37",
+   "native_slot_wait_s": 1680,
+   "client_to_world_s": 261,
+   "note": "after the prune/status change (94edc5a); removed the oldest run first; waited 28 min for the C5x client c02",
+   "load_menu_frame_sha256_prefix": "f9b080a5831a",
+   "load_auto_filter_frame_sha256_prefix": "bcc58eacfb71"
+  }
+ },
+ "repeat": {
+  "menu_equal": true,
+  "load_menu_frame_sha256": "f9b080a5831a339cc1a993d7c726049abf93a0e13cddf652528972be5436fb9e",
+  "world_difference": "TopPanel clock strip only (bbox 2534,0-3661,68 of 3834x2120: CurrentTime 08:26 vs 09:20)",
+  "load_screen_difference": "original LoadScreen random tip text only (bbox 2870,1621-3780,1711)",
+  "load_menu_preview_sha256": "9e5ea89cbbbc21de5fffb78c07fd289205610d8636e8582a98e5ec96d2672ebe",
+  "runs_with_equal_menu": [
+   "game1",
+   "game2",
+   "game3"
+  ]
+ },
+ "frames": {
+  "seed": [
+   {
+    "phase": "out/after-save",
+    "frame_sha256": "c7e94f8ed917a050b5edbfb8b51943105534327e3ddcdd051d9de103f1f2ed5c",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\seed\\m4-preview-after-save.png",
+    "preview_sha256": "343baf17b907a8cc2bd52114e2eb239a367da4b89c18bcfc09d77ca18d93e4ae"
+   },
+   {
+    "phase": "out/game-menu",
+    "frame_sha256": "c7e94f8ed917a050b5edbfb8b51943105534327e3ddcdd051d9de103f1f2ed5c",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\seed\\m4-preview-game-menu.png",
+    "preview_sha256": "343baf17b907a8cc2bd52114e2eb239a367da4b89c18bcfc09d77ca18d93e4ae"
+   },
+   {
+    "phase": "out/hud",
+    "frame_sha256": "436f4f3fd55ab54fc145e9f76e234926d4ca14c317282bcc15430cd4334adc7b",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\seed\\m4-preview-hud.png",
+    "preview_sha256": "10e23e8d4f3c6c7e10ec563188dc07236098d61c3cb7f29285138a87da503fdc"
+   },
+   {
+    "phase": "out/save-menu",
+    "frame_sha256": "cb705446f7f31aa04f194d85ebfeafe67cbf35f2063964aeee82f09492f0f515",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\seed\\m4-preview-save-menu.png",
+    "preview_sha256": "4614e1e61f020cbee42fd0c92b8e0d9eccf5aed1e9d0c88776f0ee2d7bf51e25"
+   },
+   {
+    "phase": "out/save-name",
+    "frame_sha256": "827aa564b55ab67cf016891735bcc348ac730333cadb817fa6e5df9239b8fb90",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\seed\\m4-preview-save-name.png",
+    "preview_sha256": "0e489e36ff4c0af37b2bacae1e1566c8f51afdd4d541e72fff34ea6d4d7df730"
+   }
+  ],
+  "game1": [
+   {
+    "phase": "frontend/load-auto-filter",
+    "frame_sha256": "bcc58eacfb71b68c412f15f6b130887f11c07f47294305614010f18bdc98ad5b",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game1\\m4-preview-load-auto-filter.png",
+    "preview_sha256": "8faaf4289fbd5563889fd010dd90671b3801f605949f6dda19091889ee51bce3"
+   },
+   {
+    "phase": "frontend/load-menu",
+    "frame_sha256": "f9b080a5831a339cc1a993d7c726049abf93a0e13cddf652528972be5436fb9e",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game1\\m4-preview-load-menu.png",
+    "preview_sha256": "9e5ea89cbbbc21de5fffb78c07fd289205610d8636e8582a98e5ec96d2672ebe"
+   },
+   {
+    "phase": "out/after-reload",
+    "frame_sha256": "e16cf104c3b024366321ab97063daad6f9b2ad08f7fa8a5555feaab7c6d53121",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game1\\m4-preview-after-reload.png",
+    "preview_sha256": "f851699932d02b76e4b136680d7e14d27162d172fdb9b9610510c3f2fe333145"
+   },
+   {
+    "phase": "out/hud",
+    "frame_sha256": "e16cf104c3b024366321ab97063daad6f9b2ad08f7fa8a5555feaab7c6d53121",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game1\\m4-preview-hud.png",
+    "preview_sha256": "f851699932d02b76e4b136680d7e14d27162d172fdb9b9610510c3f2fe333145"
+   },
+   {
+    "phase": "out/load-screen",
+    "frame_sha256": "3d3987a65aabed9dff8e331eacc8f6bb668bc8afc9491221ee40f056f1df0d3b",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game1\\m4-preview-load-screen.png",
+    "preview_sha256": "24bc7923b23c6a31a1bc7b4b45be85a5659fb4a798d488592cc5c6051d20236a"
+   }
+  ],
+  "game2": [
+   {
+    "phase": "frontend/load-auto-filter",
+    "frame_sha256": "bcc58eacfb71b68c412f15f6b130887f11c07f47294305614010f18bdc98ad5b",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game2\\m4-preview-load-auto-filter.png",
+    "preview_sha256": "8faaf4289fbd5563889fd010dd90671b3801f605949f6dda19091889ee51bce3"
+   },
+   {
+    "phase": "frontend/load-menu",
+    "frame_sha256": "f9b080a5831a339cc1a993d7c726049abf93a0e13cddf652528972be5436fb9e",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game2\\m4-preview-load-menu.png",
+    "preview_sha256": "9e5ea89cbbbc21de5fffb78c07fd289205610d8636e8582a98e5ec96d2672ebe"
+   },
+   {
+    "phase": "out/after-reload",
+    "frame_sha256": "6b939172c5e6f40dce22cf69e1abff0670496d841445d970e4ac2bec214f4e4f",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game2\\m4-preview-after-reload.png",
+    "preview_sha256": "3f10b02d01ea36083b08162040fcd38a2fd8b5bb70850f4403499c0e480a7fa5"
+   },
+   {
+    "phase": "out/hud",
+    "frame_sha256": "6b939172c5e6f40dce22cf69e1abff0670496d841445d970e4ac2bec214f4e4f",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game2\\m4-preview-hud.png",
+    "preview_sha256": "3f10b02d01ea36083b08162040fcd38a2fd8b5bb70850f4403499c0e480a7fa5"
+   },
+   {
+    "phase": "out/load-screen",
+    "frame_sha256": "f8fc0f405ab6ad730d12860061b2aa64568c4b555dcfd086ee9e322068af9c42",
+    "preview": "C:\\Dev\\_Personal\\_Mods\\civ5-c5y\\host\\work\\astra\\20261021-c5y\\game2\\m4-preview-load-screen.png",
+    "preview_sha256": "3b6cfd14ef284e2a224ec32a847bd9f65fdcc0624fcaa4fd854d2623f696de6d"
+   }
+  ]
+ },
+ "memory_cap": {
+  "env": "CIV5_CLIENT_MEMORY_CAP_MB",
+  "value": 8192,
+  "read_by_client": "only after C5w merge (codex/C5w 0b6619d); main client ignores it"
+ }
+}

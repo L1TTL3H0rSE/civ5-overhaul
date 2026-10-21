@@ -24,13 +24,17 @@ SOURCE = Path('E:/civ5-cl11-20261016/client-runtime/client/out')
 PREFIXES = {'civ5core64.dll': 'bec12fd3', 'CvGameCore_Expansion2.dll': 'f57f1ae7'} if TAG == 'cl12' else {}
 DEPLOY = ('civ5core64.dll', 'civ5core64.lib', 'CvGameCore_Expansion2.dll', 'r1_lua.dll', 'r1_lua.lib',
           'r1_sqlite.dll', 'zlib1.dll', 'host-amd64.manifest', 'civ5host64.exe')
+PLAY = os.environ.get('CIV5_PLAY_ROOT')
 SAVE = 'AutoSave_Post_0128 BC-0800.Civ5Save'
 SAVE_SHA = '613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff'
 
 
 def main():
-    assert REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w') and OUT.resolve() == STORAGE / 'out'
-    assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
+    if PLAY:  # C5y play.py: any checkout, data root and private-save root given by the launcher
+        assert OUT.resolve() == Path(PLAY).resolve() / 'out'
+    else:
+        assert REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w') and OUT.resolve() == STORAGE / 'out'
+        assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
     disk_gate('C5h immutable ' + TAG + ' deployment')
     sums = {line.split()[1].lstrip('*'): line.split()[0] for line in (BUNDLE / 'SHA256SUMS').read_text().splitlines() if line.strip()}
     for name, prefix in PREFIXES.items():
@@ -60,7 +64,7 @@ def main():
             profile['m2_mod_registry'][k] for k in ('persisted_input', 'session')]:
         copy(SOURCE / 'core' / Path(row['path']).name, OUT / 'core' / Path(row['path']).name, row['sha256'])
     copy(REPO.parent / 'civ5/host/work/pipeline/CL0/game-session' / SAVE, OUT / 'core' / SAVE, SAVE_SHA)
-    private = STORAGE / 'saves'
+    private = Path(os.environ['CIV5_PRIVATE_SAVES']) if PLAY else STORAGE / 'saves'
     for name in ('manual', 'quick', 'auto', 'imports'):
         (private / name).mkdir(parents=True, exist_ok=True)
     copy(OUT / 'core' / SAVE, private / 'imports' / SAVE, SAVE_SHA)

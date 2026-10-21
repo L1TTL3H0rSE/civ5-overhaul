@@ -21,6 +21,17 @@ Q3–Q5). Сейв/перезагрузка T140 и пункты LA1 — C5x. О
 TestAll/TestAny досрочно). Проверка формата `python tools/quirks_check.py` (+ `tools/test_quirks_check.py`, 3 OK) —
 новые строки §9a проверять ею. Черновики обхода — `E:\civ5-q1-20261021`.
 
+## C5y — запуск одной командой, 21 октября (ветка codex/C5y)
+
+`python client\tools\play.py` (или `client\tools\play.cmd`): последний пакет `clNN` из E:\civ5-bundles с проверкой
+SHA256SUMS, данные в `E:\civ5-play\clNN` (client/out — junction туда), подготовка через `c5h_prepare.py` (хук
+`CIV5_PLAY_ROOT` в sv_gate/c5h_prepare/c7d_fonts, код не скопирован), сборка клиента при первом запуске, шлюзы памяти/диска
+и слота ядра (ждёт, чужое не завершает), затем оригинальный LoadMenu → сейв → LoadScreen → мир под HUD (`--m4 fresh`).
+Первый запуск на пустом корне один раз создаёт ручной сейв из копии сейва владельца через GameMenu → SaveMenu (`--m4 save`).
+`CIV5_CLIENT_MEMORY_CAP_MB` (8192) передаётся; читает его клиент только после слияния C5w. Ограничения клиента (без правки
+client/src): корень приватных сейвов зашит (используется `E:\civ5-c7d-20261016\saves`), игрового цикла после загрузки нет —
+окно закрывается, кадры пишутся всегда. Вопросы: client/spec/c5y-open-questions.md; хэши: stand/evidence/c5y-play.json.
+
 ## S2b — статический остаток S2a, 20 октября (DONE, ветка codex/S2b)
 
 G02/G03/G04/A07 из реестра P1 — данные и проверки в `client/s2/s2b.py`, без рендера и ядра. **G02:** все три файла
