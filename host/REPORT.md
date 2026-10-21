@@ -1,3 +1,29 @@
+# Q1
+
+**DONE — QUIRKS.md filled in retroactively (Claude Code, Opus 5.5), 21 October 2026.** Static work: no native core,
+no build, no game. Decision 168. The register [QUIRKS.md](../QUIRKS.md) now has **98 rows**. Rows Q-010…Q-098 (89) are
+new and were collected from host/CONTRACT.md, client/spec (contracts, open-questions, unresolved), comments in client/src
+and host/core, the 38 VP patches with `host/check_v3_patches.py`, this report and plan §8. Analysis artefacts (§9b) were not read.
+
+- **New rows by layer:** DLL 24 / exe 58 / Lua-UI 4 / data 3.
+- **Gameplay or saves affected:** yes 25 / no 52 / unknown 12.
+- **Status:** repeated 26 / deviated 63. Of the deviations, 25 are deliberate, 26 are declared rules (the original is
+  UNKNOWN) and 12 are INTERIM.
+- **The DLL rows:** each VP patch is its own deviation row (Q-010…Q-025), so Q-008 now has per-patch detail. Q-027:
+  three VP rule sets are in use — installed x86 V3 = 5 patches, the x86 check = 11, the x64 core = 21 (17 + R12 + CL9).
+- **Fix candidates (no gameplay change, small/medium):** 11, listed in the QUIRKS.md summary. Q-001 and Q-098 (EUI/VP Lua
+  bugs in our UI bundle), Q-037/Q-038 (exit-78 guards), Q-086 (90 s deadline), Q-081, Q-066, Q-024, Q-047, Q-048, Q-093, Q-036.
+- **Fixes that need the owner** (they touch gameplay or compatibility): Q-017, Q-027, Q-044, Q-078.
+- **Format check:** `python tools/quirks_check.py` checks the column set, sequential unique IDs, and that each layer,
+  gameplay value and status is an allowed one. It prints the counts. `python tools/test_quirks_check.py` gives 3 OK.
+- **Found while sweeping:** Q-078. The x86 host's GameEvents shim (`host/host.cpp:323–325`) exits TestAll/TestAny early
+  and starts Accumulate at 0. C4l's native rule differs.
+- **Limits:** contract line numbers are as of f93f38d. INTERIM rows move with each CL bundle. The per-family rule bodies in
+  `client/spec/contracts/*.md` were not opened one by one, so finer declared rules may still add rows. About 250 open
+  questions have no rule chosen yet; they are not quirks until a rule is picked.
+
+---
+
 # S2b
 
 **DONE — CLIENT 3D preparation, the static rest of S2a (Claude Code, Opus 5.5), 20 October 2026.** G02, G03, G04 and
