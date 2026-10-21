@@ -228,7 +228,8 @@ class M3Input {
             // C5x (CONTRACT row 60, CL26): EUI CityView's list click in a CHOOSEPRODUCTION popup stages production_push and
             // then UI.SelectCity(next own city with an empty queue); the core appends that city_select after the answer.
             if (expected == "production_push" && row["commands"].a.size() == 2 &&
-                row["commands"][1]["request"].str().find(" city_select ") != std::string::npos) {
+                (row["commands"][1]["request"].str().compare(0, 14, "UI.SelectCity ") == 0 ||  // c01: "UI.SelectCity 2655"
+                 row["commands"][1]["request"].str().find(" city_select ") != std::string::npos)) {
                 require(row["commands"][1]["outcome"].str() == "ok", "C5x row-60 city_select follow-up not ok: " + row["commands"][1].dump());
                 row["row60_city_select"] = row["commands"][1]; row["commands"].a.pop_back();
                 lua.providerState["c5x_row60_city_select"] = row["row60_city_select"];  // the next city's CityView is open
