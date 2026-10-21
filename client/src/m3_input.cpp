@@ -368,6 +368,7 @@ class M3Input {
     // notification opens CityView, then the first rendered, enabled original list item (train/construct) is clicked.
     void answerProduction(const std::string &tag, J &steps) {
         if (row60CityView(tag, steps)) return;
+        dismissSplashes(tag, steps);
         J state = readCore(lua, "civ5core_ui_state"), ids = svRoot(lua, "return {production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
         int notification = -1;
         for (size_t i = 0; i < state["native"]["notifications"].a.size(); ++i) {
@@ -513,10 +514,26 @@ class M3Input {
     // C5r M4: a returned research/city-event choice: the blocking notification (the player's own index) is activated in the
     // original NotificationPanel, then the chooser it opens answers.
     void answerNotification(const std::string &tag, J &steps, int blocking) {
+        dismissSplashes(tag, steps);
         int notification = (int)svRoot(lua, "return Players[Game.GetActivePlayer()]:GetEndTurnBlockingNotificationIndex()").num(-1);
         require(notification >= 0, "C5r M4 UNANSWERABLE: returned blocking " + J(blocking).dump() + " without a notification index");
         click(tag+"-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
         if (blocking == 1) chooseResearch(tag, steps, notification); else chooseCityEvent(tag, steps, notification);
+    }
+    // C5x: informational splashes (CONTRACT row 83) queue at their PopupPriority since the full c7c table (C5x LA1;
+    // before, PopupPriority.TechAward was nil and the queue call failed). The queue head is closed with its original
+    // close button (no command), as a player would, before the next step's control is looked up.
+    void dismissSplashes(const std::string &tag, J &steps) {
+        static const char *xmls[] = {"techawardpopup.xml", "wonderpopup.xml", "neweraPopup.xml", "goldenagepopup.xml", "naturalwonderpopup.xml",
+            "greatpersonrewardpopup.xml", "goodyhutpopup.xml", "barbariancamppopup.xml", "textpopup.xml"};
+        for (int guard = 0; guard < 8 && !ui.popups.empty(); ++guard) {
+            Node *head = ui.popups[0].first; std::string xml = lower(basename(head->source)); int k = 0;
+            while (k < 9 && xml != lower(xmls[k])) ++k;
+            if (k == 9) return;
+            J row = J::object(); row["step"] = tag; row["kind"] = "splash"; row["popup"] = head->instance; steps.add(row); save();
+            frame(tag + "-splash-" + J(guard).dump());
+            click(tag + "-splash-close-" + J(guard).dump(), find(xml, k == 0 ? "ContinueButton" : "CloseButton", 0,0,false,false), "", false);
+        }
     }
     // C5o M4: turns after H130 through the original controls only. Per idle state the original End Turn button
     // names the next mandatory item (ActionInfoPanel OnEndTurnLeftClicked); a presented unit is fortified.
@@ -536,6 +553,7 @@ class M3Input {
                     J legal = readCore(lua, "civ5core_legal_commands");
                     if (legal["turn"].num() != start && !lua.providerState["m3_pending"].boolean()) break;
                     std::string tag = "m4-T"+J((int)legal["turn"].num()).dump()+"-"+J(step).dump();
+                    dismissSplashes(tag, steps);
                     if (lua.providerState["m3_pending"].boolean()) {
                         if (lua.providerState["m3_decision_kind"].str() != "mandatory_choice") {
                             // Dry run: the original leader message reaches its listeners (no command), candidates are named.
