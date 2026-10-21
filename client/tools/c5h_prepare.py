@@ -33,7 +33,7 @@ def main():
     if PLAY:  # C5y play.py: any checkout, data root and private-save root given by the launcher
         assert OUT.resolve() == Path(PLAY).resolve() / 'out'
     else:
-        assert REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w') and OUT.resolve() == STORAGE / 'out'
+        assert REPO.name in ('civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w', 'civ5-c5x') and OUT.resolve() == STORAGE / 'out'
         assert subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPO, text=True).strip() == BRANCH
     disk_gate('C5h immutable ' + TAG + ' deployment')
     sums = {line.split()[1].lstrip('*'): line.split()[0] for line in (BUNDLE / 'SHA256SUMS').read_text().splitlines() if line.strip()}

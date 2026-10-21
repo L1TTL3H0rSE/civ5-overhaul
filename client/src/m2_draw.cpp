@@ -18,7 +18,10 @@ std::string m2Ownership(Node *node) {
         "diplocorner.xml", "notificationpanel.xml", "unitpanel.xml", "ige_window.xml", "cityview.xml", "productionpopup.xml",
         "leaderheadroot.xml", "discussiondialog.xml", "diplotrade.xml", "discussleader.xml",
         // C5u (C5t Q5): the M4 choosers; without them the opened TechTree/EventChoicePopupCity are never drawn or clickable
-        "techtree.xml", "eventchoicepopupcity.xml"};
+        "techtree.xml", "eventchoicepopupcity.xml",
+        // C5x: the informational splashes queued since the full PopupPriority table (the M4 driver closes them)
+        "techawardpopup.xml", "wonderpopup.xml", "newerapopup.xml", "goldenagepopup.xml", "naturalwonderpopup.xml",
+        "greatpersonrewardpopup.xml", "goodyhutpopup.xml", "barbariancamppopup.xml", "textpopup.xml"};
     for (int i = 0; i < sizeof(screen)/sizeof(*screen); ++i) if (source == screen[i]) return "screen-hud";
     const char *menus[] = {"gamemenu.xml", "savemenu.xml", "loadmenu.xml", "loadscreen.xml"};
     for (int i = 0; i < sizeof(menus)/sizeof(*menus); ++i) if (source == menus[i]) return "screen-menu";

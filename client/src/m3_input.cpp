@@ -72,7 +72,7 @@ class M3Input {
     UI &ui; LuaHost &lua; Renderer &renderer;
     J report; std::vector<Node *> ordered;  // C5o: the last find()'s matches in draw order
     std::map<Node *, Vec> clickPoints;  // C5v: the unoccluded logical point find() chose for a control
-    void save() { writeText("client/out/m3-ui-run.json", report.dump()+"\n"); }
+    void save() { writeJson("client/out/m3-ui-run.json", report); }
     J checkpoint(const std::string &name) {
         J result = J::object();
         result["legal"] = readCore(lua, "civ5core_legal_commands");
@@ -99,8 +99,10 @@ class M3Input {
             DWORD end = GetLastError(); FindClose(search);
             require(end == ERROR_NO_MORE_FILES, "M3 checkpoint journal enumeration failed");
             std::string step = J((int)result["legal"]["next_sequence"].num()-1).dump();
-            result["snapshot"] = jsonFile(output+"/snap_step_"+step+".json");
+            // C5x (C5w Q5): the 124 MB snapshot stays on disk; c5g_compare reads snapshot_path and checks this hash.
             result["snapshot_path"] = output+"/snap_step_"+step+".json";
+            require(jsonFile(result["snapshot_path"].str()).type == J::Object, "M3 checkpoint snapshot unreadable");
+            result["snapshot_sha256"] = hash(readFile(result["snapshot_path"].str()));
             result["state_path"] = output+"/state_step_"+step+".bin";
             result["state_sha256"] = hash(readFile(result["state_path"].str()));
         }
@@ -223,6 +225,15 @@ class M3Input {
             require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
             if (expected.empty()) require(row["commands"].a.empty(), "C5n selection click submitted a command: " + row["commands"].dump());
             else {
+            // C5x (CONTRACT row 60, CL26): EUI CityView's list click in a CHOOSEPRODUCTION popup stages production_push and
+            // then UI.SelectCity(next own city with an empty queue); the core appends that city_select after the answer.
+            if (expected == "production_push" && row["commands"].a.size() == 2 &&
+                (row["commands"][1]["request"].str().compare(0, 14, "UI.SelectCity ") == 0 ||  // c01: "UI.SelectCity 2655"
+                 row["commands"][1]["request"].str().find(" city_select ") != std::string::npos)) {
+                require(row["commands"][1]["outcome"].str() == "ok", "C5x row-60 city_select follow-up not ok: " + row["commands"][1].dump());
+                row["row60_city_select"] = row["commands"][1]; row["commands"].a.pop_back();
+                lua.providerState["c5x_row60_city_select"] = row["row60_city_select"];  // the next city's CityView is open
+            }
             require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
             require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
             bool boundary = expected == "end_turn" && lua.providerState["c5j_end_turn_boundary"].boolean() &&
@@ -356,6 +367,8 @@ class M3Input {
     // C5o M4: a returned T130+ production choice, answered as Library at R129: the original production
     // notification opens CityView, then the first rendered, enabled original list item (train/construct) is clicked.
     void answerProduction(const std::string &tag, J &steps) {
+        if (row60CityView(tag, steps)) return;
+        dismissSplashes(tag, steps);
         J state = readCore(lua, "civ5core_ui_state"), ids = svRoot(lua, "return {production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
         int notification = -1;
         for (size_t i = 0; i < state["native"]["notifications"].a.size(); ++i) {
@@ -365,6 +378,17 @@ class M3Input {
         require(notification >= 0, "C5o M4 UNANSWERABLE: mandatory choice without a native production notification");
         click(tag+"-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
         chooseProduction(tag, steps, notification);
+    }
+    // C5x (row 60): after a production click selected the next own city with an empty queue (city_select: head city,
+    // city screen, native production prompt), its CityView is already up; its production is chosen there, without the
+    // NotificationPanel/End Turn controls the city screen covers.
+    bool row60CityView(const std::string &tag, J &steps) {
+        if (lua.providerState["c5x_row60_city_select"].type != J::Object) return false;
+        J selected = lua.providerState["c5x_row60_city_select"]; lua.providerState.o.erase("c5x_row60_city_select");
+        lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); frame(tag+"-row60-cityview");
+        J row = J::object(); row["step"] = tag; row["kind"] = "row60_cityview"; row["city_select"] = selected;
+        row["ui_state"] = readCore(lua, "civ5core_ui_state"); steps.add(row); save();
+        chooseProduction(tag, steps, -1); return true;
     }
     void chooseProduction(const std::string &tag, J &steps, int notification) {
         try { find("cityview.xml", "Button", 0,0,false,false); } catch (const std::exception &) {}
@@ -483,17 +507,41 @@ class M3Input {
         J row = J::object(); row["step"] = tag; row["kind"] = "city_event"; row["notification"] = notification; row["candidates"] = candidates; row["popups"] = opened;
         steps.add(row); save();
         require(!found.empty(), "C5r M4 UNANSWERABLE: no rendered, enabled EventChoicePopupCity choice Button (popups " + opened.dump() + ")");
-        click(tag+"-event-select", found[0], "", false);
+        // C5x: the choice row only selects (no answer; ConfirmButton answers) -> a plain callback inside a returned choice (Q-010).
+        lua.providerState["c5x_splash_close"] = true;
+        try { click(tag+"-event-select", found[0], "", false); } catch (...) { lua.providerState["c5x_splash_close"] = false; throw; }
+        lua.providerState["c5x_splash_close"] = false;
         click(tag+"-event-confirm", find("eventchoicepopupcity.xml","ConfirmButton",0,0,false,false), "city_event_choice", true);
         if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
     }
     // C5r M4: a returned research/city-event choice: the blocking notification (the player's own index) is activated in the
     // original NotificationPanel, then the chooser it opens answers.
     void answerNotification(const std::string &tag, J &steps, int blocking) {
+        dismissSplashes(tag, steps);
         int notification = (int)svRoot(lua, "return Players[Game.GetActivePlayer()]:GetEndTurnBlockingNotificationIndex()").num(-1);
         require(notification >= 0, "C5r M4 UNANSWERABLE: returned blocking " + J(blocking).dump() + " without a notification index");
         click(tag+"-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
         if (blocking == 1) chooseResearch(tag, steps, notification); else chooseCityEvent(tag, steps, notification);
+    }
+    // C5x: informational splashes (CONTRACT row 83) queue at their PopupPriority since the full c7c table (C5x LA1;
+    // before, PopupPriority.TechAward was nil and the queue call failed). The queue head is closed with its original
+    // close button (no command), as a player would, before the next step's control is looked up.
+    void dismissSplashes(const std::string &tag, J &steps) {
+        static const char *xmls[] = {"techawardpopup.xml", "wonderpopup.xml", "neweraPopup.xml", "goldenagepopup.xml", "naturalwonderpopup.xml",
+            "greatpersonrewardpopup.xml", "goodyhutpopup.xml", "barbariancamppopup.xml", "textpopup.xml"};
+        for (int guard = 0; guard < 8 && !ui.popups.empty(); ++guard) {
+            Node *head = ui.popups[0].first; std::string xml = lower(basename(head->source)); int k = 0;
+            while (k < 9 && xml != lower(xmls[k])) ++k;
+            if (k == 9) return;
+            J row = J::object(); row["step"] = tag; row["kind"] = "splash"; row["popup"] = head->instance; steps.add(row); save();
+            frame(tag + "-splash-" + J(guard).dump());
+            // Inside a returned choice the close handler (UIManager:DequeuePopup, PopupProcessed) runs as a plain callback,
+            // not as a choice response: it answers nothing (c04: the engine refused it as an answer-less response).
+            Node *close = find(xml, k == 0 ? "ContinueButton" : "CloseButton", 0,0,false,false);
+            lua.providerState["c5x_splash_close"] = true;
+            try { click(tag + "-splash-close-" + J(guard).dump(), close, "", false); } catch (...) { lua.providerState["c5x_splash_close"] = false; throw; }
+            lua.providerState["c5x_splash_close"] = false;
+        }
     }
     // C5o M4: turns after H130 through the original controls only. Per idle state the original End Turn button
     // names the next mandatory item (ActionInfoPanel OnEndTurnLeftClicked); a presented unit is fortified.
@@ -513,6 +561,7 @@ class M3Input {
                     J legal = readCore(lua, "civ5core_legal_commands");
                     if (legal["turn"].num() != start && !lua.providerState["m3_pending"].boolean()) break;
                     std::string tag = "m4-T"+J((int)legal["turn"].num()).dump()+"-"+J(step).dump();
+                    dismissSplashes(tag, steps);
                     if (lua.providerState["m3_pending"].boolean()) {
                         if (lua.providerState["m3_decision_kind"].str() != "mandatory_choice") {
                             // Dry run: the original leader message reaches its listeners (no command), candidates are named.
@@ -588,6 +637,7 @@ class M3Input {
                     } else if (unitBlocking) {
                         click(tag+"-select", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "", false);
                         require(readCore(lua,"civ5core_ui_state")["selection"]["unit"].num(-1) != -1, "C5o M4 UNANSWERABLE: End Turn selected no unit (blocking "+state["blocking"].dump()+")");
+                    } else if (blocking == 2 && row60CityView(tag, steps)) {
                     } else if (blocking == 2) {  // PRODUCTION: End Turn activates the blocking notification (UI.ActivateNotification)
                         click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
                         chooseProduction(tag, steps, (int)state["notification"].num());

@@ -67,6 +67,27 @@ void writeFile(const std::string &path, const Bytes &v) {
     int end = fclose(f);
     require(got == v.size() && end == 0, "short write " + path);
 }
+// C5x: the same bytes as writeText(p, v.dump()+"\n"), streamed in ~1 MB pieces: no whole-document string (and no
+// second Bytes copy) for the large ledgers/reports written on every step (in-turn and end-of-run peaks, C5w Q4).
+static void streamJson(const J &v, std::string &buf, FILE *f) {
+    if (v.type == J::Array || v.type == J::Object) {
+        buf += v.type == J::Array ? '[' : '{';
+        if (v.type == J::Array) for (size_t i = 0; i < v.a.size(); ++i) { if (i) buf += ','; streamJson(v.a[i], buf, f); }
+        else for (std::map<std::string, J>::const_iterator i = v.o.begin(); i != v.o.end(); ++i) {
+            if (i != v.o.begin()) buf += ','; J(i->first).dumpTo(buf); buf += ':'; streamJson(i->second, buf, f);
+        }
+        buf += v.type == J::Array ? ']' : '}';
+    } else v.dumpTo(buf);
+    if (buf.size() >= (1u << 20)) { require(fwrite(buf.data(), 1, buf.size(), f) == buf.size(), "short JSON write"); buf.clear(); }
+}
+void writeJson(const std::string &path, const J &v) {
+    svDiskGate(path.c_str());
+    FILE *f = _wfopen(wide(path).c_str(), L"wb"); require(f != NULL, "cannot write " + path);
+    std::string buf; buf.reserve(1u << 21);
+    try { streamJson(v, buf, f); buf += '\n'; require(fwrite(buf.data(), 1, buf.size(), f) == buf.size(), "short write " + path); }
+    catch (...) { fclose(f); throw; }
+    require(fclose(f) == 0, "short write " + path);
+}
 void writeText(const std::string &p, const std::string &v) {
     writeFile(p, Bytes(v.begin(), v.end()));
 }

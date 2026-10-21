@@ -22,6 +22,15 @@ def checkpoint_fields(a, b):
     return fields
 
 
+def snapshot(checkpoint):
+    """C5x: R129/H130 snapshots live on disk (snapshot_path + snapshot_sha256); older reports embed them."""
+    if 'snapshot' in checkpoint:
+        return checkpoint['snapshot']
+    path = Path(checkpoint['snapshot_path'])
+    assert path.resolve(strict=True).is_relative_to(STORAGE) and identity(path)['sha256'] == checkpoint['snapshot_sha256']
+    return json.loads(path.read_text())
+
+
 def compare(left, right):
     runs = [read(p / 'm3-ui-run.json') for p in (left, right)]
     result = dict(runs=[identity(p / 'm3-ui-run.json') for p in (left, right)], checkpoints={}, normalization=False)
@@ -35,7 +44,7 @@ def compare(left, right):
         a, b = (r['checkpoints'][name] for r in runs)
         row = dict(fields=checkpoint_fields(a, b), observation=equal(
             left / ('m3-' + name + '-observation.json'), right / ('m3-' + name + '-observation.json')))
-        changes = differences(a['snapshot'], b['snapshot'])
+        changes = differences(*(snapshot(x) for x in (a, b)))
         paths = [Path(x['state_path']) for x in (a, b)]
         for path, checkpoint in zip(paths, (a, b)):
             assert path.resolve(strict=True).is_relative_to(STORAGE)

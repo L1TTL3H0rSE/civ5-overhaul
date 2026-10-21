@@ -255,11 +255,11 @@ static void diagnostics(UI &ui, LuaHost &lua) {
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     writeText("client/out/m2-tree.json", ui.dump(ui.root).dump() + "\n");
     writeText("client/out/m2-tooltip-tree.json", ui.dump(ui.tooltipContext).dump() + "\n");
-    writeText("client/out/m2-lua.json", lua.executed.dump() + "\n");
-    writeText("client/out/m2-calls.json", lua.calls.dump() + "\n");
+    writeJson("client/out/m2-lua.json", lua.executed);
+    writeJson("client/out/m2-calls.json", lua.calls);
     writeText("client/out/m2-missing.json", ui.missing.dump() + "\n");
-    writeText("client/out/m2-events.json", lua.effects["events"].dump() + "\n");
-    writeText("client/out/m2-effects.json", lua.effects.dump() + "\n");
+    writeJson("client/out/m2-events.json", lua.effects["events"]);
+    writeJson("client/out/m2-effects.json", lua.effects);
     writeText("client/out/m2-assets.json", ui.vfs.reads.dump() + "\n");
     writeText("client/out/m2-mounts.json", ui.vfs.mountReport().dump() + "\n");
     writeText("client/out/m2-animations.json", ui.animationEvents.dump() + "\n");

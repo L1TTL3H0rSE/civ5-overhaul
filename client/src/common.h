@@ -86,6 +86,7 @@ struct J {
 };
 J parseJson(const std::string &text);
 J jsonFile(const std::string &path);
+void writeJson(const std::string &path, const J &value); // C5x: streamed, bytes = dump()+"\n"
 J numbers(double a, double b);
 J numbers(double a, double b, double c);
 J numbers(double a, double b, double c, double d);

@@ -7,14 +7,16 @@ import stat
 import sys
 
 # C5w: the storage follows the worktree (civ5-c5v / civ5-c5w).
-STORAGE = Path('E:/civ5-' + Path(__file__).resolve().parents[2].name[5:] + '-20261020')
+TASK = Path(__file__).resolve().parents[2].name[5:]
+STORAGE = Path('E:/civ5-' + TASK + ('-20261021' if TASK == 'c5x' else '-20261020'))
+RUNS = 'runs/core/runs'
 KEEP = ('m3-ui-run.json', 'c5j-dev.log', 'c5t-no-science.json', 'm4-ui.json', 'm4-reload.json', 'c5t-map-click.json', 'm4-checkpoint-before-save.json', 'c5v-stage3.json', 'm3-resume.json', 'c5w-memory.jsonl', 'client-memory-gate.json')
 
 
 def main():
     name = sys.argv[1]
     assert name.replace('-', '').isalnum()
-    root = STORAGE / 'runs/core/runs' / name
+    root = STORAGE / RUNS / name
     assert root.is_dir(), root
     kept = STORAGE / 'kept' / name
     kept.mkdir(parents=True, exist_ok=True)

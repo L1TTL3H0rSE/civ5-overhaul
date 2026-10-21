@@ -124,7 +124,7 @@ static J nativeRead(LuaHost &lua,const char *name) {
 }
 class M4Input {
     UI &ui;LuaHost &lua;Renderer &render;SvScene &scene;J report;Node *errorText;
-    void record() { writeText("client/out/m4-ui.json",report.dump()+"\n"); }
+    void record() { writeJson("client/out/m4-ui.json",report); }
     void messages() {
         MSG msg;
         while(PeekMessageW(&msg,render.window,0,0,PM_REMOVE)) {

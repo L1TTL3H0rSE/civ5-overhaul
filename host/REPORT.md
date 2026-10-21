@@ -25,6 +25,69 @@ uns` are now counted and removed. (5) A missing m4-ui.json raised a traceback; i
 - **Not testable here:** the client picks the newest manual save itself (`--m4 fresh`, client/src); play.py only decides
   whether to seed.
 
+---
+
+# C5x
+
+**PARTIAL — CLIENT (Claude Code, Opus 5.5), 21 October 2026, codex/C5x.** Decision 172: close M4 on cl27, cut the
+remaining memory growth, LA1 client items, gates. Questions: client/spec/c5x-open-questions.md (Q1 «CL-запрос»).
+Evidence: stand/evidence/c5x-memory.json. Previews: host/work/astra/20261021-c5x.
+
+- **T138 stop — cause and fix (client).** c01 (cl27, client as merged) stopped at T138 exactly as C5w b07: Rome's
+  returned CHOOSEPRODUCTION click staged `production_push 0 4 UNIT_ARCHER` and `UI.SelectCity 2655` (CONTRACT row 60, EUI
+  CityView.lua:1178–1190, CL26 appends the follow-up to `choice_commands`); the client counted two commands. Now one
+  production_push plus one ok `UI.SelectCity` follow-up is accepted, and the selected city's CityView is answered in place
+  (c05: T138 Rome → Archer, then the second city's CityView → its production; T138 completed).
+- **New stops met on the way (all client, fixed):** with the full PopupPriority table TechAwardPopup now queues at T134
+  as in the original (before: nil priority, the queue call failed); its context had no draw ownership (hit-tested, not
+  drawn) — splash contexts are screen-hud now and the M4 driver closes them with their original Continue/Close button.
+  Inside a returned choice such a UI-only click was sent as a choice response and refused; splash close and the city-event
+  row selection now run as plain callbacks (QUIRKS Q-010, declared). c02 also ended with 0xC0000005 after its stop (Q7).
+- **M4 on cl27: 10/10 (c06, exe `a0d7bce3…`).** T130–T139 through the original UI with `--sv-camera`: productions (T130,
+  T136, T138 Rome + the row-60 second city), diplomacy answers (T131, T133 ×2, T139), TechAwardPopup closed + research
+  (T134), city event (T139). **Save at T140** through TopPanel Menu → GameMenu → SaveMenu: PASS («C5q T140 34340», c5rt
+  `addf8488…`, metadata `1a2b3dbe…`). Path c01 → c06: 7, 3, 3, 3, 8, 10 turns (one client stop per run, each fixed).
+- **Reload: NOT PASS.** `c5g_m4_run reload01 --scenario fresh-reload`: the fresh process's original LoadMenu selected the
+  T140 checkpoint (frontend PASS), then generation 0 crashed with 0xC0000005 before m2-core.json (peak 355 MB). Same
+  class as c02's crash after its stop and C5w b06 (Q7). Not analysed (budget). Same-process reload, the run without
+  `--sv-camera`, the repeat of two full runs: NOT RUN.
+- **Memory (same save, cl27, `--m2 --m2-resume --m3 --sv-camera`, M4 10; before c01 = C5w's client, after c05):**
+
+  | point | private before / after | heap allocated before / after | GPU local | Lua |
+  |---|---|---|---|---|
+  | T128 leader 1 | 2367 / 2299 MB | 1593 / 1506 | 157 | 199 / 200 |
+  | R129 | 2956 / 2524 | 2512 / 1864 | 165 | 253 / 254 |
+  | H130 | 4692 / 3439 | 4165 / 2957 | 157 | 334 / 335 |
+  | turn 130 | 4367 / 2989 | 3611 / 2267 | 157 | 336 / 337 |
+  | turn 131 / 132 / 133 | 4600 / 4793 / 4874 → 3187 / 3147 / 3461 | 3697 / 3821 / 3957 → 2279 / 2400 / 2445 | 156 / 120 / 166 | ~250–320 |
+  | turn 134 / 135 / 136 / 137 | 5192 / 5254 / 6093 / 5727 → 4387 / 3715 / 4392 / 3895 | 4123 / 4323 / 4463 / 4809 → 2573 / 2718 / 2785 / 3051 | 199 / 181 / 204 / 183 | ~195–335 |
+  | turn 138 | — (c01 stopped) / 4181 | — / 3211 | 220 | 321 |
+
+  Growth between turns (heap allocated): 171 → 126 MB/turn (c01 T130→T137 / c06 T130→T139); private 194 → 158 MB/turn.
+  Peak private 7625 → 6947 MB (inside AI turns). Turn marks 4.4–6.1 → 3.0–4.4 GB. **Plateau ≤ 4 GB: NOT reached**
+  (4.18 GB at T138, 4.39 at T134/T136).
+- **What was cut:** per-node Grid XML copies (every node kept its whole XML subtree in `n->grid`; tree XML 218 → 115 MB,
+  tree 398 → 295 MB); R129/H130 snapshots out of the report (c5g_compare reads `snapshot_path` + `snapshot_sha256`; report
+  353 → 110 MB at H130); effects histories with readers slimmed at driver boundaries (old cl5_commands /
+  c5j_choice_responses rows keep request/stamp/reply/outcome, full rows in client/out/c5x-full-*.jsonl; cl4_inputs keeps
+  the last; c5n_resume_rows spilled; effects at T137 460 → 143 MB); streamed JSON writes (m3-ui-run, m4-ui, m2-bridges on
+  every pump, m3-commands, end-of-run m2-calls/effects/lua/events: no whole-document string, same bytes — self-test).
+- **Left (per turn, c05):** report +20 MB (per-step checkpoints/frames), call ledger +22, effects +16 (drain streams between
+  boundaries), the rest ~60 in the heap unattributed — attribution run (CIV5_C5W_ALLOC_ATTRIBUTION=1) NOT RUN (time).
+- **LA1:** PopupPriority all 70 from c7c-popup-data.json in every profile (self-test checks all); QueuePopup priority by
+  `lua_tointeger`, nil → 0 (Q-003: repeat 1:1, recorded); Keys: VK_SHIFT/VK_CONTROL added — all 38 LA1 keys defined.
+  Client gaps: `UI.UpdateCityScreen` (→ SerialEventCityScreenDirty), `UI.AddPopup` (→ SerialEventGameMessagePopup with the
+  table), `UI.ChangeStartDiploRepeatCount` (already handled by the Set/Change stem table) — 3/7; measurement on the path
+  NOT RUN (those windows are not met on T130–T140). `UI.OnHumanDemand`, `UI.DoWhatDoesAIWant/WillAIGive` → «CL-запрос» Q1;
+  `UI.OnHumanOpenedTradeScreen` → analyst Q2. GameViewTypes/EndGameTypes/NetKicked not guessed.
+- **Gates: NOT RUN** — c5g_check (M1 707, SV, schemas, M2, M3 → H130), C5b audit, same-exe repeat: the one native core
+  was taken by the six M4 runs (each ~36–68 min). Client self-test parts run outside a prepared root: PopupPriority/Keys/
+  writeJson PASS, then the known junction refusal ("writable database cannot traverse a reparse point", C5w).
+- **Disk/memory waits:** 0 waits; E:\civ5-c5x-20261021 5.8 GB at the end (runs hashed into run-hashes.txt and removed;
+  kept: reports, journals, previews, saves). C: untouched except git. Role 14a: no analysis artifacts read.
+
+---
+
 # C5w
 
 **PARTIAL — CLIENT memory (Claude Code, Opus 5.5), 20–21 October 2026.** Decision 166: the client of C5v's M4 run grew

@@ -148,6 +148,13 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
         }
         effects["city_screen_refresh_requested"] = true; return 0;
     }
+    // C5x (LA1 client gaps): the Lua-side twins of the engine's ui.updateCityScreen / ui.AddPopup routes (m2_bridge.cpp).
+    if (name == "UI.UpdateCityScreen") { queue(*this, "SerialEventCityScreenDirty"); return 0; }
+    if (name == "UI.AddPopup") {
+        require(lua_istable(L, 1), "UI.AddPopup needs a popup info table");
+        J popup = get(L, 1); require(popup["Type"].type == J::Number, "UI.AddPopup popup Type missing");
+        J args = J::array(); args.add(popup); queue(*this, "SerialEventGameMessagePopup", args); return 0;
+    }
     if (name == "UI.ActivateNotification" || name == "UI.RemoveNotification") {
         coreCommand(name == "UI.ActivateNotification" ? "notification_activate" : "notification_dismiss", -1, (int)lua_tointeger(L, 1), -1, "-"); return 0;
     }
