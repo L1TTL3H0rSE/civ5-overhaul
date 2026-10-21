@@ -19,6 +19,20 @@ remains conditional; this does not establish effect playback or close the 18 top
 The same correction retains both loose and packed candidates for the already-resolved Trading Post trigger;
 identical payloads do not establish the original's physical file choice.
 
+The following eighteen-model supplement closes the remaining G03 top-level requests for farms, hill mines and
+sugar plantations through the existing request/dependency schemas. Full unchanged S2b now reports two remaining
+G03 gaps (whale breach trigger and pillaged olive texture) and 23/36 A07 rows closed. The 631 landmark rows/IDs
+and DB profile remain unchanged; row selection and rendering are still unqualified.
+
+**Implementation handoff, integration pending:** `client/s2/test_s2b.py` contains two historical absence
+expectations. In G03's visible-only test, Farm1 now has a resolved declared closure and must be absent from the
+top-level unresolved list; retain the whale-negative and hidden-plot checks. In A07, retain 36 rows, expect 23
+closed and 13 unclosed, and add `ART_DEF_RESOURCE_NONE`/`ART_DEF_RESOURCE_SUGAR` to the closed ResourceType set.
+Farm1 is `closed` with `installed_exact: []` (that diagnostic is only populated for an unclosed row). Preserve
+the negative declarations and ID mismatch checks. The implementation owner must update these expectations
+and run the existing tests before the supplement's combined acceptance; no product algorithm change is requested.
+See [the source and consumer boundaries](c6i-provenance.md#20-october-the-eighteen-model-closures-requested-by-s2b).
+
 **S2b Q3 — Gibraltar:** retain both TerrainDef tables. The Shared loose table is the
 conditional winner for the ordinary C4j request; actual renderer admission remains
 UNKNOWN. S2a `materials()` retains both tables, and S2b G02 correctly reports the missing

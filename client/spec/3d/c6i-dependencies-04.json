@@ -1,0 +1,2080 @@
+{
+  "schema": "C6i-catalog-1",
+  "provenance": "DATA",
+  "fxsxml": [
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Medieval_Farm1.gr2",
+          "attributes": {
+            "file": "Medieval_Farm1.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Decal_D.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "HB_Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "HB_Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Medieval_Farm_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Medieval_Farm_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Medieval_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Medieval_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "PL_Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "PL_Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Medieval_Farm_Decal.dds",
+          "attributes": {
+            "file": "PL_Medieval_Farm_Decal.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Medieval_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "PL_Medieval_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Medieval_Farm2.gr2",
+          "attributes": {
+            "file": "Medieval_Farm2.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Decal_D.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "HB_Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "HB_Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Medieval_Farm_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Medieval_Farm_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Medieval_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Medieval_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "PL_Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "PL_Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Medieval_Farm_Decal.dds",
+          "attributes": {
+            "file": "PL_Medieval_Farm_Decal.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Medieval_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "PL_Medieval_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Medieval_Farm3.gr2",
+          "attributes": {
+            "file": "Medieval_Farm3.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Decal_D.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "HB_Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "HB_Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Medieval_Farm_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Medieval_Farm_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Medieval_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Medieval_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Ancient_Farm_Diff.dds",
+          "attributes": {
+            "file": "PL_Ancient_Farm_Diff.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Ancient_Farm_SREF.dds",
+          "attributes": {
+            "file": "PL_Ancient_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Medieval_Farm_Decal.dds",
+          "attributes": {
+            "file": "PL_Medieval_Farm_Decal.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Medieval_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "PL_Medieval_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm1.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Modern_Farm1.gr2",
+          "attributes": {
+            "file": "Modern_Farm1.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_H - Copy.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_H - Copy.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm2.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Modern_Farm2.gr2",
+          "attributes": {
+            "file": "Modern_Farm2.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_H - Copy.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_H - Copy.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm3.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Modern_Farm3.gr2",
+          "attributes": {
+            "file": "Modern_Farm3.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "HB_Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_H - Copy.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_H - Copy.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_Decal_H.dds",
+          "attributes": {
+            "file": "Modern_Farm_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_Decal_DIFF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Modern_Farm_SREF.dds",
+          "attributes": {
+            "file": "PL_Modern_Farm_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Modern_Farm_DIFF.dds",
+          "attributes": {
+            "file": "Modern_Farm_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_MED_Mine_Hill.gr2",
+          "attributes": {
+            "file": "HB_MED_Mine_Hill.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "HB_MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "MED_Mine_Hill.gr2",
+          "attributes": {
+            "file": "MED_Mine_Hill.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_DIFF.dds",
+          "attributes": {
+            "file": "Aluminum_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Aluminum_SREF.dds",
+          "attributes": {
+            "file": "Aluminum_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_D.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_MED_Mine_Hill.gr2",
+          "attributes": {
+            "file": "PL_MED_Mine_Hill.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Mine_Generic_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Mine_Generic_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_MED_Mine_Hill.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_MED_Mine_Hill.ftsxml",
+            "source": "Tool",
+            "model": "Mine_Building04",
+            "state": "0,1,2,3"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_IND_Mine_Hill.gr2",
+          "attributes": {
+            "file": "HB_IND_Mine_Hill.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coal_Decal_DIFF.dds",
+          "attributes": {
+            "file": "Coal_Decal_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coal_ore_Decal_H.dds",
+          "attributes": {
+            "file": "Coal_ore_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_D.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Mine_Decal_H.dds",
+          "attributes": {
+            "file": "HB_Mine_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Decal_S.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "IND_Mine_Hill.gr2",
+          "attributes": {
+            "file": "IND_Mine_Hill.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coal_ore_DIFF.dds",
+          "attributes": {
+            "file": "Coal_ore_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Coal_ore_SREF.dds",
+          "attributes": {
+            "file": "Coal_ore_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "MID_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "MID_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_D.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Dull.dds",
+          "attributes": {
+            "file": "Unit_Environment_Dull.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Environment_Sharp.dds",
+          "attributes": {
+            "file": "Unit_Environment_Sharp.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Unit_Irradiance.dds",
+          "attributes": {
+            "file": "Unit_Irradiance.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_IND_Mine_Hill.gr2",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_DIFF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Dirt_Rubble_SREF.dds",
+          "attributes": {
+            "file": "Dirt_Rubble_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_H.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Mine_Generic_Decal_S.dds",
+          "attributes": {
+            "file": "Mine_Generic_Decal_S.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_DIFF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_IND_Mine_Hill_SREF.dds",
+          "attributes": {
+            "file": "PL_IND_Mine_Hill_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_DIFF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_MED_Mine_SREF.dds",
+          "attributes": {
+            "file": "PL_MED_Mine_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Mine_Generic_Decal_D.dds",
+          "attributes": {
+            "file": "PL_Mine_Generic_Decal_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_IND_Mine_Hill.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_IND_Mine_Hill.ftsxml",
+            "source": "Tool",
+            "model": "Object18",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_IND_Sugar.gr2",
+          "attributes": {
+            "file": "HB_Plantation_IND_Sugar.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_IND_Sugar.gr2",
+          "attributes": {
+            "file": "PL_Plantation_IND_Sugar.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "PL_Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sugar_DIFF.dds",
+          "attributes": {
+            "file": "PL_Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_IND_Sugar.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_IND_Sugar.ftsxml",
+            "source": "Tool",
+            "model": "Sugar_group_07",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_IND_Sugar.gr2",
+          "attributes": {
+            "file": "Plantation_IND_Sugar.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_IND_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_IND_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_IND_SREF.dds",
+          "attributes": {
+            "file": "Plantation_IND_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "HB_Plantation_MID_Sugar.gr2",
+          "attributes": {
+            "file": "HB_Plantation_MID_Sugar.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "HB_Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "HB_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "PL_Plantation_MID_Sugar.gr2",
+          "attributes": {
+            "file": "PL_Plantation_MID_Sugar.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "PL_Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "PL_Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "PL_Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "PL_Sugar_DIFF.dds",
+          "attributes": {
+            "file": "PL_Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "DecisionTree",
+          "file": "StaticLandmarkDecisionTree.ddtxml",
+          "attributes": {
+            "file": "StaticLandmarkDecisionTree.ddtxml",
+            "source": "Tool"
+          }
+        },
+        {
+          "kind": "TimedTrigger",
+          "file": "FX_Triggers_PL_Plantation_MID_Sugar.ftsxml",
+          "attributes": {
+            "file": "FX_Triggers_PL_Plantation_MID_Sugar.ftsxml",
+            "source": "Tool",
+            "model": "Sugar_group_07",
+            "state": "0,1,2,3"
+          }
+        }
+      ]
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.fxsxml",
+      "dependencies": [
+        {
+          "kind": "Mesh",
+          "file": "Plantation_MID_Sugar.gr2",
+          "attributes": {
+            "file": "Plantation_MID_Sugar.gr2",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_D.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Crop_Ground_Sugar_H.dds",
+          "attributes": {
+            "file": "Crop_Ground_Sugar_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Generic_Grey_8.dds",
+          "attributes": {
+            "file": "Generic_Grey_8.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_DIFF.dds",
+          "attributes": {
+            "file": "Plantation_MID_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_D.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_Ground_H.dds",
+          "attributes": {
+            "file": "Plantation_MID_Ground_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Plantation_MID_SREF.dds",
+          "attributes": {
+            "file": "Plantation_MID_SREF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_D.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_D.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sub_MID_Farm_Grnd_H.dds",
+          "attributes": {
+            "file": "Sub_MID_Farm_Grnd_H.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_DIFF.dds",
+          "attributes": {
+            "file": "Sugar_DIFF.dds",
+            "source": "Max"
+          }
+        },
+        {
+          "kind": "Texture",
+          "file": "Sugar_SREF.dds",
+          "attributes": {
+            "file": "Sugar_SREF.dds",
+            "source": "Max"
+          }
+        }
+      ]
+    }
+  ]
+}

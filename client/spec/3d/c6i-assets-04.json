@@ -1,0 +1,377 @@
+{
+  "schema": "C6i-catalog-1",
+  "provenance": "DATA",
+  "files": [
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_ind_mine_hill.ftsxml",
+      "bytes": 478,
+      "sha256": "e61eb5b14ccb6f31c27d370465a112e8c0d09dbb870f23f3b284b4e2d1766e27",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::fx_triggers_pl_med_mine_hill.ftsxml",
+      "bytes": 478,
+      "sha256": "e61eb5b14ccb6f31c27d370465a112e8c0d09dbb870f23f3b284b4e2d1766e27",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.fxsxml",
+      "bytes": 753,
+      "sha256": "ddcc85214b11db698f10a1c86d8973c3cb893c35df264ab14fbcbbdc5574b4cd",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_ind_mine_hill.gr2",
+      "bytes": 55832,
+      "sha256": "26c1b93a36bb9ee8861f355b9367c048a1807c8de83045eeb69b1d880b5057ea",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.fxsxml",
+      "bytes": 587,
+      "sha256": "0390e2e88ff5d6d084d701df0ee2d689c96d381b453ff153c46e243473c33ae1",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_med_mine_hill.gr2",
+      "bytes": 63552,
+      "sha256": "ed0759241cb2a6ea3c5eb9691dde4f9054b13c8324e6fcb5380ef920aa4f6439",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.fxsxml",
+      "bytes": 726,
+      "sha256": "94dc844d85cd41558d0cd81f3bb0e0d669fec35eda8d204df1794bf45a8dd706",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_ind_sugar.gr2",
+      "bytes": 70240,
+      "sha256": "4d666796aea31a0d486882af310b691fb721d2233061c190b1cb92ea82b1be94",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.fxsxml",
+      "bytes": 726,
+      "sha256": "3603f0d503a556d1422cea14fa4a82effb5c446acce670028b84f2dc7c0402b6",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::hb_plantation_mid_sugar.gr2",
+      "bytes": 51820,
+      "sha256": "b9457d53da4a54975f0c27ee302c31a09177fbb82f2082c59c4fbe791af65e48",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.fxsxml",
+      "bytes": 1047,
+      "sha256": "97899fbeefc024548b8c9b29845c48a5d81aa1705f8b8909ee226eccf455fba9",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::ind_mine_hill.gr2",
+      "bytes": 83188,
+      "sha256": "4353514f91f674e85f5b48ef3fb2006bb156b096cef04caf4af96f3571b07fe1",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.fxsxml",
+      "bytes": 931,
+      "sha256": "e84c4489e2ebd809443fed705e29809f09e2630dbcbc62366013bd72756a923e",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::med_mine_hill.gr2",
+      "bytes": 75916,
+      "sha256": "d4485e1b6a17bd284a2aa6dce71cb50cd20d1c57a9aef7c9cfdac9bb6d86cee9",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.fxsxml",
+      "bytes": 850,
+      "sha256": "b30a2d9e5827802aabf858ca86f3620ed46c7c7673b855e8db0c6692d9858f16",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm1.gr2",
+      "bytes": 47104,
+      "sha256": "859138b29fcc9bcbc4f71de04c6465638b33a11cca8a9b567d80c2d48d3d94f0",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.fxsxml",
+      "bytes": 850,
+      "sha256": "08ef1c0ccaf7848d1ec92495ee541f7a683b276fdb19174188fd8c0a4736ee7b",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm2.gr2",
+      "bytes": 48156,
+      "sha256": "e825e012336220836a37d95d31e51da3387ba6ba73e33bd1cbc49fdcf737585f",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.fxsxml",
+      "bytes": 850,
+      "sha256": "a9bd83b6bb9d96d6e0e1b1d60ced4a10d7a3e17fefa95f44d79b8d174f179975",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::medieval_farm3.gr2",
+      "bytes": 45316,
+      "sha256": "cd9c877d8b5d08f7ccccc691fe88706094d880758fb2f1ab81022f6c21988524",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm1.fxsxml",
+      "bytes": 847,
+      "sha256": "53f3910f78f21204028734c4227a42f41c96cf710e9ad97293805aea785c580a",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm1.gr2",
+      "bytes": 42856,
+      "sha256": "a442c83d3c4112f086a467911acb9c1a39e04df8d4e40a980b23995a73567e36",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm2.fxsxml",
+      "bytes": 847,
+      "sha256": "9f5442a4d29b3ec601dca4526126cea7dadb38fe7b1b4abbf252436014a52f38",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm2.gr2",
+      "bytes": 43540,
+      "sha256": "034e310e049f8fad533d67ec484628e43f228909f85bbf91455e4d753e07a574",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm3.fxsxml",
+      "bytes": 847,
+      "sha256": "6d7f9a99a6745c3d93034e54fbe9fdbada26556af6033bdc4c34116411778ba0",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::modern_farm3.gr2",
+      "bytes": 47624,
+      "sha256": "f1b74fe387012a956673e48a038f71948ac18ceeafbdbf15a810512b0fec4817",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.fxsxml",
+      "bytes": 1089,
+      "sha256": "13e683310ab1cf029f834108e05894f681ab0870a7b999921ad8355ac8b0cbaf",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_ind_mine_hill.gr2",
+      "bytes": 66376,
+      "sha256": "a85377e32e0c0a8e7796d91d340382f46c8f3e1204d2a0e3fe5aa24c928d88bb",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.fxsxml",
+      "bytes": 974,
+      "sha256": "3ca0197544d399f54d4fa28113ca5ae06376cea38a30127bf5039c77ce9c2f45",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_med_mine_hill.gr2",
+      "bytes": 60968,
+      "sha256": "4f72e17c1be1c2bef5eb2a3056da0cc6ea2720436fcb4a0bd939a866d6018b88",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.fxsxml",
+      "bytes": 996,
+      "sha256": "4b46e598183075f35b0fc01fd7bdbd850a8bc4125ce2c63e4c328e731c5e5f19",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_ind_sugar.gr2",
+      "bytes": 83084,
+      "sha256": "46bbb80e0dd0dcef9ad5954f05ed32410b4d493fac7290b405577b9cfa90536d",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.fxsxml",
+      "bytes": 993,
+      "sha256": "3188dc310aea78591ea2393cdb2ce1c2833687cef9fc190c8071db570b94bfc8",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::pl_plantation_mid_sugar.gr2",
+      "bytes": 65684,
+      "sha256": "36f54d625546c74a5c4d4a1318ee0a06477e851b3dbeb34621ec13db2b220d1a",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.fxsxml",
+      "bytes": 708,
+      "sha256": "e7819f6c9333b908d5b14a4b2fb119b7d9729a3b5c4b150ca3beff7d9ee5455d",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::plantation_ind_sugar.gr2",
+      "bytes": 79676,
+      "sha256": "e8be7f5815888eb12d2f8fed38b99551a18bc2ed8fdb27125f5e1f55c294bbed",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.fxsxml",
+      "bytes": 708,
+      "sha256": "6f996152c3be673cc5f7f36865b2696158a57aea426ff64e1c8fd5a42a7e9004",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/Common/ImprovementModels.fpk::plantation_mid_sugar.gr2",
+      "bytes": 50184,
+      "sha256": "a59c86a38e85c68077a2965cc96fd1ba75839490069cfd035134d6d3f8cd5efd",
+      "role": "packed candidate",
+      "provenance": "DATA"
+    },
+    {
+      "path": "game/Resource/DX9/ImprovementTextures.fpk::mine_generic_decal_h.dds",
+      "bytes": 174904,
+      "sha256": "d7364df9452751ee6b68f63f696db7d116db4ce7e425820ef8cfd5c9cf1850c5",
+      "role": "packed candidate",
+      "provenance": "DATA",
+      "dds": {
+        "width": 512,
+        "height": 512,
+        "mips": 10,
+        "pixel_flags": 4,
+        "fourcc": 827611204,
+        "rgb_bits": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "game/Resource/DX9/ImprovementTextures.fpk::mine_generic_decal_s.dds",
+      "bytes": 349680,
+      "sha256": "956fd37d1ff552e1a1ec00510606959cb9766093b26170c91fe02fa5e86a7b41",
+      "role": "packed candidate",
+      "provenance": "DATA",
+      "dds": {
+        "width": 512,
+        "height": 512,
+        "mips": 10,
+        "pixel_flags": 4,
+        "fourcc": 894720068,
+        "rgb_bits": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "game/Resource/DX9/MiscTextures.fpk::mine_generic_decal_d.dds",
+      "bytes": 22000,
+      "sha256": "115f27656b91669546d8d67f294890b9086a0dfaa4ca2a3f4554ba5da10a9d4e",
+      "role": "packed candidate",
+      "provenance": "DATA",
+      "dds": {
+        "width": 128,
+        "height": 128,
+        "mips": 8,
+        "pixel_flags": 4,
+        "fourcc": 894720068,
+        "rgb_bits": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "game/Resource/DX9/MiscTextures.fpk::pl_mine_generic_decal_d.dds",
+      "bytes": 22000,
+      "sha256": "ca1c03cafa4ea6759787d7dfc881fa79d310d3f6865a460f30916ac477895a5a",
+      "role": "packed candidate",
+      "provenance": "DATA",
+      "dds": {
+        "width": 128,
+        "height": 128,
+        "mips": 8,
+        "pixel_flags": 4,
+        "fourcc": 894720068,
+        "rgb_bits": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "path": "game/Resource/DX9/MiscTextures.fpk::sugar_diff.dds",
+      "bytes": 87536,
+      "sha256": "18d813e35c6e410c41d2e60a9e8472f4a46d8dd5a0c234f5644b6eea71c7c987",
+      "role": "packed candidate",
+      "provenance": "DATA",
+      "dds": {
+        "width": 256,
+        "height": 256,
+        "mips": 9,
+        "pixel_flags": 4,
+        "fourcc": 861165636,
+        "rgb_bits": 0,
+        "masks": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -138,10 +138,13 @@ class G03(unittest.TestCase):
         self.assertEqual(rr["status"], "resolved")
         models = {c["model"]: c["status"] for c in g["fxsxml_closures"]}
         self.assertEqual(models, {"Assets/Buildings/Resources/Resource_Whale.fxsxml": "resolved",
-                                  "Medieval_Farm1.fxsxml": "not-cataloged"})
+                                  "Medieval_Farm1.fxsxml": "resolved"})
+        farm1 = next(c for c in g["fxsxml_closures"] if c["model"] == "Medieval_Farm1.fxsxml")
+        self.assertEqual([(c["candidate"], c["declared"]) for c in farm1["closure"]],
+                         [("game/Resource/Common/ImprovementModels.fpk::medieval_farm1.fxsxml", True)])
         s = s2b.g03_summary(g)
         self.assertIn("FX_Triggers_Resource_Whale_Breach.ftsxml (no-candidate)", s["unresolved_files"])
-        self.assertIn("Medieval_Farm1.fxsxml (top-level)", s["unresolved_files"])
+        self.assertNotIn("Medieval_Farm1.fxsxml (top-level)", s["unresolved_files"])
 
     def test_id_mismatch_is_an_error(self):
         know = copy.deepcopy(self.know)
@@ -159,10 +162,12 @@ class A07(unittest.TestCase):
         rows = s2b.a07(CAT, db, index)
         self.assertEqual(len(rows), 36)
         closed = [r for r in rows if r["closed_by_c6i_catalogs"]]
-        self.assertEqual(len(closed), 5)
-        self.assertEqual({r["row"]["ResourceType"] for r in closed}, {"ART_DEF_RESOURCE_LAKE_FISH", "ART_DEF_FEATURE_VICTORIA_FALLS"})
+        self.assertEqual(len(closed), 23)
+        self.assertEqual(len(rows) - len(closed), 13)
+        self.assertEqual({r["row"]["ResourceType"] for r in closed}, {"ART_DEF_RESOURCE_LAKE_FISH", "ART_DEF_FEATURE_VICTORIA_FALLS",
+                         "ART_DEF_RESOURCE_NONE", "ART_DEF_RESOURCE_SUGAR"})
         farm1 = next(r for r in rows if (r["row"]["Model"] or "").endswith("Medieval_Farm1.fxsxml"))
-        self.assertEqual((farm1["status"].split()[0], farm1["installed_exact"]), ("outside", index))
+        self.assertEqual((farm1["status"].split()[0], farm1["installed_exact"]), ("closed", []))
 
 
 if __name__ == "__main__":
