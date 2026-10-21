@@ -1,3 +1,56 @@
+# C5w
+
+**PARTIAL — CLIENT memory (Claude Code, Opus 5.5), 20–21 October 2026.** Decision 166: the client of C5v's M4 run grew
+to 15.5 GB. Measured, split by article, fixed in three rounds, and a permanent memory cap is in the client. The ≤ 4 GB
+target and a flat plateau are not reached (numbers below). Questions: client/spec/c5w-open-questions.md (5, no CL
+request). Evidence: stand/evidence/c5w-memory.json. Previews: host/work/astra/20261020-c5w/b07 (29, 1917×1060).
+
+- **Journal (new, always on):** client/out/c5w-memory.jsonl — private/commit, working set, DXGI local/non-local video
+  memory every 10 s; per frame and per turn: Lua heap, GPU texture cache, frames written, UI nodes (live/retired, XML),
+  the in-memory J ledgers by key, the report, heap committed/allocated, VFS caches, the strategic world. Env-gated
+  `CIV5_C5W_ALLOC_ATTRIBUTION=1` adds live heap bytes per calling module (measurement only).
+- **Cap (new, always on):** `CIV5_CLIENT_MEMORY_CAP_MB` (default 8192): over the cap the client stops (exit 86) with the
+  reason in the journal and client/out/client-memory-gate.json; the peak and the stop are in the c5j_dev, c5g_check and
+  c5g_m4_run receipts. Fired twice: b02 at 8255 MB (H130), b04 at 8602 MB (after the T130 AI turn).
+- **Causes (before):** the engine drain streams copied into `effects` (+386 MB per AI turn, ~37 % of the T130 turn's
+  +1055 MB), the call ledger (609 MB after the load; +117 MB per AI turn, 11 %), CL4 callback rows (+41, 4 %), Lua (+58,
+  5 %), the rest of the turn unattributed (~40 %); the NT/LFH heap kept 1.2–2.9 GB committed but free; static: whole FPK
+  files 472 MB, per-node XML subtree copies, R129/H130 snapshots in the report (2×124 MB). The engine is flat
+  (civ5core64 ≈ 0, CvGameCore +69 MB T128→T130).
+- **Fixes:** call ledger compaction at driver boundaries (completed records → exit_sequence; failures/open whole; full
+  records stay in m2-execution.jsonl); drain streams and CL4 rows spilled to client/out/c5w-spill-*.jsonl; built nodes
+  drop their child XML; FPK mapped read-only; Segment Heap (manifest); J::dumpTo (one buffer, same bytes); HeapCompact.
+- **Before/after (same save, cl26, `--m2 --m2-resume --m3 --sv-camera`, M4 10):**
+
+  | point | before b02 private / heap allocated | after b07 private / heap allocated | GPU local (both) | Lua |
+  |---|---|---|---|---|
+  | T128 leader 1 | 4061 / 2984 MB | 2389 / 1593 MB | 157 MB | 199 MB |
+  | R129 | 4629 / 3983 | 2955 / 2503 | 165 | 253 |
+  | H130 | 7328 / 5624 (cap stop 8255 MB next) | 4683 / 4138 | 157 | 333 |
+  | turn 130 | — (b04: 7427 / 4570) | 4355 / 3605 | 157 | 335 |
+  | turn 131 / 132 / 133 | — | 4576 / 4766 / 4964 | 156 / 120 / 166 | 251 / 320 / 246 |
+  | turn 134 / 135 / 136 / 137 | — | 5946 / 5280 / 6056 / 5792 | 199 / 181 / 204 / 183 | 192 / 262 / 206 / 325 |
+
+  Growth between turns: before ~1055 MB allocated per AI turn (b04 T130; C5v 2.4 GB per 10 min); after +168 MB
+  allocated / +205 MB private per turn (T130→T137). Peaks after: 6.06 GB at turn marks, 7.32 GB inside AI turns, 7.59 GB
+  in the end-of-run diagnostics dump. GPU local 7–222 MB, non-local 0–47 MB, flat; frames are written to disk at once
+  (64 frames, PNG written by screenshot(), nothing kept).
+- **Not reduced (b07, T137 turn mark, 4781 MB allocated):** report 470 (snapshots 250 kept for c5g_compare), effects 460
+  (histories with readers), compacted ledger 335, UI tree 416 + retired 74, Lua 325, decoded textures ~200 + GPU cache
+  192, CvGameCore ~260; per-turn +168 MB as in Q3.
+- **Equality:** R129/H130 state hashes and 17–19 checkpoint observations equal between b02/b04/b05 and b07 (different
+  builds, same game state); frames after R129 differ between any two runs, also b02 vs b04 before the XML change
+  (TopPanel clock, as C5u). SV gate in a prepared root on the final exe `856f7b2c…`: 915/22/131 (= inherited). M1/M2
+  gate, schema suites: NOT RUN.
+- **M4 on the fixed client (b07):** M3 PASS, M4 8/10 (T130–T137), stop at T138 "C5b original click did not submit
+  exactly one command"; the T140 save/reload/repeat (brief item 5) NOT RUN → C5x, with LA1.
+- b06: BLOCKED at the T128 answer click (Ctrl/Alt/Shift held on the real keyboard, m3_input.cpp:205), then 0xC0000005 in
+  the failure path (not analysed).
+- Disk: E:\civ5-c5w-20261020 ≤ 3 GB during runs, 0.5 GB at the end (runs hashed into run-hashes.txt and removed; kept:
+  reports, journals, previews). C: untouched. Role 14a: no analysis artifacts read.
+
+---
+
 # S2b
 
 **DONE — CLIENT 3D preparation, the static rest of S2a (Claude Code, Opus 5.5), 20 October 2026.** G02, G03, G04 and
