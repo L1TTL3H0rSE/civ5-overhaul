@@ -532,7 +532,12 @@ class M3Input {
             if (k == 9) return;
             J row = J::object(); row["step"] = tag; row["kind"] = "splash"; row["popup"] = head->instance; steps.add(row); save();
             frame(tag + "-splash-" + J(guard).dump());
-            click(tag + "-splash-close-" + J(guard).dump(), find(xml, k == 0 ? "ContinueButton" : "CloseButton", 0,0,false,false), "", false);
+            // Inside a returned choice the close handler (UIManager:DequeuePopup, PopupProcessed) runs as a plain callback,
+            // not as a choice response: it answers nothing (c04: the engine refused it as an answer-less response).
+            Node *close = find(xml, k == 0 ? "ContinueButton" : "CloseButton", 0,0,false,false);
+            lua.providerState["c5x_splash_close"] = true;
+            try { click(tag + "-splash-close-" + J(guard).dump(), close, "", false); } catch (...) { lua.providerState["c5x_splash_close"] = false; throw; }
+            lua.providerState["c5x_splash_close"] = false;
         }
     }
     // C5o M4: turns after H130 through the original controls only. Per idle state the original End Turn button

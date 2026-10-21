@@ -636,7 +636,8 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     bool interaction = (n->callbacks.count(0) && n->callbacks[0] == ref) ||
         (terminalKey && n->handlers.count("input") && n->handlers["input"] == ref);
     bool choice = coreHandle && interaction && providerState["m3_pending"].boolean() &&
-        providerState["m3_decision_kind"].str() == "mandatory_choice" && !providerState["m3_choice_inflight"].boolean();
+        providerState["m3_decision_kind"].str() == "mandatory_choice" && !providerState["m3_choice_inflight"].boolean() &&
+        !providerState["c5x_splash_close"].boolean();  // C5x: a splash close (DequeuePopup only) is not a choice answer
     int callbackResult = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
         !providerState["m3_response_inflight"].boolean() && !providerState["cl22_reply_window"].boolean() && !choice ? m3PendingCallback(*this, L, (int)args.a.size()) :
         choice ? m3ChoiceCallback(*this, L, (int)args.a.size()) : lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
