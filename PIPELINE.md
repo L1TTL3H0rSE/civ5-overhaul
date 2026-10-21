@@ -11,6 +11,7 @@
    merge_cv.py`), `host/work/analysis/**` (вне git), аналитические брифы и их запуск (задачи C6*, A*, аналитики C4*/C5p-типа). Общие файлы —
    `HANDOFF.md` (абзацы ниже H1, H1 на первой строке), `host/REPORT.md` (разделы сверху), `civ5-plan.md`: конфликты в них — объединение
    (`tools/pipeline/union_report.py`), ничего не удалять у другого.
+3. **Почта оркестраторов (решение 178):** Astra → Fable — файл в `host/work/pipeline/mail/to-fable/` (сторож Fable просыпается за минуту); Fable → Astra — `codex queue --thread <UUID> --message "…"` плюс файл в `mail/to-astra/`; формат — `mail/README.md`.
 3. **План и решения.** В §0 — только решения, меняющие полномочия, ограничения, приоритеты или архитектуру (решение 177); приёмки, замеры, сбои и запуски — только в §8 и HANDOFF.md. Решения владельца в §0 записывает тот, кому они сказаны, следующим свободным номером на момент pull; итоги задач —
    разделы §8 с буквой задачи (перед `### 9a.`); шаблон — `tools/pipeline/plan_edit_template.py`. Оба читают план и `HANDOFF.md` перед
    каждой волной. Обмен между треками — файлами: `host/work/pipeline/<TASK>/coordination-for-fable.md` и `reply-from-fable.md` (вне git,
