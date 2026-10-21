@@ -240,10 +240,14 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         return lua_gettop(L)==2 && cl24TableId(L,1,"Buildings") && cl24TableId(L,2,"Yields");
     if(!strcmp(type,"Player") && !strcmp(name,"GetScalingNationalPopulationRequired"))
         return lua_gettop(L)==2 && cl24TableId(L,2,"Buildings");
-    // CL30 (row 59, the last TechPanel refusal): InfoTooltipInclude.lua:3713 Player.HasReachedEra(#Eras - 1) ->
-    // CvPlayer::HasReachedEra compares the team's current era with the argument (no index) -> an Eras ID.
-    if(!strcmp(type,"Player") && !strcmp(name,"HasReachedEra"))
-        return lua_gettop(L)==2 && cl24TableId(L,2,"Eras");
+    // CL30 (row 59, the last TechPanel refusal): InfoTooltipInclude.lua:3713 Player.HasReachedEra(iNumEras - 1), iNumEras =
+    // #GameInfo.Eras (file line 19; the raw length of a GameInfo table, 0 in the client's Lua -> -1). CvPlayer::HasReachedEra
+    // only compares the team's current era with the argument (no index) -> any int32.
+    if(!strcmp(type,"Player") && !strcmp(name,"HasReachedEra")) {
+        if(lua_gettop(L)!=2 || lua_type(L,2)!=LUA_TNUMBER) return false;
+        const double era=lua_tonumber(L,2);
+        return era>=INT_MIN && era<=INT_MAX && era==(int)era;
+    }
     if(!strcmp(type,"Player") && !strcmp(name,"GetUnitUpgradeCost"))
         return lua_gettop(L)==3 && cl24TableId(L,2,"Units") && cl24TableId(L,3,"Units");
     // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.

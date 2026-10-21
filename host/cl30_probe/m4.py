@@ -403,9 +403,11 @@ if os.environ.get('CIV5_CL27_TP', '1') != '0': REQUESTS += [
     ('TP refused national population building -1', 'Players[0]:GetScalingNationalPopulationRequired(-1)', False),
     # CL30 (row 59): InfoTooltipInclude.lua:3713 era scaling line.
     ('TP InfoTooltipInclude HasReachedEra', 'Players[0]:HasReachedEra((function() local n=0 for _ in GameInfo.Eras() do n=n+1 end return n end)()-1)', True),
-    ('TP refused era -1', 'Players[0]:HasReachedEra(-1)', False),
-    ('TP refused era past the table', 'Players[0]:HasReachedEra(100000)', False),
+    ('TP InfoTooltipInclude HasReachedEra(#GameInfo.Eras - 1) as the listener passes it', 'Players[0]:HasReachedEra(#GameInfo.Eras - 1)', True),
+    ('TP HasReachedEra past the table (a comparison, no index)', 'Players[0]:HasReachedEra(100000)', True),
     ('TP refused era 0.5', 'Players[0]:HasReachedEra(0.5)', False),
+    ('TP refused era string', 'Players[0]:HasReachedEra("ERA_ANCIENT")', False),
+    ('TP refused era 2^31', 'Players[0]:HasReachedEra(2147483648)', False),
 ]
 SNAPSHOT = Path('C:/Dev/_Personal/_Mods/civ5-c5t/client/src/sv_snapshot.lua')
 if not SNAPSHOT.is_file(): SNAPSHOT = Path('C:/Dev/_Personal/_Mods/civ5/client/src/sv_snapshot.lua')
@@ -594,7 +596,9 @@ def run(core, out, report, turns):
                     seen = m4.setdefault('cl29_popups', [])
                     # After T140 only (the T130-T140 path must reproduce state26-01's T140); research (CL24) and production
                     # (CityView, CL15-CL17) have their own client-path steps.
-                    if reply['turn'] >= 140 and reply.get('blocking_type') not in [p['blocking'] for p in seen] + [1, 2]:
+                    # CL30 (row 74): CIV5_CL30_EVENT_T139=1 also takes the natural T139 city event (CITY_EVENT_NOMADS, blocking 26).
+                    first = 139 if os.environ.get('CIV5_CL30_EVENT_T139') == '1' and reply.get('blocking_type') == 26 else 140
+                    if reply['turn'] >= first and reply.get('blocking_type') not in [p['blocking'] for p in seen] + [1, 2]:
                         seen.append(guarded(cl29.popup_census, core, out, reply)); seen[-1].setdefault('blocking', reply.get('blocking_type'))
                     if 'cl29_reads' not in m4 and reply['turn'] >= 140:
                         m4['cl29_reads'] = dict(turn=reply['turn'], **guarded(cl29.census, core, out, 'cl29_reads', cl29.READS,

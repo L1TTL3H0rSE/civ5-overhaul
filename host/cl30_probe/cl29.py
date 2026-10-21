@@ -112,7 +112,11 @@ READS = [
     ('75 ChooseMayaBonus.lua:42 GetUnitBaktun', 'Players[0]:GetUnitBaktun(GameInfoTypes.UNIT_GREAT_GENERAL)', True),
     ('75 refused unit -1', 'Players[0]:GetUnitBaktun(-1)', False),
     ('75 refused unit 0.5', 'Players[0]:GetUnitBaktun(0.5)', False),
-    ('74 EspionageChoicePopup IsCityEventChoiceValidEspionage', 'c:IsCityEventChoiceValidEspionage(0,-1,0,0)', True),
+    # CL30: spy 0 of a player without spies hit VP's GetSpyByID PRECONDITION (state30-01, T141) -> refused; the admitted form
+    # needs an own spy (EspionageChoicePopup is raised only for one), which the owner path does not have before Medieval.
+    ('74 refused spy 0 without spies (CL30)', 'c:IsCityEventChoiceValidEspionage(0,-1,0,0)', False),
+    ('74 refused spy -1 (CL30)', 'c:IsCityEventChoiceValidEspionage(0,-1,-1,0)', False),
+    ('74 refused values for an event with spy 0 without spies (CL30)', 'Players[0]:GetEspionageValues(GameInfo.CityEvents()().ID,0)', False),
     ('74 EspionageChoicePopup GetEspionageValues', 'Players[0]:GetEspionageValues(-1,0)', True),
     ('74 refused spy owner 64', 'c:IsCityEventChoiceValidEspionage(0,-1,0,64)', False),
     ('74 refused choice past the table', 'c:IsCityEventChoiceValidEspionage(100000,-1,0,0)', False),

@@ -61,7 +61,9 @@ def audit_pending(directory, pending):
     with sqlite3.connect((directory/'gameplay.db').as_uri()+'?mode=ro', uri=True) as db:
         promotions = dict(db.execute('SELECT ID,Type FROM UnitPromotions'))
     for item in pending:
-        copied = item['boundary']
+        copied = item.get('boundary')
+        if copied is None:
+            continue  # CL30 --evidence-at-decisions: not a deal decision, no copy taken
         snapshot, obs = (cl3.read(Path(copied[k]['path'])) for k in ('snapshot','observation'))
         player = obs['viewer']['player']
         audit = cl3.stand.validate_observation_audit(cl3.read(Path(copied['audit']['path'])), snapshot, [player])
@@ -121,6 +123,8 @@ def main():
     parser.add_argument('--trade', choices=('accept','edit','counter','editor','duplicate','gold','gpt','embassy','embassy-duplicate','gift','malformed'))
     parser.add_argument('--core-only', action='store_true')
     parser.add_argument('--query-legal', action='store_true', help='compare R12 standalone pending legal queries')
+    parser.add_argument('--evidence-at-decisions', action='store_true', help='CL30 (decision 170 (b)): pending copy/audit and '
+                        'legal query only at the deal decision (gift, state 41); boundary audits only after such turns and the last turn')
     parser.add_argument('--organic', action='store_true', help='B1 discovery: list mandatory choices; submit ordinary B1 orders directly')
     parser.add_argument('--native-b1-moves', action='store_true', help='retain B1 ranking and Skip fallback, restricting move candidates to native legal_commands')
     parser.add_argument('--reference-t152', type=Path, help='read-only R11 final snapshot, compared on reaching the reconstructed boundary')
@@ -180,6 +184,7 @@ def main():
     report['b1_move_profile']='native-filtered' if args.native_b1_moves else 'legacy-geometric'
     result['native_move_filters']=[]
     result['query_pending_legal']=args.query_legal
+    result['evidence_at_decisions']=args.evidence_at_decisions
     cl3.write(out/'run.json', report)
     core = cl3.Core(bundle, out)
     directory = out/'core'
@@ -225,14 +230,20 @@ def main():
                         plan = [('diplomacy_choice','oops','-',True),('diplomacy_choice',0,'-',False)]
                 if args.trade in ('embassy','embassy-duplicate') and dialog['state'] == 4 and any(i['type']==11 for i in legal['trade']['items']):
                     plan = editor_plan(legal, obs['viewer']['player'], 'duplicate' if args.trade=='embassy-duplicate' else 'editor')
+                decision = not args.evidence_at_decisions or dialog['state'] == 41
                 for kind,button,symbol,refusal in plan:
-                    legal = core.json('legal_commands')
-                    sequence = legal['next_sequence']
-                    request = f'1 {sequence} {obs["turn"]} diplomacy 0 -1 {kind} {dialog["from"]} {button} {symbol}'
                     index = len(result['pending_dialogs'])
                     pending_started = time.perf_counter()
-                    pending = dict(index=index, reply={k:v for k,v in row.items() if k!='legal'}, legal=legal,
-                        request=request, boundary=preserve_pending_copy(directory, f'step_{row["id"]}', out/'pending'/str(index), obs))
+                    if decision:
+                        legal = core.json('legal_commands')
+                        sequence = legal['next_sequence']
+                        cl3.require(not args.evidence_at_decisions or sequence == row['id']+1, 'next_sequence is not reply id + 1')
+                    else:
+                        sequence = row['id']+1  # the core's next sequence (checked against legal_commands at every decision)
+                    request = f'1 {sequence} {obs["turn"]} diplomacy 0 -1 {kind} {dialog["from"]} {button} {symbol}'
+                    pending = dict(index=index, reply={k:v for k,v in row.items() if k!='legal'}, request=request, state=dialog['state'])
+                    if decision:
+                        pending.update(legal=legal, boundary=preserve_pending_copy(directory, f'step_{row["id"]}', out/'pending'/str(index), obs))
                     pending['copy_seconds'] = time.perf_counter()-pending_started
                     result['pending_dialogs'].append(pending)
                     record()
@@ -310,7 +321,11 @@ def main():
             cl3.require(reply['status']=='ok', 'native command failed: '+json.dumps(reply))
             sequence = reply['id'] + 1
             suffix = f'step_{reply["id"]}'
-            _, obs = cl3.boundary(directory, suffix, core.json('observe'))
+            obs = core.json('observe')
+            decided = any(p.get('boundary') for p in result['pending_dialogs'][pending_start:])
+            if not args.evidence_at_decisions or decided or obs['turn'] >= initial + args.turns:
+                _, obs = cl3.boundary(directory, suffix, obs)
+                result.setdefault('audited_boundaries', []).append(suffix)
             drain()
         else:
             raise ValueError('1600 command limit')

@@ -64,6 +64,9 @@ def tasks(bundle,out,original):
         row['argv']=[a.replace('host/cl10_probe/inherited.py','host/cl30_probe/inherited.py') for a in row['argv']]
         if row['name'] in ('cl8-pending','cl8-original-handlers','cl8-ai-progress','cl8-refusals'):
             row['argv']+=['--cl11','--cl12']
+        # CL30 (decision 170 (b)): trade-gift takes its pending copy/audit and legal query only at the deal decision and
+        # audits boundaries only after those turns and the last one (the persistence check reads the final state).
+        if row['name']=='trade-gift':row['argv']+=['--evidence-at-decisions']
     return rows
 
 
