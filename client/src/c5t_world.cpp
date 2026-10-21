@@ -1,3 +1,4 @@
+#include "c5w_memory.h"
 #include "c5t_world.h"
 #include "c6_world.h"
 #include "sv_click.h"
@@ -94,6 +95,14 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection")) {
         J counts = J::object(); anchors(lua, ui.root, counts); row["anchors"] = counts;
     }
+    return row;
+}
+// C5w: the strategic world's live J state for the memory journal (MB).
+J c5tWorldMemory() {
+    J row = J::object(); if (!worldScene) return row;
+    row["snapshot"] = std::floor(c5wJBytes(worldSnapshot) / 104857.6) / 10; row["draws"] = std::floor(c5wJBytes(worldScene->drawList()) / 104857.6) / 10;
+    row["scene_report"] = std::floor(c5wJBytes(worldScene->report) / 104857.6) / 10;
+    if (worldScene->artCache()) row["art_textures"] = std::floor(worldScene->artCache()->textureBytes() / 104857.6) / 10;
     return row;
 }
 void c5tWorldDraw(Renderer &renderer) { if (worldScene && worldKey >= 0) worldScene->draw(renderer); }

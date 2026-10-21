@@ -1,4 +1,4 @@
-"""C5v: hash every file of a finished run into run-hashes.txt (append only), keep chosen small files, then delete the run."""
+"""C5v/C5w: hash every file of a finished run into run-hashes.txt (append only), keep chosen small files, then delete the run."""
 import hashlib
 import os
 from pathlib import Path
@@ -6,8 +6,9 @@ import shutil
 import stat
 import sys
 
-STORAGE = Path('E:/civ5-c5v-20261020')
-KEEP = ('m3-ui-run.json', 'c5j-dev.log', 'c5t-no-science.json', 'm4-ui.json', 'm4-reload.json', 'c5t-map-click.json', 'm4-checkpoint-before-save.json', 'c5v-stage3.json', 'm3-resume.json')
+# C5w: the storage follows the worktree (civ5-c5v / civ5-c5w).
+STORAGE = Path('E:/civ5-' + Path(__file__).resolve().parents[2].name[5:] + '-20261020')
+KEEP = ('m3-ui-run.json', 'c5j-dev.log', 'c5t-no-science.json', 'm4-ui.json', 'm4-reload.json', 'c5t-map-click.json', 'm4-checkpoint-before-save.json', 'c5v-stage3.json', 'm3-resume.json', 'c5w-memory.jsonl', 'client-memory-gate.json')
 
 
 def main():

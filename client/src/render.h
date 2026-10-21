@@ -34,6 +34,8 @@ class Renderer {
     ~Renderer();
     void begin();
     void present();
+    J memoryStats(); // C5w: cached GPU textures, DXGI video memory, frames written (main thread)
+    J videoMemory(); // C5w: DXGI local/non-local usage only (any thread)
     void sprite(const Texture &texture, const Rect &dest, const Rect &source, const Color &color,
                 const Rect &clip, SpritePipeline pipeline = LegacySmooth, bool normalized = false, bool blending = true);
     void progressSprite(const Texture &texture, const Rect &dest, const Rect &uv, Color tint,

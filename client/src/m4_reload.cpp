@@ -1,3 +1,4 @@
+#include "c5w_memory.h"
 #include "m4.h"
 #include "m2.h"
 #include "sv_gate.h"
@@ -57,7 +58,7 @@ static J frontList(const std::map<std::string,std::string> &args,const J &initia
     for(size_t i=0;i<rows.a.size();++i) if(rows[i]["kind"].str()=="manual") profile["private_selection"]=rows[i]["name"];
     require(!failure.empty() || profile["private_selection"].type==J::String,"fresh LoadMenu needs a published private manual checkpoint");
     Vfs v(args.find("--install")->second,args.find("--mods")->second,"client/spec",profile);
-    UI ui(v,physical.x,physical.y);Renderer renderer((unsigned)physical.x,(unsigned)physical.y,ui.scale,false);
+    UI ui(v,physical.x,physical.y);Renderer renderer((unsigned)physical.x,(unsigned)physical.y,ui.scale,false);c5wMemoryStart(&renderer);
     LuaHost lua(ui);SvScene scene;lua.bootstrap();
     ui.bootstrapTooltips();
     Node *root=ui.create(parseXml("<Context ID='SinglePlayerScreen' Size='Full,Full'/>"),NULL,NULL,"SinglePlayerScreen");

@@ -117,6 +117,7 @@ struct Node {
     J worldAnchor;
     explicit Node(const std::string &tag);
     ~Node();
+    static double live; // C5w: Node objects alive (retired ones included)
     bool isContext() const { return type == "Context" || type == "LuaContext"; }
     bool button() const { return type == "Button" || type == "GridButton" || type == "TextButton" || type == "BoxButton"; }
     bool animated() const { return type == "AlphaAnim" || type == "SlideAnim" || type == "ScrollAnim" || type == "FlipAnim"; }

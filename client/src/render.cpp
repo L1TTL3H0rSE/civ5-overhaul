@@ -354,6 +354,34 @@ void Renderer::progressBox(const Rect &dest, Color tint, float opacity, const Re
 void Renderer::box(const Rect &d, const Color &color, const Rect &clip) {
     sprite(white, d, Rect(0, 0, 1, 1), color, clip);
 }
+// C5w: frames written by screenshot() (savePng) and the size of the per-Texture GPU cache.
+static double framesWritten = 0, frameBytes = 0;
+J Renderer::memoryStats() {
+    J row = J::object(); double bytes = 0;
+    for (std::map<const Texture *, ID3D11ShaderResourceView *>::iterator i = textures.begin(); i != textures.end(); ++i)
+        bytes += double(i->first->w) * i->first->h * 4 * (uploadedMips[i->first] > 1 ? 4. / 3 : 1);
+    row["texture_views"] = (double)textures.size(); row["texture_bytes_est"] = bytes;
+    row["frames_written"] = framesWritten; row["frame_png_bytes"] = frameBytes;
+    J video = videoMemory(); row["gpu_local_bytes"] = video["gpu_local_bytes"]; row["gpu_shared_bytes"] = video["gpu_shared_bytes"];
+    return row;
+}
+J Renderer::videoMemory() {
+    J row = J::object();
+    // IDXGIAdapter3::QueryVideoMemoryInfo by vtable slot 14 (the toolchain has no dxgi1_4.h).
+    static const GUID adapter3Id = {0x645967a4, 0x1392, 0x4310, {0xa7, 0x98, 0x80, 0x53, 0xce, 0x3e, 0x93, 0xfd}};
+    struct VideoMemoryInfo { unsigned long long budget, usage, available, reservation; };
+    typedef HRESULT (STDMETHODCALLTYPE *Query)(IUnknown *, UINT, int, VideoMemoryInfo *);
+    IDXGIDevice *dxgi = NULL; IDXGIAdapter *adapter = NULL; IUnknown *adapter3 = NULL;
+    if (SUCCEEDED(device->QueryInterface(__uuidof(IDXGIDevice), (void **)&dxgi)) && SUCCEEDED(dxgi->GetAdapter(&adapter)) &&
+        SUCCEEDED(adapter->QueryInterface(adapter3Id, (void **)&adapter3))) {
+        Query query = (Query)(*(void ***)adapter3)[14];
+        VideoMemoryInfo local = {}, shared = {};
+        query(adapter3, 0, 0, &local); query(adapter3, 0, 1, &shared);
+        row["gpu_local_bytes"] = (double)local.usage; row["gpu_shared_bytes"] = (double)shared.usage;
+    }
+    release(adapter3); release(adapter); release(dxgi);
+    return row;
+}
 void Renderer::present() {
     hr(swap->Present(1, 0), "present");
 }
@@ -437,5 +465,6 @@ void savePng(const std::string &path, unsigned w, unsigned h, const Bytes &rgba)
     chunk(png, "IDAT", z);
     chunk(png, "IEND", Bytes());
     writeFile(path, png);
+    framesWritten += 1; frameBytes += (double)png.size();
 }
 } // namespace c3

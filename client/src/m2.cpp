@@ -10,6 +10,7 @@
 #include "c5t_world.h"
 #include "c6_world.h"
 #include "../../host/core/civ5core64.h"
+#include "c5w_memory.h"
 #include <psapi.h>
 #include <memory>
 namespace c3 {
@@ -123,7 +124,9 @@ class Core {
         memoryGate("M2 core open");
         report["memory_before_open"] = processMemory();
         double start = seconds();
+        c5wAttributeLoaded();  // C5w measurement (env-gated): civ5core64 before open
         handle = open(bundle.c_str(), database.c_str(), localization.c_str(), &options);
+        c5wAttributeLoaded();  // and the gamecore/SQLite it loaded
         if (!handle) throw std::runtime_error(error());
         if(profile.has("private_generation")) { std::ostringstream id;id<<handle;report["generation_handle"]=id.str(); }
         report["open_seconds"] = seconds() - start;
@@ -293,6 +296,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // ledger and native game. Both shader and subsequent core-load gates remain.
     std::auto_ptr<Renderer> rendererOwner;
     if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    c5wMemoryStart(rendererOwner.get()); // C5w: memory journal + process cap for every M2/M3/M4 run
     SvScene scene;
     // Compile the strategic shaders at the same pre-load memory boundary as HUD
     // shaders; retain every gate, including reloads, instead of lowering it.

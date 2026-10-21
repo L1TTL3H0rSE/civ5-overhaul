@@ -17,5 +17,7 @@ class SvScene {
     void initializeRenderer(Renderer &renderer) { pipeline.initialize(renderer); }
     void prepare(UI &ui, const J &snapshot, const J &camera);
     void draw(Renderer &renderer);
+    const J &drawList() const { return draws; }  // C5w: memory journal
+    const SvArt *artCache() const { return art; }
 };
 }

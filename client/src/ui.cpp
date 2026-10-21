@@ -257,6 +257,7 @@ Node::Node(const std::string &tag)
       anchorX('L'), anchorY('T'), alpha(1), padding(0), wrap(-1), truncate(-1), leading(0), void1(0),
       void2(0), checked(false), vertical(false), autoScrollBar(true), hideScrollBar(false), autoSizePopup(false),
       spaceForScroll(false), value(0), gutter(0), wheelSteps(15), scrollThreshold(100) {
+    ++live;
     percent = nextPercent = 0; percentAssigned = nextPercentAssigned = percentUnknown = false;
     progressDirection = "Right"; progressReady = false;
     progressShadowColor = Color(1, 1, 1, .5); progressHistory = J::array();
@@ -275,7 +276,9 @@ Node::Node(const std::string &tag)
     needsMouse = button();
     growth = "Bottom";
 }
+double Node::live = 0;
 Node::~Node() {
+    --live;
     for (size_t i = 0; i < children.size(); ++i)
         delete children[i];
     for (size_t i = 0; i < chrome.size(); ++i) delete chrome[i];
@@ -671,6 +674,9 @@ Node *UI::create(const Xml &x, Node *parent, Node *owner, const std::string &ins
     if (!n->defer) {
         composite(n);
         append(n, n->xml.children, false);
+        // C5w: the children are built; nothing reads a built node's child XML again (deferred contexts re-read the
+        // manifest XML in setHide), and every node kept a deep copy of its whole subtree (~320 MB at T128).
+        std::vector<Xml>().swap(n->xml.children);
     }
     try {
         calculate(n);
@@ -897,6 +903,7 @@ void UI::setHide(Node *n, bool hide) {
         Xml x = vfs.xml((*record)["xml"].str());
         apply(n, x);
         append(n, x.children, false);
+        std::vector<Xml>().swap(n->xml.children);  // C5w: see create()
         const J &lua = (*record)["paired_lua_candidates"];
         if (lua.a.size() == 1)
             n->luaSource = vfs.resolve(lua[0].str());

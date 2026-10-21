@@ -16,5 +16,6 @@ class SvArt {
     void qualify(const J &coreRow, const std::string &category);
     Texture &texture(const std::string &name, bool hd);
     const std::vector<Texture> &mips(const std::string &name, bool hd);
+    double textureBytes() const; // C5w: decoded strategic textures kept
 };
 }

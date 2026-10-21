@@ -8,7 +8,7 @@ import time
 
 from asset_inventory import GAME, MODS
 from c4b_profile import OUT, identity
-from c5g_check import usage
+from c5g_check import memory_summary, usage
 from sv_gate import disk_gate
 from sv_storage import copy_file, prepare_run, write
 
@@ -44,6 +44,7 @@ def main():
     assert identity(Path(save['path'])) == save, 'input save copy changed'
     receipt = dict(name=name, bundle=os.environ.get('CIV5_C5H_BUNDLE', 'cl23'), executable=identity(out / 'client.exe'), exit=result.returncode, seconds=time.time() - started,
                    root=str(root), scope='M3-only iteration run; M1/SV/suites gates are separate')
+    receipt['memory'] = memory_summary(out)
     report = out / 'm3-ui-run.json'
     if report.exists():
         run = json.loads(report.read_text())
