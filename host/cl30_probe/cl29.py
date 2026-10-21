@@ -55,6 +55,8 @@ def popup_census(core, out, reply):
     drain_all(core)
     log = out / 'core/core_requests.jsonl'
     lines = len(log.read_text().splitlines()) if log.is_file() else 0
+    # CL30: the click itself (notification_activate) is hashed too (state30-04: T140 differed from the policy path's).
+    clicked_before = state_hash(core, out, 'cl29_popup_%s_click_before' % value['turn'])
     m = mark(core); ok, error = core.respond('CL29GenericLeftClick')
     value['click'] = dict(returned=ok, error=error or None, **core.execute(TRACE_SINCE % m, 1)[0],
                           submitted=[json.loads(l)['request'] for l in log.read_text().splitlines()[lines:]] if log.is_file() else [])
@@ -67,6 +69,7 @@ def popup_census(core, out, reply):
     value['popup_name'] = core.execute('for k,v in pairs(ButtonPopupTypes) do if v==%d then return k end end return "?"' % int(args['Type']), 1)[0]
     popupinfo = '{' + ','.join(f'{k}={str(v).lower() if isinstance(v, bool) else json.dumps(v)}' for k, v in args.items() if v is not None) + '}'
     before = state_hash(core, out, 'cl29_popup_%s_before' % value['turn'])
+    value.update(click_state_before=clicked_before, click_state_equal=clicked_before == before)
     old = chains(core); m = mark(core)
     shown = core.execute('local ok,err=pcall(Events.SerialEventGameMessagePopup,%s);local e=CL16ListenerErrors;CL16ListenerErrors={};'
                          'return {ok=ok,err=tostring(err),listener_errors=e}' % popupinfo, 1)[0]

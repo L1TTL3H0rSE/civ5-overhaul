@@ -413,7 +413,8 @@ int cl8NativeCall(lua_State* L) {
             requireCore(!core->engine.opinionRead || strcmp(type,"Player") || strcmp(name,"AddNotification"),
                         "CL11 notification mutation refused during opinion callbacks");
         } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0 && !cl22ReplyWindow()) {
-            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead
+            // CL30 (state30-04 T141): the CL29 popup reads also inside the click's response (cl29Read; windowRead is idle-only).
+            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead || cl29Read
                     || (core->engine.choiceLuaEnabled && cl22ReplayWrite(L,type,name)))) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
                 || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
                 "CL8 operation refused during a mandatory human choice");

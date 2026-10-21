@@ -57,6 +57,10 @@ def diff(a, b, limit=200):
 
 
 def state_hash(core, out, label, keep=False):
+    # CL30 (state30-04 T143): the core refuses a snapshot label twice; a step met again later in the long game (a second
+    # research choice, the same AI speaking again) gets a numbered label.
+    used = core.__dict__.setdefault('cl30_labels', {}); used[label] = used.get(label, 0) + 1
+    if used[label] > 1: label = '%s_%d' % (label, used[label])
     disk_wait('CL20 state hash ' + label, out / 'disk-gates.jsonl')
     core.checked(core.dll.civ5core_cl10_probe_snapshot(core.handle, label.encode()))
     path = out / 'core' / ('state_cl10_' + label + '.bin')
@@ -606,6 +610,10 @@ def run(core, out, report, turns):
                         m4['cl29_routes'] = dict(turn=reply['turn'], **guarded(cl29.routes, core, out))
                     if 'cl29_cityview' not in m4 and reply['turn'] >= 140 and reply.get('blocking_type') == 2:
                         m4['cl29_cityview'] = dict(turn=reply['turn'], **guarded(cl29.cityview, core, out))
+                    # CL30 (state30-03 T139): the census steps submit their own requests (notification_activate, staged answers),
+                    # so the answer is re-chosen from a fresh legal list (next sequence); the state is unchanged (checked above).
+                    legal, obs = core.json('legal_commands'), core.json('observe')
+                    action = choose_mandatory(legal, obs) or cl29.choose(legal, obs)
                 row = dict(turn=reply['turn'], kind=kind, blocking=reply.get('blocking_type'), mandatory=obs.get('mandatory'),
                            offered=len(legal['commands']), busy=busy())
                 m4['decisions'].append(row)
