@@ -93,11 +93,17 @@ The thirteen remaining rows are unchanged. G03 still lacks the whale breach trig
 the Gibraltar heightmap and Uluru PSD negative cases also remain unchanged. Knowledge, S2a asset semantics,
 generation/wrap, installed names, improvement/route joins and unchosen-row annotations are preserved.
 
-**Integration pending:** the existing S2 tests still contain two historical absence expectations (Farm1 and
-A07's old count of five). They fail with the new data and require the implementation owner's bounded update
-described in the handoff before combined acceptance. Source review, C6i validation and the full S2b command pass;
-this is not a claim that the complete test suite or a renderer has accepted the supplement. Native row selection,
-asset admission, effect playback and visual acceptance remain open.
+**Offline integration accepted, 21 October:** the implementation owner applied the bounded Farm1/A07
+expectation update in `client/s2/test_s2b.py`. Combined main `791f2fd880f434e546c4afdad9e2fb0e36ae0b93`
+passed all 20 S2 consumer tests without skips against staged DB SHA-256
+`91a0816138851fac5c5cb0f08ab5ceb3d8e52087e0fde918a62ea17c08cc29e4`, plus all 67 required integration commands.
+The wider checks retain their existing skips and one expected failure; the receipt records these separately.
+Evidence: `E:\civ5-catalog-20261020\model-final-20261021-130520\acceptance.json`, SHA-256
+`e11e27aa0a8b23e9a58cc8417678fa85205cae31798e6ac1037de91e13a08d4e`.
+The previous full S2b CLI result was not rerun in this round; its applicability was checked against unchanged
+source/catalog/DB pins, apart from the exact owner-applied test expectation update. Source review, standalone
+validation and actual offline consumer acceptance are complete. Native row selection, art binding, effect
+playback and visual acceptance remain open.
 
 ## Static analysis by area
 

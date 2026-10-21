@@ -24,13 +24,15 @@ sugar plantations through the existing request/dependency schemas. Full unchange
 G03 gaps (whale breach trigger and pillaged olive texture) and 23/36 A07 rows closed. The 631 landmark rows/IDs
 and DB profile remain unchanged; row selection and rendering are still unqualified.
 
-**Implementation handoff, integration pending:** `client/s2/test_s2b.py` contains two historical absence
-expectations. In G03's visible-only test, Farm1 now has a resolved declared closure and must be absent from the
-top-level unresolved list; retain the whale-negative and hidden-plot checks. In A07, retain 36 rows, expect 23
-closed and 13 unclosed, and add `ART_DEF_RESOURCE_NONE`/`ART_DEF_RESOURCE_SUGAR` to the closed ResourceType set.
-Farm1 is `closed` with `installed_exact: []` (that diagnostic is only populated for an unclosed row). Preserve
-the negative declarations and ID mismatch checks. The implementation owner must update these expectations
-and run the existing tests before the supplement's combined acceptance; no product algorithm change is requested.
+**Offline integration accepted, 21 October:** the implementation owner updated the two historical absence
+expectations in `client/s2/test_s2b.py`; combined main `791f2fd` passed all 20 S2 consumer tests without skips
+using the qualified staged DB, plus all 67 required integration commands. Existing skips and the expected
+failure in the wider checks are recorded in the acceptance receipt. No product algorithm changed.
+G03's visible-only result resolves Farm1 while retaining the whale-negative and hidden-plot checks. A07 retains
+36 rows: 23 closed and 13 unclosed, with `ART_DEF_RESOURCE_NONE`/`ART_DEF_RESOURCE_SUGAR` in the closed set.
+Farm1 is `closed` with `installed_exact: []` (that diagnostic is only populated for an unclosed row).
+Negative declarations and ID mismatch checks remain intact. Native row selection, art binding, effect playback
+and visual acceptance remain open.
 See [the source and consumer boundaries](c6i-provenance.md#20-october-the-eighteen-model-closures-requested-by-s2b).
 
 **S2b Q3 — Gibraltar:** retain both TerrainDef tables. The Shared loose table is the
