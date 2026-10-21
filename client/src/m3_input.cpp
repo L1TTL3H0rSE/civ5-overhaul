@@ -507,7 +507,10 @@ class M3Input {
         J row = J::object(); row["step"] = tag; row["kind"] = "city_event"; row["notification"] = notification; row["candidates"] = candidates; row["popups"] = opened;
         steps.add(row); save();
         require(!found.empty(), "C5r M4 UNANSWERABLE: no rendered, enabled EventChoicePopupCity choice Button (popups " + opened.dump() + ")");
-        click(tag+"-event-select", found[0], "", false);
+        // C5x: the choice row only selects (no answer; ConfirmButton answers) -> a plain callback inside a returned choice (Q-010).
+        lua.providerState["c5x_splash_close"] = true;
+        try { click(tag+"-event-select", found[0], "", false); } catch (...) { lua.providerState["c5x_splash_close"] = false; throw; }
+        lua.providerState["c5x_splash_close"] = false;
         click(tag+"-event-confirm", find("eventchoicepopupcity.xml","ConfirmButton",0,0,false,false), "city_event_choice", true);
         if (lua.providerState["m3_pending"].boolean()) { lua.providerState["m3_pending_answered"] = true; m3ContinueTurn(lua); }
     }
