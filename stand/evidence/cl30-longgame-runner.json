@@ -1,0 +1,2188 @@
+{
+  "task": "CL30",
+  "generated_utc": "2026-10-21T08:37:04Z",
+  "branch": "codex/CL30",
+  "launch_head": "7aa8756",
+  "rg1": {
+    "reconcile": {
+      "row": "unit-build_remove_forest",
+      "bundle": "cl27 (E:/civ5-bundles/cl27 -> host-out/cl27-base by hash)",
+      "direct": {
+        "status": "PASS",
+        "seconds": 120.16994524002075,
+        "run": "E:/civ5-cl30-20261021/historical/r12/cl30-direct-remove_forest-unit-build_remove_forest/run.json"
+      },
+      "runner": {
+        "status": "PASS",
+        "seconds": 119.94021844863892,
+        "run": "E:/civ5-cl30-20261021/historical/r12/rg1chk-001-unit-build_remove_forest-unit-build_remove_forest/run.json"
+      },
+      "status_equal": true,
+      "inputs_equal": true,
+      "sha256_equal": [
+        {
+          "field": "/binaries[0]/sha256",
+          "direct": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143",
+          "runner": "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143"
+        },
+        {
+          "field": "/binaries[1]/sha256",
+          "direct": "7d65bc4d4967e1b6d12422251085eb19fd0fcd81bfebe0d90deb65876f9c207c",
+          "runner": "7d65bc4d4967e1b6d12422251085eb19fd0fcd81bfebe0d90deb65876f9c207c"
+        },
+        {
+          "field": "/binaries[2]/sha256",
+          "direct": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c",
+          "runner": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c"
+        },
+        {
+          "field": "/binaries[3]/sha256",
+          "direct": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c",
+          "runner": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+        },
+        {
+          "field": "/binaries[4]/sha256",
+          "direct": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76",
+          "runner": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76"
+        },
+        {
+          "field": "/binaries[5]/sha256",
+          "direct": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443",
+          "runner": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+        },
+        {
+          "field": "/core/initial_legal/sha256",
+          "direct": "cf0f5f2673bed18820cabc3832c08ad02ac743e4a689624301646d48f43fc475",
+          "runner": "cf0f5f2673bed18820cabc3832c08ad02ac743e4a689624301646d48f43fc475"
+        },
+        {
+          "field": "/fixture/sha256",
+          "direct": "ce396c925062f8e75a622f72c016aace974356d77eca6166450df7ba8baa577d",
+          "runner": "ce396c925062f8e75a622f72c016aace974356d77eca6166450df7ba8baa577d"
+        },
+        {
+          "field": "/harness/sha256",
+          "direct": "1f2c8fac671d6e05dc9240288ad22d4bf252a3683db8ae10828a566196647fad",
+          "runner": "1f2c8fac671d6e05dc9240288ad22d4bf252a3683db8ae10828a566196647fad"
+        },
+        {
+          "field": "/host/all_journal_identities/city_damage.jsonl/left/sha256",
+          "direct": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "field": "/host/all_journal_identities/city_damage.jsonl/right/sha256",
+          "direct": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "field": "/host/all_journal_identities/commands.jsonl/left/sha256",
+          "direct": "c00ed5f74ff8bf4cf49089337512f8e6c937edb914a22748ba7dcbba23a5ae1b",
+          "runner": "c00ed5f74ff8bf4cf49089337512f8e6c937edb914a22748ba7dcbba23a5ae1b"
+        },
+        {
+          "field": "/host/all_journal_identities/commands.jsonl/right/sha256",
+          "direct": "c00ed5f74ff8bf4cf49089337512f8e6c937edb914a22748ba7dcbba23a5ae1b",
+          "runner": "c00ed5f74ff8bf4cf49089337512f8e6c937edb914a22748ba7dcbba23a5ae1b"
+        },
+        {
+          "field": "/host/comparisons[0]/observation_left/sha256",
+          "direct": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4",
+          "runner": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4"
+        },
+        {
+          "field": "/host/comparisons[0]/observation_right/sha256",
+          "direct": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4",
+          "runner": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4"
+        },
+        {
+          "field": "/host/comparisons[1]/observation_left/sha256",
+          "direct": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4",
+          "runner": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4"
+        },
+        {
+          "field": "/host/comparisons[1]/observation_right/sha256",
+          "direct": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4",
+          "runner": "d8d168a57708f2f909190844d7caf01f81c80e83732e66799113002846baeab4"
+        },
+        {
+          "field": "/host/comparisons[2]/observation_left/sha256",
+          "direct": "74eafb8243166eb57b33aa467e95944e9acf031823f77ce1a2a97a2bc075808d",
+          "runner": "74eafb8243166eb57b33aa467e95944e9acf031823f77ce1a2a97a2bc075808d"
+        },
+        {
+          "field": "/host/comparisons[2]/observation_right/sha256",
+          "direct": "74eafb8243166eb57b33aa467e95944e9acf031823f77ce1a2a97a2bc075808d",
+          "runner": "74eafb8243166eb57b33aa467e95944e9acf031823f77ce1a2a97a2bc075808d"
+        },
+        {
+          "field": "/host/journals/city_damage.jsonl/left/sha256",
+          "direct": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "field": "/host/journals/city_damage.jsonl/right/sha256",
+          "direct": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "runner": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "field": "/input/sha256",
+          "direct": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e",
+          "runner": "020749c8b98913a56c646bc8bdae2745b22d425b9f9ae82f0245c36e040fa25e"
+        }
+      ],
+      "sha256_different": [
+        {
+          "field": "/host/all_journal_identities/calls.jsonl/left/sha256",
+          "direct": "304547428177057c74b1fc0a054a4e1ac0a117412864829f80e86a4b23a83163",
+          "runner": "abc2d593f94914d05178c7cdd98cfc926bfeeed3f228cc6e1e17a362a6224b96"
+        },
+        {
+          "field": "/host/all_journal_identities/calls.jsonl/right/sha256",
+          "direct": "5a2bb660396baede52587f317ac4090d0488df3290668b4aef472a129f4ef89e",
+          "runner": "cf55ed3dda6b70ccce3522f0d6ac3c510d7435f8f8191b530262ee1f93aea775"
+        },
+        {
+          "field": "/host/all_journal_identities/core_requests.jsonl/left/sha256",
+          "direct": "221796a00a70938b949ccfffa2d5226cc1c4be1dd523f047bfc058e82bc2ec8c",
+          "runner": "b1462e4926d27f30d61fe8e88da7d53035548c2f001485dc221bafc61bca0143"
+        },
+        {
+          "field": "/host/all_journal_identities/running-memory-gates.jsonl/left/sha256",
+          "direct": "f36fe7d2bc1e26d3aaa75ab86cf1c6b50fcda8d53045f7cd74ad23faaec3e69a",
+          "runner": "ca174d3e69ae7f79049d0adef506642e03fa96d0c4f4c09c3831628fcd1eba5d"
+        },
+        {
+          "field": "/host/all_journal_identities/running-memory-gates.jsonl/right/sha256",
+          "direct": "175cd991f1ab942ce343149743381c084b05d3e7048f6587e7bcb9c42d13037a",
+          "runner": "07ff5ca20d891614456eece0cc1c9c1e696e39275e0a8960ed9472f19e6152ed"
+        },
+        {
+          "field": "/host/turns[0]/memory/sha256",
+          "direct": "ea986a44af67253f52df3a433d166f90bf6cc55f5eb52179fac06c3fc2d10e67",
+          "runner": "8fd47d610806ddbf559368c8ca5c077edd159a030a66970964b54955e5be4bda"
+        }
+      ],
+      "different_reason": "journals that embed the run directory name (calls.jsonl differs by the 10-byte path length), the memory-gate logs and the per-turn memory sample",
+      "status": "PASS"
+    },
+    "runner": {
+      "status": "RUNNING",
+      "reason": null,
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "NOT RUN": 151
+      },
+      "runner_alive": true,
+      "pid": 19896,
+      "paused": false,
+      "pause_file": "C:\\Dev\\_Personal\\_Mods\\civ5-cl30\\stand\\regress\\PAUSE",
+      "running": [
+        "cl3-t130"
+      ],
+      "queued": 150,
+      "last": [
+        "2026-10-21T08:35:32.533606+00:00",
+        "cl3-deadline-telemetry",
+        "PASS",
+        52.266117334365845
+      ],
+      "mean_seconds": 165.88357581032648,
+      "max_seconds": 799.8338830471039,
+      "memory_wait_seconds": 7.879504680633545,
+      "remaining_estimate_seconds": 24882.536371548973,
+      "updated_utc": "2026-10-21T08:35:33.510674+00:00"
+    },
+    "data": "E:\\civ5-cl30-20261021\\regress",
+    "ledger": {
+      "path": "E:\\civ5-cl30-20261021\\regress\\ledger.json",
+      "bytes": 45185,
+      "sha256": "8035290f6cd84da72f2f0c81e682ec409f4644f4d6fce699b1e6a7554b383a55"
+    }
+  },
+  "long_game": {
+    "run": "state30-05",
+    "reached_turn": 160,
+    "turns_completed": 30,
+    "status": "PASS",
+    "decisions": [
+      {
+        "turn": 130,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 131,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 133,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 133,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 134,
+        "kind": "mandatory_choice",
+        "blocking": 1
+      },
+      {
+        "turn": 136,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 138,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 139,
+        "kind": "mandatory_choice",
+        "blocking": 26
+      },
+      {
+        "turn": 139,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 141,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 142,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 143,
+        "kind": "mandatory_choice",
+        "blocking": 0
+      },
+      {
+        "turn": 143,
+        "kind": "mandatory_choice",
+        "blocking": 1
+      },
+      {
+        "turn": 143,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 143,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 144,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 144,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 144,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 144,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 145,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 145,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 146,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 147,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 148,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 151,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 153,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 153,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 154,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 155,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 156,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 157,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      },
+      {
+        "turn": 158,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 158,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 159,
+        "kind": "diplomacy",
+        "blocking": null
+      },
+      {
+        "turn": 160,
+        "kind": "mandatory_choice",
+        "blocking": 2
+      }
+    ],
+    "t140": {
+      "state": {
+        "sha256": "0db5dc64a02418c20d9b5bceb19ab77c8d85d44a631d32a017b7dd8cd825cd9c",
+        "bytes": 51366007
+      },
+      "equal_state26_01": false
+    },
+    "saved": {
+      "state": {
+        "sha256": "08d245aed06ca78708438d1fa557c9c1c5c9ab69ce07fc94f17d03d8e1e4d0c0",
+        "bytes": 53009783
+      },
+      "observation_sha256": "bec5ab87f4e793dd6077bce0d4f1fc3682e233dcb4640a078b8cad0d76089ca6",
+      "file": {
+        "path": "E:\\civ5-cl30-20261021\\work\\state30-05\\saves\\T160.c5rt",
+        "bytes": 4632573,
+        "sha256": "6f419f73b28b968d5c12880deba9b6c126082cb09a367512cfd17edefbff7a7b"
+      }
+    },
+    "reload_rule_equal": true,
+    "techpanel": {
+      "passed": 69,
+      "total": 69,
+      "state_equal": true,
+      "rows": [
+        {
+          "label": "TP InfoTooltipInclude.lua:1536 GetTradeBuildingModifier",
+          "call": "Players[0]:GetTradeBuildingModifier()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1535 IsWorldWonderClass",
+          "call": "Game.IsWorldWonderClass(GameInfoTypes.BUILDINGCLASS_PYRAMID)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP refused class -1",
+          "call": "Game.IsWorldWonderClass(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused class past the table",
+          "call": "Game.IsWorldWonderClass(100000)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused class 0.5",
+          "call": "Game.IsWorldWonderClass(0.5)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.IsWorldWonderClass: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1882 GetStartEra",
+          "call": "Game.GetStartEra()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1667 GetNumTimesAccomplishmentCompleted",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP refused accomplishment -1",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetNumTimesAccomplishmentCompleted: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused accomplishment past the table",
+          "call": "Players[0]:GetNumTimesAccomplishmentCompleted(100000)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetNumTimesAccomplishmentCompleted: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1890 Player GetBuildingProductionNeeded",
+          "call": "Players[0]:GetBuildingProductionNeeded(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "95",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1889 City GetBuildingProductionNeeded",
+          "call": "Players[0]:GetCapitalCity():GetBuildingProductionNeeded(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "95",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1944 GetBuildingClassCount",
+          "call": "Players[0]:GetBuildingClassCount(GameInfoTypes.BUILDINGCLASS_MONUMENT)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "3",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude.lua:1945 GetBuildingClassMaking",
+          "call": "Players[0]:GetBuildingClassMaking(GameInfoTypes.BUILDINGCLASS_MONUMENT)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP refused building -1",
+          "call": "Players[0]:GetBuildingProductionNeeded(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetBuildingProductionNeeded: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused city building past the table",
+          "call": "Players[0]:GetCapitalCity():GetBuildingProductionNeeded(100000)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "City.GetBuildingProductionNeeded: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused class count -1",
+          "call": "Players[0]:GetBuildingClassCount(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetBuildingClassCount: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused class making 0.5",
+          "call": "Players[0]:GetBuildingClassMaking(0.5)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetBuildingClassMaking: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP InfoTooltipInclude GetBuildingYieldChange",
+          "call": "Game.GetBuildingYieldChange(GameInfoTypes.BUILDING_MONUMENT, YieldTypes.YIELD_CULTURE)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "2",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude GetBuildingYieldModifier",
+          "call": "Game.GetBuildingYieldModifier(GameInfoTypes.BUILDING_MONUMENT, YieldTypes.YIELD_CULTURE)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude GetScalingNationalPopulationRequired",
+          "call": "Players[0]:GetScalingNationalPopulationRequired(GameInfoTypes.BUILDING_MONUMENT)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP refused yield building -1",
+          "call": "Game.GetBuildingYieldChange(-1, 0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.GetBuildingYieldChange: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused yield past the table",
+          "call": "Game.GetBuildingYieldModifier(GameInfoTypes.BUILDING_MONUMENT, 100000)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.GetBuildingYieldModifier: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused yield 0.5",
+          "call": "Game.GetBuildingYieldChange(GameInfoTypes.BUILDING_MONUMENT, 0.5)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.GetBuildingYieldChange: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused national population building -1",
+          "call": "Players[0]:GetScalingNationalPopulationRequired(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetScalingNationalPopulationRequired: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP InfoTooltipInclude HasReachedEra",
+          "call": "Players[0]:HasReachedEra((function() local n=0 for _ in GameInfo.Eras() do n=n+1 end return n end)()-1)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP InfoTooltipInclude HasReachedEra(#GameInfo.Eras - 1) as the listener passes it",
+          "call": "Players[0]:HasReachedEra(#GameInfo.Eras - 1)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "true",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP HasReachedEra past the table (a comparison, no index)",
+          "call": "Players[0]:HasReachedEra(100000)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "TP refused era 0.5",
+          "call": "Players[0]:HasReachedEra(0.5)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.HasReachedEra: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused era string",
+          "call": "Players[0]:HasReachedEra(\"ERA_ANCIENT\")",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.HasReachedEra: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "TP refused era 2^31",
+          "call": "Players[0]:HasReachedEra(2147483648)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.HasReachedEra: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        }
+      ]
+    },
+    "popups": [
+      {
+        "turn": 139,
+        "blocking": 26,
+        "notification": 349,
+        "click": {
+          "returned": 1,
+          "error": null,
+          "refused": {},
+          "names": {
+            "UI.ActivateNotification": 1.0
+          },
+          "submitted": [
+            "1 33 139 human_active 0 -1 notification_activate 349 -1 -"
+          ]
+        },
+        "popup_record": "ui.AddPopup",
+        "popup_info": {
+          "Type": 91,
+          "Data1": 0,
+          "Data2": 32,
+          "Data3": 2655,
+          "Option1": false,
+          "Option2": false,
+          "Text": "",
+          "Data4": 0,
+          "Data5": 0,
+          "Priority": 10000
+        },
+        "popup_name": "BUTTONPOPUP_MODDER_8",
+        "click_state_before": {
+          "sha256": "d3d38e2f189fd39d705379f28f97e5abdda691e811c247c3c0f5dc592f7b7185",
+          "bytes": 51319766
+        },
+        "click_state_equal": false,
+        "state_equal": true,
+        "state_before": {
+          "sha256": "be9943739c64de4ca537e96cabff6505a4f0f820b7c70655c4d51909ee487d04",
+          "bytes": 51319766
+        },
+        "state_after": {
+          "sha256": "be9943739c64de4ca537e96cabff6505a4f0f820b7c70655c4d51909ee487d04",
+          "bytes": 51319766
+        },
+        "window_refusals": 0,
+        "status": "PASS",
+        "delivery": {
+          "ok": true,
+          "err": "nil",
+          "refused": {},
+          "contexts": {
+            "DiploVotePopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChoosePantheon": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseArchaeology": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseFaithGreatPerson": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "EventChoicePopupCity": {
+              "calls": 1.0,
+              "natives": 21.0,
+              "refused": {}
+            },
+            "ChooseFreeItem": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseMayaBonus": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "SocialPolicyPopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "EspionageChoicePopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "EventChoicePopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseReligion": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "TechPanel": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "CultureOverview": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "LeagueOverview": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseIdeology": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            }
+          }
+        }
+      },
+      {
+        "turn": 143,
+        "blocking": 0,
+        "notification": 363,
+        "click": {
+          "returned": 1,
+          "error": null,
+          "refused": {},
+          "names": {
+            "UI.ActivateNotification": 1.0
+          },
+          "submitted": [
+            "1 55 143 human_active 0 -1 notification_activate 363 -1 -"
+          ]
+        },
+        "popup_record": "ui.AddPopup",
+        "popup_info": {
+          "Type": 17,
+          "Data1": 0,
+          "Data2": -1,
+          "Data3": -1,
+          "Option1": false,
+          "Option2": false,
+          "Text": "",
+          "Data4": 0,
+          "Data5": 0,
+          "Priority": 10000
+        },
+        "popup_name": "BUTTONPOPUP_CHOOSEPOLICY",
+        "click_state_before": {
+          "sha256": "64cf574b225855dc80bfb88fbe9df10087260922995cc901c4c710faa198497b",
+          "bytes": 51513352
+        },
+        "click_state_equal": false,
+        "state_equal": true,
+        "state_before": {
+          "sha256": "b135dac09b4a561eb6d029a79badae8dcc604fb34c6441218db6f6747c68c5d8",
+          "bytes": 51513352
+        },
+        "state_after": {
+          "sha256": "b135dac09b4a561eb6d029a79badae8dcc604fb34c6441218db6f6747c68c5d8",
+          "bytes": 51513352
+        },
+        "window_refusals": 0,
+        "status": "PASS",
+        "delivery": {
+          "ok": true,
+          "err": "nil",
+          "refused": {},
+          "contexts": {
+            "DiploVotePopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChoosePantheon": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseArchaeology": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseFaithGreatPerson": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "EventChoicePopupCity": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseFreeItem": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseMayaBonus": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "SocialPolicyPopup": {
+              "calls": 1.0,
+              "natives": 21.0,
+              "refused": {}
+            },
+            "EspionageChoicePopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "EventChoicePopup": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseReligion": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "TechPanel": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "CultureOverview": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "LeagueOverview": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            },
+            "ChooseIdeology": {
+              "calls": 1.0,
+              "natives": 0.0,
+              "refused": {}
+            }
+          }
+        }
+      }
+    ],
+    "cl29_reads": {
+      "turn": 141,
+      "passed": 39,
+      "total": 39,
+      "inside_response": {
+        "returned": 0,
+        "error": "choice response was refused or did not select an answer",
+        "refused": {},
+        "names": {
+          "City.GetPreviousOwner": 1.0,
+          "Player.GetLiberationPreviewString": 1.0,
+          "Plot.GetArchaeologyArtifactType": 1.0,
+          "City.IsCapital": 1.0,
+          "UI.LookAt": 1.0,
+          "Player.HasAvailableGreatWorkSlot": 1.0,
+          "Team.GetLeaderID": 1.0,
+          "Plot.GetArchaeologyArtifactEra": 1.0,
+          "Player.GetNumMayaBoosts": 1.0,
+          "Plot.GetArchaeologyArtifactPlayer2": 1.0,
+          "Plot.HasWrittenArtifact": 1.0,
+          "Player.GetWarmongerPreviewString": 1.0,
+          "Game.IsProcessingMessages": 1.0,
+          "Player.GetUnitBaktun": 1.0,
+          "UI.SetCityScreenViewingMode": 1.0,
+          "Plot.GetArchaeologyArtifactWork": 1.0,
+          "Player.GetEspionageValues": 1.0,
+          "Player.GetWrittenArtifactCulture": 1.0,
+          "Plot.GetArchaeologyArtifactPlayer1": 1.0,
+          "Team.IsEverAlive": 1.0,
+          "Player.IsProphetValid": 1.0,
+          "Player.GetNextDigCompletePlot": 1.0,
+          "Player.IsFreeMayaGreatPersonChoice": 1.0,
+          "Game.GetObserverUIOverridePlayer": 1.0
+        },
+        "admitted_ok": 23.0,
+        "admitted_total": 23
+      },
+      "state_before": {
+        "sha256": "5d2eb34ed053c09123f903125b21a6906236816f9a710641502944b0c7473aaf",
+        "bytes": 51419271
+      },
+      "state_after": {
+        "sha256": "5d2eb34ed053c09123f903125b21a6906236816f9a710641502944b0c7473aaf",
+        "bytes": 51419271
+      },
+      "state_equal": true,
+      "rows": [
+        {
+          "label": "70 LeagueOverview.lua:1039 IsProcessingMessages",
+          "call": "Game.IsProcessingMessages()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "70 refused argument",
+          "call": "Game.IsProcessingMessages(1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.IsProcessingMessages: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "79 CP TechPanel GetObserverUIOverridePlayer",
+          "call": "Game.GetObserverUIOverridePlayer()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "-1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "71 PuppetCityPopup.lua:23 GetPreviousOwner",
+          "call": "c:GetPreviousOwner()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "-1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "71 PuppetCityPopup.lua:56 GetLiberationPreviewString",
+          "call": "Players[0]:GetLiberationPreviewString(o,c,c:IsCapital(),0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "71 PuppetCityPopup.lua:72 GetWarmongerPreviewString",
+          "call": "Players[0]:GetWarmongerPreviewString(o,c,0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "71 refused owner -1",
+          "call": "Players[0]:GetWarmongerPreviewString(-1,c,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetWarmongerPreviewString: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "71 refused owner 64",
+          "call": "Players[0]:GetLiberationPreviewString(64,c,false,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetLiberationPreviewString: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "71 refused city nil",
+          "call": "Players[0]:GetWarmongerPreviewString(o,nil,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetWarmongerPreviewString: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "71 refused to-player 64",
+          "call": "Players[0]:GetWarmongerPreviewString(o,c,0,64)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetWarmongerPreviewString: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "72 ChooseArchaeologyPopup.lua:97 HasAvailableGreatWorkSlot",
+          "call": "Players[0]:HasAvailableGreatWorkSlot(GameInfo.GreatWorkSlots.GREAT_WORK_SLOT_ART_ARTIFACT.ID)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "true",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 refused slot -1",
+          "call": "Players[0]:HasAvailableGreatWorkSlot(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.HasAvailableGreatWorkSlot: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "72 refused slot past the table",
+          "call": "Players[0]:HasAvailableGreatWorkSlot(100000)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.HasAvailableGreatWorkSlot: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "72 GetNextDigCompletePlot",
+          "call": "Players[0]:GetNextDigCompletePlot()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "nil",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 GetWrittenArtifactCulture",
+          "call": "Players[0]:GetWrittenArtifactCulture()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "217",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 Plot GetArchaeologyArtifactType",
+          "call": "cp:GetArchaeologyArtifactType()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "-1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 Plot GetArchaeologyArtifactEra",
+          "call": "cp:GetArchaeologyArtifactEra()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "-1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 Plot GetArchaeologyArtifactPlayer1",
+          "call": "cp:GetArchaeologyArtifactPlayer1()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "-1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 Plot GetArchaeologyArtifactPlayer2",
+          "call": "cp:GetArchaeologyArtifactPlayer2()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "63",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 Plot GetArchaeologyArtifactWork",
+          "call": "cp:GetArchaeologyArtifactWork()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "-1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 Plot HasWrittenArtifact",
+          "call": "cp:HasWrittenArtifact()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "72 refused GetArtifactName on a plot without a record (it would write one)",
+          "call": "Game.GetArtifactName(cp)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Game.GetArtifactName: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "75 ChooseMayaBonus GetNumMayaBoosts",
+          "call": "Players[0]:GetNumMayaBoosts()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "75 IsFreeMayaGreatPersonChoice",
+          "call": "Players[0]:IsFreeMayaGreatPersonChoice()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "75 IsProphetValid",
+          "call": "Players[0]:IsProphetValid()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "75 ChooseMayaBonus.lua:42 GetUnitBaktun",
+          "call": "Players[0]:GetUnitBaktun(GameInfoTypes.UNIT_GREAT_GENERAL)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "75 refused unit -1",
+          "call": "Players[0]:GetUnitBaktun(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetUnitBaktun: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "75 refused unit 0.5",
+          "call": "Players[0]:GetUnitBaktun(0.5)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetUnitBaktun: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "74 refused spy 0 without spies (CL30)",
+          "call": "c:IsCityEventChoiceValidEspionage(0,-1,0,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "City.IsCityEventChoiceValidEspionage: CL8 operation refused during a mandatory human choice": 1.0,
+            "Player.GetNumSpies: CL8 operation refused during a mandatory human choice": 2.0
+          }
+        },
+        {
+          "label": "74 refused spy -1 (CL30)",
+          "call": "c:IsCityEventChoiceValidEspionage(0,-1,-1,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "City.IsCityEventChoiceValidEspionage: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "74 refused values for an event with spy 0 without spies (CL30)",
+          "call": "Players[0]:GetEspionageValues(GameInfo.CityEvents()().ID,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetEspionageValues: CL8 operation refused during a mandatory human choice": 1.0,
+            "Player.GetNumSpies: CL8 operation refused during a mandatory human choice": 2.0
+          }
+        },
+        {
+          "label": "74 EspionageChoicePopup GetEspionageValues",
+          "call": "Players[0]:GetEspionageValues(-1,0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "74 refused spy owner 64",
+          "call": "c:IsCityEventChoiceValidEspionage(0,-1,0,64)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "City.IsCityEventChoiceValidEspionage: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "74 refused choice past the table",
+          "call": "c:IsCityEventChoiceValidEspionage(100000,-1,0,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "City.IsCityEventChoiceValidEspionage: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "74 refused event -2",
+          "call": "Players[0]:GetEspionageValues(-2,0)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused during a mandatory human choice",
+          "pass": true,
+          "refused": {
+            "Player.GetEspionageValues: CL8 operation refused during a mandatory human choice": 1.0
+          }
+        },
+        {
+          "label": "72/74 UI.LookAt (camera)",
+          "call": "UI.LookAt(cp,0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "nil",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "71/77 UI.SetCityScreenViewingMode",
+          "call": "UI.SetCityScreenViewingMode(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "nil",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "76 DiploVotePopup.lua:42 IsEverAlive",
+          "call": "t:IsEverAlive()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "1",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "76 DiploVotePopup.lua:53 GetLeaderID",
+          "call": "t:GetLeaderID()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        }
+      ]
+    },
+    "cl29_routes": {
+      "turn": 141,
+      "passed": 11,
+      "total": 11,
+      "state_equal": true,
+      "state_before": {
+        "sha256": "5d2eb34ed053c09123f903125b21a6906236816f9a710641502944b0c7473aaf",
+        "bytes": 51419271
+      },
+      "state_after": {
+        "sha256": "5d2eb34ed053c09123f903125b21a6906236816f9a710641502944b0c7473aaf",
+        "bytes": 51419271
+      },
+      "rows": {
+        "archaeology (player, unit, choice)": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":38,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_38.json\",\"error\":\"native archaeology_choice applicability refused\",\"choice_commands\":[{\"request\":\"1 38 141 human_active 0 -1 archaeology_choice 1 -1 -\",\"reply\":{\"version\":1,",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 38 141 human_active 0 -1 archaeology_choice 1 -1 -"
+          ]
+        },
+        "Maya bonus": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":39,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_39.json\",\"error\":\"native maya_bonus_choice applicability refused\",\"choice_commands\":[{\"request\":\"1 39 141 human_active 0 -1 maya_bonus_choice -1 -1 UNIT_GREAT_GENERAL\",\"repl",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 39 141 human_active 0 -1 maya_bonus_choice -1 -1 UNIT_GREAT_GENERAL"
+          ]
+        },
+        "UN vote": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":40,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_40.json\",\"error\":\"native diplo_vote applicability refused\",\"choice_commands\":[{\"request\":\"1 40 141 human_active 0 -1 diplo_vote 0 -1 -\",\"reply\":{\"version\":1,\"id\":40,\"status\"",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 40 141 human_active 0 -1 diplo_vote 0 -1 -"
+          ]
+        },
+        "raze the capital (PuppetCityPopup.lua:97)": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":41,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_41.json\",\"error\":\"native canRaze refuses city\",\"choice_commands\":[{\"request\":\"1 41 141 human_active 0 1174 city_raze -1 -1 -\",\"reply\":{\"version\":1,\"id\":41,\"status\":\"rejected",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 41 141 human_active 0 1174 city_raze -1 -1 -"
+          ]
+        },
+        "puppet an own city (:79)": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":42,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_42.json\",\"error\":\"city has no pending puppet choice\",\"choice_commands\":[{\"request\":\"1 42 141 human_active 0 1174 city_puppet -1 -1 -\",\"reply\":{\"version\":1,\"id\":42,\"status\":\"",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 42 141 human_active 0 1174 city_puppet -1 -1 -"
+          ]
+        },
+        "liberate (:46)": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":43,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_43.json\",\"error\":\"native capture liberation target refused\",\"choice_commands\":[{\"request\":\"1 43 141 human_active 0 1174 city_liberate 1 -1 -\",\"reply\":{\"version\":1,\"id\":43,\"s",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 43 141 human_active 0 1174 city_liberate 1 -1 -"
+          ]
+        },
+        "sell the palace": {
+          "returned": 0,
+          "error": "{\"version\":1,\"id\":44,\"status\":\"rejected\",\"pid\":20732,\"turn\":141,\"active_player\":0,\"phase\":\"human_active\",\"snapshot\":\"snap_step_44.json\",\"error\":\"native city_sell_building applicability refused\",\"choice_commands\":[{\"request\":\"1 44 141 human_active 0 1174 city_sell_building -1 -1 BUILDING_PALACE\",\"rep",
+          "statuses": [
+            "rejected"
+          ],
+          "pass": true,
+          "requests": [
+            "1 44 141 human_active 0 1174 city_sell_building -1 -1 BUILDING_PALACE"
+          ]
+        },
+        "bridge refuses: disband task": {
+          "returned": 0,
+          "error": "[string \"function CL29Route7() Network.SendDoTask(11...\"]:1: SendDoTask task has no shared command",
+          "statuses": [],
+          "pass": true,
+          "requests": []
+        },
+        "bridge refuses: project purchase": {
+          "returned": 0,
+          "error": "project purchase has no shared command (CL7 city_purchase: units and buildings)",
+          "statuses": [],
+          "pass": true,
+          "requests": []
+        },
+        "bridge refuses: ChooseProduction without an annex": {
+          "returned": 0,
+          "error": "ChooseProduction only follows a staged annex of the same city",
+          "statuses": [],
+          "pass": true,
+          "requests": []
+        },
+        "bridge refuses: vote arity": {
+          "returned": 0,
+          "error": "[string \"function CL29Route10() Network.SendDiploVot...\"]:1: SendDiploVote requires the voted player",
+          "statuses": [],
+          "pass": true,
+          "requests": []
+        }
+      }
+    },
+    "cl29_cityview": {
+      "turn": 141,
+      "query": {
+        "unit_cost": 120.0,
+        "plot_cost": -1.0,
+        "unit": 2.0,
+        "y": -1.0,
+        "x": -1.0,
+        "city": 1174.0,
+        "focus": 1.0,
+        "avoid": false,
+        "gold": 265.0
+      },
+      "passed": 5,
+      "total": 5,
+      "rows": [
+        {
+          "label": "SendSetCityAIFocus",
+          "call": "Network.SendSetCityAIFocus(1174,2)",
+          "expected": null,
+          "ok": null,
+          "value": null,
+          "pass": null,
+          "refused": null
+        },
+        {
+          "label": "SendSetCityAIFocus back",
+          "call": "Network.SendSetCityAIFocus(1174,1)",
+          "expected": null,
+          "ok": null,
+          "value": null,
+          "pass": null,
+          "refused": null
+        },
+        {
+          "label": "SendSetCityAvoidGrowth",
+          "call": "Network.SendSetCityAvoidGrowth(1174,true)",
+          "expected": null,
+          "ok": null,
+          "value": null,
+          "pass": null,
+          "refused": null
+        },
+        {
+          "label": "SendSetCityAvoidGrowth back",
+          "call": "Network.SendSetCityAvoidGrowth(1174,false)",
+          "expected": null,
+          "ok": null,
+          "value": null,
+          "pass": null,
+          "refused": null
+        },
+        {
+          "label": "Game.CityPurchaseUnit",
+          "call": "Game.CityPurchaseUnit(Players[0]:GetCityByID(1174),2,YieldTypes.YIELD_GOLD)",
+          "expected": null,
+          "ok": null,
+          "value": null,
+          "pass": null,
+          "refused": null
+        }
+      ]
+    },
+    "cl29_leader": {
+      "turn": 131,
+      "state": 28,
+      "speaker": 16,
+      "passed": 24,
+      "total": 24,
+      "inside_response": null,
+      "state_before": {
+        "sha256": "0cbc1a75ee8ef11cabb0dd9eb065f4fac1eee9d61c5e8f2b7d994b51d49fed32",
+        "bytes": 50512385
+      },
+      "state_after": {
+        "sha256": "0cbc1a75ee8ef11cabb0dd9eb065f4fac1eee9d61c5e8f2b7d994b51d49fed32",
+        "bytes": 50512385
+      },
+      "state_equal": true,
+      "rows": [
+        {
+          "label": "78 DiscussionDialog GetBorderPromiseDuration",
+          "call": "Game.GetBorderPromiseDuration()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "75",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 GetExpansionPromiseDuration",
+          "call": "Game.GetExpansionPromiseDuration()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "75",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 GetMilitaryPromiseDuration",
+          "call": "Game.GetMilitaryPromiseDuration()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "20",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsDoFMessageTooSoon",
+          "call": "s:IsDoFMessageTooSoon(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsDenounceMessageTooSoon",
+          "call": "s:IsDenounceMessageTooSoon(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsDontSettleMessageTooSoon",
+          "call": "s:IsDontSettleMessageTooSoon(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsStopSpyingMessageTooSoon",
+          "call": "s:IsStopSpyingMessageTooSoon(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 MoveRequestTooSoon",
+          "call": "s:MoveRequestTooSoon(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsAskedToStopConverting",
+          "call": "s:IsAskedToStopConverting(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsAskedToStopDigging",
+          "call": "s:IsAskedToStopDigging(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 IsActHostileTowardsHuman",
+          "call": "s:IsActHostileTowardsHuman(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 GetNegativeArchaeologyPoints",
+          "call": "s:GetNegativeArchaeologyPoints(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 GetNegativeReligiousConversionPoints",
+          "call": "s:GetNegativeReligiousConversionPoints(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 HasRecentIntrigueAbout",
+          "call": "s:HasRecentIntrigueAbout(0)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 GetRecentIntrigueInfo",
+          "call": "select(2,s:GetRecentIntrigueInfo(0))",
+          "expected": "admitted",
+          "ok": true,
+          "value": "12",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 CanRequestCoopWar",
+          "call": "s:CanRequestCoopWar(0,o)",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 OwnsReligion",
+          "call": "s:OwnsReligion()",
+          "expected": "admitted",
+          "ok": true,
+          "value": "false",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 LeaderHeadRoot Team.GetNumTurnsLockedIntoWar",
+          "call": "Teams[s:GetTeam()]:GetNumTurnsLockedIntoWar(Players[0]:GetTeam())",
+          "expected": "admitted",
+          "ok": true,
+          "value": "0",
+          "pass": true,
+          "refused": {}
+        },
+        {
+          "label": "78 refused player -1",
+          "call": "s:IsDoFMessageTooSoon(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused while pending",
+          "pass": true,
+          "refused": {
+            "Player.IsDoFMessageTooSoon: CL8 operation refused while pending": 1.0
+          }
+        },
+        {
+          "label": "78 refused minor slot",
+          "call": "s:IsDenounceMessageTooSoon(50)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused while pending",
+          "pass": true,
+          "refused": {
+            "Player.IsDenounceMessageTooSoon: CL8 operation refused while pending": 1.0
+          }
+        },
+        {
+          "label": "78 refused player 0.5",
+          "call": "s:MoveRequestTooSoon(0.5)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused while pending",
+          "pass": true,
+          "refused": {
+            "Player.MoveRequestTooSoon: CL8 operation refused while pending": 1.0
+          }
+        },
+        {
+          "label": "78 refused intrigue 64",
+          "call": "s:HasRecentIntrigueAbout(64)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused while pending",
+          "pass": true,
+          "refused": {
+            "Player.HasRecentIntrigueAbout: CL8 operation refused while pending": 1.0
+          }
+        },
+        {
+          "label": "78 refused coop target 64",
+          "call": "s:CanRequestCoopWar(0,64)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused while pending",
+          "pass": true,
+          "refused": {
+            "Player.CanRequestCoopWar: CL8 operation refused while pending": 1.0
+          }
+        },
+        {
+          "label": "78 refused team -1",
+          "call": "Teams[s:GetTeam()]:GetNumTurnsLockedIntoWar(-1)",
+          "expected": "refused",
+          "ok": false,
+          "value": "CL8 operation refused while pending",
+          "pass": true,
+          "refused": {
+            "Team.GetNumTurnsLockedIntoWar: CL8 operation refused while pending": 1.0
+          }
+        }
+      ]
+    }
+  },
+  "trade_gift": {
+    "status": "PASS",
+    "equal": {
+      "status": true,
+      "final_suffix": true,
+      "turns": true,
+      "commands": true,
+      "answers": true,
+      "final_paths": true,
+      "final_observation": true,
+      "reload_paths": true,
+      "reload_observation_equal": true,
+      "host_reload": true
+    },
+    "old": {
+      "status": "PASS",
+      "seconds": 2353.589819899993,
+      "core_turn_seconds": 1064.2514701000182,
+      "host_seconds": 801.7817552000051,
+      "final_suffix": "step_65",
+      "turns": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "commands": [
+        "1 1 139 human_active 0 -1 end_turn -1 -1 -",
+        "1 3 140 human_active 0 -1 end_turn -1 -1 -",
+        "1 4 141 human_active 0 -1 end_turn -1 -1 -",
+        "1 5 142 human_active 0 -1 end_turn -1 -1 -",
+        "1 7 143 human_active 0 -1 research -1 -1 TECH_CONSTRUCTION",
+        "1 8 143 human_active 0 2655 production 70 34 BUILDING_BARRACKS",
+        "1 9 143 human_active 0 -1 policy_branch -1 -1 POLICY_BRANCH_HONOR",
+        "1 10 143 human_active 0 -1 end_turn -1 -1 -",
+        "1 13 144 human_active 0 1967 production 65 40 BUILDING_BARRACKS",
+        "1 14 144 human_active 0 -1 end_turn -1 -1 -",
+        "1 17 145 human_active 0 1174 production 65 33 BUILDING_BARRACKS",
+        "1 18 145 human_active 0 -1 end_turn -1 -1 -",
+        "1 21 146 human_active 0 -1 end_turn -1 -1 -",
+        "1 23 147 human_active 0 -1 end_turn -1 -1 -",
+        "1 25 148 human_active 0 -1 end_turn -1 -1 -",
+        "1 26 149 human_active 0 -1 end_turn -1 -1 -",
+        "1 27 150 human_active 0 -1 end_turn -1 -1 -",
+        "1 28 151 human_active 0 -1 research -1 -1 TECH_CURRENCY",
+        "1 29 151 human_active 0 2655 production 70 34 BUILDING_COLOSSEUM",
+        "1 30 151 human_active 0 -1 end_turn -1 -1 -",
+        "1 31 152 human_active 0 1174 production 65 33 BUILDING_COLOSSEUM",
+        "1 32 152 human_active 0 -1 end_turn -1 -1 -",
+        "1 34 153 human_active 0 1967 production 65 40 BUILDING_COLOSSEUM",
+        "1 35 153 human_active 0 -1 end_turn -1 -1 -",
+        "1 38 154 human_active 0 -1 end_turn -1 -1 -",
+        "1 40 155 human_active 0 -1 end_turn -1 -1 -",
+        "1 41 156 human_active 0 -1 end_turn -1 -1 -",
+        "1 42 157 human_active 0 -1 end_turn -1 -1 -",
+        "1 43 158 human_active 0 -1 end_turn -1 -1 -",
+        "1 46 159 human_active 0 -1 end_turn -1 -1 -",
+        "1 48 160 human_active 0 1174 production 65 33 BUILDING_COLOSSUS",
+        "1 49 160 human_active 0 -1 end_turn -1 -1 -",
+        "1 50 161 human_active 0 -1 end_turn -1 -1 -",
+        "1 52 162 human_active 0 -1 end_turn -1 -1 -",
+        "1 56 163 human_active 0 1967 production 65 40 BUILDING_FORNIX",
+        "1 57 163 human_active 0 2655 production 70 34 BUILDING_FORGE",
+        "1 58 163 human_active 0 -1 end_turn -1 -1 -",
+        "1 59 164 human_active 0 -1 research -1 -1 TECH_ENGINEERING",
+        "1 60 164 human_active 0 -1 end_turn -1 -1 -",
+        "1 61 165 human_active 0 -1 end_turn -1 -1 -",
+        "1 63 166 human_active 0 -1 end_turn -1 -1 -"
+      ],
+      "answers": [
+        "1 2 139 diplomacy 0 -1 diplomacy_choice 7 0 -",
+        "1 6 142 diplomacy 0 -1 diplomacy_choice 8 0 -",
+        "1 11 143 diplomacy 0 -1 diplomacy_choice 3 0 -",
+        "1 12 143 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "1 15 144 diplomacy 0 -1 diplomacy_choice 2 0 -",
+        "1 16 144 diplomacy 0 -1 diplomacy_choice 4 0 -",
+        "1 19 145 diplomacy 0 -1 diplomacy_choice 7 0 -",
+        "1 20 145 diplomacy 0 -1 diplomacy_choice 19 0 -",
+        "1 22 146 diplomacy 0 -1 diplomacy_choice 19 0 -",
+        "1 24 147 diplomacy 0 -1 diplomacy_choice 12 0 -",
+        "1 33 152 diplomacy 0 -1 diplomacy_choice 12 1 -",
+        "1 36 153 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 37 153 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "1 39 154 diplomacy 0 -1 diplomacy_choice 14 0 -",
+        "1 44 158 diplomacy 0 -1 diplomacy_choice 12 0 -",
+        "1 45 158 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 47 159 diplomacy 0 -1 diplomacy_choice 6 0 -",
+        "1 51 161 diplomacy 0 -1 diplomacy_choice 1 0 -",
+        "1 53 162 diplomacy 0 -1 diplomacy_choice 1 0 -",
+        "1 54 162 diplomacy 0 -1 diplomacy_choice 12 99 -",
+        "1 55 162 diplomacy 0 -1 diplomacy_choice 12 1 -",
+        "1 62 165 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "1 64 166 diplomacy 0 -1 diplomacy_choice 8 1 -",
+        "1 65 166 diplomacy 0 -1 diplomacy_choice 19 0 -"
+      ],
+      "copies": 24,
+      "pending": 24,
+      "audited_boundaries": 41,
+      "final_paths": {
+        "turn": "73d3f1ba062585bce51f77d70a26be88c44b55d70f81b8bd7e2ded030ca4454a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "cf115b628bdf749ced6ef5b89b3a4b8baa9a361734e9ecee2ee7abdce0f1a94e",
+        "map": "2a6e61c7c5b5f8273cc3c6b2d2b1ba966614cf3a9d3045a9aae223f233ff1877",
+        "diagnostics.rng.sync": "76e44c580cc55c370f59dde3a474d1bbdb47582a47d51227af0e061497ceed00",
+        "diagnostics.economy": "0383c7433e29d85ddeebb411c1004373c02ea977a0ce609a5e8f93392c3c79ef",
+        "diagnostics.work": "cd4e68d26183935953cbf87e373308294229bb642abb69ea5c67d344f9369ef0",
+        "diagnostics.combat.events": "61c4d8e72454ae95af916e26d5555f49d8ff0b2cb41b5e8922dc7ee5c179206b",
+        "diagnostics.city_health": "0a92f84f7e4923a7cd4606c09cfc414155fdca03bb2c493be30e6b248a62b3ae"
+      },
+      "final_observation": "e8e3c9f095bab3e42f6258962187854560a1d469db56c23f5e0281294b848316",
+      "reload_paths": {
+        "turn": "73d3f1ba062585bce51f77d70a26be88c44b55d70f81b8bd7e2ded030ca4454a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "cf115b628bdf749ced6ef5b89b3a4b8baa9a361734e9ecee2ee7abdce0f1a94e",
+        "map": "2a6e61c7c5b5f8273cc3c6b2d2b1ba966614cf3a9d3045a9aae223f233ff1877",
+        "diagnostics.rng.sync": "76e44c580cc55c370f59dde3a474d1bbdb47582a47d51227af0e061497ceed00",
+        "diagnostics.economy": "0383c7433e29d85ddeebb411c1004373c02ea977a0ce609a5e8f93392c3c79ef",
+        "diagnostics.work": "cd4e68d26183935953cbf87e373308294229bb642abb69ea5c67d344f9369ef0",
+        "diagnostics.combat.events": "61c4d8e72454ae95af916e26d5555f49d8ff0b2cb41b5e8922dc7ee5c179206b",
+        "diagnostics.city_health": "0a92f84f7e4923a7cd4606c09cfc414155fdca03bb2c493be30e6b248a62b3ae"
+      },
+      "reload_observation_equal": true,
+      "host_reload": "PASS",
+      "evidence_at_decisions": false,
+      "run": "E:\\civ5-cl26-20261020\\historical\\r12\\cl26-batch-1-trade-gift"
+    },
+    "new": {
+      "status": "PASS",
+      "seconds": 1773.6284210000304,
+      "core_turn_seconds": 928.1213455999969,
+      "host_seconds": 736.7421712999931,
+      "final_suffix": "step_65",
+      "turns": [
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "commands": [
+        "1 1 139 human_active 0 -1 end_turn -1 -1 -",
+        "1 3 140 human_active 0 -1 end_turn -1 -1 -",
+        "1 4 141 human_active 0 -1 end_turn -1 -1 -",
+        "1 5 142 human_active 0 -1 end_turn -1 -1 -",
+        "1 7 143 human_active 0 -1 research -1 -1 TECH_CONSTRUCTION",
+        "1 8 143 human_active 0 2655 production 70 34 BUILDING_BARRACKS",
+        "1 9 143 human_active 0 -1 policy_branch -1 -1 POLICY_BRANCH_HONOR",
+        "1 10 143 human_active 0 -1 end_turn -1 -1 -",
+        "1 13 144 human_active 0 1967 production 65 40 BUILDING_BARRACKS",
+        "1 14 144 human_active 0 -1 end_turn -1 -1 -",
+        "1 17 145 human_active 0 1174 production 65 33 BUILDING_BARRACKS",
+        "1 18 145 human_active 0 -1 end_turn -1 -1 -",
+        "1 21 146 human_active 0 -1 end_turn -1 -1 -",
+        "1 23 147 human_active 0 -1 end_turn -1 -1 -",
+        "1 25 148 human_active 0 -1 end_turn -1 -1 -",
+        "1 26 149 human_active 0 -1 end_turn -1 -1 -",
+        "1 27 150 human_active 0 -1 end_turn -1 -1 -",
+        "1 28 151 human_active 0 -1 research -1 -1 TECH_CURRENCY",
+        "1 29 151 human_active 0 2655 production 70 34 BUILDING_COLOSSEUM",
+        "1 30 151 human_active 0 -1 end_turn -1 -1 -",
+        "1 31 152 human_active 0 1174 production 65 33 BUILDING_COLOSSEUM",
+        "1 32 152 human_active 0 -1 end_turn -1 -1 -",
+        "1 34 153 human_active 0 1967 production 65 40 BUILDING_COLOSSEUM",
+        "1 35 153 human_active 0 -1 end_turn -1 -1 -",
+        "1 38 154 human_active 0 -1 end_turn -1 -1 -",
+        "1 40 155 human_active 0 -1 end_turn -1 -1 -",
+        "1 41 156 human_active 0 -1 end_turn -1 -1 -",
+        "1 42 157 human_active 0 -1 end_turn -1 -1 -",
+        "1 43 158 human_active 0 -1 end_turn -1 -1 -",
+        "1 46 159 human_active 0 -1 end_turn -1 -1 -",
+        "1 48 160 human_active 0 1174 production 65 33 BUILDING_COLOSSUS",
+        "1 49 160 human_active 0 -1 end_turn -1 -1 -",
+        "1 50 161 human_active 0 -1 end_turn -1 -1 -",
+        "1 52 162 human_active 0 -1 end_turn -1 -1 -",
+        "1 56 163 human_active 0 1967 production 65 40 BUILDING_FORNIX",
+        "1 57 163 human_active 0 2655 production 70 34 BUILDING_FORGE",
+        "1 58 163 human_active 0 -1 end_turn -1 -1 -",
+        "1 59 164 human_active 0 -1 research -1 -1 TECH_ENGINEERING",
+        "1 60 164 human_active 0 -1 end_turn -1 -1 -",
+        "1 61 165 human_active 0 -1 end_turn -1 -1 -",
+        "1 63 166 human_active 0 -1 end_turn -1 -1 -"
+      ],
+      "answers": [
+        "1 2 139 diplomacy 0 -1 diplomacy_choice 7 0 -",
+        "1 6 142 diplomacy 0 -1 diplomacy_choice 8 0 -",
+        "1 11 143 diplomacy 0 -1 diplomacy_choice 3 0 -",
+        "1 12 143 diplomacy 0 -1 diplomacy_choice 9 0 -",
+        "1 15 144 diplomacy 0 -1 diplomacy_choice 2 0 -",
+        "1 16 144 diplomacy 0 -1 diplomacy_choice 4 0 -",
+        "1 19 145 diplomacy 0 -1 diplomacy_choice 7 0 -",
+        "1 20 145 diplomacy 0 -1 diplomacy_choice 19 0 -",
+        "1 22 146 diplomacy 0 -1 diplomacy_choice 19 0 -",
+        "1 24 147 diplomacy 0 -1 diplomacy_choice 12 0 -",
+        "1 33 152 diplomacy 0 -1 diplomacy_choice 12 1 -",
+        "1 36 153 diplomacy 0 -1 diplomacy_choice 14 1 -",
+        "1 37 153 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "1 39 154 diplomacy 0 -1 diplomacy_choice 14 0 -",
+        "1 44 158 diplomacy 0 -1 diplomacy_choice 12 0 -",
+        "1 45 158 diplomacy 0 -1 diplomacy_choice 18 0 -",
+        "1 47 159 diplomacy 0 -1 diplomacy_choice 6 0 -",
+        "1 51 161 diplomacy 0 -1 diplomacy_choice 1 0 -",
+        "1 53 162 diplomacy 0 -1 diplomacy_choice 1 0 -",
+        "1 54 162 diplomacy 0 -1 diplomacy_choice 12 99 -",
+        "1 55 162 diplomacy 0 -1 diplomacy_choice 12 1 -",
+        "1 62 165 diplomacy 0 -1 diplomacy_choice 16 0 -",
+        "1 64 166 diplomacy 0 -1 diplomacy_choice 8 1 -",
+        "1 65 166 diplomacy 0 -1 diplomacy_choice 19 0 -"
+      ],
+      "copies": 1,
+      "pending": 24,
+      "audited_boundaries": 1,
+      "final_paths": {
+        "turn": "73d3f1ba062585bce51f77d70a26be88c44b55d70f81b8bd7e2ded030ca4454a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "cf115b628bdf749ced6ef5b89b3a4b8baa9a361734e9ecee2ee7abdce0f1a94e",
+        "map": "2a6e61c7c5b5f8273cc3c6b2d2b1ba966614cf3a9d3045a9aae223f233ff1877",
+        "diagnostics.rng.sync": "76e44c580cc55c370f59dde3a474d1bbdb47582a47d51227af0e061497ceed00",
+        "diagnostics.economy": "0383c7433e29d85ddeebb411c1004373c02ea977a0ce609a5e8f93392c3c79ef",
+        "diagnostics.work": "cd4e68d26183935953cbf87e373308294229bb642abb69ea5c67d344f9369ef0",
+        "diagnostics.combat.events": "61c4d8e72454ae95af916e26d5555f49d8ff0b2cb41b5e8922dc7ee5c179206b",
+        "diagnostics.city_health": "0a92f84f7e4923a7cd4606c09cfc414155fdca03bb2c493be30e6b248a62b3ae"
+      },
+      "final_observation": "e8e3c9f095bab3e42f6258962187854560a1d469db56c23f5e0281294b848316",
+      "reload_paths": {
+        "turn": "73d3f1ba062585bce51f77d70a26be88c44b55d70f81b8bd7e2ded030ca4454a",
+        "active_player": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+        "players": "cf115b628bdf749ced6ef5b89b3a4b8baa9a361734e9ecee2ee7abdce0f1a94e",
+        "map": "2a6e61c7c5b5f8273cc3c6b2d2b1ba966614cf3a9d3045a9aae223f233ff1877",
+        "diagnostics.rng.sync": "76e44c580cc55c370f59dde3a474d1bbdb47582a47d51227af0e061497ceed00",
+        "diagnostics.economy": "0383c7433e29d85ddeebb411c1004373c02ea977a0ce609a5e8f93392c3c79ef",
+        "diagnostics.work": "cd4e68d26183935953cbf87e373308294229bb642abb69ea5c67d344f9369ef0",
+        "diagnostics.combat.events": "61c4d8e72454ae95af916e26d5555f49d8ff0b2cb41b5e8922dc7ee5c179206b",
+        "diagnostics.city_health": "0a92f84f7e4923a7cd4606c09cfc414155fdca03bb2c493be30e6b248a62b3ae"
+      },
+      "reload_observation_equal": true,
+      "host_reload": "PASS",
+      "evidence_at_decisions": true,
+      "run": "E:\\civ5-cl30-20261021\\historical\\r12\\cl30-direct-trade-gift-trade-gift"
+    },
+    "saved_seconds": 579.9613988999627
+  },
+  "runs": [
+    {
+      "name": "state30-01",
+      "build": "build-01",
+      "result": "FAIL at T141",
+      "cause": "cl29 reads census: City.IsCityEventChoiceValidEspionage(0,-1,0,0) without spies -> VP GetSpyByID PRECONDITION (fatal in this build)",
+      "t140_state": "a9ef66f3d03d5ed333f74c61f3ec8590cf2e139b60e89c27891f1937ea1617b2 (= state26-01, policy path to T140)",
+      "techpanel": "census 67/67, listener 12 refusals (HasReachedEra admitted for Eras IDs only)"
+    },
+    {
+      "name": "state30-02",
+      "build": "build-02",
+      "result": "stopped by this session during setup (rebuild for the HasReachedEra rule)"
+    },
+    {
+      "name": "state30-03",
+      "build": "build-03",
+      "result": "FAIL at T139",
+      "cause": "the popup census click consumed a request sequence; the answer chosen before it carried a stale one (invalid request id)",
+      "techpanel": "census 69/69, listener 0 refusals"
+    },
+    {
+      "name": "state30-04",
+      "build": "build-03",
+      "result": "STOP at T143",
+      "cause": "second research choice reused the TechTree state label (the core refuses a label twice)",
+      "t140_state": "0db5dc64a02418c20d9b5bceb19ab77c8d85d44a631d32a017b7dd8cd825cd9c",
+      "reads_inside_response": "2/23 (CL29 reads idle-only)"
+    },
+    {
+      "name": "state30-05",
+      "build": "build-04 (= bundle cl30)",
+      "result": "PASS to T160, save + fresh-process reload equal by row 47",
+      "t140_state": "0db5dc64a02418c20d9b5bceb19ab77c8d85d44a631d32a017b7dd8cd825cd9c (reproduced)",
+      "t139_click": "notification_activate changes the serialized state (d3d38e2f... -> be994373...): the client path activates the blocking notification, the CL5 policy path does not, hence T140 differs from a9ef66f3"
+    }
+  ],
+  "bundle": {
+    "path": "E:/civ5-cl30-20261021/host-out/cl30",
+    "sha256sums": [
+      "82f9ea1b3c0b109503d4d9b32be6883b24e1f7acbe73105eec866c4a8fd278f8  civ5core64.dll",
+      "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c  CvGameCore_Expansion2.dll",
+      "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c  r1_lua.dll",
+      "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76  r1_sqlite.dll",
+      "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443  zlib1.dll",
+      "f32a70436531f5a51ab7b01955f9f7a46ae5f68cc99a0011434fdc7e0837a143  civ5host64.exe",
+      "867eadb04f787fdabe26847bd56ea9012110bd29bec485443306932042b12f6b  civ5core64.pdb",
+      "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b  CvGameCore_Expansion2.pdb",
+      "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772  r1_lua.pdb",
+      "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a  r1_sqlite.pdb",
+      "90f301c9a478bc40f7ac8c33aa7b39cd43ab8719a1add29ea433405780147201  civ5host64.pdb",
+      "a4fda033f5cc987f5dab510e7377e755306def8e87f637f362042de7beb65c1a  civ5core64.lib",
+      "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7  CvGameCore_Expansion2.lib",
+      "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf  r1_lua.lib",
+      "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7  r1_sqlite.lib",
+      "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef  host-amd64.manifest",
+      "5ef923cd4f7e50639066e05a14b03d91277d6144820b6e2eee382445ed01462d  build.json"
+    ]
+  }
+}

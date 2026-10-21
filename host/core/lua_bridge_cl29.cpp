@@ -12,6 +12,21 @@ bool cl29Native(lua_State* L,int index,const char* type) {
     lua_getglobal(L,"LuaTypes");lua_getfield(L,-1,type);bool same=lua_rawequal(L,-1,-3)!=0;lua_pop(L,3);
     return same;
 }
+// CL30 (state30-01, T141): CvPlayerEspionage::GetSpyByID / GetNumTurnsSpyActiveMissionsBlocked / GetNetworkPointsStored carry a
+// PRECONDITION on the spy index (fatal in this build) before their bounds return -> the index must be one of the owner's spies:
+// 0 <= spy < Player.GetNumSpies(), read through the unwrapped native (the window wrapper's upvalue 2).
+bool cl30OwnSpy(lua_State* L,int owner,int index) {
+    if(!cl29Integer(L,index,0,INT_MAX)) return false;
+    const int spy=(int)lua_tonumber(L,index);
+    lua_getglobal(L,"Players");lua_rawgeti(L,-1,owner);
+    if(!lua_istable(L,-1)) {lua_pop(L,2);return false;}
+    lua_getfield(L,-1,"GetNumSpies");
+    if(lua_tocfunction(L,-1)==cl8NativeCall) {lua_getupvalue(L,-1,2);lua_remove(L,-2);}
+    lua_pushvalue(L,-2);
+    if(!lua_isfunction(L,-2) || lua_pcall(L,1,1,0)) {lua_pop(L,3);return false;}
+    const bool own=lua_type(L,-1)==LUA_TNUMBER && spy<lua_tonumber(L,-1);
+    lua_pop(L,3);return own;
+}
 bool cl29Is(const char* type,const char* name,const char* wantType,const char* names) {
     return !strcmp(type,wantType) && strstr(names,(" "+std::string(name)+" ").c_str())!=NULL;
 }
@@ -47,11 +62,21 @@ bool cl29ChoiceRead(lua_State* L,const char* type,const char* name) {
     // Row 74 CP EspionageChoicePopup: IsCityEventChoiceValidEspionage(choice, event, spy, spyOwner) -> GET_PLAYER(spyOwner)
     // unchecked (a civ slot), the choice/event looked up by ID (table rows; event -1 = find the parent), the spy by a
     // bounds-checked GetSpyByID; GetEspionageValues(event, spy) likewise (event -1 = none).
+    // CL30: the spy must be one of the spy owner's (receiver's) spies (cl30OwnSpy); with event -1 GetEspionageValues reads no spy.
     if(!strcmp(type,"City") && !strcmp(name,"IsCityEventChoiceValidEspionage"))
         return top==5 && cl24TableId(L,2,"CityEventChoices") && (cl29Integer(L,3,-1,0) || cl24TableId(L,3,"CityEvents"))
-            && cl29Integer(L,4,-1,INT_MAX) && cl29Integer(L,5,0,MAX_CIV_PLAYERS);
-    if(!strcmp(type,"Player") && !strcmp(name,"GetEspionageValues"))
-        return top==3 && (cl29Integer(L,2,-1,0) || cl24TableId(L,2,"CityEvents")) && cl29Integer(L,3,-1,INT_MAX);
+            && cl29Integer(L,5,0,MAX_CIV_PLAYERS) && cl30OwnSpy(L,(int)lua_tonumber(L,5),4);
+    if(!strcmp(type,"Player") && !strcmp(name,"GetEspionageValues")) {
+        if(top!=3 || !cl29Integer(L,3,-1,INT_MAX)) return false;
+        if(cl29Integer(L,2,-1,0)) return true;
+        if(!cl24TableId(L,2,"CityEvents")) return false;
+        lua_getfield(L,1,"GetID");
+        if(lua_tocfunction(L,-1)==cl8NativeCall) {lua_getupvalue(L,-1,2);lua_remove(L,-2);}
+        lua_pushvalue(L,1);
+        if(lua_pcall(L,1,1,0)) {lua_pop(L,1);return false;}
+        const int owner=lua_type(L,-1)==LUA_TNUMBER?(int)lua_tonumber(L,-1):-1;lua_pop(L,1);
+        return owner>=0 && cl30OwnSpy(L,owner,3);
+    }
     // Row 76 DiploVotePopup.lua:42/53: CvTeam getters.
     if(cl29Is(type,name,"Team"," GetLeaderID IsEverAlive ")) return top==1;
     return false;

@@ -100,6 +100,29 @@ class RunnerTest(unittest.TestCase):
         thread.join(30)
         self.assertEqual(self.ledger()['status'], 'DONE')
 
+    def test_window_admits_rows_that_fit(self):
+        """Decision 170 (c): with UNTIL set, a row longer than the time left stays queued and shorter ones run."""
+        history = self.root/'history.json'
+        runner.write(history, dict(results=[dict(name='row-a', attempts=[dict(seconds=3500), dict(seconds=3700)]),
+                                            dict(name='row-c', seconds=30)]))
+        self.data.mkdir()
+        (self.data/'UNTIL').write_text((runner.datetime.now(runner.timezone.utc)+runner.timedelta(seconds=600)).isoformat())
+        thread = threading.Thread(target=runner.main, args=(args(self.data, self.root, '--history', str(history)),))
+        thread.start()
+        for _ in range(300):
+            if [g[0] for g in self.gates] == ['rg1-row-b', 'rg1-cl5-canonical', 'rg1-row-c']:
+                break
+            time.sleep(0.05)
+        time.sleep(0.5)
+        self.assertEqual([g[0] for g in self.gates], ['rg1-row-b', 'rg1-cl5-canonical', 'rg1-row-c'])
+        self.assertTrue(thread.is_alive())  # row-a (median 3600 s) does not fit in 600 s: waiting, not dropped
+        self.assertEqual(next(r for r in self.ledger()['results'] if r['name'] == 'row-a')['state'], 'queued')
+        (self.data/'UNTIL').unlink()
+        thread.join(30)
+        self.assertEqual(self.ledger()['status'], 'DONE')
+        self.assertEqual(self.gates[-1][0], 'rg1-row-a')
+        self.assertEqual(runner.durations([history]), {'row-a': [3500, 3700], 'row-c': [30]})
+
     def killed_runner(self, also_core):
         """A real runner process killed mid-row (TerminateProcess), optionally with its probe."""
         env = dict(os.environ, FAKE_SECONDS='4')

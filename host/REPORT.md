@@ -19,7 +19,8 @@ data goes to E:\civ5-t1-20261021 and is removed after each test.
   bundle needed manual junction removal; it is now re-pointed. (2) An empty E:\civ5-bundles raised a bare `max()` error.
   (3) An empty SHA256SUMS verified 0 files and passed, and a malformed line or a file name with spaces raised an unpack
   error. (4) Retention aborted the launch on any foreign `*-20*` entry in out/core/runs; only play's own junctions into
-  `ROOTuns` are now counted and removed. (5) A missing m4-ui.json raised a traceback; it is now a FAIL with a reason.
+  `ROOT
+uns` are now counted and removed. (5) A missing m4-ui.json raised a traceback; it is now a FAIL with a reason.
   The shared hooks had no defects.
 - **Not testable here:** the client picks the newest manual save itself (`--m4 fresh`, client/src); play.py only decides
   whether to seed.
@@ -132,6 +133,35 @@ stand/evidence/c5y-play.json.
   `E:\civ5-c7d-20261016\saves`. The window closes after the load because there is no idle play loop (Q2). Frames are
   always written (Q3). There is no save-choice argument (Q4). The flow starts at LoadMenu, not MainMenu (Q5).
 
+---
+
+# CL30
+
+**PARTIAL — ENGINE (Claude Code, Opus 5.5), 21 October 2026.** Decision 171: the RG1 runner on cl27, rows 70–78 measured on
+cl27 + CL29 (bundle cl30), `Player.HasReachedEra`, trade-gift at decision turns. Details: [core/README.md](core/README.md#cl30);
+rows 59 and 70–79 in the single table of [CONTRACT](CONTRACT.md); evidence `stand/evidence/cl30-longgame-runner.json`.
+
+- **RG1 runner: running on cl27** (detached, pid 19896, data `E:\civ5-cl30-20261021\regress`, probe `host/cl30_probe`
+  with `CIV5_CL30_DEADLINE` so its batches outlive the session). Reconciliation runner = `regressions.py` on
+  `unit-build_remove_forest`: PASS = PASS, inputs equal, 22 sha256 fields equal (6 differing: journals with the run
+  directory name, memory samples). Rows passed so far: PASS 9 / FAIL 0 / NOT RUN 151 at the status (queue left 150, estimate 6.9 h). Window rule (decision 170 (c)): `<data>/UNTIL` + typical
+  length from the row's own history (test 7/7 on the stand-in core).
+- **Long game T130→T160: PASS** (state30-05, bundle cl30): 35 decisions, new blocking windows censused in the client form —
+  T139 city event (EventChoicePopupCity) and T143 policy (SocialPolicyPopup): **0 refusals**, state equal; T160 save + fresh
+  reload equal by row 47. The T139 notification click changes serialized state, so the client path's T140 is `0db5dc64…`, not
+  the policy path's `a9ef66f3…`.
+- **Rows admitted with measurement:** 77 (CityView: focus, avoid growth, unit purchase — one command each, 5/5), 78 (leader
+  reads 24/24), the reads of 70/71/72/74/75/76 (39/39 idle, 23/23 inside the click's response; refused forms refused), 79
+  confirmed for SocialPolicyPopup and TechTree; staged answers of 71/72/75/76 routed and rejected without their blocker,
+  state equal. Popups of 70/71/72/75/76 and the espionage/player events NOT RUN (not met by T160; labs not run).
+- **Fixes:** espionage reads require one of the owner's spies (VP PRECONDITION fatal here; QUIRKS Q-010); CL29 reads also
+  inside the click's response; probe: the answer is re-chosen after the census steps, repeated state labels numbered.
+- **Row 59: TechPanel 0 refusals** — `HasReachedEra` admitted for any int32 (the listener passes `#GameInfo.Eras - 1` = −1).
+- **trade-gift:** PASS, result equal (same 28 turns, commands, answers and final state; reload equal); copies 24 → 1, audits 41 → 1; 2354 s → 1774 s (−220 s net of the old run's 360 s memory waits).
+- **Bundle** `E:\civ5-cl30-20261021\host-out\cl30`: civ5core64 `82f9ea1b…` (build-04), everything else = cl27 by hash; 17/17
+  OK. Not copied to `E:\civ5-bundles`.
+
+---
 # S2b
 
 **DONE — CLIENT 3D preparation, the static rest of S2a (Claude Code, Opus 5.5), 20 October 2026.** G02, G03, G04 and

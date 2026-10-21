@@ -29,6 +29,44 @@ python stand/regress/runner.py start --data E:\civ5-<tag>-<date>\regress ^
 - On later starts only `--data` is needed: `runner.py start --data D`. The configuration and queue are reused, and
   restarting means continuing. A second runner on the same data refuses to start while the first one is alive.
 
+## Window rule (decision 170 (c), CL30)
+
+`<data>/UNTIL` holding an ISO UTC time (for example `2026-10-21T14:00:00+00:00`) is the end of the current slot window, e.g.
+before a client run. While it exists a row (a dependent pair: both) is admitted only when its typical length fits before that
+time; a longer row stays queued and the next one that fits runs; when none fits the runner waits as under PAUSE. Delete the
+file (or move the time) to open the window again. Typical length: the row's last own duration in this ledger, else the
+median of its durations in the `--history` files (earlier ledgers/evidence, fixed in `config.json` at the first start), else
+the mean of this ledger's finished rows (none yet: admitted). Durations include the probe's own memory waits, so a history
+taken while memory was short overestimates.
+
+## Running on cl27 (CL30)
+
+The standing runner started by CL30 (21 October; pid in `E:\civ5-cl30-20261021\regress\runner.pid`):
+
+```
+python stand/regress/runner.py start --data E:\civ5-cl30-20261021\regress --root C:\Dev\_Personal\_Mods\civ5-cl30 ^
+  --bundle C:\Dev\_Personal\_Mods\civ5-cl30\host\out\cl27-base ^
+  --env CIV5_CL30_BUNDLE=C:\Dev\_Personal\_Mods\civ5-cl30\host\out\cl27-base CIV5_CL30_DEADLINE=1893456000 ^
+  --gate-logs ...\host\work\cl30\memory-gates.jsonl ...\host\work\cl30\engine-memory-gates.jsonl ^
+  --history E:\civ5-moved\ledgers\cl22-final-ledger.json ...cl23... ...cl24... E:\civ5-moved\ledgers\cl27-batch1-ledger.json ^
+  --command python host/cl30_probe/regressions.py --workers 1
+```
+
+- `host/cl30_probe/common.py` takes `CIV5_CL30_DEADLINE` (epoch seconds) instead of the session's five-hour deadline: the
+  runner's batches outlive the session, and every probe's admission otherwise expires with it. Earlier probes
+  (cl26/cl27) have no such override: a runner on them stops admitting rows at their session deadline.
+- `host-out\cl27-base` is `E:\civ5-bundles\cl27` copied by hash (manifest `host\work\cl30\cl27-base-source-manifest.json`).
+- Queue: all 159 rows but cl2 in CL27's order, the rows that passed in CL26 and CL27 last; trade-gift runs with
+  `--evidence-at-decisions` (decision 170 (b)).
+- Reconciliation (RG1 item 5) before the start: `unit-build_remove_forest` once directly through `regressions.py` and once
+  through the runner (separate data `E:\civ5-cl30-20261021\regress-check`, every other row excluded): both PASS, inputs
+  equal, 22 sha256 fields of the two `run.json` equal (binaries, input, harness, fixture, initial legal commands, gameplay
+  journals, the three observation comparisons); the 6 that differ are journals carrying the run directory name
+  (`calls.jsonl`, 10 bytes longer path), the memory-gate logs and a per-turn memory sample. Record:
+  `stand/evidence/cl30-longgame-runner.json` (`rg1.reconcile`).
+- This runner's PAUSE file is `C:\Dev\_Personal\_Mods\civ5-cl30\stand\regress\PAUSE`; it lives as long as the worktree
+  does (the runner and its probe run from it).
+
 ## Each row
 
 1. If `PAUSE` exists, wait (see below). If `<data>/STOP` exists, exit.
@@ -75,7 +113,8 @@ The queue estimate is the remaining rows times their own last duration, or the m
 
 ## Tests
 
-`python -m unittest stand/regress/test_runner.py` runs 6 tests on `fake_core.py`, a stand-in that follows the same
+`python -m unittest stand/regress/test_runner.py` runs 7 tests on `fake_core.py`, a stand-in that follows the same
 contract, sleeps and writes the results, with no native core. The tests cover the queue and ledger, pruning, the
 dependent pair, STOP and restart, PAUSE, a runner killed while its core is alive (wait, no second process), a runner and
-core both killed (rerun), and refusing a second runner.
+core both killed (rerun), refusing a second runner, and the UNTIL window (a row longer than the time left stays
+queued, shorter ones run, the long one runs once the window is gone).

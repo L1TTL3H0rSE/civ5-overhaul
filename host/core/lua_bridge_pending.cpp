@@ -240,6 +240,14 @@ bool cl16WindowRead(lua_State* L,const char* type,const char* name) {
         return lua_gettop(L)==2 && cl24TableId(L,1,"Buildings") && cl24TableId(L,2,"Yields");
     if(!strcmp(type,"Player") && !strcmp(name,"GetScalingNationalPopulationRequired"))
         return lua_gettop(L)==2 && cl24TableId(L,2,"Buildings");
+    // CL30 (row 59, the last TechPanel refusal): InfoTooltipInclude.lua:3713 Player.HasReachedEra(iNumEras - 1), iNumEras =
+    // #GameInfo.Eras (file line 19; the raw length of a GameInfo table, 0 in the client's Lua -> -1). CvPlayer::HasReachedEra
+    // only compares the team's current era with the argument (no index) -> any int32.
+    if(!strcmp(type,"Player") && !strcmp(name,"HasReachedEra")) {
+        if(lua_gettop(L)!=2 || lua_type(L,2)!=LUA_TNUMBER) return false;
+        const double era=lua_tonumber(L,2);
+        return era>=INT_MIN && era<=INT_MAX && era==(int)era;
+    }
     if(!strcmp(type,"Player") && !strcmp(name,"GetUnitUpgradeCost"))
         return lua_gettop(L)==3 && cl24TableId(L,2,"Units") && cl24TableId(L,3,"Units");
     // IsVisibleEnemyUnit(player): CvPlot::isVisibleEnemyUnit reads GET_PLAYER(player) unchecked -> a player slot.
@@ -405,7 +413,8 @@ int cl8NativeCall(lua_State* L) {
             requireCore(!core->engine.opinionRead || strcmp(type,"Player") || strcmp(name,"AddNotification"),
                         "CL11 notification mutation refused during opinion callbacks");
         } else if(core->busy && core->pendingDiplomacy && g.diplomacyFrom<0 && !cl22ReplyWindow()) {
-            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead
+            // CL30 (state30-04 T141): the CL29 popup reads also inside the click's response (cl29Read; windowRead is idle-only).
+            requireCore((cl9ChoiceWindow() && (cl9ReadAllowed(type,name) || cl10CacheRead(type,name) || windowRead || cl29Read
                     || (core->engine.choiceLuaEnabled && cl22ReplayWrite(L,type,name)))) || (!strcmp(type,"City") && !strcmp(name,"Plot"))
                 || (!strcmp(type,"Player") && !strcmp(name,"GetCityByID")),
                 "CL8 operation refused during a mandatory human choice");
