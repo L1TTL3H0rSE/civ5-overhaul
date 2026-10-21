@@ -10,9 +10,11 @@ Everything is written under DATA\\BUNDLE (E:); client/out of this checkout becom
 """
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -22,6 +24,7 @@ BUNDLES = Path('E:/civ5-bundles')
 # The client accepts only its built-in private-save roots (client/src/m4_save.cpp privateRoot); without a task
 # variable that is this one. C5y Q1 asks the client to take the root from the profile.
 SAVES = Path('E:/civ5-c7d-20261016/saves')
+KEEP = 2  # finished run directories kept per data root; the new run makes it three
 
 
 def latest_bundle():
@@ -114,6 +117,14 @@ def main():
                                                      seconds_from_command=time.time() - started))
         return run_out, code
 
+    # Decision 99: a run is ~1.2 GB; keep the newest KEEP runs of this root (only play's own run directories).
+    links = sorted((out / 'core/runs').glob('*-20*'), key=lambda p: p.name.split('-', 1)[1])
+    for link in links[:max(0, len(links) - KEEP)]:
+        target = link.resolve()
+        assert target.is_relative_to(root / 'runs'), 'refuse to remove outside the play root: ' + str(target)
+        os.rmdir(link)  # the junction only
+        shutil.rmtree(target)
+        print('removed old run', target, flush=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
     if args.mode == 'measure':
         run_out, code = client('measure-' + stamp, ['--m2-resume', '--m3'], 'm2-profile.json')
@@ -123,6 +134,10 @@ def main():
         run_out, code = client('game-' + stamp, ['--sv', '--sv-loaded', '--m4', 'fresh'], 'sv-profile.json')
     frames = sorted(run_out.glob('m4-frame-*.png')) + sorted(run_out.glob('m3-frame-*.png'))
     print('exit %d after %.0f s; %d frames in %s; log %s' % (code, time.time() - started, len(frames), run_out, log), flush=True)
+    if args.mode == 'game':  # the client exits 2 after a completed M4 scenario too; its UI receipt carries the result
+        ui = json.loads((run_out / 'm4-ui.json').read_text(encoding='utf-8'))
+        print('LoadMenu -> save -> world:', ui.get('status'), ui.get('error') or '', flush=True)
+        return 0 if ui.get('status') == 'PASS' else 1
     return code
 
 

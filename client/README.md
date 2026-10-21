@@ -1,5 +1,19 @@
 # C3c independent C++ / Win32 / D3D11 client
 
+## Запуск одной командой (C5y)
+
+```
+python client\tools\play.py
+```
+(или двойной клик по `client\tools\play.cmd`). Команда печатает выбранный пакет (последний `clNN` в E:\civ5-bundles,
+SHA256SUMS проверяется), каталог данных (`E:\civ5-play\clNN`) и сейвы, при первом запуске на пакете готовит входы
+(`c5h_prepare.py`) и собирает клиент, ждёт шлюзы памяти/диска и свободный слот ядра (чужие процессы не трогает), затем
+открывает окно клиента: оригинальное меню **Load Game** → ваш сейв (Rome, T128) → экран загрузки → мир под оригинальным HUD.
+Первый запуск один раз кладёт копию вашего сейва в список через оригинальные GameMenu → SaveMenu. Журнал —
+`E:\civ5-play\clNN\play-*.log`. Параметры: `--bundle clNN`, `--data`, `--mode measure` (путь замеров M3/M4),
+`--memory-cap-mb` (по умолчанию 8192). Пока клиент не умеет оставаться в мире для игры мышью — после загрузки окно
+закрывается ([вопросы](spec/c5y-open-questions.md)).
+
 <!-- C5n -->
 **C5n - PARTIAL, CL17 then CL18 (from 23:29), IMPLEMENTER 14a.** The resume rows are delivered from a contract table only. `RESUME_CONTRACT` in m2_bridge.cpp holds the CL18 INTERIM direct rows and is applied in stream order. The frame rules follow CL18: dirty bits are coalesced through the 37-bit table, a native selection change sets UnitInfo dirty, `InterfaceModeChanged` is delivered only on a change, and `civ5core_ui_cycle_frame` runs once per idle frame with the owner's AutoUnitCycle. Every delivered row has a receipt that names each listener, its file:line and whether it completed. `UI.LookAt`/`LookAtSelectionPlot` are recorded as map-line camera requests; the M3 HUD has no camera move. On cl18 the canonical script completes through the original controls. TopPanel reads `Turn: 129`. The End Turn button makes the first selection (1002, no command). Then: Fortify 1002, CycleLeft to 1758, Fortify, CycleLeft to 1003, Fortify, and End Turn (`end_turn`) reaches H130, the T130 mandatory choice. Actions are 5/5, and each fortify submits one command. The final C5b audit still lists original callback failures, which are engine window admissions plus `Network.SendUpdateCityCitizens`, so the run status stays BLOCKED. [Evidence](../stand/evidence/c5n-m3.json), [limits](spec/c5n-open-questions.md).
 <!-- /C5n -->
