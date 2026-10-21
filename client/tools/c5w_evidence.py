@@ -7,8 +7,10 @@ import json
 from pathlib import Path
 import sys
 
-STORAGE = Path('E:/civ5-c5w-20261020')
 REPO = Path(__file__).resolve().parents[2]
+C5X = REPO.name == 'civ5-c5x'  # C5x reuses the tool: its storage and evidence file
+STORAGE = Path('E:/civ5-c5x-20261021' if C5X else 'E:/civ5-c5w-20261020')
+TAG = 'c5x' if C5X else 'c5w'
 
 
 def sha(path):
@@ -47,11 +49,11 @@ def run(name):
 
 
 def main():
-    evidence = dict(schema='C5w-memory-1', storage=str(STORAGE), runs={n: run(n) for n in sys.argv[1:]})
-    extra = STORAGE / 'c5w-extra.json'  # repeat comparison and notes written by the session
+    evidence = dict(schema=TAG.upper() + '-memory-1', storage=str(STORAGE), runs={n: run(n) for n in sys.argv[1:]})
+    extra = STORAGE / (TAG + '-extra.json')  # repeat comparison and notes written by the session
     if extra.exists():
         evidence.update(json.loads(extra.read_text(encoding='utf-8')))
-    target = REPO / 'stand/evidence/c5w-memory.json'
+    target = REPO / 'stand/evidence' / (TAG + '-memory.json')
     text = json.dumps(evidence, indent=1, sort_keys=True) + '\n'
     assert len(text.encode()) <= 1 << 20, len(text)
     target.write_text(text, encoding='utf-8')

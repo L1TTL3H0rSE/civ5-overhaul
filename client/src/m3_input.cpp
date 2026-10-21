@@ -225,6 +225,13 @@ class M3Input {
             require(row["callbacks"][0]["completed"].boolean(), "C5b original Lua handler failed");
             if (expected.empty()) require(row["commands"].a.empty(), "C5n selection click submitted a command: " + row["commands"].dump());
             else {
+            // C5x (CONTRACT row 60, CL26): EUI CityView's list click in a CHOOSEPRODUCTION popup stages production_push and
+            // then UI.SelectCity(next own city with an empty queue); the core appends that city_select after the answer.
+            if (expected == "production_push" && row["commands"].a.size() == 2 &&
+                row["commands"][1]["request"].str().find(" city_select ") != std::string::npos) {
+                require(row["commands"][1]["outcome"].str() == "ok", "C5x row-60 city_select follow-up not ok: " + row["commands"][1].dump());
+                row["row60_city_select"] = row["commands"][1]; row["commands"].a.pop_back();
+            }
             require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
             require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
             bool boundary = expected == "end_turn" && lua.providerState["c5j_end_turn_boundary"].boolean() &&

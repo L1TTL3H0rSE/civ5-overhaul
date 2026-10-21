@@ -11,7 +11,7 @@ void m3PopupSelfTest(UI &ui) {
     for (size_t i = 0; i < contract.a.size(); ++i)
         require(priorities[contract[i]["name"].str()].dump() == contract[i]["value"].dump(), "C5x PopupPriority differs from c7c: " + contract[i]["name"].str());
     J sample = parseJson("{\"a\":[1,2.5,\"x\\\"y\",null,true,{}],\"b\":{\"c\":[]},\"\":\"\"}");
-    for (int i = 0; i < 40000; ++i) sample["big"].add(contract);  // > 1 MB: several streamed pieces
+    sample["big"] = J::array(); for (int i = 0; i < 40000; ++i) sample["big"].add(contract);  // > 1 MB: several streamed pieces
     writeJson("client/out/c5x-writejson-selftest.json", sample); Bytes written = readFile("client/out/c5x-writejson-selftest.json");
     require(std::string(written.begin(), written.end()) == sample.dump() + "\n", "C5x writeJson bytes differ from dump()");
     DeleteFileW(wide("client/out/c5x-writejson-selftest.json").c_str());

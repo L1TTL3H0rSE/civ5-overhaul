@@ -568,6 +568,9 @@ void UI::apply(Node *n, const Xml &source) {
     const Xml *gd = x.child("GridData");
     if (gd)
         n->grid = styled(*gd, n->owner);
+    // C5x: grid data is read for attributes only (nineRegions, Texture/TextureOffset); every node kept a deep copy of
+    // its whole XML subtree here (the "tree XML" article C5w left, ~218 MB at T129).
+    std::vector<Xml>().swap(n->grid.children);
     if (x.has("String")) {
         try {
             setText(n, x.get("String"), true);
