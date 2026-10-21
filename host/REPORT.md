@@ -7,7 +7,7 @@ rows 59 and 70–79 in the single table of [CONTRACT](CONTRACT.md); evidence `st
 - **RG1 runner: running on cl27** (detached, pid 19896, data `E:\civ5-cl30-20261021\regress`, probe `host/cl30_probe`
   with `CIV5_CL30_DEADLINE` so its batches outlive the session). Reconciliation runner = `regressions.py` on
   `unit-build_remove_forest`: PASS = PASS, inputs equal, 22 sha256 fields equal (6 differing: journals with the run
-  directory name, memory samples). Rows passed so far: PASS 2 / FAIL 0 / NOT RUN 158 at the status (queue left 157, estimate 20.0 h). Window rule (decision 170 (c)): `<data>/UNTIL` + typical
+  directory name, memory samples). Rows passed so far: PASS 9 / FAIL 0 / NOT RUN 151 at the status (queue left 150, estimate 6.9 h). Window rule (decision 170 (c)): `<data>/UNTIL` + typical
   length from the row's own history (test 7/7 on the stand-in core).
 - **Long game T130→T160: PASS** (state30-05, bundle cl30): 35 decisions, new blocking windows censused in the client form —
   T139 city event (EventChoicePopupCity) and T143 policy (SocialPolicyPopup): **0 refusals**, state equal; T160 save + fresh
