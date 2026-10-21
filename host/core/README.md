@@ -2813,6 +2813,108 @@ Probe: `state20.py --name N --chains --m4 10` with `CIV5_CL24_BUNDLE` absolute (
 listeners as a chain census). Evidence: `evidence24.py --status S --run N… --ledger L`. Regressions: `regressions.py
 --workers 1 --bundle … --out … --deadline-utc …`, then `ledger.py --batch …/summary.json`.
 
+## CL30
+
+CL30 answers decision 171: the RG1 runner on cl27 (reconciled, detached, window rule), the measurement of CL29's rows 70–78
+on cl27 + CL29's commits (bundle cl30), `Player.HasReachedEra` (row 59) and trade-gift's evidence at decision turns only.
+Probe `host/cl30_probe` (cl29_probe + cl27_probe's queue and TechPanel lines; `CIV5_CL30_BUNDLE` absolute;
+`CIV5_CL30_DEADLINE` for batches that outlive the session). Evidence `stand/evidence/cl30-longgame-runner.json`; RG1 in
+[stand/regress/README.md](../../stand/regress/README.md#running-on-cl27-cl30).
+
+### 1. RG1 runner on cl27
+
+- Inputs: `host/work/historical` → `E:\civ5-cl10-20261016\historical` (junction, read only); `prepare_regressions.py` copied
+  20 inputs by hash into `E:\civ5-cl30-20261021\historical\<family>` (junctions `host/work/cl3..cl9, r12, astra`), missing 0;
+  `E:\civ5-bundles\cl27` → `host-out\cl27-base` by hash (18 files). Preflight: 160 rows, 1 with a missing input (as before).
+- Reconciliation (RG1 item 5): `unit-build_remove_forest` directly (`regressions.py --only`, 120.2 s) and through the runner
+  (`regress-check`, all other rows excluded, 119.9 s): PASS = PASS, inputs equal, 22 sha256 fields of the two `run.json`
+  equal; 6 differ, all journals carrying the run directory name or wall-clock samples (`calls.jsonl` +10 bytes = the longer
+  directory name, `core_requests.jsonl`, two memory-gate logs, a per-turn memory sample).
+- Started detached 05:21 UTC (pid 19896), data `E:\civ5-cl30-20261021\regress`, queue 159 (cl2 excluded), history = the
+  cl22/cl23/cl24 final ledgers and CL27's batch-1 ledger. First batch `cl5-canonical` + `cl5-fresh-reload`: PASS 800 s +
+  PASS 116 s (memory wait 1 s). PAUSE held 05:37–08:25 UTC for this session's own native measurements.
+- Window rule (decision 170 (c)): `<data>/UNTIL`; a row is admitted only if its typical length (own last duration → median in
+  the history files → mean of this ledger) fits before it; otherwise the next fitting row runs, and with none the runner waits.
+  Test `test_window_admits_rows_that_fit` (7/7 on the stand-in core).
+
+### 2. Long game on cl30 (rows 70–79, 83)
+
+Build `host/cl30_probe/build.py` (civ5core64 over the dev-cl26 tree, binaries replaced by cl27's by hash): build-01 (CL29
+providers + HasReachedEra for Eras IDs), build-02 (spy check), build-03 (HasReachedEra any int32), **build-04 = bundle cl30**
+(CL29 reads inside the click's response). Run `state20.py --name state30-0N --chains --m4 30` with `CIV5_CL29_POPUPS=1` and
+`CIV5_CL30_EVENT_T139=1` (the T139 city event is censused too; CL29 started at T140).
+
+| run | build | result |
+| --- | --- | --- |
+| state30-01 | 01 | T140 = state26-01 (`a9ef66f3…`); FAIL at T141 — the reads census's `IsCityEventChoiceValidEspionage(0,-1,0,0)` without spies hit VP's `GetSpyByID` PRECONDITION; TechPanel census 67/67, listener 12 refusals |
+| state30-02 | 02 | stopped by this session during setup (rebuild for the HasReachedEra rule) |
+| state30-03 | 03 | FAIL at T139: the census click consumed a request sequence, the prepared answer was stale; TechPanel 69/69, **0 refusals** |
+| state30-04 | 03 | STOP at T143: the second research choice reused TechTree's state label; reads inside the response 2/23 |
+| **state30-05** | **04** | **PASS T130→T160**; T160 save `6f419f73…` (state `08d245ae…`), fresh-process reload equal by row 47 |
+
+state30-05, windows met T130→T160 (35 decisions): production choice ×11 (blocking 2), research ×2 (1; EUI TechTree T134 and
+T143 PASS), city event ×1 (26, T139), policy ×1 (0, T143), leader windows ×20. New blocking windows censused in the client form
+(blocking notification `GenericLeftClick` → `notification_activate` → the queued `BUTTONPOPUP` record →
+`Events.SerialEventGameMessagePopup` to the 15 installed popup contexts):
+
+- T139 `BUTTONPOPUP_MODDER_8` (CITY_EVENT_NOMADS): EventChoicePopupCity 21 natives, **0 refusals**, state equal around the
+  delivery. The click itself changes the serialized state (`d3d38e2f…` → `be994373…`), so the client path's T140 is
+  `0db5dc64…` (reproduced in state30-04 and -05), not the policy path's `a9ef66f3…` (state30-01 without the click).
+- T143 `BUTTONPOPUP_CHOOSEPOLICY`: SocialPolicyPopup 21 natives, **0 refusals**, state equal (row 79).
+
+Rows 70–77 reads at the T141 production choice (`cl29.READS`, capital, the first other major): **39/39** (idle; the refused
+forms refused), state equal; inside an answer transaction that stages nothing **23/23** admitted (build-04; 2/23 before).
+Staged-answer routes 11/11, state equal: archaeology, Maya, UN vote, raze/puppet/liberate an own city and sell the palace each
+staged once and rejected by the engine preflight (no such blocker); disband, project purchase, `ChooseProduction` without an
+annex and the 2-argument vote refused by the bridge. Row 77 CityView controls 5/5 (focus there/back, avoid growth there/back,
+`Game.CityPurchaseUnit` → `city_purchase` UNIT_WORKBOAT), one command each; no buyable plot. Row 78 leader reads at T131
+(speaker 16): **24/24**, state equal. TechPanel (row 59) at T130: 69/69, listener 0 refusals.
+
+Not met by T160 (NOT RUN): League (70), city capture (71), archaeology (72), player and espionage events (74), Maya (75), UN
+vote (76), unseen AI message states (78), religion/free item/pantheon/ideology/faith great person (79), splashes (83, the census
+covers blocking popups only). The labs (`cl7-case-city_*`, `minor_*`, `cl9-choice-league_*`) were not run: they answer through
+the CL9 call sites, not the popup delivery, and a census harness for them is not written.
+
+### 3. Row 59: `Player.HasReachedEra`
+
+InfoTooltipInclude.lua:3713 calls `pActivePlayer:HasReachedEra(iNumEras - 1)` with `iNumEras = #GameInfo.Eras` (line 19) —
+the raw length of a GameInfo table (in the client's Lua, 0 → the argument −1). `CvPlayer::HasReachedEra` compares the team's
+current era with the argument (no index), so any int32 is admitted (`cl16WindowRead`); non-integers, strings and
+out-of-int32 values are refused. Build-01 admitted only Eras IDs: state30-01's TechPanel listener still refused 12 calls;
+build-03: census 69/69 (`HasReachedEra(#GameInfo.Eras - 1)`, `(100000)` admitted; 0.5, a string, 2^31 refused), state equal,
+**TechPanel listener 0 refusals** (state30-03/04/05).
+
+### 4. trade-gift at decision turns (decision 170 (b))
+
+`r12_probe.py --evidence-at-decisions` (only trade-gift, added by `host/cl30_probe/regressions.py`): the pending copy, its
+deferred audit and the `legal_commands` query are taken only at the deal's decision (the gift, leader state 41); other AI
+dialogs are answered with the next sequence (`reply id + 1`, checked against `legal_commands` at every decision); the boundary
+audit runs only after a decision turn and on the last turn; the standalone replay compares pending legal lists and pending
+boundaries only where they were taken (`host/cl3_probe/run.py`). The persistence check is unchanged (save at the final
+boundary, fresh-process reload compared on the final state, standalone v2 reload).
+
+Measured on cl27 (`host/work/cl8/cl30-direct-trade-gift`, 0 s memory waits) against CL26's full-evidence run on cl26
+(`cl26-batch-1-trade-gift`, read only; 360 s of its 2354 s were memory waits), `host/cl30_probe/trade_gift_compare.py`:
+**PASS, result equal** — same 28 turns (139→167), the same 41 commands and 24 dialog answers, final boundary `step_65`
+with equal semantic paths and observation bytes, reload comparison equal, standalone v2 reload PASS. Pending copies 24 → 1
+(the one gift decision, T166), boundary audits 41 → 1. Time 2354 s → **1774 s**; without the old run's memory waits
+1994 s → 1774 s (−220 s: core turns 1064 → 928 s, standalone replay 802 → 737 s). The AI turns dominate; CL27's ~10 min
+estimate was optimistic.
+
+### 5. Fixes found by the measurement
+
+- **Espionage reads (row 74):** `City.IsCityEventChoiceValidEspionage(choice, -1, 0, 0)` by a player without spies hit VP's
+  `CvPlayerEspionage::GetSpyByID` PRECONDITION (fatal in this build; state30-01 T141, the run ended). The spy must now be one of
+  the spy owner's (`0 ≤ spy < Player.GetNumSpies()`, read through the unwrapped native); `GetEspionageValues(event, spy)` the
+  same for a real event (event −1 reads no spy). QUIRKS Q-010 (a declared deviation: the release DLL answers false/"").
+- **Sequence after a census (probe):** the popup census clicks the blocking notification (`notification_activate`) and the
+  routes/CityView steps submit their own requests, so the answer chosen before them carried a stale sequence (state30-03 T139,
+  "invalid request id"); m4 now re-chooses it from a fresh `legal_commands`.
+- **Reads inside the click's response:** CL29's popup reads were admitted idle only (`windowRead`); inside
+  `civ5core_lua_pending_response` 21 of 23 were refused (state30-04 T141). `cl29Read` is now part of that branch (build-04).
+- **Snapshot labels (probe):** a step met again (second research choice T143) reused its state label, which the core refuses;
+  labels met again are numbered.
+
 ## CL27
 
 CL27 answers decision 160: C5v's engine requests, the regression queue from `unit-build_remove`, the reload and repeat
