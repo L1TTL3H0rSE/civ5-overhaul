@@ -231,6 +231,7 @@ class M3Input {
                 row["commands"][1]["request"].str().find(" city_select ") != std::string::npos) {
                 require(row["commands"][1]["outcome"].str() == "ok", "C5x row-60 city_select follow-up not ok: " + row["commands"][1].dump());
                 row["row60_city_select"] = row["commands"][1]; row["commands"].a.pop_back();
+                lua.providerState["c5x_row60_city_select"] = row["row60_city_select"];  // the next city's CityView is open
             }
             require(row["commands"].a.size() == 1, "C5b original click did not submit exactly one command");
             require(row["commands"][0]["request"].str().find(" "+expected+" ") != std::string::npos, "C5b original click submitted a different command");
@@ -365,6 +366,7 @@ class M3Input {
     // C5o M4: a returned T130+ production choice, answered as Library at R129: the original production
     // notification opens CityView, then the first rendered, enabled original list item (train/construct) is clicked.
     void answerProduction(const std::string &tag, J &steps) {
+        if (row60CityView(tag, steps)) return;
         J state = readCore(lua, "civ5core_ui_state"), ids = svRoot(lua, "return {production_type=NotificationTypes.NOTIFICATION_PRODUCTION}");
         int notification = -1;
         for (size_t i = 0; i < state["native"]["notifications"].a.size(); ++i) {
@@ -374,6 +376,17 @@ class M3Input {
         require(notification >= 0, "C5o M4 UNANSWERABLE: mandatory choice without a native production notification");
         click(tag+"-notification", find("notificationpanel.xml", "", notification,0,true,false), "notification_activate", false);
         chooseProduction(tag, steps, notification);
+    }
+    // C5x (row 60): after a production click selected the next own city with an empty queue (city_select: head city,
+    // city screen, native production prompt), its CityView is already up; its production is chosen there, without the
+    // NotificationPanel/End Turn controls the city screen covers.
+    bool row60CityView(const std::string &tag, J &steps) {
+        if (lua.providerState["c5x_row60_city_select"].type != J::Object) return false;
+        J selected = lua.providerState["c5x_row60_city_select"]; lua.providerState.o.erase("c5x_row60_city_select");
+        lua.pumpCoreCallbacks(false); lua.pump(); ui.tick(ui.root, 0); lua.pump(); frame(tag+"-row60-cityview");
+        J row = J::object(); row["step"] = tag; row["kind"] = "row60_cityview"; row["city_select"] = selected;
+        row["ui_state"] = readCore(lua, "civ5core_ui_state"); steps.add(row); save();
+        chooseProduction(tag, steps, -1); return true;
     }
     void chooseProduction(const std::string &tag, J &steps, int notification) {
         try { find("cityview.xml", "Button", 0,0,false,false); } catch (const std::exception &) {}
@@ -597,6 +610,7 @@ class M3Input {
                     } else if (unitBlocking) {
                         click(tag+"-select", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "", false);
                         require(readCore(lua,"civ5core_ui_state")["selection"]["unit"].num(-1) != -1, "C5o M4 UNANSWERABLE: End Turn selected no unit (blocking "+state["blocking"].dump()+")");
+                    } else if (blocking == 2 && row60CityView(tag, steps)) {
                     } else if (blocking == 2) {  // PRODUCTION: End Turn activates the blocking notification (UI.ActivateNotification)
                         click(tag+"-activate", find("actioninfopanel.xml","EndTurnButton",0,0,false,false), "notification_activate", false);
                         chooseProduction(tag, steps, (int)state["notification"].num());
