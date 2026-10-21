@@ -4,6 +4,7 @@ The owner's scale-1 launcher can empty the active Fonts directory. Never repair
 that directory: select the identical stored tier in our own runtime profiles.
 """
 import json
+import os
 from pathlib import Path
 
 from asset_inventory import Corpus, GAME
@@ -22,7 +23,7 @@ def remap(value, paths):
 
 
 def main():
-    assert REPO.name in ('civ5-c7d', 'civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v') and OUT.resolve().drive.upper() == 'E:'
+    assert (REPO.name in ('civ5-c7d', 'civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v') or os.environ.get('CIV5_PLAY_ROOT')) and OUT.resolve().drive.upper() == 'E:'
     assert remap({'entries': ['old', 'keep'], 'n': 2}, {'old': 'new'}) == {
         'entries': ['new', 'keep'], 'n': 2}
     expected = {}

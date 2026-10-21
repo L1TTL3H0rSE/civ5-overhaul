@@ -27,6 +27,11 @@ C5J = C5K or Path(__file__).resolve().parents[2].name == 'civ5-c5j' or os.enviro
 C5I = C5J or Path(__file__).resolve().parents[2].name == 'civ5-c5i' or os.environ.get('CIV5_C5I') == '1'
 C5H = C5I or Path(__file__).resolve().parents[2].name == 'civ5-c5h' or os.environ.get('CIV5_C5H') == '1'
 STORAGE_ROOT = 'E:/civ5-c5v-20261020' if C5V else 'E:/civ5-c5u-20261020' if C5U else 'E:/civ5-c5t-20261020' if C5T else 'E:/civ5-c5s-20261020' if C5S else 'E:/civ5-c5r-20261019' if C5R else 'E:/civ5-c5q-20261019' if C5Q else 'E:/civ5-c5o-20261019' if C5O else 'E:/civ5-c5n-20261018' if C5N else 'E:/civ5-c5m-20261018' if C5M else 'E:/civ5-c5l-20261018' if C5L else 'E:/civ5-c5k-20261018' if C5K else 'E:/civ5-c5j-20261018' if C5J else 'E:/civ5-c5i-20261017' if C5I else 'E:/civ5-c5h-20261017'
+PLAY = os.environ.get('CIV5_PLAY_ROOT')  # C5y play.py: one owner data root on E:, any checkout
+if PLAY:
+    STORAGE_ROOT = PLAY.replace(chr(92), '/')
+    C7D = True
+    os.environ['CIV5_CLIENT_RUNS_ROOT'] = STORAGE_ROOT + '/runs'
 if C5V:
     os.environ['CIV5_C5V'] = '1'
 elif C5U:
