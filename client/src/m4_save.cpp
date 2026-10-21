@@ -4,6 +4,17 @@
 #include "../../host/core/civ5core64.h"
 namespace c3 {
 static const char *privateRoot() {
+    // C5z (C5y Q1): the owner's root from play.py (a real directory on a fixed drive; canonical() checks the drive).
+    static std::string owner;
+    const char *play = getenv("CIV5_PRIVATE_SAVES");
+    if (play && *play) {
+        owner = play; std::replace(owner.begin(), owner.end(), '\\', '/');
+        while (owner.size() > 3 && owner[owner.size()-1] == '/') owner.erase(owner.size()-1);
+        DWORD attr = GetFileAttributesW(wide(owner).c_str());
+        require(attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY) && !(attr & FILE_ATTRIBUTE_REPARSE_POINT),
+            "CIV5_PRIVATE_SAVES must be an existing real directory: " + owner);
+        return owner.c_str();
+    }
     const char *c6y = getenv("CIV5_C6Y");
     if (c6y && std::string(c6y) == "1") return "E:/civ5-c6y-20261019/saves";
     const char *c5g = getenv("CIV5_C5G"), *c5h = getenv("CIV5_C5H"), *c5i = getenv("CIV5_C5I"), *c5j = getenv("CIV5_C5J"), *c5k = getenv("CIV5_C5K"), *c5l = getenv("CIV5_C5L"), *c5m = getenv("CIV5_C5M"), *c5n = getenv("CIV5_C5N"), *c5o = getenv("CIV5_C5O"), *c5q = getenv("CIV5_C5Q"), *c5r = getenv("CIV5_C5R"), *c5s = getenv("CIV5_C5S"), *c5t = getenv("CIV5_C5T"), *c5u = getenv("CIV5_C5U"), *c5v = getenv("CIV5_C5V"), *c5w = getenv("CIV5_C5W");

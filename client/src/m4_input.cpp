@@ -2,6 +2,8 @@
 #include "sv_draw.h"
 #include "sv_session.h"
 #include "c5w_memory.h"
+#include "c5t_world.h"
+#include "m3.h"
 #include "../../host/core/civ5core64.h"
 namespace c3 {
 void m4HumanReturn(LuaHost &lua);
@@ -278,6 +280,7 @@ class M4Input {
         menuAfterQuickSave();load(name);
     }
     void frame(const std::string &name,bool capture=true) {
+        if(ui.vfs.profile["play"].boolean()) capture=false;  // C5z: no frames in the owner's game
         ui.layout(ui.root);render.begin();scene.draw(render);ui.draw(render,ui.root);
         Node *pull=openPullDown(ui.popups.empty()?ui.root:ui.popups[0].first);
         if(pull) ui.draw(render,pull->popup);
@@ -314,6 +317,182 @@ class M4Input {
             for(auto c=it->first->controls.begin();c!=it->first->controls.end();++c) if(!c->second->text.empty()) value["hud_controls"][c->first]=c->second->text;
         writeText("client/out/m4-checkpoint-"+name+".json",value.dump()+"\n");report["checkpoints"][name]["sha256"]=hash(readFile("client/out/m4-checkpoint-"+name+".json"));record();
     }
+    // ---- C5z play: the owner's game. Real window messages only; nothing is clicked for the owner. ----
+    bool replyOpen=false,dispatched=false;size_t replyMark=0,choiceMark=0,eventMark=0;int lastTurn=-1;double lastState=0,lastTick=0;
+    void playLog(const J &row) {
+        J r=row;r["utc"]=m3Utc();
+        if(FILE *f=_wfopen(L"client/out/c5z-play-journal.jsonl",L"ab")) { std::string t=r.dump()+"\n";fwrite(t.data(),1,t.size(),f);fclose(f); }
+    }
+    bool playMessages(bool world,bool &input) {
+        MSG msg;bool alive=true;
+        while(PeekMessageW(&msg,NULL,0,0,PM_REMOVE)) {
+            if(msg.message==WM_QUIT) { alive=false;continue; }
+            if(msg.hwnd==render.window) {
+                bool act=msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || msg.message==WM_KEYDOWN || msg.message==WM_CHAR;
+                try {
+                    if(!m4WindowInput(lua,msg)) {
+                        if(world) {
+                            J row=c5zWorldInput(ui,lua,render,msg);
+                            if(row.has("kind") && (msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || row.has("hotkey"))) playLog(row);
+                        }
+                        else windowInput(ui,msg);
+                    }
+                } catch(const std::exception &e) { J row=J::object();row["kind"]="input_error";row["message"]=(int)msg.message;row["error"]=e.what();playLog(row); }
+                input=input || act;
+            }
+            TranslateMessage(&msg);DispatchMessageW(&msg);
+        }
+        return alive && IsWindow(render.window) && !lua.closeRequested;
+    }
+    // play_smoke only (CIV5_PLAY_STATE=1): what the window shows, for a test that posts real messages to it.
+    void playState(const std::string &phase,bool world) {
+        if(!getenv("CIV5_PLAY_STATE") || GetTickCount64()/1000.-lastState<0.5) return;
+        lastState=GetTickCount64()/1000.;
+        J st=J::object();st["phase"]=phase;st["pid"]=(double)GetCurrentProcessId();st["hwnd"]=(double)(uintptr_t)render.window;
+        st["scale"]=ui.scale;st["pending"]=lua.providerState["m3_pending"];st["kind"]=lua.providerState["m3_decision_kind"];
+        st["reply_open"]=replyOpen;st["core_failure"]=lua.coreFailure;st["load_request"]=lua.providerState["m4_load_request"].type==J::Object;
+        st["last_save"]=lua.providerState["m4_last_save"];st["error"]=lua.providerState["m4_error"];
+        if(lua.coreHandle && lua.coreFailure.empty()) {
+            try { J legal=nativeRead(lua,"civ5core_legal_commands");st["turn"]=legal["turn"];st["sequence"]=legal["next_sequence"];st["phase_core"]=legal["phase"]; }
+            catch(const std::exception &e) { st["read_error"]=e.what(); }
+        }
+        st["popups"]=J::array();for(size_t i=0;i<ui.popups.size();++i) st["popups"].add(ui.popups[i].first->instance);
+        std::vector<DrawItem> items;ui.collectDraw(ui.root,items,NULL,1,false,false);J controls=J::array();
+        Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;std::set<Node *> seen;
+        for(size_t i=0;i<items.size();++i) {
+            Node *n=items[i].node;
+            if(!n->owner || n->id.empty() || seen.count(n) || !n->visible() || n->disabled) continue;
+            if(!((n->button() && n->callbacks.count(0)) || n->type=="EditBox" || n->type=="CheckBox")) continue;
+            Vec c(n->rect.x+n->rect.w/2,n->rect.y+n->rect.h/2);
+            if(!hit(n->rect,c,items[i].clip) || pick(receiver,c,Rect(0,0,ui.screen.x,ui.screen.y))!=n) continue;
+            seen.insert(n);J row=J::object();row["xml"]=basename(n->owner->source);row["id"]=n->id;row["void1"]=n->void1;
+            row["at"]=numbers(floor(c.x*ui.scale),floor(c.y*ui.scale));std::string text;
+            std::vector<Node *> stack(1,n);
+            while(!stack.empty() && text.size()<200) { Node *t=stack.back();stack.pop_back();if(!t->text.empty()) text+=t->text+"|";for(size_t k=0;k<t->children.size();++k) stack.push_back(t->children[k]); }
+            row["text"]=text;controls.add(row);
+        }
+        st["controls"]=controls;
+        if(world) st["world"]=c5zWorldSeen(ui,lua,render);
+        writeText("client/out/play-state.json.tmp",st.dump()+"\n");
+        MoveFileExW(L"client/out/play-state.json.tmp",L"client/out/play-state.json",MOVEFILE_REPLACE_EXISTING);
+    }
+    void playDraw(bool world) {
+        double now=GetTickCount64()/1000.,dt=lastTick?now-lastTick:0;lastTick=now;
+        ui.tick(ui.root,dt);lua.pump();
+        if(world) c5tWorldUpdate(ui,lua);
+        ui.layout(ui.root);if(ui.leaderRoot) ui.layout(ui.leaderRoot);
+        render.begin();if(world) c5tWorldDraw(render);ui.draw(render,ui.root);
+        Node *pull=openPullDown(ui.popups.empty()?ui.root:ui.popups[0].first);
+        if(pull) ui.draw(render,pull->popup);
+        if(lua.providerState["m4_error"].type==J::String) {
+            ui.setText(errorText,"Save/load failed: "+lua.providerState["m4_error"].str());
+            Rect clip(0,0,ui.screen.x,ui.screen.y);render.box(Rect(50,70,ui.screen.x-100,100),Color(.3,0,0,.98),clip);
+            ui.drawText(render,errorText,Vec(65,85),clip,1);
+        }
+        // play_smoke previews: the test names a shot in client/out/play-shot.txt; never in the owner's game.
+        if(getenv("CIV5_PLAY_STATE") && GetFileAttributesW(L"client/out/play-shot.txt")!=INVALID_FILE_ATTRIBUTES) {
+            Bytes b=readFile("client/out/play-shot.txt");std::string name(b.begin(),b.end());
+            name.erase(name.find_last_not_of("\r\n ")+1);
+            DeleteFileW(L"client/out/play-shot.txt");m4Name(name);render.screenshot("client/out/play-shot-"+name+".png");
+        }
+        render.present();
+    }
+    bool choiceAnswered() {
+        const J &rows=lua.effects["c5j_choice_responses"];bool answered=false;
+        for(size_t i=choiceMark;i<rows.a.size();++i) {
+            if(rows[i]["outcome"].str()!="ok") continue;
+            const J &staged=rows[i]["reply"]["choice_commands"];
+            for(size_t k=0;k<staged.a.size();++k) {
+                std::string request=staged[k]["request"].str();
+                std::string outcome=staged[k]["outcome"].type==J::String?staged[k]["outcome"].str():staged[k]["status"].type==J::String?staged[k]["status"].str():staged[k]["reply"]["status"].str();
+                if(outcome=="ok" && request.find(" notification_activate ")==std::string::npos && request.find("UI.SelectCity")==std::string::npos &&
+                   request.find(" city_select ")==std::string::npos) answered=true;
+            }
+        }
+        choiceMark=rows.a.size();return answered;
+    }
+    // The M4 turn machine (m3_input.cpp m4Turns) without its policy: every answer is the owner's own click.
+    void settle(bool input=true) {
+        J &ps=lua.providerState;
+        for(int guard=0;guard<32 && lua.coreFailure.empty();++guard) {
+            if(!ps["m3_pending"].boolean()) {
+                dispatched=false;choiceMark=lua.effects["c5j_choice_responses"].a.size();
+                lua.refreshCoreUI();lua.pumpCoreCallbacks(true);lua.pump();ui.tick(ui.root,0);lua.pump();return;
+            }
+            if(ps["m3_decision_kind"].str()!="mandatory_choice") {
+                if(replyOpen) {
+                    m3ReplyOpened(lua);bool closed=false;const J &rows=lua.effects["civ5core_ui_drain_callbacks"];
+                    for(size_t i=replyMark;i<rows.a.size();++i) if(rows[i]["name"].str()=="CL22.LeaderReplyClosed") closed=true;
+                    if(!closed) return;
+                    replyOpen=false;ps["cl22_reply_window"]=false;J row=J::object();row["kind"]="reply_closed";playLog(row);
+                    m3ContinueTurn(lua);dispatched=false;continue;
+                }
+                if(ps["m3_pending_answered"].boolean()) {
+                    J opened=m3ReplyOpened(lua);J row=J::object();row["kind"]="diplomacy_answered";row["reply_opened"]=opened.type==J::Object;playLog(row);
+                    if(opened.type==J::Object) {
+                        for(int i=0;i<8 && m3DispatchReply(lua);++i) {}
+                        replyOpen=true;replyMark=lua.effects["civ5core_ui_drain_callbacks"].a.size();ps["cl22_reply_window"]=true;return;
+                    }
+                    m3ContinueTurn(lua);dispatched=false;continue;
+                }
+                if(!dispatched) {
+                    dispatched=true;J row=J::object();row["kind"]="diplomacy";row["legal"]=nativeRead(lua,"civ5core_legal_commands")["diplomacy"];
+                    try { m3DispatchPending(lua);row["dispatch"]="PASS"; } catch(const std::exception &e) { row["dispatch"]=e.what(); }
+                    playLog(row);
+                }
+                return;
+            }
+            if(ps["c5s_choice_after_continuation"].boolean()) {
+                ps.o.erase("c5s_choice_after_continuation");lua.pumpCoreCallbacks(false);lua.pump();ui.tick(ui.root,0);lua.pump();
+            } else if(input) { lua.pumpCoreCallbacks(true);lua.pump();ui.tick(ui.root,0);lua.pump(); }  // as M3 click() after a click in a choice
+            input=false;
+            if(!dispatched) { dispatched=true;J row=J::object();row["kind"]="mandatory_choice";row["blocking"]=ps["m3_blocking_type"];playLog(row); }
+            if(!choiceAnswered()) return;
+            J row=J::object();row["kind"]="choice_answered";playLog(row);
+            ps["m3_pending_answered"]=true;m3ContinueTurn(lua);dispatched=false;
+        }
+    }
+    void playTurn() {
+        if(!lua.coreHandle || !lua.coreFailure.empty() || lua.providerState["m3_pending"].boolean()) return;
+        J legal=nativeRead(lua,"civ5core_legal_commands");int turn=(int)legal["turn"].num(-1);
+        if(turn==lastTurn) return;
+        lastTurn=turn;c5wCompact(lua);c5wMemoryMark("play turn "+J(turn).dump(),&lua,&ui,&render,NULL);
+        J row=J::object();row["kind"]="turn";row["turn"]=turn;row["sequence"]=legal["next_sequence"];row["memory"]=c5wMemorySummary();playLog(row);
+        try { m4HumanReturn(lua); } catch(const std::exception &e) { m4Error(lua,e.what()); }
+        lua.providerState["c5z_autosave_armed"]=true;  // autosaves start with the first turn played, not at the load
+    }
+    std::string playWorld() {
+        ShowWindow(render.window,SW_SHOW);SetForegroundWindow(render.window);SetWindowTextW(render.window,L"Civilization V - own client");
+        lua.providerState["c5o_m4"]=true;
+        eventMark=lua.effects["native_event_requests"].a.size();choiceMark=lua.effects["c5j_choice_responses"].a.size();
+        J start=J::object();start["kind"]="world";start["turn"]=svRoot(lua,"return Game.GetGameTurn()");playLog(start);
+        try { settle(false); } catch(const std::exception &e) { J row=J::object();row["kind"]="settle_error";row["error"]=e.what();playLog(row); }
+        playTurn();
+        for(;;) {
+            bool input=false;
+            if(!playMessages(true,input)) return lua.closeRequested?"exit_game":"window";
+            if(input) {
+                try { settle(); } catch(const std::exception &e) { J row=J::object();row["kind"]="settle_error";row["error"]=e.what();playLog(row); }
+                playTurn();
+            }
+            if(lua.providerState["m4_load_request"].type==J::Object) return "load";
+            const J &events=lua.effects["native_event_requests"];
+            for(size_t i=eventMark;i<events.a.size();++i) if(events[i]["event"].str()=="Events.ExitToMainMenu") return "main_menu";
+            eventMark=events.a.size();
+            if(!lua.coreFailure.empty()) { m4Error(lua,lua.coreFailure); }
+            playDraw(true);playState("world",true);Sleep(10);
+        }
+    }
+    // Front end and LoadScreen: the original contexts wait for the owner's clicks.
+    bool playWait(const std::string &phase,const char *flag) {
+        ShowWindow(render.window,SW_SHOW);SetForegroundWindow(render.window);SetWindowTextW(render.window,L"Civilization V - own client");
+        for(;;) {
+            bool input=false;
+            if(!playMessages(false,input)) return false;
+            if(lua.providerState[flag].type==J::Object || lua.providerState[flag].boolean()) return true;
+            playDraw(false);playState(phase,false);Sleep(10);
+        }
+    }
   public:
     M4Input(UI &u,LuaHost &l,Renderer &r,SvScene &s):ui(u),lua(l),render(r),scene(s),report(J::object()) {
         errorText=ui.create(parseXml("<Label ID='PrivateSaveError' Font='TwCenMT24' WrapWidth='1700' Hidden='1'/>"),ui.root,ui.root);
@@ -326,6 +505,20 @@ class M4Input {
             ShowWindow(render.window,SW_SHOWNOACTIVATE);SetWindowTextW(render.window,L"C7d private save/load - own client");
             if(scenario=="screen-error") {
                 frame("load-screen-failed");report["status"]="FAIL";report["error"]=lua.providerState["m4_error"];record();return;
+            }
+            if(scenario=="play-front") {
+                report["status"]=playWait("front","m4_load_request")?"PASS":"EXIT";record();return;
+            }
+            if(scenario=="play") {
+                std::string reason=playWorld();report["status"]="PASS";report["exit"]=reason;record();
+                J exit=J::object();exit["reason"]=reason;exit["turn"]=lastTurn;writeText("client/out/c5z-play-exit.json",exit.dump()+"\n");
+                J row=J::object();row["kind"]="exit";row["reason"]=reason;playLog(row);return;
+            }
+            if(scenario=="continue" && ui.vfs.profile["play"].boolean()) {
+                // C5z: the owner presses the original LoadScreen Continue himself.
+                if(!playWait("loadscreen","m4_loadscreen_close_requested")) { lua.closeRequested=true;report["status"]="EXIT";record();return; }
+                require(!lua.providerState["native_ui"]["dont_show_popups"].boolean(),"original LoadScreen did not release popup suppression");
+                report["status"]="PASS";record();return;
             }
             if(scenario=="continue") {
                 report["before_continue"]["popup_suppression"]=lua.providerState["native_ui"]["dont_show_popups"];

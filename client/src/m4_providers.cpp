@@ -35,17 +35,20 @@ static J nativeOption(lua_State *L,const char *service,const char *method,const 
     }
     lua_settop(L,base);return result;
 }
-static void requestLoad(LuaHost &lua,const std::string &path,bool commit=true) {
-    std::string root=m4Root(lua.ui.vfs.profile); J client=m4Client(root,path);
-    require(lua.coreFailure.empty() && !lua.providerState["m3_pending"].boolean(),"load refused during pending decision or unhealthy core");
-    const J &config=lua.ui.vfs.profile["core"];
-    const J &producer=client["producer"];
+void m4Producer(const J &profile,const J &client) {
+    const J &config=profile["core"],&producer=client["producer"];
     require(producer["bundle_files"].o.size()==config["bundle_files"].o.size(),"private checkpoint bundle membership differs");
     for(auto it=config["bundle_files"].o.begin();it!=config["bundle_files"].o.end();++it)
         require(producer["bundle_files"][it->first]["sha256"].str()==it->second["sha256"].str(),"private checkpoint bundle identity differs: "+it->first);
     require(producer["database_sha256"].str()==config["database"]["sha256"].str() &&
         producer["localization_sha256"].str()==config["localization"]["sha256"].str() &&
         producer["registry_sha256"].str()==config["registry_identity"]["sha256"].str(),"private checkpoint producer identities differ");
+}
+static void requestLoad(LuaHost &lua,const std::string &path,bool commit=true) {
+    std::string root=m4Root(lua.ui.vfs.profile); J client=m4Client(root,path);
+    require(lua.coreFailure.empty() && !lua.providerState["m3_pending"].boolean(),"load refused during pending decision or unhealthy core");
+    const J &config=lua.ui.vfs.profile["core"];
+    m4Producer(lua.ui.vfs.profile,client);
     auto validate=(decltype(&civ5core_validate_reload))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_validate_reload");
     auto error=(decltype(&civ5core_last_error))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_last_error");
     require(validate && error,"CL9 reload validation service missing");

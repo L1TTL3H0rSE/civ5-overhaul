@@ -301,10 +301,12 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // Compile the strategic shaders at the same pre-load memory boundary as HUD
     // shaders; retain every gate, including reloads, instead of lowering it.
     // C5t: --m3 with --sv-camera draws the strategic view as the live session's world (same pre-load shader boundary).
-    const bool liveWorld = args.count("--m3") && args.count("--sv-camera") && !args.count("--sv");
+    const bool play = args.count("--play") != 0;  // C5z: the owner's game (M4 load, live world, no frames)
+    const bool liveWorld = (args.count("--m3") || play) && args.count("--sv-camera") && !args.count("--sv");
     if (rendererOwner.get() && (args.count("--sv") || liveWorld)) scene.initializeRenderer(*rendererOwner);
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
+    if (play) { lua.providerState["c5z_play"] = true; lua.providerState["c5o_m4"] = true; }
     core.bind(lua);
     if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
     {
@@ -454,7 +456,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
             for(auto f=records[i]["source_hashes"].o.begin();f!=records[i]["source_hashes"].o.end();++f)
                 require(hash(v.read(f->first))==f->second.str(),"C7c LoadScreen DATA identity changed");
     }
-    if (args.count("--m3")) m3LoadDiplomacy(lua);
+    if (args.count("--m3") || play) m3LoadDiplomacy(lua);
     if (liveWorld) {  // C5t: EUI TechTree.lua:63 reads this option at chunk load; its TechButton clicks depend on it
         try { lua.effects["c5t_no_science_option"] = svRoot(lua, "local id=GameOptionTypes and GameOptionTypes.GAMEOPTION_NO_SCIENCE; return {id=id, is_option=id and Game.IsOption(id), pregame=id and PreGame.GetGameOption(id)}"); }
         catch (const std::exception &e) { lua.effects["c5t_no_science_option"] = e.what(); }
@@ -544,14 +546,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         scene.prepare(ui,strategic.plots,camera);
     }
     Renderer &renderer = *rendererOwner;
-    if (args.count("--m3")) m3InstallProgress(lua, renderer);
+    if (args.count("--m3") || play) m3InstallProgress(lua, renderer);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
     if (strategicView) renderer.probe["world"]=scene.report;
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
     renderer.probe["frames"] = J::array();
     double previous = seconds();
-    for (int i = 0; i < 3; ++i) {
-        Sleep(600);
+    for (int i = 0; i < (play ? 1 : 3); ++i) {
+        if (!play) Sleep(600);
         double now = seconds();
         ui.tick(ui.root, now-previous); previous = now;
         lua.pumpCoreCallbacks(true);
@@ -559,6 +561,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         J world = c5tWorldUpdate(ui, lua);
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);
+        if (play) { renderer.present(); continue; }  // C5z: no frames, manifests or render reports in the owner's game
         std::string controls=m2DrawManifest(ui).dump()+"\n",controlsPath="client/out/m2-controls-frame-"+J(i+1).dump()+".json";
         writeText("client/out/m2-draw-ownership.json",controls);writeText(controlsPath,controls);
         std::string path = std::string(strategicView ? "client/out/sv-frame-" : "client/out/m2-frame-") + J(i+1).dump() + ".png";

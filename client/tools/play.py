@@ -1,11 +1,14 @@
-"""C5y: start the client with one command on the latest bundle and the owner's save.
+"""C5y/C5z: start the client with one command on the latest bundle; play the owner's game in its window.
 
-python client/tools/play.py [--bundle clNN] [--data E:\\civ5-play] [--mode game|measure] [--memory-cap-mb 8192]
+python client/tools/play.py [--save NAME|PATH.Civ5Save] [--saves DIR] [--bundle clNN] [--data E:\\civ5-play]
+                            [--mode game|measure] [--memory-cap-mb 8192]
 
-game:    original LoadMenu (front end) -> the newest private manual save -> LoadScreen -> world under the
-         original HUD in the strategic view. The first launch on a data root seeds that save once from the
-         owner's save copy through the original GameMenu -> SaveMenu.
-measure: the C5u/C5v measurement path (--m2 --m2-resume --m3 --sv-camera) on the owner's save copy.
+game (default): the client window opens at the original MainMenu (Single Player -> Load Game -> a save); the world then
+         stays under the original HUD until the owner closes the window or uses GameMenu -> Exit. Saving and loading go
+         through GameMenu -> SaveMenu / LoadMenu into the private save root (--saves, default DATA\\saves). --save NAME
+         loads that published save directly; --save PATH.Civ5Save imports a Civ5 save once and loads it. On a save root
+         with no save yet the owner's save copy (imported by the first preparation) is loaded. No frames are written.
+measure: the C5u/C5v measurement path (--m2 --m2-resume --m3 --sv-camera) on the owner's save copy (frames, checkpoints).
 Everything is written under DATA\\BUNDLE (E:); client/out of this checkout becomes a junction to DATA\\BUNDLE\\out.
 """
 import argparse
@@ -21,9 +24,7 @@ import time
 
 REPO = Path(__file__).resolve().parents[2]
 BUNDLES = Path('E:/civ5-bundles')
-# The client accepts only its built-in private-save roots (client/src/m4_save.cpp privateRoot); without a task
-# variable that is this one. C5y Q1 asks the client to take the root from the profile.
-SAVES = Path('E:/civ5-c7d-20261016/saves')
+OWNER_SAVE = 'AutoSave_Post_0128 BC-0800.Civ5Save'  # c5h_prepare imports the owner's save copy (613bc25e...) under this name
 KEEP = 2  # finished run directories kept per data root; the new run makes it three
 
 
@@ -55,33 +56,49 @@ def junction(out):
     subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(out)], check=True, capture_output=True)
 
 
-def main():
+def published(saves):
+    """Names of the published private saves (manual, quick, auto) in the save root."""
+    names = []
+    for kind in ('manual', 'quick', 'auto'):
+        index = saves / kind / 'list.json'
+        if index.is_file():
+            names += [row['name'] for row in json.loads(index.read_text(encoding='utf-8'))]
+    return names
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--bundle', help='engine bundle tag in E:\\civ5-bundles (default: the highest clNN)')
     parser.add_argument('--data', type=Path, default=Path('E:/civ5-play'), help='data root on E: (default E:\\civ5-play)')
+    parser.add_argument('--saves', type=Path, help='private save root (default DATA\\saves)')
+    parser.add_argument('--save', help='load this save: a published save name, or a path to a .Civ5Save to import')
     parser.add_argument('--mode', choices=('game', 'measure'), default='game')
     parser.add_argument('--memory-cap-mb', type=int, default=8192, help='client process memory cap (decision 166)')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     started = time.time()
     tag = args.bundle or latest_bundle()
     bundle = BUNDLES / tag
     root = (args.data / tag).resolve()
     assert root.drive.upper() == 'E:', 'data root belongs on E: (decision 99)'
+    saves = (args.saves or args.data / 'saves').resolve()
+    assert saves.drive.upper() in ('E:', 'Z:', 'D:') or saves.drive, 'private save root needs a drive'
+    for kind in ('manual', 'quick', 'auto', 'imports'):
+        (saves / kind).mkdir(parents=True, exist_ok=True)
     out = root / 'out'
     print('bundle  ', bundle, flush=True)
     print('data    ', root, flush=True)
-    print('saves   ', SAVES, '(newest manual save; first launch seeds it from the owner save copy)', flush=True)
+    print('saves   ', saves, flush=True)
     print('mode    ', args.mode, '| memory cap', args.memory_cap_mb, 'MB', flush=True)
     print('verified', verify(bundle), 'files of', bundle / 'SHA256SUMS', flush=True)
     junction(out)
-    # Read by sv_gate/c5h_prepare/c7d_fonts at import, so set before importing them.
-    os.environ.update(CIV5_PLAY_ROOT=str(root), CIV5_C5H_BUNDLE=tag, CIV5_PRIVATE_SAVES=str(SAVES),
+    # Read by sv_gate/c5h_prepare/c7d_fonts at import and by the client (private save root), so set before importing them.
+    os.environ.update(CIV5_PLAY_ROOT=str(root), CIV5_C5H_BUNDLE=tag, CIV5_PRIVATE_SAVES=str(saves),
                       CIV5_CLIENT_MEMORY_CAP_MB=str(args.memory_cap_mb))
     sys.path[:0] = [str(REPO / 'client/tools'), str(REPO)]
     from asset_inventory import GAME, MODS
     from host import memory_gate
     from sv_gate import disk_gate
-    from sv_storage import copy_file, prepare_run, write
+    from sv_storage import copy_file, prepare_run
 
     log = root / ('play-' + time.strftime('%Y%m%d-%H%M%S') + '.log')
     tools = REPO / 'client/tools'
@@ -104,6 +121,9 @@ def main():
 
     def client(name, extra, profile_name):
         run, run_out, profile = prepare_run(name, profile_name)
+        if 'private_saves' in profile:  # the client accepts only the root it is given (CIV5_PRIVATE_SAVES)
+            profile['private_saves']['root'] = str(saves)
+            (run_out / profile_name).write_text(json.dumps(profile), encoding='utf-8')
         for item in ('client.exe', 'r1_lua.dll', 'build.json'):
             copy_file(out / item, run_out / item)
         camera = run_out / 'camera.json'
@@ -117,9 +137,8 @@ def main():
                    '--physical', '3834x2120', '--save', profile['core']['save']['path'], '--core-output', run_out / 'run',
                    '--sv-camera', camera] + extra
         os.environ.update(env)
-        code = step('client ' + name, command, cwd=run, allowed=(0, 2))
-        write(out / ('play-' + name + '.json'), dict(command=list(map(str, command)), cwd=str(run), exit=code,
-                                                     seconds_from_command=time.time() - started))
+        code = step('client ' + name, command, cwd=run, allowed=(0, 1, 2))
+        print('client exit', code, flush=True)
         return run_out, code
 
     # Decision 99: a run is ~1.2 GB; keep the newest KEEP runs of this root (only play's own run directories).
@@ -133,18 +152,20 @@ def main():
     stamp = time.strftime('%Y%m%d-%H%M%S')
     if args.mode == 'measure':
         run_out, code = client('measure-' + stamp, ['--m2-resume', '--m3'], 'm2-profile.json')
-    else:
-        if not any((SAVES / 'manual').glob('*.c5rt')):
-            client('seed-' + stamp, ['--sv', '--sv-loaded', '--m4', 'save'], 'sv-profile.json')
-        run_out, code = client('game-' + stamp, ['--sv', '--sv-loaded', '--m4', 'fresh'], 'sv-profile.json')
-    frames = sorted(run_out.glob('m4-frame-*.png')) + sorted(run_out.glob('m3-frame-*.png'))
-    print('exit %d after %.0f s; %d frames in %s; log %s' % (code, time.time() - started, len(frames), run_out, log), flush=True)
-    if args.mode == 'game':  # the client exits 2 after a completed M4 scenario too; its UI receipt carries the result
-        receipt = run_out / 'm4-ui.json'
-        ui = (json.loads(receipt.read_text(encoding='utf-8')) if receipt.exists()
-              else dict(status='FAIL', error='no %s (client exit %d)' % (receipt, code)))
-        print('LoadMenu -> save -> world:', ui.get('status'), ui.get('error') or '', flush=True)
-        return 0 if ui.get('status') == 'PASS' else 1
+        return code
+    choice = args.save
+    if not choice and not published(saves):  # first launch on this save root: the owner's save copy
+        choice = str(saves / 'imports' / OWNER_SAVE)
+        if not Path(choice).exists():
+            shutil.copyfile(out / 'core' / OWNER_SAVE, choice)
+    print('load    ', choice or 'original MainMenu -> Single Player -> Load Game', flush=True)
+    run_out, code = client('game-' + stamp, ['--m4', 'play'] + (['--play-save', choice] if choice else []), 'sv-profile.json')
+    journal = run_out / 'c5z-play-journal.jsonl'
+    rows = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()] if journal.exists() else []
+    turns = [r['turn'] for r in rows if r.get('kind') == 'turn']
+    exits = [r['reason'] for r in rows if r.get('kind') == 'exit']
+    print('game over after %.0f s: exit %d, turns %s, last exit %s; journal %s; log %s' % (
+        time.time() - started, code, turns[:1] + turns[-1:], exits[-1:] or 'none', journal, log), flush=True)
     return code
 
 

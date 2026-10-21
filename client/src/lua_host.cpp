@@ -637,10 +637,15 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
         (terminalKey && n->handlers.count("input") && n->handlers["input"] == ref);
     bool choice = coreHandle && interaction && providerState["m3_pending"].boolean() &&
         providerState["m3_decision_kind"].str() == "mandatory_choice" && !providerState["m3_choice_inflight"].boolean() &&
-        !providerState["c5x_splash_close"].boolean();  // C5x: a splash close (DequeuePopup only) is not a choice answer
-    int callbackResult = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
-        !providerState["m3_response_inflight"].boolean() && !providerState["cl22_reply_window"].boolean() && !choice ? m3PendingCallback(*this, L, (int)args.a.size()) :
+        !providerState["c5x_splash_close"].boolean() &&  // C5x: a splash close (DequeuePopup only) is not a choice answer
+        !(providerState["c5z_play"].boolean() && m3PlainInChoice(sourceName, n->id));  // C5z: the same rule for the owner's clicks
+    bool answer = coreHandle && leader && interaction && providerState["m3_pending"].boolean() &&
+        !providerState["m3_response_inflight"].boolean() && !providerState["cl22_reply_window"].boolean() && !choice;
+    bool play = providerState["c5z_play"].boolean() && answer && providerState["command_input"].type == J::Null;
+    if (play) m3PlayAnswerInput(*this, n);  // C5z: the owner's click names its own answer (no driver row)
+    int callbackResult = answer ? m3PendingCallback(*this, L, (int)args.a.size()) :
         choice ? m3ChoiceCallback(*this, L, (int)args.a.size()) : lua_pcall(L, (int)args.a.size(), LUA_MULTRET, 0);
+    if (play) providerState.o.erase("command_input");
     require(coreFailure.empty(), coreFailure);
     if (callbackResult) {
         std::string error = lua_tostring(L, -1) ? lua_tostring(L, -1) : "unknown error";

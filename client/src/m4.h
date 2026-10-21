@@ -7,6 +7,7 @@ void m4Name(const std::string &name);
 J m4Header(const std::string &root, const std::string &path);
 J m4List(const std::string &root, bool automatic);
 J m4Client(const std::string &root, const std::string &path);
+void m4Producer(const J &profile, const J &client);  // the checkpoint was written by this bundle and DATA
 J m4Save(LuaHost &lua, const std::string &name, const std::string &kind, bool confirmed);
 void m4Delete(const std::string &root, const std::string &path);
 int m4Provider(LuaHost &lua, lua_State *L, Node *node, const std::string &name);

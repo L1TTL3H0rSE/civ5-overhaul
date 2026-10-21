@@ -1,5 +1,6 @@
 #include "render.h"
 #include "sv_gate.h"
+#include "c5w_memory.h"
 #include <d3dcommon.h>
 #include <ctime>
 #define D3DCOMPILE_ENABLE_STRICTNESS (1 << 11)
@@ -241,6 +242,7 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
         ShowWindow(window, SW_SHOWNOACTIVATE);
 }
 Renderer::~Renderer() {
+    c5wMemoryDetach(this);  // C5z (C5x Q7): the 10 s sampler thread must not read a freed renderer
     if (context)
         context->ClearState();
     for (std::map<const Texture *, ID3D11ShaderResourceView *>::iterator i = textures.begin();

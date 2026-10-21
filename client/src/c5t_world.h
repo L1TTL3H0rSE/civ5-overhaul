@@ -13,4 +13,6 @@ J c5tBannersDrawn(UI &ui);
 int c5tLocationSelect(LuaHost &lua, lua_State *L);
 J c5tMapClick(UI &ui, LuaHost &lua, Renderer &renderer);
 J c5vStage3(UI &ui, LuaHost &lua, Renderer &renderer);
+J c5zWorldInput(UI &ui, LuaHost &lua, Renderer &renderer, const MSG &message);  // C5z play
+J c5zWorldSeen(UI &ui, LuaHost &lua, Renderer &renderer);
 }

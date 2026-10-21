@@ -763,7 +763,7 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         if (!choice) cycleFrame(stage);
     }
     stage = "civ5core_ui_notifications (cache)"; if (!choice) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
-    writeJson("client/out/m2-bridges.json", effects);
+    if (!providerState["c5z_play"].boolean()) writeJson("client/out/m2-bridges.json", effects);  // C5z: no per-pump dump in play
     } catch (const std::exception &e) {
         if (!choice) throw;
         throw std::runtime_error(std::string("C5j pending pump ") + stage + ": " + e.what());
