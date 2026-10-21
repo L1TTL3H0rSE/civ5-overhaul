@@ -99,7 +99,9 @@ int m4Provider(LuaHost &lua,lua_State *L,Node *node,const std::string &name) {
                 text=definition[0]["Value"].str();
             } else text=luaL_checkstring(L,1);
             require(!text.empty(),"private save name is empty");
-            m4Save(lua,text,name=="UI.QuickSave"?"quick":"manual",name=="UI.QuickSave" || originalYes(L,node)); return 0;
+            try { m4Save(lua,text,name=="UI.QuickSave"?"quick":"manual",name=="UI.QuickSave" || originalYes(L,node)); }
+            catch(const std::exception &e) { throw std::runtime_error(std::string(e.what())+" ("+J(text).dump()+")"); }  // C5z: name the refused text
+            return 0;
         }
         if(name=="UI.SaveFileList") {
             luaL_checktype(L,1,LUA_TTABLE);

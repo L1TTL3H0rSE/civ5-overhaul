@@ -81,6 +81,10 @@ class Window:
         time.sleep(1.0)
 
     def type(self, text):
+        # As a person replacing the default name: Backspace over it, then the characters. (A posted Ctrl+A would not
+        # hold the real Ctrl, so the window's TranslateMessage would add the layout's letter for A.)
+        for _ in range(64):
+            self.post(WM_KEYDOWN, 0x08, 1); self.post(WM_KEYUP, 0x08, 0xC0000001)
         for ch in text:
             self.post(WM_CHAR, ord(ch), 1)
         time.sleep(1.0)
@@ -137,18 +141,26 @@ def answer(win, log):
     if c:
         return win.click(c['at'], why='production first list item')
     c = first('eventchoicepopupcity.xml', ('Button',))
-    if c and not st.get('event_selected'):
-        win.state['event_selected'] = True
+    if c and not getattr(win, 'event_selected', False):
+        win.event_selected = True
         return win.click(c['at'], why='city event first choice')
     c = first('eventchoicepopupcity.xml', ('ConfirmButton',))
     if c:
         return win.click(c['at'], why='city event confirm')
     techs = [c for c in controls if c['xml'].lower() == 'techtree.xml' and c['id'] == 'TechButton']
     if techs:
-        k = st.get('tech_try', 0)
-        win.state['tech_try'] = k + 1
+        k = getattr(win, 'tech_try', 0)
+        win.tech_try = k + 1
         return win.click(techs[k % len(techs)]['at'], why='research TechButton #%d' % k)
+    if st.get('pending') and st.get('kind') == 'mandatory_choice':  # the blocking notification opens its chooser
+        special = [c for c in controls if c['xml'].lower() == 'notificationpanel.xml' and c['id'] != 'Button']
+        if special:
+            return win.click(special[0]['at'], why='blocking notification ' + special[0]['id'])
     c = first('actioninfopanel.xml', ('EndTurnButton',))
+    if c and 'UNIT' in c.get('text', '').upper() and (st.get('world') or {}).get('head', -1) != -1:
+        k = getattr(win, 'unit_try', 0)
+        win.unit_try = k + 1
+        return win.key(0x46 if k % 2 == 0 else 0x20, why='unit order hot key ' + ('F' if k % 2 == 0 else 'Space'))
     if c:
         return win.click(c['at'], why='End Turn (or its next mandatory item)')
     return win.key(0x1B, why='Escape (nothing to answer)')
@@ -197,6 +209,8 @@ def run_pass(args, label, extra, script):
     result['play_exit'] = proc.returncode
     rows = journal(run_out) if run_out else []
     result['journal'] = rows
+    decisions = run_out / 'run' / 'commands.jsonl' if run_out else None  # the engine's decision journal
+    result['commands'] = [json.loads(l) for l in decisions.read_text().splitlines()] if decisions and decisions.exists() else []
     mem = run_out / 'c5w-memory.jsonl' if run_out else None
     peaks = [json.loads(l).get('private_mb', 0) for l in mem.read_text().splitlines()] if mem and mem.exists() else []
     result['peak_private_mb'] = max(peaks) if peaks else None
@@ -213,7 +227,7 @@ def main():
     parser.add_argument('--previews', type=Path)
     parser.add_argument('--cap-gb', type=float, default=8.0)
     args = parser.parse_args()
-    save_name = 'C5z smoke ' + args.label
+    save_name = 'C5z smoke ' + args.label + ' ' + time.strftime('%H%M%S')
     first = args.save or str(args.saves / 'imports' / 'AutoSave_Post_0128 BC-0800.Civ5Save')
     report = dict(schema='C5z-play-smoke-1', label=args.label, previews=[])
 
@@ -297,7 +311,7 @@ def main():
     turns = [r['turn'] for r in p1['journal'] if r.get('kind') == 'turn']
     checks = dict(
         window_alive_until_menu_exit=p1.get('window_alive_until_menu_exit', False) and p2.get('window_alive_until_menu_exit', False),
-        turn_advanced=bool(turns) and max(turns) == min(turns) + 1,
+        turn_advanced=bool(turns) and max(turns) == min(turns) + 1 and any(c.get('turn') == min(turns) + 1 for c in p1['commands']),
         moved=bool(p1.get('moved')),
         saved=bool(p1.get('save')),
         reloaded_turn_equal=p2.get('loaded_turn') is not None and p2.get('loaded_turn') == p1.get('next_turn'),
@@ -310,7 +324,8 @@ def main():
     status = all(checks[k] for k in ('window_alive_until_menu_exit', 'turn_advanced', 'saved', 'reloaded_turn_equal', 'memory_under_cap', 'exits_by_menu'))
     report['checks'], report['status'] = checks, 'PASS' if status else 'FAIL'
     # the decision journal for the repeat comparison: what the engine decided, without wall-clock fields
-    report['decisions'] = [{k: v for k, v in r.items() if k not in ('utc', 'memory')} for p in (p1, p2) for r in p['journal']]
+    report['decisions'] = [p['commands'] for p in (p1, p2)]
+    report['decisions_sha256'] = hashlib.sha256(json.dumps(report['decisions'], sort_keys=True).encode()).hexdigest()
     target = args.data / ('smoke-' + args.label + '.json')
     target.write_text(json.dumps(report, indent=1), encoding='utf-8')
     print(report['status'], json.dumps(checks), target)

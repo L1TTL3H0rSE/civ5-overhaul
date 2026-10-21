@@ -306,7 +306,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (rendererOwner.get() && (args.count("--sv") || liveWorld)) scene.initializeRenderer(*rendererOwner);
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
     LuaHost lua(ui);
-    if (play) { lua.providerState["c5z_play"] = true; lua.providerState["c5o_m4"] = true; }
+    if (play) { lua.providerState["c5z_play"] = true; lua.providerState["c5o_m4"] = true; svDiskGateCached = true; }
     core.bind(lua);
     if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
     {
@@ -393,7 +393,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
             svCheckCommands(strategic);
         }
     }
-    startCoreTrace(lua);
+    if (!play) startCoreTrace(lua);  // C5z: no per-call Lua trace in the owner's game (it hooks every call)
     m3CheckLocale(lua);
     core.report["ui_state_basis"] = "own loaded renderer mode 1, initial hover service (0,0), known absent water resource; C6h XY basis, composed heights and native first-frame camera NOT VERIFIED";
     if (strategic.active()) core.report["ui_state_basis"] = strategicView ?

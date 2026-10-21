@@ -2,7 +2,10 @@
 #include "sv_gate.h"
 #include <ctime>
 namespace c3 {
+bool svDiskGateCached = false;  // C5z play: a passed check stands for 30 s (each check starts a PowerShell, ~1 s)
 void svDiskGate(const char *operation) {
+    static ULONGLONG passed = 0;
+    if (svDiskGateCached && passed && GetTickCount64() - passed < 30000) return;
     const char *policy = getenv("CIV5_CLIENT_DISK_POLICY");
     bool c4p = policy && std::string(policy) == "C4p-E";
     for (;;) {
@@ -23,7 +26,7 @@ void svDiskGate(const char *operation) {
         std::string line=row.dump()+"\n";bool written=fwrite(line.data(),1,line.size(),log)==line.size();
         int closed=fclose(log);require(written && closed==0,"C6 disk gate log write");
         fprintf(stderr,"DISK %s: C %.1f, %c %.1f GB; %s\n",operation,free,c4p ? 'E' : 'D',freeD,wait ? "WAIT 60 s" : "PASS");
-        if (!wait) return;
+        if (!wait) { passed = GetTickCount64(); return; }
         Sleep(60000);
     }
 }

@@ -318,7 +318,7 @@ class M4Input {
         writeText("client/out/m4-checkpoint-"+name+".json",value.dump()+"\n");report["checkpoints"][name]["sha256"]=hash(readFile("client/out/m4-checkpoint-"+name+".json"));record();
     }
     // ---- C5z play: the owner's game. Real window messages only; nothing is clicked for the owner. ----
-    bool replyOpen=false,dispatched=false;size_t replyMark=0,choiceMark=0,eventMark=0;int lastTurn=-1;double lastState=0,lastTick=0;
+    bool replyOpen=false,dispatched=false;size_t replyMark=0,choiceMark=0,eventMark=0;int lastTurn=-1;double lastState=0,lastTick=0,settleAt=0,lastSequence=-1;std::string lastError="null";
     void playLog(const J &row) {
         J r=row;r["utc"]=m3Utc();
         if(FILE *f=_wfopen(L"client/out/c5z-play-journal.jsonl",L"ab")) { std::string t=r.dump()+"\n";fwrite(t.data(),1,t.size(),f);fclose(f); }
@@ -328,7 +328,10 @@ class M4Input {
         while(PeekMessageW(&msg,NULL,0,0,PM_REMOVE)) {
             if(msg.message==WM_QUIT) { alive=false;continue; }
             if(msg.hwnd==render.window) {
-                bool act=msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || msg.message==WM_KEYDOWN || msg.message==WM_CHAR;
+                // Menus (Game/Save/Load) change no game state: their clicks and typing need no engine settle.
+                std::string head=ui.popups.empty()?"":lower(basename(ui.popups[0].first->source));
+                bool menu=head=="gamemenu.xml" || head=="savemenu.xml" || head=="loadmenu.xml";
+                bool act=!menu && (msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || msg.message==WM_KEYDOWN);
                 try {
                     if(!m4WindowInput(lua,msg)) {
                         if(world) {
@@ -400,6 +403,9 @@ class M4Input {
     bool choiceAnswered() {
         const J &rows=lua.effects["c5j_choice_responses"];bool answered=false;
         for(size_t i=choiceMark;i<rows.a.size();++i) {
+            J row=J::object();row["kind"]="choice_response";row["outcome"]=rows[i]["outcome"];row["error"]=rows[i]["error"];row["staged"]=J::array();
+            for(size_t k=0;k<rows[i]["reply"]["choice_commands"].a.size();++k) row["staged"].add(rows[i]["reply"]["choice_commands"][k]["request"]);
+            playLog(row);
             if(rows[i]["outcome"].str()!="ok") continue;
             const J &staged=rows[i]["reply"]["choice_commands"];
             for(size_t k=0;k<staged.a.size();++k) {
@@ -417,7 +423,10 @@ class M4Input {
         for(int guard=0;guard<32 && lua.coreFailure.empty();++guard) {
             if(!ps["m3_pending"].boolean()) {
                 dispatched=false;choiceMark=lua.effects["c5j_choice_responses"].a.size();
-                lua.refreshCoreUI();lua.pumpCoreCallbacks(true);lua.pump();ui.tick(ui.root,0);lua.pump();return;
+                // The engine's notification Update (and its audit snapshot, Q4) only after the engine executed something.
+                double sequence=nativeRead(lua,"civ5core_legal_commands")["next_sequence"].num();
+                bool update=sequence!=lastSequence;lastSequence=sequence;
+                lua.refreshCoreUI();lua.pumpCoreCallbacks(update);lua.pump();ui.tick(ui.root,0);lua.pump();return;
             }
             if(ps["m3_decision_kind"].str()!="mandatory_choice") {
                 if(replyOpen) {
@@ -471,15 +480,22 @@ class M4Input {
         for(;;) {
             bool input=false;
             if(!playMessages(true,input)) return lua.closeRequested?"exit_game":"window";
-            if(input) {
-                try { settle(); } catch(const std::exception &e) { J row=J::object();row["kind"]="settle_error";row["error"]=e.what();playLog(row); }
-                playTurn();
+            // The engine's answer to a click (a selection, a popup) can arrive a frame later: settle again shortly after.
+            bool late=!input && settleAt>0 && GetTickCount64()/1000.>=settleAt;
+            if(input || late) {
+                try { settle(input); } catch(const std::exception &e) { J row=J::object();row["kind"]="settle_error";row["error"]=e.what();playLog(row); }
+                playTurn();settleAt=input?GetTickCount64()/1000.+0.3:0;
             }
             if(lua.providerState["m4_load_request"].type==J::Object) return "load";
             const J &events=lua.effects["native_event_requests"];
             for(size_t i=eventMark;i<events.a.size();++i) if(events[i]["event"].str()=="Events.ExitToMainMenu") return "main_menu";
             eventMark=events.a.size();
             if(!lua.coreFailure.empty()) { m4Error(lua,lua.coreFailure); }
+            if(lua.providerState["m4_error"].dump()!=lastError) {
+                lastError=lua.providerState["m4_error"].dump();J row=J::object();row["kind"]="save_load_error";row["error"]=lua.providerState["m4_error"];
+                for(auto it=lua.contexts.begin();it!=lua.contexts.end();++it) if(basename(it->first->source)=="savemenu.xml" && it->first->controls.count("NameBox")) row["name_box"]=it->first->controls["NameBox"]->text;
+                playLog(row);
+            }
             playDraw(true);playState("world",true);Sleep(10);
         }
     }
