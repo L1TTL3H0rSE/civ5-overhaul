@@ -1,7 +1,7 @@
 # C5z — open questions (game mode, client/tools/play.py)
 
-Implementer 14a (Claude Code, Opus 5.5), branch codex/C5z, 21 October 2026. Runs and journals: E:\civ5-c5z-20261021
-(play/cl30, smoke-*.json). Evidence: stand/evidence/c5z-play.json. CL requests are marked «CL-запрос» (CL31 reads this file
+Implementer 14a, branch codex/C5z; resumed by a separate Codex implementer on 29 October 2026. Runs and journals: E:\civ5-c5z-20261021
+(new runs: resume-20261029; old incomplete journals are not acceptance evidence). CL requests are marked «CL-запрос» (CL31 reads this file
 by hash).
 
 ## Q1 — LA1 client gaps that need engine routes (repeated from C5x Q1)
@@ -52,12 +52,63 @@ For the owner's T128 AutoSave_Post copy the human turn is active after the load 
 no CL12 load-scheduler continuation is sent; the owner's End Turn starts the AI turn. Whether every Post-turn autosave of
 the original loads human-active is not verified (one save).
 
-## Q7 — C5x Q7 (0xC0000005 on reload / after a stop): cause and fix (answered, client)
+## Q7 — C5x Q7 (0xC0000005 on reload / after a stop): renderer lifetime defect (client)
 
 The C5w memory journal's sampler thread (c5w_memory.cpp) read `gpu->videoMemory()` every 10 s through the Renderer pointer
 given to `c5wMemoryStart`. `frontList` (the fresh-process LoadMenu) and every finished `runM2` destroy their Renderer while
 the thread keeps the pointer, so the next sample read freed memory: reload01 (LoadMenu renderer freed, generation 0 still
-building its UI — peak 355 MB, before m2-core.json), C5x c02 and C5w b06 (after the stop report, during shutdown). C5y's
-fresh path passed because its client predated C5w. Fixed: the sampler reads the renderer under the journal's lock and
-`~Renderer` detaches itself (`c5wMemoryDetach`). Measured: every game-mode run loads after a front end (MainMenu or LoadMenu
-renderer freed first) and exits through the same shutdown path with no crash (play05–play0n, smoke passes).
+building its UI — peak 355 MB, before m2-core.json), C5x c02 and C5w b06 (after the stop report, during shutdown). This is a
+source-grounded failure mechanism; attribution of the historical crashes was not independently measured. Fixed: the sampler
+reads the renderer under the journal's lock and `~Renderer` detaches itself (`c5wMemoryDetach`). The old draft's claim that
+smoke passes was unsupported: the last journal has a truncated NUL tail and no completed smoke report. Fresh qualification
+uses the dated resume directory and final evidence only.
+
+## Q8 — original MainMenu and replacing its window (client)
+
+The inherited draft had replaced MainMenu with a synthetic parent and the original LoadMenu because the M2 profile's
+source envelope excludes front-end files. The launcher now supplies the separately prepared M1 profile for FrontEnd,
+preserving M2's source guards. MainMenu → Single Player → Load Game uses original handlers. Back/Escape from a child
+popup keeps MainMenu alive. A separate defect posted WM_QUIT whenever a Renderer was destroyed, including a successful
+load: the following play loop read it as owner exit. WM_CLOSE now posts quit; programmatic renderer replacement does not.
+The native self-test checks both paths. Fresh menu/reload acceptance is recorded separately from the old runs.
+
+## Q9 — first-launch original-save header (C7c / scoped host dependency)
+
+Default play no longer bypasses MainMenu when there are no published saves. The known owner import is listed under its
+verified private path and SHA256. C7c's 29 October source-only clarification qualifies GameType as the signed byte after
+the parsed version/build strings and turn in layout8. The existing host reader now exposes it through metadata; the
+client obtains it through m4Header, without a second parser or a profile default. Header commit 6e59ad2 and its local
+cl30-based candidate passed 273 real header-export cases without core_open, including the owner copy. Consumer acceptance
+is separate. Published cl30 lacks that metadata field and refuses original import selection; explicit --bundle-dir selects
+the local candidate with its complete SHA256SUMS and fresh prepared-data identity.
+
+The cold private front end exposes the existing C7d save adapter operations without enabling loaded-state providers.
+LoadMenu's optional LeaderName/CivilizationName overrides remain absent, so its original nil guards retain DATA names;
+PlayerColor is not read by that consumer. This is not a complete thirteen-field original-header implementation.
+
+## Q10 — source recovery checkpoint after the 29 October interruption
+
+Attempt5 used build11 (`8e52cbffa11c2b1f060f567919173f4e67d2b1b371ebccd7a642bba9fd3f764d`). Pass 1 completed original
+MainMenu → owner import → LoadScreen/Continue → world T128 → End Turn T129 → manual save → Exit Game, with process
+exit 0, core close success and peak process commit 8029 MiB. It did **not** move a unit: the initial own units had zero
+movement. This is a completed exploratory first pass, not a successful full smoke. Pass 2 loaded that private T129 save
+and reached LoadScreen/Continue before the PC interruption. Its durable memory prefix peaks at 8162 MiB; the tail and
+latest play-state/journal files contain NULs. No final process exit, core close or full-lifecycle peak is established.
+Both runs and the partial smoke report are preserved unchanged; no completed second pass or repeat equality is claimed.
+
+The source checkpoint adds only the existing C7c-qualified `game/Assets/Gameplay/Lua/MapUtilities.lua` to the play front
+profile's include roots. The M1 manifest still verifies its 2333 bytes and SHA256
+`dc0377b7872ea2f6ec82362955efcc6218425385f8f3aa0fa5c52cc60951e5ea`; ordinary M1 and loaded-world source envelopes are
+unchanged. Its focused cold-front self-test retains nil ScratchDeal, absent loaded world/core and refused SelectUnit.
+This addition is not yet built or native-tested. SaveMenu metadata question-mark placeholders remain a visual limitation.
+
+The smoke now permits an ordinary bootstrap End Turn only when a pinned initial observation proves zero movement for
+every own unit and all visible-unit probes select their unit without a legal move. It then requires an offered move,
+native right-click submission and decision-journal entry, readback of that same unit at the destination, and another
+End Turn before saving. This branch and the final deterministic pair are not yet native-qualified. Default bundle
+selection accepts only numeric `clNN` / `clNN-rN`, with major version taking priority; arbitrary candidates remain
+explicit-only. Publication and default-command acceptance of cl30-r1 are pending with the coordinator.
+
+Post-reboot recovery work is source-only: no native process, compiler or GPU run. All 150 C++ inputs matched build11
+before the bounded MapUtilities change; all 23 WIP files were valid UTF-8 without NUL. Fresh recovery pins and light
+test results are stored under `E:\civ5-c5z-20261021\resume-20261029\recovery-source-*`. C5z remains incomplete.

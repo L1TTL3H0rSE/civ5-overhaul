@@ -1,7 +1,6 @@
 #include "ui.h"
 namespace c3 {
-std::string m2Ownership(Node *node);
-bool m2DrawIncluded(Node *node);
+bool m2DrawIncluded(UI &ui,Node *node);
 J m2DrawManifest(UI &ui);
 std::vector<std::string> tokens(const std::string &s) {
     std::vector<std::string> r;
@@ -1071,6 +1070,7 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
             hooks->invoke(n, n->callbacks[slot], a);
         }
     }
+    if (vfs.profile["play"].boolean() && !m2DrawIncluded(*this,n)) return false;
     if (n->button() && !n->disabled) {
         if (msg == 513 && inside) {
             n->armed = true;
@@ -1235,7 +1235,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
     std::set<Node *> failed;
     for (size_t item = 0; item < items.size(); ++item) {
         Node *n = items[item].node;
-        if (vfs.profile["m2"].boolean() && !m2DrawIncluded(n)) continue;
+        if (!m2DrawIncluded(*this,n)) continue;
         const char *part = items[item].caption ? "caption" : "geometry";
         if (items[item].caption && failed.count(n)) {
             n->renderObservation["draw_status"][part] = "SKIPPED after geometry failure"; continue;

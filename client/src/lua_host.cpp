@@ -277,6 +277,7 @@ int LuaHost::providerIndex(lua_State *L) {
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
                  ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
+                 (h->ui.vfs.profile.has("private_saves") && m4ProviderKnown(name)) ||
                  (h->providerState.has("sv") && svProvider(name));
     if (h->nativeEnabled()) known = nativeEntry(table == "TTManager" ? "ToolTipManager." + std::string(key) : name).type != J::Null || known;
     if (!known) {

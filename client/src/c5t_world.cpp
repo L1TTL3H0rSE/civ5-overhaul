@@ -410,6 +410,7 @@ class MapClick {
         if (mouse) { input["mouse_pos"] = logical.json(); input["num_pointers"] = 1; }
         if (m.message == WM_MOUSEMOVE) { move(logical); if (world) hover(point); return row; }
         if (m.message == WM_LBUTTONDOWN || m.message == WM_LBUTTONUP || m.message == WM_RBUTTONDOWN || m.message == WM_RBUTTONUP) {
+            size_t selects=lua.effects["c5t_location_select"].a.size();
             bool right = m.message == WM_RBUTTONDOWN || m.message == WM_RBUTTONUP, down = m.message == WM_LBUTTONDOWN || m.message == WM_RBUTTONDOWN;
             J &manager = lua.providerState["manager_input"];
             manager["ctrl"] = (m.wParam&MK_CONTROL) != 0; manager["shift"] = (m.wParam&MK_SHIFT) != 0; manager["num_pointers"] = 1;
@@ -419,8 +420,13 @@ class MapClick {
             bool hud = !right && ui.mouse(receiver, m.message, logical, all);
             if (!right) { if (down) leftHud = hud; else hud = hud || leftHud; }
             bool handled = false;
-            if (!hud) inputHandlers(ui, receiver, m.message, 0, (int)m.lParam, handled);
+            Node *handler=!hud?inputHandlers(ui, receiver, m.message, 0, (int)m.lParam, handled):NULL;
             lua.pump(); row["kind"] = right ? "right" : "left"; row["hud"] = hud; row["lua_handled"] = handled;
+            if(handler) row["handler"]=handler->instance;
+            if(!right && !down) {
+                row["location_select"]=J::array();
+                for(size_t i=selects;i<lua.effects["c5t_location_select"].a.size();++i) row["location_select"].add(lua.effects["c5t_location_select"][i]);
+            }
             if (right && !down && !handled && world) row["move"] = rightMove(pick);
             return row;
         }
@@ -464,10 +470,12 @@ class MapClick {
             J row = J::object(); row["unit"] = id; row["plot"] = numbers(p["x"].num(), p["y"].num()); row["screen"] = at.json(); out["units"].add(row);
         }
         if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return out;
-        J head = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1}"); out["head"] = head["id"];
+        J head = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1,x=u and u:GetX(),y=u and u:GetY()}"); out["head"] = head["id"];
+        if(head["id"].num()>=0) out["head_plot"]=numbers(head["x"].num(),head["y"].num());
         J legal = core(lua, "civ5core_legal_commands");
         for (size_t k = 0; k < legal["commands"].a.size(); ++k) {
             const J &o = legal["commands"][k];
+            if(o["unit"].num()==head["id"].num() && o["type"].str()=="wake") out["wake_offered"]=true;
             if ((o["type"].str() != "move" && o["type"].str() != "move_to") || o["unit"].num() != head["id"].num()) continue;
             Vec to = screen((int)o["x"].num(), (int)o["y"].num());
             if (to.x < 0 || to.y < 0 || to.x >= renderer.width || to.y >= renderer.height) continue;

@@ -36,6 +36,7 @@ bool LuaHost::loadedProvider(const std::string &name) {
     return false;
 }
 int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
+    if (providerState["cold_frontend"].boolean() && !coreHandle) return -1;
     if (!ui.vfs.profile["m2"].boolean() && !providerState.has("loaded_state")) return -1;
     const J &state = providerState["loaded_state"];
     int at = lua_istable(L, 1) ? 2 : 1;

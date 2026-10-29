@@ -445,7 +445,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     Xml inGame = parseXml("<Context ID='InGame' FileName='InGame'/>");
     ui.loadContext("InGame", NULL, &inGame);
     Node *loadScreen=NULL, *loadingView=NULL;
-    if(args.count("--m4-screen") && profile["private_load"].boolean()) {
+    if(args.count("--m4-screen") && (profile["private_load"].boolean() || play)) {
         // LoadScreen is a front-end view: its original chunk deliberately clears
         // MapModData and must not enter the InGame-only EUI singleton branch.
         loadingView=ui.create(parseXml("<Container ID='LoadingView' Size='Full,Full'/>"),ui.root,ui.root,"LoadingView");

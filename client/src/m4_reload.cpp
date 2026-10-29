@@ -51,10 +51,27 @@ static void archive(const std::string &label) {
     }while(FindNextFileW(search,&data));DWORD end=GetLastError();FindClose(search);require(end==ERROR_NO_MORE_FILES,"generation enumeration failed");
     for(size_t i=0;i<paths.size();++i) require(MoveFileExW(wide("client/out/"+paths[i]).c_str(),wide(folder+"/"+paths[i]).c_str(),MOVEFILE_WRITE_THROUGH)!=0,"generation archive move failed");
 }
+void m4PlayFrontSources(J &profile) {
+    require(!profile["m2"].boolean() && !profile.has("c4j_vfs"),"play MainMenu requires the prepared M1 source profile");
+    profile["provider_state"]["native_surface"]=true;
+    // C7c selected Assets source; Vfs::read retains its M1 manifest size/hash check.
+    const std::string source="game/Assets/Gameplay/Lua/MapUtilities.lua";
+    J &entries=profile["root_entries"];
+    for(size_t i=0;i<entries.a.size();++i) if(entries[i].str()==source) return;
+    entries.add(source);
+}
 static J frontList(const std::map<std::string,std::string> &args,const J &initial,Vec physical,const std::string &failure="",bool menu=false) {
     J profile=initial,rows=m4List(m4Root(initial),false);
+    if(menu && failure.empty()) {
+        require(args.count("--front-profile"),"play MainMenu requires the prepared M1 profile (--front-profile)");
+        requireOutputPath(args.find("--front-profile")->second);
+        profile=jsonFile(args.find("--front-profile")->second);
+        profile["private_saves"]=initial["private_saves"];profile["core"]=initial["core"];profile["play"]=true;
+        m4PlayFrontSources(profile);
+    }
     profile["provider_state"]["cold_frontend"]=true;
-    profile["provider_state"]["loaded_state"]=parseJson("{\"loaded_game\":false,\"application_state\":null,\"city_screen_up\":false}");
+    if(profile["m2"].boolean())
+        profile["provider_state"]["loaded_state"]=parseJson("{\"loaded_game\":false,\"application_state\":null,\"city_screen_up\":false}");
     for(size_t i=0;i<rows.a.size();++i) if(rows[i]["kind"].str()=="manual") profile["private_selection"]=rows[i]["name"];
     require(!failure.empty() || menu || profile["private_selection"].type==J::String,"fresh LoadMenu needs a published private manual checkpoint");
     Vfs v(args.find("--install")->second,args.find("--mods")->second,"client/spec",profile);
@@ -62,7 +79,7 @@ static J frontList(const std::map<std::string,std::string> &args,const J &initia
     LuaHost lua(ui);SvScene scene;lua.bootstrap();
     ui.bootstrapTooltips();
     if(menu && failure.empty()) {
-        // C5z (C5y Q5): the original MainMenu -> Single Player -> Load Game, all by the owner's clicks.
+        // The front end uses its verified M1 source envelope; the loaded world retains its separate M2 profile.
         ui.loadContext("FrontEnd",NULL);ui.initialize(ui.root);lua.pump();ui.layout(ui.root);
     } else {
         Node *root=ui.create(parseXml("<Context ID='SinglePlayerScreen' Size='Full,Full'/>"),NULL,NULL,"SinglePlayerScreen");
@@ -112,7 +129,7 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
         if(choice.empty()) {
             J next=frontList(original,profile,physical,"",true);
             if(next["next"].type!=J::Object) return 0;  // the owner closed the window at the menu
-            archive("frontend");profile["core"]["save"]=next["next"];profile["private_load"]=true;profile["private_restore"]=next["client"];
+            archive("frontend");profile["core"]["save"]=next["next"];profile["private_load"]=next["client"].type==J::Object;profile["private_restore"]=next["client"];
         } else if(lower(choice).size()>9 && lower(choice).substr(lower(choice).size()-9)==".civ5save") {
             std::string name=choice.substr(choice.find_last_of("/\\")+1),target=root+"/imports/"+name;
             m4Name(name);m4Path(root,target,false);
@@ -168,7 +185,7 @@ int runM4(const std::map<std::string,std::string> &original,const J &initial,Vec
             archive("generation-"+J(generation).dump());
             J menu=initial;menu["play"]=true;next=frontList(original,menu,physical,"",true);
             if(next["next"].type!=J::Object) return 0;
-            profile["core"]["save"]=next["next"];profile["private_load"]=true;profile["private_restore"]=next["client"];args["--save"]=next["next"]["path"].str();
+            profile["core"]["save"]=next["next"];profile["private_load"]=next["client"].type==J::Object;profile["private_restore"]=next["client"];args["--save"]=next["next"]["path"].str();
             args["--m4-generation"]=J(generation+1).dump();args["--core-output"]=base+"-generation-"+J(generation+1).dump();
             require(CreateDirectoryW(wide(args["--core-output"]).c_str(),NULL)!=0,"fresh reload output required");
             continue;

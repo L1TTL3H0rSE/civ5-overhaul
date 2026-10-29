@@ -11,6 +11,8 @@ void m4Producer(const J &profile, const J &client);  // the checkpoint was writt
 J m4Save(LuaHost &lua, const std::string &name, const std::string &kind, bool confirmed);
 void m4Delete(const std::string &root, const std::string &path);
 int m4Provider(LuaHost &lua, lua_State *L, Node *node, const std::string &name);
+bool m4ProviderKnown(const std::string &name);
+void m4PlayFrontSources(J &profile);
 void m4SelfTest();
 void m4Error(LuaHost &lua, const std::string &error);
 class SvScene;

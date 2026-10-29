@@ -7,9 +7,11 @@
 #include "../../host/core/civ5core64.h"
 namespace c3 {
 void m4HumanReturn(LuaHost &lua);
-static Node *target(Node *n,Vec point,Rect clip) {
+bool m2DrawIncluded(UI &ui,Node *node);
+static Node *target(UI &ui,Node *n,Vec point,Rect clip) {
     if(!n || !n->visible()) return NULL;
     if(n->type=="CheckBox") {
+        if(ui.vfs.profile["play"].boolean() && !m2DrawIncluded(ui,n)) return NULL;
         if(n->disabled) return NULL;
         if(hit(n->rect,point,clip)) return n;
         for(size_t i=0;i<n->chrome.size();++i)
@@ -17,8 +19,9 @@ static Node *target(Node *n,Vec point,Rect clip) {
         return NULL;
     }
     Rect inner=n->type=="ScrollPanel"?intersect(clip,n->rect):clip;
-    for(size_t i=n->chrome.size();i>0;--i) { Node *found=target(n->chrome[i-1],point,clip); if(found) return found; }
-    for(size_t i=n->children.size();i>0;--i) { Node *found=target(n->children[i-1],point,n->children[i-1]->noClip?Rect(0,0,32768,32768):inner); if(found) return found; }
+    for(size_t i=n->chrome.size();i>0;--i) { Node *found=target(ui,n->chrome[i-1],point,clip); if(found) return found; }
+    for(size_t i=n->children.size();i>0;--i) { Node *found=target(ui,n->children[i-1],point,n->children[i-1]->noClip?Rect(0,0,32768,32768):inner); if(found) return found; }
+    if(ui.vfs.profile["play"].boolean() && !m2DrawIncluded(ui,n)) return NULL;
     return hit(n->rect,point,clip) && !n->disabled && (n->button() || n->type=="EditBox" || n->type=="CheckBox" || n->consumeButton)?n:NULL;
 }
 static Node *openPullDown(Node *n) {
@@ -27,10 +30,10 @@ static Node *openPullDown(Node *n) {
     for(size_t i=n->children.size();i>0;--i) { Node *found=openPullDown(n->children[i-1]);if(found) return found; }
     return NULL;
 }
-static Node *pick(Node *receiver,Vec point,Rect clip) {
+static Node *pick(UI &ui,Node *receiver,Vec point,Rect clip) {
     Node *pull=openPullDown(receiver);
-    if(pull && hit(pull->popup->rect,point,clip)) return target(pull->popup,point,clip);
-    return target(receiver,point,clip);
+    if(pull && hit(pull->popup->rect,point,clip)) return target(ui,pull->popup,point,clip);
+    return target(ui,receiver,point,clip);
 }
 static void edited(UI &ui,Node *n,bool enter) {
     if(n->handlers.count("RegisterCallback") && ui.hooks) {
@@ -59,7 +62,7 @@ bool m4WindowInput(LuaHost &lua,const MSG &msg) {
         Rect clip(0,0,ui.screen.x,ui.screen.y);Node *pull=openPullDown(receiver);
         if(pull && msg.message==WM_LBUTTONDOWN && !hit(pull->popup->rect,point,clip) && !hit(pull->displayButton->rect,point,clip))
             ui.setHide(pull->popup,true);
-        Node *n=pick(receiver,point,clip);
+        Node *n=pick(ui,receiver,point,clip);
         if(n && n->selectionOwner && n->selectionOwner->type=="PullDown") {
             if(msg.message==WM_LBUTTONDOWN) n->armed=true;
             else if(n->armed) {
@@ -163,7 +166,7 @@ class M4Input {
             if(!n->owner || basename(n->owner->source)!=source || n->id!=id || !n->visible() || n->disabled || seen.count(n)) continue;
             seen.insert(n);Vec p(n->rect.x+n->rect.w/2,n->rect.y+n->rect.h/2);
             Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
-            if(hit(n->rect,p,items[i].clip) && pick(receiver,p,Rect(0,0,ui.screen.x,ui.screen.y))==n) found.push_back(n);
+            if(hit(n->rect,p,items[i].clip) && pick(ui,receiver,p,Rect(0,0,ui.screen.x,ui.screen.y))==n) found.push_back(n);
         }
         require(ordinal>=0 && (size_t)ordinal<found.size(),"original visible control unavailable: "+source+"/"+id+" count="+J((int)found.size()).dump());
         return found[ordinal];
@@ -176,7 +179,7 @@ class M4Input {
         frame("before-input",false);
         Vec point(n->rect.x+n->rect.w/2,n->rect.y+n->rect.h/2);
         Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
-        require(n->visible() && !n->disabled && pick(receiver,point,Rect(0,0,ui.screen.x,ui.screen.y))==n,"original click target is obscured");
+        require(n->visible() && !n->disabled && pick(ui,receiver,point,Rect(0,0,ui.screen.x,ui.screen.y))==n,"original click target is obscured");
         J row=J::object();row["source"]=basename(n->owner->source);row["control"]=n->id;row["rect"]=n->rect.json();row["ordinal"]=ordinal;
         int x=(int)floor((n->rect.x+n->rect.w/2)*ui.scale),y=(int)floor((n->rect.y+n->rect.h/2)*ui.scale);
         RECT bounds;require(GetClientRect(render.window,&bounds) && x>=0 && y>=0 && x<bounds.right && y<bounds.bottom,"private click outside own window");
@@ -318,7 +321,7 @@ class M4Input {
         writeText("client/out/m4-checkpoint-"+name+".json",value.dump()+"\n");report["checkpoints"][name]["sha256"]=hash(readFile("client/out/m4-checkpoint-"+name+".json"));record();
     }
     // ---- C5z play: the owner's game. Real window messages only; nothing is clicked for the owner. ----
-    bool replyOpen=false,dispatched=false;size_t replyMark=0,choiceMark=0,eventMark=0;int lastTurn=-1;double lastState=0,lastTick=0,settleAt=0,lastSequence=-1;std::string lastError="null";
+    bool replyOpen=false,dispatched=false;size_t replyMark=0,choiceMark=0,eventMark=0;int lastTurn=-1,inputSerial=0;double lastState=0,lastTick=0,settleAt=0,lastSequence=-1;std::string lastError="null";
     void playLog(const J &row) {
         J r=row;r["utc"]=m3Utc();
         if(FILE *f=_wfopen(L"client/out/c5z-play-journal.jsonl",L"ab")) { std::string t=r.dump()+"\n";fwrite(t.data(),1,t.size(),f);fclose(f); }
@@ -328,6 +331,7 @@ class M4Input {
         while(PeekMessageW(&msg,NULL,0,0,PM_REMOVE)) {
             if(msg.message==WM_QUIT) { alive=false;continue; }
             if(msg.hwnd==render.window) {
+                if(msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || msg.message==WM_KEYDOWN || msg.message==WM_CHAR) ++inputSerial;
                 // Menus (Game/Save/Load) change no game state: their clicks and typing need no engine settle.
                 std::string head=ui.popups.empty()?"":lower(basename(ui.popups[0].first->source));
                 bool menu=head=="gamemenu.xml" || head=="savemenu.xml" || head=="loadmenu.xml";
@@ -352,6 +356,7 @@ class M4Input {
         if(!getenv("CIV5_PLAY_STATE") || GetTickCount64()/1000.-lastState<0.5) return;
         lastState=GetTickCount64()/1000.;
         J st=J::object();st["phase"]=phase;st["pid"]=(double)GetCurrentProcessId();st["hwnd"]=(double)(uintptr_t)render.window;
+        st["input_serial"]=inputSerial;
         st["scale"]=ui.scale;st["pending"]=lua.providerState["m3_pending"];st["kind"]=lua.providerState["m3_decision_kind"];
         st["reply_open"]=replyOpen;st["core_failure"]=lua.coreFailure;st["load_request"]=lua.providerState["m4_load_request"].type==J::Object;
         st["last_save"]=lua.providerState["m4_last_save"];st["error"]=lua.providerState["m4_error"];
@@ -367,8 +372,10 @@ class M4Input {
             if(!n->owner || n->id.empty() || seen.count(n) || !n->visible() || n->disabled) continue;
             if(!((n->button() && n->callbacks.count(0)) || n->type=="EditBox" || n->type=="CheckBox")) continue;
             Vec c(n->rect.x+n->rect.w/2,n->rect.y+n->rect.h/2);
-            if(!hit(n->rect,c,items[i].clip) || pick(receiver,c,Rect(0,0,ui.screen.x,ui.screen.y))!=n) continue;
+            if(!hit(n->rect,c,items[i].clip) || pick(ui,receiver,c,Rect(0,0,ui.screen.x,ui.screen.y))!=n) continue;
             seen.insert(n);J row=J::object();row["xml"]=basename(n->owner->source);row["id"]=n->id;row["void1"]=n->void1;
+            if(world && row["xml"].str()=="unitpanel.xml" && n->id=="UnitActionButton" && !lua.providerState["m3_pending"].boolean())
+                row["action"]=svRoot(lua,"local a=GameInfoActions["+J(n->void1).dump()+"]; return a and a.Type");
             row["at"]=numbers(floor(c.x*ui.scale),floor(c.y*ui.scale));std::string text;
             std::vector<Node *> stack(1,n);
             while(!stack.empty() && text.size()<200) { Node *t=stack.back();stack.pop_back();if(!t->text.empty()) text+=t->text+"|";for(size_t k=0;k<t->children.size();++k) stack.push_back(t->children[k]); }
@@ -506,6 +513,7 @@ class M4Input {
             bool input=false;
             if(!playMessages(false,input)) return false;
             if(lua.providerState[flag].type==J::Object || lua.providerState[flag].boolean()) return true;
+            if(phase=="front" && ui.vfs.profile["m2"].boolean() && ui.popups.empty()) return false;
             playDraw(false);playState(phase,false);Sleep(10);
         }
     }
@@ -523,6 +531,7 @@ class M4Input {
                 frame("load-screen-failed");report["status"]="FAIL";report["error"]=lua.providerState["m4_error"];record();return;
             }
             if(scenario=="play-front") {
+                // M1 keeps the underlying MainMenu alive when a child popup closes.
                 report["status"]=playWait("front","m4_load_request")?"PASS":"EXIT";record();return;
             }
             if(scenario=="play") {

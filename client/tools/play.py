@@ -6,8 +6,8 @@ python client/tools/play.py [--save NAME|PATH.Civ5Save] [--saves DIR] [--bundle 
 game (default): the client window opens at the original MainMenu (Single Player -> Load Game -> a save); the world then
          stays under the original HUD until the owner closes the window or uses GameMenu -> Exit. Saving and loading go
          through GameMenu -> SaveMenu / LoadMenu into the private save root (--saves, default DATA\\saves). --save NAME
-         loads that published save directly; --save PATH.Civ5Save imports a Civ5 save once and loads it. On a save root
-         with no save yet the owner's save copy (imported by the first preparation) is loaded. No frames are written.
+         loads that published save directly; --save PATH.Civ5Save imports a Civ5 save once and loads it. The first
+         preparation adds the owner's private import to Load Game. No frames are written.
 measure: the C5u/C5v measurement path (--m2 --m2-resume --m3 --sv-camera) on the owner's save copy (frames, checkpoints).
 Everything is written under DATA\\BUNDLE (E:); client/out of this checkout becomes a junction to DATA\\BUNDLE\\out.
 """
@@ -29,16 +29,27 @@ KEEP = 2  # finished run directories kept per data root; the new run makes it th
 
 
 def latest_bundle():
-    tags = [p.name for p in BUNDLES.iterdir() if re.fullmatch(r'cl\d+', p.name) and (p / 'SHA256SUMS').is_file()]
+    tags = {}
+    for path in BUNDLES.iterdir():
+        match = re.fullmatch(r'cl(\d+)(?:-r(\d+))?', path.name)
+        if match and (path / 'SHA256SUMS').is_file():
+            tags[path.name] = (int(match[1]), int(match[2] or 0))
     assert tags, 'STOP no clNN bundle with SHA256SUMS in ' + str(BUNDLES)
-    return max(tags, key=lambda t: int(t[2:]))
+    return max(tags, key=tags.get)
 
 
 def verify(bundle):
     rows = [line.split(None, 1) for line in (bundle / 'SHA256SUMS').read_text().splitlines() if line.strip()]
     assert rows and all(len(row) == 2 for row in rows), 'STOP empty or malformed ' + str(bundle / 'SHA256SUMS')
+    seen = set()
     for digest, name in rows:
-        actual = hashlib.sha256((bundle / name.lstrip('*')).read_bytes()).hexdigest()
+        name = name.lstrip('*')
+        assert re.fullmatch('[0-9a-f]{64}', digest), 'STOP malformed bundle digest'
+        assert name == Path(name).name and name not in seen and ':' not in name, 'STOP unsafe or duplicate bundle filename'
+        seen.add(name)
+        path = bundle / name
+        assert not path.is_symlink() and path.resolve().parent == bundle.resolve(), 'STOP bundle path escape'
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
         assert actual == digest, 'STOP bundle file differs from SHA256SUMS: ' + str(bundle / name)
     return len(rows)
 
@@ -68,7 +79,9 @@ def published(saves):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--bundle', help='engine bundle tag in E:\\civ5-bundles (default: the highest clNN)')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--bundle', help='engine bundle tag in E:\\civ5-bundles (default: highest clNN, then highest -rN revision)')
+    selection.add_argument('--bundle-dir', type=Path, help='explicit verified candidate bundle directory on E:')
     parser.add_argument('--data', type=Path, default=Path('E:/civ5-play'), help='data root on E: (default E:\\civ5-play)')
     parser.add_argument('--saves', type=Path, help='private save root (default DATA\\saves)')
     parser.add_argument('--save', help='load this save: a published save name, or a path to a .Civ5Save to import')
@@ -76,8 +89,10 @@ def main(argv=None):
     parser.add_argument('--memory-cap-mb', type=int, default=8192, help='client process memory cap (decision 166)')
     args = parser.parse_args(argv)
     started = time.time()
-    tag = args.bundle or latest_bundle()
-    bundle = BUNDLES / tag
+    tag = args.bundle_dir.name if args.bundle_dir else args.bundle or latest_bundle()
+    assert re.fullmatch(r'cl\d+(?:-[a-z0-9]+)*', tag), 'STOP invalid bundle tag'
+    bundle = args.bundle_dir.resolve() if args.bundle_dir else BUNDLES / tag
+    assert bundle.resolve().drive.upper() == 'E:', 'bundle belongs on E:'
     root = (args.data / tag).resolve()
     assert root.drive.upper() == 'E:', 'data root belongs on E: (decision 99)'
     saves = (args.saves or args.data / 'saves').resolve()
@@ -92,7 +107,7 @@ def main(argv=None):
     print('verified', verify(bundle), 'files of', bundle / 'SHA256SUMS', flush=True)
     junction(out)
     # Read by sv_gate/c5h_prepare/c7d_fonts at import and by the client (private save root), so set before importing them.
-    os.environ.update(CIV5_PLAY_ROOT=str(root), CIV5_C5H_BUNDLE=tag, CIV5_PRIVATE_SAVES=str(saves),
+    os.environ.update(CIV5_PLAY_ROOT=str(root), CIV5_C5H_BUNDLE=tag, CIV5_C5H_BUNDLE_DIR=str(bundle.resolve()), CIV5_PRIVATE_SAVES=str(saves),
                       CIV5_CLIENT_MEMORY_CAP_MB=str(args.memory_cap_mb))
     sys.path[:0] = [str(REPO / 'client/tools'), str(REPO)]
     from asset_inventory import GAME, MODS
@@ -114,15 +129,25 @@ def main(argv=None):
         assert result.returncode in allowed, name + ' failed (exit %d); see %s' % (result.returncode, log)
         return result.returncode
 
-    if not (out / ('c5h-preparation-' + tag + '.json')).exists():  # c4p_paks keeps one receipt per root
+    preparation = out / ('c5h-preparation-' + tag + '.json')
+    if preparation.exists():
+        assert json.loads(preparation.read_text())['sums']['sha256'] == hashlib.sha256((bundle / 'SHA256SUMS').read_bytes()).hexdigest(), \
+            'STOP prepared bundle identity changed; use a fresh data root'
+    else:  # c4p_paks keeps one receipt per root
         step('prepare ' + tag, [sys.executable, '-B', tools / 'c5h_prepare.py'])
     if not (out / 'client.exe').exists():
         step('build client', [sys.executable, '-B', REPO / 'client/build.py', '--lua-dir', out / 'core'])
 
     def client(name, extra, profile_name):
-        run, run_out, profile = prepare_run(name, profile_name)
+        run, run_out, profile = prepare_run(name, profile_name, extra_profiles=('c3c-profile.json',) if args.mode == 'game' else ())
         if 'private_saves' in profile:  # the client accepts only the root it is given (CIV5_PRIVATE_SAVES)
             profile['private_saves']['root'] = str(saves)
+            imported = saves / 'imports' / OWNER_SAVE
+            profile['private_saves']['imports'] = []
+            if imported.exists():
+                digest = hashlib.sha256(imported.read_bytes()).hexdigest()
+                assert digest == profile['core']['save']['sha256'], 'STOP prepared owner import identity changed'
+                profile['private_saves']['imports'].append(dict(path=imported.as_posix(), name=imported.stem, kind='import', sha256=digest))
             (run_out / profile_name).write_text(json.dumps(profile), encoding='utf-8')
         for item in ('client.exe', 'r1_lua.dll', 'build.json'):
             copy_file(out / item, run_out / item)
@@ -135,7 +160,7 @@ def main(argv=None):
         env = dict(os.environ, CIV5_R1_JOURNAL_SUMMARY='2', CIV5_R1_JOURNAL_PERSISTENT='1', CIV5_R7_PERF='0')
         command = [run_out / 'client.exe', '--m2', '--profile', run_out / profile_name, '--install', GAME, '--mods', MODS,
                    '--physical', '3834x2120', '--save', profile['core']['save']['path'], '--core-output', run_out / 'run',
-                   '--sv-camera', camera] + extra
+                   '--sv-camera', camera] + (['--front-profile', run_out / 'c3c-profile.json'] if args.mode == 'game' else []) + extra
         os.environ.update(env)
         code = step('client ' + name, command, cwd=run, allowed=(0, 1, 2))
         print('client exit', code, flush=True)
@@ -146,6 +171,13 @@ def main(argv=None):
                    key=lambda p: p.name.split('-', 1)[1])
     for link in links[:max(0, len(links) - KEEP)]:
         target = link.resolve()
+        # Keep immutable identities before retiring this launcher's old private run.
+        with (root / 'run-hashes.jsonl').open('a', encoding='utf-8') as ledger:
+            for path in sorted(target.rglob('*')):
+                if path.is_file():
+                    with path.open('rb') as source:
+                        digest = hashlib.file_digest(source, 'sha256').hexdigest()
+                    ledger.write(json.dumps(dict(path=str(path), size=path.stat().st_size, sha256=digest)) + '\n')
         os.rmdir(link)  # the junction only
         shutil.rmtree(target)
         print('removed old run', target, flush=True)
@@ -154,10 +186,6 @@ def main(argv=None):
         run_out, code = client('measure-' + stamp, ['--m2-resume', '--m3'], 'm2-profile.json')
         return code
     choice = args.save
-    if not choice and not published(saves):  # first launch on this save root: the owner's save copy
-        choice = str(saves / 'imports' / OWNER_SAVE)
-        if not Path(choice).exists():
-            shutil.copyfile(out / 'core' / OWNER_SAVE, choice)
     print('load    ', choice or 'original MainMenu -> Single Player -> Load Game', flush=True)
     run_out, code = client('game-' + stamp, ['--m4', 'play'] + (['--play-save', choice] if choice else []), 'sv-profile.json')
     journal = run_out / 'c5z-play-journal.jsonl'
