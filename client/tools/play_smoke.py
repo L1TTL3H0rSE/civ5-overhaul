@@ -210,8 +210,17 @@ def play_command(args, extra):
     return command, tag
 
 
+def verified_bundle_identity(bundle):
+    manifest = (bundle / 'SHA256SUMS').read_bytes()
+    play.verify(bundle)
+    assert manifest == (bundle / 'SHA256SUMS').read_bytes(), 'bundle manifest changed during verification'
+    files = {name.lstrip('*'): digest for digest, name in (line.split(None, 1) for line in manifest.decode().splitlines() if line.strip())}
+    return dict(bundle_manifest_sha256=hashlib.sha256(manifest).hexdigest(), bundle_files_sha256=files)
+
+
 def run_pass(args, label, extra, script):
     command, tag = play_command(args, extra)
+    identity = verified_bundle_identity(args.bundle_dir or play.BUNDLES / tag)
     data = args.data
     out = (data / tag / 'out').resolve()
     for stale in ('play-state.json', 'play-shot.txt'):
@@ -221,7 +230,7 @@ def run_pass(args, label, extra, script):
     output_path = data / ('smoke-' + args.label + '-' + label + '.log')
     output_stream = output_path.open('x', encoding='utf-8')
     proc = subprocess.Popen(command, cwd=REPO, env=env, stdout=output_stream, stderr=subprocess.STDOUT, text=True)
-    log, result = [], dict(label=label, command=command, bundle_tag=tag)
+    log, result = [], dict(label=label, command=command, bundle_tag=tag, native_identity=identity)
     # the run directory's client/out holds the state file; find it once the client publishes it
     run_out, win = None, None
     try:
@@ -236,6 +245,8 @@ def run_pass(args, label, extra, script):
         win = Window(run_out, log, proc)
         result['run_out'] = str(run_out)
         result['executable_sha256'] = hashlib.sha256((run_out / 'client.exe').read_bytes()).hexdigest()
+        identity['runtime_lua_sha256'] = hashlib.sha256((run_out / 'r1_lua.dll').read_bytes()).hexdigest()
+        assert identity['runtime_lua_sha256'] == identity['bundle_files_sha256']['r1_lua.dll'], 'run Lua differs from verified bundle'
         script(win, result)
         win.wait('process exit after the menu exit', lambda st: not win.alive(), 300)
         result['window_alive_until_menu_exit'] = True
@@ -279,9 +290,30 @@ def run_pass(args, label, extra, script):
     try:
         core = json.loads((run_out / 'm2-core.json').read_text()) if run_out else {}
         result['core_close_success'] = core.get('close_success', False)
+        identity['loaded_files_sha256'] = {name: core.get(field) for name, field in (
+            ('civ5core64.dll', 'core_sha256'), ('CvGameCore_Expansion2.dll', 'gamecore_sha256'), ('r1_lua.dll', 'lua_sha256'))}
     except (OSError, ValueError):
         result['core_close_success'] = False
     return result
+
+
+def same_native_identity(passes):
+    if not passes:
+        return False
+    identity = passes[0].get('native_identity') or {}
+    files = identity.get('bundle_files_sha256') or {}
+    required = {'civ5core64.dll', 'CvGameCore_Expansion2.dll', 'r1_lua.dll', 'r1_sqlite.dll', 'zlib1.dll'}
+    return bool(identity.get('bundle_manifest_sha256')) and required <= files.keys() and \
+        identity.get('runtime_lua_sha256') == files['r1_lua.dll'] and \
+        identity.get('loaded_files_sha256') == {name: files[name] for name in ('civ5core64.dll', 'CvGameCore_Expansion2.dll', 'r1_lua.dll')} and \
+        all(p.get('native_identity') == identity for p in passes)
+
+
+def repeat_equal(prior, current):
+    before, after = prior.get('passes', []), current.get('passes', [])
+    return prior.get('status') == 'PASS' and current.get('status') == 'PASS' and len(before) == len(after) == 2 and \
+        prior.get('decisions') == current.get('decisions') and same_native_identity(before + after) and \
+        bool(after[0].get('executable_sha256')) and all(p.get('executable_sha256') == after[0]['executable_sha256'] for p in before + after)
 
 
 def admission(p1, p2, cap_gb):
@@ -290,6 +322,7 @@ def admission(p1, p2, cap_gb):
     bootstrap = p1.get('bootstrap')
     expected = [start, move_turn, end] if bootstrap else [start, end]
     moved = p1.get('moved') or {}
+    sequence = moved.get('sequence') or []
     peaks = [p.get('peak_private_mb') for p in (p1, p2)]
     exits = [r.get('reason') for p in (p1, p2) for r in p.get('journal', []) if r.get('kind') == 'exit']
     return dict(
@@ -309,6 +342,8 @@ def admission(p1, p2, cap_gb):
             r['move'].get('result') == 'submitted' and r['move'].get('offers') == 1 and
             r['move'].get('head') == moved.get('unit') and r['move'].get('plot') == moved.get('to') for r in p1.get('journal', [])) and
             any(c.get('type') in ('move', 'move_to') and c.get('unit') == moved.get('unit') and c.get('turn') == move_turn
+                and sequence and c.get('seq') == sequence[0] and
+                [c.get('params', {}).get('x'), c.get('params', {}).get('y')] == moved.get('to')
                 for c in p1.get('commands', [])),
         saved=bool(p1.get('save')),
         reloaded_turn_equal=p2.get('loaded_turn') is not None and p2.get('loaded_turn') == p1.get('next_turn'),
@@ -319,6 +354,7 @@ def admission(p1, p2, cap_gb):
         processes_closed=all(p.get('play_exit') == 0 and not p.get('window_left', True) and not p.get('forced_cleanup') for p in (p1, p2)),
         core_closed=all(p.get('core_close_success', False) for p in (p1, p2)),
         same_executable=bool(p1.get('executable_sha256')) and p1.get('executable_sha256') == p2.get('executable_sha256'),
+        same_native_identity=same_native_identity([p1, p2]),
         no_errors=all(not p.get('error') for p in (p1, p2)),
         no_input_errors=not any(r.get('kind') in ('input_error', 'settle_error') or
             (r.get('kind') == 'save_load_error' and r.get('error')) for p in (p1, p2) for r in p.get('journal', [])),
@@ -463,8 +499,7 @@ def main():
     report['decisions_sha256'] = hashlib.sha256(json.dumps(report['decisions'], sort_keys=True).encode()).hexdigest()
     if args.compare:
         prior = json.loads(args.compare.read_text(encoding='utf-8'))
-        checks['repeat_equal'] = prior.get('status') == 'PASS' and prior.get('decisions') == report['decisions'] and \
-                                 prior['passes'][0].get('executable_sha256') == p1.get('executable_sha256')
+        checks['repeat_equal'] = repeat_equal(prior, report)
         report['compared_with'] = dict(path=str(args.compare), sha256=hashlib.sha256(args.compare.read_bytes()).hexdigest())
         status = all(checks.values())
         report['status'] = 'PASS' if status else 'FAIL'

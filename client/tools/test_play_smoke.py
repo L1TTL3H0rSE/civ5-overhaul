@@ -1,11 +1,12 @@
 """Admission regressions: an incomplete or failed interactive cycle must never pass."""
 import copy
+import hashlib
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest import mock
 
-from play_smoke import admission, play_command
+from play_smoke import admission, play_command, repeat_equal, verified_bundle_identity
 
 
 class CommandTests(unittest.TestCase):
@@ -33,15 +34,32 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(command[command.index(flag) + 1], value)
                 self.assertEqual(command[command.index('--save') + 1], 'Chosen')
 
+    def test_bundle_identity_verifies_and_excludes_path(self):
+        manifest = b'abc  civ5core64.dll\ndef  r1_lua.dll\n'
+        with mock.patch.object(Path, 'read_bytes', return_value=manifest), mock.patch('play_smoke.play.verify') as verify:
+            candidate = verified_bundle_identity(Path('E:/candidate/cl30-c5z-header'))
+            published = verified_bundle_identity(Path('E:/civ5-bundles/cl30-r1'))
+        self.assertEqual(candidate, published)
+        self.assertEqual(candidate['bundle_files_sha256'], {'civ5core64.dll': 'abc', 'r1_lua.dll': 'def'})
+        self.assertEqual(candidate['bundle_manifest_sha256'], hashlib.sha256(manifest).hexdigest())
+        self.assertEqual(verify.call_count, 2)
+        with mock.patch.object(Path, 'read_bytes', return_value=manifest), mock.patch('play_smoke.play.verify', side_effect=AssertionError('bad hash')):
+            with self.assertRaisesRegex(AssertionError, 'bad hash'):
+                verified_bundle_identity(Path('E:/candidate/cl30-c5z-header'))
+
 
 class AdmissionTests(unittest.TestCase):
     def setUp(self):
         common = dict(window_alive_until_menu_exit=True, peak_private_mb=4000, play_exit=0,
-                      window_left=False, core_close_success=True, executable_sha256='same-build', journal=[dict(kind='exit', reason='exit_game')])
+                      window_left=False, core_close_success=True, executable_sha256='same-build', journal=[dict(kind='exit', reason='exit_game')],
+                      native_identity=dict(bundle_manifest_sha256='same-manifest', runtime_lua_sha256='same-lua',
+                        loaded_files_sha256={'civ5core64.dll': 'same-core', 'CvGameCore_Expansion2.dll': 'same-gamecore', 'r1_lua.dll': 'same-lua'},
+                        bundle_files_sha256={'civ5core64.dll': 'same-core', 'CvGameCore_Expansion2.dll': 'same-gamecore',
+                                             'r1_lua.dll': 'same-lua', 'r1_sqlite.dll': 'same-sqlite', 'zlib1.dll': 'same-zlib'}))
         moved = dict(unit=1, **{'from': [1, 1]}, to=[2, 1], after=[2, 1], after_unit=1, turn=128,
                      offer={'plot': [2, 1], 'type': 'move'}, sequence=[1, 2])
         self.p1 = dict(copy.deepcopy(common), moved=moved, save={'name': 'test'}, start_turn=128, move_turn=128, next_turn=129, front='MainMenu', back_escape=True,
-                       commands=[dict(turn=128, unit=1, type='move_to'), dict(turn=129)])
+                       commands=[dict(seq=1, turn=128, unit=1, type='move_to', params={'x': 2, 'y': 1}), dict(turn=129)])
         self.p1['journal'] += [dict(kind='turn', turn=128), dict(kind='turn', turn=129)]
         self.p1['journal'].append(dict(kind='right', move=dict(kind='right_move', head=1, plot=[2, 1], offers=1, result='submitted')))
         self.p2 = dict(copy.deepcopy(common), loaded_turn=129, front='MainMenu')
@@ -62,6 +80,37 @@ class AdmissionTests(unittest.TestCase):
 
     def test_missing_reload_is_failure(self):
         self.assertFalse(all(admission(self.p1, {}, 8).values()))
+
+    def test_repeat_requires_all_four_native_identities(self):
+        prior = dict(status='PASS', passes=[copy.deepcopy(self.p1), copy.deepcopy(self.p2)], decisions=['same-decisions'])
+        current = copy.deepcopy(prior)
+        for p in prior['passes']:
+            p.update(bundle_tag='cl30-c5z-header', run_out='E:/candidate/run')
+        for p in current['passes']:
+            p.update(bundle_tag='cl30-r1', run_out='E:/published/run')
+        self.assertTrue(repeat_equal(prior, current))
+        for field in ('bundle_manifest_sha256', 'runtime_lua_sha256', 'civ5core64.dll', 'CvGameCore_Expansion2.dll', 'r1_lua.dll'):
+            changed = copy.deepcopy(current)
+            for p in changed['passes']:
+                identity = p['native_identity']
+                (identity if field in identity else identity['bundle_files_sha256'])[field] = 'different'
+            self.assertFalse(repeat_equal(prior, changed), field)
+            self.assertFalse(all(admission(prior['passes'][0], changed['passes'][1], 8).values()), field)
+        for name in ('civ5core64.dll', 'CvGameCore_Expansion2.dll', 'r1_lua.dll'):
+            changed = copy.deepcopy(current)
+            for p in changed['passes']:
+                p['native_identity']['loaded_files_sha256'][name] = 'different'
+            self.assertFalse(repeat_equal(prior, changed), name)
+            self.assertFalse(all(admission(*changed['passes'], 8).values()), name)
+        for index in (0, 1):
+            changed = copy.deepcopy(prior)
+            changed['passes'][index].pop('native_identity')
+            self.assertFalse(repeat_equal(changed, current))
+        changed = copy.deepcopy(prior)
+        changed['passes'][1]['executable_sha256'] = 'different'
+        self.assertFalse(repeat_equal(changed, current))
+        current['status'] = 'FAIL'
+        self.assertFalse(repeat_equal(prior, current))
 
     def test_bootstrap_requires_zero_movement_and_selected_units(self):
         self.p1.update(start_turn=127, bootstrap={'from': 127, 'to': 128, 'units': [{'moves': 0}],
@@ -88,7 +137,7 @@ class AdmissionTests(unittest.TestCase):
             broken = copy.deepcopy(self.p1)
             broken['journal'][-1]['move'][key] = value
             self.assertFalse(all(admission(broken, self.p2, 8).values()))
-        for key, value in [('type', 'fortify'), ('unit', 2), ('turn', 127)]:
+        for key, value in [('type', 'fortify'), ('unit', 2), ('turn', 127), ('seq', 999), ('params', {'x': 99, 'y': 99})]:
             broken = copy.deepcopy(self.p1)
             broken['commands'][0][key] = value
             self.assertFalse(all(admission(broken, self.p2, 8).values()))

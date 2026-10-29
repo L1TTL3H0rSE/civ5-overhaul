@@ -108,6 +108,10 @@ native right-click submission and decision-journal entry, readback of that same 
 End Turn before saving. This branch and the final deterministic pair are not yet native-qualified. Default bundle
 selection accepts only numeric `clNN` / `clNN-rN`, with major version taking priority; arbitrary candidates remain
 explicit-only. Publication and default-command acceptance of cl30-r1 are pending with the coordinator.
+The smoke forwards no bundle override for that default path. Repeat admission compares the complete verified manifest
+file hashes, the run's Lua copy and m2-core's core/gamecore/Lua hashes in all four processes, as well as the client EXE
+and decisions. Paths and bundle tags may differ; native bytes may not. Movement is tied to its exact decision sequence
+and target coordinates, not merely to another move by that unit during the same turn.
 
 Post-reboot recovery work is source-only: no native process, compiler or GPU run. All 150 C++ inputs matched build11
 before the bounded MapUtilities change; all 23 WIP files were valid UTF-8 without NUL. Fresh recovery pins and light
