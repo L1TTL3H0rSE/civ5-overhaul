@@ -61,7 +61,9 @@ def chain_delta(old, new):
         o = old.get(n) or {}
         if r['calls'] == o.get('calls', 0): continue
         refused = {k: v - (o.get('refused') or {}).get(k, 0) for k, v in (r.get('refused') or {}).items() if v - (o.get('refused') or {}).get(k, 0)}
+        names = {k: v - (o.get('names') or {}).get(k, 0) for k, v in (r.get('names') or {}).items() if v - (o.get('names') or {}).get(k, 0)}
         rows[n] = dict(calls=r['calls'] - o.get('calls', 0), natives=r['natives'] - o.get('natives', 0), refused=refused,
+                       names=names,
                        error_count=r.get('error_count', 0) - o.get('error_count', 0),
                        errors=(r.get('errors') or [])[len(o.get('errors') or []):])
     return rows
@@ -138,12 +140,14 @@ MUTATIONS = ('Player.AddNotification',)
 def splash_census(core, out, turn, popup):
     """CL31 (rows 83/84): the first record of each non-blocking popup type met in a turn's callback stream."""
     value = deliver(core, out, dict(turn=turn, blocking=None, kind='queued'), popup)
-    # A splash's own original call may write game state (CP CityEventPopup.lua:140 owner:AddNotification, QUIRKS Q-100): the
-    # delivery still requires a healthy consumer. The trace identifies the mutation call,
-    # but does not independently attribute every changed state byte to that call.
-    names = (value.get('delivery') or {}).get('names') or {}
+    # Q-100 qualifies only MODDER_7's CityEventPopup.lua:140 owner:AddNotification.
+    # Use this delivery's consumer chain, never another listener's or an earlier call.
+    # The trace still does not independently attribute every changed state byte.
+    context = ((value.get('delivery') or {}).get('contexts') or {}).get(value.get('consumer')) or {}
+    names = context.get('names') or {}
     value['own_mutations'] = sorted(n for n in names if n in MUTATIONS)
-    if value.get('delivery_ok') and not value.get('state_equal') and value['own_mutations']:
+    if (value.get('popup_name') == 'BUTTONPOPUP_MODDER_7' and value.get('consumer') == 'CityEventPopup'
+            and value.get('delivery_ok') and not value.get('state_equal') and names.get('Player.AddNotification', 0) > 0):
         value['status'] = 'PASS'; value['state_change'] = 'original popup called ' + ', '.join(value['own_mutations']) + '; exact byte attribution not established'
     print('CL31 queued popup', turn, value.get('popup_name'), value['status'], 'refusals', value.get('window_refusals'),
           {n: r['refused'] for n, r in (value.get('delivery') or {}).get('contexts', {}).items() if r['refused']}, flush=True)

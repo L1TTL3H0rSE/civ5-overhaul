@@ -4,6 +4,7 @@ import json
 import re
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -123,6 +124,33 @@ class PopupAcceptance(unittest.TestCase):
     def test_native_refusal(self):
         self.shown['refused'] = {'Player.ChangeGold': 1}
         self.assertIsNotNone(self.problem())
+
+    def splash(self, popup, consumer, mutation_context):
+        # Historical calls must not count as a mutation in the current delivery.
+        old = {'CityEventPopup': dict(calls=2, natives=10, names={'Player.AddNotification': 2})}
+        new = {'CityEventPopup': dict(calls=3, natives=11, names={'Player.AddNotification': 2})}
+        names = new.setdefault(mutation_context, dict(calls=1, natives=1, names={}))['names']
+        names['Player.AddNotification'] = names.get('Player.AddNotification', 0) + 1
+        value = dict(popup_name=popup, consumer=consumer, state_equal=False, delivery_ok=True, status='FAIL',
+                     delivery=dict(names={'Player.AddNotification': 1}, contexts=self.probe.chain_delta(old, new)))
+        with patch.object(self.probe, 'deliver', return_value=value), patch('builtins.print'):
+            return self.probe.splash_census(None, None, 174, None)
+
+    def test_q100_consumer_mutation(self):
+        value = self.splash('BUTTONPOPUP_MODDER_7', 'CityEventPopup', 'CityEventPopup')
+        self.assertEqual(value['status'], 'PASS')
+        self.assertEqual(value['delivery']['contexts']['CityEventPopup']['names']['Player.AddNotification'], 1)
+        self.assertIn('exact byte attribution not established', value['state_change'])
+
+    def test_notification_from_unqualified_popup_or_listener_does_not_waive_state_change(self):
+        for popup, consumer, mutation_context in (
+                ('BUTTONPOPUP_GOODY_HUT_REWARD', 'GoodyHutPopup', 'GoodyHutPopup'),
+                ('BUTTONPOPUP_UNKNOWN', None, 'CityEventPopup'),
+                ('BUTTONPOPUP_MODDER_7', 'CityEventPopup', 'OtherListener')):
+            with self.subTest(popup=popup, mutation_context=mutation_context):
+                value = self.splash(popup, consumer, mutation_context)
+                self.assertEqual(value['status'], 'FAIL')
+                self.assertNotIn('state_change', value)
 
 
 if __name__ == '__main__':

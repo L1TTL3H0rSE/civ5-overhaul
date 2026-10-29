@@ -69,6 +69,10 @@ in state13 and a separate explicit terminal answer. No current run proves this.
 
 Popup acceptance now requires a loaded intended consumer and a successful native
 chain; missing consumers and capped listener errors cannot turn into PASS.
+Q-100's mutation exemption is restricted to `BUTTONPOPUP_MODDER_7`, the loaded
+`CityEventPopup` consumer, and its own current `Player.AddNotification` native
+chain. Other popups, foreign listeners, and historical calls do not qualify;
+this still does not attribute every changed state byte to that notification.
 GenericPopup remains a known missing framework for the city-fate layout.
 The evidence exporter retains setup, responses, negative cases, and continuation
 details, and refuses to overwrite the repository summary with more than 1 MiB.
@@ -80,10 +84,25 @@ build03 must rebuild `save.cpp` via `save.obj`, then the core and final link.
 Any changed producer needs its own qualified input; the build02 save is not
 declared compatible with build03.
 
+The source review follow-up also adds state41 alongside state4 to the existing
+`Deal.SetFromPlayer` / `Deal.SetToPlayer` preparation admission. The installed
+`(3a) VP - EUI Compatibility Files/LUA/TradeLogic.lua` includes state41 at line285
+and calls both setters at lines296-297; its SHA256 is
+`14389393c00472dbef3e6d9173fee195772cecbcad6c9bd9a56d17d45bda3a28`.
+This change retains the inactive-response requirement, exact argument count,
+integer argument, current UI scratch receiver, recipient for From, and speaker
+for To. Operation metadata lists both states. It has not been built or tested
+natively. Future build03 must qualify its own prefix through T160 and save/reload
+before the full state41 handler, five refusal cases, state13 transition, and
+separate terminal answer. Replaying build02 only to rediscover this source guard
+is unnecessary; its accepted T160 evidence remains unchanged.
+
 The source-only checks and exact source hashes are in
 `checkpoint-source-20261029.json`. The native visibility unit is opt-in with
 `CIV5_CL31_NATIVE=1` and `CIV5_CL31_BUNDLE`; it was not rerun after the power loss.
 Earlier mandatory unit/schema/patch results are retained under
 `mandatory-20261029`; they predate the final source-only corrections.
+The follow-up Q100/parties source pins and checks are recorded separately in
+`source-review-q100-parties-20261029.json`; they add no runtime acceptance.
 Native/build restart requires parent coordination. No native run, build, archive
 creation, or deletion was performed during this recovery checkpoint.

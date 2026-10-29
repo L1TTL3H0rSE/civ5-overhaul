@@ -448,8 +448,10 @@ int cl8NativeCall(lua_State* L) {
             // these states (TradeLogic.lua:401); the trade states are those its handler opens the trade screen for.
             bool clear=!strcmp(type,"Deal") && !strcmp(name,"ClearItems")
                 && cl20LeaderNotTrade(leaderState) && !core->engine.response.active;
+            // CL31: installed TradeLogic.lua:285,296-297 prepares the same UI scratch parties for a generous offer.
             bool parties=!strcmp(type,"Deal") && (!strcmp(name,"SetFromPlayer") || !strcmp(name,"SetToPlayer"))
-                && leaderState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER && !core->engine.response.active;
+                && (leaderState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || leaderState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER)
+                && !core->engine.response.active;
             // CL25 (item 2): the client's snapshot reads outside a response transaction (the leader/reply window as returned).
             bool snapshot=!core->engine.response.active && cl25SnapshotRead(L,type,name);
             requireCore(cl8ReadAllowed(type,name) || cl10CacheRead(type,name) || opinion || spies || clear || parties || cl12CallbackRead(type,name) || snapshot || cl29LeaderRead(L,type,name),"CL8 operation refused while pending");
@@ -642,7 +644,9 @@ extern "C" const char* civ5core_pending_lua_operations(civ5core_handle id) {
             "\"after_staged_clear\":\"Player.DoTradeScreenClosed, non-Deal reads/callback_reads and pure reads of the eagerly cleared scratch deal; Player.CanMajorBullyGold\"";
         coreJson+=",\"callback_effects\":[{\"operation\":\"Deal.ClearItems\",\"state\":12,\"receiver\":\"UI scratch\"},"
             "{\"operation\":\"Deal.SetFromPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"recipient\"},"
-            "{\"operation\":\"Deal.SetToPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"}],\"reads\":[";
+            "{\"operation\":\"Deal.SetToPlayer\",\"state\":4,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"},"
+            "{\"operation\":\"Deal.SetFromPlayer\",\"state\":41,\"receiver\":\"UI scratch\",\"argument\":\"recipient\"},"
+            "{\"operation\":\"Deal.SetToPlayer\",\"state\":41,\"receiver\":\"UI scratch\",\"argument\":\"speaker\"}],\"reads\":[";
         for(unsigned i=0;i<sizeof cl8Reads/sizeof *cl8Reads;++i) {
             std::istringstream names(cl8Reads[i].names); std::string name;
             while(names>>name) { if(coreJson[coreJson.size()-1]!='[') coreJson+=","; coreJson+=jstr(std::string(cl8Reads[i].type)+"."+name); }
