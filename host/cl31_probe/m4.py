@@ -22,7 +22,11 @@ ROWS = {12: (0, 'VP DiscussionDialog BackButton (OnBack)'), 4: (0, 'EUI TradeLog
         # R11/R12 rows (host/CONTRACT.md "State13", "State41", first-contact INTRO): the lowest offered original button (B1 policy).
         13: (1, 'VP DiscussionDialog Button1 Sorry (OnButton1 -> OnBack(true), no diplomatic event)'),
         0: (0, 'VP DiscussionDialog Back (first-contact INTRO)'),
-        41: (0, 'EUI TradeLogic Refuse (generous offer: clear deal, REQUEST_HUMAN_REFUSAL)')}
+        41: (0, 'EUI TradeLogic Refuse (generous offer: clear deal, REQUEST_HUMAN_REFUSAL)'),
+        # CL31 (state31-01, T160): DIPLO_UI_STATE_DISCUSS_COOP_WAR, the lowest offered original button (B1 policy, as 13):
+        # DiscussionDialog Button1 -> FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE button 1 = "sorry, no" (small penalty; 2 warns the
+        # target, 3 prepare, 4 war now; CvDiplomacyAI.cpp FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE).
+        30: (1, 'VP DiscussionDialog Button1 No (OnButton1 -> FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE 1)')}
 TRADE = {3, 4, 5, 6, 7, 8, 9, 10, 41}  # the states EUI TradeLogic's LeaderMessageHandler opens the trade screen for
 
 
@@ -104,7 +108,7 @@ def unitpanel(core, out, legal):
 # civ5core_lua_pending_response, as the client's click does.
 RECEIVE = ('function CL8Receive(p,s,text,a,d) UIManager.current=ContextPtr;CL22Received={player=p,state=s,text=text,animation=a,data=d};'
     'g_DiploUIState=s;g_iDiploData=d;g_iAIPlayer=p;g_iAITeam=Players[p]:GetTeam() end')
-BODIES = {28: 'CL22DiscussionButton1', 13: 'CL22DiscussionButton1', 12: 'CL13DiscussionBack', 0: 'CL13DiscussionBack', 4: 'OnBack'}
+BODIES = {28: 'CL22DiscussionButton1', 13: 'CL22DiscussionButton1', 30: 'CL22DiscussionButton1', 41: 'OnBack', 12: 'CL13DiscussionBack', 0: 'CL13DiscussionBack', 4: 'OnBack'}
 
 
 def drain_all(core):
@@ -144,6 +148,41 @@ def discussion_bodies(core):
                 on_button1_sha256=hashlib.sha256(button1.encode('latin-1')).hexdigest())
 
 
+def state41_refusals(core, out, speaker):
+    """Exercise atomic rollback at the observed generous offer, before its real control answers."""
+    from state20 import DUMP
+    import cl29
+    clear = 'UI.GetScratchDeal():ClearItems();'
+    event = 'FromUIDiploEventTypes.FROM_UI_DIPLO_EVENT_REQUEST_HUMAN_REFUSAL'
+    answer = 'Game.DoFromUIDiploEvent(%s,%d,0,0)' % (event, speaker)
+    cases = [
+        ('error_after_clear', clear + 'error("CL31 deliberate abort")', 'CL31 deliberate abort'),
+        ('wrong_speaker', clear + 'Game.DoFromUIDiploEvent(%s,0,0,0)' % event, 'diplomacy speaker differs from pending description'),
+        ('wrong_event', clear + 'Game.DoFromUIDiploEvent(FromUIDiploEventTypes.FROM_UI_DIPLO_EVENT_DEMAND_HUMAN_REFUSAL,%d,0,0)' % speaker,
+         'original diplomacy event is not an offered pending answer'),
+        ('wrong_b', clear + 'Game.DoFromUIDiploEvent(%s,%d,0,1)' % (event, speaker), 'original diplomacy event is not an offered pending answer'),
+        ('duplicate_answer', clear + answer + ';' + answer, 'a pending response may submit exactly one command'),
+    ]
+    result = []
+    for name, body, expected in cases:
+        before = state_hash(core, out, 'cl31_41_%s_before' % name)
+        scratch = core.execute(DUMP, 1)[0]
+        pending = core.json('legal_commands')
+        row = cl29.respond(core, out, 'CL31Negative41', body)
+        after = state_hash(core, out, 'cl31_41_%s_after' % name)
+        scratch_after = core.execute(DUMP, 1)[0]
+        pending_after = core.json('legal_commands')
+        row.update(name=name, phase='healthy_visible_state41_before_positive_cancel', expected_error=expected,
+                   intended_error=expected in (row.get('error') or ''), state_before=before, state_after=after, state_equal=before == after,
+                   scratch_before=scratch, scratch_after=scratch_after, scratch_equal=scratch == scratch_after,
+                   pending_before=pending, pending_after=pending_after, pending_equal=pending == pending_after)
+        row['pass'] = row['returned'] != 1 and row['intended_error'] and not row['submitted'] and row['state_equal'] and row['scratch_equal'] and row['pending_equal']
+        result.append(row)
+        cl3.write(out / 'state41-refusals.json', dict(qualified_positive=False, transition_complete=False, cases=result))
+        assert row['pass'], row
+    return result
+
+
 def client_answer(core, out, row, state, speaker, request):
     """Answer one returned decision through its installed control, then the reply window (row 48): the speaker's
     in-response reply is delivered to the leader screen and closed by DiscussionDialog's BackButton (no command)."""
@@ -152,6 +191,34 @@ def client_answer(core, out, row, state, speaker, request):
     if state == 4:
         core.execute('g_bPVPTrade=false;g_bTradeReview=false;g_Deal=CL5Deal;g_iThem=%d;g_iUs=0;g_bAIMakingOffer=true;'
                      'g_iDiploUIState=4;g_iConcessionsPreviousDiploUIState=-1;g_bMessageFromDiploAI=true' % speaker)
+    elif state == 41:
+        from state20 import DUMP
+        row['discussion_source'] = discussion_bodies(core)
+        setup_mark = mark(core)
+        setup_before = state_hash(core, out, 'cl31_41_setup_before')
+        setup_pending = core.json('legal_commands')
+        setup_scratch = core.execute(DUMP, 1)[0]
+        row['trade_setup'] = core.execute('local r=CL22Received;local before=#CL16ListenerErrors;'
+            'local ok,err=pcall(CL31Trade.LeaderMessageHandler,r.player,r.state,r.text,r.animation,r.data);'
+            'function CL31TradeBack() local b=CL31Trade.Controls.CancelButton;'
+            'assert(b.__callbacks[Mouse.eLClick],"original CancelButton callback absent")(b:GetVoid1(),b:GetVoid2()) end;'
+            'local errors={};for i=before+1,#CL16ListenerErrors do errors[#errors+1]=CL16ListenerErrors[i] end;'
+            'return {ok=ok,error=tostring(err),hidden=CL31Trade.ContextPtr:IsHidden(),visibility=CL31Visibility.TradeLogic,listener_errors=errors}',1)[0]
+        setup = row['trade_setup']
+        setup.update(trace=core.execute(TRACE_SINCE % setup_mark,1)[0], state_before=setup_before,
+                     state_after=state_hash(core, out, 'cl31_41_setup_after'), pending_before=setup_pending,
+                     pending=core.json('legal_commands'), scratch_before=setup_scratch, scratch_after=core.execute(DUMP, 1)[0])
+        cl3.write(out / 'state41-setup.json', setup)
+        if not row['trade_setup']['ok']:
+            row['state41_refusals'] = dict(status='NOT RUN',reason='full TradeLogic setup failed before the intended negative operations')
+            row['stop'] = 'full TradeLogic leader delivery failed'; return False
+        if setup['hidden'] or setup['visibility']['shows'] != 1 or setup['listener_errors'] or setup['trace']['refused']:
+            row['state41_refusals'] = dict(status='NOT RUN',reason='full TradeLogic setup did not qualify its visible native chain')
+            row['stop'] = 'full TradeLogic did not show cleanly'; return False
+        if (setup['pending'].get('diplomacy') or {}).get('state') != 41 or (setup['pending'].get('diplomacy') or {}).get('from') != speaker:
+            row['state41_refusals'] = dict(status='NOT RUN',reason='full TradeLogic setup changed the pending offer')
+            row['stop'] = 'full TradeLogic setup did not preserve the pending offer'; return False
+        row['state41_refusals'] = state41_refusals(core, out, speaker)
     else: row['discussion_source'] = discussion_bodies(core)
     # DiscussionDialog's OnBack dequeues its own ContextPtr; the probe loads no DiscussionDialog context, so a dequeue of a
     # context without GetID is counted (CL22Dequeued) and the R129 recorder keeps the loaded contexts' dequeues.
@@ -160,11 +227,25 @@ def client_answer(core, out, row, state, speaker, request):
     drain_all(core)
     log = out / 'core/core_requests.jsonl'
     lines = len(log.read_text().splitlines()) if log.is_file() else 0
-    ok, error = core.respond(BODIES[state])
+    handler = 'CL31TradeBack' if state == 41 else BODIES[state]
+    before_response = mark(core)
+    ok, error = core.respond(handler)
     submitted = [json.loads(l)['request'] for l in log.read_text().splitlines()[lines:]] if log.is_file() else []
-    row.update(response=dict(function=BODIES[state], ok=bool(ok), error=error or None, submitted=submitted))
+    row.update(response=dict(function=handler, ok=bool(ok), error=error or None, submitted=submitted,
+                             trace=core.execute(TRACE_SINCE % before_response,1)[0]))
+    if state == 41:
+        from state20 import DUMP
+        row['response']['visibility'] = core.execute('return {hidden=CL31Trade.ContextPtr:IsHidden(),transitions=CL31Visibility.TradeLogic}',1)[0]
+        row['response']['pending_after'] = core.json('legal_commands')
+        row['response']['scratch_after'] = core.execute(DUMP, 1)[0]
     if not ok or len(submitted) != 1 or submitted[0].split()[-4:] != request.split()[-4:]:
         row['stop'] = 'installed control did not submit the offered answer'; return False
+    if state == 41:
+        visibility = row['response']['visibility']
+        if not visibility['hidden'] or visibility['transitions']['hides'] != 1:
+            row['stop'] = 'full TradeLogic refusal did not synchronously hide once'; return False
+        cl3.write(out / 'state41-refusals.json', dict(qualified_positive=True, transition_complete=False,
+                                                   cases=row['state41_refusals'], response=row['response']))
     events = drain_all(core); names = [e.get('name') for e in events]
     window = dict(events=[e for e in events if str(e.get('name', '')).startswith(('CL22.', 'CL8.', 'engine.GameplayDiplomacy'))])
     row['reply_window'] = window
@@ -276,7 +357,8 @@ def techtree(core, out, research):
     value['notification_click'] = respond('CL24GenericLeftClick')
     if value['notification_click']['returned'] != 1 or not any(' notification_activate ' in r for r in value['notification_click']['submitted']):
         value['status'] = 'STOPPED'; value['stop'] = 'NotificationPanel click did not activate the notification'; return value
-    records = drain_all(core); popup = next((r for r in records if 'Popup' in str(r.get('name', ''))), None)
+    # CL31 (state31-04 T180): the record is ui.AddPopup, not a ui.AddPopupText (floating plot text) drained with it.
+    records = drain_all(core); popup = next((r for r in records if str(r.get('name', '')).endswith('AddPopup')), None)
     info = {f['name']: f['value'] for f in (popup or {}).get('payload', [])}.get('kPopup', {})
     args = dict(Type=info.get('eButtonPopupType'), Data1=info.get('iData1'), Data2=info.get('iData2'), Data3=info.get('iData3'),
                 Option1=info.get('bOption1'), Option2=info.get('bOption2'), Text=info.get('szText'), Data4=info.get('iFlags'), Data5=0, Priority=10000)
@@ -606,6 +688,9 @@ def run(core, out, report, turns):
                     if lab: first = 139  # CL31 item 1: the lab copies are T139
                     if reply['turn'] >= first and reply.get('blocking_type') not in [p['blocking'] for p in seen] + [1, 2]:
                         seen.append(guarded(cl29.popup_census, core, out, reply)); seen[-1].setdefault('blocking', reply.get('blocking_type'))
+                        if seen[-1].get('status') != 'PASS':
+                            stop(dict(turn=reply['turn'],kind=kind,blocking=reply.get('blocking_type'),reason='blocking popup consumer not qualified',
+                                      popup=seen[-1].get('popup_name'),detail=seen[-1].get('reason') or seen[-1].get('error'))); break
                     if 'cl29_reads' not in m4 and reply['turn'] >= 140 and not lab:
                         m4['cl29_reads'] = dict(turn=reply['turn'], **guarded(cl29.census, core, out, 'cl29_reads', cl29.READS,
                             'c=Players[0]:GetCapitalCity();cp=c:Plot();t=Teams[Players[0]:GetTeam()];o=-1;for p=1,62 do local x=Players[p] if x and x:IsAlive() and x:IsMajorCiv() then o=p;break end end', True))
@@ -692,6 +777,26 @@ def run(core, out, report, turns):
                 if not client_answer(core, out, row, state, speaker, request):
                     stop(dict(turn=reply['turn'], state=state, speaker=speaker, reason=row.get('stop'))); break
                 reply = core.json('end_turn_interactive', 90000)
+                row['continuation'] = dict(envelope={k:reply.get(k) for k in ('status','turn','decision_kind','blocking_type')},
+                                           legal=core.json('legal_commands'))
+                if state == 41:
+                    from state20 import DUMP
+                    pending = row['continuation']['legal'].get('diplomacy') or {}
+                    row['continuation']['scratch'] = core.execute(DUMP, 1)[0]
+                    row['continuation']['scratch_equal_to_refusal'] = row['continuation']['scratch'] == row['response']['scratch_after']
+                    if pending.get('state') != 13 or pending.get('from') != speaker:
+                        stop(dict(turn=reply['turn'],state=state,speaker=speaker,reason='state41 refusal did not retain the same speaker in explicit terminal state13')); break
+                    if not row['continuation']['scratch_equal_to_refusal']:
+                        stop(dict(turn=reply['turn'],state=state,speaker=speaker,reason='state41 cleared scratch changed before terminal state13 delivery')); break
+                    row['terminal13'] = dict(status='WAITING_FOR_EXPLICIT_ANSWER', pending=pending)
+                elif state == 13 and len(m4['decisions']) >= 2:
+                    offer = m4['decisions'][-2]
+                    if offer.get('state') == 41 and offer.get('speaker') == speaker:
+                        if not row['cl20_clear_items']['state_equal'] or row['command'] in [a['request'] for a in row['continuation']['legal']['commands']]:
+                            stop(dict(turn=reply['turn'],state=state,speaker=speaker,reason='terminal state13 did not preserve the cleared scratch or consume its explicit answer')); break
+                        offer['terminal13'] = dict(status='PASS', command=row['command'], response=row['response'], continuation=row['continuation'])
+                        cl3.write(out / 'state41-refusals.json', dict(qualified_positive=True, transition_complete=True,
+                            cases=offer['state41_refusals'], response=offer['response'], terminal13=offer['terminal13']))
             elif status == 'ok':
                 turn = reply['turn']
                 if turn == 140 and 'cl29_t140' not in m4 and not lab:
@@ -701,9 +806,11 @@ def run(core, out, report, turns):
                     print('CL29 T140', m4['cl29_t140'], flush=True)
                 if turn == 160 and 'cl31_t160' not in m4:
                     # CL31: the replay reaches CL30's T160 (state30-05's saved state, E:\civ5-cl30-20261021\work\state30-05\saves\T160.c5rt).
-                    t160 = state_hash(core, out, 'cl31_t160')
+                    t160 = state_hash(core, out, 'cl31_t160', keep=True)
                     m4['cl31_t160'] = dict(state=t160, equal_state30_05=t160['sha256'] == '08d245aed06ca78708438d1fa557c9c1c5c9ab69ce07fc94f17d03d8e1e4d0c0')
                     print('CL31 T160', m4['cl31_t160'], flush=True)
+                    if not m4['cl31_t160']['equal_state30_05']:
+                        stop(dict(turn=turn,reason='candidate prefix differs from accepted raw T160')); break
                 if turn >= target: break
                 if os.environ.get('CIV5_CL20_IDLE_CITIZENS') and 'idle_citizens' not in m4:
                     # CL20 (b) at idle: the CityView enter listener's call outside a returned choice (opt-in check).
@@ -763,6 +870,10 @@ def run(core, out, report, turns):
                         if kind_ is None or kind_ in [q['popup_info']['Type'] for q in met if q.get('popup_info')]: continue
                         met.append(guarded(cl29.splash_census, core, out, reply.get('turn'), record))
                         met[-1].setdefault('popup_info', cl29.popup_args(record))
+                        if met[-1].get('status') != 'PASS':
+                            stop(dict(turn=reply.get('turn'),reason='queued popup consumer not qualified',
+                                      popup=met[-1].get('popup_name'),detail=met[-1].get('reason') or met[-1].get('error'))); break
+                    if m4['status'] != 'RUNNING': break
                 if m4['turns'][-1]['seconds'] > 90: print('CL31 long AI turn', turn, m4['turns'][-1]['seconds'], flush=True)
                 segment('T%d->' % turn); print('M4 turn', m4['turns'][-1], flush=True)
             else:
@@ -794,7 +905,20 @@ def save(core, out, report, m4):
     m4['saved'] = dict(state=after['state'], observation_sha256=digest(after['observation']), file=cl3.info(checkpoint))
     cl3.write(out / 'saved-observation.json', after['observation'])
     saved_yields = core.execute(STATIC_YIELDS, 1)[0]
+    m4['saved_static_yields'] = saved_yields
+    # Capture the row-47 comparison before teardown; the fresh process starts only after this core closes.
+    cl3.signature(core.dll, 'civ5core_cl21_probe_recalculate_landmasses', c.c_int, [c.c_uint64])
+    core.checked(core.dll.civ5core_cl21_probe_recalculate_landmasses(core.handle))
+    m4['post_load_step'] = dict(state=state_hash(core, out, 'm4_post_load_step', keep=True),
+                                static_yields=core.execute(STATIC_YIELDS, 1)[0])
     print('M4 saved', m4['saved'], flush=True)
+    m4['status'] = 'SAVED'
+
+
+def finish_save(out, m4):
+    """Run the fresh reload after state20 has released its native engine slot."""
+    assert m4['status'] == 'SAVED'
+    checkpoint = Path(m4['saved']['file']['path'])
     name = out.name + '-reload'
     with (out / 'fresh-process.log').open('wb') as log:
         child = subprocess.run([sys.executable, '-B', str(Path(__file__).with_name('reload20.py')), '--name', name, '--source', str(out),
@@ -805,7 +929,7 @@ def save(core, out, report, m4):
     m4['reload_state_equal'] = fresh.get('state') == m4['saved']['state']
     m4['reload_observation_equal'] = fresh.get('observation_sha256') == m4['saved']['observation_sha256']
     if not m4['reload_observation_equal'] and fresh.get('observation') is not None:
-        saved = after['observation']; loaded = fresh['observation']
+        saved = cl3.read(out / 'saved-observation.json'); loaded = fresh['observation']
         m4['observation_differences'] = sorted(k for k in set(saved) | set(loaded) if saved.get(k) != loaded.get(k))
     kept = out / 'core' / 'state_cl10_m4_save_after.bin'; loaded = WORK / name / 'core' / 'state_cl10_reload.bin'
     if not m4['reload_state_equal'] and kept.is_file() and loaded.is_file():
@@ -813,25 +937,20 @@ def save(core, out, report, m4):
         print('M4 reload diff', {k: m4['reload_state_diff'][k] for k in ('changed_bytes', 'sections')}, flush=True)
     loaded_yields = fresh.get('static_yields') or []
     key = lambda r: (r['player'], r['city'])
-    before_y = {key(r): r for r in saved_yields}
+    before_y = {key(r): r for r in m4['saved_static_yields']}
     m4['static_yield_differences'] = [dict(player=r['player'], city=r['city'], name=r['name'],
         changed={i: [before_y[key(r)]['y'][i], v] for i, v in enumerate(r['y']) if before_y.get(key(r)) and before_y[key(r)]['y'][i] != v})
         for r in loaded_yields if before_y.get(key(r)) and before_y[key(r)]['y'] != r['y']]
     print('M4 static yields', m4['static_yield_differences'], flush=True)
     if not m4['reload_state_equal'] and loaded.is_file():
-        # CL21 item 1: the load path's map step (RecalculateLandmasses) once in this continuing game, after the save.
-        cl3.signature(core.dll, 'civ5core_cl21_probe_recalculate_landmasses', c.c_int, [c.c_uint64])
-        core.checked(core.dll.civ5core_cl21_probe_recalculate_landmasses(core.handle))
-        post = state_hash(core, out, 'm4_post_load_step', keep=True)
+        post = m4['post_load_step']['state']
         stepped = out / 'core' / 'state_cl10_m4_post_load_step.bin'
-        m4['post_load_step'] = dict(state=post, equal_to_reload=post == fresh.get('state'),
-            static_yields_equal_to_reload=core.execute(STATIC_YIELDS, 1)[0] == loaded_yields,
+        m4['post_load_step'].update(equal_to_reload=post == fresh.get('state'),
+            static_yields_equal_to_reload=m4['post_load_step']['static_yields'] == loaded_yields,
             diff_to_reload=None if post == fresh.get('state') else diff(stepped, loaded))
         print('M4 post-load step', {k: v for k, v in m4['post_load_step'].items() if k != 'diff_to_reload'}, flush=True)
-        if stepped.is_file(): stepped.unlink()
-    for path in (kept, loaded):
-        if path.is_file(): path.unlink()
     # CL21 row 47: reload equality = observation equal and the state dump equal to the continuing game after the load
     # path's post-load step (byte-equal without it, or equal once that step has run here).
     m4['reload_rule_equal'] = m4['reload_state_equal'] or bool((m4.get('post_load_step') or {}).get('equal_to_reload'))
-    m4['status'] = 'PASS' if child.returncode == 0 and m4['reload_rule_equal'] and m4['reload_observation_equal'] else 'FAIL'
+    m4['status'] = 'PASS' if child.returncode == 0 and m4['save_unchanged'] and m4['reload_rule_equal'] and m4['reload_observation_equal'] else 'FAIL'
+    cl3.write(out / 'm4.json', m4)

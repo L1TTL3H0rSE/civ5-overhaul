@@ -14,6 +14,35 @@ from common import WORK, cl3
 EXTRA = {4: ('diplo_vote',), 12: ('great_person_choice',), 17: ('maya_bonus_choice',), 18: ('faith_great_person_choice',),
          21: ('archaeology_choice',), 27: ('city_puppet', 'city_annex', 'city_raze', 'city_liberate')}
 
+# Installed popup handlers, not callers that merely queue the same popup type. GenericPopup
+# owns the PuppetCityPopup layout; its absent framework must not produce a successful census.
+POPUP_CONTEXTS = {
+    'CITY_CAPTURED': 'GenericPopup', 'CHOOSE_ARCHAEOLOGY': 'ChooseArchaeology',
+    'CHOOSE_FAITH_GREAT_PERSON': 'ChooseFaithGreatPerson', 'CHOOSE_FREE_GREAT_PERSON': 'ChooseFreeItem',
+    'CHOOSE_IDEOLOGY': 'ChooseIdeology', 'DIPLO_VOTE': 'DiploVotePopup', 'CHOOSE_MAYA_BONUS': 'ChooseMayaBonus',
+    'LEAGUE_OVERVIEW': 'LeagueOverview', 'FOUND_PANTHEON': 'ChoosePantheon', 'FOUND_RELIGION': 'ChooseReligion',
+    'MODDER_10': 'EventChoicePopup', 'MODDER_8': 'EventChoicePopupCity', 'MODDER_12': 'EspionageChoicePopup',
+    'CHOOSEPOLICY': 'SocialPolicyPopup', 'TECH_AWARD': 'TechAwardPopup', 'WHOS_WINNING': 'WhosWinningPopup',
+    'WONDER_COMPLETED_ACTIVE_PLAYER': 'WonderPopup', 'GOLDEN_AGE_REWARD': 'GoldenAgePopup', 'NEW_ERA': 'NewEraPopup',
+    'NATURAL_WONDER_REWARD': 'NaturalWonderPopup', 'GREAT_PERSON_REWARD': 'GreatPersonRewardPopup',
+    'CITY_STATE_DIPLO': 'CityStateDiploPopup', 'CITY_STATE_GREETING': 'CityStateDiploPopup', 'CITY_STATE_MESSAGE': 'CityStateDiploPopup',
+    'MODDER_9': 'EventPopup', 'MODDER_7': 'CityEventPopup', 'BARBARIAN_CAMP_REWARD': 'BarbarianCampPopup',
+    'GOODY_HUT_REWARD': 'GoodyHutPopup', 'TEXT': 'TextPopup', 'NOTIFICATION_LOG': 'NotificationLogPopup',
+}
+
+
+def delivery_problem(shown, target, loaded):
+    if not target: return 'popup consumer has not been qualified'
+    if not loaded or not loaded.get('ok'): return 'popup consumer did not load successfully'
+    if not shown.get('ok') or shown.get('listener_errors'): return 'popup dispatch or listener failed'
+    if shown.get('refused'): return 'popup native refused'
+    contexts = shown.get('contexts') or {}
+    if any(r.get('error_count', 0) or r.get('errors') or r.get('refused') for r in contexts.values()):
+        return 'popup census handler failed'
+    reached = contexts.get(target) or {}
+    if not reached.get('calls') or not reached.get('natives'): return 'popup consumer native chain was not reached'
+    return None
+
 
 def choose(legal, observation):
     """The CL5 policy's missing rows: one offered answer of the window's command type (city fate: puppet first)."""
@@ -33,6 +62,7 @@ def chain_delta(old, new):
         if r['calls'] == o.get('calls', 0): continue
         refused = {k: v - (o.get('refused') or {}).get(k, 0) for k, v in (r.get('refused') or {}).items() if v - (o.get('refused') or {}).get(k, 0)}
         rows[n] = dict(calls=r['calls'] - o.get('calls', 0), natives=r['natives'] - o.get('natives', 0), refused=refused,
+                       error_count=r.get('error_count', 0) - o.get('error_count', 0),
                        errors=(r.get('errors') or [])[len(o.get('errors') or []):])
     return rows
 
@@ -62,8 +92,8 @@ def popup_census(core, out, reply):
                           submitted=[json.loads(l)['request'] for l in log.read_text().splitlines()[lines:]] if log.is_file() else [])
     records = drain_all(core); popup = next((r for r in records if str(r.get('name', '')).endswith('AddPopup')), None)  # CL31: not ui.AddPopupText
     value = deliver(core, out, value, popup, clicked_before)
-    if value['status'] == 'STOPPED': return value
-    value['status'] = 'PASS' if value['click']['returned'] == 1 and value['window_refusals'] == 0 and value['state_equal'] else 'FAIL'
+    if value['status'] in ('STOPPED', 'NOT RUN'): return value
+    value['status'] = 'PASS' if value['status'] == 'PASS' and value['click']['returned'] == 1 else 'FAIL'
     print('CL29 popup', value['turn'], value['blocking'], value['popup_name'], value['status'], 'refusals', value['window_refusals'],
           {n: r['refused'] for n, r in value['delivery']['contexts'].items() if r['refused']}, flush=True)
     return value
@@ -94,13 +124,27 @@ def deliver(core, out, value, popup, clicked_before=None):
     value.update(delivery=shown, state_equal=before == after, state_before=before, state_after=after)
     refusals = sum(shown['refused'].values()) + sum(sum(r['refused'].values()) for r in shown['contexts'].values())
     value['window_refusals'] = refusals
-    value['status'] = 'PASS' if refusals == 0 and value['state_equal'] else 'FAIL'
+    target = POPUP_CONTEXTS.get(value['popup_name'].removeprefix('BUTTONPOPUP_'))
+    loaded = getattr(core, 'cl31_context_load', {}).get(target)
+    problem = delivery_problem(shown, target, loaded)
+    value.update(consumer=target, consumer_load=loaded, delivery_ok=problem is None, reason=problem)
+    value['status'] = ('NOT RUN' if not target or not loaded else 'FAIL') if problem else ('PASS' if value['state_equal'] else 'FAIL')
     return value
+
+
+MUTATIONS = ('Player.AddNotification',)
 
 
 def splash_census(core, out, turn, popup):
     """CL31 (rows 83/84): the first record of each non-blocking popup type met in a turn's callback stream."""
     value = deliver(core, out, dict(turn=turn, blocking=None, kind='queued'), popup)
+    # A splash's own original call may write game state (CP CityEventPopup.lua:140 owner:AddNotification, QUIRKS Q-100): the
+    # delivery still requires a healthy consumer. The trace identifies the mutation call,
+    # but does not independently attribute every changed state byte to that call.
+    names = (value.get('delivery') or {}).get('names') or {}
+    value['own_mutations'] = sorted(n for n in names if n in MUTATIONS)
+    if value.get('delivery_ok') and not value.get('state_equal') and value['own_mutations']:
+        value['status'] = 'PASS'; value['state_change'] = 'original popup called ' + ', '.join(value['own_mutations']) + '; exact byte attribution not established'
     print('CL31 queued popup', turn, value.get('popup_name'), value['status'], 'refusals', value.get('window_refusals'),
           {n: r['refused'] for n, r in (value.get('delivery') or {}).get('contexts', {}).items() if r['refused']}, flush=True)
     return value

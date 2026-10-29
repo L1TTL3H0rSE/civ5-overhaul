@@ -1,7 +1,8 @@
 -- CL15 harness for installed original UI Lua inside the probe root. Natives (Players, Teams, Game,
 -- Map, UI, Locale, PreGame, LuaTypes methods) are the core's real guarded functions; every call is
 -- traced with its outcome. Only presentation objects (Controls, ContextPtr, instance managers,
--- textures) are inert stand-ins: they hold no game state and never call a native.
+-- textures) hold no game state. CL31 tracked popup visibility synchronously invokes the
+-- installed show/hide handler, including its real native calls.
 CL15Trace = {}
 CL15Enumerate = false -- true: a refused native returns nil so later reads are reached (census only)
 local trace = CL15Trace
@@ -89,6 +90,29 @@ function CL15Context(name)
 	ctx.IsHidden = function(self) return self.__hidden == true end
 	ctx.GetID = function() return name end
 	return ctx
+end
+-- CL31: selected popup contexts use real visibility transitions. Their installed show/hide
+-- handler runs synchronously, including any native reads or notifications it performs.
+CL31Visibility = {}
+function CL31TrackVisibility(ctx)
+	local name = ctx:GetID()
+	assert(not CL31Visibility[name], 'popup visibility already tracked')
+	local row = {shows=0, hides=0, transitions={}}
+	CL31Visibility[name] = row
+	rawset(ctx, '__hidden', true)
+	ctx.SetHide = function(self, hide)
+		hide = hide and true or false
+		if rawget(self, '__hidden') == hide then return end
+		rawset(self, '__hidden', hide)
+		row[hide and 'hides' or 'shows'] = row[hide and 'hides' or 'shows'] + 1
+		row.transitions[#row.transitions+1] = {hidden=hide, trace_start=#CL15Trace}
+		local h = rawget(self, '__showhide')
+		if h then h(hide, false) end -- errors propagate to the measured caller
+	end
+end
+function CL31PopupVisibility(ctx, hide)
+	if CL31Visibility[ctx:GetID()] then ctx:SetHide(hide); return true end
+	return false
 end
 -- Synchronous event objects (listener order = registration order).
 local function eventTable(prefix)
@@ -297,7 +321,7 @@ end
 -- context, event and native; their errors stay inside the wrapper (the M3 contexts' dispatch is unchanged).
 CL21Chains = {}
 function CL21WrapEvents(env, name)
-	local row = {calls=0, natives=0, refused={}, names={}, errors={}}; CL21Chains[name] = row
+	local row = {calls=0, natives=0, refused={}, names={}, errors={}, error_count=0}; CL21Chains[name] = row
 	local function proxy(src)
 		return setmetatable({}, {__index=function(t, k)
 			local e = src[k]
@@ -309,7 +333,10 @@ function CL21WrapEvents(env, name)
 					local tr = CL15Trace[i]; row.natives = row.natives + 1; row.names[tr.name] = (row.names[tr.name] or 0) + 1
 					if not tr.ok then local key = k..' '..tr.name..': '..tostring(tr.error):sub(1,80); row.refused[key] = (row.refused[key] or 0) + 1 end
 				end
-				if not ok and #row.errors < 20 then row.errors[#row.errors+1] = k..': '..tostring(err):sub(1,200) end
+				if not ok then
+					row.error_count = row.error_count + 1
+					if #row.errors < 20 then row.errors[#row.errors+1] = k..': '..tostring(err):sub(1,200) end
+				end
 			end) end}, {__index=e, __call=function(_, ...) return e(...) end})
 			rawset(t, k, p); return p end})
 	end

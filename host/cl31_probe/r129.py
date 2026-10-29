@@ -225,6 +225,15 @@ def prepare(core,report,out):
         wrap=f'CL21WrapEvents(CL16Env_{name},{json.dumps(name)});' if (name,path) in chains else ''
         setup['context_load'][name]=core.execute(f'CL16Env_{name}=CL15Environment({json.dumps(name)});CL16Env_{name}.L=Locale.ConvertTextKey;{wrap}'
             f'local ok,err=pcall(CL15LoadFile,{json.dumps(str(path))},CL16Env_{name});return {{ok=ok,err=tostring(err)}}',1)[0]
+    # Keep the complete TradeLogic helper bodies and its real hide handler for the state-41 refusal.
+    trade = EUI/'TradeLogic.lua'
+    setup['context_sources']['TradeLogic'] = cl3.info(trade)
+    setup['context_load']['TradeLogic'] = core.execute('CL31Trade=CL15Environment("TradeLogic");'
+        f'local ok,err=pcall(CL15LoadFile,{json.dumps(str(trade))},CL31Trade);return {{ok=ok,err=tostring(err)}}',1)[0]
+    assert setup['context_load']['TradeLogic']['ok'], setup['context_load']['TradeLogic']
+    core.cl31_context_load = setup['context_load']
+    core.execute('CL31TrackVisibility(CL31Trade.ContextPtr);local queue=UIManager.QueuePopup;'
+        'function UIManager:QueuePopup(ctx,...) if CL31PopupVisibility(ctx,false) then return end;return queue(self,ctx,...) end')
     # EUI defers CityView/TopPanel bodies to SequenceGameInitComplete (fired once at startup).
     setup['cityview_load']=core.execute('''CL15CityEnv=CL16Env_CityView
         local ok2,err2=pcall(Events.SequenceGameInitComplete)
@@ -330,7 +339,7 @@ def run(core,out,report):
         # NotificationPanel (leave leader mode -> UpdateCivList). DequeuePopup runs the context's hide handler.
         rows=tail.setdefault('cl16',[])
         core.execute('''CL16Dequeued={}
-            function UIManager:DequeuePopup(ctx) CL16Dequeued[#CL16Dequeued+1]=ctx:GetID();local h=rawget(ctx,'__showhide');if h then h(true,false) end end''')
+            function UIManager:DequeuePopup(ctx) CL16Dequeued[#CL16Dequeued+1]=ctx:GetID();if CL31PopupVisibility(ctx,true) then return end;local h=rawget(ctx,'__showhide');if h then h(true,false) end end''')
         requests=out/'core/core_requests.jsonl'
         def count():return len(requests.read_text().splitlines()) if requests.exists() else 0
         def cl16(label,lua):

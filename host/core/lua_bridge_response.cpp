@@ -8,14 +8,17 @@ bool cl8StageAnswer(const char* type,int choice,int giver) {
     if(!response.active) return false;
     requireCore(response.type.empty(),"a pending response may submit exactly one command");
     requireCore(!response.clear || (!strcmp(type,"diplomacy_choice") && choice==0
-        && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER),"staged ClearItems must end in refusal of the pending offer");
+        && (g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER)),
+        "staged ClearItems must end in refusal of the pending offer");
     response.type=type; response.choice=choice; response.giver=giver; return true;
 }
 bool cl8StageClear(lua_State* L,const char* type,const char* name) {
     Cl8PendingResponse& response=core->engine.response;
     if(!response.active || strcmp(type,"Deal") || strcmp(name,"ClearItems")) return false;
+    // CL31 (state31-04 T170): EUI TradeLogic OnBack clears the scratch deal first for an AI generous offer too (TradeLogic.lua:530).
     requireCore(!response.clear && response.type.empty() && lua_gettop(L)==1
-        && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER,"ClearItems is only an original offer-refusal preparation");
+        && (g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_OFFER || g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER),
+        "ClearItems is only an original offer-refusal preparation");
     CvInterfacePtr<ICvDeal1> scratch(core->engine.ui.GetScratchDeal());
     core->context->GetScriptSystemUtility()->PushCvDealInstance(L,scratch.get());
     bool same=lua_rawequal(L,1,-1)!=0; lua_pop(L,1);

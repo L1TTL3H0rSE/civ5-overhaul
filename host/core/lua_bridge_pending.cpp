@@ -352,6 +352,9 @@ void cl8NativeAnswer(lua_State* L,const std::string& type,const char* name) {
         if(event==FROM_UI_DIPLO_EVENT_WORK_WITH_US_RESPONSE && g.diplomacyState==DIPLO_UI_STATE_DISCUSS_WORK_WITH_US && b==0) choice=a;
         if(event==FROM_UI_DIPLO_EVENT_COOP_WAR_RESPONSE && g.diplomacyState==DIPLO_UI_STATE_DISCUSS_COOP_WAR && b==g.diplomacyTarget) choice=a;
         if(event==FROM_UI_DIPLO_EVENT_MEAN_RESPONSE && g.diplomacyState==DIPLO_UI_STATE_BLANK_DISCUSSION_MEAN_HUMAN && a==0 && b==0) choice=2;
+        // CL31 (state31-03 T170): EUI TradeLogic OnBack refusing an AI generous offer (TradeLogic.lua:553-559) -> the R6 row's
+        // refusal (choice 0); the core recomputes the deal value on the cleared scratch deal (trade.h), as OnBack does.
+        if(event==FROM_UI_DIPLO_EVENT_REQUEST_HUMAN_REFUSAL && g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER && b==0) choice=0;
         requireCore(choice>=0,"original diplomacy event is not an offered pending answer");
         cl8Answer("diplomacy_choice",choice); return;
     }
@@ -430,6 +433,7 @@ int cl8NativeCall(lua_State* L) {
             // scratch deal (receiver or argument) observe what the original's nested chain observes.
             if(core->engine.response.active && core->engine.response.clear)
                 requireCore((!strcmp(type,"Player") && !strcmp(name,"DoTradeScreenClosed"))
+                    || (g.diplomacyState==DIPLO_UI_STATE_TRADE_AI_MAKES_GENEROUS_OFFER && !strcmp(type,"Game") && !strcmp(name,"DoFromUIDiploEvent"))
                     || (strcmp(type,"Deal") ? (cl8ReadAllowed(type,name) || cl12CallbackRead(type,name)
                         || (!strcmp(type,"Player") && (!strcmp(name,"GetEspionageSpies")
                             // CL14: CityStateStatusHelper.lua:203 (civ-list minor rows); a CL10 cache read

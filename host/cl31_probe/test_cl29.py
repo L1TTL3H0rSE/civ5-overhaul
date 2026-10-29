@@ -1,5 +1,5 @@
 """CL29 static checks: the core's CL29 provider lists against CL28's 70 own gaps of the blocking windows, and the probe's
-policy rows. Run: python -B -m unittest host.cl30_probe.test_cl29 (from the worktree root)."""
+policy rows and popup acceptance. Run: python -B -m unittest host.cl31_probe.test_cl29 (from the worktree root)."""
 import json
 import re
 import sys
@@ -67,18 +67,62 @@ class Coverage(unittest.TestCase):
         self.assertEqual(coverage()['extra'], [])
 
 
+def probe_module():
+    sys.path.insert(0, str(Path(__file__).parent))
+    import importlib, types
+    sys.modules.setdefault('m4', types.SimpleNamespace(TRACE_SINCE='', mark=None, state_hash=None, drain_all=None))
+    sys.modules.setdefault('common', types.SimpleNamespace(WORK=None, cl3=None))
+    return importlib.import_module('cl29')
+
+
 class Policy(unittest.TestCase):
     def test_choose(self):
-        sys.path.insert(0, str(Path(__file__).parent))
-        import importlib, types
-        sys.modules.setdefault('m4', types.SimpleNamespace(TRACE_SINCE='', mark=None, state_hash=None, drain_all=None))
-        sys.modules.setdefault('common', types.SimpleNamespace(WORK=None, cl3=None))
-        cl29 = importlib.import_module('cl29')
+        cl29 = probe_module()
         legal = dict(commands=[dict(type='city_raze', symbol='-', unit=5, x=-1, y=-1), dict(type='city_puppet', symbol='-', unit=5, x=-1, y=-1),
                                dict(type='archaeology_choice', symbol='-', unit=-1, x=2, y=-1), dict(type='archaeology_choice', symbol='-', unit=-1, x=1, y=-1)])
         self.assertEqual(cl29.choose(legal, dict(mandatory=dict(blocking_type=27)))['type'], 'city_puppet')
         self.assertEqual(cl29.choose(legal, dict(mandatory=dict(blocking_type=21)))['x'], 1)
         self.assertIsNone(cl29.choose(legal, dict(mandatory=dict(blocking_type=4))))
+
+
+class PopupAcceptance(unittest.TestCase):
+    def setUp(self):
+        self.probe = probe_module()
+        self.shown = dict(ok=True, listener_errors=[], refused={},
+                          contexts={'EventChoicePopup': dict(calls=1, natives=4, errors=[], error_count=0, refused={})})
+
+    def problem(self):
+        return self.probe.delivery_problem(self.shown, 'EventChoicePopup', {'ok': True})
+
+    def test_complete_consumer_census(self):
+        self.assertIsNone(self.problem())
+
+    def test_failed_or_absent_consumer_load(self):
+        for load in (None, {'ok': False}):
+            self.assertIsNotNone(self.probe.delivery_problem(self.shown, 'EventChoicePopup', load))
+
+    def test_unknown_consumer(self):
+        self.assertIsNotNone(self.probe.delivery_problem(self.shown, None, {'ok': True}))
+
+    def test_dispatch_and_listener_errors(self):
+        self.shown['ok'] = False
+        self.assertIsNotNone(self.problem())
+        self.shown.update(ok=True, listener_errors=['real handler failed'])
+        self.assertIsNotNone(self.problem())
+
+    def test_error_after_detail_list_cap(self):
+        self.shown['contexts']['EventChoicePopup']['error_count'] = 1
+        self.assertIsNotNone(self.problem())
+
+    def test_missing_or_empty_native_chain(self):
+        self.shown['contexts']['EventChoicePopup']['natives'] = 0
+        self.assertIsNotNone(self.problem())
+        self.shown['contexts'] = {}
+        self.assertIsNotNone(self.problem())
+
+    def test_native_refusal(self):
+        self.shown['refused'] = {'Player.ChangeGold': 1}
+        self.assertIsNotNone(self.problem())
 
 
 if __name__ == '__main__':

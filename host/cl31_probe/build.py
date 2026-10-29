@@ -12,5 +12,5 @@ if '--name' in sys.argv and sys.argv[sys.argv.index('--name')+1].startswith('fin
         time.sleep(60)
 from common import commit_sample
 commit_sample('build before '+' '.join(sys.argv[1:]))
-try:main(('db_x64', 'r1_lua-link', 'r1_sqlite-link'), 'cl31_probe')
+try:main(('save', 'db_x64', 'r1_lua-link', 'r1_sqlite-link'), 'cl31_probe')
 finally:commit_sample('build after '+' '.join(sys.argv[1:]))

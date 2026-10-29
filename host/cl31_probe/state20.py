@@ -183,8 +183,12 @@ def main():
     parser.add_argument('--harness-busy',action='store_true',help='CL20 baseline: keep the harness IsGameCoreBusy (constant false)')
     parser.add_argument('--chains',action='store_true',help='CL21 item 4: load the C5o chain contexts outside M3 (census listeners)')
     parser.add_argument('--m4',type=int,default=0,help='CL20: M4 turns after H130 (10 = T130..T140), then save and fresh-process reload')
+    parser.add_argument('--resume',type=Path,help='CL31 item 2: a private save (c5rt) loaded as the client does (civ5core_load_private), the client contexts, then M4 for --m4 turns, save and fresh-process reload')
+    parser.add_argument('--resume-mods',type=Path,help='the mods.json of the run that wrote the --resume save')
     parser.add_argument('--lab',choices=sorted(LABS),help='CL31 item 1: a lab copy of astra-cl0 T139 (LG1 map), the client contexts, then M4 for --m4 turns (no save)')
-    args=parser.parse_args();configure()
+    args=parser.parse_args()
+    if args.resume and not args.resume_mods:parser.error('--resume requires --resume-mods')
+    configure()
     os.environ.update(CIV5_CL10_READ_LAB='1',CIV5_CL12_READ_LAB='1',CIV5_STATE_DUMP='1')
     for key in ('CIV5_CL7_LAB_CASE','CIV5_CL5_LAB_CASE','CIV5_CL9_LAB_CASE','CIV5_R12_LAB_SCRIPT','CIV5_R12_LAB_CASE','CIV5_CL31_LAB'):os.environ.pop(key,None)
     if args.frames_only:os.environ['CIV5_CL12_RESUME_LAB']='1'
@@ -195,10 +199,23 @@ def main():
         if not save.exists():copy(LAB_SAVE,save,[])
         os.environ.update(LABS[args.lab],CIV5_CL31_LAB='1')
         if 'CIV5_R12_LAB_CASE' in LABS[args.lab]:os.environ['CIV5_R12_LAB_SCRIPT']=str(ROOT/'host/fixtures/cl31_popup_labs.lua')
-    mods=out/'mods.json';cl3.write(mods,cl3.registry(save))
+    mods=out/'mods.json'
+    if args.resume:
+        # CL31: the save, its metadata and journals copied by hash into this run's inputs (the source run stays read only).
+        source=args.resume.resolve();target=(WORK/'inputs'/(source.parent.parent.name+'-'+source.stem)).resolve();receipts=[]
+        for path in [source,source.with_name(source.name+'.metadata')]+sorted(source.with_name(source.name+'.journals').glob('*')):
+            copied=target/path.relative_to(source.parent)
+            if copied.exists():
+                original,actual=cl3.info(path),cl3.info(copied)
+                assert (original['sha256'],original['bytes'])==(actual['sha256'],actual['bytes']),('resume copy differs',path,copied)
+                receipts.append(dict(source_before=original,source_after=cl3.info(path),copy=actual,reused=True))
+            else:copy(path,copied,receipts)
+        save=target/source.name;copy(args.resume_mods,mods,receipts)
+    else:cl3.write(mods,cl3.registry(save))
     report=dict(status='RUNNING',input=cl3.info(save),started=time.time(),spy_fixture=args.spy_fixture,
         scratch_fixture=args.scratch_fixture,frames_only=args.frames_only,decisions=[],
         binaries=[cl3.info(BUNDLE/n) for n in ('civ5core64.dll','CvGameCore_Expansion2.dll','civ5host64.exe','r1_lua.dll')])
+    if args.resume:report['resume_copy_receipts']=receipts
     report['tutorial_settings_copy']=[]
     copy(ROOT/'host/work/historical/r12/tutorial-02/UserSettings.ini',out/'UserSettings.ini',report['tutorial_settings_copy'])
     core=Probe(BUNDLE.resolve(),out);core.mandatory=True;core.cl18_last_selected=args.last_selected;report['last_selected']=args.last_selected
@@ -228,8 +245,10 @@ def main():
     cl3.signature(core.dll,'civ5core_lua_choice_response',c.c_char_p,[c.c_uint64,c.c_void_p,c.c_int])
     cl3.signature(core.dll,'civ5core_set_tutorial_settings',c.c_int,[c.c_uint64,c.c_char_p])
     original_load=core.dll.civ5core_load_save
+    if args.resume:cl3.signature(core.dll,'civ5core_load_private',c.c_int,[c.c_uint64,c.c_char_p,c.c_char_p])
     def configured_load(handle,path):
         core.checked(core.dll.civ5core_set_tutorial_settings(handle,cl3.encoded(out/'UserSettings.ini')))
+        if args.resume:return core.dll.civ5core_load_private(handle,cl3.encoded(save.parent),path)  # the C7d fresh load (reload20)
         return original_load(handle,path)
     core.dll.civ5core_load_save=configured_load
     cl3.signature(core.dll,'civ5core_cl10_probe_snapshot',c.c_int,[c.c_uint64,c.c_char_p])
@@ -239,6 +258,9 @@ def main():
         return out/'core'/('state_cl10_'+label+'.bin')
     try:
         report['load']=core.open(out/'core',save,mods)
+        if args.resume:
+            # CL31: the loaded state before any client context runs (compare: the bare fresh reload, reload20.py).
+            import m4;report['resume_loaded_state']=m4.state_hash(core,out,'cl31_resume_loaded',keep=True);print('CL31 loaded',report['resume_loaded_state'],flush=True)
         native=loaded_gamecore()
         if hasattr(native,'Civ5CL12ResumeRead'):
             cl3.signature(native,'Civ5CL12ResumeRead',c.c_char_p,[])
@@ -288,6 +310,19 @@ def main():
             value=core.execute('local p=CL20Progress;CL20Progress={calls=0,rows={},update_ticks=0,update_refusals=0,busy_true=0};return p',1)[0]
             value['label']=label;report['cl20_progress'].append(value);print('CL20 progress',label,{k:value.get(k) for k in ('calls','busy_true','update_ticks','update_refusals')},flush=True)
         core.cl20_progress_segment=progress_segment
+        if args.resume or args.lab:
+            # CL31: as R129 sets it on the T128 path (r129.py CL16): the client's DequeuePopup runs the context's hide handler
+            # (the probe's earlier stub asserted a queued context; TechTree's CloseTechTree dequeues one never queued here).
+            core.execute('''CL16Dequeued={}
+            function UIManager:DequeuePopup(ctx) CL16Dequeued[#CL16Dequeued+1]=ctx:GetID();if CL31PopupVisibility(ctx,true) then return end;local h=rawget(ctx,'__showhide');if h then h(true,false) end end''')
+        if args.resume:
+            # CL31 item 2: the long game continued from the loaded save (idle at its turn) on the client path.
+            import m4
+            report['resume']=dict(save=cl3.info(save),source=str(args.resume),turn=core.json('observe').get('turn'))
+            core.cl20_last_reply=dict(status='ok',turn=report['resume']['turn'])
+            report['m4']=m4.run(core,out,report,args.m4)
+            report['status']='PASS' if report['m4'].get('status')=='PASS' else 'FAIL'
+            return
         if args.lab:
             # CL31 item 1: the lab's own step (a legal command of the case), then the M4 loop from idle T139 (census from T139).
             import m4
@@ -434,7 +469,12 @@ def main():
     except Exception as error:
         report.update(status='FAIL',error=str(error)[:2000]);raise
     finally:
-        core.close();assert cl3.info(save)==report['input'];report['finished']=time.time();cl3.write(out/'run.json',report)
+        core.close()
+        if (report.get('m4') or {}).get('status') == 'SAVED':
+            import m4
+            m4.finish_save(out, report['m4'])
+            report['status'] = report['m4']['status']
+        assert cl3.info(save)==report['input'];report['finished']=time.time();cl3.write(out/'run.json',report)
     print(report['status'],args.name)
 
 
