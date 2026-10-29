@@ -1,8 +1,37 @@
 """Admission regressions: an incomplete or failed interactive cycle must never pass."""
 import copy
+from pathlib import Path
+from types import SimpleNamespace
 import unittest
+from unittest import mock
 
-from play_smoke import admission
+from play_smoke import admission, play_command
+
+
+class CommandTests(unittest.TestCase):
+    def setUp(self):
+        self.args = SimpleNamespace(data=Path('E:/play'), saves=Path('E:/saves'), cap_gb=8,
+                                    bundle=None, bundle_dir=None)
+
+    def test_default_launch_does_not_override_resolver(self):
+        with mock.patch('play_smoke.play.latest_bundle', return_value='cl30-r1') as latest:
+            command, tag = play_command(self.args, [])
+        latest.assert_called_once_with()
+        self.assertEqual(tag, 'cl30-r1')
+        self.assertNotIn('--bundle', command)
+        self.assertNotIn('--bundle-dir', command)
+        self.assertEqual(command[command.index('--memory-cap-mb') + 1], '8192')
+
+    def test_explicit_bundle_and_candidate_keep_their_paths(self):
+        for bundle, folder, flag, value in [('cl30-r1', None, '--bundle', 'cl30-r1'),
+                (None, Path('E:/candidate/cl30-c5z-header'), '--bundle-dir', str(Path('E:/candidate/cl30-c5z-header')))]:
+            with self.subTest(flag=flag), mock.patch('play_smoke.play.latest_bundle') as latest:
+                self.args.bundle, self.args.bundle_dir = bundle, folder
+                command, tag = play_command(self.args, ['--save', 'Chosen'])
+                latest.assert_not_called()
+                self.assertEqual(tag, folder.name if folder else bundle)
+                self.assertEqual(command[command.index(flag) + 1], value)
+                self.assertEqual(command[command.index('--save') + 1], 'Chosen')
 
 
 class AdmissionTests(unittest.TestCase):

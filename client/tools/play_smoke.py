@@ -27,6 +27,8 @@ import subprocess
 import sys
 import time
 
+import play
+
 REPO = Path(__file__).resolve().parents[2]
 user32 = ctypes.WinDLL('user32', use_last_error=True)
 user32.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
@@ -196,22 +198,30 @@ def front_load(win, name, back_escape=False):
     win.press('loadmenu.xml', 'StartButton')
 
 
+def play_command(args, extra):
+    tag = args.bundle_dir.name if args.bundle_dir else args.bundle or play.latest_bundle()
+    command = [sys.executable, '-B', str(REPO / 'client/tools/play.py'), '--data', str(args.data), '--saves', str(args.saves),
+               '--memory-cap-mb', str(int(args.cap_gb * 1024))] + extra
+    if args.bundle_dir:
+        command += ['--bundle-dir', str(args.bundle_dir)]
+    elif args.bundle:
+        command += ['--bundle', args.bundle]
+    # Resolve only for output discovery; the default launch itself must exercise play.py's resolver.
+    return command, tag
+
+
 def run_pass(args, label, extra, script):
-    data, tag = args.data, args.bundle
+    command, tag = play_command(args, extra)
+    data = args.data
     out = (data / tag / 'out').resolve()
     for stale in ('play-state.json', 'play-shot.txt'):
         (out / stale).unlink(missing_ok=True)
     env = dict(os.environ, CIV5_PLAY_STATE='1')
-    command = [sys.executable, '-B', str(REPO / 'client/tools/play.py'), '--data', str(data), '--saves', str(args.saves), '--bundle', tag,
-               '--memory-cap-mb', str(int(args.cap_gb * 1024))] + extra
-    if getattr(args, 'bundle_dir', None):
-        at = command.index('--bundle'); del command[at:at+2]
-        command += ['--bundle-dir', str(args.bundle_dir)]
     began = time.time()
     output_path = data / ('smoke-' + args.label + '-' + label + '.log')
     output_stream = output_path.open('x', encoding='utf-8')
     proc = subprocess.Popen(command, cwd=REPO, env=env, stdout=output_stream, stderr=subprocess.STDOUT, text=True)
-    log, result = [], dict(label=label, command=command)
+    log, result = [], dict(label=label, command=command, bundle_tag=tag)
     # the run directory's client/out holds the state file; find it once the client publishes it
     run_out, win = None, None
     try:
@@ -319,16 +329,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--data', type=Path, required=True)
     parser.add_argument('--saves', type=Path, required=True)
-    parser.add_argument('--bundle', default='cl30')
-    parser.add_argument('--bundle-dir', type=Path, help='explicit verified candidate bundle; its directory name is the data tag')
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument('--bundle', help='explicit published bundle; omitted by default to exercise play.py selection')
+    selection.add_argument('--bundle-dir', type=Path, help='explicit verified candidate bundle; its directory name is the data tag')
     parser.add_argument('--save', help='pass-1 save (default: the owner save copy in the save root imports)')
     parser.add_argument('--label', required=True)
     parser.add_argument('--previews', type=Path)
     parser.add_argument('--cap-gb', type=float, default=8.0)
     parser.add_argument('--compare', type=Path, help='require identical decision journals to this completed smoke report')
     args = parser.parse_args()
-    if args.bundle_dir:
-        args.bundle = args.bundle_dir.name
     save_name = 'C5z smoke ' + args.label + ' ' + time.strftime('%H%M%S')
     first = args.save or str(args.saves / 'imports' / 'AutoSave_Post_0128 BC-0800.Civ5Save')
     report = dict(schema='C5z-play-smoke-1', label=args.label, previews=[])
