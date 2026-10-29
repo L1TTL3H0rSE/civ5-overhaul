@@ -101,7 +101,11 @@ std::string privateJsonText(const std::string& text) {
 }
 void privateOriginalMetadata(Reader& reader,PrivateSaveHeader& header) {
     header.metadata["GameVersion"]=privateOriginalString(reader);header.metadata["Build"]=privateOriginalString(reader);
-    header.turn=reader.u32();reader.skip(1);
+    header.turn=reader.u32();
+    if(!reader.need(1)) throw std::runtime_error("original-save game type is truncated");
+    unsigned value=reader.d[reader.o++];char gameType[8];
+    sprintf(gameType,"%d",value<128?(int)value:(int)value-256);
+    header.metadata["GameType"]=gameType;
     if(!reader.ok || header.turn>INT_MAX) throw std::runtime_error("original-save turn is outside int32");
     const char* fields[]={"PlayerCivilization","Difficulty","StartEra","CurrentEra","GameSpeed","WorldSize","MapScript"};
     for(unsigned i=0;i<sizeof fields/sizeof *fields;++i) header.metadata[fields[i]]=privateOriginalString(reader);
