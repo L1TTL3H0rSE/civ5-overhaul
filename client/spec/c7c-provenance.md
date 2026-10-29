@@ -1,5 +1,25 @@
 # C7c provenance and qualification
 
+## 29 October: bounded original-header GameType dependency
+
+The layout8 clarification in `c7c-handoff.md` was established by a targeted
+reader/field-accessor/wrapper analysis of the same original EXE hash listed
+below. Two read-only, no-analysis Ghidra runs exported six functions, each
+under fresh resource gates. Root independently checked the assembly chain,
+signed read width and the incompatible older-layout branch. Only layout8 is
+admitted by this addition. Public enum declarations support names and values,
+but do not independently establish the outer-header location.
+
+The owner save hash `613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`
+was read and rehashed unchanged. Local checks covered seven byte values,
+short prefixes, different string lengths and malformed framing. They are not
+native malformed-save behavior or consumer acceptance. Private evidence SHA256:
+`d1275726190dcee5cbb0d89dad1c2d96d7556700f08f9809254f67d98e8acf3c`;
+reviewed source-only draft SHA256:
+`e045ce6b82eac3aac9f690dbd7e0fa314fe72e8264acf8ba7a4e205d949148be`.
+Earlier statements below about unread save contents describe the original
+C7c investigation, not this separately scoped follow-up.
+
 **ANALYST under mandate14a. Implementers receive client/spec only.** This
 checkout started clean on `codex/C7c` from main
 `e3c2b87d39cd430b8f4e641133ee3b10b6cdae5f`. It remains an analyst checkout;

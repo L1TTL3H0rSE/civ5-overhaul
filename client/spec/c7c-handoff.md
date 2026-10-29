@@ -39,6 +39,37 @@ Headers have thirteen projected fields and no thumbnail; preview uses source
 civilization/map art. Cloud writers use the precise wrapped-arithmetic gate in
 C7-SAVEFILES-16; an imagined general free-space comparison would differ.
 
+### Original layout-8 header GameType (29 October)
+
+The existing original-save header service must supply the missing `GameType`
+to `PreGame.GetFileHeader`. For supported layout8, read one signed 8-bit integer
+immediately after the 32-bit turn, following the two length-prefixed GameVersion
+and Build strings and before PlayerCivilization. Its location follows parsed
+lengths. Sign-extend to the exposed integer; do not infer it from a directory,
+profile or filename, use a fixed owner-specific position, or substitute zero.
+Keep existing layout8 and complete-header validation; no new layouts are admitted.
+
+`GameTypes` in public `CvEnums.h` defines none=-1, single-player=0, network=1,
+hotseat=2 and email=3. This is distinct from new/loaded `GameStartTypes`.
+The field accessor preserves unknown signed values without clamping; they do
+not establish load eligibility. The measured owner save SHA256
+`613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff`
+contains GameType0. This is an observation of that input, not a default.
+
+Required cases for the real header service: `00 -> 0`, `01 -> 1`, `02 -> 2`,
+`03 -> 3`, `7f -> 127`, `80 -> -128`, `ff -> -1`; varied version/build lengths
+must move the field without changing the value. Missing field bytes, truncated
+lengths/strings/turn, unsupported layouts, unreadable files and invalid complete
+headers retain the existing failed-header path (zero Lua results), never a
+successful single-player header. Preserve all downstream string/list/bounds checks.
+These negative cases specify fail-closed service behavior; malformed-save
+behavior in the original executable has not been measured.
+
+Acceptance remains host header -> client `PreGame.GetFileHeader` -> actual
+MainMenu/SinglePlayer/LoadMenu listing and selection of the owner save. Static
+qualification and local prefix checks do not establish this integration or its
+visual result. This closes one C5z dependency, not the save/load task itself.
+
 ## Mandatory choices: expected results
 
 The abbreviations READBACK and POPUP-PRODUCERS below refer to named integration
