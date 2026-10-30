@@ -100,7 +100,8 @@ The source checkpoint adds only the existing C7c-qualified `game/Assets/Gameplay
 profile's include roots. The M1 manifest still verifies its 2333 bytes and SHA256
 `dc0377b7872ea2f6ec82362955efcc6218425385f8f3aa0fa5c52cc60951e5ea`; ordinary M1 and loaded-world source envelopes are
 unchanged. Its focused cold-front self-test retains nil ScratchDeal, absent loaded world/core and refused SelectUnit.
-This addition is not yet built or native-tested. SaveMenu metadata question-mark placeholders remain a visual limitation.
+This addition was unbuilt at the recovery checkpoint; the 30 October build and cold native self-test now pass (Q11).
+SaveMenu metadata question-mark placeholders remain a visual limitation.
 
 The smoke now permits an ordinary bootstrap End Turn only when a pinned initial observation proves zero movement for
 every own unit and all visible-unit probes select their unit without a legal move. It then requires an offered move,
@@ -113,6 +114,25 @@ file hashes, the run's Lua copy and m2-core's core/gamecore/Lua hashes in all fo
 and decisions. Paths and bundle tags may differ; native bytes may not. Movement is tied to its exact decision sequence
 and target coordinates, not merely to another move by that unit during the same turn.
 
-Post-reboot recovery work is source-only: no native process, compiler or GPU run. All 150 C++ inputs matched build11
+The 29 October post-reboot recovery work was source-only: no native process, compiler or GPU run. All 150 C++ inputs matched build11
 before the bounded MapUtilities change; all 23 WIP files were valid UTF-8 without NUL. Fresh recovery pins and light
 test results are stored under `E:\civ5-c5z-20261021\resume-20261029\recovery-source-*`. C5z remains incomplete.
+
+## Q11 — 30 October smoke sender DPI mismatch (automation)
+
+Frozen 319332f built successfully as client `0c9d3a5207b1557b0fd4afcbe673934c63cff17ce852e14d4ffa4d0a288f28e7`;
+its cold native self-test passes, including MapUtilities and absent loaded-state/core guards. Candidate-01 then failed
+before opening the core: one posted MainMenu SinglePlayer click did not invoke its callback. A separate opt-in diagnostic
+build measured the cause at DPI 168 (175%): the sender recorded `[1918,797]`, but both received mouse messages contained
+`[3357,1395]`. The actual client rectangle remained 3834×2120. After conversion to logical coordinates, the point missed
+the button and `armed` stayed false. Input acknowledgement alone did not establish a successful click; the smoke failed.
+
+Only the smoke sender changes: `Window.post` temporarily adopts the target HWND's DPI awareness context, posts the same
+coordinates, and restores its previous context in `finally`. API failures remain failures, including under Python `-O`.
+The same diagnostic EXE then received exact DOWN/UP `[1918,797]`, observed `armed` false→true→false, invoked the original
+SinglePlayer callback once and opened SinglePlayer. Sender context was restored and the process closed with exit 0;
+the core was not opened. Twelve smoke tests pass in normal and optimized Python. Diagnostic C++ changes were preserved
+outside git and removed from product sources; the accepted native EXE and build receipt are unchanged.
+
+Evidence: `E:\civ5-c5z-20261021\resume-20261030\front-input-01\diagnosis.json`, `sender-fix-v2.json`, and
+`proof\receipt.json`. This closes the measured automation blocker; the full gameplay/save/reload pair remains pending.

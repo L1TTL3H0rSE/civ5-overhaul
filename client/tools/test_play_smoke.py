@@ -6,7 +6,47 @@ from types import SimpleNamespace
 import unittest
 from unittest import mock
 
-from play_smoke import admission, play_command, repeat_equal, verified_bundle_identity
+from play_smoke import Window, admission, play_command, repeat_equal, verified_bundle_identity
+
+
+class InputTests(unittest.TestCase):
+    def test_post_preserves_client_pixels_at_175_percent_dpi_and_restores_sender(self):
+        current, received = [1], []
+        def set_context(value):
+            previous, current[0] = current[0], value
+            return previous
+        def post(hwnd, message, wparam, lparam):
+            x, y = lparam & 65535, lparam >> 16
+            received.append((x, y) if current[0] == 2 else (round(x * 1.75), round(y * 1.75)))
+            return True
+        api = SimpleNamespace(IsWindow=lambda hwnd: True, GetWindowDpiAwarenessContext=lambda hwnd: 2,
+                              SetThreadDpiAwarenessContext=set_context, PostMessageW=post)
+        window = Window(Path('unused'), []); window.hwnd = 123
+        with mock.patch('play_smoke.user32', api):
+            window.post(0x201, 1, (797 << 16) | 1918)
+            self.assertEqual(current, [1])
+            window.post(0x202, 0, (797 << 16) | 1918)
+        self.assertEqual(received, [(1918, 797), (1918, 797)])
+        self.assertEqual(current, [1])
+
+    def test_post_restores_context_on_failure_and_refuses_missing_context(self):
+        window = Window(Path('unused'), []); window.hwnd = 123
+        api = mock.Mock()
+        api.IsWindow.return_value = True
+        api.GetWindowDpiAwarenessContext.return_value = 2
+        api.SetThreadDpiAwarenessContext.side_effect = [1, 2]
+        api.PostMessageW.return_value = False
+        with mock.patch('play_smoke.user32', api):
+            with self.assertRaisesRegex(AssertionError, 'PostMessageW failed'):
+                window.post(0x201)
+        self.assertEqual(api.SetThreadDpiAwarenessContext.call_args_list, [mock.call(2), mock.call(1)])
+        for context, previous, reason in [(None, 1, 'context unavailable'), (2, None, 'cannot match')]:
+            api.reset_mock(); api.GetWindowDpiAwarenessContext.return_value = context
+            api.SetThreadDpiAwarenessContext.side_effect = None
+            api.SetThreadDpiAwarenessContext.return_value = previous
+            with mock.patch('play_smoke.user32', api), self.assertRaisesRegex(AssertionError, reason):
+                window.post(0x201)
+            api.PostMessageW.assert_not_called()
 
 
 class CommandTests(unittest.TestCase):

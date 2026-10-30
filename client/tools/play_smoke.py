@@ -33,6 +33,10 @@ REPO = Path(__file__).resolve().parents[2]
 user32 = ctypes.WinDLL('user32', use_last_error=True)
 user32.PostMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
 user32.IsWindow.argtypes = [ctypes.c_void_p]
+user32.GetWindowDpiAwarenessContext.argtypes = [ctypes.c_void_p]
+user32.GetWindowDpiAwarenessContext.restype = ctypes.c_void_p
+user32.SetThreadDpiAwarenessContext.argtypes = [ctypes.c_void_p]
+user32.SetThreadDpiAwarenessContext.restype = ctypes.c_void_p
 WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP, WM_RBUTTONDOWN, WM_RBUTTONUP = 0x200, 0x201, 0x202, 0x204, 0x205
 WM_KEYDOWN, WM_KEYUP, WM_CHAR, WM_CLOSE = 0x100, 0x101, 0x102, 0x10
 LEADER = ('discussiondialog.xml', 'leaderheadroot.xml', 'diplotrade.xml')
@@ -67,7 +71,19 @@ class Window:
 
     def post(self, msg, w=0, l=0):
         assert self.alive(), 'client window gone before the menu exit'
-        assert user32.PostMessageW(self.hwnd, msg, w, l), 'PostMessageW failed'
+        # The published points are client pixels; an unaware sender is virtualized at non-100% desktop DPI.
+        context = user32.GetWindowDpiAwarenessContext(self.hwnd)
+        if not context:
+            raise AssertionError('client DPI context unavailable')
+        previous = user32.SetThreadDpiAwarenessContext(context)
+        if not previous:
+            raise AssertionError('cannot match client DPI context')
+        try:
+            if not user32.PostMessageW(self.hwnd, msg, w, l):
+                raise AssertionError('PostMessageW failed')
+        finally:
+            if not user32.SetThreadDpiAwarenessContext(previous):
+                raise AssertionError('cannot restore sender DPI context')
 
     def record(self, row):
         self.log.append(row)
