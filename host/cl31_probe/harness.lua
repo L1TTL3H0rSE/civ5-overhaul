@@ -198,7 +198,9 @@ local function gameInfoTable(name)
 		end})
 end
 GameInfo = setmetatable({}, {__index=function(t, name) local v = gameInfoTable(name); rawset(t, name, v); return v end})
-GameInfoTypes = setmetatable({}, {__index=function(t, k) local v = CL15TypeID(k); rawset(t, k, v); return v end})
+GameInfoTypes = setmetatable({}, {__index=function(t, k)
+	if k == nil then return nil end -- SocialPolicyPopup reads a branch's optional EraPrereq.
+	local v = CL15TypeID(k); rawset(t, k, v); return v end})
 
 -- include() through the recorded VFS winners (CL15Includes[name] = absolute path), into the caller env.
 function CL15LoadFile(path, env)

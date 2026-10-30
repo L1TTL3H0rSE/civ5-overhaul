@@ -106,3 +106,32 @@ The follow-up Q100/parties source pins and checks are recorded separately in
 `source-review-q100-parties-20261029.json`; they add no runtime acceptance.
 Native/build restart requires parent coordination. No native run, build, archive
 creation, or deletion was performed during this recovery checkpoint.
+
+## 30 October: build03 prefix and GameInfoTypes prerequisite
+
+Build03 completed on frozen `f5aa89c`; core SHA256 is
+`8d46820a77a63a3a33224d77916545b7256cbdb47f7a6a9e554833dbc590b962`.
+Its own `state31-20261030-prefix03` reached the accepted T140 raw hash above,
+retained as `core/state_step_36.bin`, then stopped at T143. The process exited 0,
+but `run.json` is FAIL and `m4.json` is STOPPED. T160/save/reload were not run.
+The unchanged terminal evidence is pinned by `prefix03-terminal-20261030.json`
+(SHA256 `78c75fc318fee773c9ad60f2c727f98cf447a3d8cb71b0ec69d076d63ef8fb0a`).
+
+T143 SocialPolicyPopup performed 21 native calls, no native refusals, then
+reported `SerialEventGameMessagePopup: table index is nil`. Delivery left raw
+state unchanged. Prefix02 had the same error and hashes, but its earlier census
+incorrectly reported PASS. The current consumer failure remains enforced.
+
+Static localization found that installed SocialPolicyPopup.lua:355 reads
+`GameInfoTypes[policyBranchInfo.EraPrereq]`; the pinned database's branch 0 has
+NULL EraPrereq. The harness previously attempted `rawset` with that nil key.
+The narrow fix returns ordinary nil before consulting or caching the provider.
+No original consumer, native guard, popup verdict, or build03 byte was changed.
+
+The focused Lua-only test executes the complete actual harness and verifies no
+provider/cache access for nil, cached valid IDs including zero, and unchanged
+missing-type behavior. It fails on the frozen pre-fix harness and passes after
+the guard; the existing visibility test also passes. Neither core DLL was loaded.
+Receipt: `gameinfotypes-nil-lua-test-20261030.json`. This proves the lookup fix,
+not the complete T143 consumer: the retained runtime error lacks a full stack,
+and a separately admitted prefix04 must validate T143 and its own T160/save/reload.
