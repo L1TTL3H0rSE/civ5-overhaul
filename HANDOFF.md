@@ -32,13 +32,18 @@ menu exit; оба core close подтверждены, пики 8029/8159 MiB. �
 `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/candidate-03-root-review.json`. Превью T130 и SaveMenu
 просмотрены; пустая миникарта, отсутствие world city banners и неизвестные metadata icons в SaveMenu
 не объявлены визуальным PASS. Байтово тот же bundle опубликован как `E:/civ5-bundles/cl30-r1`;
-новый launcher выбирает его по умолчанию. `default-01` без bundle override повторяет полный цикл
-с `--compare candidate-03`, тем же EXE и всеми 52 hash-полями профиля; равный повтор ещё не принят.
+новый launcher выбирает его по умолчанию. `default-01` без bundle override также прошёл полный цикл:
+четыре разных процесса, одинаковые EXE/native identity и все 52 hash-поля профиля; raw decisions `[16,0]`
+обоих циклов равны побайтно, пики повторились 8029/8159 MiB. Root и независимый evidence review приняли
+именно primary pair, без новых findings. Квитанция: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`.
+Свежие 71 обязательная static-команда `384d45b` прошли, 407 исходных pins неизменны; 41 native/opt-in skip
+не объявлен PASS: `E:/civ5-c5z-20261021/checks-20261030-01/summary.json`. Product merge ещё не выполнен.
 Пункт 5 C5z (T140/save/fresh+same-process reload/repeat), обязательные gates и LA1 остаются отдельно.
 Существующий `c5g_check` включает M1/707/P2 до M2/M3; отдельный M1-дубль не нужен. Команды продолжения:
 `E:/civ5-c5z-20261021/resume-20261030/post-primary-m4-execution-note.md`.
 CL31 build03 `8d46820a…` и 273 header cases прошли, manifest 17 файлов проверен; собственный игровой
-prefix/T160/save/fresh reload и state41 ещё NOT RUN. Квитанция: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
+`state31-20261030-prefix03` запущен с original T128, T160/save/fresh reload ещё не приняты, state41 NOT RUN.
+Квитанция сборки: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
 Старый счётчик task=0 в shared wrapper относится к CL13; явный real-STORAGE gate CL31 измерил 26.16 GiB
 из 40 перед header. Перед следующей тяжёлой фазой повторить именно текущий гейт CL31.
 
