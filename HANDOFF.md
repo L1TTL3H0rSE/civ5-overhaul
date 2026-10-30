@@ -2,6 +2,24 @@
 
 ## Возобновление без Claude, 29 октября
 
+**Слияние по просьбе владельца, 30 октября:** C5z `d09de63` и CL31 `0142f77` объединены
+в `9c825bf` (C5z merge `db2b6b5`). Это отдельное поручение слить и отправить исходники; общая цель
+остаётся на паузе. Независимое review объединённого дерева не нашло блокирующих ошибок;
+устранены только конфликт нумерации QUIRKS (CL31 теперь Q-108–111) и неверная ссылка Q-105.
+На объединённом HEAD прошли все 71 обязательная лёгкая команда, 13 CL31 static tests и 2 actual-Lua
+теста. 41 skip и 1 expected failure сохранены, native gates ими не подменены. Полная сборка
+пересобрала все 120 объектов; новый EXE `f6d63c18…964e6` прошёл холодный C++ self-test,
+включая autosave intent/ручной receipt и LA1 installer; gamecore не загружался.
+Квитанции: `E:/civ5-astra-resume-20261029/integration-20261030/checks/receipt.json`
+(SHA256 `a37083e6f4a9bb09c9a37e20291a0268dc89ac8b7ac130c7ce88e6bb6baec920`) и
+`E:/civ5-astra-resume-20261029/integration-20261030/client-build/receipt.json`
+(SHA256 `1b44e3d9e0ecd7a5d6779794e8b28146706ec99be2d25d380b6b7f1418686dce`).
+Полный auto/manual-save цикл на новом EXE ещё NOT RUN; прежние primary/T140 proofs относятся
+к прежним байтам. Реальный CL31 consumer T143 после исправления и T160/save/reload ещё не приняты.
+Полная приёмка C5z/CL31 и визуальная C6y не закрыты. Default bundle остаётся `cl30-r1`.
+Для GitHub работает одноразовый SSH HostName по A-записи внешнего DNS с HostKeyAlias=github.com;
+настройки сети и git не менялись. Ниже сохранена история предыдущих этапов.
+
 **Пауза по просьбе владельца, 30 октября 08:35Z:** «Закругляйся и дай апдейт че сделал».
 Новых запусков не делать до возобновления. C5z source `d09de63` прошёл независимое review и static71;
 полная новая сборка/C++ self-tests/игровая проверка исправления autosave ещё не запускались.
@@ -49,7 +67,7 @@ menu exit; оба core close подтверждены, пики 8029/8159 MiB. �
 обоих циклов равны побайтно, пики повторились 8029/8159 MiB. Root и независимый evidence review приняли
 именно primary pair, без новых findings. Квитанция: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`.
 Свежие 71 обязательная static-команда `384d45b` прошли, 407 исходных pins неизменны; 41 native/opt-in skip
-не объявлен PASS: `E:/civ5-c5z-20261021/checks-20261030-01/summary.json`. Product merge ещё не выполнен.
+не объявлен PASS: `E:/civ5-c5z-20261021/checks-20261030-01/summary.json`. Product merge выполнен позднее, см. запись выше.
 Пункт 5 C5z (T140/save/fresh+same-process reload/repeat), обязательные gates и LA1 остаются отдельно.
 Существующий `c5g_check` включает M1/707/P2 до M2/M3; отдельный M1-дубль не нужен. Команды продолжения:
 `E:/civ5-c5z-20261021/resume-20261030/post-primary-m4-execution-note.md`.
@@ -76,8 +94,8 @@ InfoAddictHooks.lua:52 listener failure при LoadScreen сохранено. К
 байтов, не неисправного save UX. C5z `d09de63` исправляет включение autosave до load для фактического m3-save intent
 и ложный PASS: требуется именно названный manual receipt без оставшейся ошибки, auto receipt не подходит.
 Независимое source review и все 71 обязательная лёгкая проверка прошли; root проверил 407 source pins и 71 log hash.
-Квитанция: `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`. Build, новые C++ self-tests и реальный auto/manual
-save ещё NOT RUN; из-за изменения m4.h обычная сборка пересоберёт 120 объектов. Build/native не запускались до owner pause.
+Квитанция: `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`. После owner pause отдельно разрешённое слияние
+прошло полную сборку и новые C++ self-tests (см. выше); реальный auto/manual save на новом EXE ещё NOT RUN.
 План отдельного out и InGame readback:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/build-and-readback-plan.md`.
 C5x требует оба T140-варианта, plain и `--sv-camera`; детали существующего world runner в

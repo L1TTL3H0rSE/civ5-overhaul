@@ -1,5 +1,16 @@
 # C5z — checkpoint 30 October 2026
 
+**Source integrated; full gameplay acceptance remains open.** Owner-requested C5z `d09de63` and CL31 `0142f77`
+merges are recorded in `db2b6b5` and `9c825bf`. Independent integration review passed. On merged `9c825bf`, all
+71 required lightweight commands, 13 CL31 static tests and two actual-Lua harness tests pass; 41 skips and one
+expected failure remain explicit. A full build compiled 120 objects; new EXE `f6d63c18…964e6` passed the actual
+cold C++ self-test, including autosave intent/manual-receipt guards and LA1 enum installation. No gamecore loaded.
+Receipts: `E:/civ5-astra-resume-20261029/integration-20261030/checks/receipt.json` and
+`E:/civ5-astra-resume-20261029/integration-20261030/client-build/receipt.json`.
+The full auto/manual-save cycle has not run on this EXE. CL31's corrected real T143 consumer and T160/save/reload
+remain unverified; prefix04 stopped at T135 at the owner's request. The default bundle remains `cl30-r1`.
+The long-running goal remains paused; the following runtime results retain their original source/binary identities.
+
 **Primary play cycle pair PASS; full C5z remains open.** The owner can enter the original MainMenu, import the
 qualified Rome T128 save, continue into the world, advance through the original mandatory choices, move warrior 1758
 from `[67,31]` to `[68,31]` on T129, issue the offered Fortify action with F, advance to T130, save through SaveMenu,
@@ -10,7 +21,7 @@ The first cycle used the explicit header candidate; the second selected publishe
 All native bytes and the client EXE match; full decision journals `[16,0]` match between the cycles. Product source is
 `384d45b291b02340a4a21f4cfe40efca09d666c1`, EXE `18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292`,
 bundle manifest `d40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116`. Root and independent evidence review
-pass. The source remains in `codex/C5z`, not integrated into main; docs checkpoint is `708aec7`.
+pass. This historical proof was recorded before the source integration described above; docs checkpoint was `708aec7`.
 
 The full-lifecycle process commit peaks are 8029/8159 MiB in each cycle, leaving 33 MiB below the unchanged 8192 cap.
 The 71 current-source lightweight checks pass; 41 explicit skips and one expected failure remain visible and do not
@@ -40,11 +51,12 @@ has T140/500BC and no red save-error banner; its plain black world is not render
 Independent evidence review accepts that bounded reload result without findings. Source `d09de63` now enables
 autosave delivery before load for the actual M3 save intent and requires the expected named manual receipt with no
 remaining error before positive SaveMenu acceptance. An automatic save cannot satisfy it. Independent source review
-and the 71 required lightweight commands pass; root checked 407 source pins and 71 log hashes. The new build, C++
-self-tests and runtime publication remain NOT RUN. Receipt: `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`.
+and the 71 required lightweight commands pass; root checked 407 source pins and 71 log hashes. That source-only
+receipt is `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`. The merged build and C++ self-tests now pass as
+recorded above; the real save cycle on the new EXE remains NOT RUN.
 
-Remaining acceptance: build and verify autosave initialization in the real path; C5x T140/save/fresh and same-process reload/repeat,
-including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies; integration.
+Remaining acceptance: verify autosave initialization in the real path; C5x T140/save/fresh and same-process reload/repeat,
+including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies.
 Root receipt: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`, SHA256
 `eb82b134490b4618f10291b7b02338621053840b2c007e1e9fcebc88abc8b85b`. The branch's
 `stand/evidence/c5z-primary-20261030.json` pins reports, saves, loaded modules and previews; interrupted/failed runs

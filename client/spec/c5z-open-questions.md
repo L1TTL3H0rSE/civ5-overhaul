@@ -34,7 +34,7 @@ DiploTrade Accept (state 4) and the DiscussionDialog buttons of states other tha
 «CL-запрос». Each command and each `civ5core_ui_notifications` read makes the core write `snap_*.json` (~7 MB),
 `observation_audit_*.json` (~5 MB) and `obs_*_p0.json` (~0.4 MB) (civ5core64.cpp `submitRequest` → `snapshot`): ~8 s per
 read on this machine and ~340 MB of run journals per turn (T128 → T129). The game mode now avoids the notifications reads
-(the player comes from the legal envelope, the cache read is skipped; QUIRKS Q-106), but every map move and every answer is
+(the player comes from the legal envelope, the cache read is skipped; QUIRKS Q-105), but every map move and every answer is
 still a command with its snapshot (~3–8 s before the next input is taken). Request: a play profile of the core (an option
 at open) that keeps the decision journal (`commands.jsonl`, `diplomacy.jsonl`, …) and the rejection check but writes the
 full snapshot/observation audit only on demand (save, crash, a test run).
