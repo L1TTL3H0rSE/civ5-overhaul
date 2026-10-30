@@ -5,6 +5,7 @@
 #include "sv.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
+namespace c3 { void c5zHotkeySelfTest(LuaHost &lua,Node *context); }
 static Vec physicalSize(const std::string &value) {
     unsigned w = 0, h = 0;
     char extra;
@@ -68,6 +69,7 @@ int main(int argc, char **argv) {
                 "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);
             Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
+            c5zHotkeySelfTest(lua,a);
             if(lua.providerState["cold_frontend"].boolean()) {
                 bool had=v.profile.has("private_saves");J saved=v.profile["private_saves"];
                 v.profile["private_saves"]=J::object();

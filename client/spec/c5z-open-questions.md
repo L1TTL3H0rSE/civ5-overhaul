@@ -106,7 +106,7 @@ SaveMenu metadata question-mark placeholders remain a visual limitation.
 The smoke now permits an ordinary bootstrap End Turn only when a pinned initial observation proves zero movement for
 every own unit and all visible-unit probes select their unit without a legal move. It then requires an offered move,
 native right-click submission and decision-journal entry, readback of that same unit at the destination, and another
-End Turn before saving. This branch and the final deterministic pair are not yet native-qualified. Default bundle
+End Turn before saving. Candidate-02 exercised this branch and movement (Q12); the final deterministic pair is pending. Default bundle
 selection accepts only numeric `clNN` / `clNN-rN`, with major version taking priority; arbitrary candidates remain
 explicit-only. Publication and default-command acceptance of cl30-r1 are pending with the coordinator.
 The smoke forwards no bundle override for that default path. Repeat admission compares the complete verified manifest
@@ -136,3 +136,31 @@ outside git and removed from product sources; the accepted native EXE and build 
 
 Evidence: `E:\civ5-c5z-20261021\resume-20261030\front-input-01\diagnosis.json`, `sender-fix-v2.json`, and
 `proof\receipt.json`. This closes the measured automation blocker; the full gameplay/save/reload pair remains pending.
+
+## Q12 — 30 October action hotkey Lua query and unit-order proof
+
+Candidate-02 reached MainMenu → owner import → LoadScreen/Continue → T128 → ordinary bootstrap T129 and moved warrior
+1758 from `[67,31]` to `[68,31]`, with the matching native decision and plot readback. It then failed End Turn: both
+hotkey callers embedded a JSON `[id,...]` array in a Lua `ipairs` expression. The resulting `unexpected symbol near '['`
+was an input error before action dispatch. The harness repeatedly sent F/Space to the same selected unit. Core load and
+close succeeded, the process exited 0 after the harness closed it, and peak process commit was 8030 MiB; the smoke failed.
+
+Both callers now share the numeric-ID query with Lua sequence delimiters `{...}`. ID 0 remains a sequence value;
+CanHandleAction, highest HotKeyPriority and the existing ascending-ID tie order are preserved. The native self-test
+executes that actual generated query in both result modes for empty, zero-ID, tied-priority and refused candidates,
+and checks action failure propagation and invalid input rejection. It does not load gamecore or prove live action success.
+
+The smoke now clicks the original EndTurnButton to select GetFirstReadyUnit, then uses an offered Fortify/Sleep control.
+It must exercise one F on the moved warrior with offered Fortify and verify the actual hotkey action ID, unit, turn and
+decision sequence. Each order also requires the exact native wire request and its unique `status: ok` reply: an advanced
+sequence and decision journal alone do not prove acceptance. A refused F fails immediately, without a button fallback.
+F and all subsequent orders are checked again from the saved request/reply journal. Game.HandleAction's supported
+mission boundary is unchanged. Fifteen targeted Python tests pass, including a matching command/key/sequence with a
+late rejected reply. Independent bounded source review passes.
+
+Separate incremental build `18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292` and its native self-test
+pass. Only c5t_world/main were compiled, with 118 identity-checked objects reused. The accepted prior out/EXE and both
+failed smoke artifacts are preserved. Evidence is under
+`E:\civ5-c5z-20261021\resume-20261030\hotkey-01` (`review-source-v2.json`, `build-receipt.json`,
+`selftest-receipt.json`, `receipt.json`). Live F acceptance and both complete play/save/reload cycles on the new EXE
+remain pending; no C5z completion or repeat equality is claimed.

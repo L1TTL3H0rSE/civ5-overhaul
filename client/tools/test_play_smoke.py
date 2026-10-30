@@ -6,7 +6,9 @@ from types import SimpleNamespace
 import unittest
 from unittest import mock
 
-from play_smoke import Window, admission, play_command, repeat_equal, verified_bundle_identity
+import json
+
+from play_smoke import Window, admission, play_command, repeat_equal, unit_order, verified_bundle_identity
 
 
 class InputTests(unittest.TestCase):
@@ -102,6 +104,12 @@ class AdmissionTests(unittest.TestCase):
                        commands=[dict(seq=1, turn=128, unit=1, type='move_to', params={'x': 2, 'y': 1}), dict(turn=129)])
         self.p1['journal'] += [dict(kind='turn', turn=128), dict(kind='turn', turn=129)]
         self.p1['journal'].append(dict(kind='right', move=dict(kind='right_move', head=1, plot=[2, 1], offers=1, result='submitted')))
+        self.p1.update(initial_unit_types={'1': 'UNIT_WARRIOR'}, hotkey_f=dict(unit=1, turn=128, vk=70,
+            offered=dict(action='MISSION_FORTIFY', void1=465), sequence=[2, 3], journal_index=len(self.p1['journal'])))
+        self.p1['journal'].append(dict(kind='key', vk=70, lua_handled=False, hotkey={'id': 465}))
+        self.p1['commands'].append(dict(seq=2, turn=128, phase='human_active', player=0, unit=1, type='fortify'))
+        self.p1['core_requests'] = [dict(request='1 2 128 human_active 0 1 fortify -1 -1 -', reply=dict(status='ok', id=2, turn=128, active_player=0))]
+        self.p1['unit_orders'] = [dict(unit=1, turn=128, action=self.p1['hotkey_f']['offered'], command=self.p1['commands'][-1], input='F')]
         self.p2 = dict(copy.deepcopy(common), loaded_turn=129, front='MainMenu')
 
     def test_complete_cycle(self):
@@ -156,6 +164,7 @@ class AdmissionTests(unittest.TestCase):
         self.p1.update(start_turn=127, bootstrap={'from': 127, 'to': 128, 'units': [{'moves': 0}],
                                                'probes': [{'selected': True, 'moves': []}]})
         self.p1['journal'].insert(1, dict(kind='turn', turn=127))
+        self.p1['hotkey_f']['journal_index'] += 1
         self.assertTrue(all(admission(self.p1, self.p2, 8).values()))
         for key, value in [('units', [{'moves': 60}]), ('probes', [{'selected': False, 'moves': []}]),
                            ('probes', [{'selected': True, 'moves': [{'type': 'move'}]}]), ('to', 129)]:
@@ -175,12 +184,75 @@ class AdmissionTests(unittest.TestCase):
     def test_native_move_requires_both_submission_and_decision(self):
         for key, value in [('result', 'refused'), ('offers', 0), ('head', 2), ('plot', [1, 1])]:
             broken = copy.deepcopy(self.p1)
-            broken['journal'][-1]['move'][key] = value
+            next(r for r in broken['journal'] if r.get('kind') == 'right')['move'][key] = value
             self.assertFalse(all(admission(broken, self.p2, 8).values()))
         for key, value in [('type', 'fortify'), ('unit', 2), ('turn', 127), ('seq', 999), ('params', {'x': 99, 'y': 99})]:
             broken = copy.deepcopy(self.p1)
             broken['commands'][0][key] = value
             self.assertFalse(all(admission(broken, self.p2, 8).values()))
+
+    def test_f_requires_exact_offered_action_unit_and_native_sequence(self):
+        for field, value in [('unit', 2), ('turn', 127), ('vk', 32), ('journal_index', -1), ('sequence', [99, 100]),
+                             ('offered', {'action': 'MISSION_SLEEP', 'void1': 465}), ('offered', {'action': 'MISSION_FORTIFY'})]:
+            broken = copy.deepcopy(self.p1); broken['hotkey_f'][field] = value
+            self.assertFalse(all(admission(broken, self.p2, 8).values()), field)
+        for row in ({'kind': 'key', 'vk': 70, 'lua_handled': True, 'hotkey': {'id': 465}},
+                    {'kind': 'key', 'vk': 70, 'lua_handled': False, 'hotkey': {'id': 285}}):
+            broken = copy.deepcopy(self.p1); broken['journal'][broken['hotkey_f']['journal_index']] = row
+            self.assertFalse(all(admission(broken, self.p2, 8).values()))
+
+    def test_unit_order_requires_exact_successful_native_reply(self):
+        for field, value in [('status', 'rejected'), ('status', 'error'), ('id', 99), ('turn', 127), ('active_player', 1)]:
+            broken = copy.deepcopy(self.p1)
+            broken['core_requests'][0]['reply'][field] = value
+            checks = admission(broken, self.p2, 8)
+            self.assertFalse(checks['native_hotkey_f'], field)
+            self.assertFalse(checks['unit_orders_accepted'], field)
+        for requests in ([], [dict(request='1 2 128 human_active 0 2 fortify -1 -1 -', reply=self.p1['core_requests'][0]['reply'])],
+                         self.p1['core_requests'] * 2):
+            broken = dict(self.p1, core_requests=requests)
+            self.assertFalse(all(admission(broken, self.p2, 8).values()))
+
+
+class UnitOrderTests(unittest.TestCase):
+    def test_original_endturn_precedes_each_order_and_f_has_no_fallback(self):
+        for failure in (None, 'wrong_action', 'refused', 'late_rejected'):
+            with self.subTest(failure=failure):
+                events, rows, commands, requests = [], [], [], []
+                button = dict(at=[10, 20], text='A UNIT NEEDS ORDERS')
+                state = dict(turn=129, sequence=9, pending=False, popups=[], world={'head': -1})
+                action = dict(xml='unitpanel.xml', id='UnitActionButton', at=[30, 40], action='MISSION_FORTIFY', void1=465)
+                state['controls'] = [action]
+                def submit(via):
+                    events.append(via)
+                    if failure == 'refused':
+                        rows.append(dict(kind='input_error', error='native refusal')); return
+                    rows.append(dict(kind='key', vk=70, lua_handled=False, hotkey={'id': 285 if failure == 'wrong_action' else 465}))
+                    commands.append(dict(seq=state['sequence'], turn=129, phase='human_active', player=0, unit=1, type='fortify'))
+                    requests.append(dict(request='1 %s 129 human_active 0 1 fortify -1 -1 -' % state['sequence'],
+                        reply=dict(id=state['sequence'], status='rejected' if failure == 'late_rejected' else 'ok', turn=129, active_player=0)))
+                    state['sequence'] += 1
+                def click(at, why):
+                    if at == button['at']:
+                        events.append('EndTurn'); state['world']['head'] = 1
+                    else:
+                        submit('button')
+                def wait(what, predicate, timeout):
+                    self.assertTrue(predicate(state)); return state
+                win = SimpleNamespace(out=Path('unused'), click=click, read=lambda: state, control=lambda *a, **k: button,
+                                      key=lambda vk, why: submit('F' if vk == 70 else 'other-key'), wait=wait)
+                result = dict(moved={'unit': 1}, initial_unit_types={'1': 'UNIT_WARRIOR'})
+                with mock.patch('play_smoke.journal', side_effect=lambda out: list(rows)), \
+                        mock.patch.object(Path, 'read_text', autospec=True, side_effect=lambda path: '\n'.join(map(json.dumps,
+                            requests if path.name == 'core_requests.jsonl' else commands))):
+                    if failure:
+                        with self.assertRaises(AssertionError): unit_order(win, result, button)
+                        self.assertEqual(events, ['EndTurn', 'F'])
+                    else:
+                        unit_order(win, result, button)
+                        self.assertEqual(result['hotkey_f']['offered']['void1'], 465)
+                        unit_order(win, result, button)
+                        self.assertEqual(events, ['EndTurn', 'F', 'EndTurn', 'button'])
 
 
 if __name__ == '__main__':

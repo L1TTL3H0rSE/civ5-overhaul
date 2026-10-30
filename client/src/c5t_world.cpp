@@ -21,6 +21,38 @@ static J core(LuaHost &lua, const char *name) {
     typedef const char *(__cdecl *Read)(civ5core_handle);
     const char *raw = bridge<Read>(name)(lua.coreHandle); require(raw != NULL, std::string("C5t core read failed: ") + name); return parseJson(raw);
 }
+static std::string actionHotkeyQuery(const J &ids,bool includeType) {
+    require(ids.type==J::Array,"hotkey action IDs must be a sequence");
+    for(size_t i=0;i<ids.a.size();++i)
+        require(ids[i].type==J::Number && ids[i].num()>=0 && ids[i].num()<=2147483647. && ids[i].num()==floor(ids[i].num()),
+            "hotkey action ID must be a nonnegative integer");
+    // Numeric JSON members are also Lua numbers; the sequence delimiters are different.
+    std::string sequence=ids.dump();sequence[0]='{';sequence[sequence.size()-1]='}';
+    return "local best,bp for _,id in ipairs("+sequence+") do local v=GameInfoActions[id] if Game.CanHandleAction(id) then "
+        "local p=v.HotKeyPriority or 0 if not best or p>bp then best,bp=id,p end end end "
+        "if best then Game.HandleAction(best) end return {id=best or -1"+
+        (includeType?std::string(",type=best and GameInfoActions[best].Type or ''"):std::string())+"}";
+}
+void c5zHotkeySelfTest(LuaHost &lua,Node *context) {
+    const std::string fixture="local calls={} local GameInfoActions={[0]={Type='ZERO',HotKeyPriority=1},"
+        "[1]={Type='FIRST',HotKeyPriority=5},[2]={Type='TIED',HotKeyPriority=5},[3]={Type='REFUSED',HotKeyPriority=100}} "
+        "local Game={CanHandleAction=function(id) return id~=3 end,HandleAction=function(id) calls[#calls+1]=id end} ";
+    const char *cases[]={"[]","[0]","[0,1,2,3]","[3]"};const int expected[]={-1,0,1,-1};
+    for(int i=0;i<4;++i) for(int detail=0;detail<2;++detail) {
+        J result=lua.evaluate(context,fixture+"local function choose() "+actionHotkeyQuery(parseJson(cases[i]),detail!=0)+
+            " end local selected=choose();return {id=selected.id,calls=calls,type=selected.type}");
+        require(result["id"].num()==expected[i] && result["calls"].a.size()==(expected[i]<0?0:1),"hotkey query selection/count");
+        if(expected[i]>=0) require(result["calls"][0].num()==expected[i],"hotkey query dispatch identity");
+        if(detail && expected[i]==0) require(result["type"].str()=="ZERO","hotkey zero ID remains eligible");
+    }
+    bool failed=false;
+    try { lua.evaluate(context,fixture+"Game.HandleAction=function() error('controlled action refusal') end "+actionHotkeyQuery(parseJson("[0]"),false)); }
+    catch(const std::exception &) { failed=true; }
+    require(failed,"hotkey action refusal must propagate");
+    const char *invalid[]={"[\"0\"]","[-1]","[0.5]","{}"};
+    for(int i=0;i<4;++i) { bool refused=false;try { actionHotkeyQuery(parseJson(invalid[i]),false); }catch(const std::exception &) { refused=true; }
+        require(refused,"invalid hotkey action sequence refused"); }
+}
 J c5tStrategicProjection(const J &basis, const J &camera, int height) {
     // C6-CAMERA-04: componentwise scale/offset from two paired (artwork, world) samples. The pairing (plot centres (0,0)
     // and (1,1): C6 artwork centre with the C6h world XY of the same plot) is the client's; native B6 pairing is UNKNOWN.
@@ -348,9 +380,7 @@ class MapClick {
             for (size_t i = 0; i < keys.a.size(); ++i)
                 if (vkOf(keys[i]["hotkey"].str()) == vk && !keys[i]["ctrl"].boolean() && !keys[i]["alt"].boolean() && !keys[i]["shift"].boolean()) ids.add(keys[i]["id"]);
             row["candidates"] = ids;
-            row["dispatched"] = svRoot(lua, "local best,bp for _,id in ipairs(" + ids.dump() + ") do local v=GameInfoActions[id] if Game.CanHandleAction(id) then "
-                "local p=v.HotKeyPriority or 0 if not best or p>bp then best,bp=id,p end end end "
-                "if best then Game.HandleAction(best) end return {id=best or -1,type=best and GameInfoActions[best].Type or ''}");
+            row["dispatched"] = svRoot(lua, actionHotkeyQuery(ids,true));
         }
         lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
         row["commands"] = J::array();
@@ -440,7 +470,7 @@ class MapClick {
             worldScene->prepare(ui, worldSnapshot, worldCamera); row["zoom"] = worldCamera["zoom"]; return row;
         }
         if (m.message == WM_KEYDOWN || m.message == WM_KEYUP) {
-            bool handled = key(m.message, (int)m.wParam); lua.pump(); row["kind"] = "key"; row["lua_handled"] = handled;
+            bool handled = key(m.message, (int)m.wParam); lua.pump(); row["kind"] = "key"; row["vk"] = (int)m.wParam; row["lua_handled"] = handled;
             if (!handled && m.message == WM_KEYDOWN && ui.popups.empty() && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
                 static J keys; if (keys.type != J::Array) keys = actionKeys();
                 J ids = J::array();
@@ -448,9 +478,7 @@ class MapClick {
                     if (vkOf(keys[i]["hotkey"].str()) == (int)m.wParam && keys[i]["ctrl"].boolean() == input["ctrl"].boolean() &&
                         keys[i]["alt"].boolean() == input["alt"].boolean() && keys[i]["shift"].boolean() == input["shift"].boolean()) ids.add(keys[i]["id"]);
                 if (!ids.a.empty())
-                    row["hotkey"] = svRoot(lua, "local best,bp for _,id in ipairs(" + ids.dump() + ") do local v=GameInfoActions[id] if Game.CanHandleAction(id) then "
-                        "local p=v.HotKeyPriority or 0 if not best or p>bp then best,bp=id,p end end end "
-                        "if best then Game.HandleAction(best) end return {id=best or -1}");
+                    row["hotkey"] = svRoot(lua, actionHotkeyQuery(ids,false));
             }
             return row;
         }

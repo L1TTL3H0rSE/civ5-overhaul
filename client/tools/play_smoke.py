@@ -146,6 +146,53 @@ class Window:
         return dict(name=name, sha256=hashlib.sha256(preview.read_bytes()).hexdigest())
 
 
+def accepted_unit_order(command, requests):
+    if command.get('type') not in ('fortify', 'sleep') or command.get('phase') != 'human_active' or \
+            not all(isinstance(command.get(k), int) for k in ('seq', 'turn', 'player', 'unit')):
+        return False
+    request = '1 {seq} {turn} {phase} {player} {unit} {type} -1 -1 -'.format(**command)
+    replies = [r.get('reply', {}) for r in requests if r.get('request') == request]
+    return len(replies) == 1 and replies[0].get('status') == 'ok' and replies[0].get('id') == command['seq'] and \
+        replies[0].get('turn') == command['turn'] and replies[0].get('active_player') == command['player']
+
+
+def unit_order(win, result, end_button):
+    # The original EndTurn handler selects GetFirstReadyUnit; the previous head may already be finished.
+    win.click(end_button['at'], why='End Turn selects the next ready unit')
+    st = win.read()
+    end_button = win.control('actioninfopanel.xml', 'EndTurnButton', fresh=False)
+    if st.get('pending') or st.get('popups') or not end_button or 'UNIT' not in end_button.get('text', '').upper():
+        return
+    unit, turn, sequence = st.get('world', {}).get('head', -1), st.get('turn'), st.get('sequence')
+    offered = [c for c in st.get('controls', []) if c.get('xml') == 'unitpanel.xml' and c.get('id') == 'UnitActionButton'
+               and c.get('action') in ('MISSION_FORTIFY', 'MISSION_SLEEP')]
+    assert unit >= 0 and offered, 'ready unit has no offered supported Fortify/Sleep control'
+    action = next((c for c in offered if c['action'] == 'MISSION_FORTIFY'), offered[0])
+    use_f = not result.get('hotkey_f') and unit == result.get('moved', {}).get('unit') and \
+        result.get('initial_unit_types', {}).get(str(unit)) == 'UNIT_WARRIOR' and action['action'] == 'MISSION_FORTIFY'
+    mark = len(journal(win.out))
+    if use_f:
+        win.key(0x46, why='F for original offered Fortify on the moved warrior')
+    else:
+        win.click(action['at'], why='original UnitPanel ' + action['action'])
+    def completed(current):
+        errors = [r for r in journal(win.out)[mark:] if r.get('kind') in ('input_error', 'settle_error')]
+        assert not errors, 'unit order refused: ' + str(errors)
+        return current.get('sequence', sequence) > sequence
+    after = win.wait('native unit order', completed, 120)
+    commands = [json.loads(line) for line in (win.out / 'run/commands.jsonl').read_text().splitlines()]
+    expected = 'fortify' if action['action'] == 'MISSION_FORTIFY' else 'sleep'
+    native = [c for c in commands if c.get('seq') == sequence and c.get('turn') == turn and c.get('unit') == unit and c.get('type') == expected]
+    assert len(native) == 1, 'unit order did not submit the exact native mission for the selected unit'
+    requests = [json.loads(line) for line in (win.out / 'run/core_requests.jsonl').read_text().splitlines()]
+    assert accepted_unit_order(native[0], requests), 'unit order native reply was not ok for the exact request'
+    result.setdefault('unit_orders', []).append(dict(unit=unit, turn=turn, action=action, command=native[0], input='F' if use_f else 'button'))
+    if use_f:
+        keys = [(i, r) for i, r in enumerate(journal(win.out)[mark:], mark) if r.get('kind') == 'key' and r.get('vk') == 0x46]
+        assert len(keys) == 1 and keys[0][1].get('hotkey', {}).get('id') == action['void1'], 'F dispatched a different action or no action; no fallback'
+        result['hotkey_f'] = dict(unit=unit, turn=turn, vk=0x46, offered=action, sequence=[sequence, after['sequence']], journal_index=keys[0][0])
+
+
 def answer(win, log):
     """One step of whatever the turn shows, with the first offered original control (as the M4 policy)."""
     st = win.read()
@@ -185,10 +232,8 @@ def answer(win, log):
         if special:
             return win.click(special[0]['at'], why='blocking notification ' + special[0]['id'])
     c = first('actioninfopanel.xml', ('EndTurnButton',))
-    if c and 'UNIT' in c.get('text', '').upper() and (st.get('world') or {}).get('head', -1) != -1:
-        k = getattr(win, 'unit_try', 0)
-        win.unit_try = k + 1
-        return win.key(0x46 if k % 2 == 0 else 0x20, why='unit order hot key ' + ('F' if k % 2 == 0 else 'Space'))
+    if c and 'UNIT' in c.get('text', '').upper():
+        return unit_order(win, log, c)
     if c:
         return win.click(c['at'], why='End Turn (or its next mandatory item)')
     return win.key(0x1B, why='Escape (nothing to answer)')
@@ -295,6 +340,12 @@ def run_pass(args, label, extra, script):
     except (OSError, ValueError) as error:
         result['commands'] = []
         result['error'] = 'invalid decision journal: ' + str(error)
+    requests = run_out / 'run/core_requests.jsonl' if run_out else None
+    try:
+        result['core_requests'] = [json.loads(l) for l in requests.read_text().splitlines()] if requests and requests.exists() else []
+    except (OSError, ValueError) as error:
+        result['core_requests'] = []
+        result['error'] = 'invalid native reply journal: ' + str(error)
     mem = run_out / 'c5w-memory.jsonl' if run_out else None
     try:
         peaks = [json.loads(l).get('peak_commit_mb', 0) for l in mem.read_text().splitlines()] if mem and mem.exists() else []
@@ -339,6 +390,10 @@ def admission(p1, p2, cap_gb):
     expected = [start, move_turn, end] if bootstrap else [start, end]
     moved = p1.get('moved') or {}
     sequence = moved.get('sequence') or []
+    hotkey = p1.get('hotkey_f') or {}
+    hotkey_sequence = hotkey.get('sequence') or []
+    hotkey_index = hotkey.get('journal_index', -1)
+    hotkey_row = p1.get('journal', [])[hotkey_index] if isinstance(hotkey_index, int) and 0 <= hotkey_index < len(p1.get('journal', [])) else {}
     peaks = [p.get('peak_private_mb') for p in (p1, p2)]
     exits = [r.get('reason') for p in (p1, p2) for r in p.get('journal', []) if r.get('kind') == 'exit']
     return dict(
@@ -361,6 +416,20 @@ def admission(p1, p2, cap_gb):
                 and sequence and c.get('seq') == sequence[0] and
                 [c.get('params', {}).get('x'), c.get('params', {}).get('y')] == moved.get('to')
                 for c in p1.get('commands', [])),
+        native_hotkey_f=hotkey.get('vk') == 0x46 and hotkey.get('unit') == moved.get('unit') and
+            p1.get('initial_unit_types', {}).get(str(hotkey.get('unit'))) == 'UNIT_WARRIOR' and hotkey.get('turn') == move_turn and
+            hotkey.get('offered', {}).get('action') == 'MISSION_FORTIFY' and isinstance(hotkey.get('offered', {}).get('void1'), int) and hotkey['offered']['void1'] >= 0 and
+            hotkey_row.get('kind') == 'key' and hotkey_row.get('vk') == 0x46 and hotkey_row.get('lua_handled') is False and
+            hotkey_row.get('hotkey', {}).get('id') == hotkey.get('offered', {}).get('void1') and
+            len(hotkey_sequence) == 2 and all(isinstance(n, int) for n in hotkey_sequence) and hotkey_sequence[1] > hotkey_sequence[0] and
+            any(c.get('type') == 'fortify' and c.get('unit') == hotkey.get('unit') and c.get('turn') == move_turn and c.get('seq') == hotkey_sequence[0] and
+                accepted_unit_order(c, p1.get('core_requests', []))
+                for c in p1.get('commands', [])),
+        unit_orders_accepted=bool(p1.get('unit_orders')) and all(
+            order.get('command') in p1.get('commands', []) and order.get('unit') == order.get('command', {}).get('unit') and
+            order.get('turn') == order.get('command', {}).get('turn') and
+            order.get('action', {}).get('action') == {'fortify': 'MISSION_FORTIFY', 'sleep': 'MISSION_SLEEP'}.get(order.get('command', {}).get('type')) and
+            accepted_unit_order(order.get('command', {}), p1.get('core_requests', [])) for order in p1.get('unit_orders', [])),
         saved=bool(p1.get('save')),
         reloaded_turn_equal=p2.get('loaded_turn') is not None and p2.get('loaded_turn') == p1.get('next_turn'),
         memory_under_cap=all(p is not None and 0 < p <= cap_gb * 1024 for p in peaks),
@@ -439,6 +508,8 @@ def main():
             win.press('loadscreen.xml', 'ActivateButton')
             st = win.wait('world', lambda s: s.get('phase') == 'world')
         r['start_turn'] = st.get('turn')
+        initial = json.loads((win.out / 'run/obs_initial_p0.json').read_text())
+        r['initial_unit_types'] = {str(u['id']): u['type'] for u in initial['own']['units']}
         report['previews'].append(win.shot(args.label + '-p1-world', args.previews))
         # settle whatever the loaded turn shows until the HUD is idle on the start turn
         for _ in range(40):
@@ -467,6 +538,7 @@ def main():
         r['move_turn'] = moved['turn']
         report['previews'].append(win.shot(args.label + '-p1-moved', args.previews))
         r['next_turn'] = advance_turn(win, r)
+        assert r.get('hotkey_f'), 'no qualified moved warrior with an offered Fortify action was exercised by F'
         report['previews'].append(win.shot(args.label + '-p1-next-turn', args.previews))
         for _ in range(40):
             if not win.read().get('popups'):
