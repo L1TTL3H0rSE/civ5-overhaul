@@ -50,11 +50,16 @@ C5x требует оба T140-варианта, plain и `--sv-camera`; дет�
 `E:/civ5-c5z-20261021/resume-20261030/la1-integration-scope-20261030.md`. Demand/equalization/human Trade — CL32,
 не новая задача CL31. Endgame/kick/observer не принимаются через одни константы или искусственные события.
 CL31 build03 `8d46820a…` и 273 header cases прошли, manifest 17 файлов проверен; собственный игровой
-`state31-20261030-prefix03` запущен с original T128, T160/save/fresh reload ещё не приняты, state41 NOT RUN.
+`state31-20261030-prefix03` начат с original T128 и завершён с FAIL на T143, T160/save/fresh reload/state41 NOT RUN.
 Его собственный T140 `state_step_36.bin` совпал с принятым baseline побайтно (`0db5dc64…`, 51,366,007 bytes);
 root связал его с реальным end_turn seq35/reply36 и native snapshot T140:
-`E:/civ5-astra-resume-20261029/cl31-prefix03-t140-root-review.json`. Текущий prefix продолжает T160 и serial reload;
-следующий тяжёлый слот после завершения — C5z, first41 пока не допущен.
+`E:/civ5-astra-resume-20261029/cl31-prefix03-t140-root-review.json`. На T143 SocialPolicyPopup получает
+`table index is nil` после 21 native call и нуля refusals. Точно эта ошибка и raw before/after были в prefix02,
+где прежний census ошибочно ставил PASS; новое fail-closed прекращение не ослаблять. Статическая локализация:
+для PolicyBranchTypes.EraPrereq=NULL consumer читает GameInfoTypes[nil], а probe harness делает rawset с nil-ключом.
+Разрешено узкое исправление lookup и проверка nil/known/missing без смены core build03; реальный consumer ещё не принят.
+Terminal receipt: `E:/civ5-cl31-20261021/work/prefix03-terminal-20261030.json`. Все процессы prefix завершены;
+тяжёлый слот передан сборке/self-test C5z. Prefix04 и first41 пока не допущены.
 Квитанция сборки: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
 Старый счётчик task=0 в shared wrapper относится к CL13; явный real-STORAGE gate CL31 измерил 26.16 GiB
 из 40 перед header. Перед следующей тяжёлой фазой повторить именно текущий гейт CL31.
