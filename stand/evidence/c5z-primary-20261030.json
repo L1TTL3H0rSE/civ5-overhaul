@@ -1,0 +1,1269 @@
+{
+  "schema": "C5z-primary-play-pair-evidence-1",
+  "documented_utc": "2026-10-30T06:11:37.923230+00:00",
+  "task_status": "PARTIAL",
+  "qualified_scope": "Primary play/save/fresh-reload pair only",
+  "primary_status": "PASS",
+  "source_commit": "384d45b291b02340a4a21f4cfe40efca09d666c1",
+  "root_review": {
+    "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\primary-pair-root-review.json",
+    "bytes": 18480,
+    "sha256": "eb82b134490b4618f10291b7b02338621053840b2c007e1e9fcebc88abc8b85b"
+  },
+  "independent_evidence_review": {
+    "status": "PASS",
+    "findings": 0,
+    "provenance": "Coordinator /root acceptance message on 2026-10-30; separate artifact not asserted"
+  },
+  "client": {
+    "executable": {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\out\\client.exe",
+      "bytes": 14465536,
+      "sha256": "18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292"
+    },
+    "build_manifest": {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\out\\build.json",
+      "bytes": 266985,
+      "sha256": "4844291d4b5b626acd439287c149fd70ec1f659dd9c6a28a3d58940948cb2a1d"
+    },
+    "build_and_native_selftest_receipt": {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\receipt.json",
+      "bytes": 107984,
+      "sha256": "32af621d2d42d1f722ac113c54e7971a1bfeae8f581a00003881188594b1685d"
+    },
+    "root_build_review": {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\root-build-review.json",
+      "bytes": 3155,
+      "sha256": "9a5616efb7d99bf6e3dfea6c24321c34b7cb7c38782ae6dd9c178eb30d01b162"
+    },
+    "build_input_count": 152,
+    "note": "All four processes reuse this EXE; docs-only follow-up does not change product sources/build/out."
+  },
+  "bundle": {
+    "candidate": "E:\\civ5-c5z-20261021\\resume-20261029\\header-build\\cl30-c5z-header",
+    "published": "E:\\civ5-bundles\\cl30-r1",
+    "publication_receipt": {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\publication-cl30-r1.json",
+      "bytes": 2267,
+      "sha256": "9905d6a61ec2bb626b08bee681a8e9fa083a560fd0a27b0d557bc3b5b63002c0"
+    },
+    "native_identity": {
+      "bundle_manifest_sha256": "d40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116",
+      "bundle_files_sha256": {
+        "build.json": "b20425ea44b01f37a11d5d9ff47b178b9674b0e8f5057bd6f1a2f6cb3654fe6c",
+        "civ5core64.dll": "3bcc275d421ce6201346a4f3d7805a227474a1b1a49b72624d21fc64d039602a",
+        "civ5core64.lib": "a4fda033f5cc987f5dab510e7377e755306def8e87f637f362042de7beb65c1a",
+        "civ5core64.pdb": "0a9bdaa599ab65ffe171e1331ecaa298e103841ea101b52544ee9301615519e3",
+        "civ5host64.exe": "d3a3e54f2a5df32f20a0997e4b08433f97eb3f350c189efe0fe146f9c1f75cf1",
+        "civ5host64.lib": "0649ff5672eb73878d41324363bb48030f53aadc657b74adbaa9fe680878c568",
+        "civ5host64.pdb": "8926a198e1edd64969d1c34b29f48858d9673213201d59f4ef11849af760ada9",
+        "CvGameCore_Expansion2.dll": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c",
+        "CvGameCore_Expansion2.lib": "c5d14f74b37e925068112c4fcbc1823c73f0150819a9c6647028c15a47bb39e7",
+        "CvGameCore_Expansion2.pdb": "bb153c2588102563c59978841d2d80d02abf3a2a1bdbb050b1d7dbee9148650b",
+        "host-amd64.manifest": "b1b6664bcc3140624e62a7955feebf154428d49b8a4551e858e373e21ae522ef",
+        "r1_lua.dll": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c",
+        "r1_lua.lib": "251b9159cc22a7aa2495fc902da4741a0facb224a34fa1e62cc565cb217838cf",
+        "r1_lua.pdb": "b2a97dd013fe66caa19850a2625ac3abb4769c04d3a9401967c72ab107e82772",
+        "r1_sqlite.dll": "2e6fcab7bcb5286940a5d66f57ecfdb23db8ae8cf0699e43ff5c0945abc79c76",
+        "r1_sqlite.lib": "46828a402f366bfc8805e4ccd5a492a96c09583ec118ddb375520c3374a8b4a7",
+        "r1_sqlite.pdb": "67fa1a5aa5426008521fe7fe59784d0f34d71088fed169eaf5ecc9846c29467a",
+        "zlib1.dll": "cb7ab3788d10940df874acd97b1821bbb5ee4a91f3eec11982bb5bf7a3c96443"
+      },
+      "runtime_lua_sha256": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c",
+      "loaded_files_sha256": {
+        "civ5core64.dll": "3bcc275d421ce6201346a4f3d7805a227474a1b1a49b72624d21fc64d039602a",
+        "CvGameCore_Expansion2.dll": "5acc5e0262b8cf1e27d50ffc1f89ef5a4b3b80ef6810e53ab147dcb5c21dc51c",
+        "r1_lua.dll": "6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c"
+      }
+    },
+    "publication_receipt_boundary": "Its second_equal_cycle PENDING is publication-time history; current pair receipt establishes completion."
+  },
+  "cycles": [
+    {
+      "label": "candidate-03",
+      "report": {
+        "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\smoke-candidate-03.json",
+        "bytes": 53413,
+        "sha256": "2ea5e9839877a238a43c1fcb1bfa53b1a5e04e669b776ce52cda8b975cd8abb8"
+      },
+      "status": "PASS",
+      "checks": {
+        "window_alive_until_menu_exit": true,
+        "turn_advanced": true,
+        "bootstrap_valid": true,
+        "moved": true,
+        "native_move_submitted": true,
+        "native_hotkey_f": true,
+        "unit_orders_accepted": true,
+        "saved": true,
+        "reloaded_turn_equal": true,
+        "memory_under_cap": true,
+        "exits_by_menu": true,
+        "main_menu": true,
+        "back_escape": true,
+        "processes_closed": true,
+        "core_closed": true,
+        "same_executable": true,
+        "same_native_identity": true,
+        "no_errors": true,
+        "no_input_errors": true
+      },
+      "launcher_commands": [
+        [
+          "C:\\Python313\\python.exe",
+          "-B",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c5z\\client\\tools\\play.py",
+          "--data",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play",
+          "--saves",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\saves",
+          "--memory-cap-mb",
+          "8192",
+          "--bundle-dir",
+          "E:\\civ5-c5z-20261021\\resume-20261029\\header-build\\cl30-c5z-header"
+        ],
+        [
+          "C:\\Python313\\python.exe",
+          "-B",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c5z\\client\\tools\\play.py",
+          "--data",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play",
+          "--saves",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\saves",
+          "--memory-cap-mb",
+          "8192",
+          "--bundle-dir",
+          "E:\\civ5-c5z-20261021\\resume-20261029\\header-build\\cl30-c5z-header"
+        ]
+      ],
+      "bootstrap": {
+        "reason": "all initial own units have zero movement; selected visible units have no legal moves",
+        "from": 128,
+        "units": [
+          {
+            "id": 1002,
+            "type": "UNIT_WARRIOR",
+            "x": 68,
+            "y": 32,
+            "moves": 0,
+            "damage": 86,
+            "max_hp": 100,
+            "experience100": 6700,
+            "level": 3,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_SHOCK_1",
+              "PROMOTION_SHOCK_2",
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_BRUTE_FORCE"
+            ]
+          },
+          {
+            "id": 1003,
+            "type": "UNIT_SHOSHONE_PATHFINDER",
+            "x": 28,
+            "y": 34,
+            "moves": 0,
+            "damage": 0,
+            "max_hp": 100,
+            "experience100": 56100,
+            "level": 9,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_SCOUTING_1",
+              "PROMOTION_SCOUTING_2",
+              "PROMOTION_SURVIVALISM_1",
+              "PROMOTION_SURVIVALISM_2",
+              "PROMOTION_SURVIVALISM_3",
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_TRAILBLAZER_1",
+              "PROMOTION_TRAILBLAZER_2",
+              "PROMOTION_TRAILBLAZER_3",
+              "PROMOTION_RECONNAISSANCE"
+            ]
+          },
+          {
+            "id": 1628,
+            "type": "UNIT_WORKER",
+            "x": 68,
+            "y": 35,
+            "moves": 0,
+            "damage": 0,
+            "max_hp": 100,
+            "experience100": 0,
+            "level": 1,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_FASTER_WORKER"
+            ]
+          },
+          {
+            "id": 1758,
+            "type": "UNIT_WARRIOR",
+            "x": 67,
+            "y": 31,
+            "moves": 0,
+            "damage": 97,
+            "max_hp": 100,
+            "experience100": 6700,
+            "level": 3,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_SHOCK_1",
+              "PROMOTION_SHOCK_2",
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_BRUTE_FORCE"
+            ]
+          }
+        ],
+        "probes": [
+          {
+            "unit": 1758,
+            "selected": true,
+            "moves": [],
+            "wake_offered": false
+          },
+          {
+            "unit": 1002,
+            "selected": true,
+            "moves": [],
+            "wake_offered": false
+          },
+          {
+            "unit": 1628,
+            "selected": true,
+            "moves": [],
+            "wake_offered": false
+          }
+        ],
+        "observation": {
+          "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\run\\obs_initial_p0.json",
+          "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
+        },
+        "to": 129
+      },
+      "moved": {
+        "unit": 1758,
+        "from": [
+          67,
+          31
+        ],
+        "to": [
+          68,
+          31
+        ],
+        "after": [
+          68,
+          31
+        ],
+        "after_unit": 1758,
+        "turn": 129,
+        "offer": {
+          "plot": [
+            68,
+            31
+          ],
+          "screen": [
+            2583,
+            1444
+          ],
+          "type": "move"
+        },
+        "sequence": [
+          8,
+          9
+        ]
+      },
+      "hotkey_f": {
+        "unit": 1758,
+        "turn": 129,
+        "vk": 70,
+        "offered": {
+          "action": "MISSION_FORTIFY",
+          "at": [
+            294,
+            2070
+          ],
+          "id": "UnitActionButton",
+          "text": "",
+          "void1": 465,
+          "xml": "unitpanel.xml"
+        },
+        "sequence": [
+          11,
+          12
+        ],
+        "journal_index": 26
+      },
+      "accepted_unit_orders": [
+        {
+          "order": {
+            "unit": 1002,
+            "turn": 129,
+            "action": {
+              "action": "MISSION_FORTIFY",
+              "at": [
+                294,
+                2070
+              ],
+              "id": "UnitActionButton",
+              "text": "",
+              "void1": 465,
+              "xml": "unitpanel.xml"
+            },
+            "command": {
+              "seq": 9,
+              "turn": 129,
+              "phase": "human_active",
+              "player": 0,
+              "unit": 1002,
+              "type": "fortify",
+              "params": {}
+            },
+            "input": "button"
+          },
+          "native_request_reply": {
+            "request": "1 9 129 human_active 0 1002 fortify -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 9,
+              "status": "ok",
+              "pid": 20704,
+              "turn": 129,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_9.json",
+              "error": null
+            }
+          }
+        },
+        {
+          "order": {
+            "unit": 1003,
+            "turn": 129,
+            "action": {
+              "action": "MISSION_FORTIFY",
+              "at": [
+                510,
+                2070
+              ],
+              "id": "UnitActionButton",
+              "text": "",
+              "void1": 465,
+              "xml": "unitpanel.xml"
+            },
+            "command": {
+              "seq": 10,
+              "turn": 129,
+              "phase": "human_active",
+              "player": 0,
+              "unit": 1003,
+              "type": "fortify",
+              "params": {}
+            },
+            "input": "button"
+          },
+          "native_request_reply": {
+            "request": "1 10 129 human_active 0 1003 fortify -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 10,
+              "status": "ok",
+              "pid": 20704,
+              "turn": 129,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_10.json",
+              "error": null
+            }
+          }
+        },
+        {
+          "order": {
+            "unit": 1758,
+            "turn": 129,
+            "action": {
+              "action": "MISSION_FORTIFY",
+              "at": [
+                294,
+                2070
+              ],
+              "id": "UnitActionButton",
+              "text": "",
+              "void1": 465,
+              "xml": "unitpanel.xml"
+            },
+            "command": {
+              "seq": 11,
+              "turn": 129,
+              "phase": "human_active",
+              "player": 0,
+              "unit": 1758,
+              "type": "fortify",
+              "params": {}
+            },
+            "input": "F"
+          },
+          "native_request_reply": {
+            "request": "1 11 129 human_active 0 1758 fortify -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 11,
+              "status": "ok",
+              "pid": 20704,
+              "turn": 129,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_11.json",
+              "error": null
+            }
+          }
+        }
+      ],
+      "next_turn": 130,
+      "save": {
+        "client_sha256": "e47cfe7758b5bbd43f5a13d1e6582627c15aba612a9118fff0465a39d516febb",
+        "kind": "manual",
+        "name": "C5z smoke candidate-03 082221",
+        "path": "E:/civ5-c5z-20261021/resume-20261030/hotkey-01/saves/manual/1dd68302952122b-50e0-3.c5rt",
+        "sha256": "3743e87b3697257523ff39866efe5e7942e30ecd5a4551c493b15d108e1f9c70"
+      },
+      "fresh_loaded_turn": 130,
+      "process_completion": [
+        {
+          "label": "pass1",
+          "play_exit": 0,
+          "core_close_success": true,
+          "window_alive_until_menu_exit": true,
+          "window_left": false
+        },
+        {
+          "label": "pass2",
+          "play_exit": 0,
+          "core_close_success": true,
+          "window_alive_until_menu_exit": true,
+          "window_left": false
+        }
+      ]
+    },
+    {
+      "label": "default-01",
+      "report": {
+        "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\smoke-default-01.json",
+        "bytes": 53431,
+        "sha256": "0ac1cb8f3f2aa5dd60c6105f9fe8c10496e626ebe33e51c44c1cd6a8eaf84195"
+      },
+      "status": "PASS",
+      "checks": {
+        "window_alive_until_menu_exit": true,
+        "turn_advanced": true,
+        "bootstrap_valid": true,
+        "moved": true,
+        "native_move_submitted": true,
+        "native_hotkey_f": true,
+        "unit_orders_accepted": true,
+        "saved": true,
+        "reloaded_turn_equal": true,
+        "memory_under_cap": true,
+        "exits_by_menu": true,
+        "main_menu": true,
+        "back_escape": true,
+        "processes_closed": true,
+        "core_closed": true,
+        "same_executable": true,
+        "same_native_identity": true,
+        "no_errors": true,
+        "no_input_errors": true,
+        "repeat_equal": true
+      },
+      "launcher_commands": [
+        [
+          "C:\\Python313\\python.exe",
+          "-B",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c5z\\client\\tools\\play.py",
+          "--data",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play",
+          "--saves",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-saves",
+          "--memory-cap-mb",
+          "8192"
+        ],
+        [
+          "C:\\Python313\\python.exe",
+          "-B",
+          "C:\\Dev\\_Personal\\_Mods\\civ5-c5z\\client\\tools\\play.py",
+          "--data",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play",
+          "--saves",
+          "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-saves",
+          "--memory-cap-mb",
+          "8192"
+        ]
+      ],
+      "bootstrap": {
+        "reason": "all initial own units have zero movement; selected visible units have no legal moves",
+        "from": 128,
+        "units": [
+          {
+            "id": 1002,
+            "type": "UNIT_WARRIOR",
+            "x": 68,
+            "y": 32,
+            "moves": 0,
+            "damage": 86,
+            "max_hp": 100,
+            "experience100": 6700,
+            "level": 3,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_SHOCK_1",
+              "PROMOTION_SHOCK_2",
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_BRUTE_FORCE"
+            ]
+          },
+          {
+            "id": 1003,
+            "type": "UNIT_SHOSHONE_PATHFINDER",
+            "x": 28,
+            "y": 34,
+            "moves": 0,
+            "damage": 0,
+            "max_hp": 100,
+            "experience100": 56100,
+            "level": 9,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_SCOUTING_1",
+              "PROMOTION_SCOUTING_2",
+              "PROMOTION_SURVIVALISM_1",
+              "PROMOTION_SURVIVALISM_2",
+              "PROMOTION_SURVIVALISM_3",
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_TRAILBLAZER_1",
+              "PROMOTION_TRAILBLAZER_2",
+              "PROMOTION_TRAILBLAZER_3",
+              "PROMOTION_RECONNAISSANCE"
+            ]
+          },
+          {
+            "id": 1628,
+            "type": "UNIT_WORKER",
+            "x": 68,
+            "y": 35,
+            "moves": 0,
+            "damage": 0,
+            "max_hp": 100,
+            "experience100": 0,
+            "level": 1,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_FASTER_WORKER"
+            ]
+          },
+          {
+            "id": 1758,
+            "type": "UNIT_WARRIOR",
+            "x": 67,
+            "y": 31,
+            "moves": 0,
+            "damage": 97,
+            "max_hp": 100,
+            "experience100": 6700,
+            "level": 3,
+            "promotion_ready": false,
+            "promotions": [
+              "PROMOTION_SHOCK_1",
+              "PROMOTION_SHOCK_2",
+              "PROMOTION_EMBARKATION",
+              "PROMOTION_BRUTE_FORCE"
+            ]
+          }
+        ],
+        "probes": [
+          {
+            "unit": 1758,
+            "selected": true,
+            "moves": [],
+            "wake_offered": false
+          },
+          {
+            "unit": 1002,
+            "selected": true,
+            "moves": [],
+            "wake_offered": false
+          },
+          {
+            "unit": 1628,
+            "selected": true,
+            "moves": [],
+            "wake_offered": false
+          }
+        ],
+        "observation": {
+          "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\run\\obs_initial_p0.json",
+          "sha256": "132bc2035addb7f0b7fc2a0fa0a176ce36a710d1e5f6b89dacdc6fd257cdfd59"
+        },
+        "to": 129
+      },
+      "moved": {
+        "unit": 1758,
+        "from": [
+          67,
+          31
+        ],
+        "to": [
+          68,
+          31
+        ],
+        "after": [
+          68,
+          31
+        ],
+        "after_unit": 1758,
+        "turn": 129,
+        "offer": {
+          "plot": [
+            68,
+            31
+          ],
+          "screen": [
+            2583,
+            1444
+          ],
+          "type": "move"
+        },
+        "sequence": [
+          8,
+          9
+        ]
+      },
+      "hotkey_f": {
+        "unit": 1758,
+        "turn": 129,
+        "vk": 70,
+        "offered": {
+          "action": "MISSION_FORTIFY",
+          "at": [
+            294,
+            2070
+          ],
+          "id": "UnitActionButton",
+          "text": "",
+          "void1": 465,
+          "xml": "unitpanel.xml"
+        },
+        "sequence": [
+          11,
+          12
+        ],
+        "journal_index": 26
+      },
+      "accepted_unit_orders": [
+        {
+          "order": {
+            "unit": 1002,
+            "turn": 129,
+            "action": {
+              "action": "MISSION_FORTIFY",
+              "at": [
+                294,
+                2070
+              ],
+              "id": "UnitActionButton",
+              "text": "",
+              "void1": 465,
+              "xml": "unitpanel.xml"
+            },
+            "command": {
+              "seq": 9,
+              "turn": 129,
+              "phase": "human_active",
+              "player": 0,
+              "unit": 1002,
+              "type": "fortify",
+              "params": {}
+            },
+            "input": "button"
+          },
+          "native_request_reply": {
+            "request": "1 9 129 human_active 0 1002 fortify -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 9,
+              "status": "ok",
+              "pid": 6476,
+              "turn": 129,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_9.json",
+              "error": null
+            }
+          }
+        },
+        {
+          "order": {
+            "unit": 1003,
+            "turn": 129,
+            "action": {
+              "action": "MISSION_FORTIFY",
+              "at": [
+                510,
+                2070
+              ],
+              "id": "UnitActionButton",
+              "text": "",
+              "void1": 465,
+              "xml": "unitpanel.xml"
+            },
+            "command": {
+              "seq": 10,
+              "turn": 129,
+              "phase": "human_active",
+              "player": 0,
+              "unit": 1003,
+              "type": "fortify",
+              "params": {}
+            },
+            "input": "button"
+          },
+          "native_request_reply": {
+            "request": "1 10 129 human_active 0 1003 fortify -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 10,
+              "status": "ok",
+              "pid": 6476,
+              "turn": 129,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_10.json",
+              "error": null
+            }
+          }
+        },
+        {
+          "order": {
+            "unit": 1758,
+            "turn": 129,
+            "action": {
+              "action": "MISSION_FORTIFY",
+              "at": [
+                294,
+                2070
+              ],
+              "id": "UnitActionButton",
+              "text": "",
+              "void1": 465,
+              "xml": "unitpanel.xml"
+            },
+            "command": {
+              "seq": 11,
+              "turn": 129,
+              "phase": "human_active",
+              "player": 0,
+              "unit": 1758,
+              "type": "fortify",
+              "params": {}
+            },
+            "input": "F"
+          },
+          "native_request_reply": {
+            "request": "1 11 129 human_active 0 1758 fortify -1 -1 -",
+            "reply": {
+              "version": 1,
+              "id": 11,
+              "status": "ok",
+              "pid": 6476,
+              "turn": 129,
+              "active_player": 0,
+              "phase": "human_active",
+              "snapshot": "snap_step_11.json",
+              "error": null
+            }
+          }
+        }
+      ],
+      "next_turn": 130,
+      "save": {
+        "client_sha256": "f07e658c379eaf442d836b5ca84620aba6231400204159a2ff2d61854806086b",
+        "kind": "manual",
+        "name": "C5z smoke default-01 084208",
+        "path": "E:/civ5-c5z-20261021/resume-20261030/hotkey-01/default-saves/manual/1dd6832ea565698-194c-3.c5rt",
+        "sha256": "68e6f06fc4a04b27a8918819158a384693ccc5afae1e21cafc9296c38b574faa"
+      },
+      "fresh_loaded_turn": 130,
+      "process_completion": [
+        {
+          "label": "pass1",
+          "play_exit": 0,
+          "core_close_success": true,
+          "window_alive_until_menu_exit": true,
+          "window_left": false
+        },
+        {
+          "label": "pass2",
+          "play_exit": 0,
+          "core_close_success": true,
+          "window_alive_until_menu_exit": true,
+          "window_left": false
+        }
+      ]
+    }
+  ],
+  "processes": [
+    {
+      "label": "candidate-03/pass1",
+      "pid": 20704,
+      "run_out": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out",
+      "turn": 130,
+      "head": 1758,
+      "head_plot": [
+        68,
+        31
+      ],
+      "peak_commit_mb": 8029,
+      "core_close": true,
+      "exit": "exit_game",
+      "bundle_tag": "cl30-c5z-header"
+    },
+    {
+      "label": "candidate-03/pass2",
+      "pid": 22832,
+      "run_out": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out",
+      "turn": 130,
+      "head": 1758,
+      "head_plot": [
+        68,
+        31
+      ],
+      "peak_commit_mb": 8159,
+      "core_close": true,
+      "exit": "exit_game",
+      "bundle_tag": "cl30-c5z-header"
+    },
+    {
+      "label": "default-01/pass1",
+      "pid": 6476,
+      "run_out": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out",
+      "turn": 130,
+      "head": 1758,
+      "head_plot": [
+        68,
+        31
+      ],
+      "peak_commit_mb": 8029,
+      "core_close": true,
+      "exit": "exit_game",
+      "bundle_tag": "cl30-r1"
+    },
+    {
+      "label": "default-01/pass2",
+      "pid": 15932,
+      "run_out": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out",
+      "turn": 130,
+      "head": 1758,
+      "head_plot": [
+        68,
+        31
+      ],
+      "peak_commit_mb": 8159,
+      "core_close": true,
+      "exit": "exit_game",
+      "bundle_tag": "cl30-r1"
+    }
+  ],
+  "repeat": {
+    "repeat_equal": true,
+    "decision_counts": [
+      [
+        16,
+        0
+      ],
+      [
+        16,
+        0
+      ]
+    ],
+    "decisions_sha256": "38e742bf0be015bbf17f24acca2433360b52aba415b033fe4bb371de551027b5",
+    "raw_decisions_equal": true,
+    "default_launch_no_bundle_override": true,
+    "boundary": "Same accepted EXE and native file bytes across all four processes, equal decision journals and qualified readbacks. Save files are not byte-identical. Default resolver was measured with explicit private --data/--saves and prepared EXE, not a new no-argument E:\\civ5-play build."
+  },
+  "memory": {
+    "cap_mib": 8192,
+    "full_lifecycle_peak_commit_mib": [
+      8029,
+      8159,
+      8029,
+      8159
+    ],
+    "worst_headroom_mib": 33,
+    "boundary": "Measured process commit remains below cap; no broader capacity or hardware-stability claim."
+  },
+  "accepted_artifact_pins": {
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\smoke-candidate-03.json": {
+      "bytes": 53413,
+      "sha256": "2ea5e9839877a238a43c1fcb1bfa53b1a5e04e669b776ce52cda8b975cd8abb8"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\client.exe": {
+      "bytes": 14465536,
+      "sha256": "18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\build.json": {
+      "bytes": 266985,
+      "sha256": "4844291d4b5b626acd439287c149fd70ec1f659dd9c6a28a3d58940948cb2a1d"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\m2-core.json": {
+      "bytes": 7262,
+      "sha256": "a920b7a8471892d1723094a9ddb5423f2e2091ba6ac1e6d7ed0828589fe567cb"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\play-state.json": {
+      "bytes": 5339,
+      "sha256": "65d29c96e47f84ef115300642853455b0742f8e823518abb5b549f5e2cfc0d54"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\c5w-memory.jsonl": {
+      "bytes": 15102,
+      "sha256": "73deed1601cfc1ca7136837ee9b0544a7c13ebcfc533f513ded0778cc0561c4d"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\c5z-play-journal.jsonl": {
+      "bytes": 4998,
+      "sha256": "fe97638be38ed032e81776a7574a20082bae486ac0015c05ecd8bdf589ff0872"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\c5z-play-exit.json": {
+      "bytes": 34,
+      "sha256": "a47f51aa1f1b94995263a78dddddcb0b2195f7d3a2ba2806b7ecfc5197dde48b"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\run\\commands.jsonl": {
+      "bytes": 1872,
+      "sha256": "77b18dd157c4ff5d00be54400cd297d393d076d076d6b099ed284e38947e0b10"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-082222\\client\\out\\run\\core_requests.jsonl": {
+      "bytes": 3666,
+      "sha256": "06696f72248da935670b1c66b0e0184d2d98b113b51453f3f3b4e4616e540a9d"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\client.exe": {
+      "bytes": 14465536,
+      "sha256": "18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\build.json": {
+      "bytes": 266985,
+      "sha256": "4844291d4b5b626acd439287c149fd70ec1f659dd9c6a28a3d58940948cb2a1d"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\m2-core.json": {
+      "bytes": 7262,
+      "sha256": "63c70bd0d10b1aff6af02bae837e41ed8d3697d10798b4b76c9c6c8bd3f8d898"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\play-state.json": {
+      "bytes": 5027,
+      "sha256": "5a0da067c664e0bcbb1f6f8ee406ba7e46c4d73e5420bf52329a99956f133904"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\c5w-memory.jsonl": {
+      "bytes": 4996,
+      "sha256": "11f595d7bcfecaeac991852e540b27e234bb4b3df4cbc6542e68856a2e998244"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\c5z-play-journal.jsonl": {
+      "bytes": 475,
+      "sha256": "50d80ce7ee07c7fc317c8a9eeddee5c7132ab60bc1e16d3b53eaaad3af62d6ec"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\play\\cl30-c5z-header\\runs\\core\\runs\\game-20261030-083353\\client\\out\\c5z-play-exit.json": {
+      "bytes": 34,
+      "sha256": "a47f51aa1f1b94995263a78dddddcb0b2195f7d3a2ba2806b7ecfc5197dde48b"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-loadscreen.png": {
+      "bytes": 1601418,
+      "sha256": "aff892838e841bc0a81409872e86637e604feaae142c8bf1c81d637612411401"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-world.png": {
+      "bytes": 1794114,
+      "sha256": "f851699932d02b76e4b136680d7e14d27162d172fdb9b9610510c3f2fe333145"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-moved.png": {
+      "bytes": 1824162,
+      "sha256": "fe9292eddb90ac58d8bfaaa079072b61ce26aef63611c13905d3bd8c6bba21fc"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-next-turn.png": {
+      "bytes": 1803284,
+      "sha256": "067de61f1229c5d7201c3a202fc9f572a89b77378611715cfb0c6ad9d4e3b0de"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-save-name.png": {
+      "bytes": 1105631,
+      "sha256": "3dfe1363a426db13862b2c5b90d6cf5287c7624bea841621576b7966ce9a1f50"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p2-loadscreen.png": {
+      "bytes": 1620280,
+      "sha256": "84054af83d71d221191aed2986b754f201d0945a3a128f104bc9a2fef043bfae"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p2-world.png": {
+      "bytes": 1805678,
+      "sha256": "04f99393a12b30f46c6e06abc699570ed55cad29b31307106661ff755aab4f40"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\saves\\manual\\1dd68302952122b-50e0-3.c5rt": {
+      "bytes": 4170698,
+      "sha256": "3743e87b3697257523ff39866efe5e7942e30ecd5a4551c493b15d108e1f9c70"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\saves\\manual\\1dd68302952122b-50e0-3.c5rt.client.json": {
+      "bytes": 7128,
+      "sha256": "e47cfe7758b5bbd43f5a13d1e6582627c15aba612a9118fff0465a39d516febb"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\smoke-default-01.json": {
+      "bytes": 53431,
+      "sha256": "0ac1cb8f3f2aa5dd60c6105f9fe8c10496e626ebe33e51c44c1cd6a8eaf84195"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\client.exe": {
+      "bytes": 14465536,
+      "sha256": "18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\build.json": {
+      "bytes": 266985,
+      "sha256": "4844291d4b5b626acd439287c149fd70ec1f659dd9c6a28a3d58940948cb2a1d"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\m2-core.json": {
+      "bytes": 7261,
+      "sha256": "717418504ca71899397f6ba6a7c8f44e3d85a8431b44ed325a8a9597ff7ac2ac"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\play-state.json": {
+      "bytes": 5344,
+      "sha256": "b8ae3bc2ca8dbd1aeb2720e534ed9f6894708ff42fc6d500035b3cb38d8478aa"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\c5w-memory.jsonl": {
+      "bytes": 14850,
+      "sha256": "7bc30dc0cb354b658c26efefdd6a00a690e287325003843b149da75c8ec31482"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\c5z-play-journal.jsonl": {
+      "bytes": 5000,
+      "sha256": "fc4ba53719926fee6b66160a8ea937147337400128a97f555a3fff0490b50035"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\c5z-play-exit.json": {
+      "bytes": 34,
+      "sha256": "a47f51aa1f1b94995263a78dddddcb0b2195f7d3a2ba2806b7ecfc5197dde48b"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\run\\commands.jsonl": {
+      "bytes": 1872,
+      "sha256": "77b18dd157c4ff5d00be54400cd297d393d076d076d6b099ed284e38947e0b10"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-084208\\client\\out\\run\\core_requests.jsonl": {
+      "bytes": 3650,
+      "sha256": "91347abc64fca6a4c2eb797c52e90e8d0c415bcf7bd4ffc80816d13586511e64"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\client.exe": {
+      "bytes": 14465536,
+      "sha256": "18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\build.json": {
+      "bytes": 266985,
+      "sha256": "4844291d4b5b626acd439287c149fd70ec1f659dd9c6a28a3d58940948cb2a1d"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\m2-core.json": {
+      "bytes": 7262,
+      "sha256": "e04b1e869379307dc21f7bc878937b91a9aea57568b65a84fd95ac2c3cb0a34a"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\play-state.json": {
+      "bytes": 5027,
+      "sha256": "2a067e9bae1297cd6625a26380b87375522e72635829b6e6e8df3cf8d6ed52e9"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\c5w-memory.jsonl": {
+      "bytes": 5044,
+      "sha256": "5c3c89fa307bd70f7899566d0e2b78e43cf32720bfc480980b425fc4b98080a7"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\c5z-play-journal.jsonl": {
+      "bytes": 476,
+      "sha256": "71d244e450680a2616d8fd3932671922b5e54b9e2c841593a766fd4e1607b731"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-play\\cl30-r1\\runs\\core\\runs\\game-20261030-085336\\client\\out\\c5z-play-exit.json": {
+      "bytes": 34,
+      "sha256": "a47f51aa1f1b94995263a78dddddcb0b2195f7d3a2ba2806b7ecfc5197dde48b"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-loadscreen.png": {
+      "bytes": 1585672,
+      "sha256": "620e125929bfd10d094e444f65279782398dc708ddd52798f516d74e75d0c080"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-world.png": {
+      "bytes": 1794426,
+      "sha256": "20e946e9314ead1f50be411d08a084673aef318854bd8ac4441ffa352cc26bb8"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-moved.png": {
+      "bytes": 1824628,
+      "sha256": "e04c6e69d6b1cceff4f1ebc0a359f12da1bf2d5a4e277758666d51a78a237b59"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-next-turn.png": {
+      "bytes": 1803560,
+      "sha256": "6776bfb4aada31c931fc9ad253f09698de7369420af7c113ae9d206e2d16afcf"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-save-name.png": {
+      "bytes": 1105575,
+      "sha256": "182e041dc5d4c74f113dc733857ac88234304d9849a33a68a9a34373ce07f749"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p2-loadscreen.png": {
+      "bytes": 1624426,
+      "sha256": "16532d9ce5fafe63e6346204ceb8e108c86c86752c1e74dc41367124d0efe341"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p2-world.png": {
+      "bytes": 1805739,
+      "sha256": "050ec2ca7406aed6634fefb17c842966c432c2a92ee9d0bb0c2d5f5173a4bc02"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-saves\\manual\\1dd6832ea565698-194c-3.c5rt": {
+      "bytes": 4170698,
+      "sha256": "68e6f06fc4a04b27a8918819158a384693ccc5afae1e21cafc9296c38b574faa"
+    },
+    "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\default-saves\\manual\\1dd6832ea565698-194c-3.c5rt.client.json": {
+      "bytes": 7134,
+      "sha256": "f07e658c379eaf442d836b5ca84620aba6231400204159a2ff2d61854806086b"
+    }
+  },
+  "previews": [
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-loadscreen.png",
+      "bytes": 1601418,
+      "sha256": "aff892838e841bc0a81409872e86637e604feaae142c8bf1c81d637612411401"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-world.png",
+      "bytes": 1794114,
+      "sha256": "f851699932d02b76e4b136680d7e14d27162d172fdb9b9610510c3f2fe333145"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-moved.png",
+      "bytes": 1824162,
+      "sha256": "fe9292eddb90ac58d8bfaaa079072b61ce26aef63611c13905d3bd8c6bba21fc"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-next-turn.png",
+      "bytes": 1803284,
+      "sha256": "067de61f1229c5d7201c3a202fc9f572a89b77378611715cfb0c6ad9d4e3b0de"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p1-save-name.png",
+      "bytes": 1105631,
+      "sha256": "3dfe1363a426db13862b2c5b90d6cf5287c7624bea841621576b7966ce9a1f50"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p2-loadscreen.png",
+      "bytes": 1620280,
+      "sha256": "84054af83d71d221191aed2986b754f201d0945a3a128f104bc9a2fef043bfae"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\candidate-03-p2-world.png",
+      "bytes": 1805678,
+      "sha256": "04f99393a12b30f46c6e06abc699570ed55cad29b31307106661ff755aab4f40"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-loadscreen.png",
+      "bytes": 1585672,
+      "sha256": "620e125929bfd10d094e444f65279782398dc708ddd52798f516d74e75d0c080"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-world.png",
+      "bytes": 1794426,
+      "sha256": "20e946e9314ead1f50be411d08a084673aef318854bd8ac4441ffa352cc26bb8"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-moved.png",
+      "bytes": 1824628,
+      "sha256": "e04c6e69d6b1cceff4f1ebc0a359f12da1bf2d5a4e277758666d51a78a237b59"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-next-turn.png",
+      "bytes": 1803560,
+      "sha256": "6776bfb4aada31c931fc9ad253f09698de7369420af7c113ae9d206e2d16afcf"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p1-save-name.png",
+      "bytes": 1105575,
+      "sha256": "182e041dc5d4c74f113dc733857ac88234304d9849a33a68a9a34373ce07f749"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p2-loadscreen.png",
+      "bytes": 1624426,
+      "sha256": "16532d9ce5fafe63e6346204ceb8e108c86c86752c1e74dc41367124d0efe341"
+    },
+    {
+      "path": "E:\\civ5-c5z-20261021\\resume-20261030\\hotkey-01\\previews\\default-01-p2-world.png",
+      "bytes": 1805739,
+      "sha256": "050ec2ca7406aed6634fefb17c842966c432c2a92ee9d0bb0c2d5f5173a4bc02"
+    }
+  ],
+  "visual_review": {
+    "viewed": [
+      "candidate-03-p1-next-turn",
+      "candidate-03-p1-save-name",
+      "candidate-03-p2-world"
+    ],
+    "observed": "T130 world/HUD, moved fortified warrior and original save screen; fresh load restores T130 and selected unit position.",
+    "remaining": "Minimap texture and world city banners absent, SaveMenu metadata icons unknown; no pixel parity/C6y visual acceptance."
+  },
+  "viewport": {
+    "observed_before_utc": "2026-10-30 05:28:24 UTC",
+    "pid": 20704,
+    "dpi": 168,
+    "window": [
+      0,
+      0,
+      3858,
+      2184
+    ],
+    "client": [
+      0,
+      0,
+      3834,
+      2120
+    ],
+    "monitor": [
+      0,
+      0,
+      3840,
+      2160
+    ],
+    "remaining": "Outer window 18px right/24px bottom over monitor; C10 pixel viewport not qualified."
+  },
+  "static_checks": {
+    "source_commit": "384d45b291b02340a4a21f4cfe40efca09d666c1",
+    "receipt": {
+      "path": "E:\\civ5-c5z-20261021\\checks-20261030-01\\receipt.json",
+      "bytes": 70582,
+      "sha256": "dec0f55cc13a4a0add2ee4e4d637f8c41f39107eba76438e507879c790f8413b"
+    },
+    "summary": {
+      "path": "E:\\civ5-c5z-20261021\\checks-20261030-01\\summary.json",
+      "bytes": 5436,
+      "sha256": "3c6cfb8b698ea9a89402e5564b53b6d97388b1269619c5e414f6bb21c28cacd9"
+    },
+    "status": "PASS",
+    "commands": 71,
+    "total_unittest_cases": 412,
+    "skips_total": 41,
+    "skip_reasons": {
+      "'explicit AMD64-only native check'": 3,
+      "'CIV5_R4_DB needed for pinned assembled DB'": 1,
+      "'explicit native journal check'": 1,
+      "'REAL ENGINE city checks require CIV5_CITY_REAL=1'": 2,
+      "'REAL ENGINE combat checks require CIV5_COMBAT_REAL=1'": 2,
+      "'REAL ENGINE development requires CIV5_DEVELOPMENT_REAL=1'": 2,
+      "'REAL ENGINE observations require CIV5_OBSERVATION_REAL=1'": 2,
+      "'REAL ENGINE policy checks require CIV5_POLICY_REAL=1'": 1,
+      "'REAL ENGINE scenarios require CIV5_REAL=1'": 2,
+      "'REAL ENGINE session checks require CIV5_SESSION_REAL=1'": 7,
+      "'real host or inputs missing: host C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-c5z\\\\host\\\\out\\\\civ5host.exe; db_source C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-c5z\\\\host\\\\work\\\\modded.db; text_source C:\\\\Dev\\\\_Personal\\\\_Mods\\\\civ5-c5z\\\\host\\\\work\\\\localization.db'": 13,
+      "'REAL ENGINE Worker checks require CIV5_WORK_REAL=1'": 1,
+      "'NOT RUN: opt-in rebuilt x64 profile required'": 1,
+      "'NOT RUN: opt-in x64 v1 load'": 1,
+      "'R5 real x64 regression requires CIV5_R5_REAL=1'": 1,
+      "'R6 real x64 opt-in'": 1
+    },
+    "expected_failures": [
+      "test_recipe_coverage (test_states.LibraryTests.test_recipe_coverage) ... expected failure"
+    ],
+    "boundary": "71 lightweight commands; native opt-ins remain skipped, not native acceptance."
+  },
+  "remaining": [
+    "Current-EXE M1/707/P2/M2/M3 and applicable audit gates.",
+    "C5x T140 save, same-process and fresh-process reload, equal repeat on accepted current components; old cl27 save is not qualified input.",
+    "LA1 producer/answer dependencies in CL31 and CL32 plus client trade-route qualification.",
+    "Full C5z integration, review and final impl-status.",
+    "C6y visual coverage, universal H6/world-height generation, minimap texture, world city banners, SaveMenu metadata icons and pixel/viewport parity are not accepted by this pair."
+  ],
+  "history_boundary": "29 October interrupted reload and candidate-01/candidate-02 failures remain preserved and are not relabelled PASS.",
+  "documentation_only": true
+}

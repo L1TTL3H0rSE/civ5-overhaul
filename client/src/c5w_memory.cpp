@@ -41,18 +41,25 @@ static void gate(J &row) {
 static DWORD WINAPI sampler(void *) {
     for (;;) {
         J row = processRow(); row["kind"] = "sample";
+        // C5z (C5x Q7): the renderer is read under the lock; ~Renderer detaches it (c5wMemoryDetach) before it is freed.
+        EnterCriticalSection(&lock);
         if (gpu) { J g = gpu->videoMemory(); row["gpu_local_mb"] = std::floor(g["gpu_local_bytes"].num() / 1048576); row["gpu_shared_mb"] = std::floor(g["gpu_shared_bytes"].num() / 1048576); }
+        LeaveCriticalSection(&lock);
         gate(row); append(row); Sleep(10000);
     }
 }
 void c5wMemoryStart(Renderer *renderer) {
-    if (running) { gpu = renderer; return; }
+    if (running) { EnterCriticalSection(&lock); gpu = renderer; LeaveCriticalSection(&lock); return; }
     InitializeCriticalSection(&lock); running = true; started = now(); gpu = renderer;
     if (const char *cap = getenv("CIV5_CLIENT_MEMORY_CAP_MB")) capBytes = atof(cap) * 1024 * 1024;
     require(capBytes >= 512. * 1024 * 1024, "CIV5_CLIENT_MEMORY_CAP_MB must be at least 512");
     J row = processRow(); row["kind"] = "start"; row["cap_mb"] = capBytes / 1048576; append(row);
     CloseHandle(CreateThread(NULL, 0, sampler, NULL, 0, NULL));
     c5wAttributeLoaded();
+}
+void c5wMemoryDetach(Renderer *renderer) {
+    if (!running) return;
+    EnterCriticalSection(&lock); if (gpu == renderer) gpu = NULL; LeaveCriticalSection(&lock);
 }
 // C5w measurement only (CIV5_C5W_ALLOC_ATTRIBUTION=1): every loaded module importing the shared MSVCR90 heap gets its
 // malloc/calloc/realloc/free/_strdup/operator new/delete imports routed through counters keyed by the calling module

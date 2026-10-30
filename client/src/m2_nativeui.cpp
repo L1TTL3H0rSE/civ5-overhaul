@@ -25,7 +25,8 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
     }
     int action = m3ActionCall(*this, L, name);
     if (action >= 0) return action;
-    J &local = providerState["native_ui"], &loaded = providerState["loaded_state"];
+    J &local = providerState["native_ui"];
+    const J &state = providerState, &loaded = state["loaded_state"];
     if (name == "UIManager.GetNamedContextCount" || name == "UIManager.GetNamedContextByIndex" || name == "UIManager.GetVisibleNamedContext") {
         std::vector<Node *> matches; std::string query = luaL_checkstring(L, 2);
         namedContexts(ui.root, query, matches); namedContexts(ui.tooltipContext, query, matches);
@@ -121,12 +122,15 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
         for (int i = 3; i <= 22; ++i) if (i <= 15 || i == 19 || i >= 21) local["dirty"][J(i).dump()] = true; return 0;
     }
     if (name == "UI.SetInterfaceModeValue") {
+        require(loaded.type == J::Object, "CL-C4G-UI-SELECTION: loaded state unavailable");
+        J &loaded = providerState["loaded_state"];
         loaded["interface_mode_value"] = (int)lua_tointeger(L, 1);
         local["interface_mode_value"] = loaded["interface_mode_value"];
         if (coreHandle) { syncCoreInput(); refreshCoreUI(); } return 0;
     }
     if (name == "UI.SetInterfaceMode") {
         int oldMode = (int)field(loaded, "interface_mode").num(), mode = (int)lua_tointeger(L, 1);
+        J &loaded = providerState["loaded_state"];
         if (mode == oldMode) mode = 1;
         if (mode != oldMode) {
             loaded["interface_mode"] = mode; loaded["interface_mode_value"] = -1;
@@ -142,6 +146,7 @@ int LuaHost::nativeUICall(lua_State *L, Node *node, const std::string &name) {
         if (coreHandle) { setCoreCityScreen(*this, lua_toboolean(L, 1) != 0); return 0; }
         if (field(local, "city_screen_blocked").boolean()) return 0;
         bool value = lua_toboolean(L, 1) != 0, old = field(loaded, "city_screen_up").boolean();
+        J &loaded = providerState["loaded_state"];
         if (value != old) {
             local["game_semaphore"] = field(local, "game_semaphore").num() + (value ? 1 : -1);
             loaded["city_screen_up"] = value; queue(*this, value ? "SerialEventEnterCityScreen" : "SerialEventExitCityScreen");

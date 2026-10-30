@@ -1,5 +1,6 @@
 #include "render.h"
 #include "sv_gate.h"
+#include "c5w_memory.h"
 #include <d3dcommon.h>
 #include <ctime>
 #define D3DCOMPILE_ENABLE_STRICTNESS (1 << 11)
@@ -75,13 +76,24 @@ static LRESULT CALLBACK windowProc(HWND window, UINT msg, WPARAM wp, LPARAM lp) 
     }
     if (msg == WM_CLOSE) {
         DestroyWindow(window);
+        PostQuitMessage(0);  // User close ends the loop; replacing a renderer must not quit its successor.
         return 0;
     }
     if (msg == WM_DESTROY) {
-        PostQuitMessage(0);
         return 0;
     }
     return DefWindowProcW(window, msg, wp, lp);
+}
+void rendererWindowSelfTest() {
+    WNDCLASSW wc={0};wc.lpfnWndProc=windowProc;wc.hInstance=GetModuleHandleW(NULL);wc.lpszClassName=L"C5zWindowLifecycleTest";
+    require(RegisterClassW(&wc)!=0,"window lifecycle test registration");
+    HWND first=CreateWindowW(wc.lpszClassName,L"",0,0,0,16,16,NULL,NULL,wc.hInstance,NULL);
+    require(first!=NULL,"window lifecycle test creation");DestroyWindow(first);
+    MSG msg;require(!PeekMessageW(&msg,NULL,WM_QUIT,WM_QUIT,PM_REMOVE),"renderer replacement must not post WM_QUIT");
+    HWND next=CreateWindowW(wc.lpszClassName,L"",0,0,0,16,16,NULL,NULL,wc.hInstance,NULL);
+    require(next!=NULL,"replacement window creation");SendMessageW(next,WM_CLOSE,0,0);
+    require(!IsWindow(next) && PeekMessageW(&msg,NULL,WM_QUIT,WM_QUIT,PM_REMOVE),"user close must destroy window and post WM_QUIT");
+    require(UnregisterClassW(wc.lpszClassName,wc.hInstance)!=0,"window lifecycle test cleanup");
 }
 struct Vertex {
     float x, y, u, v, r, g, b, a, cx, cy, cw, ch;
@@ -241,6 +253,7 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
         ShowWindow(window, SW_SHOWNOACTIVATE);
 }
 Renderer::~Renderer() {
+    c5wMemoryDetach(this);  // C5z (C5x Q7): the 10 s sampler thread must not read a freed renderer
     if (context)
         context->ClearState();
     for (std::map<const Texture *, ID3D11ShaderResourceView *>::iterator i = textures.begin();

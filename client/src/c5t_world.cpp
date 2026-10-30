@@ -21,6 +21,38 @@ static J core(LuaHost &lua, const char *name) {
     typedef const char *(__cdecl *Read)(civ5core_handle);
     const char *raw = bridge<Read>(name)(lua.coreHandle); require(raw != NULL, std::string("C5t core read failed: ") + name); return parseJson(raw);
 }
+static std::string actionHotkeyQuery(const J &ids,bool includeType) {
+    require(ids.type==J::Array,"hotkey action IDs must be a sequence");
+    for(size_t i=0;i<ids.a.size();++i)
+        require(ids[i].type==J::Number && ids[i].num()>=0 && ids[i].num()<=2147483647. && ids[i].num()==floor(ids[i].num()),
+            "hotkey action ID must be a nonnegative integer");
+    // Numeric JSON members are also Lua numbers; the sequence delimiters are different.
+    std::string sequence=ids.dump();sequence[0]='{';sequence[sequence.size()-1]='}';
+    return "local best,bp for _,id in ipairs("+sequence+") do local v=GameInfoActions[id] if Game.CanHandleAction(id) then "
+        "local p=v.HotKeyPriority or 0 if not best or p>bp then best,bp=id,p end end end "
+        "if best then Game.HandleAction(best) end return {id=best or -1"+
+        (includeType?std::string(",type=best and GameInfoActions[best].Type or ''"):std::string())+"}";
+}
+void c5zHotkeySelfTest(LuaHost &lua,Node *context) {
+    const std::string fixture="local calls={} local GameInfoActions={[0]={Type='ZERO',HotKeyPriority=1},"
+        "[1]={Type='FIRST',HotKeyPriority=5},[2]={Type='TIED',HotKeyPriority=5},[3]={Type='REFUSED',HotKeyPriority=100}} "
+        "local Game={CanHandleAction=function(id) return id~=3 end,HandleAction=function(id) calls[#calls+1]=id end} ";
+    const char *cases[]={"[]","[0]","[0,1,2,3]","[3]"};const int expected[]={-1,0,1,-1};
+    for(int i=0;i<4;++i) for(int detail=0;detail<2;++detail) {
+        J result=lua.evaluate(context,fixture+"local function choose() "+actionHotkeyQuery(parseJson(cases[i]),detail!=0)+
+            " end local selected=choose();return {id=selected.id,calls=calls,type=selected.type}");
+        require(result["id"].num()==expected[i] && result["calls"].a.size()==(expected[i]<0?0:1),"hotkey query selection/count");
+        if(expected[i]>=0) require(result["calls"][0].num()==expected[i],"hotkey query dispatch identity");
+        if(detail && expected[i]==0) require(result["type"].str()=="ZERO","hotkey zero ID remains eligible");
+    }
+    bool failed=false;
+    try { lua.evaluate(context,fixture+"Game.HandleAction=function() error('controlled action refusal') end "+actionHotkeyQuery(parseJson("[0]"),false)); }
+    catch(const std::exception &) { failed=true; }
+    require(failed,"hotkey action refusal must propagate");
+    const char *invalid[]={"[\"0\"]","[-1]","[0.5]","{}"};
+    for(int i=0;i<4;++i) { bool refused=false;try { actionHotkeyQuery(parseJson(invalid[i]),false); }catch(const std::exception &) { refused=true; }
+        require(refused,"invalid hotkey action sequence refused"); }
+}
 J c5tStrategicProjection(const J &basis, const J &camera, int height) {
     // C6-CAMERA-04: componentwise scale/offset from two paired (artwork, world) samples. The pairing (plot centres (0,0)
     // and (1,1): C6 artwork centre with the C6h world XY of the same plot) is the client's; native B6 pairing is UNKNOWN.
@@ -348,9 +380,7 @@ class MapClick {
             for (size_t i = 0; i < keys.a.size(); ++i)
                 if (vkOf(keys[i]["hotkey"].str()) == vk && !keys[i]["ctrl"].boolean() && !keys[i]["alt"].boolean() && !keys[i]["shift"].boolean()) ids.add(keys[i]["id"]);
             row["candidates"] = ids;
-            row["dispatched"] = svRoot(lua, "local best,bp for _,id in ipairs(" + ids.dump() + ") do local v=GameInfoActions[id] if Game.CanHandleAction(id) then "
-                "local p=v.HotKeyPriority or 0 if not best or p>bp then best,bp=id,p end end end "
-                "if best then Game.HandleAction(best) end return {id=best or -1,type=best and GameInfoActions[best].Type or ''}");
+            row["dispatched"] = svRoot(lua, actionHotkeyQuery(ids,true));
         }
         lua.pumpCoreCallbacks(true); lua.pump(); ui.tick(ui.root, 0); lua.pump();
         row["commands"] = J::array();
@@ -375,7 +405,112 @@ class MapClick {
         frame("hotkey-F");
         return out;
     }
+    // C5z play: the right-button release no Lua handler took = the engine's selection-list move of the head unit
+    // (as press() above); with no single current legal offer for the hovered plot nothing is submitted.
+    J rightMove(const J &pick) {
+        J row = J::object(); row["kind"] = "right_move";
+        if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty() || !pick["accepted"].boolean()) { row["result"] = "no world target"; return row; }
+        J head = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1}");
+        J legal = core(lua, "civ5core_legal_commands"); const J &grid = pick["plot"]; std::string offer, type; int count = 0;
+        const char *types[] = {"move_to", "move"};
+        for (int t = 0; t < 2 && !count; ++t)
+            for (size_t i = 0; i < legal["commands"].a.size(); ++i) {
+                const J &c = legal["commands"][i];
+                if (c["type"].str() == types[t] && c["unit"].num() == head["id"].num() && c["x"].dump() == grid[0].dump() && c["y"].dump() == grid[1].dump()) { offer = c["request"].str(); type = types[t]; ++count; }
+            }
+        row["head"] = head["id"]; row["plot"] = grid; row["offers"] = count;
+        if (count != 1) { row["result"] = "no single legal move offer"; return row; }
+        lua.providerState["command_origin"] = "C5z owner right-click (engine selection-list move of the head unit)";
+        try { lua.coreCommand(type, (int)head["id"].num(), (int)grid[0].num(), (int)grid[1].num(), offer.substr(offer.rfind(' ') + 1)); row["result"] = "submitted"; }
+        catch (const std::exception &e) { row["result"] = std::string("refused: ") + e.what(); }
+        lua.providerState.o.erase("command_origin"); return row;
+    }
   public:
+    // C5z play: one message of the owner's own window. HUD first (UI::mouse hit test, as windowInput), then the contexts'
+    // input handlers (CP InGame.lua: SELECTION click -> UI.LocationSelect), then the exe rules of stage 3 (right-button
+    // move, action hot keys); edges and arrows drive the camera through the original handlers (cameraTick).
+    J live(const MSG &m) {
+        static bool leftHud = false;
+        J row = J::object(); Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; Rect all(0, 0, ui.screen.x, ui.screen.y);
+        J &input = lua.providerState["native_ui"];
+        input["ctrl"] = (GetKeyState(VK_CONTROL)&0x8000) != 0; input["shift"] = (GetKeyState(VK_SHIFT)&0x8000) != 0; input["alt"] = (GetKeyState(VK_MENU)&0x8000) != 0;
+        bool mouse = m.message == WM_MOUSEMOVE || (m.message >= WM_LBUTTONDOWN && m.message <= WM_RBUTTONUP);
+        Vec point((short)LOWORD(m.lParam), (short)HIWORD(m.lParam)), logical = mousePoint(point, ui.scale);
+        bool world = worldScene && worldSnapshot.type == J::Object && ui.popups.empty();
+        if (mouse) { input["mouse_pos"] = logical.json(); input["num_pointers"] = 1; }
+        if (m.message == WM_MOUSEMOVE) { move(logical); if (world) hover(point); return row; }
+        if (m.message == WM_LBUTTONDOWN || m.message == WM_LBUTTONUP || m.message == WM_RBUTTONDOWN || m.message == WM_RBUTTONUP) {
+            size_t selects=lua.effects["c5t_location_select"].a.size();
+            bool right = m.message == WM_RBUTTONDOWN || m.message == WM_RBUTTONUP, down = m.message == WM_LBUTTONDOWN || m.message == WM_RBUTTONDOWN;
+            J &manager = lua.providerState["manager_input"];
+            manager["ctrl"] = (m.wParam&MK_CONTROL) != 0; manager["shift"] = (m.wParam&MK_SHIFT) != 0; manager["num_pointers"] = 1;
+            if (!lua.providerState["m3_pending"].boolean() && lua.coreHandle && lua.coreFailure.empty()) lua.syncCoreInput();
+            J pick = world ? hover(point) : J();
+            lua.providerState["sv"]["click_consumed"] = false;
+            bool hud = !right && ui.mouse(receiver, m.message, logical, all);
+            if (!right) { if (down) leftHud = hud; else hud = hud || leftHud; }
+            bool handled = false;
+            Node *handler=!hud?inputHandlers(ui, receiver, m.message, 0, (int)m.lParam, handled):NULL;
+            lua.pump(); row["kind"] = right ? "right" : "left"; row["hud"] = hud; row["lua_handled"] = handled;
+            if(handler) row["handler"]=handler->instance;
+            if(!right && !down) {
+                row["location_select"]=J::array();
+                for(size_t i=selects;i<lua.effects["c5t_location_select"].a.size();++i) row["location_select"].add(lua.effects["c5t_location_select"][i]);
+            }
+            if (right && !down && !handled && world) row["move"] = rightMove(pick);
+            return row;
+        }
+        if (m.message == WM_MOUSEWHEEL && world) {
+            // Declared (QUIRKS): the native zoom curve is UNKNOWN; the client steps its strategic zoom by 1.25 per notch
+            // within [1/4, 4] x the zoom the session started with.
+            static double base = 0; if (!base) base = worldCamera["zoom"].num();
+            double z = worldCamera["zoom"].num() * (GET_WHEEL_DELTA_WPARAM(m.wParam) > 0 ? 1.25 : 0.8);
+            worldCamera["zoom"] = std::max(base / 4, std::min(base * 4, z));
+            if (lua.providerState.has("world_anchor_projection")) lua.providerState["world_anchor_projection"]["zoom"] = worldCamera["zoom"];
+            worldScene->prepare(ui, worldSnapshot, worldCamera); row["zoom"] = worldCamera["zoom"]; return row;
+        }
+        if (m.message == WM_KEYDOWN || m.message == WM_KEYUP) {
+            bool handled = key(m.message, (int)m.wParam); lua.pump(); row["kind"] = "key"; row["vk"] = (int)m.wParam; row["lua_handled"] = handled;
+            if (!handled && m.message == WM_KEYDOWN && ui.popups.empty() && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
+                static J keys; if (keys.type != J::Array) keys = actionKeys();
+                J ids = J::array();
+                for (size_t i = 0; i < keys.a.size(); ++i)
+                    if (vkOf(keys[i]["hotkey"].str()) == (int)m.wParam && keys[i]["ctrl"].boolean() == input["ctrl"].boolean() &&
+                        keys[i]["alt"].boolean() == input["alt"].boolean() && keys[i]["shift"].boolean() == input["shift"].boolean()) ids.add(keys[i]["id"]);
+                if (!ids.a.empty())
+                    row["hotkey"] = svRoot(lua, actionHotkeyQuery(ids,false));
+            }
+            return row;
+        }
+        return row;
+    }
+    // C5z play_smoke: what the owner sees of the world (own units on screen; the head unit's legal move targets).
+    J seen() {
+        J out = J::object(); out["units"] = J::array(); out["moves"] = J::array();
+        if (!worldScene || worldSnapshot.type != J::Object) return out;
+        int player = (int)worldSnapshot["active_player"].num();
+        for (size_t i = 0; i < worldSnapshot["plots"].a.size(); ++i) {
+            const J &p = worldSnapshot["plots"][i]; int own = 0, id = -1;
+            for (size_t u = 0; u < p["units"].a.size(); ++u) if (p["units"][u]["owner"].num() == player) { ++own; id = (int)p["units"][u]["id"].num(); }
+            if (own != 1 || p.has("city") || !p["visible"].boolean()) continue;
+            Vec at = screen((int)p["x"].num(), (int)p["y"].num());
+            if (at.x < 0 || at.y < 0 || at.x >= renderer.width || at.y >= renderer.height) continue;
+            J row = J::object(); row["unit"] = id; row["plot"] = numbers(p["x"].num(), p["y"].num()); row["screen"] = at.json(); out["units"].add(row);
+        }
+        if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return out;
+        J head = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1,x=u and u:GetX(),y=u and u:GetY()}"); out["head"] = head["id"];
+        if(head["id"].num()>=0) out["head_plot"]=numbers(head["x"].num(),head["y"].num());
+        J legal = core(lua, "civ5core_legal_commands");
+        for (size_t k = 0; k < legal["commands"].a.size(); ++k) {
+            const J &o = legal["commands"][k];
+            if(o["unit"].num()==head["id"].num() && o["type"].str()=="wake") out["wake_offered"]=true;
+            if ((o["type"].str() != "move" && o["type"].str() != "move_to") || o["unit"].num() != head["id"].num()) continue;
+            Vec to = screen((int)o["x"].num(), (int)o["y"].num());
+            if (to.x < 0 || to.y < 0 || to.x >= renderer.width || to.y >= renderer.height) continue;
+            J row = J::object(); row["plot"] = numbers(o["x"].num(), o["y"].num()); row["screen"] = to.json(); row["type"] = o["type"]; out["moves"].add(row);
+        }
+        return out;
+    }
     J stage3() {
         J out = J::object();
         try {
@@ -459,4 +594,6 @@ class MapClick {
 };
 J c5tMapClick(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).run(); }
 J c5vStage3(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).stage3(); }
+J c5zWorldInput(UI &ui, LuaHost &lua, Renderer &renderer, const MSG &message) { return MapClick(ui, lua, renderer).live(message); }
+J c5zWorldSeen(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).seen(); }
 }

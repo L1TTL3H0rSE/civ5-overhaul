@@ -4,7 +4,8 @@
 #include "m4.h"
 #include "sv.h"
 using namespace c3;
-namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); }
+namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
+namespace c3 { void c5zHotkeySelfTest(LuaHost &lua,Node *context); }
 static Vec physicalSize(const std::string &value) {
     unsigned w = 0, h = 0;
     char extra;
@@ -27,6 +28,8 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
+            rendererWindowSelfTest();
+            m2DrawPolicySelfTest();
             m4SelfTest();
             m3CommandSelfTest();
             m3ProviderSelfTest();
@@ -45,12 +48,46 @@ int main(int argc, char **argv) {
             UI odd(v, 3839, 2159, 2, false);
             require(odd.screen.json().dump() == "[1920,1080]" && odd.scale == 2, "C2-SCALE odd size ceiling");
             UI ui(v, 3840, 2160, 2, false);
+            if(profile["provider_state"]["cold_frontend"].boolean()) {
+                J coldProfile=profile;coldProfile["private_saves"]=J::object();coldProfile["play"]=true;
+                m4PlayFrontSources(coldProfile);
+                Vfs coldV(args["--install"],args["--mods"],"client/spec",coldProfile);
+                UI coldUI(coldV,1920,1080,1,false);LuaHost coldLua(coldUI);
+                coldLua.bootstrap();
+                Node *cold=coldUI.create(parseXml("<Context ID='ColdPrivate'><Image ID='Icon'/></Context>"));
+                require(coldLua.evaluate(cold,"Controls.Icon:SetTextureOffset({x=4,y=8}); include('InstanceManager'); include('IconSupport'); "
+                    "include('SupportFunctions'); include('UniqueBonuses'); include('MapUtilities'); "
+                    "return type(MapUtilities.GetBasicInfo)=='function' and UI.GetScratchDeal()==nil and Game==nil and Map==nil and Players==nil and "
+                    "Teams==nil and type(PreGame)=='table' and type(Steam.GetCloudSaves())=='table' and UI.GetCurrentGameState()==-1 and "
+                    "not pcall(function() UI.SelectUnit(nil) end)").boolean(),"native control surface must not expose a cold gamecore");
+                require(!coldLua.coreHandle && !coldLua.providerState.has("loaded_state") && !coldProfile["m2"].boolean() && coldV.context("InGame")==NULL &&
+                    cold->controls["Icon"]->textureOffset.json().dump()=="[4,8]","cold native surface retains M1 source and control boundaries");
+            }
             c4pSelfTest(ui);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));
             Node *b = ui.create(parseXml("<Context ID='B'><Instance Name='Row'><Box ID='RowRoot' Size='10,20'/></Instance>"
                 "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);
             Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
+            require(lua.contexts.empty(), "LA1 enum test starts before any context installation");
+            J enumValues = lua.evaluate(a,
+                "assert(GameViewTypes.NONE==nil and EndGameTypes.technology==nil and NetKicked.UNKNOWN==nil); "
+                "local tables={GameViewTypes=GameViewTypes,EndGameTypes=EndGameTypes,NetKicked=NetKicked}; "
+                "for name,t in pairs(tables) do assert(type(t)=='table' and getmetatable(t)==nil); "
+                "for k,v in pairs(t) do assert(type(k)=='string' and type(v)=='number' and v==math.floor(v)) end end; return tables");
+            J enumExpected = jsonFile("client/spec/la1-exe-enums.json")["tables"];
+            require(enumValues.dump() == enumExpected.dump() && enumValues["GameViewTypes"].o.size() == 3 &&
+                    enumValues["EndGameTypes"].o.size() == 11 && enumValues["NetKicked"].o.size() == 7,
+                    "LA1 fresh context installer: exact 21 integer values and key sets");
+            c5zHotkeySelfTest(lua,a);
+            if(lua.providerState["cold_frontend"].boolean()) {
+                bool had=v.profile.has("private_saves");J saved=v.profile["private_saves"];
+                v.profile["private_saves"]=J::object();
+                require(lua.evaluate(a,"return type(Steam.GetCloudSaves())=='table' and next(Steam.GetCloudSaves())==nil and "
+                    "UI.GetCurrentGameState()==-1 and UI.GetScratchDeal()==nil and not pcall(function() return Steam.UnknownPrivateSaveMember end)").boolean(),
+                    "cold private menu exposes only its qualified save services");
+                if(had) v.profile["private_saves"]=saved;else v.profile.o.erase("private_saves");
+            }
             m3PopupSelfTest(ui);
             m3InputSelfTest(ui, lua, a);
             require(lua.evaluate(a, "sentinel=7; return type(MapModData)=='table' and MapModData.UI_bc1==nil").boolean(),

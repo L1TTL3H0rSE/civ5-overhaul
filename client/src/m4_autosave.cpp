@@ -23,9 +23,12 @@ void m4HumanReturn(LuaHost &lua) {
     J state=svRoot(lua,"return {turn=Game.GetGameTurn(),active=Game.GetActivePlayer(),human=Players[Game.GetActivePlayer()]:IsHuman(),active_turn=Players[Game.GetActivePlayer()]:IsTurnActive()}");
     int round=(int)state["turn"].num()-130;
     bool due=state["human"].boolean() && state["active_turn"].boolean() && round>=2 && round<=10 && round%2==0;
+    // C5z play: the owner's interval on every turn (named by turn), the same retention.
+    bool play=lua.providerState["c5z_play"].boolean();
+    if(play) { due=lua.providerState["c5z_autosave_armed"].boolean() && state["human"].boolean() && state["active_turn"].boolean() && (int)state["turn"].num()%2==0;policy["private_policy"]="C5z play: every 2nd turn, retain 20"; }
     policy["checkpoint"]=state;policy["due"]=due;
     if(due) {
-        std::string name="M4-P1 round "+J(round).dump();J rows=m4List(root,true);bool exists=false;
+        std::string name=play?"AutoSave T"+J((int)state["turn"].num()).dump():"M4-P1 round "+J(round).dump();J rows=m4List(root,true);bool exists=false;
         for(size_t i=0;i<rows.a.size();++i) exists|=rows[i]["name"].str()==name;
         if(!exists) {
             policy["published"]=m4Save(lua,name,"auto",false);

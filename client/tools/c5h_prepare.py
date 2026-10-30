@@ -18,7 +18,7 @@ from sv_gate import disk_gate
 from sv_storage import copy_file, relocate, write
 
 TAG = os.environ.get('CIV5_C5H_BUNDLE', 'cl12')
-BUNDLE = Path('E:/civ5-bundles') / TAG
+BUNDLE = Path(os.environ.get('CIV5_C5H_BUNDLE_DIR', str(Path('E:/civ5-bundles') / TAG)))
 SOURCE = Path('E:/civ5-cl11-20261016/client-runtime/client/out')
 # Brief prefixes exist for CL12; CL13 is verified against its own SHA256SUMS only.
 PREFIXES = {'civ5core64.dll': 'bec12fd3', 'CvGameCore_Expansion2.dll': 'f57f1ae7'} if TAG == 'cl12' else {}

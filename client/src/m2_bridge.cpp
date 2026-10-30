@@ -641,8 +641,11 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 J args = notificationArgs(row);
                 bool add = name == "ui.AddNotification";
                 // C5j: the cache read is refused inside a returned mandatory choice; the legal envelope names the player.
-                stage = choice ? "civ5core_legal_commands (player)" : "civ5core_ui_notifications (occurrence)";
-                J current = choice ? copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle)) :
+                // C5z: in the owner's game the player comes from the legal envelope too (each notifications read makes the
+                // engine write ~12 MB of audit snapshots, ~8 s per click).
+                bool envelope = choice || providerState["c5z_play"].boolean();
+                stage = envelope ? "civ5core_legal_commands (player)" : "civ5core_ui_notifications (occurrence)";
+                J current = envelope ? copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle)) :
                     copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
                 if (args.a.back().num() != current["player"].num()) row["disposition"] = "filtered: another player's notification";
                 else {
@@ -762,8 +765,8 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         }
         if (!choice) cycleFrame(stage);
     }
-    stage = "civ5core_ui_notifications (cache)"; if (!choice) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
-    writeJson("client/out/m2-bridges.json", effects);
+    stage = "civ5core_ui_notifications (cache)"; if (!choice && !providerState["c5z_play"].boolean()) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
+    if (!providerState["c5z_play"].boolean()) writeJson("client/out/m2-bridges.json", effects);  // C5z: no per-pump dump in play
     } catch (const std::exception &e) {
         if (!choice) throw;
         throw std::runtime_error(std::string("C5j pending pump ") + stage + ": " + e.what());

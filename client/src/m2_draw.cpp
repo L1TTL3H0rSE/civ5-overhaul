@@ -37,6 +37,27 @@ bool m2DrawIncluded(Node *node) {
         return n->worldAnchor["qualified"].boolean() && !n->worldAnchor["culled"].boolean() && !n->worldAnchor["render_in_world"].boolean();
     return false;
 }
+bool m2DrawIncluded(UI &ui,Node *node) {
+    if(!ui.vfs.profile["m2"].boolean() || m2DrawIncluded(node)) return true;
+    if(!ui.vfs.profile["play"].boolean() || m2Ownership(node)!="unresolved") return false;
+    // A queued original screen owns its descendants; unknown non-screen contexts retain their exclusion.
+    for(Node *n=node;n;n=n->parent) {
+        if(!ui.popups.empty() && n==ui.popups[0].first) return true;
+        for(size_t i=0;i<ui.modals.size();++i) if(n==ui.modals[i]) return true;
+    }
+    return false;
+}
+void m2DrawPolicySelfTest() {
+    Vfs v("","","client/spec");v.profile["m2"]=true;v.profile["play"]=true;
+    UI ui(v,1920,1080,1,false);Node *root=ui.create(parseXml("<Context ID='Unknown'/>"),NULL,NULL);root->source="unknown.xml";
+    Node *button=ui.create(parseXml("<Button ID='Test' Size='100,100'/>"),root,root);button->rect=Rect(0,0,100,100);
+    require(!m2DrawIncluded(ui,button) && !ui.mouse(root,WM_LBUTTONDOWN,Vec(5,5),Rect(0,0,1920,1080)),"excluded play control must not swallow clicks");
+    ui.popups.push_back(std::make_pair(root,1));
+    require(m2DrawIncluded(ui,button) && ui.mouse(root,WM_LBUTTONDOWN,Vec(5,5),Rect(0,0,1920,1080)),"active play screen owns drawing and mouse input");
+    v.profile["play"]=false;require(!m2DrawIncluded(ui,button),"M2 comparison membership unchanged");v.profile["play"]=true;
+    Node *anchor=ui.create(parseXml("<WorldAnchor ID='UnknownWorld'/>"),root,root);
+    require(!m2DrawIncluded(ui,anchor),"active screen cannot qualify a world anchor");
+}
 J m2DrawManifest(UI &ui) {
     std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
     J rows = J::array();
@@ -48,7 +69,7 @@ J m2DrawManifest(UI &ui) {
         if (!primitive) continue;
         J row = J::object(); row["ordinal"] = (int)i; row["context"] = n->instance;
         row["id"] = n->id; row["type"] = n->type; row["caption"] = items[i].caption;
-        row["ownership"] = m2Ownership(n); row["included"] = m2DrawIncluded(n);
+        row["ownership"] = m2Ownership(n); row["included"] = m2DrawIncluded(ui,n);
         const char *part = items[i].caption ? "caption" : "geometry";
         row["draw_status"] = row["included"].boolean() ? n->renderObservation["draw_status"][part] : J("EXCLUDED by ownership");
         row["draw_error"] = n->renderObservation["draw_error"][part];

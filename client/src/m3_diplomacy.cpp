@@ -138,6 +138,36 @@ static int originalResponse(lua_State *L) {
     for (int i = 1; i <= results; ++i) { lua_pushvalue(L, i); lua_rawseti(L, table, i); }
     lua_pushinteger(L, results); lua_rawseti(L, table, 0); return 0;
 }
+// C5z play: the owner's click on a leader control inside a returned diplomacy decision is staged as the M3 driver's click
+// stages it (R6/CL8: DiscussionDialog ButtonK -> iButtonID K, Back/Cancel -> 0); a control with no single offered answer
+// stages nothing, so the C5d answer gate refuses it.
+// C5x Q-010 for the owner's clicks: inside a returned choice, closing an informational splash (CONTRACT row 83) and
+// selecting a city-event row (its ConfirmButton answers) are plain callbacks, as the M4 driver sends them.
+bool m3PlainInChoice(const std::string &xml, const std::string &id) {
+    static const char *splashes[] = {"techawardpopup.xml", "wonderpopup.xml", "neweraPopup.xml", "goldenagepopup.xml", "naturalwonderpopup.xml",
+        "greatpersonrewardpopup.xml", "goodyhutpopup.xml", "barbariancamppopup.xml", "textpopup.xml"};
+    for (int k = 0; k < 9; ++k) if (lower(xml) == lower(splashes[k])) return true;
+    return lower(xml) == "eventchoicepopupcity.xml" && id != "ConfirmButton";
+}
+void m3PlayAnswerInput(LuaHost &host, Node *control) {
+    host.providerState.o.erase("command_input");
+    try {
+        J before = read("civ5core_legal_commands", host), input = J::object();
+        input["stamp"] = m3PendingStamp(before, host.coreHandle);
+        // Only the contract-mapped controls answer; any other leader control (trade table items, Accept) stages nothing.
+        bool back = control->id == "BackButton" || control->id == "CancelButton";
+        bool numbered = control->id.size() > 6 && control->id.compare(0, 6, "Button") == 0 && atoi(control->id.c_str()+6) > 0;
+        if (!back && !numbered) return;
+        int button = numbered ? atoi(control->id.c_str()+6) : 0, matches = 0;
+        for (size_t i = 0; i < before["commands"].a.size(); ++i) {
+            const J &c = before["commands"][i];
+            if (c["type"].str() == "diplomacy_choice" && c["x"].dump() == before["diplomacy"]["from"].dump() && c["y"].num(-1) == button) {
+                input["pending_request"] = c["request"]; ++matches;
+            }
+        }
+        if (matches == 1) host.providerState["command_input"] = input;
+    } catch (const std::exception &) {}
+}
 int m3PendingCallback(LuaHost &host, lua_State *L, int argc) {
     int base = lua_gettop(L)-argc-1; J row = J::object();
     try {

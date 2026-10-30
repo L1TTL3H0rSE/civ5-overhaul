@@ -71,6 +71,20 @@ class Bundle(Scratch):
         with self.assertRaisesRegex(AssertionError, 'no clNN bundle'):
             play.latest_bundle()
 
+    def test_revisions_are_numeric_and_major_wins(self):
+        for tag in ('cl30', 'cl30-r2', 'cl30-r10'):
+            self.bundle(tag)
+        self.assertEqual(play.latest_bundle(), 'cl30-r10')
+        self.bundle('cl31')
+        self.assertEqual(play.latest_bundle(), 'cl31')
+
+    def test_default_ignores_unpublished_revision_and_candidates(self):
+        self.bundle('cl30-r1')
+        for tag in ('cl99-header', 'cl99-candidate', 'cl99-r2-extra'):
+            self.bundle(tag)
+        (self.tmp / 'bundles/cl100-r1').mkdir()
+        self.assertEqual(play.latest_bundle(), 'cl30-r1')
+
     def test_verify_counts_files_including_spaces(self):
         self.assertEqual(play.verify(self.bundle('cl5', {'a.dll': b'a', 'b c.txt': b'b'})), 2)
 
@@ -83,9 +97,18 @@ class Bundle(Scratch):
             (bundle / 'SHA256SUMS').write_text(text)
             with self.assertRaisesRegex(AssertionError, 'empty or malformed'):
                 play.verify(bundle)
-        (bundle / 'SHA256SUMS').write_text('00  missing.dll\n')
+        (bundle / 'SHA256SUMS').write_text('0' * 64 + '  missing.dll\n')
         with self.assertRaises(FileNotFoundError):
             play.verify(bundle)
+
+    def test_manifest_paths_duplicates_and_bad_hash_refused(self):
+        bundle = self.bundle('cl5')
+        digest = hashlib.sha256((bundle / 'core.dll').read_bytes()).hexdigest()
+        for rows in (digest + '  ../core.dll\n', digest + '  C:/core.dll\n', digest + '  core.dll:stream\n',
+                     (digest + '  core.dll\n') * 2, 'not-a-hash  core.dll\n'):
+            (bundle / 'SHA256SUMS').write_text(rows)
+            with self.assertRaises(AssertionError):
+                play.verify(bundle)
 
 
 class Junction(Scratch):
@@ -134,8 +157,8 @@ class Main(Scratch):
         self.out = self.root / 'out'
         self.calls = []
         self.ui = {'status': 'PASS'}  # what the fake client writes to m4-ui.json; None = nothing
-        self.client_exit = 2
-        patcher = mock.patch.multiple(play, BUNDLES=self.tmp / 'bundles', REPO=self.tmp / 'repo', SAVES=self.saves)
+        self.client_exit = 0
+        patcher = mock.patch.multiple(play, BUNDLES=self.tmp / 'bundles', REPO=self.tmp / 'repo')
         patcher.start()
         self.addCleanup(patcher.stop)
         memory_gate = types.SimpleNamespace(disk_wait=lambda *a: self.calls.append(('disk_wait',) + a[:1]),
@@ -151,24 +174,27 @@ class Main(Scratch):
             patcher.start()
             self.addCleanup(patcher.stop)
 
-    def prepare_run(self, name, profile_name):
+    def prepare_run(self, name, profile_name, extra_profiles=()):
         root = Path(os.environ['CIV5_PLAY_ROOT'])
         run = root / 'runs/core/runs' / name
         mklink(root / 'out/core/runs' / name, run)
         (run / 'client/out').mkdir(parents=True)
-        return run, run / 'client/out', {'core': {'save': {'path': 'SAVE'}}}
+        self.extra_profiles = extra_profiles
+        return run, run / 'client/out', {'core': {'save': {'path': 'SAVE', 'sha256': hashlib.sha256(b'private owner save copy').hexdigest()}}, 'private_saves': {'root': 'overridden'}}
 
     def fake_run(self, argv, **kwargs):
         if argv[0] == 'cmd':
             return REAL_RUN(argv, **kwargs)
         exe = Path(argv[0]).name if argv[0] != sys.executable else Path(argv[2]).name
         self.calls.append((exe, argv, os.environ.get('CIV5_CLIENT_MEMORY_CAP_MB')))
+        if exe == 'c5h_prepare.py':
+            (self.saves / 'imports' / play.OWNER_SAVE).write_bytes(b'private owner save copy')
         if exe == 'client.exe' and self.ui is not None:
             (Path(argv[0]).parent / 'm4-ui.json').write_text(json.dumps(self.ui))
         return subprocess.CompletedProcess(argv, self.client_exit if exe == 'client.exe' else 0)
 
     def main(self, *args):
-        with mock.patch.object(sys, 'argv', ['play.py', '--data', str(self.data), *args]):
+        with mock.patch.object(sys, 'argv', ['play.py', '--data', str(self.data), '--saves', str(self.saves), *args]):
             return play.main()
 
     def clients(self):
@@ -178,52 +204,87 @@ class Main(Scratch):
         self.assertEqual(self.main(), 0)
         names = [c[0] for c in self.calls]
         self.assertEqual(names, ['c5h_prepare.py', 'build.py',
-                                 'disk_gate', 'disk_wait', 'memory_wait', 'client.exe',  # seed on the empty save root
-                                 'disk_gate', 'disk_wait', 'memory_wait', 'client.exe'])  # game
+                                 'disk_gate', 'disk_wait', 'memory_wait', 'client.exe'])  # MainMenu even without a published save
         self.assertEqual(self.calls[2], ('disk_gate', 'core'))
         self.assertIn('--lua-dir', self.calls[1][1])
-        seed, game = self.clients()
-        self.assertEqual(seed[-4:], ['--sv', '--sv-loaded', '--m4', 'save'])
-        self.assertEqual(game[-4:], ['--sv', '--sv-loaded', '--m4', 'fresh'])
+        (game,) = self.clients()
+        self.assertEqual(game[-2:], ['--m4', 'play'])
+        self.assertNotIn('--play-save', game)
+        self.assertEqual(self.extra_profiles, ('c3c-profile.json',))
+        self.assertTrue(str(game[game.index('--front-profile') + 1]).endswith('c3c-profile.json'))
         self.assertTrue(str(game[game.index('--profile') + 1]).endswith('sv-profile.json'))
         self.assertEqual(os.environ['CIV5_PLAY_ROOT'], str(self.root))
         self.assertEqual(os.environ['CIV5_C5H_BUNDLE'], 'cl12')  # highest by number
         self.assertEqual(os.environ['CIV5_PRIVATE_SAVES'], str(self.saves))
+        profile = json.loads((Path(game[game.index('--profile') + 1])).read_text())
+        self.assertEqual(profile['private_saves']['imports'][0]['path'], (self.saves / 'imports' / play.OWNER_SAVE).as_posix())
+
+    def test_explicit_save_bypasses_menu(self):
+        self.assertEqual(self.main('--save', 'Chosen save'), 0)
+        self.assertEqual(self.clients()[0][-4:], ['--m4', 'play', '--play-save', 'Chosen save'])
 
     def test_prepared_root_skips_prepare_build_and_seed(self):
         self.out.mkdir(parents=True)
-        (self.out / 'c5h-preparation-cl12.json').write_text('{}')
+        digest = hashlib.sha256((self.tmp / 'bundles/cl12/SHA256SUMS').read_bytes()).hexdigest()
+        (self.out / 'c5h-preparation-cl12.json').write_text(json.dumps({'sums': {'sha256': digest}}))
         (self.out / 'client.exe').write_bytes(b'')
         (self.saves / 'manual').mkdir(parents=True)
         (self.saves / 'manual/old.c5rt').write_bytes(b'')
+        (self.saves / 'manual/list.json').write_text('[{"name":"old"}]')
         self.assertEqual(self.main(), 0)
         self.assertEqual([c[0] for c in self.calls], ['disk_gate', 'disk_wait', 'memory_wait', 'client.exe'])
-        self.assertEqual(self.clients()[0][-1], 'fresh')
+        self.assertEqual(self.clients()[0][-2:], ['--m4', 'play'])
 
-    def test_autosaves_only_still_seed(self):
+    def test_explicit_candidate_bundle_preserves_identity_and_tag(self):
+        candidate = self.bundle('cl30-c5z-header')
+        self.assertEqual(self.main('--bundle-dir', str(candidate)), 0)
+        self.assertEqual(os.environ['CIV5_C5H_BUNDLE_DIR'], str(candidate.resolve()))
+        self.assertEqual(os.environ['CIV5_C5H_BUNDLE'], candidate.name)
+        self.assertEqual(Path(os.environ['CIV5_PLAY_ROOT']), self.data / candidate.name)
+
+    def test_candidate_and_tag_are_exclusive(self):
+        with self.assertRaises(SystemExit):
+            self.main('--bundle-dir', str(self.tmp), '--bundle', 'cl12')
+        self.assertFalse(self.clients())
+
+    def test_invalid_tag_and_changed_preparation_refused(self):
+        with self.assertRaisesRegex(AssertionError, 'invalid bundle tag'):
+            self.main('--bundle', '../cl12')
+        self.out.mkdir(parents=True)
+        (self.out / 'c5h-preparation-cl12.json').write_text(json.dumps({'sums': {'sha256': '0' * 64}}))
+        with self.assertRaisesRegex(AssertionError, 'prepared bundle identity changed'):
+            self.main()
+        self.assertFalse(self.clients())
+
+    def test_autosaves_only_open_menu_without_seed(self):
         for name in ('auto', 'quick'):
             (self.saves / name).mkdir(parents=True)
             (self.saves / name / 'a.c5rt').write_bytes(b'')
+            (self.saves / name / 'list.json').write_text('[{"name":"a"}]')
         self.main()
-        self.assertEqual([c[-1] for c in self.clients()], ['save', 'fresh'])
+        self.assertEqual([c[-1] for c in self.clients()], ['play'])
 
     def test_memory_cap_reaches_client_env(self):
         self.main('--memory-cap-mb', '4096')
         self.assertEqual({c[2] for c in self.calls if c[0] == 'client.exe'}, {'4096'})
 
     def test_measure_flags(self):
+        self.client_exit = 2
         self.assertEqual(self.main('--mode', 'measure'), 2)  # measure returns the client exit
         (command,) = self.clients()
         for flag in ('--m2', '--m2-resume', '--m3', '--sv-camera'):
             self.assertIn(flag, command)
         self.assertNotIn('--m4', command)
+        self.assertNotIn('--front-profile', command)
         self.assertTrue(str(command[command.index('--profile') + 1]).endswith('m2-profile.json'))
 
-    def test_m4_ui_result(self):
+    def test_native_failure_propagates(self):
+        self.client_exit = 2
         self.ui = {'status': 'FAIL', 'error': 'LoadScreen timeout'}
-        self.assertEqual(self.main(), 1)
+        self.assertEqual(self.main(), 2)
         self.ui = None
-        self.assertEqual(self.main('--bundle', 'cl3'), 1)  # no receipt: FAIL with a reason, no traceback
+        self.client_exit = 1
+        self.assertEqual(self.main('--bundle', 'cl3'), 1)  # native failure without receipt still fails
 
     def test_keeps_two_newest_own_runs(self):
         own = [self.out / 'core/runs' / n for n in ('game-20261020-000003', 'seed-20261020-000001', 'game-20261020-000002')]

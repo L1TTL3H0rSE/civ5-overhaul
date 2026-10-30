@@ -103,7 +103,7 @@ static int progressDraw(lua_State *L) {
         host.effects["cl8_ai_frames_rendered"] = frame;
         // Early callbacks may precede an active nonhuman player. Keep enough
         // bounded captures to observe the original processing panel appearing.
-        if (frame <= 16) {
+        if (frame <= 16 && !host.providerState["c5z_play"].boolean()) {  // C5z: no captures in play
             std::string name = "progress-"+J(frame).dump(), path = "client/out/m3-frame-"+name+".png";
             renderer.screenshot(path);
             J &capture = host.effects["cl8_ai_frames"][name]; capture["path"] = path;
