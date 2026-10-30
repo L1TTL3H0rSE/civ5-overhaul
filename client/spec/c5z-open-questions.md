@@ -106,9 +106,11 @@ SaveMenu metadata question-mark placeholders remain a visual limitation.
 The smoke now permits an ordinary bootstrap End Turn only when a pinned initial observation proves zero movement for
 every own unit and all visible-unit probes select their unit without a legal move. It then requires an offered move,
 native right-click submission and decision-journal entry, readback of that same unit at the destination, and another
-End Turn before saving. Candidate-02 exercised this branch and movement (Q12); the final deterministic pair is pending. Default bundle
+End Turn before saving. Candidate-03 and default-01 passed this branch, actual movement and both complete
+play/save/fresh-reload cycles on 30 October (Q12). Default bundle
 selection accepts only numeric `clNN` / `clNN-rN`, with major version taking priority; arbitrary candidates remain
-explicit-only. Publication and default-command acceptance of cl30-r1 are pending with the coordinator.
+explicit-only. The coordinator published the identical eighteen-file header candidate as cl30-r1. The second cycle
+selected it without `--bundle` / `--bundle-dir`, using separate private data/saves roots and the same prepared EXE.
 The smoke forwards no bundle override for that default path. Repeat admission compares the complete verified manifest
 file hashes, the run's Lua copy and m2-core's core/gamecore/Lua hashes in all four processes, as well as the client EXE
 and decisions. Paths and bundle tags may differ; native bytes may not. Movement is tied to its exact decision sequence
@@ -162,5 +164,29 @@ Separate incremental build `18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d
 pass. Only c5t_world/main were compiled, with 118 identity-checked objects reused. The accepted prior out/EXE and both
 failed smoke artifacts are preserved. Evidence is under
 `E:\civ5-c5z-20261021\resume-20261030\hotkey-01` (`review-source-v2.json`, `build-receipt.json`,
-`selftest-receipt.json`, `receipt.json`). Live F acceptance and both complete play/save/reload cycles on the new EXE
-remain pending; no C5z completion or repeat equality is claimed.
+`selftest-receipt.json`, `receipt.json`).
+
+The primary pair now passes: candidate-03 on the explicit header candidate, then default-01 on published cl30-r1
+without a bundle override, both on source `384d45b291b02340a4a21f4cfe40efca09d666c1` and the EXE above. Each first
+process uses original MainMenu (including child Back/Escape), owner import and LoadScreen/Continue; the zero-movement
+bootstrap reaches T129, warrior 1758 moves `[67,31]` → `[68,31]`, and F dispatches offered action 465
+(`MISSION_FORTIFY`) for that warrior at T129. Its exact native request has an accepted `status: ok` reply in both
+cycles. Original End Turn reaches T130; Save Game and Exit Game finish the first process. A fresh second process
+uses MainMenu and LoadScreen/Continue to restore that cycle's private T130 save and the warrior's position, then
+exits through the original menu. All four processes exit 0 with core close success and no input errors.
+
+The verified eighteen-file manifest and loaded core/gamecore/Lua identities match across all four processes;
+the manifest SHA256 is `d40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116`.
+Decision journals match byte-for-byte between cycles, and default-01 reports `repeat_equal: true`. This is decision
+and observation equality, not a claim of byte-identical save files. Full-lifecycle process commit peaks are
+8029/8159 MiB in each cycle, leaving only 33 MiB below the unchanged 8192 MiB cap. Root and independent evidence
+review pass. The recorded primary result supersedes the pending pair statements at the Q10/Q11 checkpoints;
+their interrupted and failed artifacts remain unchanged.
+
+[Primary evidence](../../stand/evidence/c5z-primary-20261030.json) pins reports, saves/sidecars, build, previews,
+the root pair receipt and current-source static checks (71 commands pass; 41 native/input-dependent skips and one
+expected failure retained). Mandatory current-EXE M1/707/P2/M2/M3 gates, C5x T140 save/fresh and same-process reload
+with repeat, LA1/CL31/CL32 dependencies and full C5z integration/status remain open. The previews show world/HUD
+and the original SaveMenu but no minimap texture or world city banners, and unknown SaveMenu metadata icons.
+They do not qualify C6y visual coverage, universal H6/world heights or pixel parity; the observed outer window
+also extends 18 pixels right and 24 pixels below its monitor. No full C5z completion is claimed.
