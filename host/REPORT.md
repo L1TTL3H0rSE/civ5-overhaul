@@ -1,3 +1,29 @@
+# C5z — checkpoint 30 October 2026
+
+**Primary play cycle pair PASS; full C5z remains open.** The owner can enter the original MainMenu, import the
+qualified Rome T128 save, continue into the world, advance through the original mandatory choices, move warrior 1758
+from `[67,31]` to `[68,31]` on T129, issue the offered Fortify action with F, advance to T130, save through SaveMenu,
+exit through the menu, and reload that private save in a fresh process. Two complete cycles passed; all four native
+processes exited 0 and closed the core. Each move/F command has its exact positive native reply and observed state.
+
+The first cycle used the explicit header candidate; the second selected published `cl30-r1` without a bundle override.
+All native bytes and the client EXE match; full decision journals `[16,0]` match between the cycles. Product source is
+`384d45b291b02340a4a21f4cfe40efca09d666c1`, EXE `18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292`,
+bundle manifest `d40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116`. Root and independent evidence review
+pass. The source remains in `codex/C5z`, not integrated into main; docs checkpoint is `708aec7`.
+
+The full-lifecycle process commit peaks are 8029/8159 MiB in each cycle, leaving 33 MiB below the unchanged 8192 cap.
+The 71 current-source lightweight checks pass; 41 explicit skips and one expected failure remain visible and do not
+qualify native gates. The T130/world and SaveMenu previews were viewed: no minimap texture or world city banners,
+and unknown SaveMenu metadata icons remain. C6y visual coverage, universal H6 and pixel parity are not claimed.
+
+Remaining acceptance: current-EXE M1/707/P2/M2/M3 and C5b audit; C5x T140/save/fresh and same-process reload/repeat,
+including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies; integration.
+Root receipt: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`, SHA256
+`eb82b134490b4618f10291b7b02338621053840b2c007e1e9fcebc88abc8b85b`. The branch's
+`stand/evidence/c5z-primary-20261030.json` pins reports, saves, loaded modules and previews; interrupted/failed runs
+remain preserved and are not counted as successful cycles.
+
 # T1
 
 **DONE — checks for the owner's launch path (Claude Code, Opus 5.5), 21 October 2026, branch codex/T1.** Decision 175:
