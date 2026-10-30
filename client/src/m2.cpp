@@ -61,7 +61,7 @@ class Core {
         // Keep native finalizers' code loaded after a refused close.
         if (library && !retained) FreeLibrary(library);
     }
-    void load(const J &profile, const std::string &save, const std::string &output) {
+    void load(const J &profile, const std::string &save, const std::string &output, bool autosaveIntent) {
         const J &config = profile["core"];
         std::string bundle = config["bundle"].str();
         requireOutputPath(bundle + "/civ5core64.dll");
@@ -137,7 +137,7 @@ class Core {
         require(tutorial != NULL, "CL9 tutorial settings service missing");
         if (!tutorial(handle, settings["path"].str().c_str())) throw std::runtime_error(error());
         report["tutorial_settings_before_load"] = settings;
-        if (profile.has("private_generation")) {
+        if (autosaveIntent) {
             auto autosave = (decltype(&civ5core_enable_autosave_requests))GetProcAddress(library, "civ5core_enable_autosave_requests");
             require(autosave != NULL, "CL9 autosave request service missing");
             if (!autosave(handle)) throw std::runtime_error(error());
@@ -304,7 +304,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     const bool play = args.count("--play") != 0;  // C5z: the owner's game (M4 load, live world, no frames)
     const bool liveWorld = (args.count("--m3") || play) && args.count("--sv-camera") && !args.count("--sv");
     if (rendererOwner.get() && (args.count("--sv") || liveWorld)) scene.initializeRenderer(*rendererOwner);
-    core.load(profile, args.find("--save")->second, args.find("--core-output")->second);
+    core.load(profile, args.find("--save")->second, args.find("--core-output")->second,
+              m4AutosaveIntent(profile, args.count("--m3") != 0, getenv("CIV5_C5Q_SAVE")));
     LuaHost lua(ui);
     if (play) { lua.providerState["c5z_play"] = true; lua.providerState["c5o_m4"] = true; svDiskGateCached = true; }
     core.bind(lua);

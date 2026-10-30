@@ -214,3 +214,30 @@ current-EXE gates and both existing T140 variants (with and without --sv-camera)
 EndGameShow, multiplayer kick/observer and debug endgame paths are not accepted by constant registration. Demand,
 equalization and human Trade preparation/speech/scratch lifetime remain the separate CL32 dependency; no CL32/C8a
 provider or diplomacy-state admission is implemented here.
+
+## Q14 — T140 save/reload evidence and autosave initialization (source fix, runtime pending)
+
+Frozen `ada34f2` / EXE `8382ad41a027107f81116d2162dd17d0d105b1b00b7d36032056ad6467d9bea2` passed
+the current M1 707/707, 45/45 contexts and three P2 identities, M2 120/125, M3 and ten plain M4 turns to T140.
+The manual save `a58265cc075f97a2e6dd5d256b448373fb811a0fc39e4b88d6291b965db2ca54` was published and
+loaded in a fresh process and a second core generation. Both generations close successfully; all three comparison
+pairs have equal observation/UI/HUD and 15 equal hash-bound journals. HUD controls differ only in CurrentTime,
+without normalization. Reload full-lifecycle peak commit is 4,567,166,976 bytes, below the 8192 MiB cap.
+Each LoadScreen Continue completed; its existing InfoAddictHooks.lua:52 diagnostic is retained.
+Receipts under `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/` remain immutable:
+`receipt.json` (plain save), `reload-receipt.json` SHA256
+`cc35ad8079cebb81ad6b565dbe4503cec1c6689da22b786a2735861f57cd6250`, and the two root review receipts.
+
+The saving run still displayed `native autosave request delivery was not enabled before load`; its SaveMenu PASS
+did not qualify save UX. The source now passes explicit autosave intent to Core::load for private generations or
+`--m3` plus presence of `CIV5_C5Q_SAVE` (including empty/`0`, matching the existing scenario trigger). Plain M2
+does not opt in from that environment variable alone. The native enable-once-before-load guard and actual queue
+polling/publication remain intact. No profile generation is fabricated and autosave policy is unchanged.
+
+Positive `m3-save` acceptance now requires the generated exact manual name/kind and no remaining visible
+save/autosave error at its final checkpoint. An automatic save or an earlier differently named save cannot satisfy
+that admission. Existing `m4SelfTest` covers the actual intent and admission helpers, including rejected auto/wrong-name
+receipts, missing publication, the measured autosave error and cleared-error recovery. Explicit negative-name tests
+and owner-play recovery retain their existing behavior. Build and native execution of this fix and its new tests are
+pending; the accepted old artifacts are not reclassified. World-camera T140/repeat, real InGame view-change consumer,
+current-product primary acceptance and full C5z completion remain open. CL32 demand/trade remains separate.

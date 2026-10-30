@@ -587,8 +587,8 @@ class M4Input {
                 checkpoint("before-save");openMenu();frame("game-menu");click("gamemenu.xml","SaveGameButton");frame("save-menu");
                 std::string name="C5q T"+J((int)svRoot(lua,"return Game.GetGameTurn()").num()).dump()+" "+J((int)GetCurrentProcessId()).dump();
                 click("savemenu.xml","NameBox");type(name);frame("save-name");key(VK_RETURN);frame("after-save");
-                require(lua.providerState["m4_last_save"].type==J::Object,"original SaveMenu did not publish a checkpoint");
-                report["save"]=lua.providerState["m4_last_save"];checkpoint("after-save");report["status"]="PASS";record();return;
+                report["save"]=lua.providerState["m4_last_save"];checkpoint("after-save");
+                m4RequireSaveSuccess(lua.providerState,name);report["status"]="PASS";record();return;
             }
             checkpoint("before");frame("hud");
             int generation=(int)ui.vfs.profile["private_generation"].num();

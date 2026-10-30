@@ -14,6 +14,8 @@ int m4Provider(LuaHost &lua, lua_State *L, Node *node, const std::string &name);
 bool m4ProviderKnown(const std::string &name);
 void m4PlayFrontSources(J &profile);
 void m4SelfTest();
+bool m4AutosaveIntent(const J &profile, bool m3, const char *saveFlag);
+void m4RequireSaveSuccess(const J &state, const std::string &name);
 void m4Error(LuaHost &lua, const std::string &error);
 class SvScene;
 bool m4WindowInput(LuaHost &lua, const MSG &message);

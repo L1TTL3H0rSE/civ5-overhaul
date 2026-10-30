@@ -264,7 +264,42 @@ void m4Error(LuaHost &lua,const std::string &error) {
     lua.providerState["m4_error"]=error;
     writeText("client/out/m4-error.json",J(error).dump()+"\n");
 }
+bool m4AutosaveIntent(const J &profile,bool m3,const char *saveFlag) {
+    // Match the existing m3-save entry's environment presence, including empty/"0".
+    return profile.has("private_generation") || (m3 && saveFlag != NULL);
+}
+void m4RequireSaveSuccess(const J &state,const std::string &name) {
+    const J &save=state["m4_last_save"];
+    require(save.type==J::Object && save["kind"].str()=="manual" && save["name"].str()==name,
+            "original SaveMenu did not publish the named manual checkpoint");
+    require(state["m4_error"].type!=J::String,"original SaveMenu left a save/autosave error: "+state["m4_error"].str());
+}
 void m4SelfTest() {
+    J plain=J::object(),generation=J::object();generation["private_generation"]=0;
+    require(!m4AutosaveIntent(plain,false,NULL) && !m4AutosaveIntent(plain,true,NULL),"autosave needs explicit save intent");
+    const char *saveFlags[]={"1","0",""};
+    for(unsigned i=0;i<sizeof(saveFlags)/sizeof(*saveFlags);++i) {
+        require(m4AutosaveIntent(plain,true,saveFlags[i]),"m3-save environment presence enables autosave before load");
+        require(!m4AutosaveIntent(plain,false,saveFlags[i]),"save environment alone must not enable ordinary M2 autosave");
+    }
+    require(m4AutosaveIntent(generation,false,NULL),"private generation zero retains autosave intent");
+    const std::string name="C5q T140 self-test";
+    J saved=J::object();saved["m4_last_save"]["kind"]="manual";saved["m4_last_save"]["name"]=name;
+    m4RequireSaveSuccess(saved,name);
+    saved["m4_error"]="native autosave request delivery was not enabled before load";
+    bool saveRefused=false;try{m4RequireSaveSuccess(saved,name);}catch(const std::exception &e){
+        saveRefused=std::string(e.what()).find(saved["m4_error"].str())!=std::string::npos;
+    }
+    require(saveRefused,"published save with a remaining autosave error must fail positive acceptance");
+    saved["m4_error"]=J();m4RequireSaveSuccess(saved,name);
+    for(int i=0;i<2;++i) {
+        J other=saved;other["m4_last_save"][i==0?"kind":"name"]=i==0?"auto":"another manual save";
+        saveRefused=false;try{m4RequireSaveSuccess(other,name);}catch(const std::exception &){saveRefused=true;}
+        require(saveRefused,"automatic or differently named save must not satisfy manual SaveMenu acceptance");
+    }
+    saved.o.erase("m4_last_save");saveRefused=false;
+    try{m4RequireSaveSuccess(saved,name);}catch(const std::exception &){saveRefused=true;}
+    require(saveRefused,"missing publication must fail positive save acceptance");
     const char *bad[]={""," ","..","a/b","a\\b","a:b","NUL","con.txt","LPT1","COM9.dat","x.","x ","x%","x\n"};
     for(unsigned i=0;i<sizeof(bad)/sizeof(*bad);++i) { bool refused=false;try{m4Name(bad[i]);}catch(...){refused=true;}require(refused,"C7d unsafe name accepted"); }
     m4Name("Rome T128"); m4Name("save.c5rt");
