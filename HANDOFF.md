@@ -2,6 +2,18 @@
 
 ## Возобновление без Claude, 29 октября
 
+**Пауза по просьбе владельца, 30 октября 08:35Z:** «Закругляйся и дай апдейт че сделал».
+Новых запусков не делать до возобновления. C5z source `d09de63` прошёл независимое review и static71;
+полная новая сборка/C++ self-tests/игровая проверка исправления autosave ещё не запускались.
+Архивы двух старых собственных групп созданы и проверены writer-ом: 13,104 файла/16 определений ссылок,
+`E:/civ5-c5z-20261021/resume-20261030/autosave-intent-01/retention/receipt.json`. Ничего не удалено;
+независимая проверка архивов и отдельный root release для удаления ещё впереди, освобождённый объём 0.
+CL31 prefix04 остановлен только по owner stop: собственный native PID12412 завершён после проверки identity,
+supervisor6228 сам вышел, оба отсутствуют. Последний полный переход T134→T135; TechTree/Construction PASS.
+T140/T143/T160/save/reload в этом проходе не достигнуты, core close не заявляется. Прерванный prefix не заменяет
+новый полный прогон от квалифицированного T128. Все журналы сохранены. Последние документы main пока локальные:
+push дважды отказал из-за DNS `github.com`; настройки сети не менялись.
+
 **Продолжение 30 октября:** после ожидания аппаратной диагностики владелец прямо возобновил работу
 командой «Работай». Сборки и native-прогоны выполнять последовательно, с приоритетом приёмки C5z;
 пока C5z исправляется и проверяется по исходникам, свободный слот использует существующая CL31,
@@ -65,7 +77,7 @@ InfoAddictHooks.lua:52 listener failure при LoadScreen сохранено. К
 и ложный PASS: требуется именно названный manual receipt без оставшейся ошибки, auto receipt не подходит.
 Независимое source review и все 71 обязательная лёгкая проверка прошли; root проверил 407 source pins и 71 log hash.
 Квитанция: `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`. Build, новые C++ self-tests и реальный auto/manual
-save ещё NOT RUN; из-за изменения m4.h обычная сборка пересоберёт 120 объектов. Build/native ждут завершения CL31.
+save ещё NOT RUN; из-за изменения m4.h обычная сборка пересоберёт 120 объектов. Build/native не запускались до owner pause.
 План отдельного out и InGame readback:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/build-and-readback-plan.md`.
 C5x требует оба T140-варианта, plain и `--sv-camera`; детали существующего world runner в
@@ -84,7 +96,7 @@ root связал его с реальным end_turn seq35/reply36 и native sn
 Terminal receipt: `E:/civ5-cl31-20261021/work/prefix03-terminal-20261030.json`. Все процессы prefix завершены;
 После C5z reload тяжёлый слот передан prefix04: он запущен 30 октября 08:10:31Z на `0142f77/build03` с original T128,
 fresh census/memory/storage и deadline10:00:27Z. Маршрут T140 → реальный T143 → T160/save → serial fresh reload;
-first41 пока не допущен. Log: `E:/civ5-cl31-20261021/work/state31-20261030-prefix04.out`. Для prefix04 освобождены только
+Этот prefix затем прерван по owner stop выше; first41 не допущен. Log: `E:/civ5-cl31-20261021/work/state31-20261030-prefix04.out`. Для prefix04 освобождены только
 44 производных step-файла после двух проверок ZIP/member SHA/CRC/size; T139/T140/T143, named raw и evidence
 сохранены. `E:/civ5-cl31-20261021/work/state31-20261030-prefix03/derived-state-steps-retention.json`: actual task29.53 GiB,
 проекция полного prefix04+reload с запасом38.90/40 GiB. Архив и manifest сохраняют все удалённые байты.
