@@ -42,9 +42,13 @@ menu exit; оба core close подтверждены, пики 8029/8159 MiB. �
 Существующий `c5g_check` включает M1/707/P2 до M2/M3; отдельный M1-дубль не нужен. Команды продолжения:
 `E:/civ5-c5z-20261021/resume-20261030/post-primary-m4-execution-note.md`.
 Оставшийся LA1 client gap уточнён по старому пункту 5: `ada34f2` устанавливает 21 уже опубликованную enum-константу
-и проверяет реальные свежие Lua-таблицы. Независимое source review PASS, сборка/native consumer ещё NOT RUN.
-Приёмка `384d45b/18e8237d` остаётся исторической; новую сборку сначала квалифицировать отдельно, затем выполнять
-gates/T140 на её identity. План отдельного out и InGame readback:
+и проверяет реальные свежие Lua-таблицы. Независимое source review, отдельная сборка `8382ad41…` и холодный native
+self-test PASS; root проверил 152 входа, 120 объектов и фактические EXE/Lua modules. Квитанция:
+`E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/root-build-review.json`.
+Приёмка `384d45b/18e8237d` остаётся исторической. На новой сборке `t140a` уже прошёл M1 707/707, P2 ×3
+`8f206612…`, M2 120/125 с core close; addins 21 executed / 19 completed из target22, не все приняты.
+SV 915/22/131 и 14 schema-команд сохранены; plain M3/M4/T140 выполняется, результат ещё не принят.
+План отдельного out и InGame readback:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/build-and-readback-plan.md`.
 C5x требует оба T140-варианта, plain и `--sv-camera`; детали существующего world runner в
 `E:/civ5-c5z-20261021/resume-20261030/la1-integration-scope-20261030.md`. Demand/equalization/human Trade — CL32,
@@ -57,9 +61,13 @@ root связал его с реальным end_turn seq35/reply36 и native sn
 `table index is nil` после 21 native call и нуля refusals. Точно эта ошибка и raw before/after были в prefix02,
 где прежний census ошибочно ставил PASS; новое fail-closed прекращение не ослаблять. Статическая локализация:
 для PolicyBranchTypes.EraPrereq=NULL consumer читает GameInfoTypes[nil], а probe harness делает rawset с nil-ключом.
-Разрешено узкое исправление lookup и проверка nil/known/missing без смены core build03; реальный consumer ещё не принят.
+Узкое исправление lookup `0142f77` и actual-harness nil/known/missing tests прошли независимое source review;
+ядро build03 неизменно, реальный consumer ещё не принят. Свежие 71 lightweight checks прошли без смены skips.
 Terminal receipt: `E:/civ5-cl31-20261021/work/prefix03-terminal-20261030.json`. Все процессы prefix завершены;
-тяжёлый слот передан сборке/self-test C5z. Prefix04 и first41 пока не допущены.
+тяжёлый слот передан M3/M4 C5z. Prefix04 и first41 пока не допущены. Для следующего prefix04 освобождены только
+44 производных step-файла после двух проверок ZIP/member SHA/CRC/size; T139/T140/T143, named raw и evidence
+сохранены. `E:/civ5-cl31-20261021/work/state31-20261030-prefix03/derived-state-steps-retention.json`: actual task29.53 GiB,
+проекция полного prefix04+reload с запасом38.90/40 GiB. Архив и manifest сохраняют все удалённые байты.
 Квитанция сборки: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
 Старый счётчик task=0 в shared wrapper относится к CL13; явный real-STORAGE gate CL31 измерил 26.16 GiB
 из 40 перед header. Перед следующей тяжёлой фазой повторить именно текущий гейт CL31.

@@ -17,7 +17,12 @@ The 71 current-source lightweight checks pass; 41 explicit skips and one expecte
 qualify native gates. The T130/world and SaveMenu previews were viewed: no minimap texture or world city banners,
 and unknown SaveMenu metadata icons remain. C6y visual coverage, universal H6 and pixel parity are not claimed.
 
-Remaining acceptance: current-EXE M1/707/P2/M2/M3 and C5b audit; C5x T140/save/fresh and same-process reload/repeat,
+The remaining LA1 enum gap is implemented in `ada34f2`: 21 public values through the existing installer. Independent
+source review and cold native self-test pass on new EXE `8382ad41…`; root verified all build inputs and reused objects.
+Its M1 707/707 and three P2 frames pass; M2 has 120/125 completed contexts and successful core close, with addins
+21 executed / 19 completed out of target22. The previous primary pair is not relabeled as a run of this new EXE.
+
+Remaining acceptance: current-EXE M3/M4 and C5b audit; C5x T140/save/fresh and same-process reload/repeat,
 including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies; integration.
 Root receipt: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`, SHA256
 `eb82b134490b4618f10291b7b02338621053840b2c007e1e9fcebc88abc8b85b`. The branch's
