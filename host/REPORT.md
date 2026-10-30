@@ -37,7 +37,13 @@ without normalization. Each LoadScreen retains one InfoAddictHooks.lua:52 listen
 has T140/500BC and no red save-error banner; its plain black world is not rendering acceptance. Reload receipt:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/reload-root-review.json`.
 
-Remaining acceptance: fix and verify autosave initialization; C5x T140/save/fresh and same-process reload/repeat,
+Independent evidence review accepts that bounded reload result without findings. Source `d09de63` now enables
+autosave delivery before load for the actual M3 save intent and requires the expected named manual receipt with no
+remaining error before positive SaveMenu acceptance. An automatic save cannot satisfy it. Independent source review
+and the 71 required lightweight commands pass; root checked 407 source pins and 71 log hashes. The new build, C++
+self-tests and runtime publication remain NOT RUN. Receipt: `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`.
+
+Remaining acceptance: build and verify autosave initialization in the real path; C5x T140/save/fresh and same-process reload/repeat,
 including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies; integration.
 Root receipt: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`, SHA256
 `eb82b134490b4618f10291b7b02338621053840b2c007e1e9fcebc88abc8b85b`. The branch's

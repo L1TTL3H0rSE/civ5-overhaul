@@ -60,8 +60,12 @@ Wrapper exit0 и m4-ui PASS не закрывают эту ошибку. Root к
 hud_controls различаются только CurrentTime — без нормализации и без pixel-parity claim. По одному прежнему
 InfoAddictHooks.lua:52 listener failure при LoadScreen сохранено. Квитанция:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/reload-root-review.json`.
-Это приёмка сохранённых байтов, не неисправного save UX. C5z исправляет явное включение autosave до load и
-ложный PASS положительного m3-save при оставшейся ошибке; build/native ждут завершения CL31.
+Независимое evidence review подтвердило этот ограниченный результат без новых findings. Это приёмка сохранённых
+байтов, не неисправного save UX. C5z `d09de63` исправляет включение autosave до load для фактического m3-save intent
+и ложный PASS: требуется именно названный manual receipt без оставшейся ошибки, auto receipt не подходит.
+Независимое source review и все 71 обязательная лёгкая проверка прошли; root проверил 407 source pins и 71 log hash.
+Квитанция: `E:/civ5-c5z-20261021/checks-20261030-03/receipt.json`. Build, новые C++ self-tests и реальный auto/manual
+save ещё NOT RUN; из-за изменения m4.h обычная сборка пересоберёт 120 объектов. Build/native ждут завершения CL31.
 План отдельного out и InGame readback:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/build-and-readback-plan.md`.
 C5x требует оба T140-варианта, plain и `--sv-camera`; детали существующего world runner в
