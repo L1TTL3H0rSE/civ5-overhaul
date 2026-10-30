@@ -27,9 +27,15 @@ T138 production command. C5b audit has 28 actions and zero path/AI failures; his
 SaveMenu publishes manual save `a58265cc…`; observations before/after save match, core close succeeds, and the
 full-process OS commit peak is 6940.16 MiB. **Save UX remains PARTIAL:** the final frame displays `native autosave
 request delivery was not enabled before load`. Plain M3 did not enable that service before load but its SaveMenu
-loop polls it. Wrapper exit0 and m4-ui PASS do not qualify this error. The frozen EXE is now consuming that exact
-save in the existing fresh/same-process reload path; its result is pending. Receipt and visual review:
+loop polls it. Wrapper exit0 and m4-ui PASS do not qualify this error. Receipt and visual review:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/root-review.json`.
+
+The frozen EXE successfully consumes that exact save in both fresh and same-process generations through LoadScreen;
+both cores close and the full-process peak is 4355.59 MiB. All three comparisons of observation/UI/HUD and 15 present
+hash-bound journals match, independently checked against the actual files. HUD controls differ only in CurrentTime,
+without normalization. Each LoadScreen retains one InfoAddictHooks.lua:52 listener failure. The viewed reload HUD
+has T140/500BC and no red save-error banner; its plain black world is not rendering acceptance. Reload receipt:
+`E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/reload-root-review.json`.
 
 Remaining acceptance: fix and verify autosave initialization; C5x T140/save/fresh and same-process reload/repeat,
 including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies; integration.
