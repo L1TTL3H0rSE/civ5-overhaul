@@ -26,7 +26,17 @@ JSON-массив в Lua `ipairs`, вызывая syntax error до dispatch; T1
 EndTurn для следующего готового юнита и точный положительный ответ ядра на приказ (одного журнала команд
 недостаточно). Независимое ревью и холодный native self-test прошли; новый EXE `18e8237d…` проверен по
 152 входам сборки и 120 объектам. Квитанция: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/root-build-review.json`.
-Полный `candidate-03` на этой identity запущен; live F/save/reload/равный повтор ещё не приняты.
+Полный `candidate-03` на этой identity прошёл: оригинальный T128 → T129 → движение 1758 `[68,31]` →
+F/Fortify с точным ответом ядра `ok` → T130 → SaveMenu → menu exit → свежий процесс → LoadMenu/T130 →
+menu exit; оба core close подтверждены, пики 8029/8159 MiB. Исходные журналы и сейв проверены отдельно:
+`E:/civ5-c5z-20261021/resume-20261030/hotkey-01/candidate-03-root-review.json`. Превью T130 и SaveMenu
+просмотрены; пустая миникарта, отсутствие world city banners и неизвестные metadata icons в SaveMenu
+не объявлены визуальным PASS. Байтово тот же bundle опубликован как `E:/civ5-bundles/cl30-r1`;
+новый launcher выбирает его по умолчанию. `default-01` без bundle override повторяет полный цикл
+с `--compare candidate-03`, тем же EXE и всеми 52 hash-полями профиля; равный повтор ещё не принят.
+Пункт 5 C5z (T140/save/fresh+same-process reload/repeat), обязательные gates и LA1 остаются отдельно.
+Существующий `c5g_check` включает M1/707/P2 до M2/M3; отдельный M1-дубль не нужен. Команды продолжения:
+`E:/civ5-c5z-20261021/resume-20261030/post-primary-m4-execution-note.md`.
 CL31 build03 `8d46820a…` и 273 header cases прошли, manifest 17 файлов проверен; собственный игровой
 prefix/T160/save/fresh reload и state41 ещё NOT RUN. Квитанция: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
 Старый счётчик task=0 в shared wrapper относится к CL13; явный real-STORAGE gate CL31 измерил 26.16 GiB
