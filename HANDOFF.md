@@ -41,8 +41,20 @@ menu exit; оба core close подтверждены, пики 8029/8159 MiB. �
 Пункт 5 C5z (T140/save/fresh+same-process reload/repeat), обязательные gates и LA1 остаются отдельно.
 Существующий `c5g_check` включает M1/707/P2 до M2/M3; отдельный M1-дубль не нужен. Команды продолжения:
 `E:/civ5-c5z-20261021/resume-20261030/post-primary-m4-execution-note.md`.
+Оставшийся LA1 client gap уточнён по старому пункту 5: `ada34f2` устанавливает 21 уже опубликованную enum-константу
+и проверяет реальные свежие Lua-таблицы. Независимое source review PASS, сборка/native consumer ещё NOT RUN.
+Приёмка `384d45b/18e8237d` остаётся исторической; новую сборку сначала квалифицировать отдельно, затем выполнять
+gates/T140 на её identity. План отдельного out и InGame readback:
+`E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/build-and-readback-plan.md`.
+C5x требует оба T140-варианта, plain и `--sv-camera`; детали существующего world runner в
+`E:/civ5-c5z-20261021/resume-20261030/la1-integration-scope-20261030.md`. Demand/equalization/human Trade — CL32,
+не новая задача CL31. Endgame/kick/observer не принимаются через одни константы или искусственные события.
 CL31 build03 `8d46820a…` и 273 header cases прошли, manifest 17 файлов проверен; собственный игровой
 `state31-20261030-prefix03` запущен с original T128, T160/save/fresh reload ещё не приняты, state41 NOT RUN.
+Его собственный T140 `state_step_36.bin` совпал с принятым baseline побайтно (`0db5dc64…`, 51,366,007 bytes);
+root связал его с реальным end_turn seq35/reply36 и native snapshot T140:
+`E:/civ5-astra-resume-20261029/cl31-prefix03-t140-root-review.json`. Текущий prefix продолжает T160 и serial reload;
+следующий тяжёлый слот после завершения — C5z, first41 пока не допущен.
 Квитанция сборки: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
 Старый счётчик task=0 в shared wrapper относится к CL13; явный real-STORAGE gate CL31 измерил 26.16 GiB
 из 40 перед header. Перед следующей тяжёлой фазой повторить именно текущий гейт CL31.
