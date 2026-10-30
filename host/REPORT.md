@@ -22,7 +22,16 @@ source review and cold native self-test pass on new EXE `8382ad41…`; root veri
 Its M1 707/707 and three P2 frames pass; M2 has 120/125 completed contexts and successful core close, with addins
 21 executed / 19 completed out of target22. The previous primary pair is not relabeled as a run of this new EXE.
 
-Remaining acceptance: current-EXE M3/M4 and C5b audit; C5x T140/save/fresh and same-process reload/repeat,
+On `ada34f2/8382ad41`, plain M3 reaches H130 and M4 completes ten turns to T140, including the previously failing
+T138 production command. C5b audit has 28 actions and zero path/AI failures; historical listener failures remain.
+SaveMenu publishes manual save `a58265cc…`; observations before/after save match, core close succeeds, and the
+full-process OS commit peak is 6940.16 MiB. **Save UX remains PARTIAL:** the final frame displays `native autosave
+request delivery was not enabled before load`. Plain M3 did not enable that service before load but its SaveMenu
+loop polls it. Wrapper exit0 and m4-ui PASS do not qualify this error. The frozen EXE is now consuming that exact
+save in the existing fresh/same-process reload path; its result is pending. Receipt and visual review:
+`E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/root-review.json`.
+
+Remaining acceptance: fix and verify autosave initialization; C5x T140/save/fresh and same-process reload/repeat,
 including its distinct plain and `--sv-camera` paths; remaining LA1 client effects and engine dependencies; integration.
 Root receipt: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/primary-pair-root-review.json`, SHA256
 `eb82b134490b4618f10291b7b02338621053840b2c007e1e9fcebc88abc8b85b`. The branch's

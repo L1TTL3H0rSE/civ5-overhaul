@@ -47,7 +47,16 @@ self-test PASS; root проверил 152 входа, 120 объектов и ф
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/root-build-review.json`.
 Приёмка `384d45b/18e8237d` остаётся исторической. На новой сборке `t140a` уже прошёл M1 707/707, P2 ×3
 `8f206612…`, M2 120/125 с core close; addins 21 executed / 19 completed из target22, не все приняты.
-SV 915/22/131 и 14 schema-команд сохранены; plain M3/M4/T140 выполняется, результат ещё не принят.
+SV 915/22/131 и 14 schema-команд сохранены. Plain M3 завершён до H130, M4 прошёл 10 ходов до T140;
+исторический production_push T138 принят ядром, C5b audit: 28 actions, path/AI failures 0, старые listener failures сохранены.
+Ручной сейв T140 `a58265cc…` опубликован через SaveMenu; observation до/после записи равны, core close подтверждён,
+полный OS peak 6940.16 MiB. Но save UX PARTIAL: на экране остаётся ошибка `native autosave request delivery was not
+enabled before load`. Plain M3 не включает доставку перед load, хотя его SaveMenu loop затем её опрашивает.
+Wrapper exit0 и m4-ui PASS не закрывают эту ошибку. Root квитанция и просмотр кадра:
+`E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/m4-t140/a/root-review.json`.
+На замороженных `ada34f2/8382ad41` запущен существующий fresh+same-process reload именно этого сейва через LoadScreen;
+это проверка сохранённых байтов, не приёмка неисправного save UX. Исправление включения autosave до load следует после
+терминального результата; исходники текущего reload не менять. Далее тяжёлый слот — CL31 prefix04, C5z — лёгкая правка.
 План отдельного out и InGame readback:
 `E:/civ5-c5z-20261021/resume-20261030/la1-enums-01/build-and-readback-plan.md`.
 C5x требует оба T140-варианта, plain и `--sv-camera`; детали существующего world runner в
@@ -64,7 +73,7 @@ root связал его с реальным end_turn seq35/reply36 и native sn
 Узкое исправление lookup `0142f77` и actual-harness nil/known/missing tests прошли независимое source review;
 ядро build03 неизменно, реальный consumer ещё не принят. Свежие 71 lightweight checks прошли без смены skips.
 Terminal receipt: `E:/civ5-cl31-20261021/work/prefix03-terminal-20261030.json`. Все процессы prefix завершены;
-тяжёлый слот передан M3/M4 C5z. Prefix04 и first41 пока не допущены. Для следующего prefix04 освобождены только
+тяжёлый слот занят C5z T140 fresh+same-process reload. Prefix04 и first41 пока не допущены. Для следующего prefix04 освобождены только
 44 производных step-файла после двух проверок ZIP/member SHA/CRC/size; T139/T140/T143, named raw и evidence
 сохранены. `E:/civ5-cl31-20261021/work/state31-20261030-prefix03/derived-state-steps-retention.json`: actual task29.53 GiB,
 проекция полного prefix04+reload с запасом38.90/40 GiB. Архив и manifest сохраняют все удалённые байты.
