@@ -190,3 +190,27 @@ with repeat, LA1/CL31/CL32 dependencies and full C5z integration/status remain o
 and the original SaveMenu but no minimap texture or world city banners, and unknown SaveMenu metadata icons.
 They do not qualify C6y visual coverage, universal H6/world heights or pixel parity; the observed outer window
 also extends 18 pixels right and 24 pixels below its monitor. No full C5z completion is claimed.
+
+## Q13 — inherited LA1 EXE enum registration (source implementation, runtime pending)
+
+The public `la1-exe-enums.md` / `.json` now answers C5x Q3. `constants()` supplies exactly GameViewTypes (3),
+EndGameTypes (11) and NetKicked (7) through the existing context installer, unconditionally like PopupPriority.
+The JSON SHA256 is `539c35cd94da6bcbcb269ad832db96f43bc49c1d0219ce08209fd5e80a49507a`.
+The existing native self-test starts with a new LuaHost before any context is installed, reads the installed plain
+tables through Lua, and checks all 21 integer values and exact key sets against that public contract. It also checks
+ordinary nil for GameViewTypes.NONE, EndGameTypes.technology and NetKicked.UNKNOWN. This is fresh-table value
+coverage only; original UIEnumsLibrary reuse, shared references and later Lua/core writes are not qualified.
+
+Build and execution of this new self-test are pending. The accepted primary pair in Q12 belongs to product source
+`384d45b291b02340a4a21f4cfe40efca09d666c1` / EXE `18e8237d952795cc0cc8abb369abd0d3878bc6495898e9f71d6d6d5ab6496292`;
+neither its artifacts nor its acceptance are rewritten for this source change.
+
+Existing measure-mode output is sufficient for the next InGame consumer check: `m2-execution.jsonl` retains actual
+GameViewTypeChanged delivery, the InGame callback's source/line and completion, the GetGameViewRenderType result,
+and SetHide calls for WorldViewControls/StagingRoom. Their hidden/visible fields are also in `m2-tree.json` and
+`m3-<frame>-tree.json`. Use the actual callback's sequence interval and the following tree; a getter result or event
+argument alone is insufficient. No new producer, event or measurement instrumentation was added. The required
+current-EXE gates and both existing T140 variants (with and without --sv-camera), persistence and repeat remain pending.
+EndGameShow, multiplayer kick/observer and debug endgame paths are not accepted by constant registration. Demand,
+equalization and human Trade preparation/speech/scratch lifetime remain the separate CL32 dependency; no CL32/C8a
+provider or diplomacy-state admission is implemented here.

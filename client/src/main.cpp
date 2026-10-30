@@ -69,6 +69,16 @@ int main(int argc, char **argv) {
                 "<Container ID='Rows'/><CheckBox ID='Check'/><Slider ID='Slider' Size='100,20'><Shuttle Size='20,20'/></Slider></Context>"), a, a);
             Node *label = ui.create(parseXml("<Button ID='Probe'/>"), a, a);
             LuaHost lua(ui);
+            require(lua.contexts.empty(), "LA1 enum test starts before any context installation");
+            J enumValues = lua.evaluate(a,
+                "assert(GameViewTypes.NONE==nil and EndGameTypes.technology==nil and NetKicked.UNKNOWN==nil); "
+                "local tables={GameViewTypes=GameViewTypes,EndGameTypes=EndGameTypes,NetKicked=NetKicked}; "
+                "for name,t in pairs(tables) do assert(type(t)=='table' and getmetatable(t)==nil); "
+                "for k,v in pairs(t) do assert(type(k)=='string' and type(v)=='number' and v==math.floor(v)) end end; return tables");
+            J enumExpected = jsonFile("client/spec/la1-exe-enums.json")["tables"];
+            require(enumValues.dump() == enumExpected.dump() && enumValues["GameViewTypes"].o.size() == 3 &&
+                    enumValues["EndGameTypes"].o.size() == 11 && enumValues["NetKicked"].o.size() == 7,
+                    "LA1 fresh context installer: exact 21 integer values and key sets");
             c5zHotkeySelfTest(lua,a);
             if(lua.providerState["cold_frontend"].boolean()) {
                 bool had=v.profile.has("private_saves");J saved=v.profile["private_saves"];

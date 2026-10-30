@@ -1456,6 +1456,10 @@ J constants() {
     // C5x (LA1, UI-C7C-POPUP-ENUM): all 70 queue priorities from the contract, one source, every profile.
     static const J popups = jsonFile("client/spec/c7c-popup-data.json")["priorities"];
     for (size_t i = 0; i < popups.a.size(); ++i) c["PopupPriority"][popups[i]["name"].str()] = popups[i]["value"];
+    // LA1's public EXE registration values; no aliases or loaded-state dependency.
+    static const J enums = jsonFile("client/spec/la1-exe-enums.json")["tables"];
+    const char *enumTables[] = {"GameViewTypes", "EndGameTypes", "NetKicked"};
+    for (int i = 0; i < 3; ++i) c[enumTables[i]] = enums[enumTables[i]];
     const char *sys[] = {"ScreenResize", "ReloadUI", "ReprocessAnchoring", "BulkHideUI",
                          "BulkShowUI",   "UnloadUI", "RestoreUI"};
     for (int i = 0; i < 7; ++i)
