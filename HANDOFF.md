@@ -22,8 +22,15 @@ JSON-массив в Lua `ipairs`, вызывая syntax error до dispatch; T1
 Пик этого процесса 8030 MiB при лимите 8192, exit 0 после отмены smoke, core close подтверждён; это не
 штатный выход через меню и не общий PASS. Превью мира/перемещения просмотрены, визуальная приёмка C6y
 этим не закрыта. Квитанция: `E:/civ5-c5z-20261021/resume-20261030/candidate-02-root-failure-review.json`.
-Исправление обоих hotkey consumers и независимое ревью идут в C5z; CL31 пока получает только build/header,
-без игрового prefix. Новый C++ требует новой identity клиента и обоих полных циклов приёмки на ней.
+Исправление обоих hotkey consumers принято по исходникам в C5z `384d45b`: Lua table literal, штатный
+EndTurn для следующего готового юнита и точный положительный ответ ядра на приказ (одного журнала команд
+недостаточно). Независимое ревью и холодный native self-test прошли; новый EXE `18e8237d…` проверен по
+152 входам сборки и 120 объектам. Квитанция: `E:/civ5-c5z-20261021/resume-20261030/hotkey-01/root-build-review.json`.
+Полный `candidate-03` на этой identity запущен; live F/save/reload/равный повтор ещё не приняты.
+CL31 build03 `8d46820a…` и 273 header cases прошли, manifest 17 файлов проверен; собственный игровой
+prefix/T160/save/fresh reload и state41 ещё NOT RUN. Квитанция: `E:/civ5-astra-resume-20261029/cl31-build03-root-review.json`.
+Старый счётчик task=0 в shared wrapper относится к CL13; явный real-STORAGE gate CL31 измерил 26.16 GiB
+из 40 перед header. Перед следующей тяжёлой фазой повторить именно текущий гейт CL31.
 
 После повторного отключения ПК около 14:54 оба незавершённых native-прогона прерваны; старые PID больше не живы.
 C5z attempt5/build11 прошёл MainMenu → LoadMenu → исходный T128 → Continue → T129 → SaveMenu → штатный выход
