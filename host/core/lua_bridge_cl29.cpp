@@ -31,6 +31,47 @@ bool cl29Is(const char* type,const char* name,const char* wantType,const char* n
     return !strcmp(type,wantType) && strstr(names,(" "+std::string(name)+" ").c_str())!=NULL;
 }
 // Rows 70-77: the blocking popups' reads in the returned mandatory choice (as delivered and inside the answer).
+// CL31 (rows 80-82, 84): the informational windows' reads (CL28 gaps: EUI NotificationPanel, CityStateDiploPopup, DeclareWarPopup,
+// NotificationLogPopup, WhosWinningPopup), measured in the returned choice and inside the answer (host/cl31_probe/cl29.py INFO).
+// CvMinorCivAI / CvDiplomacyAI per-major getters index MAX_MAJOR_CIVS arrays with the argument unchecked -> a major slot;
+// quest getters take a MinorCivQuestTypes value (38 types, CvMinorCivAI.h); CvNotifications index getters compute
+// (begin + index) % MaxNotifications (a negative index reads outside) -> 0 <= index < Player.GetNumNotifications().
+bool cl31Below(lua_State* L,const char* count,int index) {
+    if(!cl29Integer(L,index,0,INT_MAX)) return false;
+    const int value=(int)lua_tonumber(L,index);
+    lua_getfield(L,1,count);
+    if(lua_tocfunction(L,-1)==cl8NativeCall) {lua_getupvalue(L,-1,2);lua_remove(L,-2);}
+    lua_pushvalue(L,1);
+    if(!lua_isfunction(L,-2) || lua_pcall(L,1,1,0)) {lua_pop(L,1);return false;}
+    const bool below=lua_type(L,-1)==LUA_TNUMBER && value<lua_tonumber(L,-1);
+    lua_pop(L,1);return below;
+}
+bool cl31InfoRead(lua_State* L,const char* type,const char* name) {
+    const int top=lua_gettop(L);
+    const bool major=top>=2 && cl29Integer(L,2,0,MAX_MAJOR_CIVS);
+    if(cl29Is(type,name,"Player"," CanMajorWithdrawProtection GetTurnLastPledgedProtectionByMajor CanMajorBuyout CanMajorGiftTileImprovement CanMajorMarry GetBuyoutCost GetGiftTileImprovementCost GetIncomingUnitCountdown GetMajorBullyAnnexDetails GetMajorBullyGoldDetails GetMajorBullyUnitDetails GetMarriageCost GetPledgeProtectionInvalidReason GetRestingPointChange IsMinorCivUnitSpawningDisabled IsProtectedByMajor GetDoFCounter GetDenouncedPlayerCounter IsMinorWarQuestWithMajorActive "))
+        return top==2 && major;
+    // GetActiveQuestForPlayer(major) is VP's IsMinorCivActiveQuestForPlayer reading the quest type from the absent argument 3 (0).
+    if(!strcmp(type,"Player") && !strcmp(name,"GetActiveQuestForPlayer")) return top==2 && major;
+    if(cl29Is(type,name,"Player"," IsMinorCivActiveQuestForPlayer GetQuestData2 ")) return top==3 && major && cl29Integer(L,3,0,38);
+    if(!strcmp(type,"Player") && !strcmp(name,"CanMajorBullyUnit")) return major && (top==2 || (top==3 && cl29Integer(L,3,INT_MIN,INT_MAX)));
+    if(!strcmp(type,"Player") && !strcmp(name,"GetMinorCivBullyGoldAmount")) return major && (top==2 || (top==3 && lua_isboolean(L,3)));
+    if(!strcmp(type,"Player") && !strcmp(name,"GetFriendshipFromGoldGift")) return top==3 && major && cl29Integer(L,3,0,INT_MAX);
+    if(!strcmp(type,"Player") && !strcmp(name,"GetFriendshipFromUnitGift")) return top==4 && major && lua_isboolean(L,3) && lua_isboolean(L,4);
+    if(cl29Is(type,name,"Player"," GetMinorCivType GetAlliedTurns GetMinorCivTrait GetPersonality IsAbleToAnnexCityStates IsBullyAnnex IsDiplomaticMarriage GetScoreFromCities GetScoreFromPopulation GetScoreFromLand GetScoreFromWonders GetScoreFromTechs GetScoreFromFutureTech GetScoreFromVassals GetScoreFromMinorAllies GetScoreFromMilitarySize GetScoreFromReligion GetScoreFromPolicies GetScoreFromGreatWorks IsConnected IsPotentiallyAlive GetCivilizationDescriptionKey GetTradeRoutes GetTradeRoutesToYou GetNumNotifications "))
+        return top==1;
+    // IsPeaceBlocked(team) -> a team slot; IsHasDefensivePactWithPlayer(player): GET_PLAYER unchecked -> a player slot.
+    if(!strcmp(type,"Player") && !strcmp(name,"IsPeaceBlocked")) return top==2 && cl29Integer(L,2,0,MAX_TEAMS);
+    if(!strcmp(type,"Player") && !strcmp(name,"IsHasDefensivePactWithPlayer")) return top==2 && cl29Integer(L,2,0,MAX_PLAYERS);
+    if(cl29Is(type,name,"Player"," GetNotificationStr GetNotificationIndex GetNotificationTurn GetNotificationDismissed ")) return top==2 && cl31Below(L,"GetNumNotifications",2);
+    if(!strcmp(type,"Player") && !strcmp(name,"IsInstantYieldNotificationDisabled")) return top==2 && cl29Integer(L,2,0,NUM_INSTANT_YIELD_TYPES);
+    if(cl29Is(type,name,"Team"," GetNameKey IsMinorCiv ")) return top==1;
+    if(cl29Is(type,name,"Team"," IsOpenBordersTradingAllowedWithTeam GetNumTurnsLockedIntoWar ")) return top==2 && cl29Integer(L,2,0,MAX_TEAMS);
+    if(cl29Is(type,name,"Plot"," GetTeam IsCity GetNumResource ")) return top==1;
+    if(!strcmp(type,"Map") && !strcmp(name,"GetPlotXY")) return top==4 && cl29Integer(L,1,INT_MIN,INT_MAX) && cl29Integer(L,2,INT_MIN,INT_MAX) && cl29Integer(L,3,-64,64) && cl29Integer(L,4,-64,64);
+    if(cl29Is(type,name,"Game"," GetRelationshipDuration GetNumWorldWonders ")) return top==0;
+    return false;
+}
 bool cl29ChoiceRead(lua_State* L,const char* type,const char* name) {
     const int top=lua_gettop(L);
     // Row 70 LeagueOverview.lua:1039 IsProcessingMessages (gDLL getter); row 79 CP TechPanel GetObserverUIOverridePlayer.
@@ -79,7 +120,7 @@ bool cl29ChoiceRead(lua_State* L,const char* type,const char* name) {
     }
     // Row 76 DiploVotePopup.lua:42/53: CvTeam getters.
     if(cl29Is(type,name,"Team"," GetLeaderID IsEverAlive ")) return top==1;
-    return false;
+    return cl31InfoRead(L,type,name);
 }
 // Row 78: the leader window's reads of VP DiscussionDialog / EUI LeaderHeadRoot branches not met on T130-T140. CvDiplomacyAI
 // per-player getters index MAX_MAJOR_CIVS arrays with the argument -> a major slot; CvPlayerEspionage intrigue reads carry a
@@ -94,7 +135,9 @@ bool cl29LeaderRead(lua_State* L,const char* type,const char* name) {
     if(!strcmp(type,"Team") && !strcmp(name,"GetNumTurnsLockedIntoWar")) return top==2 && cl29Integer(L,2,0,MAX_TEAMS);
     return false;
 }
-const char* cl29ChoiceReadNames=" City.IsCityEventChoiceValidEspionage Player.GetEspionageValues Game.IsProcessingMessages Game.GetObserverUIOverridePlayer Game.GetArtifactName Player.GetNextDigCompletePlot Player.GetWrittenArtifactCulture Player.GetNumMayaBoosts Player.IsFreeMayaGreatPersonChoice Player.IsProphetValid Player.HasAvailableGreatWorkSlot Player.GetUnitBaktun Player.GetLiberationPreviewString Player.GetWarmongerPreviewString City.GetPreviousOwner Plot.GetArchaeologyArtifactEra Plot.GetArchaeologyArtifactPlayer1 Plot.GetArchaeologyArtifactPlayer2 Plot.GetArchaeologyArtifactType Plot.GetArchaeologyArtifactWork Plot.HasWrittenArtifact Team.GetLeaderID Team.IsEverAlive ";
+const char* cl29ChoiceReadNames=" City.IsCityEventChoiceValidEspionage Player.GetEspionageValues Game.IsProcessingMessages Game.GetObserverUIOverridePlayer Game.GetArtifactName Player.GetNextDigCompletePlot Player.GetWrittenArtifactCulture Player.GetNumMayaBoosts Player.IsFreeMayaGreatPersonChoice Player.IsProphetValid Player.HasAvailableGreatWorkSlot Player.GetUnitBaktun Player.GetLiberationPreviewString Player.GetWarmongerPreviewString City.GetPreviousOwner Plot.GetArchaeologyArtifactEra Plot.GetArchaeologyArtifactPlayer1 Plot.GetArchaeologyArtifactPlayer2 Plot.GetArchaeologyArtifactType Plot.GetArchaeologyArtifactWork Plot.HasWrittenArtifact Team.GetLeaderID Team.IsEverAlive "
+    // CL31 (rows 80-82, 84)
+    " Player.CanMajorWithdrawProtection Player.GetTurnLastPledgedProtectionByMajor Player.CanMajorBuyout Player.CanMajorGiftTileImprovement Player.CanMajorMarry Player.GetBuyoutCost Player.GetGiftTileImprovementCost Player.GetIncomingUnitCountdown Player.GetMajorBullyAnnexDetails Player.GetMajorBullyGoldDetails Player.GetMajorBullyUnitDetails Player.GetMarriageCost Player.GetPledgeProtectionInvalidReason Player.GetRestingPointChange Player.IsMinorCivUnitSpawningDisabled Player.IsProtectedByMajor Player.GetDoFCounter Player.GetDenouncedPlayerCounter Player.IsMinorWarQuestWithMajorActive Player.GetActiveQuestForPlayer Player.IsMinorCivActiveQuestForPlayer Player.GetQuestData2 Player.CanMajorBullyUnit Player.GetMinorCivBullyGoldAmount Player.GetFriendshipFromGoldGift Player.GetFriendshipFromUnitGift Player.GetMinorCivType Player.GetAlliedTurns Player.GetMinorCivTrait Player.GetPersonality Player.IsAbleToAnnexCityStates Player.IsBullyAnnex Player.IsDiplomaticMarriage Player.GetScoreFromCities Player.GetScoreFromPopulation Player.GetScoreFromLand Player.GetScoreFromWonders Player.GetScoreFromTechs Player.GetScoreFromFutureTech Player.GetScoreFromVassals Player.GetScoreFromMinorAllies Player.GetScoreFromMilitarySize Player.GetScoreFromReligion Player.GetScoreFromPolicies Player.GetScoreFromGreatWorks Player.IsConnected Player.IsPotentiallyAlive Player.GetCivilizationDescriptionKey Player.GetTradeRoutes Player.GetTradeRoutesToYou Player.GetNumNotifications Player.IsPeaceBlocked Player.IsHasDefensivePactWithPlayer Player.GetNotificationStr Player.GetNotificationIndex Player.GetNotificationTurn Player.GetNotificationDismissed Player.IsInstantYieldNotificationDisabled Team.GetNameKey Team.IsMinorCiv Team.IsOpenBordersTradingAllowedWithTeam Team.GetNumTurnsLockedIntoWar Plot.GetTeam Plot.IsCity Plot.GetNumResource Map.GetPlotXY Game.GetRelationshipDuration Game.GetNumWorldWonders ";
 const char* cl29LeaderReadNames=" Game.GetBorderPromiseDuration Game.GetExpansionPromiseDuration Game.GetMilitaryPromiseDuration Player.GetNegativeArchaeologyPoints Player.GetNegativeReligiousConversionPoints Player.GetRecentIntrigueInfo Player.HasRecentIntrigueAbout Player.IsActHostileTowardsHuman Player.IsAskedToStopConverting Player.IsAskedToStopDigging Player.IsDenounceMessageTooSoon Player.IsDoFMessageTooSoon Player.IsDontSettleMessageTooSoon Player.IsStopSpyingMessageTooSoon Player.MoveRequestTooSoon Player.CanRequestCoopWar Player.OwnsReligion Team.GetNumTurnsLockedIntoWar ";
 
 // Rows 71/72/74/77: UI.LookAt (ChooseArchaeology, EventChoicePopupCity, EspionageChoicePopup: the camera, as row 60's
