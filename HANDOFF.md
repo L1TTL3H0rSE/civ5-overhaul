@@ -84,10 +84,17 @@ Source и consumer/visual review PASS в этом объёме. Evidence и пр
 `E:/civ5-terrain-ui-20261101/camera-timer-diagnosis/runtime-405f9ec-acceptance.md`.
 Динамические camera events, движение/zoom и полноценный viewport publisher ещё не приняты.
 
-Следующая зависимость уточнена по уже принятому C2 producer: PostInit доставляется
-на допустимом шаге контекста до update/детей, слот очищается после вызова. Чистый контракт
-реализатору — `client/spec/camera-postinit-delivery.md`; изменение клиента и потребительская
-приёмка этой доставки ещё не выполнены. Это продолжение CameraView, не новая линия исследований.
+**Продолжение принято: `c77181f`, merge `c5a88ee`.** Настоящий CameraView Timer теперь
+получает PostInit, внутри него ставит SetUpdate, выполняет три update и отправляет три
+RespondViewPlots; настоящий YieldIconManager обрабатывает все три без ошибок. Однократная
+доставка, замены, очистка Lua references после вызова и ошибка callback проверены в cold.
+Full build/cold, обязательные регрессии, независимые source и runtime/visual review PASS.
+Рельеф/HUD/Rome и read-only сохранены; четыре прежних Lua failures не скрыты. Контракт и
+приёмка — `client/spec/camera-postinit-delivery.md`,
+`E:/civ5-terrain-ui-20261101/camera-postinit-acceptance/runtime-c77181f-acceptance.md`.
+Следующая зависимость — настоящий producer камеры/границ обзора и порядок его доставки.
+CameraViewChanged/PlotEnterView/PlotLeaveView в этом прогоне отсутствуют; динамический viewport
+ещё NOT RUN. Ответ `{}` в JSON не доказывает пустой набор из-за sparse numeric keys.
 
 На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
 моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.

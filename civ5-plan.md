@@ -4033,6 +4033,42 @@ candidate после создания собственного ignored output di
 границей допуска. Private artifacts: `E:/civ5-terrain-ui-20261101/next-g0/startup-phase-01/`.
 G0 и same-session reference не получены; универсальная генерация остаётся отдельным результатом.
 
+### 8ex. CameraView: настоящий heartbeat и ответы потребителю приняты (1 ноября)
+
+`c77181f` (merge `c5a88ee`) доставляет PostInit на допустимом шаге контекста до
+текущего update и детей. Callback освобождается после вызова; self-replacement
+удаляется как в оригинале (Q-114), пойманная Lua-ошибка не создаёт повтор на каждом
+шаге. Валидация SetPostInit выполняется до замены; остальные setters не расширялись.
+
+В одном qualified remote M2 неизменённый CameraView/CPK Timer прошёл настоящую цепочку:
+PostInit 473808–473811, вложенный SetUpdate 473809–473810, три update callbacks.
+Во втором update CameraView:376 отправил три RespondViewPlots, все три реальные
+YieldIconManager receivers завершились без ошибок. Это наблюдение interval-task,
+а не вывод из wall time/количества кадров; внутренний os.clock не инструментировался.
+Shutdown Timer тоже завершился. Metadata и heartbeat теперь закрыты сквозным потребителем.
+
+Сохранены четыре Lua chunk failures, 87 callback diagnostics, 177 all-call diagnostics
+и 1352 missing rows; новых после нормализации путей нет. Snapshot/legal byte-identical
+405f9ec, 144 visible / 8867 triangles, 4 measured / 46 refused высот, read-only/core-close PASS.
+Root и независимый reviewer просмотрели реальный кадр; reviewer — все три. Рельеф/HUD/Rome
+сохранены; материал остаётся диагностическим grayscale. Exit 2 отражает прежнюю неполноту UI.
+
+Full build/cold, 69 обязательных remote regression commands, 98 неизменённых локальных
+client/tools tests и patch checker x86 11/x64 17 PASS. Source и runtime review независимы;
+merged source tree точно равен проверенному candidate. Тяжёлых локальных запусков не было.
+При публикации убраны три пустых разрыва таблицы QUIRKS: существующий checker теперь
+проверяет все 114 строк, включая Q-107…114, вместо остановки на Q-106; правила не менялись.
+EXE `4b657d27b7e42b32bf4847fdc2c624e4e73f083b235da2c98116c2330323064e`;
+полный raw archive SHA `26fe7a2f163cca1e2287e353810626b77f553682c1752ed723e292e6e6834704`.
+Приёмка: `E:/civ5-terrain-ui-20261101/camera-postinit-acceptance/runtime-c77181f-acceptance.md`;
+raw run: `E:/civ5-remote-transfer-20261101/camera-postinit-m2-c77181f/`.
+
+Dynamic viewport ещё NOT RUN: camera event/PlotEnter/PlotLeave не доставлены, а sparse
+numeric keys теряются в существующем JSON представлении. Следующая зависимость — реальный
+camera/bounds producer и его начальная доставка. Целевая аналитика использует C6n/C4-SIGNALS
+и исходный CameraView; она не подменяет событие сохранённой матрицей по совпадению формы.
+Универсальные высоты и G0 остаются отдельным результатом; оригинальная игра не запускалась.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.

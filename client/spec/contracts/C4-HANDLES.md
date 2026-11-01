@@ -68,3 +68,6 @@ complete; genuine shutdown/post-init registrations and later timer shutdown
 are observed. PostInit delivery and SetUpdate were absent, so heartbeat and
 dynamic viewport behavior remain unaccepted. Terrain/HUD/Rome and read-only
 state were preserved. Evidence: `E:/civ5-terrain-ui-20261101/camera-timer-diagnosis/`.
+
+Later `c77181f` closes the PostInit/heartbeat frontier through the real consumer;
+see [PostInit acceptance](../camera-postinit-delivery.md). Dynamic viewport remains open.
