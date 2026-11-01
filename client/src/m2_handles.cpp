@@ -67,7 +67,7 @@ static void disabled(UI &ui, Node *n, bool value) {
     if (changed && n->type == "Slider") n->renderObservation["pointer_reevaluation_requested"] = true;
 }
 void c6RefreshAnchor(LuaHost &host,Node *n,const J &camera) {
-    const J position=n->worldAnchor["world_position"];
+    const J position=n->worldAnchor["world_position"],ownHeight=n->worldAnchor["play3d_height"];
     const J &copies=camera["copy_translations"];
     require(camera["render_in_world"].type==J::Bool,"C6 explicit anchor render branch required");
     J candidates=J::array();
@@ -84,6 +84,7 @@ void c6RefreshAnchor(LuaHost &host,Node *n,const J &camera) {
     }
     n->renderObservation["anchor_projection"]=projected;
     n->worldAnchor=projected;n->worldAnchor["qualified"]=true;n->worldAnchor["world_position"]=position;
+    if(ownHeight.type==J::Number) n->worldAnchor["play3d_height"]=ownHeight;
     n->worldAnchor["camera_generation"]=camera["generation"].num();
     n->renderObservation["projected_position"]=projected["screen_position"];
     host.ui.setControlOffset(n,Vec(projected["screen_position"][0].num(),projected["screen_position"][1].num()));
@@ -131,13 +132,16 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
         }
         n->renderObservation["world_position"] = position;
         n->worldAnchor["world_position"] = position;
+        if(play3d() && host.providerState["play3d"].boolean()) play3d()->rememberAnchor(n);
         n->renderObservation["projection_requested"] = method != "SetHexPosition";
         if (method != "SetHexPosition") {
             J projection = host.providerState["world_anchor_projections"][position.dump()];
             if (projection.type==J::Null && host.providerState["loaded_state"]["render_mode"].num()==2 && host.providerState.has("world_anchor_projection")) {
                 J projected=c6StrategicAnchor(position,host.providerState["world_anchor_projection"]);
                 n->renderObservation["anchor_projection"]=projected;projection=projected["screen_position"];
+                J ownHeight=n->worldAnchor["play3d_height"];
                 n->worldAnchor=projected;n->worldAnchor["qualified"]=true;n->worldAnchor["world_position"]=position;
+                if(ownHeight.type==J::Number) n->worldAnchor["play3d_height"]=ownHeight;
                 n->worldAnchor["render_in_world"]=host.providerState["world_anchor_projection"]["render_in_world"].boolean();
             }
             if (projection.type==J::Null && host.providerState["loaded_state"]["render_mode"].num()==1 && host.providerState.has("world_anchor_3d_projection")) {

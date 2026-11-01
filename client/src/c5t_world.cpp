@@ -82,7 +82,8 @@ static void anchors(LuaHost &lua, Node *n, J &counts) {
         J projected = c6StrategicAnchor(position, lua.providerState["world_anchor_projection"]);
         projected["qualified"] = true; projected["world_position"] = position; projected["render_in_world"] = false;
         if (z) projected["z_unresolved_ignored_in_strategic"] = true;
-        n->worldAnchor = projected;
+        J ownHeight=n->worldAnchor["play3d_height"];n->worldAnchor = projected;
+        if(ownHeight.type==J::Number) n->worldAnchor["play3d_height"]=ownHeight;
         std::string owner = n->owner ? basename(n->owner->source) : "";
         J &row = counts[owner.empty() ? "unowned" : owner];
         row["anchors"] = row["anchors"].num() + 1;
@@ -146,7 +147,7 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     row["snapshot_turn"] = worldSnapshot["turn"]; row["snapshot_commands"] = worldKey; row["stale_in_decision"] = pending && !decisionReads && worldKey >= 0; row["decision_reads"] = decisionReads;
     row["snapshot_counts"] = worldSnapshot["counts"]; row["layers"] = worldScene->report["layers"];
     row["render_mode"] = lua.providerState["loaded_state"]["render_mode"];
-    if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection")) {
+    if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection") && (!play3d() || play3d()->ready)) {
         J counts = J::object(); anchors(lua, ui.root, counts); row["anchors"] = counts;
     }
     return row;

@@ -32,6 +32,8 @@ class Play3D {
     void prepare(const J &plots,const J &world);
     void clear();
     void publish(LuaHost &host);
+    void rememberAnchor(Node *node) const;
+    void rebaseAnchor(Node *node) const;
     void tick(LuaHost &host);
     void focusPlot(int x,int y);
     void wheel(int delta);

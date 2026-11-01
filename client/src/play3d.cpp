@@ -197,6 +197,19 @@ void Play3D::focusPlot(int x,int y) {
     J xy=c6WorldXY(basis,c6Cube(x,y));focus=Vec(xy[0].num(),xy[1].num());cameraUpdate();
 }
 void Play3D::wheel(int delta) {zoom=std::max(.375,std::min(6.,zoom*(delta>0?1.25:.8)));cameraUpdate();}
+void Play3D::rememberAnchor(Node *n) const {
+    const J &position=n->worldAnchor["world_position"];
+    if(!ready || position.a.size()!=3) return;
+    J terrain=world(c6WorldCube(basis,position));
+    if(terrain.a.size()==4) n->worldAnchor["play3d_height"]=terrain[2];
+}
+void Play3D::rebaseAnchor(Node *n) const {
+    J position=n->worldAnchor["world_position"],terrain=world(c6WorldCube(basis,position));
+    require(terrain.a.size()==4,"Play3D anchor surface absent");
+    double z=terrain[2].num(),previous=n->worldAnchor["play3d_height"].num(z);
+    position[2]=position[2].type==J::Number && _finite(position[2].num())?position[2].num()+z-previous:z;
+    n->worldAnchor["world_position"]=position;n->worldAnchor["play3d_height"]=z;
+}
 void Play3D::anchor(LuaHost &host,Node *n) {
     if(!n || !n->alive) return;
     if(n->type=="WorldAnchor" && n->worldAnchor["world_position"].a.size()==3) {
@@ -207,9 +220,7 @@ void Play3D::anchor(LuaHost &host,Node *n) {
             if(x>=0 && x<w && y>=0 && y<snapshot["height"].num()) {
                 visible=snapshot["plots"][y*w+x]["visible"].boolean();
                 if(visible) {
-                    double z=heights[y*w+x],previous=n->worldAnchor["play3d_height"].num(z);
-                    position[2]=position[2].type==J::Number && _finite(position[2].num())?position[2].num()+z-previous:z;
-                    n->worldAnchor["world_position"]=position;c6RefreshAnchor(host,n,camera);n->worldAnchor["play3d_height"]=z;
+                    rebaseAnchor(n);c6RefreshAnchor(host,n,camera);
                 }
             }
         }
