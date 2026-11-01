@@ -758,14 +758,25 @@ Notification/HUD services:
   UI update boundary, `civ5core_ui_update_notifications` invokes the DLL's real
   `CvNotifications::Update` for the active human. It expires/broadcasts native
   entries, writes a fresh command audit boundary by default and does not advance the turn.
-  With `civ5core_set_ui_idle_audit_deferred(handle,1)` before load, real Update,
-  native failures, callback order and `native_updates` stay unchanged; only this
-  idle snapshot is omitted and the last completed boundary remains current.
+  With `civ5core_set_ui_idle_audit_deferred(handle,1)` before load, the real
+  notification Update, its native failure checks, UI callback delivery machinery
+  and `native_updates` are retained. This idle snapshot is omitted and the last
+  completed boundary remains current.
   In this mode every admitted command envelope gets a full `pre_command_ID`
   checkpoint, read before semantic validation/execution. Rejection proof uses
   those local before-values and the existing full post-command audit, including
   nested diplomacy IDs. Checkpoint failure stops the operation. Fewer idle
   diagnostic artifacts do not imply a fresh checkpoint or complete game semantics.
+  Full snapshots also invoke real synchronous `GameEvents/TestAll` queries:
+  deferral reduces idle snapshot-generated query traffic and changes its schedule
+  (and potentially its count) at command/decision audits. In the qualified core-only
+  run, three ordered blocks of 376 queries moved from idle to pre-command audits;
+  the other 40,376 events and all 6,176 UI callbacks matched in order. The raw
+  GameEvents streams did not match. Captured query copies are diagnostic, not
+  replayed as GameEvents by the current client, but the original queries invoke
+  connected C4l Lua listeners synchronously. The core-only probe does not connect
+  that provider. Listener returns and Lua/UI effects therefore remain unqualified;
+  full-client consumer acceptance is pending before any client opt-in.
   This requires the matching open VP DLL's `Civ5CL4UpdateNotifications` export.
 - `civ5core_lua_push_notification(handle,L,lookup_id)` pushes exactly seven
   copied scalars: ID, signed type, tooltip, summary, data, extra, player. The
