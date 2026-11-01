@@ -25,6 +25,31 @@ static J c6yLiveCall(LuaHost &lua,Node *context,const std::string &source,bool m
     }
     return result;
 }
+static void c6yRecordedFailureCall(LuaHost &lua,Node *context,const std::string &source) {
+    lua_State *L=lua.contexts[context].thread;int base=lua_gettop(L);
+    std::string savedFailure=lua.coreFailure;require(savedFailure.empty(),"C6y fixture entered with a real core failure");
+    int positive=c6yCallCount(lua,"MEASURED-SNAPSHOT"),negative=c6yCallCount(lua,"UNRESOLVED-Z");
+    double reads=lua.effects["c6k_height_phase_reads"]["count"].num();J previous=lua.effects["c6k_height_calls"];
+    try {
+        lua.coreFailure="synthetic recorded failure";bool rejected=false;
+        try {lua.evaluate(context,"local ok,z=pcall(function() "+source+" end); return {ok,z}");}
+        catch(const std::exception &e) {
+            if(std::string(e.what())!="synthetic recorded failure") throw;
+            // evaluate checks coreFailure before cleaning its pcall result. Inspect the actual result, including Lua errors.
+            require(lua_gettop(L)==base+1 && lua_type(L,-1)==LUA_TTABLE,"C6y guarded pcall result missing");
+            lua_rawgeti(L,-1,1);require(lua_type(L,-1)==LUA_TBOOLEAN && lua_toboolean(L,-1),"C6y unexpected guarded Lua error");lua_pop(L,1);
+            lua_rawgeti(L,-1,2);require(lua_type(L,-1)==LUA_TNUMBER,"C6y guarded pcall did not return a numeric Z");
+            double z=lua_tonumber(L,-1);require(z!=z,"C6y recorded failure exposed finite height");rejected=true;
+        }
+        require(rejected,"C6y evaluate accepted a recorded core failure");
+    } catch(...) {lua_settop(L,base);lua.coreFailure=savedFailure;throw;}
+    lua_settop(L,base);lua.coreFailure=savedFailure;
+    require(c6yCallCount(lua,"MEASURED-SNAPSHOT")==positive && c6yCallCount(lua,"UNRESOLVED-Z")==negative+1 &&
+        lua.effects["c6k_height_phase_reads"]["count"].num()==reads,"C6y recorded failure queried phase or exposed height");
+    const J &calls=lua.effects["c6k_height_calls"];
+    for(auto i=calls.o.begin();i!=calls.o.end();++i) if(i->second["count"].num()>previous[i->first]["count"].num())
+        require(i->second["reason"].str()=="C6k qualified static capture absent" && !i->second.has("phase_not_read"),"C6y recorded failure bypassed the outer guard");
+}
 void c6yLiveStimulus(LuaHost &lua) {
     require(lua.providerState["c6k_height"]["status"].str()=="MEASURED-SNAPSHOT","C6y real loaded binding absent");
     HMODULE library=GetModuleHandleA("civ5core64.dll");
@@ -67,12 +92,17 @@ void c6yLiveStimulus(LuaHost &lua) {
     row["render_observation"]=anchor->renderObservation;row["measured_dispatch_delta"]=1;report["rows"].add(row);
     const char *flags[]={"command_inflight","m3_response_inflight","m3_choice_inflight","command_input","cl5_commands","core_failure","stale_binding"};
     for(int i=0;i<7;++i) {
+        if(i==5) {
+            c6yRecordedFailureCall(lua,context,"local x,y,z=GridToWorld(65,40); return z");
+            c6yRecordedFailureCall(lua,context,"local x,y,z=GridToWorld(0,0); return z");
+            row=J::object();row["synthetic_guard"]=flags[i];row["evaluate_exception"]="synthetic recorded failure";
+            row["actual_stack_results"]="visible and hidden numeric NaN Z";row["unresolved_dispatch_delta"]=2;report["rows"].add(row);continue;
+        }
         J saved=lua.providerState[flags[i]];
         if(i<3) lua.providerState[flags[i]]=true;
         if(i==3) lua.providerState[flags[i]]="synthetic test input";
         J commands=lua.effects["cl5_commands"];std::string failure=lua.coreFailure;
         if(i==4) {lua.effects["cl5_commands"]=J::array();lua.effects["cl5_commands"].add("synthetic prior command");}
-        if(i==5) lua.coreFailure="synthetic recorded failure";
         if(i==6) lua.providerState["c6k_height"]["legal"]["next_sequence"]=5;
         J value=c6yLiveCall(lua,context,"local x,y,z=GridToWorld(65,40); return z",false,i==6 ? 1 : 0);
         J hiddenResult=c6yLiveCall(lua,context,"local x,y,z=GridToWorld(0,0); return z",false,i==6 ? 1 : 0);
