@@ -1,0 +1,84 @@
+{
+  "schema": "c6-focus-acceptance/1",
+  "source_commit": "67deaa2e1bd47e4e4947ca7f0cf7b18f1161bd0e",
+  "exe_sha256": "a742a52de487c7f057c1a6df4cf690c7fcaf00fda1740dfe1f69b0c66b649c64",
+  "scope": "bounded qualified T129; real CityRibbon Antium rightclick -> shared3Dcamera -> GPU/anchors/nativeevents -> originalLua consumers",
+  "status": "PASS bounded integration and visual motion; not complete3Dworld",
+  "archive": {
+    "name": "camera-focus-67deaa2-m2-full-evidence.zip",
+    "bytes": 19754957,
+    "sha256": "23e22a31024222a8317daec3ec40fbca66aee576aab16ac24749b6f093a87905"
+  },
+  "target_plot": [
+    65,
+    40
+  ],
+  "camera": {
+    "generations": 13,
+    "steps": 15,
+    "settled_distance": 0.882289233461438,
+    "inactive_final_steps": 2,
+    "view_events": 13,
+    "bounds_events": 7
+  },
+  "consumers": {
+    "plot_enter": 173,
+    "plot_leave": 77,
+    "final_membership": 96,
+    "source_math_batches_checked": 6,
+    "interval_callbacks_completed": 330,
+    "natural_post_focus_full_response": false,
+    "synthetic_request": false
+  },
+  "legal_unchanged": true,
+  "commands_unchanged": true,
+  "inputs_unchanged": true,
+  "core_close": true,
+  "baseline_failures_unchanged": {
+    "chunk": 4,
+    "callback": 87
+  },
+  "process": {
+    "exit": 2,
+    "duration_seconds": 461.437,
+    "peak_private_bytes": 4618993664,
+    "min_commit_headroom_bytes": 34542886912
+  },
+  "focus_seconds": 167.1958946,
+  "phase_seconds": {
+    "pump": 116.7895454,
+    "tick": 34.3387996,
+    "terrain": 7.044002,
+    "validation": 6.8124286,
+    "camera": 0.0930613,
+    "hud": 0.1704446
+  },
+  "checks": {
+    "source_and_delta_review": "PASS",
+    "independent_runtime_review": "PASS",
+    "build": "PASS",
+    "cold": "PASS",
+    "regression_commands": 69,
+    "unchanged_client_tools_tests": 98,
+    "unchanged_patch_checks": [
+      11,
+      17
+    ],
+    "gpu_float32_and_anchor_projection": "PASS three frames",
+    "root_visual": "PASS bounded motion; fixed patch coverage visibly limited"
+  },
+  "frames": {
+    "before": "e62017988f899eff6cfa5d401bfbf011dbd1448c659c41c9fdc62f80833ffa05",
+    "during": "f22f9e90aac39f6269a1d3133736e8f1b50e888ef7672c1de927e3dd37368151",
+    "settled": "2f195921b5f353d91f789c668afc9bd5578f652877c7428121f76ca61fc58845"
+  },
+  "limits": [
+    "Fixed measured terrain patch; black outside coverage at Antium",
+    "Other states/universal H6 not established",
+    "Original initial-load ordering and bitwise native trajectory not established",
+    "Native materials/lighting/FOW and visual GameplayFX not established",
+    "Diagnostic pump/timer latency remains next measured blocker"
+  ],
+  "raw_evidence_root": "E:/civ5-remote-transfer-20261101/camera-focus-67deaa2-m2",
+  "review_root": "E:/civ5-terrain-ui-20261101/camera-event-analysis/focus-consumer-acceptance"
+}

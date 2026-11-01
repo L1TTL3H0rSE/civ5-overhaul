@@ -107,19 +107,22 @@ retained state. Независимый review принял этот ограни
 CameraView. Снимок неподвижной камеры не заменяет переход; force при подписке не добавлять.
 Нового client implementation или визуальной приёмки viewport этот handoff не заявляет.
 
-**Следующий переход квалифицирован (§8fa).** `client/spec/camera-focus.md` замыкает
-UI.LookAt(plot) mode0 → измеренный XYZ (включая terrain Z) → gameplay queue → тот же
-ordinary controller → движение → V. Отдельные часы используют QPC/QPF seconds;
-actual idle scale1/fixed-1/cap0.2, configured bounds и base height прочитаны из тех же
-двух квалифицированных dumps. Новый локальный epoch не копирует исторические counters.
-Независимый bounded analytical review PASS; это ещё не приёмка движения в клиенте.
-Source audit нашёл три реальные точки интеграции: production C6o queue отсутствует,
-GPU-матрица immutable, существующие WorldAnchors не перепроецируются при смене камеры.
-Следующий реализатор исправляет их вместе в существующем opt-in surface path с неизменными
-world/data/phase guards. Реальный кандидат приёмки — right-click CityRibbon UnitPanel;
-обработчик вызывает UI.LookAt и GameplayFX без явного select/game command, но actual dispatch
-и неизменность legal phase ещё должны быть проверены. Initial load-source ordering остаётся
-отдельно UNKNOWN; новый user focus не подменяет его.
+**1 ноября — реальный focus и потребители приняты (§8fb).** `67deaa2` связывает
+right-click Antium в настоящем CityRibbon → Plot/измеренный terrain Z → normal queue →
+одну ordinary camera → GPU/WorldAnchors/V/bounds → CameraView/YieldIconManager.
+На удалённом ПК движение завершено: 13 поколений, 15 шагов, 173 Enter/77 Leave,
+итоговые 96 клеток, два неактивных шага без событий. Full legal/commands и входные
+save/data неизменны, core-close PASS; прежние 4 chunk/87 callback failures не увеличились.
+Три кадра просмотрены: Rome и рельеф смещаются согласованно, Antium появляется у цели,
+оригинальный UI рисует yield icons. Все 32 float GPU-buffer и проекции якорей проверены.
+Это bounded T129, не полный 3D-мир: прежний участок рельефа уходит ниже viewport при
+фокусе Antium; вне него чёрный фон, native materials/FOW и другие состояния не приняты.
+Начальный load focus/registration ordering остаётся отдельно UNKNOWN.
+Измеренный следующий барьер — 167.20s diagnostic focus, из них pump116.79s и tick34.34s;
+сама camera0.093s, HUD draw0.170s суммарно. Сначала локализовать принудительные обновления
+в существующем frame path; не менять часы/physics/guards и не расширять H6 ради этого.
+Квитанция: `stand/evidence/c6-focus-20261101.json`; raw evidence/reviews —
+`E:/civ5-terrain-ui-20261101/camera-event-analysis/focus-consumer-acceptance/`.
 
 На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
 моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.
