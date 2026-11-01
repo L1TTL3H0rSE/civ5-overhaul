@@ -100,3 +100,36 @@ A resumed C6n idle-fixture integration starts with the qualified eye and an equa
 A concrete client integration should establish that an admitted real plot request reaches this connected ordinary controller, updates/rejects the target correctly, advances the pose on a reached admitted step, renders from that same pose and delivers that pose's V to an already registered CameraView consumer. Exercise rejection, exact one-unit distance, a repeated request, and no request; do not emit merely to make the test pass. A scoped supplied-input scalar check is not an independent native trajectory reference.
 
 The current client load scenario has no observed UI.LookAt/LookAtSelectionPlot call to feed a new bridge. Native C5p includes an internal capital-focus producer, which is a separate lifecycle source. A future user focus request can use the qualified path above, but adding its bridge alone cannot establish initial CameraView delivery. The missing load-source transition and its order relative to controller connection and Lua listener attachment remain separate UNKNOWNs. No generic initial replay or force=true is authorized by this result.
+
+## Focus record: one normal gameplay delivery
+
+This addendum closes the queue-input gap for the already qualified mode-zero focus producer. It reuses C6o/C6q normal gameplay preparation and C6r caller ordering. It does not qualify other producers, alternate queue modes, startup ordering or measured runtime delivery.
+
+### Record and admission
+
+The producer appends a distinct record to pending under the producer lock. It initializes both scalar dependency keys to -1, all four paired keys to (-1,0), the explicit dependency token to 0, retention state to 0 and barrier flags to 0. Its own identity is the incremented queue sequence counter, not a thread identifier. XYZ and the false immediate flag are copied before releasing the lock. No target coalescing occurs.
+
+For a normal live queue containing only these unmodified focus records, each pending record is eligible when preparation reaches it, regardless of whether dependency checking is enabled. Earlier focus records neither conflict nor form a barrier. This result follows from the initialized metadata; eligibility is not supplied as an arbitrary boolean for this admitted route.
+
+For mixed input, preserve existing queue barriers. More precisely, for this focus candidate with dependency checking enabled, a dependency scan reports blocked exactly when an existing delivery record or an earlier pending record has barrier flag mask 2 set. Other dependency-key comparisons cannot match this candidate's negative keys and zero dependency token. With checking disabled, this dependency scan is skipped. Preparation can also stop before reaching the candidate because of an earlier foreign record; this addendum does not replace that foreign record's lifecycle. An integration that cannot represent the existing mixed-queue preparation must report that input as unsupported, rather than dispatching past it or treating all records as eligible. The focus record itself has none of the additional stop/skip flags.
+
+### One pass and retirement
+
+An admitted normal drain performs these operations in order:
+
+1. Remove delivery records whose retention state is zero; preserve nonzero-retention records. Save the resulting retained-prefix boundary.
+2. Transfer the eligible pending records to the delivery suffix in order, removing those transferred records from pending. Blocked pending records remain pending.
+3. Apply the existing C6q synchronization call boundary if the entire delivery buffer is nonempty, then dispatch only the new suffix.
+4. Record the consumed end and release the drain lock. The delivered records remain physically in delivery until a later admitted cleanup.
+
+An unmodified focus record has zero retention and the selected focus callback does not change it. Therefore it is removed at the next admitted cleanup and is not replayed. Retention does not depend on target acceptance or subscriber presence.
+
+An initialized, alive callback list with no subscribers performs a no-op delivery. The record is consumed and later retired normally; connecting a controller afterward does not replay it. A missing/destroyed handler list is outside the live-queue lifetime assumption, not an alternative empty-list condition. Connection is necessary for a camera effect, not for queue admission.
+
+### Skips and callback posts
+
+In C6r's selected caller, sampled busy=true skips the gameplay call entirely: this invocation transfers, dispatches and retires nothing. An already-held normal-drain reentry lock likewise skips its invocation. Busy=false only permits the call; it does not replace lock admission, metadata rules or C6q's later distinct synchronization observation. Graphics initialization remains solely the already qualified producer gate.
+
+A callback posting another focus record appends it to pending after this pass's preparation, while dispatch continues over the captured delivery suffix. It cannot join that suffix. A recursive drain during the callback fails the held reentry lock. The post requires a later admitted drain; this need not be a later rendered frame.
+
+The minimal integration checks are: two ordered focus records without coalescing; busy and reentry skips preserving pending state; empty subscriber list consuming without later replay; rejection still consuming; callback repost awaiting a later pass; next-pass retirement; and unsupported mixed input or a supplied earlier barrier preserved explicitly. These are consumer checks, not an independent native motion reference. Initial-load focus and listener ordering remain UNKNOWN.
