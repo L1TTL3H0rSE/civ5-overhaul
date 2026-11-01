@@ -65,6 +65,35 @@ int main(int argc, char **argv) {
                     "not pcall(function() UI.SelectUnit(nil) end)").boolean(),"native control surface must not expose a cold gamecore");
                 require(!coldLua.coreHandle && !coldLua.providerState.has("loaded_state") && !coldProfile["m2"].boolean() && coldV.context("InGame")==NULL &&
                     cold->controls["Icon"]->textureOffset.json().dump()=="[4,8]","cold native surface retains M1 source and control boundaries");
+                require(coldLua.nativeEnabled(), "control metadata test requires native handles");
+                lua_State *fields = coldLua.contexts[cold].thread;
+                lua_newtable(fields);
+                for (int i = 1; i <= 2; ++i) { lua_newuserdata(fields, 1); lua_rawseti(fields, -2, i); }
+                lua_setglobal(fields, "__controlMetadataKeys");
+                require(coldLua.evaluate(cold,
+                    "local opaque=__controlMetadataKeys; __controlMetadataKeys=nil; "
+                    "local control,other=ContextPtr,Controls.Icon; local method,id=control.GetID,control:GetID(); "
+                    "local keys={{},{},1,1.25,false,true,function() end,function() end, "
+                    "coroutine.create(function() end),coroutine.create(function() end),control.CData,other.CData,opaque[1],opaque[2]}; "
+                    "assert(#keys==14); local values={}; "
+                    "for i,key in ipairs(keys) do assert(control[key]==nil and other[key]==nil); "
+                    "values[i]={}; control[key]=values[i]; other[key]=false end; "
+                    "control['1']='string'; assert(control[1]==values[3] and control['1']=='string'); control['1']=nil; "
+                    "for i,key in ipairs(keys) do assert(control[key]==values[i] and other[key]==false); "
+                    "control[key]=nil; assert(control[key]==nil and other[key]==false); "
+                    "other[key]=nil; assert(other[key]==nil) end; "
+                    "local function invalid(key) local plain={}; "
+                    "local ok1,v1=pcall(function() return plain[key] end); "
+                    "local ok2,v2=pcall(function() return control[key] end); "
+                    "assert(ok1==ok2 and (not ok1 or v1==v2)); "
+                    "assert(not pcall(function() plain[key]=true end)); "
+                    "assert(not pcall(function() control[key]=true end)) end; invalid(nil); invalid(0/0); "
+                    "control.GetID=false; assert(control.GetID==false); control.GetID=nil; "
+                    "assert(type(control.GetID)=='function' and control:GetID()==id and method(control)==id); "
+                    "assert(select('#',method({}))==0); "
+                    "assert(control.NoSuchCameraTimerMethod==nil and not pcall(function() control:NoSuchCameraTimerMethod() end)); "
+                    "return not pcall(function() control:SetUpdate(17) end)").boolean() && !cold->handlers.count("update"),
+                    "native control metadata preserves Lua fields, key identity, isolation and method dispatch");
             }
             c4pSelfTest(ui);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));

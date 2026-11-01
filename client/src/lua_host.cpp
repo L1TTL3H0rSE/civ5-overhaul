@@ -252,6 +252,7 @@ void LuaHost::fillInstance(lua_State *L, int table, Node *n) {
     for (size_t i = 0; i < n->children.size(); ++i) fillInstance(L, table, n->children[i]);
 }
 int LuaHost::controlIndex(lua_State *L) {
+    if (lua_type(L, 2) != LUA_TSTRING) { lua_pushnil(L); return 1; }
     LuaHost *h = (LuaHost *)lua_touserdata(L, lua_upvalueindex(1));
     Node *n = (Node *)lua_touserdata(L, lua_upvalueindex(2));
     const char *key = luaL_checkstring(L, 2);
