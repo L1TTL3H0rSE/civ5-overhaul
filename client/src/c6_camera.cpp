@@ -281,7 +281,10 @@ void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface) {
             report["camera_steps_completed"]=report["camera_steps_completed"].num()+1;
             timing["generation"]=host.camera3d.generation;timing["distance"]=host.camera3d.distance();
             stage("tick");ui.tick(ui.root,now-previous);previous=now;
-            stage("pump");host.pumpCoreCallbacks(true);host.pump();
+            stage("pump_core");host.providerState["c6_focus_pump_iteration"]=i+1;
+            try {host.pumpCoreCallbacks(true);} catch(...) {host.providerState.o.erase("c6_focus_pump_iteration");throw;}
+            host.providerState.o.erase("c6_focus_pump_iteration");
+            stage("pump_lua");host.pump();
             stage("layout");ui.layout(ui.root);
             stage("begin");renderer.begin();
             stage("terrain");surface.draw(renderer,host);

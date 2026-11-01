@@ -555,9 +555,43 @@ void LuaHost::pumpCoreCallbacks(bool update) {
     // C5j: a returned mandatory choice keeps the engine operation open; raw input and
     // notification updates are idle operations there, the copied callback drain is not.
     bool choice = providerState["m3_pending"].boolean() && providerState["m3_decision_kind"].str() == "mandatory_choice";
-    if (choice) update = false; else syncCoreInput();
+    bool timed=providerState.has("c6_focus_pump_iteration");
+    if(timed && effects["c6_focus_pump_timings"].a.size()>=400) {effects["c6_focus_pump_timing_truncated"]=true;timed=false;}
+    J timing;double marked=0;size_t firstCall=0;
+    if(timed) {
+        timing=J::object();timing["iteration"]=providerState["c6_focus_pump_iteration"];timing["generation"]=camera3d.generation;
+        timing["update_requested"]=update;timing["seconds"]=J::object();timing["counts"]=J::object();
+        timing["count_semantics"]="operation attempts; returned callback/flush records; invoked Lua callbacks";
+        const char *counts[]={"input_sync","notification_gate","notification_abi","cycle","drain","callback_records","flush","flush_events","notification_cache","effects_write"};
+        for(size_t i=0;i<sizeof(counts)/sizeof(*counts);++i) timing["counts"][counts[i]]=0;
+        marked=camera3d.clock.sample();timing["started_qpc"]=marked;firstCall=calls.a.size();
+    }
+    auto timedStage=[&](const char *name) {
+        if(!timed) return;
+        double now=camera3d.clock.sample();std::string previous=timing["active_stage"].str();
+        if(!previous.empty()) timing["seconds"][previous]=timing["seconds"][previous].num()+now-marked;
+        timing["active_stage"]=name;marked=now;
+    };
+    auto counted=[&](const char *name,unsigned count=1) {if(timed) timing["counts"][name]=timing["counts"][name].num()+count;};
+    auto finishTiming=[&](const char *error) {
+        if(!timed) return;
+        if(error) {timing["failed_stage"]=timing["active_stage"];timing["error"]=error;}
+        timedStage("");timing["total_seconds"]=marked-timing["started_qpc"].num();
+        unsigned callbacks=0,failed=0;
+        for(size_t i=firstCall;i<calls.a.size();++i) if(calls[i]["api"].str()=="Lua.callback") {++callbacks;if(!calls[i]["completed"].boolean()) ++failed;}
+        timing["counts"]["lua_callbacks"]=callbacks;timing["counts"]["failed_callbacks"]=failed;
+        timing["outcome"]=error ? "exception" : failed ? "completed with callback errors" : "completed";
+        if(effects["c6_focus_pump_timings"].type==J::Null) effects["c6_focus_pump_timings"]=J::array();
+        // The timed write has returned; existing final M2 diagnostics persist this completed row too.
+        if(effects["c6_focus_pump_timings"].a.size()<400) effects["c6_focus_pump_timings"].add(timing);
+        else effects["c6_focus_pump_timing_truncated"]=true;
+    };
     std::string stage = "update";
     try {
+    timedStage("input_sync");
+    if (choice) update = false; else {counted("input_sync");syncCoreInput();}
+    if(timed) timing["update_effective"]=update;
+    timedStage("initial_callbacks");
     if (update && !effects.has("cl4_initial_rebroadcast") && !effects.has("c5k_active_player")) {
         // CL16 interim contract: the load's Events.GameplaySetActivePlayer(active, previous), delivered once after
         // the contexts exist and before the initial rebroadcast. The client never originates it.
@@ -588,9 +622,12 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         effects["cl4_initial_rebroadcast"] = "client request after lifecycle consumers; actual native Update follows; native timing NOT VERIFIED";
     }
     if (update) {
+        timedStage("notification_disk_gate");counted("notification_gate");
         svDiskGate("CL4 notification update audit snapshots");
+        timedStage("notification_abi");counted("notification_abi");
         accepted(bridge<decltype(&civ5core_ui_update_notifications)>("civ5core_ui_update_notifications")(coreHandle));
     }
+    timedStage("remaining_cycle_drain_flush_dispatch");
     if (!choice && providerState["c5o_city_screen_down"].boolean()) {
         // C5o: CL17 client item 3 (CL6 transition when CityView closes), outside any returned choice. The exit itself
         // already reached its listeners from Lua, so the echoed CL6.CityScreenChanged(false) is retained, not re-delivered.
@@ -614,7 +651,7 @@ void LuaHost::pumpCoreCallbacks(bool update) {
             J option = providerState[providerState.has("current_options") ? "current_options" : "committed_options"]["GetAutoUnitCycle"];
             require(option.type == J::Bool || option.type == J::Number, "CL18 AutoUnitCycle option read");
             int automatic = option.type == J::Bool ? (option.boolean() ? 1 : 0) : (option.num() != 0 ? 1 : 0);
-            stage = "civ5core_ui_cycle_frame"; row = copied(cycle(coreHandle, automatic)); row["auto_unit_cycle_option"] = option;
+            stage = "civ5core_ui_cycle_frame"; counted("cycle");row = copied(cycle(coreHandle, automatic)); row["auto_unit_cycle_option"] = option;
         }
         if (effects["c5n_cycle_frames"].type != J::Array) effects["c5n_cycle_frames"] = J::array();
         if (effects["c5n_cycle_frames"].a.size() < 64) effects["c5n_cycle_frames"].add(row);
@@ -628,9 +665,10 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         J batch;
         if (effects["cl4_deferred_callbacks"].type == J::Array && !effects["cl4_deferred_callbacks"].a.empty()) {
             batch = effects["cl4_deferred_callbacks"]; effects["cl4_deferred_callbacks"] = J::array(); // AI-frame rows first, in order
-        } else { stage = "civ5core_ui_drain_callbacks"; batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle)); }
+        } else { stage = "civ5core_ui_drain_callbacks"; counted("drain");batch = copied(bridge<decltype(&civ5core_ui_drain_callbacks)>("civ5core_ui_drain_callbacks")(coreHandle)); }
         require(batch.type == J::Array, "CL4 callback array required");
         if (batch.a.empty()) break;
+        counted("callback_records",(unsigned)batch.a.size());
         for (size_t i = 0; i < batch.a.size(); ++i) {
             J row = batch[i];
             m2Trace(*this, "CL4 callback dequeue", row);
@@ -642,8 +680,7 @@ void LuaHost::pumpCoreCallbacks(bool update) {
                 J args = notificationArgs(row);
                 bool add = name == "ui.AddNotification";
                 // C5j: the cache read is refused inside a returned mandatory choice; the legal envelope names the player.
-                // C5z: in the owner's game the player comes from the legal envelope too (each notifications read makes the
-                // engine write ~12 MB of audit snapshots, ~8 s per click).
+                // C5z keeps its existing legal-envelope source in play; the notifications cache read itself does not snapshot.
                 bool envelope = choice || providerState["c5z_play"].boolean();
                 stage = envelope ? "civ5core_legal_commands (player)" : "civ5core_ui_notifications (occurrence)";
                 J current = envelope ? copied(bridge<decltype(&civ5core_legal_commands)>("civ5core_legal_commands")(coreHandle)) :
@@ -750,8 +787,9 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         typedef const char *(__cdecl *Flush)(civ5core_handle);
         Flush flush = (Flush)GetProcAddress(GetModuleHandleA("civ5core64.dll"), "civ5core_ui_flush_dirty");
         require(flush != NULL, "CL19 civ5core_ui_flush_dirty export missing");
-        stage = "civ5core_ui_flush_dirty"; J result = copied(flush(coreHandle));
+        stage = "civ5core_ui_flush_dirty"; counted("flush");J result = copied(flush(coreHandle));
         require(result["events"].type == J::Array, "CL19 flush events array");
+        counted("flush_events",(unsigned)result["events"].a.size());
         for (size_t i = 0; i < result["events"].a.size(); ++i) {
             J row = J::object(); row["name"] = "civ5core_ui_flush_dirty"; row["bit"] = result["events"][i]["bit"];
             std::string event = result["events"][i]["event"].str();  // the flush names the bare Lua event
@@ -766,11 +804,18 @@ void LuaHost::pumpCoreCallbacks(bool update) {
         }
         if (!choice) cycleFrame(stage);
     }
-    stage = "civ5core_ui_notifications (cache)"; if (!choice && !providerState["c5z_play"].boolean()) effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
-    if (!providerState["c5z_play"].boolean()) writeJson("client/out/m2-bridges.json", effects);  // C5z: no per-pump dump in play
+    timedStage("final_notification_cache");
+    stage = "civ5core_ui_notifications (cache)"; if (!choice && !providerState["c5z_play"].boolean()) {
+        counted("notification_cache");effects["cl4_notifications"] = copied(bridge<decltype(&civ5core_ui_notifications)>("civ5core_ui_notifications")(coreHandle));
+    }
+    timedStage("effects_write_json_including_gate");
+    if (!providerState["c5z_play"].boolean()) {counted("effects_write");writeJson("client/out/m2-bridges.json", effects);} // Existing per-pump audit, unchanged.
+    finishTiming(NULL);
     } catch (const std::exception &e) {
+        if(timed) timing["operation_stage"]=stage;
+        finishTiming(e.what());
         if (!choice) throw;
         throw std::runtime_error(std::string("C5j pending pump ") + stage + ": " + e.what());
-    }
+    } catch(...) {finishTiming("non-standard exception");throw;}
 }
 }
