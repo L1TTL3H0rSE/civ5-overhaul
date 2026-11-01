@@ -56,6 +56,17 @@ unknown identifier, wrong bytes/hash, missing file and invalid-target refusals.
 The existing source is 322258 bytes, SHA256
 `cef5c38ba72832794fc33b38c45a10e9d6cedbd336e81066f49eb0a0f5c6a033`.
 
+Consumer acceptance: `bc36da3` (merge `d5f612f`) passed the ordinary native cold
+self-test with real file/decoder and negative binding cases. One remote M2
+resume completed the real GameMenu chunk and twice decoded the relocated map
+as version12,166x118 with that size/SHA. Header fixtures were absent. Supplied
+font DATA also allowed TradeLogic/SimpleDiploTrade/DiploCurrentDeals/EspionageOverview
+to complete. The bounded terrain/HUD and read-only/core-close checks remained
+valid. Exit2 and five unrelated Lua failures are retained; interactive GameMenu
+navigation and the complete UI are not accepted by this check. Evidence:
+`E:/civ5-remote-transfer-20261101/map-preview-m2-bc36da3/`; independent acceptance:
+`E:/civ5-terrain-ui-20261101/map-preview-acceptance/`.
+
 Rules 15-24 resolve the valid installed-map subset of rules 10/11/14. They do
 not establish active owner DLL/cache lifetime or every damaged/legacy format.
 The EXE supplies the Lua entry point and `.lua` shortcut; the preview mapping

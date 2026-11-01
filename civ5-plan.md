@@ -3960,6 +3960,41 @@ Native partition/LOD/stitch, материалы, вода/FOW, интеракт�
 не доказаны. C6y центр-only API не расширялся. T128 S2 knowledge нельзя выдавать за T129.
 Универсальный H6/G0 и выбор S1d остаются отдельными результатами.
 
+### 8ev. Переносимый GameMenu и квалификация следующего G0-входа (1 ноября)
+
+`bc36da3` (merge `d5f612f`) закрыл конкретный remote consumer blocker: сохранённый абсолютный
+идентификатор карты явно связан с объявленным DATA-файлом/размером/SHA, настоящий decoder
+сохранён, неизвестные/повреждённые bindings отказаны. Исходный save/core не меняются (Q-113).
+Полная сборка и cold self-test exit0; тест прошёл настоящий файловый loader/Lua entry/decoder,
+отрицательные случаи и прежние nil/zero-result ветки; временные файлы удалены.
+Один M2+terrain run завершил GameMenu: два чтения EuroGiant322258B/SHA `cef5c38b…`,version12,
+166x118. Поставка двух исторически pinned font-файлов закрыла также TradeLogic,
+SimpleDiploTrade, DiploCurrentDeals и EspionageOverview. Lua failures12→5; MPList/session,
+CameraView timer, YnaemDefines/YnaemInGame и InfoAddict Line SetColor остаются, exit2 сохранён.
+Интерактивная навигация GameMenu не проверялась. Состояние/сейв/проверенные базы неизменны,
+core-close PASS; terrain144 visible/8867 triangles/ROME сохранены в трёх кадрах.
+Независимые code review и consumer/visual acceptance PASS. Evidence130 файлов:
+`E:/civ5-remote-transfer-20261101/map-preview-m2-bc36da3/`, archive SHA
+`0208ab56c937973ee03cda793f750560460479880e99d505eaef8482cd79ec34`;
+приёмка — `E:/civ5-terrain-ui-20261101/map-preview-acceptance/`.
+Все69 удалённых лёгких команд PASS; локально merged client/tools98 и x86 11/x64 17 patch-check
+PASS. Git-дерево merge побайтно совпало с candidate; новые native/cold результаты относятся
+к EXE `de9ac102ab83c097cef3abb1478bd27f2a347a99238d6961ea398c2a2852a471`.
+
+Для универсального H6 подтверждена первая зависимость: квалифицированный original G0 и
+новый reference из той же загрузки. Старые компоненты C6s/p/u/m/w/v/z/x/k перечислены в
+аналитическом `next-g0/dependency-status.md`; дальнейший выбор — по первому расхождению цепочки.
+Remote Windows UI доступен, CDB x8610.0.29661.1004 version smoke PASS. В настоящем Documents
+нет CP/выбранногоsave, настройки отличаются. Prepared userdata:2398 файлов/358139888B,
+archive162637240B/SHA `89516baeb1e0b3e6a4bc34a769ceac2f76fa8363cc4b464cc19ebe51503e44b5`,
+включает9 полных mod dirs/3INI/T128/2cacheDB; source/member/CRC и1207 publishedmodpins PASS.
+Cache pins совпали с run09, но final runtime cache это не доказывает. Получатель оставил
+архив в inbox, реальную установку/профиль не менял. EUI190 файлов подготовлены отдельно.
+Статическая process-local изоляция двух пользовательских корней рассмотрена независимо;
+startup-only probe требует ранней постановки, корректного учёта аппаратных наблюдений и
+фактических native root/config/cache свидетельств. Он ещё не запущен; G0/reference0, генерация0/7.
+Частные artifacts — `E:/civ5-terrain-ui-20261101/next-g0/`, не implementation handoff.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.
