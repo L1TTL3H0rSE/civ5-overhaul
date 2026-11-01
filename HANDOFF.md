@@ -72,6 +72,28 @@ read-only и core-close сохранены; root и независимый revie
 `E:/civ5-terrain-ui-20261101/next-g0/`; клиентским реализаторам они не передаются.
 Оригинальная игра на remote не запускалась, реальный профиль/установка не менялись, генерация0/7.
 
+**1 ноября — CameraView проходит прежний сбой, heartbeat ещё не доставлен.**
+`405f9ec` (merge `7bccfda`) исправляет отсутствующие нестроковые metadata keys у Lua-таблиц
+контролов. Настоящий CPK Timer создаётся, CameraView завершает свой chunk и регистрирует
+SetShutdown/SetPostInit; после прогона вызван его настоящий shutdown. PostInit не доставлен,
+SetUpdate отсутствует — это следующая конкретная зависимость, а не принятый работающий таймер.
+Lua top-level failures 5→4; прежние callback diagnostics не изменились. Полная сборка и cold
+selftest прошли; один M2 сохранил read-only/core-close, terrain/HUD/Rome и 144 видимых клетки.
+Source и consumer/visual review PASS в этом объёме. Evidence и приёмка:
+`E:/civ5-remote-transfer-20261101/control-metadata-m2-405f9ec/`,
+`E:/civ5-terrain-ui-20261101/camera-timer-diagnosis/runtime-405f9ec-acceptance.md`.
+Динамические camera events, движение/zoom и полноценный viewport publisher ещё не приняты.
+
+На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
+моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.
+Изоляция исполнения не доказана. Найдено сохранённое свидетельство отказа CDB ставить
+hardware points на initial-loader stop; повторять этот опыт нельзя. Пустые roots при CT
+также не доказывают отсутствие прежнего lookup: есть обычные пути сброса кэша.
+Подготовлен, но НЕ допущен/НЕ запущен отдельный read-only phase probe для реального main-thread
+state на первом CT. Его возможные обычные startup side effects в настоящем профиле явно
+указаны; он не заменяет private-root qualification. Частный пакет:
+`E:/civ5-terrain-ui-20261101/next-g0/startup-phase-01/`. G0/reference по-прежнему отсутствуют.
+
 **Слияние по просьбе владельца, 30 октября:** C5z `d09de63` и CL31 `0142f77` объединены
 в `9c825bf` (C5z merge `db2b6b5`). Это отдельное поручение слить и отправить исходники; общая цель
 остаётся на паузе. Независимое review объединённого дерева не нашло блокирующих ошибок;

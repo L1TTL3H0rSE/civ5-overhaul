@@ -3995,6 +3995,44 @@ startup-only probe требует ранней постановки, корре�
 фактических native root/config/cache свидетельств. Он ещё не запущен; G0/reference0, генерация0/7.
 Частные artifacts — `E:/civ5-terrain-ui-20261101/next-g0/`, не implementation handoff.
 
+### 8ew. CameraView metadata и готовая удалённая runtime-копия (1 ноября)
+
+`405f9ec` (merge `7bccfda`) устраняет первый доказанный сбой CameraView: CPK Timer
+использует table key для собственного поля ContextPtr, а клиент требовал строку.
+Теперь отсутствующие нестроковые metadata keys дают nil, обычная Lua-таблица хранит
+значения без преобразования ключа; строковый native dispatch и receiver checks сохранены.
+Полная сборка и cold selftest exit 0; тесты выполнялись в настоящем native-enabled
+контексте, включая identity/isolation, удаление полей, nil/NaN и старые проверки методов.
+
+Один полный M2 с EXE `d340b8e5ec376c06fbddba68992a798e4752edcb63bdccb9e47876658c71c2bb`
+завершил CameraView/Timer chunks и настоящие SetShutdown/SetPostInit регистрации.
+Поздний shutdown Timer также исполнен. PostInit не доставлен, SetUpdate не достигнут:
+heartbeat PARTIAL, следующий разбор — именно lifecycle producer. Реальных
+CameraViewChanged/CameraProjectionChanged в этом прогоне нет; viewport tracking и
+движение камеры не объявлены работающими. Lua top-level failures 5→4; прежние 87 callback
+diagnostics не изменились. Exit 2 сохранён. Save/DB/state unchanged и core-close PASS.
+Визуально сохранены диагностический рельеф, HUD/Rome, 144 visible / 8867 triangles,
+4 измеренных ответа / 46 отказов. Нативные материалы/FOW/геометрическая паритетность
+не добавлены этой правкой. Независимые source и consumer/visual review PASS для metadata fix.
+
+Evidence: `E:/civ5-remote-transfer-20261101/control-metadata-m2-405f9ec/`, archive SHA
+`dfc9432e2d776fbccb123dc177022940b44586f286df2d8ef39f69175b336cb0`.
+Приёмка: `E:/civ5-terrain-ui-20261101/camera-timer-diagnosis/runtime-405f9ec-acceptance.md`.
+69 remote regression commands PASS. Дополнительные client/tools на remote отказали
+из-за hardcoded E:, которого там нет; неизменённые 98 tests прошли локально на точном
+candidate после создания собственного ignored output directory. Исходные отказы сохранены,
+тесты/guards не менялись. Merged tree равен candidate; patch checker x86 11/x64 17 PASS.
+
+Для G0 remote runtime полностью собран отдельными копиями: 12984 файла / 7472551515 B,
+полный SHA/size audit и source invariance PASS. Профильные DATA/EUI тоже staged; реальные
+установка и профиль не заменялись. Это готовность файлов, не runtime isolation.
+Из сохранённого fixture извлечён прямой initial-loader hardware-arm отказ того же CDB.
+Пустые roots при раннем CT не решают вопрос: обычная lifecycle очистка способна их сбросить.
+Следующий необходимый факт — реальная фаза main thread; подготовленный phase-only опыт
+не допущен/не запущен, обычные startup side effects в настоящем профиле остаются явной
+границей допуска. Private artifacts: `E:/civ5-terrain-ui-20261101/next-g0/startup-phase-01/`.
+G0 и same-session reference не получены; универсальная генерация остаётся отдельным результатом.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.

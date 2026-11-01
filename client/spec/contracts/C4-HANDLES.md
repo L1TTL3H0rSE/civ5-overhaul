@@ -61,3 +61,10 @@ that handle. Only actual string keys enter native method lookup. Keep existing
 method, receiver and lifetime checks; do not stringify metadata keys or replace
 the original Timer. This CORPUS requirement fixes CameraView initialization,
 not timer scheduling, camera-event production or movement/zoom acceptance.
+
+Consumer acceptance: `405f9ec` (merge `7bccfda`) passed native cold checks on
+real handles and one full M2 run. The unchanged CameraView and CPK Timer chunks
+complete; genuine shutdown/post-init registrations and later timer shutdown
+are observed. PostInit delivery and SetUpdate were absent, so heartbeat and
+dynamic viewport behavior remain unaccepted. Terrain/HUD/Rome and read-only
+state were preserved. Evidence: `E:/civ5-terrain-ui-20261101/camera-timer-diagnosis/`.
