@@ -35,11 +35,13 @@ int main(int argc, char **argv) {
         const unsigned x0=4063,y0=1984,x1=4575,y1=2496,step=8, cols=65,rows=65;
         require(x1 < 10880 && y1 < 7808 && (x1-x0)/step+1==cols && (y1-y0)/step+1==rows, "rectangle bounds");
         std::vector<Vertex> vertices; std::vector<unsigned> indices;
+        unsigned rawMin=65535, rawMax=0; float zMin=1000.0f, zMax=-1000.0f;
         for (unsigned y=y0;y<=y1;y+=step) for (unsigned x=x0;x<=x1;x+=step) {
             size_t offset=2*(size_t(y)*10880+x); require(offset+1<data.size(),"sample index bounds");
             unsigned raw=unsigned(data[offset]) | (unsigned(data[offset+1])<<8);
             Vertex v={(float)x-5440.0f, (float)y*0.8659999966621399f-3380.864013671875f,
                       ((float)raw * (1.0f/255.0f))*0.2f}; vertices.push_back(v);
+            rawMin=std::min(rawMin,raw); rawMax=std::max(rawMax,raw); zMin=std::min(zMin,v.z); zMax=std::max(zMax,v.z);
         }
         for (unsigned y=0;y+1<rows;y++) for(unsigned x=0;x+1<cols;x++) {
             unsigned a=y*cols+x,b=a+1,c=a+cols,d=c+1; require(d<vertices.size(),"index bounds");
@@ -57,7 +59,7 @@ int main(int argc, char **argv) {
         wchar_t sys[MAX_PATH];require(GetSystemDirectoryW(sys,MAX_PATH)>0,"system directory");std::wstring dll=std::wstring(sys)+L"\\d3dcompiler_47.dll";res.compiler=LoadLibraryW(dll.c_str());require(res.compiler!=NULL,"shader compiler");
         typedef HRESULT (WINAPI *Compile)(LPCVOID,SIZE_T,LPCSTR,const D3D10_SHADER_MACRO*,ID3D10Include*,LPCSTR,LPCSTR,UINT,UINT,ID3D10Blob**,ID3D10Blob**);
         Compile compile=(Compile)GetProcAddress(res.compiler,"D3DCompile");require(compile!=NULL,"compiler export");
-        const char *shader="cbuffer C:register(b0){row_major float4x4 v;row_major float4x4 p;} float4 vs(float3 x:POSITION):SV_POSITION{return mul(mul(float4(x,1),v),p);} float4 ps():SV_TARGET{return float4(.68,.68,.68,1);}";
+        const char *shader="cbuffer C:register(b0){row_major float4x4 v;row_major float4x4 p;} struct O{float4 pos:SV_POSITION;float height:TEXCOORD0;}; O vs(float3 x:POSITION){O o;o.pos=mul(mul(float4(x,1),v),p);o.height=x.z;return o;} float4 ps(O i):SV_TARGET{float g=.2+.7*saturate(i.height/45.0);return float4(g,g,g,1);}";
         ID3D10Blob *vb=NULL,*pb=NULL,*errors=NULL;HRESULT h=compile(shader,strlen(shader),"preview",NULL,NULL,"vs","vs_5_0",(1u << 11),0,&vb,&errors);if(errors){fprintf(stderr,"%s\n",(char*)errors->GetBufferPointer());errors->Release();errors=NULL;}hr(h,"vertex shader compile");res.keep(vb);
         h=compile(shader,strlen(shader),"preview",NULL,NULL,"ps","ps_5_0",(1u << 11),0,&pb,&errors);if(errors){fprintf(stderr,"%s\n",(char*)errors->GetBufferPointer());errors->Release();}hr(h,"pixel shader compile");res.keep(pb);
         ID3D11VertexShader *vs=NULL;ID3D11PixelShader *ps=NULL;ID3D11InputLayout *layout=NULL;
@@ -74,8 +76,6 @@ int main(int argc, char **argv) {
         ctx->CopyResource(readback,color);D3D11_MAPPED_SUBRESOURCE mapped={};hr(ctx->Map(readback,0,D3D11_MAP_READ,0,&mapped),"readback map");
         Bytes rgba(size_t(1914)*1051*4);for(unsigned y=0;y<1051;y++)memcpy(&rgba[size_t(y)*1914*4],(const Byte*)mapped.pData+size_t(y)*mapped.RowPitch,1914*4);ctx->Unmap(readback,0);
         bool painted=false;for(size_t i=0;i<rgba.size();i+=4)if(rgba[i]>40){painted=true;break;}require(painted,"surface outside viewport or empty readback");
-        HANDLE file=CreateFileW(wide(output).c_str(),GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);require(file!=INVALID_HANDLE_VALUE,"create output");DWORD written=0;BOOL ok=WriteFile(file,&rgba[0],(DWORD)rgba.size(),&written,NULL);BOOL closed=CloseHandle(file);require(ok && closed && written==rgba.size(),"write output");printf("PASS vertices=%u triangles=%u rgba_bytes=%u sha256=%s\n",(unsigned)vertices.size(),(unsigned)indices.size()/3,(unsigned)rgba.size(),hash(rgba).c_str());return 0;
+        HANDLE file=CreateFileW(wide(output).c_str(),GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);require(file!=INVALID_HANDLE_VALUE,"create output");DWORD written=0;BOOL ok=WriteFile(file,&rgba[0],(DWORD)rgba.size(),&written,NULL);BOOL closed=CloseHandle(file);require(ok && closed && written==rgba.size(),"write output");printf("PASS vertices=%u triangles=%u raw_min=%u raw_max=%u z_min=%.9g z_max=%.9g rgba_bytes=%u sha256=%s\n",(unsigned)vertices.size(),(unsigned)indices.size()/3,rawMin,rawMax,zMin,zMax,(unsigned)rgba.size(),hash(rgba).c_str());return 0;
     } catch(const std::exception &e) { fprintf(stderr,"FAIL %s\n",e.what());return 1; }
 }
-
-

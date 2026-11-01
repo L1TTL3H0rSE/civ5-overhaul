@@ -14,9 +14,9 @@ y=1984..2496, step=8; row-major vertices; each cell uses `(a,b,c),(b,d,c)`
 where a=(x,y), b=(x+8,y), c=(x,y+8), d=(x+8,y+8). Raster XY converts to
 world as `x-5440`, `f32(f32(y*0.866f)-3380.864013671875f)`; Z is
 `f32(f32(raw*f32(1/255))*f32(0.2))`. These use C6h/S2 world basis and
-C6-WORLDZ-15. Rome centre is sample (4319,2240); no vertical exaggeration.
+C6-WORLDZ-15. Near the named plot (65,33), raster sample (4319,2240) is the patch anchor; no vertical exaggeration.
 The camera is the exact C6n `A6-r5c-idle-1` view/projection, 1914×1051.
-Solid neutral grey with depth test, no culling and dark background. Offscreen
+Diagnostic grayscale by interpolated world height: `0.2 + 0.7 * saturate(z / 45.0)`; depth test, no culling, dark background. Geometry heights are unchanged. Offscreen
 RGBA8 readback is an engineering frame, not original-client parity.
 
 ## Build and review
@@ -50,5 +50,5 @@ supervisor to maintain the resource gates throughout execution.
 The preview sample vertex (4319,2240) is not the exact plot-centre XYZ: use
 published plot XYZ for any future markers. The chosen patch refers to named
 plot (65,33) in this historical snapshot; it makes no claim about capital
-identity. Sample step and index step are both 8, chosen for this engineering
-preview. Native partition, steps, LOD and stitch remain unknown.
+identity. Raster sample step is 8; adjacent vertex-grid index step is 1. The
+65×65 vertex grid contains 8192 triangles; these are engineering choices. Native partition, steps, LOD and stitch remain unknown.
