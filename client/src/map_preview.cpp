@@ -107,10 +107,13 @@ J LuaHost::mapPreview(const std::string &file) {
     J record = J::object(); record["file"] = file; record["decoded_header"] = J();
     size_t index = effects["map_reads"].a.size(); effects["map_reads"].add(record);
     J header;
-    if (providerState["map_header_fixtures"].has(file)) header = providerState["map_header_fixtures"][file];
+    if (providerState["map_header_fixtures"].has(file)) {
+        require(!providerState["map_source_bindings"].has(file), "map source binding cannot use a header fixture");
+        header = providerState["map_header_fixtures"][file];
+    }
     else {
-        std::string source = file;
-        if (file.size() > 2 && file[1] == ':') {
+        std::string source = file; J binding;
+        if ((file.size() > 2 && file[1] == ':') || file.substr(0,2) == "\\\\" || file.substr(0,2) == "//") {
             std::replace(source.begin(), source.end(), '\\', '/');
             require(source.find("..") == std::string::npos, "map preview parent path forbidden");
             const std::string roots[] = {ui.vfs.install, ui.vfs.mods, ui.vfs.user};
@@ -121,20 +124,49 @@ J LuaHost::mapPreview(const std::string &file) {
                 if (root[root.size()-1] != '/') root += '/';
                 if (lower(source).find(lower(root)) == 0) { source = names[i] + source.substr(root.size()); found = true; }
             }
-            require(found, "map preview outside declared DATA roots");
+            if (!found) {
+                const J &bindings = providerState["map_source_bindings"];
+                require(bindings.type == J::Object && bindings.has(file), "map preview outside declared DATA roots: exact binding absent");
+                bool absolute = source.substr(0,2) == "//" || (source.size() > 2 && source[1] == ':' && source[2] == '/' &&
+                    ((source[0] >= 'A' && source[0] <= 'Z') || (source[0] >= 'a' && source[0] <= 'z')));
+                require(absolute, "map source binding requires an absolute saved identifier");
+                binding = bindings[file];
+                require(binding.type == J::Object && binding.o.size() == 3 && binding["path"].type == J::String &&
+                    binding["bytes"].type == J::Number && binding["bytes"].num() > 0 && binding["bytes"].num() <= 16*1024*1024 &&
+                    floor(binding["bytes"].num()) == binding["bytes"].num() && binding["sha256"].type == J::String &&
+                    binding["sha256"].s.size() == 64 && binding["sha256"].s.find_first_not_of("0123456789abcdef") == std::string::npos,
+                    "malformed map source binding");
+                source = binding["path"].str();
+                bool declared = false;
+                for (int i = 0; i < 3; ++i) if (source.substr(0,5) == names[i] && !roots[i].empty()) declared = true;
+                require(declared && source.size() > 5 && source.find("..") == std::string::npos &&
+                    source.find_first_of("\\:") == std::string::npos, "invalid map source binding DATA target");
+                size_t start = 5;
+                for (size_t i = 5; i <= source.size(); ++i) {
+                    if (i < source.size()) require((unsigned char)source[i] >= 32, "invalid map source binding DATA target");
+                    if (i == source.size() || source[i] == '/') {
+                        require(i > start && source[i-1] != '.' && source[i-1] != ' ', "invalid map source binding DATA target");
+                        start = i+1;
+                    }
+                }
+            }
         }
         effects["map_reads"][index]["source"] = source;
         std::string physical = ui.vfs.physical(source); WIN32_FILE_ATTRIBUTE_DATA attrs;
-        if (!GetFileAttributesExW(wide(physical).c_str(), GetFileExInfoStandard, &attrs)) return J();
+        if (!GetFileAttributesExW(wide(physical).c_str(), GetFileExInfoStandard, &attrs)) {
+            require(binding.type == J::Null, "bound map source unavailable"); return J();
+        }
         require(!(attrs.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && !attrs.nFileSizeHigh && attrs.nFileSizeLow <= 16*1024*1024,
                 "unsupported Civ5Map file size/structure");
+        if (binding.type != J::Null) require(attrs.nFileSizeLow == binding["bytes"].num(), "bound map source byte count differs");
         Bytes bytes;
         try { bytes = ui.vfs.read(source); }
         catch (const std::exception &e) {
-            if (std::string(e.what()).find("cannot read ") == 0 || std::string(e.what()).find("short read ") == 0) return J();
+            if (binding.type == J::Null && (std::string(e.what()).find("cannot read ") == 0 || std::string(e.what()).find("short read ") == 0)) return J();
             throw;
         }
         effects["map_reads"][index]["sha256"] = hash(bytes); effects["map_reads"][index]["bytes"] = (int)bytes.size();
+        if (binding.type != J::Null) require(bytes.size() == binding["bytes"].num() && hash(bytes) == binding["sha256"].str(), "bound map source identity differs");
         header = decodeMapHeader(bytes);
     }
     effects["map_reads"][index]["decoded_header"] = header;
@@ -150,5 +182,81 @@ J LuaHost::mapPreview(const std::string &file) {
         providerState["map_info"] = info;
     }
     return mapPreviewFromHeader(header, providerState["map_info"]);
+}
+void mapPreviewSelfTest(LuaHost &lua, Node *context) {
+    // Exercise the real file loader and decoder; only initialized info rows are synthetic.
+    struct Fixture {
+        LuaHost &lua; std::string roots[3],directory,file; J saved;
+        Fixture(LuaHost &host) : lua(host),saved(J::object()) {
+            roots[0]=lua.ui.vfs.install;roots[1]=lua.ui.vfs.mods;roots[2]=lua.ui.vfs.user;
+            const char *fields[]={"map_header_fixtures","map_source_bindings","map_info"};
+            for(int i=0;i<3;++i) if(lua.providerState.has(fields[i])) saved[fields[i]]=lua.providerState[fields[i]];
+            std::string relative="client/out/map-preview-selftest-"+J((double)GetCurrentProcessId()).dump()+"-"+J((double)GetTickCount64()).dump();
+            wchar_t absolute[MAX_PATH];DWORD n=GetFullPathNameW(wide(relative).c_str(),MAX_PATH,absolute,NULL);
+            require(n && n<MAX_PATH,"map self-test path");directory=utf8(absolute);
+            require(CreateDirectoryW(absolute,NULL)!=0,"fresh map self-test directory");file=directory+"/fixture.Civ5Map";
+            lua.ui.vfs.install=lua.ui.vfs.mods=lua.ui.vfs.user=directory;
+            lua.providerState["map_header_fixtures"]=J::object();lua.providerState["map_source_bindings"]=J::object();
+        }
+        ~Fixture() {
+            lua.ui.vfs.install=roots[0];lua.ui.vfs.mods=roots[1];lua.ui.vfs.user=roots[2];
+            const char *fields[]={"map_header_fixtures","map_source_bindings","map_info"};
+            for(int i=0;i<3;++i) { if(saved.has(fields[i])) lua.providerState[fields[i]]=saved[fields[i]];else lua.providerState.o.erase(fields[i]); }
+            DeleteFileW(wide(file).c_str());RemoveDirectoryW(wide(directory).c_str());
+        }
+    } fixture(lua);
+    Bytes bytes(42,0);bytes[0]=7;bytes[1]=2;bytes[5]=1;bytes[34]=2;bytes[38]=2;
+    bytes.push_back('N');bytes.push_back(0);bytes.push_back('D');bytes.push_back(0);bytes.resize(bytes.size()+16,0);
+    writeFile(fixture.file,bytes);
+    lua.providerState["map_info"]=parseJson("{\"world_rows\":[{\"ID\":0,\"Type\":\"WORLDSIZE_DUEL\",\"GridWidth\":2,\"GridHeight\":1}],\"standard_gamespeed\":2,\"game_speed_slots\":[],\"era_slots\":[],\"victory_slots\":[\"VICTORY_TIME\"]}");
+    const std::string key="game/fixture.Civ5Map",saved="R:\\Civ5MapRelocationSelfTest\\saved.Civ5Map";
+    J binding=J::object();binding["path"]=key;binding["bytes"]=(int)bytes.size();binding["sha256"]=hash(bytes);
+    J expected=mapPreviewFromHeader(decodeMapHeader(bytes),lua.providerState["map_info"]);
+    J &bindings=lua.providerState["map_source_bindings"];bindings[saved]=binding;
+    require(lua.mapPreview(key).dump()==expected.dump() && lua.mapPreview(fixture.file).dump()==expected.dump(),"map original relative/in-root loader");
+    require(lua.evaluate(context,"return UI.GetMapPreview("+J(saved).dump()+")").dump()==expected.dump(),"map relocated real decoder through Lua consumer");
+    const J &record=lua.effects["map_reads"].a.back();
+    require(record["file"].str()==saved && record["source"].str()==key && record["sha256"].str()==hash(bytes) &&
+        record["decoded_header"]["width"].num()==2 && record["decoded_header"]["name"].str()=="N","map relocation receipt/decoded header");
+    bindings[saved]["path"]="mods/fixture.Civ5Map";require(lua.mapPreview(saved).dump()==expected.dump(),"map declared mods binding");
+    bindings[saved]["path"]="user/fixture.Civ5Map";require(lua.mapPreview(saved).dump()==expected.dump(),"map declared user binding");
+    bindings[saved]=binding;
+    bindings[key]=J::object();bindings[fixture.file]=J::object();
+    require(lua.mapPreview(key).dump()==expected.dump() && lua.mapPreview(fixture.file).dump()==expected.dump(),"map bindings do not replace relative/in-root reads");
+    const char *targets[]={"game/../fixture.Civ5Map","C:/fixture.Civ5Map","mods//fixture.Civ5Map","user/./fixture.Civ5Map","game/fixture.Civ5Map:stream","game/fixture.Civ5Map.","game/fixture.Civ5Map ","game/","game/\\fixture.Civ5Map","game//server/file.Civ5Map"};
+    for(int test=0;test<22;++test) {
+        J bad=binding;std::string request=saved;
+        if(test<10) bad["path"]=targets[test];
+        if(test==10) request=saved+".unknown";
+        if(test==11) bad["bytes"]=(int)bytes.size()+1;
+        if(test==12) bad["sha256"]=std::string(64,'0');
+        if(test==13) bad["path"]="game/missing.Civ5Map";
+        if(test==14) bad["bytes"]="62";
+        if(test==15) bad["sha256"]="bad";
+        if(test==16) bad=J::array();
+        if(test==17) bad["path"]="undeclared/fixture.Civ5Map";
+        if(test==18) { bad["bytes"]=1.5; }
+        if(test==19) { request=saved;std::replace(request.begin(),request.end(),'\\','/'); }
+        if(test==20) request=lower(saved);
+        if(test==21) bad["unexpected"]=true;
+        bindings[saved]=bad;bool rejected=false;
+        try { lua.mapPreview(request); } catch(const std::exception &) { rejected=true; }
+        require(rejected && lua.effects["map_reads"].a.back()["decoded_header"].type==J::Null,"map binding refusal before decoder");
+    }
+    bindings[saved]=binding;
+    bindings=J::array();bool malformed=false;
+    try { lua.mapPreview(saved); } catch(const std::exception &) { malformed=true; }
+    require(malformed,"malformed map binding table refused");bindings=J::object();bindings[saved]=binding;
+    lua.providerState["map_header_fixtures"][saved]=decodeMapHeader(bytes);malformed=false;
+    try { lua.mapPreview(saved); } catch(const std::exception &) { malformed=true; }
+    require(malformed,"bound map cannot use a header fixture");lua.providerState["map_header_fixtures"]=J::object();
+    size_t reads=lua.effects["map_reads"].a.size();
+    require(lua.evaluate(context,"return select('#',UI.GetMapPreview('R:/Civ5MapRelocationSelfTest/missing.LuA'))").num()==0 &&
+        lua.effects["map_reads"].a.size()==reads,"map Lua suffix stays zero-result before loader");
+    require(lua.evaluate(context,"return select('#',UI.GetMapPreview('game/missing.Civ5Map'))==1 and UI.GetMapPreview('game/missing.Civ5Map')==nil").boolean(),"ordinary missing map stays one nil");
+    bytes[0]=6;writeFile(fixture.file,bytes);bindings[saved]["sha256"]=hash(bytes);bool rejected=false;
+    try { lua.mapPreview(saved); } catch(const std::exception &e) { rejected=std::string(e.what())=="unsupported Civ5Map version"; }
+    require(rejected,"bound verified bytes still require real decoder");
+    puts("PASS map preview relocation: real loader/decoder, exact keys, identities, refusals and original nil/zero-result paths");
 }
 }

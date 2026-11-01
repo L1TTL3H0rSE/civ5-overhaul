@@ -83,6 +83,7 @@ int main(int argc, char **argv) {
                     enumValues["EndGameTypes"].o.size() == 11 && enumValues["NetKicked"].o.size() == 7,
                     "LA1 fresh context installer: exact 21 integer values and key sets");
             c5zHotkeySelfTest(lua,a);
+            mapPreviewSelfTest(lua,a);
             if(lua.providerState["cold_frontend"].boolean()) {
                 bool had=v.profile.has("private_saves");J saved=v.profile["private_saves"];
                 v.profile["private_saves"]=J::object();
