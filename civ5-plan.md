@@ -4315,6 +4315,33 @@ rejection/pending/save proofs и default-off поведение сохраняю
 иные состояния, новая политика и её клиентская/визуальная приёмка этим не приняты.
 Квитанция: `stand/evidence/c6-core-default-baselines-20261101.json`.
 
+### 8fg. Bounded T129 idle-audit интеграция и визуальный 3D-результат приняты (1 ноября)
+
+Компонент ядра, connected DEFAULT/deferred rejection pair и normal runtime/state/query
+review приняты независимо. `9f52ab7` + core ancestor `eb96e425`: default-off клиентский
+`core.ui_idle_audit_deferred=true` применяется до load; observer — отдельная тестовая
+опция. Connected default step4 = candidate pre4 = step4 побайтно по snapshot/observation/
+audit; ID4 rejected/no execution/next5, четыре Update. Все девять query lists пусты;
+возвраты/эффекты непустых listeners не квалифицированы. Q-116 сохраняет явный tradeoff.
+
+Normal instrumented pair:15 шагов172.1867878s default против66.8141186s deferred;
+204 height outcomes/counts равны между парой и accepted03,72 phase reads в каждом,
+mesh/GPU camera0/1/13/anchor projections равны;6 membership batches/final96.
+Root просмотрел три candidate кадра: before/settled differences только y0..32,
+during также row33 и notification x1570..1870/y499..674 (exclusive bbox right/bottom
+1871/675). World вне этих областей равен; общая верхняя полоса top34. Полная HUD/
+animation parity не заявлена. Query154836→148820, common ordered147692:19 removed
+blocks по376 и3 added setup blocks. Два observed шаблона, первый не T129; неоднозначное
+выравнивание повторов не является доказательством точного internal call timing.
+
+Суммы15 actual pump rows из m2-effects: notification ABI105.113606→0.0007756s,
+effects writeJson включая disk gate25.9383062→25.6461911s; tick18.4960551→18.238253s.
+Вложенные фазы не складываются с общим focus. Следующий узкий шаг — измеренные затраты
+diagnostic serialization/write25.65s и fresh-height tick18.24s;66.8s остаётся медленно.
+Это одна instrumented pair, не FPS/production/universal speed. H6/materials/FOW/иные
+миры/initial-load ordering и непустые query listeners не приняты. Квитанция:
+`stand/evidence/c6-client-idle-audit-20261101.json`.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.

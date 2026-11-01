@@ -165,9 +165,31 @@ main `fae04f8` (`b688abae`) прошли тот же Post128 → T129 с France 
 блоков воспроизведены текущим генератором в памяти. Это снимает блокер сборочной базы,
 но не принимает весь CL31/state41. Дальше — opt-in перенос idle audit к свежим полным
 границам команд/решений с сохранением настоящих Update, отказов и save proof.
-Политика ещё не реализована; дополнительного ускорения или новой визуальной приёмки
-эти core-only прогоны не доказывают. Квитанция:
+На этой базовой проверке политика ещё не была реализована; дополнительного ускорения
+или новой визуальной приёмки эти core-only прогоны не доказывают. Квитанция:
 `stand/evidence/c6-core-default-baselines-20261101.json`.
+
+**1 ноября — bounded T129 idle-audit интеграция и 3D-результат приняты (§8fg).**
+Компонент ядра, connected rejection pair и normal runtime/state/query review приняты
+независимо; root визуально проверил три candidate focus-кадра. `9f52ab7` включает
+политику только явным `core.ui_idle_audit_deferred=true` до load; default остаётся off,
+query observer — отдельная необязательная тестовая опция. Connected default step4 =
+candidate pre4 = step4 побайтно по snapshot/observation/audit; ID4 rejected без
+исполнения, next5, четыре Update. Во всех девяти query lists фактически нет listeners.
+Normal instrumented pair:15 шагов172.1867878→66.8141186s;204 height outcomes совпадают
+между парой и accepted03,72 phase reads в каждом, одинаковые mesh/GPU camera0/1/13/
+anchor projections, шесть membership batches/final96. World pixels вне overlays
+совпали: before/settled различаются только y0..32; during также row33 и notification
+x1570..1870/y499..674 (exclusive right/bottom1871/675). Общая верхняя граница — top34;
+полная HUD/animation parity не заявлена. Query dispatch154836→148820, общий ordered
+stream147692:19 default blocks по376 удалены,3 setup blocks добавлены; два observed
+шаблона, первый не T129, неоднозначность alignment не доказывает internal call timing.
+Notification ABI105.113606→0.0007756s; effects writeJson с disk gate25.9383062→25.6461911s,
+tick18.4960551→18.238253s. Это вложенные фазы, их нельзя складывать с общим focus.
+Следующий шаг — измеренные расходы diagnostic serialization/write25.65s и свежих
+height reads в tick18.24s.66.8s всё ещё медленно; это одна instrumented pair, не FPS/
+production/universal speed claim. Непустые listeners, H6/materials/FOW/initial-load
+ordering вне приёмки. Квитанция: `stand/evidence/c6-client-idle-audit-20261101.json`.
 
 На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
 моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.
