@@ -77,9 +77,10 @@ extern "C" int civ5core_ui_update_notifications(civ5core_handle id) {
         update(CvInterfacePtr<ICvGame1>(core->context->GetGame())->GetActivePlayer());
         requireCore(g.status != "fail", g.errMsg.c_str());
         std::string boundary = "ui_notifications_" + num(++core->engine.ui.notificationUpdates);
-        requireCore(snapshot(core->context, boundary.c_str()), "notification update audit failed");
+        if (!core->uiIdleAuditDeferred)
+            requireCore(snapshot(core->context, boundary.c_str()), "notification update audit failed");
         requireCore(g.errMsg.empty(), g.errMsg.c_str());
-        core->boundary = boundary;
+        if (!core->uiIdleAuditDeferred) core->boundary = boundary;
         return 1;
     } catch (const std::exception& error) { if (entered) core->failed = true; coreError = error.what(); return 0; }
 }

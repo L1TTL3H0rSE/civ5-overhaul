@@ -30,12 +30,13 @@ struct Core {
     void* turnFiber;
     void* callerFiber;
     bool convertedThread, cancelTurn, turnFinished;
-    bool choiceOnly, reloadPrepared;
+    bool choiceOnly, reloadPrepared, uiIdleAuditDeferred;
+    int choiceAuditSerial;
     uint32_t interactiveTimeout;
     std::string interactiveReply;
     Core() : module(NULL), zlib(NULL), context(NULL), modPropertiesReady(false), initialized(false), localized(false), loaded(false), attachmentReady(false),
         busy(false), failed(false), humanPhase(false), pendingDiplomacy(false), attached(NULL), thread(GetCurrentThreadId()), id(0), hadJournal(false), sequence(0), player(-1), activeBeforeLoad(-2),
-        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), reloadPrepared(false), interactiveTimeout(0) {}
+        turnFiber(NULL), callerFiber(NULL), convertedThread(false), cancelTurn(false), turnFinished(false), choiceOnly(false), reloadPrepared(false), uiIdleAuditDeferred(false), choiceAuditSerial(0), interactiveTimeout(0) {}
 };
 Core* core = NULL;
 civ5core_handle generation = 0;
@@ -76,6 +77,19 @@ std::string readArtifact(const std::string& name) {
     requireCore(!file.bad(), "core audit artifact read failed");
     return bytes.str();
 }
+// Publish only a complete, readable checkpoint; command before-values stay local across reentry.
+void freshBoundary(const std::string& name, std::string& before, std::string& observation) {
+    requireCore(snapshot(core->context, name.c_str()), "fresh command observation/audit failed");
+    requireCore(g.errMsg.empty(), g.errMsg.c_str());
+    before = readArtifact("snap_" + name + ".json");
+    observation = readArtifact("obs_" + name + "_p" + num(core->player) + ".json");
+    core->boundary = name;
+}
+void freshChoiceBoundary() {
+    requireCore(core->choiceAuditSerial < INT_MAX, "choice audit serial exhausted");
+    std::string before, observation;
+    freshBoundary("choice_" + num(++core->choiceAuditSerial), before, observation);
+}
 // Generated snapshots have fixed formatting; match Rust's unchanged_snapshot field set.
 std::string gameValues(const std::string& snapshot) {
     size_t hashes = snapshot.find(",\n \"state_hash\""), values = snapshot.find(",\n \"players\"");
@@ -112,6 +126,8 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
                 "invalid request id: expected next positive integer");
     std::getline(input, actionLine);
     core->sequence = id;
+    std::string before, beforeObservation;
+    if (core->uiIdleAuditDeferred) freshBoundary("pre_command_" + num(id), before, beforeObservation);
     g.tradeResult.clear();
     Action action;
     DiplomacyChoice answer;
@@ -126,8 +142,10 @@ const char* submitRequest(const char* request, bool diplomacy = false) {
         valid = false; error = "resume the suspended interactive turn before starting another turn";
     }
     requireCore(g.errMsg.empty(), g.errMsg.c_str());
-    std::string before = readArtifact("snap_" + core->boundary + ".json");
-    std::string beforeObservation = readArtifact("obs_" + core->boundary + "_p" + num(core->player) + ".json");
+    if (!core->uiIdleAuditDeferred) {
+        before = readArtifact("snap_" + core->boundary + ".json");
+        beforeObservation = readArtifact("obs_" + core->boundary + "_p" + num(core->player) + ".json");
+    }
     if (valid) {
         if (diplomacy) {
             valid = applyDiplomacyChoice(core->context, core->engine, answer, game->GetGameTurn(), error);
@@ -230,7 +248,7 @@ void WINAPI interactiveTurnFiber(void*) {
         if(core->choiceOnly) {
             // Opening a choice is not an accepted player command. Preserve the
             // historical protocol phase, including the first rejected answer.
-            ensureBoundary();
+            if (core->uiIdleAuditDeferred) freshChoiceBoundary(); else ensureBoundary();
             core->interactiveReply=commandReply("ok",core->boundary,"");
         } else core->interactiveReply = submitRequest(request.c_str());
         if (!core->failed && core->interactiveReply.find("\"status\":\"ok\"") != std::string::npos) {
@@ -240,6 +258,7 @@ void WINAPI interactiveTurnFiber(void*) {
                     + "]:GetEndTurnBlockingType()", blocking), "cannot read mandatory human choice");
                 if (blocking < 0 || blocking == ENDTURN_BLOCKING_UNITS || blocking == ENDTURN_BLOCKING_STACKED_UNITS
                     || blocking == ENDTURN_BLOCKING_UNIT_NEEDS_ORDERS || blocking == ENDTURN_BLOCKING_CITY_RANGE_ATTACK) break;
+                if (core->uiIdleAuditDeferred) freshChoiceBoundary();
                 core->interactiveReply = pendingDescription("mandatory_choice", blocking);
                 core->pendingDiplomacy = true;
                 holdInteractiveTimer(true);
@@ -425,6 +444,17 @@ extern "C" civ5core_handle civ5core_open(const char* game, const char* database,
         requireCore(g.status != "fail", g.errMsg.c_str());
         return core->id;
     } catch (const std::exception& error) { coreError = error.what(); destroyCore(); return 0; }
+}
+
+extern "C" int civ5core_set_ui_idle_audit_deferred(civ5core_handle id, int enabled) {
+    coreError.clear();
+    try {
+        checkHandle(id);
+        requireCore(!core->initialized && !core->loaded, "UI idle audit policy must be supplied before load");
+        requireCore(enabled == 0 || enabled == 1, "UI idle audit policy must be 0 or 1");
+        core->uiIdleAuditDeferred = enabled != 0;
+        return 1;
+    } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
 
 extern "C" int civ5core_set_tutorial_settings(civ5core_handle id, const char* path) {

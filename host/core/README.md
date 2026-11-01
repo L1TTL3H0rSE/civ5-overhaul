@@ -116,6 +116,7 @@ poisons the core: drain remaining events, close Lua, then close the core.
 |---|---|
 | `civ5core_observe(handle)` | Existing fog-filtered player observation v2 for the loaded active human. Private full snapshots and observation audits stay on disk. |
 | `civ5core_legal_commands(handle)` | Current accepted command candidates, exact wire requests, next sequence number, unit `needs_order`/`can_continue_mission`, and explicit coverage limits. |
+| `civ5core_set_ui_idle_audit_deferred(handle, enabled)` | Owner thread, before initialization/load, 0 or 1; default 0 per generation. Refusal preserves policy. Opt-in 1 defers idle notification audits only; no options-layout or environment change. |
 | `civ5core_submit(handle, request)` | Existing `player_v1` wire command, shared host parser, native preflight, execution, journals and snapshot/audit. |
 | `civ5core_end_turn(handle, timeout_ms, progress, user)` | Submits the next `end_turn` command and runs the shared host turn loop; synchronous progress on the caller's thread. Timeout is 1вЂ“90000 ms. |
 | `civ5core_drain_events(handle)` | Pulls up to 4096 ordered copied records; repeat until `[]`. Safe inside a progress callback. |
@@ -756,7 +757,15 @@ Notification/HUD services:
   calls native `Rebroadcast` and produces no immediate Add events. At a chosen
   UI update boundary, `civ5core_ui_update_notifications` invokes the DLL's real
   `CvNotifications::Update` for the active human. It expires/broadcasts native
-  entries, writes a fresh command audit boundary and does not advance the turn.
+  entries, writes a fresh command audit boundary by default and does not advance the turn.
+  With `civ5core_set_ui_idle_audit_deferred(handle,1)` before load, real Update,
+  native failures, callback order and `native_updates` stay unchanged; only this
+  idle snapshot is omitted and the last completed boundary remains current.
+  In this mode every admitted command envelope gets a full `pre_command_ID`
+  checkpoint, read before semantic validation/execution. Rejection proof uses
+  those local before-values and the existing full post-command audit, including
+  nested diplomacy IDs. Checkpoint failure stops the operation. Fewer idle
+  diagnostic artifacts do not imply a fresh checkpoint or complete game semantics.
   This requires the matching open VP DLL's `Civ5CL4UpdateNotifications` export.
 - `civ5core_lua_push_notification(handle,L,lookup_id)` pushes exactly seven
   copied scalars: ID, signed type, tooltip, summary, data, extra, player. The
@@ -1086,6 +1095,11 @@ The lab export `civ5core_cl8_probe_hooks` is enabled only by
 `CIV5_CL8_HOOK_LAB=1`; it is qualification instrumentation, not a client service.
 No original executable, x86 engine, client renderer, installed game mutation,
 fixture/pin replacement, process termination or deletion is part of this work.
+
+With idle-audit deferral enabled, choice-only opening and each mandatory-choice
+publication receive full readable `choice_SERIAL` checkpoints. The per-generation
+serial does not consume a command ID; overflow or checkpoint failure refuses the
+operation. Pending diplomacy and save-final audits remain unconditional.
 
 ## CL9
 
@@ -1855,7 +1869,7 @@ client's R129 refresh:
   `civ5core_notification_can_dismiss`, `civ5core_lua_push_notification` (reads);
 - `civ5core_ui_set_input` (adapter input snapshot, not save state),
   `civ5core_ui_rebroadcast_notifications` (schedules) and
-  `civ5core_ui_update_notifications` (native notification update + audit
+  `civ5core_ui_update_notifications` (native notification update + default audit
   boundary, as at idle).
 
 During pending diplomacy and inside any response they still refuse.
