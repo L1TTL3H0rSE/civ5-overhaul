@@ -5,6 +5,12 @@
 `c6k-height-table.json` and the `c6k` checker. Do not read executables,
 private dumps, decompilation or `host/work/analysis`.
 
+**Later results:** C5s subsequently supplied the qualified camera and drew
+Rome's ordinary banner; see C5s Q6. The missing-projection description below
+belongs to the original C6y run. The separately published
+[full surface snapshot](c6k-surface-snapshot.md) does not widen this centre-only
+provider or its state admission. It supplies an explicit bounded preview input.
+
 C6y product `c865a80` includes accepted C5r/main `59938de`. Fable reply4
 agrees the world initialization/static-binding blocks in `m2.cpp`, GridToWorld
 fallback in `m2_providers.cpp`, HexToWorld raw-input/fallback in

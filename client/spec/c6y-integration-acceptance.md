@@ -1,5 +1,12 @@
 # C6y measured-snapshot integration
 
+**Historical result below.** C5s later connected the measured normal-view camera
+and drew Rome's ordinary banner in the same qualified static T129 scenario;
+see [C5s Q6](c5s-open-questions.md#q6-stage-3-projection-for-world-anchored-controls-c6n-camera-fixture). The old missing-projection
+stop is no longer the current implementation frontier. The landscape renderer
+and a fresh matched-viewport visual check remain separate. The full historical
+surface is now a [bounded input](c6k-surface-snapshot.md), not universal H6.
+
 **Accepted bounded snapshot integration — 19 October 2026.**
 Native client status remains PARTIAL; visual world-label placement is BLOCKED.
 

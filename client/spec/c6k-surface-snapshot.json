@@ -1,0 +1,193 @@
+{
+  "schema": "c6k-composed-surface-snapshot/1",
+  "qualification": "MEASURED-SNAPSHOT; historical A6-r5c T129 idle only",
+  "phase": "Turn 129 (775 BC) idle after loading m2ref-T128-613bc25e.Civ5Save, France Back, Venice Refuse, CHOOSE PRODUCTION pending, no further input",
+  "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+  "source_table_sha256": "fd4195f42759509400ff9a60bc2b533431c23df54abf33b79564ba4377e19826",
+  "camera_manifest_sha256": "a67d106209b07212469a53cee7810680b82fd8c97684ef0cc59586d21fb18d56",
+  "camera_snapshot_id": "A6-r5c-idle-1",
+  "measured_viewport": [
+    1914,
+    1051
+  ],
+  "payload": {
+    "filename": "surface-u16le.bin",
+    "bytes": 169902080,
+    "sha256": "a43f1f6e086b98a438cbf097c1e5e985fc281dfbbfa32323ec589146879c8709",
+    "width": 10880,
+    "height": 7808,
+    "format": "uint16 little endian",
+    "order": "row-major; byte offset = 2*(y*width+x)"
+  },
+  "raster_source": {
+    "samples_x": 10880,
+    "samples_y": 7808,
+    "block": 16,
+    "blocks_per_row": 680,
+    "block_rows": 488,
+    "blocks": 331840,
+    "uniform_blocks": 0,
+    "table_blocks": 331840,
+    "samples_x_rule": "64*(W+4)",
+    "samples_y_rule": "64*(H+4)",
+    "sha256_block_entries": "66db78e48b1d1320c70ee1458b95ba8b165c35be3f9b39c6cf0b95ed1bb4b146",
+    "sha256_block_tables": "9dccafb96278cbd11c25d3e363e480a6badb745fc29e4a4b2cfd4d2d62bfea1f",
+    "dump1_equals_dump2": true
+  },
+  "transform": {
+    "rule": "C6-WORLDZ-13 tail after D3DXVec4Transform (live SSE variant, per component c: f32(f32(w*M[3][c] + z*M[2][c]) + f32(y*M[1][c] + x*M[0][c])), each product f32)",
+    "input": "v = (q, r, s, 1) with q = x - floor(y/2), r = y, s = -q - r (C6h GridToHex)",
+    "matrix_row_major_f32": [
+      63.998592376708984,
+      0.00093841552734375,
+      0.0,
+      0.0,
+      31.999998092651367,
+      64.00187683105469,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      127.99858856201172,
+      128.00469970703125,
+      0.0,
+      0.9999999403953552
+    ],
+    "matrix_bits": [
+      "0x427ffe8f",
+      "0x3a760000",
+      "0x00000000",
+      "0x00000000",
+      "0x41ffffff",
+      "0x428000f6",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x42ffff47",
+      "0x43000134",
+      "0x00000000",
+      "0x3f7fffff"
+    ],
+    "sx": 1.0,
+    "sy": 0.8659999966621399,
+    "sz": 0.20000000298023224,
+    "ox": 5440.0,
+    "oy": 3380.864013671875,
+    "sx_sy_sz_ox_oy_bits": [
+      "0x3f800000",
+      "0x3f5db22d",
+      "0x3e4ccccd",
+      "0x45aa0000",
+      "0x45534dd3"
+    ],
+    "inv255_bits": "0x3b808081"
+  },
+  "z_formula": "z = f32(f32(f32(raw16) * f32(1/255)) * sz), sz = 0.2 (C6-WORLD-05 / C6-WORLDZ-15); strictly increasing, round trip verified for all 65536 raw16 and all 19588 plots",
+  "snapshots": [
+    {
+      "id": "A6-r5c-idle-1",
+      "dump_sha256": "196b9e0bcb541dc42cb5c18c47fb6566fa0047cda289f05b955bc13072535412",
+      "dump_bytes": 2976301356,
+      "canonical_sha256": "a43f1f6e086b98a438cbf097c1e5e985fc281dfbbfa32323ec589146879c8709",
+      "all_samples_compared": 84951040,
+      "plot_centres_compared": 19588
+    },
+    {
+      "id": "A6-r5c-idle-2",
+      "dump_sha256": "7e0896e93318acbaddf78bd1bb6c45cb6916b686d0e7448285c25f25fcf28d82",
+      "dump_bytes": 2977609132,
+      "canonical_sha256": "a43f1f6e086b98a438cbf097c1e5e985fc281dfbbfa32323ec589146879c8709",
+      "all_samples_compared": 84951040,
+      "plot_centres_compared": 19588
+    }
+  ],
+  "sentinels": [
+    {
+      "x": 0,
+      "y": 0,
+      "raw16": 9766
+    },
+    {
+      "x": 15,
+      "y": 15,
+      "raw16": 9766
+    },
+    {
+      "x": 16,
+      "y": 15,
+      "raw16": 9766
+    },
+    {
+      "x": 15,
+      "y": 16,
+      "raw16": 9766
+    },
+    {
+      "x": 16,
+      "y": 16,
+      "raw16": 9766
+    },
+    {
+      "x": 10879,
+      "y": 0,
+      "raw16": 9766
+    },
+    {
+      "x": 0,
+      "y": 7807,
+      "raw16": 9766
+    },
+    {
+      "x": 10879,
+      "y": 7807,
+      "raw16": 9766
+    },
+    {
+      "x": 4319,
+      "y": 2240,
+      "raw16": 15245
+    },
+    {
+      "x": 4383,
+      "y": 2240,
+      "raw16": 15254
+    },
+    {
+      "x": 4351,
+      "y": 2304,
+      "raw16": 15351
+    },
+    {
+      "x": 4287,
+      "y": 2304,
+      "raw16": 23763
+    },
+    {
+      "x": 4255,
+      "y": 2240,
+      "raw16": 15340
+    },
+    {
+      "x": 4287,
+      "y": 2176,
+      "raw16": 9766
+    },
+    {
+      "x": 4351,
+      "y": 2176,
+      "raw16": 9793
+    }
+  ],
+  "limits": [
+    "Not a generator or data for another save/turn/terrain state.",
+    "Payload supplies samples; native mesh partition/sample-step/index-step/LOD/stitch remain unqualified.",
+    "No material, water, FOW, active draw selection, or pixel parity is established.",
+    "No T128 S2 knowledge may be relabeled as this T129 generation. A real-client consumer must qualify same-state viewer visibility.",
+    "Any preview tessellation must be explicitly declared engineering geometry; do not call it the native mesh."
+  ]
+}

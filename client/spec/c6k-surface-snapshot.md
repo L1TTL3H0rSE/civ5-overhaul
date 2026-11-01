@@ -1,0 +1,48 @@
+# C6k composed surface: bounded historical input
+
+The full composed raster from the two accepted A6-r5c T129 idle dumps is now
+available as a separate, address-free data input. This closes the missing
+payload dependency for a bounded surface consumer. It does not implement a
+renderer or reproduce universal H6 generation.
+
+Use [the manifest](c6k-surface-snapshot.json), the existing C6k height transform
+and [the camera fixture](c6n-camera.json). The manifest binds the exact save,
+phase, two source identities, transform bits and canonical payload hash.
+`surface-u16le.bin` is 169,902,080 bytes: 10880 columns by 7808 rows of
+little-endian uint16, byte offset `2 * (y * 10880 + x)`. No header or row padding.
+Reject missing manifests, wrong size/hash and out-of-range coordinates before
+using samples. A payload left by an interrupted export is not qualified alone.
+
+The payload stays outside Git at
+`E:/civ5-surface-snapshot-20261101/surface-u16le.bin`; its SHA256 is
+`a43f1f6e086b98a438cbf097c1e5e985fc281dfbbfa32323ec589146879c8709`.
+Only this derived data and public specifications may go to implementers;
+private dumps, readers and analysis remain separate.
+
+Both source dumps were freshly hashed. Their block-entry/table digests and
+transform bits match the accepted C6k inputs. Every decoded sample was checked
+against an alternative block-layout assembly; both dense rasters match.
+Independent review hashed the payload, checked 15 boundary/seam/named sentinels
+and reindexed all 19,588 centres from the published X/Y arrays without using
+the exporter's coordinate helper. Centre checks retain the historical table's
+provenance; they are not a new original-client experiment.
+
+## Next consumer and limits
+
+A separately labeled engineering surface preview can consume these measured
+samples and the same-snapshot camera without waiting for G0/H6. Its grid
+sampling and triangulation must be declared explicitly. C6i rules 11/12 cover
+bounded grid/index arithmetic, but the owner's active partition, sample step,
+separate index step, LOD/stitch and draw admission remain unmeasured. Do not call
+chosen preview geometry the original mesh, or claim material/water/FOW/pixel
+equivalence. S1d's renderer selection remains a separate project gate.
+
+The raster is not data for another save, turn or changed terrain. A real-client
+consumer must also qualify viewer visibility for this T129 generation; the
+existing S2 T128 knowledge file cannot be relabeled or combined as if it matched.
+The original centre-only C6y provider and its off-centre refusals stay unchanged.
+
+For current label acceptance, C5s already supplies the qualified normal-view
+camera and historically drew Rome's banner. A fresh consumer check should use
+the measured 1914x1051 viewport at scale 1 and the recorded resume choices;
+it is separate from surface rendering and from an original matched-frame comparison.
