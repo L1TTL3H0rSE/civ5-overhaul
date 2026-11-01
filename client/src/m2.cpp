@@ -5,6 +5,7 @@
 #include "sv_draw.h"
 #include "sv_path.h"
 #include "sv_commands.h"
+#include "c6_surface.h"
 #include "sv_gate.h"
 #include "sv_click.h"
 #include "c5t_world.h"
@@ -277,6 +278,7 @@ static void lifecycle(LuaHost &lua, const std::string &name) {
     }
 }
 int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec physical) {
+    c6SurfaceOptions(args, profile, physical);
     if (args.count("--m4") && !args.count("--m4-generation")) return runM4(args, profile, physical);
     require(!args.count("--sv-loaded") || (args.count("--sv") && !args.count("--m3") && !args.count("--sv-command-check") && !args.count("--sv-click-test") && !args.count("--sv-live")), "loaded T128 capture is read-only and strategic");
     require(!args.count("--hud-legend") || (args.find("--hud-legend")->second=="7" && !args.count("--sv") && !args.count("--m3") && !args.count("--m2-resume")), "legend probe is an explicit T128 UI-only unit-combat overlay");
@@ -297,6 +299,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     std::auto_ptr<Renderer> rendererOwner;
     if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
     c5wMemoryStart(rendererOwner.get()); // C5w: memory journal + process cap for every M2/M3/M4 run
+    std::auto_ptr<C6Surface> surface;
+    if (args.count("--c6-surface-snapshot")) {
+        surface.reset(new C6Surface());
+        surface->initialize(*rendererOwner);
+    }
     SvScene scene;
     // Compile the strategic shaders at the same pre-load memory boundary as HUD
     // shaders; retain every gate, including reloads, instead of lowering it.
@@ -550,6 +557,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (args.count("--m3") || play) m3InstallProgress(lua, renderer);
     renderer.probe["world"] = "empty; screen HUD ownership filter; no world/backplate input";
     if (strategicView) renderer.probe["world"]=scene.report;
+    if (surface.get()) {
+        surface->prepare(renderer,args.find("--c6-surface-snapshot")->second,lua.providerState["c6k_height"],lua.providerState["world_anchor_3d_projection"]);
+        renderer.probe["world"]=surface->report;
+    }
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
     renderer.probe["frames"] = J::array();
     double previous = seconds();
@@ -561,7 +572,9 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
         J world = c5tWorldUpdate(ui, lua);
         ui.layout(ui.root);
-        renderer.begin(); scene.draw(renderer); ui.draw(renderer, ui.root);
+        renderer.begin(); scene.draw(renderer);
+        if (surface.get()) surface->draw(renderer,lua);
+        ui.draw(renderer, ui.root);
         if (play) { renderer.present(); continue; }  // C5z: no frames, manifests or render reports in the owner's game
         std::string controls=m2DrawManifest(ui).dump()+"\n",controlsPath="client/out/m2-controls-frame-"+J(i+1).dump()+".json";
         writeText("client/out/m2-draw-ownership.json",controls);writeText(controlsPath,controls);
