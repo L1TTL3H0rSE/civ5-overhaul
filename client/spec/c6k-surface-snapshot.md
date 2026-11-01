@@ -58,6 +58,25 @@ consumer must also qualify viewer visibility for this T129 generation; the
 existing S2 T128 knowledge file cannot be relabeled or combined as if it matched.
 The original centre-only C6y provider and its off-centre refusals stay unchanged.
 
+For client integration, the existing static `--m2 --m2-resume` path already
+constructs the needed active-team visibility: `SvSession::refresh()` reads all
+19,588 plots, and `c6MeasuredBinding()` retains the mask in
+`providerState["c6k_height"]["visible"]`. The report removes only its copied
+mask. No new engine export or relabeled S2 fixture is required. Reuse that full
+qualification (source save, recorded answers, T129/player0/team0, sequence4,
+human-active phase and production blocker2), then recheck current legal state
+and absence of queued/inflight commands after callbacks and before drawing.
+
+The opt-in diagnostic surface must draw before the normal-mode HUD, using the
+same measured camera and viewport. Visibility must apply to surface fragments,
+including boundaries: an approved triangle centroid or three visible vertices
+alone does not establish that its entire area is visible. Unknown, hidden and
+out-of-map areas must be excluded. This is a declared diagnostic visibility
+policy, not native FOW. Restore the HUD's GPU state after the world draw and keep
+the existing final `verifyReadOnly()` check. Acceptance requires one actual
+frame containing the qualified terrain and its real UI consumers, plus refusals
+for stale phase/viewer/queued input and coverage of visibility boundaries.
+
 For current label acceptance, C5s already supplies the qualified normal-view
 camera and historically drew Rome's banner. A fresh consumer check should use
 the measured 1914x1051 viewport at scale 1 and the recorded resume choices;
