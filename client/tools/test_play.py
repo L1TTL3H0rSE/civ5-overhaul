@@ -402,13 +402,41 @@ class SharedTools(Scratch):
     def test_c5h_without_play_keeps_worktree_list(self):
         module, stop = self.c5h()
         storage = self.tmp / 'c5w'
-        with mock.patch.multiple(module, PLAY=None, OUT=storage / 'out', STORAGE=storage, BRANCH='codex/C5w'):
+        historical = types.SimpleNamespace(STORAGE=storage, BRANCH='codex/C5w')
+        with mock.patch.multiple(module, PLAY=None, OUT=storage / 'out'), \
+                mock.patch.dict(sys.modules, c5g_check=historical):
             with mock.patch.object(module, 'REPO', self.tmp / 'civ5-c5w'):
                 with self.assertRaises(stop):
                     module.main()
             with mock.patch.object(module, 'REPO', self.tmp / 'civ5-t1'):
                 with self.assertRaises(AssertionError):
                     module.main()
+
+    def test_play_preparation_imports_without_pillow(self):
+        checkout = self.tmp / 'portable'
+        tools = checkout / 'client/tools'
+        tools.mkdir(parents=True)
+        (checkout / 'client/out').mkdir()
+        for source in TOOLS.glob('*.py'):
+            shutil.copy2(source, tools / source.name)
+        env = dict(clean_env(), CIV5_PLAY_ROOT=str(checkout / 'client'))
+        script = '''import builtins, sys
+original = builtins.__import__
+def without_pillow(name, *args, **kwargs):
+    if name == 'PIL' or name.startswith('PIL.'):
+        raise ModuleNotFoundError('Pillow deliberately unavailable')
+    return original(name, *args, **kwargs)
+builtins.__import__ = without_pillow
+import c5h_prepare, c4p_paks, c7d_fonts
+assert c5h_prepare.PLAY
+assert 'c5g_check' not in sys.modules
+assert 'PIL' not in sys.modules
+print('PLAY preparation and Pak/font imports passed without Pillow')
+'''
+        result = REAL_RUN([sys.executable, '-B', '-c', script], cwd=tools, env=env,
+                          capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('passed without Pillow', result.stdout)
 
     def test_c5h_play_private_root_from_env(self):
         module, stop = self.c5h()
