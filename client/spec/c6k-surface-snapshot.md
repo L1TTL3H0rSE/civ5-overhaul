@@ -96,3 +96,29 @@ For current label acceptance, C5s already supplies the qualified normal-view
 camera and historically drew Rome's banner. A fresh consumer check should use
 the measured 1914x1051 viewport at scale 1 and the recorded resume choices;
 it is separate from surface rendering and from an original matched-frame comparison.
+
+## Integrated diagnostic acceptance, 1 November
+
+Implementation `031155e` (merge `398514a`) passed a full client build and cold
+self-test on the remote executor. One ordinary M2 resume with the explicit
+`--c6-surface-snapshot <payload-dir>` option produced three actual GPU frames.
+The CL30-R1 core qualified the pinned save and recorded answers as T129,
+human-active/player0/team0/sequence4, production blocker2, with144 visible plots.
+The patch intersects52 visible cells; its8867 clipped triangles exactly match
+an independent half-plane-intersection calculation. Every draw passed live
+phase/queue/viewer checks and GPU-state restoration readback. The final read-only
+check and core close passed. Root inspected frame3: terrain, the real HUD and
+Rome's banner are visible together, including the declared narrow boundary gaps.
+Four measured CityBanner tuples match the public centre table; Rome(65,33),
+using its source Z+35 anchor, projects to(957,435.03959), matching the actual tree.
+
+Evidence: `E:/civ5-remote-transfer-20261101/terrain-m2-evidence-031155e/`;
+frame3 PNG SHA256 `80ddc4dcafbb36ac02ebf323fe1471b59cf0b23411e72d9f6c43bae548b70696`.
+Independent input/consumer checks: `E:/civ5-terrain-ui-20261101/acceptance/`.
+The run exited2 with separate UI/resource/addin failures; this accepts the
+bounded terrain/HUD integration, not the entire UI. Peak private memory was
+3.75GiB and minimum system commit headroom33.22GiB. Installed game and source
+save were unchanged. Raw camera/manifest inputs come from the pinned payload;
+checkout newline conversion must not replace their declared byte identities.
+Universal H6, interactive terrain, native mesh/material/FOW and original-frame
+equivalence remain outside this acceptance.
