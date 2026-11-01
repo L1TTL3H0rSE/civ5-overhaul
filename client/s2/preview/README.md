@@ -46,3 +46,9 @@ It verifies all payload/manifest/camera hashes, fifteen endian/boundary samples,
 rectangle and mesh arithmetic and Rome centre against the measured camera clip.
 It does not run a renderer. GPU shader compilation also requires the reviewed
 supervisor to maintain the resource gates throughout execution.
+
+The preview sample vertex (4319,2240) is not the exact plot-centre XYZ: use
+published plot XYZ for any future markers. The chosen patch refers to named
+plot (65,33) in this historical snapshot; it makes no claim about capital
+identity. Sample step and index step are both 8, chosen for this engineering
+preview. Native partition, steps, LOD and stitch remain unknown.
