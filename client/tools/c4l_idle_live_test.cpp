@@ -14,7 +14,8 @@ static J artifact(const std::string &path) {
 static J semanticSnapshot(const std::string &path) {
     J value=jsonFile(path);
     // Exactly stand/snapdiff.py's three documented raw serialization noise paths.
-    if(value.has("volatile")) for(const char *key:{"state_hash_game","state_hash_teams","state_hash_players"}) value["volatile"].o.erase(key);
+    const char *noiseKeys[]={"state_hash_game","state_hash_teams","state_hash_players"};
+    if(value.has("volatile")) for(const char *key:noiseKeys) value["volatile"].o.erase(key);
     return value;
 }
 void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
@@ -54,7 +55,8 @@ void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
         fields[7]=J(offered["x"].num()+1).dump();std::string request;
         for(size_t i=0;i<fields.size();++i) request+=(i ? " " : "")+fields[i];
         const std::string pre=testOutput+"/snap_pre_command_4.json",post=testOutput+"/snap_step_4.json";
-        for(const char *name:{"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json","snap_step_4.json"})
+        const char *newCheckpoints[]={"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json","snap_step_4.json"};
+        for(const char *name:newCheckpoints)
             require(GetFileAttributesW(wide(testOutput+"/"+name).c_str())==INVALID_FILE_ATTRIBUTES,"test checkpoint existed before command");
         std::string requests=testBytes(testOutput+"/core_requests.jsonl"),executions=testBytes(testOutput+"/commands.jsonl");
         size_t issues=ui.missing.a.size();require(lua.coreFailure.empty() && !lua.providerState["command_inflight"].boolean(),"fixture core not idle/healthy");
@@ -74,7 +76,8 @@ void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
             require(testBytes(testOutput+"/obs_pre_command_4_p0.json")==testBytes(testOutput+"/obs_step_4_p0.json"),"connected rejection changed observation bytes");
             report["pre_post_preserved"]=true;
         } else {
-            for(const char *name:{"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json"})
+            const char *defaultAbsent[]={"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json"};
+            for(const char *name:defaultAbsent)
                 require(GetFileAttributesW(wide(testOutput+"/"+name).c_str())==INVALID_FILE_ATTRIBUTES,"default unexpectedly wrote a pre-command checkpoint");
             report["pre_command_4_absent"]=true;
         }
@@ -99,8 +102,9 @@ void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
         require(!lua.effects["c4l_query_observation"]["overflow"].boolean(),"query observation overflow prevents acceptance");
         require(lua.coreFailure.empty() && ui.missing.a.size()==issues,"proof reads introduced a Lua/UI failure");
         report["artifacts"]=J::array();
-        for(const char *name:{"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json",
-                             "snap_step_4.json","obs_step_4_p0.json","observation_audit_step_4.json","commands.jsonl","core_requests.jsonl"}) {
+        const char *artifactNames[]={"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json",
+                                     "snap_step_4.json","obs_step_4_p0.json","observation_audit_step_4.json","commands.jsonl","core_requests.jsonl"};
+        for(const char *name:artifactNames) {
             if(!deferred && std::string(name).find("pre_command_4")!=std::string::npos) continue;
             if(std::string(name).find(".jsonl")==std::string::npos) jsonFile(testOutput+"/"+name);
             report["artifacts"].add(artifact(testOutput+"/"+name));

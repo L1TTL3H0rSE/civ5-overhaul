@@ -64,7 +64,8 @@ class Core {
     }
     void load(const J &profile, const std::string &save, const std::string &output, bool autosaveIntent) {
         const J &config = profile["core"];
-        for(const char *key:{"ui_idle_audit_deferred","ui_idle_audit_query_observation"})
+        const char *auditOptions[]={"ui_idle_audit_deferred","ui_idle_audit_query_observation"};
+        for(const char *key:auditOptions)
             require(!config.has(key) || config[key].type==J::Bool,std::string("core.")+key+" must be boolean");
         std::string bundle = config["bundle"].str();
         requireOutputPath(bundle + "/civ5core64.dll");
