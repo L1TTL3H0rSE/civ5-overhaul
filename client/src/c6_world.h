@@ -23,6 +23,8 @@ class C6MeasuredSnapshot {
   public:
     std::string diagnostic;
     bool load(const J &table);
+    // Empty means the existing live check is still required; never supplies a height or phase witness.
+    std::string staticRefusal(const J &position, const J &binding) const;
     J grid(double gx, double gy, const J &binding, const J &currentLegal) const;
     J cube(const J &position, const J &binding, const J &currentLegal) const;
 };

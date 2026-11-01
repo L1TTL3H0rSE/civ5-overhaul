@@ -280,7 +280,14 @@ void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface) {
             stage("camera");J step=host.camera3d.step(host);
             report["camera_steps_completed"]=report["camera_steps_completed"].num()+1;
             timing["generation"]=host.camera3d.generation;timing["distance"]=host.camera3d.distance();
-            stage("tick");ui.tick(ui.root,now-previous);previous=now;
+            stage("tick");J readsBefore=host.effects["c6k_height_phase_reads"];
+            auto heightReads=[&]() {
+                const J &reads=host.effects["c6k_height_phase_reads"];
+                timing["tick_height_phase_reads"]["count"]=reads["count"].num()-readsBefore["count"].num();
+                timing["tick_height_phase_reads"]["milliseconds"]=reads["milliseconds"].num()-readsBefore["milliseconds"].num();
+            };
+            try {ui.tick(ui.root,now-previous);} catch(...) {heightReads();throw;}
+            heightReads();previous=now;
             stage("pump_core");host.providerState["c6_focus_pump_iteration"]=i+1;
             try {host.pumpCoreCallbacks(true);} catch(...) {host.providerState.o.erase("c6_focus_pump_iteration");throw;}
             host.providerState.o.erase("c6_focus_pump_iteration");

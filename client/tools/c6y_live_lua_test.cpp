@@ -10,11 +10,19 @@ static int c6yCallCount(const LuaHost &lua,const char *status) {
     for(auto it=calls.o.begin();it!=calls.o.end();++it) if(it->second["status"].str()==status) count+=(int)it->second["count"].num();
     return count;
 }
-static J c6yLiveCall(LuaHost &lua,Node *context,const std::string &source,bool measured) {
+static J c6yLiveCall(LuaHost &lua,Node *context,const std::string &source,bool measured,int expectedReads=1,bool staticRefusal=false) {
     int positive=c6yCallCount(lua,"MEASURED-SNAPSHOT"),negative=c6yCallCount(lua,"UNRESOLVED-Z");
+    double reads=lua.effects["c6k_height_phase_reads"]["count"].num();
+    J previous=lua.effects["c6k_height_calls"];
     J result=lua.evaluate(context,source);
     require(c6yCallCount(lua,"MEASURED-SNAPSHOT")==positive+(measured ? 1 : 0) &&
             c6yCallCount(lua,"UNRESOLVED-Z")==negative+(measured ? 0 : 1),"C6y per-stimulus measured dispatch status differs");
+    require(lua.effects["c6k_height_phase_reads"]["count"].num()-reads==expectedReads,"C6y actual phase reader count differs");
+    const J &calls=lua.effects["c6k_height_calls"];
+    for(auto i=calls.o.begin();i!=calls.o.end();++i) if(i->second["count"].num()>previous[i->first]["count"].num()) {
+        require(i->second["phase_not_read"].boolean()==staticRefusal,"C6y static refusal witness differs");
+        if(staticRefusal) require(i->second["reason"].str().find("C6k static refusal: ")==0,"C6y static refusal reason missing");
+    }
     return result;
 }
 void c6yLiveStimulus(LuaHost &lua) {
@@ -39,7 +47,7 @@ void c6yLiveStimulus(LuaHost &lua) {
         "local p=HexToWorld({x='45',y=40,z=-85}); return p.z",
         "local x,y,z=GridToWorld(0,0); return z"};
     for(int i=0;i<6;++i) {
-        J result=c6yLiveCall(lua,context,sources[i],i<3);
+        J result=c6yLiveCall(lua,context,sources[i],i<3,i<3 ? 1 : 0,i>=3);
         require(i<3 ? result.dump()==expected.dump() : result.str()=="UNRESOLVED-Z","C6y live Lua tuple/refusal differs");
         J row=J::object();row["source"]=sources[i];row["result"]=result;row["measured_dispatch_delta"]=i<3 ? 1 : 0;row["unresolved_dispatch_delta"]=i<3 ? 0 : 1;report["rows"].add(row);
     }
@@ -48,7 +56,7 @@ void c6yLiveStimulus(LuaHost &lua) {
     require(anchor->worldAnchor["world_position"].dump()==expectedPosition.dump(),"C6y live SetHexPosition tuple differs");
     require(!anchor->worldAnchor["qualified"].boolean(),"C6y SetHexPosition invented projection");
     J row=J::object();row["source"]="Controls.Anchor:SetHexPosition(65,40)";row["result"]=anchor->worldAnchor;row["measured_dispatch_delta"]=1;report["rows"].add(row);
-    c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(0,0); return nil",false);
+    c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(0,0); return nil",false,0,true);
     require(anchor->worldAnchor["unresolved_z"].boolean() && !anchor->worldAnchor["qualified"].boolean(),"C6y live hidden anchor exposed");
     row=J::object();row["source"]="Controls.Anchor:SetHexPosition(0,0)";row["result"]=anchor->worldAnchor;row["unresolved_dispatch_delta"]=1;report["rows"].add(row);
     c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(65,40); return nil",true);
@@ -57,17 +65,40 @@ void c6yLiveStimulus(LuaHost &lua) {
     require(!anchor->worldAnchor["qualified"].boolean(),"C6y restored anchor invented projection");
     row=J::object();row["source"]="same hidden Anchor then Controls.Anchor:SetHexPosition(65,40)";row["result"]=anchor->worldAnchor;
     row["render_observation"]=anchor->renderObservation;row["measured_dispatch_delta"]=1;report["rows"].add(row);
-    const char *flags[]={"command_inflight","command_input","stale_binding"};
-    for(int i=0;i<3;++i) {
+    const char *flags[]={"command_inflight","m3_response_inflight","m3_choice_inflight","command_input","cl5_commands","core_failure","stale_binding"};
+    for(int i=0;i<7;++i) {
         J saved=lua.providerState[flags[i]];
-        if(i==0) lua.providerState[flags[i]]=true;
-        if(i==1) lua.providerState[flags[i]]="synthetic test input";
-        if(i==2) lua.providerState["c6k_height"]["legal"]["next_sequence"]=5;
-        J value=c6yLiveCall(lua,context,"local x,y,z=GridToWorld(65,40); return z",false);
+        if(i<3) lua.providerState[flags[i]]=true;
+        if(i==3) lua.providerState[flags[i]]="synthetic test input";
+        J commands=lua.effects["cl5_commands"];std::string failure=lua.coreFailure;
+        if(i==4) {lua.effects["cl5_commands"]=J::array();lua.effects["cl5_commands"].add("synthetic prior command");}
+        if(i==5) lua.coreFailure="synthetic recorded failure";
+        if(i==6) lua.providerState["c6k_height"]["legal"]["next_sequence"]=5;
+        J value=c6yLiveCall(lua,context,"local x,y,z=GridToWorld(65,40); return z",false,i==6 ? 1 : 0);
+        J hiddenResult=c6yLiveCall(lua,context,"local x,y,z=GridToWorld(0,0); return z",false,i==6 ? 1 : 0);
         require(value.str()=="UNRESOLVED-Z","C6y live-core synthetic guard exposed height");
-        row=J::object();row["synthetic_guard"]=flags[i];row["result"]=value;row["unresolved_dispatch_delta"]=1;report["rows"].add(row);
+        row=J::object();row["synthetic_guard"]=flags[i];row["result"]=value;row["hidden_result"]=hiddenResult;row["unresolved_dispatch_delta"]=2;report["rows"].add(row);
         lua.providerState[flags[i]]=saved;lua.providerState["c6k_height"]=binding;
+        lua.effects["cl5_commands"]=commands;lua.coreFailure=failure;
     }
+    civ5core_handle savedHandle=lua.coreHandle;lua.coreHandle=0;
+    try {c6yLiveCall(lua,context,"local x,y,z=GridToWorld(0,0); return z",false,0);} catch(...) {lua.coreHandle=savedHandle;throw;}
+    lua.coreHandle=savedHandle;
+    lua.providerState["c6k_height"]["visible"]="0";
+    c6yLiveCall(lua,context,"local x,y,z=GridToWorld(0,0); return z",false,1);
+    lua.providerState["c6k_height"]=binding;
+    // A mismatching complete legal envelope does not become a phase witness on the hidden path.
+    const char *hiddenSource="local x,y,z,w=GridToWorld(0,0); assert(z~=z and w==1); return {x,y,w}";
+    J hiddenValue=c6yLiveCall(lua,context,hiddenSource,false,0,true);
+    J fallback=c6WorldTuple(lua.providerState["world_basis"],c6Cube(0,0),lua.providerState["world_terrain"]);
+    require(hiddenValue.dump()==numbers(fallback[0].num(),fallback[1].num(),fallback[3].num()).dump(),"C6y static refusal changed fallback XY/W");
+    lua.providerState["c6k_height"]["legal"]["synthetic_stale_field"]=true;
+    require(c6yLiveCall(lua,context,hiddenSource,false,0,true).dump()==hiddenValue.dump(),"C6y stale hidden fallback changed");
+    c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(65,40); return nil",false,1);
+    require(anchor->worldAnchor["unresolved_z"].boolean(),"C6y stale visible anchor not suppressed");
+    lua.providerState["c6k_height"]=binding;
+    c6yLiveCall(lua,context,"Controls.Anchor:SetHexPosition(65,40); return nil",true,1);
+    require(!anchor->worldAnchor.has("unresolved_z"),"C6y stale anchor did not recover");
     require(c6yLiveCall(lua,context,sources[0],true).dump()==expected.dump(),"C6y restored qualified live tuple differs");
     J after=J::object();after["observation"]=parseJson(observe(lua.coreHandle));after["legal"]=parseJson(legal(lua.coreHandle));after["plots"]=svPlotSnapshot(lua);
     require(before.dump()==after.dump(),"C6y read-only Lua stimuli changed core observation/legal/plots");

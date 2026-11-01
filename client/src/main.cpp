@@ -4,6 +4,7 @@
 #include "m4.h"
 #include "sv.h"
 #include "c6_surface.h"
+#include "c6_world.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
 namespace c3 { void c5zHotkeySelfTest(LuaHost &lua,Node *context); }
@@ -33,6 +34,31 @@ int main(int argc, char **argv) {
             rendererWindowSelfTest();
             m2DrawPolicySelfTest();
             c6SurfaceSelfTest();
+            {
+                J source=jsonFile("client/spec/c6k-height-table.json"),binding=J::object();
+                binding["status"]="MEASURED-SNAPSHOT";binding["source_save_sha256"]=source["inputs"]["save_sha256"];
+                binding["phase"]=source["phase"];binding["legal"]=parseJson("{\"turn\":129,\"player\":0,\"phase\":\"human_active\",\"next_sequence\":4}");
+                binding["visible"]=std::string(19588,'0');binding["visible"].s[40*166+65]='1';
+                J visible=c6Cube(65,40),hidden=c6Cube(0,0),legal=binding["legal"],stale=legal;stale["next_sequence"]=5;
+                C6MeasuredSnapshot table;
+                require(table.staticRefusal(hidden,binding).empty(),"C6k first/missing table retains live path");
+                require(!table.load(J()) && table.staticRefusal(hidden,binding).empty(),"C6k invalid first table retains live path");
+                require(table.load(source),table.diagnostic);
+                require(table.staticRefusal(visible,binding).empty() && !table.staticRefusal(hidden,binding).empty(),"C6k negative-only static eligibility");
+                require(table.cube(hidden,binding,legal).type==J::Null && table.cube(hidden,binding,stale).type==J::Null &&
+                    table.cube(visible,binding,stale).type==J::Null && table.cube(visible,binding,legal).a.size()==4,"C6k live comparison and recovery retained");
+                J invalid[]={J(),parseJson("[null,40,-85]"),numbers(45.5,40,-85.5),numbers(45,40,0),
+                    numbers(166,0,-166),numbers(-1,0,1),numbers(0,118,-118),numbers(1e30,0,-1e30),
+                    numbers(std::numeric_limits<double>::infinity(),0,0),numbers(std::numeric_limits<double>::quiet_NaN(),0,0)};
+                for(size_t i=0;i<sizeof(invalid)/sizeof(*invalid);++i)
+                    require(!table.staticRefusal(invalid[i],binding).empty() && table.cube(invalid[i],binding,legal).type==J::Null,"C6k static cube refusal bounds/types");
+                const char *fields[]={"status","source_save_sha256","phase","legal","visible"};
+                for(int i=0;i<5;++i) {J broken=binding;broken[fields[i]]=J();require(table.staticRefusal(hidden,broken).empty(),"C6k malformed binding retains live path");}
+                J broken=binding;broken["visible"].s.resize(1);require(table.staticRefusal(hidden,broken).empty(),"C6k short mask retains live path");
+                broken=binding;broken["visible"].s[0]='x';require(table.staticRefusal(hidden,broken).empty(),"C6k malformed mask retains live path");
+                broken=binding;broken["legal"]["player"]=false;require(table.staticRefusal(hidden,broken).empty(),"C6k malformed legal shape retains live path");
+                source["sha256_raw16_le"]="wrong";require(!table.load(source) && table.staticRefusal(hidden,binding).empty(),"C6k corrupt table cannot fast refuse");
+            }
             m4SelfTest();
             m3CommandSelfTest();
             m3ProviderSelfTest();

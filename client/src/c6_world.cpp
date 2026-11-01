@@ -221,8 +221,31 @@ J c6MeasuredBinding(const std::string &saveHash,const J &resume,const J &plots,c
     } catch(const std::exception &e) { binding["reason"]=e.what(); }
     return binding;
 }
+static bool measuredGridCentre(double gx,double gy) {
+    return _finite(gx) && _finite(gy) && gx>=0 && gx<166 && gy>=0 && gy<118 && floor(gx)==gx && floor(gy)==gy;
+}
+static std::string measuredCubeRefusal(const J &position) {
+    if(position.a.size()!=3) return "C6k static refusal: invalid cube";
+    for(int i=0;i<3;++i) if(position[i].type!=J::Number || !_finite(position[i].num()) || floor(position[i].num())!=position[i].num())
+        return "C6k static refusal: invalid cube";
+    double q=position[0].num(),r=position[1].num(),s=position[2].num();
+    if(q+r+s!=0) return "C6k static refusal: invalid cube";
+    return measuredGridCentre(q+floor(r/2),r) ? "" : "C6k static refusal: out-of-map cube";
+}
+std::string C6MeasuredSnapshot::staticRefusal(const J &position,const J &binding) const {
+    const J &legal=binding["legal"],&visible=binding["visible"];
+    if(raw.empty() || binding["status"].str()!="MEASURED-SNAPSHOT" || binding["source_save_sha256"].str()!=measuredSave ||
+        binding["phase"].str()!=measuredPhase || legal.type!=J::Object || legal["phase"].str()!="human_active" ||
+        legal["turn"].type!=J::Number || legal["player"].type!=J::Number || legal["next_sequence"].type!=J::Number ||
+        legal["turn"].num(-1)!=129 || legal["player"].num(-1)!=0 || legal["next_sequence"].num(-1)!=4 ||
+        visible.type!=J::String || visible.s.size()!=19588 || visible.s.find_first_not_of("01")!=std::string::npos) return "";
+    std::string reason=measuredCubeRefusal(position);if(!reason.empty()) return reason;
+    double r=position[1].num(),gx=position[0].num()+floor(r/2);
+    size_t index=(size_t)r*166+(size_t)gx;
+    return visible.s[index]=='1' ? "" : "C6k static refusal: hidden bound plot";
+}
 J C6MeasuredSnapshot::grid(double gx,double gy,const J &binding,const J &currentLegal) const {
-    if(raw.empty() || !_finite(gx) || !_finite(gy) || gx<0 || gx>=166 || gy<0 || gy>=118 || floor(gx)!=gx || floor(gy)!=gy) return J();
+    if(raw.empty() || !measuredGridCentre(gx,gy)) return J();
     if(binding["status"].str()!="MEASURED-SNAPSHOT" || binding["source_save_sha256"].str()!=measuredSave || binding["phase"].str()!=measuredPhase || binding["legal"].dump()!=currentLegal.dump()) return J();
     size_t index=(size_t)gy*166+(size_t)gx;
     if(binding["visible"].s.size()!=19588 || binding["visible"].s[index]!='1') return J();
@@ -230,9 +253,7 @@ J C6MeasuredSnapshot::grid(double gx,double gy,const J &binding,const J &current
     return numbers(wx,wy,f32(f32(u16(raw,index*2)*f32(1./255))*f32(.2)),1);
 }
 J C6MeasuredSnapshot::cube(const J &position,const J &binding,const J &currentLegal) const {
-    if(position.a.size()!=3) return J();
-    for(int i=0;i<3;++i) if(position[i].type!=J::Number || !_finite(position[i].num()) || floor(position[i].num())!=position[i].num()) return J();
-    double q=position[0].num(),r=position[1].num(),s=position[2].num();
-    if(q+r+s!=0) return J();return grid(q+floor(r/2),r,binding,currentLegal);
+    if(!measuredCubeRefusal(position).empty()) return J();
+    double q=position[0].num(),r=position[1].num();return grid(q+floor(r/2),r,binding,currentLegal);
 }
 }
