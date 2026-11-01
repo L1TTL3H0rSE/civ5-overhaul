@@ -201,11 +201,11 @@ def lua_answer(core, source):
 
 
 def exercise(b, core, output, scenario, report, diff):
+    if scenario in ('default', 'deferred'):
+        return
     directory = output / 'core'
     legal = core.json('legal_commands')
     require(legal['next_sequence'] == 4, 'scenario must start at exact READY ID 4')
-    if scenario in ('default', 'deferred'):
-        return
     if scenario == 'save':
         target = output / 'checkpoint.Civ5Save'
         core.checked(core.dll.civ5core_save(core.handle, str(target).encode('mbcs', 'strict')))
@@ -394,8 +394,10 @@ def run(b, plan, report, output, scenario):
         expected = [] if deferred else sorted(prefix + 'ui_notifications_' + str(i) + suffix + '.json'
                    for i in (1, 2, 3) for prefix, suffix in (('snap_', ''), ('obs_', '_p0'), ('observation_audit_', '')))
         b.exact(sorted(p.name for p in directory.glob('*ui_notifications*')), expected, 'idle artifact inventory')
-        b.exact(core.json('legal_commands'), legal, 'idle final legal')
-        b.exact(core.json('observe'), observation, 'idle final observation')
+        report['final_legal'] = core.json('legal_commands')
+        report['final_observation'] = core.json('observe')
+        b.exact(report['final_legal'], legal, 'idle final legal')
+        b.exact(report['final_observation'], observation, 'idle final observation')
         gate('scenario')
         report['scenario_started_after_updates'] = time.perf_counter_ns()
         exercise(b, core, output, scenario, report, diff)

@@ -15,6 +15,16 @@ spec.loader.exec_module(a)
 
 
 class DriverTests(unittest.TestCase):
+    def test_noop_scenarios_do_not_read_core(self):
+        def unexpected_read(*args):
+            self.fail('no-op scenario queried core: ' + str(args))
+        core = types.SimpleNamespace(json=unexpected_read)
+        for scenario in ('default', 'deferred'):
+            with self.subTest(scenario=scenario):
+                report = {}
+                a.exercise(None, core, None, scenario, report, None)
+                self.assertEqual(report, {})
+
     def test_invalid_target_keeps_actual_envelope_and_changes_only_coordinate(self):
         legal = dict(next_sequence=7, commands=[dict(type='production', x=14,
                      request='1 7 129 human_active 0 1174 production 14 9 BUILDING_LIBRARY')])
