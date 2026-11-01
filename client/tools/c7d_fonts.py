@@ -23,7 +23,9 @@ def remap(value, paths):
 
 
 def main():
-    assert (REPO.name in ('civ5-c7d', 'civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w', 'civ5-c5x') or os.environ.get('CIV5_PLAY_ROOT')) and OUT.resolve().drive.upper() == 'E:'
+    play = os.environ.get('CIV5_PLAY_ROOT')
+    assert (REPO.name in ('civ5-c7d', 'civ5-c5h', 'civ5-c5i', 'civ5-c5j', 'civ5-c5k', 'civ5-c5l', 'civ5-c5m', 'civ5-c5n', 'civ5-c5o', 'civ5-c5q', 'civ5-c5r', 'civ5-c5s', 'civ5-c5t', 'civ5-c5u', 'civ5-c5v', 'civ5-c5w', 'civ5-c5x') or play)
+    assert OUT.resolve().drive.upper() in (('D:', 'E:') if play else ('E:',))
     assert remap({'entries': ['old', 'keep'], 'n': 2}, {'old': 'new'}) == {
         'entries': ['new', 'keep'], 'n': 2}
     expected = {}

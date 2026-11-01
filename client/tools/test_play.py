@@ -223,6 +223,21 @@ class Main(Scratch):
         self.assertEqual(self.main('--save', 'Chosen save'), 0)
         self.assertEqual(self.clients()[0][-4:], ['--m4', 'play', '--play-save', 'Chosen save'])
 
+    def test_explicit_preparation_and_asset_roots_are_forwarded(self):
+        roots = {'source-runtime': 'CIV5_C5H_SOURCE_RUNTIME', 'owner-save': 'CIV5_C5H_OWNER_SAVE',
+                 'user-settings': 'CIV5_C5H_USER_SETTINGS',
+                 'install': 'CIV5_GAME_ROOT', 'mods': 'CIV5_MODS_ROOT'}
+        argv = [arg for flag in roots for arg in ('--' + flag, str(self.tmp / flag))]
+        self.assertEqual(self.main(*argv, '--play-3d'), 0)
+        for flag, variable in roots.items():
+            self.assertEqual(os.environ[variable], str((self.tmp / flag).resolve()))
+        self.assertEqual(self.clients()[0][-3:], ['--m4', 'play', '--play-3d'])
+
+    def test_3d_is_not_a_measurement_flag(self):
+        with self.assertRaises(SystemExit):
+            self.main('--mode', 'measure', '--play-3d')
+        self.assertFalse(self.clients())
+
     def test_prepared_root_skips_prepare_build_and_seed(self):
         self.out.mkdir(parents=True)
         digest = hashlib.sha256((self.tmp / 'bundles/cl12/SHA256SUMS').read_bytes()).hexdigest()
@@ -312,6 +327,17 @@ class SharedTools(Scratch):
             patcher.start()
             self.addCleanup(patcher.stop)
 
+    def test_asset_roots_use_explicit_copies_and_preserve_defaults(self):
+        path = TOOLS / 'asset_inventory.py'
+        def read_roots():
+            namespace = {'__file__': str(path), '__name__': 'asset_inventory_test'}
+            exec(compile(path.read_text(encoding='utf-8'), str(path), 'exec'), namespace)
+            return namespace['GAME'], namespace['MODS']
+        original = read_roots()
+        with mock.patch.dict(os.environ, CIV5_GAME_ROOT='D:/frozen/game', CIV5_MODS_ROOT='D:/frozen/mods'):
+            self.assertEqual(read_roots(), (Path('D:/frozen/game'), Path('D:/frozen/mods')))
+        self.assertEqual(read_roots(), original)
+
     def sv_gate(self, checkout, **env):
         """Execute sv_gate.py as if it lived in checkout (worktree name decides its flags)."""
         path = self.tmp / checkout / 'client/tools/sv_gate.py'
@@ -327,6 +353,21 @@ class SharedTools(Scratch):
         self.assertTrue(gate.C7D and gate.C4P and not gate.C5H)
         self.assertEqual(os.environ['CIV5_CLIENT_RUNS_ROOT'], 'E:/civ5-play/cl27/runs')
         self.assertEqual(os.environ['CIV5_C4T_SINGLE_CORE'], '1')
+
+    def test_sv_gate_play_d_preserves_both_disk_thresholds(self):
+        gate = self.sv_gate('civ5', CIV5_PLAY_ROOT='D:\\civ5-play\\cl30-r1')
+        self.assertEqual(os.environ['CIV5_CLIENT_DISK_POLICY'], 'C4p-D')
+        results = [types.SimpleNamespace(stdout=text) for text in ('29\n101\n', '30\n99\n', '30\n100\n')]
+        rows = []
+        namespace = gate.disk_gate.__globals__
+        with mock.patch.dict(namespace, subprocess=types.SimpleNamespace(run=mock.Mock(side_effect=results)),
+                             time=types.SimpleNamespace(time=lambda: 1, sleep=mock.Mock()), record=rows.append):
+            gate.disk_gate('preparation')
+            self.assertEqual(namespace['time'].sleep.call_count, 2)
+            commands = namespace['subprocess'].run.call_args_list
+        self.assertEqual([row['wait_seconds'] for row in rows], [60, 60, 0])
+        self.assertEqual([row['free_d_gb'] for row in rows], [101, 99, 100])
+        self.assertTrue(all('Get-PSDrive D' in call.args[0][-1] and 'Get-PSDrive E' not in call.args[0][-1] for call in commands))
 
     def test_sv_gate_without_play_unchanged(self):
         gate = self.sv_gate('civ5-c5w')
@@ -376,7 +417,7 @@ class SharedTools(Scratch):
         (bundle / 'SHA256SUMS').write_text(''.join('x  ' + n + '\n' for n in module.DEPLOY))
         row = {'path': 'p.db', 'sha256': 'x'}
         source.mkdir()
-        (source / 'm2-profile.json').write_text(json.dumps({'core': dict.fromkeys(('database', 'localization', 'registry_identity'), row),
+        (source / 'm2-profile.json').write_text(json.dumps({'core': dict(bundle=str(source / 'core'), **dict.fromkeys(('database', 'localization', 'registry_identity'), row)),
                                                            'm2_mod_registry': dict.fromkeys(('persisted_input', 'session'), row)}))
         copies = []
         os.environ['CIV5_PRIVATE_SAVES'] = str(private)

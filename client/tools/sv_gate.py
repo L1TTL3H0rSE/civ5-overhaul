@@ -96,9 +96,9 @@ if C4R:
 C4P = C5H or C5G or C7D or C5F or C4T or C4R or Path(__file__).resolve().parents[2].name == 'civ5-c4p' or os.environ.get('CIV5_CLIENT_DISK_POLICY') == 'C4p-E'
 if C4P:
     # Inherited by the native gate, compiler and shader compiler subprocesses.
-    os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-E'
+    os.environ['CIV5_CLIENT_DISK_POLICY'] = 'C4p-D' if PLAY and Path(PLAY).drive.upper() == 'D:' else 'C4p-E'
     temp = LOG.parent / 'c4p-temp'
-    assert temp.resolve().drive.upper() == 'E:', 'C4p outputs require the owner E: junction'
+    assert temp.resolve().drive.upper() in (('D:', 'E:') if PLAY else ('E:',)), 'C4p outputs require the qualified storage drive'
     temp.mkdir(exist_ok=True)
     os.environ['TEMP'] = os.environ['TMP'] = str(temp.resolve())
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
@@ -162,7 +162,7 @@ def disk_gate(command):
             if not wait:
                 break
             time.sleep(wait)
-    drive, minimum_c, minimum_output = ('E', 30, 100) if C4P else ('D', 10, 60)
+    drive, minimum_c, minimum_output = (('D' if PLAY and Path(PLAY).drive.upper() == 'D:' else 'E'), 30, 100) if C4P else ('D', 10, 60)
     while True:
         result = subprocess.run(['powershell', '-NoProfile', '-Command',
             '(Get-PSDrive C).Free/1GB; (Get-PSDrive ' + drive + ').Free/1GB'],

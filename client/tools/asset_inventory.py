@@ -20,8 +20,8 @@ import asset_formats
 import fpk_probe
 
 LIMIT = 1 << 20
-GAME = Path("Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V")
-MODS = Path("C:/Users/Maks/Documents/My Games/Sid Meier's Civilization 5/MODS")
+GAME = Path(os.environ.get('CIV5_GAME_ROOT', "Z:/SteamLibrary/steamapps/common/Sid Meier's Civilization V"))
+MODS = Path(os.environ.get('CIV5_MODS_ROOT', "C:/Users/Maks/Documents/My Games/Sid Meier's Civilization 5/MODS"))
 TEXT_EXTENSIONS = {'.xml', '.ggxml', '.lua', '.sql', '.modinfo', '.civ5pkg'}
 TEXTURE_EXTENSIONS = {'.dds', '.tga', '.png', '.bmp', '.ico', '.psd'}
 LUA_TOKEN = re.compile(r'--\[(=*)\[.*?\]\1\]|--[^\r\n]*|\[(=*)\[(.*?)\]\2\]|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)

@@ -267,6 +267,12 @@ def play_command(args, extra):
         command += ['--bundle-dir', str(args.bundle_dir)]
     elif args.bundle:
         command += ['--bundle', args.bundle]
+    for flag in ('source_runtime', 'owner_save', 'user_settings', 'install', 'mods'):
+        value = getattr(args, flag, None)
+        if value is not None:
+            command += ['--' + flag.replace('_', '-'), str(value)]
+    if getattr(args, 'play_3d', False):
+        command.append('--play-3d')
     # Resolve only for output discovery; the default launch itself must exercise play.py's resolver.
     return command, tag
 
@@ -283,6 +289,7 @@ def run_pass(args, label, extra, script):
     command, tag = play_command(args, extra)
     identity = verified_bundle_identity(args.bundle_dir or play.BUNDLES / tag)
     data = args.data
+    data.mkdir(parents=True, exist_ok=True)
     out = (data / tag / 'out').resolve()
     for stale in ('play-state.json', 'play-shot.txt'):
         (out / stale).unlink(missing_ok=True)
@@ -297,7 +304,8 @@ def run_pass(args, label, extra, script):
     try:
         end = time.time() + 3600
         while run_out is None and time.time() < end:
-            assert proc.poll() is None, 'play.py ended before the window published its state'
+            if proc.poll() is not None:
+                raise AssertionError('play.py ended before the window published its state')
             runs = sorted((out / 'core/runs').glob('game-*'), key=lambda p: p.stat().st_mtime)
             if runs and (runs[-1].resolve() / 'client/out/play-state.json').exists() and runs[-1].stat().st_mtime >= began - 5:
                 run_out = runs[-1].resolve() / 'client/out'
@@ -453,6 +461,12 @@ def main():
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--bundle', help='explicit published bundle; omitted by default to exercise play.py selection')
     selection.add_argument('--bundle-dir', type=Path, help='explicit verified candidate bundle; its directory name is the data tag')
+    parser.add_argument('--source-runtime', type=Path)
+    parser.add_argument('--owner-save', type=Path)
+    parser.add_argument('--user-settings', type=Path)
+    parser.add_argument('--install', type=Path)
+    parser.add_argument('--mods', type=Path)
+    parser.add_argument('--play-3d', action='store_true')
     parser.add_argument('--save', help='pass-1 save (default: the owner save copy in the save root imports)')
     parser.add_argument('--label', required=True)
     parser.add_argument('--previews', type=Path)
