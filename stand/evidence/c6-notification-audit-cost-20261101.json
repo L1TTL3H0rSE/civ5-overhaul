@@ -57,5 +57,5 @@
     "forced_stop": false
   },
   "review": "Independent raw command/state/lifecycle/resource review plus root Decimal accounting and snapshot comparison PASS",
-  "next_dependency": "Qualify unmodified retained CL30-R1 core rebuild before implementing opt-in idle audit; preserve full fresh command/choice checkpoints, post/rejection/pending/save proofs and default behavior"
+  "next_dependency": "Historical and current-main default rebuild/runtime accepted in c6-core-default-baselines-20261101.json; implement opt-in idle audit on current main with fresh command/choice checkpoints and unchanged post/rejection/pending/save proof and default behavior"
 }

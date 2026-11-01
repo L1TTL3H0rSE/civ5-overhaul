@@ -1,0 +1,127 @@
+{
+  "schema": "c6-core-default-baselines/1",
+  "status": "PASS root and independent actual build/runtime acceptance",
+  "scope": "Default audit behavior on qualified T128 resume to T129 and three real notification Updates; no idle policy or full CL31/state41 acceptance",
+  "reference_core_sha256": "3bcc275d421ce6201346a4f3d7805a227474a1b1a49b72624d21fc64d039602a",
+  "accepted_worker_sha256": "455149be49ef58c552d88c186b8a14e3ae6df815b9dd6b87e2162808ae36841c",
+  "baselines": [
+    {
+      "name": "core-baseline",
+      "source_commit": "bb17fd56a493a8c2f71070d16acec483cfa0fe6c",
+      "build": {
+        "status": "PASS build, direct PE surface and resource checks; separate runtime accepted below",
+        "candidate_sha256": "dd24980dcfa8cdccd22c1851891638b5161956ffec67d3c59a2df3be0ea328d6",
+        "candidate_bytes": 2003968,
+        "reference_sha256": "3bcc275d421ce6201346a4f3d7805a227474a1b1a49b72624d21fc64d039602a",
+        "exports": 80,
+        "import_libraries": 7,
+        "imports": 314,
+        "actual_commands": 2,
+        "resource_samples": 33,
+        "elapsed_seconds": 18.375,
+        "peak_private_bytes": 657641472,
+        "minimum_commit_headroom_bytes": 38107684864,
+        "archive_sha256": "a6fd71c245543b9b2612c9bfb72f06a864e3d5222d6d08789c4a326579ab12e0",
+        "payload_files_verified": 29,
+        "limit": "Own DLL files parsed as data, not loaded locally. Historical compiler/external header byte identity not assumed. This build check alone does not establish runtime parity; separate actual runtime result is recorded below."
+      },
+      "runtime": {
+        "archive_sha256": "8f617a450986a8a6e2fbabd424e2fc12de9859cc8d803955284bc391efd7276f",
+        "verified_payload_files": 74,
+        "core": {
+          "path": "D:\\civ5-remote-20261101\\core-baseline-runtime-01\\pristine\\client\\out\\core\\civ5core64.dll",
+          "bytes": 2003968,
+          "sha256": "dd24980dcfa8cdccd22c1851891638b5161956ffec67d3c59a2df3be0ea328d6"
+        },
+        "state": "All four full snapshots and observation sidecars byte-identical to accepted73 and original core-only probe; live legal/observation/cache equal",
+        "snapshot_sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846",
+        "notification_updates": 3,
+        "outer_seconds": "24.2448196",
+        "snapshot_inclusive_seconds": "24.244460600",
+        "lifecycle": {
+          "exit": 0,
+          "duration_s": 97.907,
+          "samples": 842,
+          "peak_private_bytes_observed": 611983360,
+          "minimum_commit_headroom_bytes_observed": 38099922944
+        },
+        "event_records_equal_to_original": 41504,
+        "callback_records_equal_to_original": 6176,
+        "calls_journal_bytes_equal_to_original": 19593924,
+        "request_reply_normalization": "Only process ID; commands and call journal byte-exact",
+        "lua_closed_before_core": true,
+        "core_close_return": 1,
+        "worker_and_parent_inputs_unchanged": true
+      }
+    },
+    {
+      "name": "core-main-baseline",
+      "source_commit": "fae04f8f0ca647167232bd87c37de26cc0a7f64b",
+      "build": {
+        "status": "PASS build, direct PE surface and resource checks; separate runtime accepted below",
+        "candidate_sha256": "b688abaee2c08e3a888c9005d902f24bcbb8c4e9b8ed6ff450ccac95393461d0",
+        "candidate_bytes": 2009088,
+        "reference_sha256": "3bcc275d421ce6201346a4f3d7805a227474a1b1a49b72624d21fc64d039602a",
+        "exports": 80,
+        "import_libraries": 7,
+        "imports": 314,
+        "actual_commands": 2,
+        "resource_samples": 33,
+        "elapsed_seconds": 18.281,
+        "peak_private_bytes": 657416192,
+        "minimum_commit_headroom_bytes": 38044413952,
+        "archive_sha256": "0b2ed2d3f74d4e1e4d946bc3eff51605f78b0873291f57e33bfe4a53303fd908",
+        "payload_files_verified": 34,
+        "limit": "Own DLL files parsed as data, not loaded locally. Historical compiler/external header byte identity not assumed. This build check alone does not establish runtime parity; separate actual runtime result is recorded below."
+      },
+      "runtime": {
+        "archive_sha256": "9794a2a7ecc7f01c73f645de06d8263238aca7bbf8882476b4b918385afdac12",
+        "verified_payload_files": 75,
+        "core": {
+          "path": "D:\\civ5-remote-20261101\\core-main-baseline-runtime-01\\pristine\\client\\out\\core\\civ5core64.dll",
+          "bytes": 2009088,
+          "sha256": "b688abaee2c08e3a888c9005d902f24bcbb8c4e9b8ed6ff450ccac95393461d0"
+        },
+        "state": "All four full snapshots and observation sidecars byte-identical to accepted73 and original core-only probe; live legal/observation/cache equal",
+        "snapshot_sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846",
+        "notification_updates": 3,
+        "outer_seconds": "24.6494747",
+        "snapshot_inclusive_seconds": "24.649097800",
+        "lifecycle": {
+          "exit": 0,
+          "duration_s": 99.203,
+          "samples": 851,
+          "peak_private_bytes_observed": 598806528,
+          "minimum_commit_headroom_bytes_observed": 38139883520
+        },
+        "event_records_equal_to_original": 41504,
+        "callback_records_equal_to_original": 6176,
+        "calls_journal_bytes_equal_to_original": 19593924,
+        "request_reply_normalization": "Only process ID; commands and call journal byte-exact",
+        "lua_closed_before_core": true,
+        "core_close_return": 1,
+        "worker_and_parent_inputs_unchanged": true
+      }
+    }
+  ],
+  "current_main_source_delta": [
+    "host/core/lua_bridge_cl29.cpp",
+    "host/core/lua_bridge_pending.cpp",
+    "host/core/lua_bridge_response.cpp"
+  ],
+  "generated_stubs": {
+    "sha256": "b18f1415e72197bacf5472fb02068be66fef7ef8bd9ed76bb89d49dc72659ef6",
+    "event_capture_blocks": 157,
+    "current_generator_reproduces_retained_bytes": true,
+    "ignored_stale_local_main_excluded": true
+  },
+  "next": "Implement scoped opt-in idle audit on qualified current main; preserve real Updates and full fresh command/choice, rejection, pending and save proofs",
+  "limits": [
+    "Same qualified state only; snapshot exclusions retained",
+    "Core-only callbacks collected, not delivered to full UI",
+    "No new M2 or visual acceptance in these baseline runs",
+    "No policy implementation or speedup claimed",
+    "Historical external compiler/header byte identity is not established by runtime parity"
+  ],
+  "review": "Actual candidate modules, snapshots/observation/legal, full events/callbacks/journals, unchanged inputs and close/resources checked independently for both candidates"
+}

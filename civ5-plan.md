@@ -4251,7 +4251,7 @@ native_update.calls+0 ожидаем: этот счётчик относится
 Это устанавливает измеренную зависимость задержки, не ускорение M2/PERF=0.
 
 Следующая зависимость перед opt-in idle audit — неизменённая пересборка core object
-из сохранённой CL30-R1 базы и default load/resume/update/close qualification.
+из сохранённой CL30-R1 базы и default load/resume/update/close qualification (закрыто в §8ff).
 Исходники произвольного main не подменяют эту базу. Полные свежие checkpoints перед
 командой/choiceOnly и post/rejection/pending/save proof остаются обязательны;
 простое удаление snapshot не принимается. Квитанция:
@@ -4289,6 +4289,31 @@ state read-only, все артефакты и неизменные входы, c
 Синтетические local guards не объявляются реальным переходом native phase.
 Это не изменение приёма положительных высот и не принятие другого состояния/H6.
 Квитанция: `stand/evidence/c6-height-static-refusal-20261101.json`.
+
+### 8ff. Историческая и актуальная default-база ядра воспроизводятся (1 ноября)
+
+Сохранённые own-source/R1 link inputs пересобраны удалённо без изменения поведения:
+исторический `dd24980d` и отдельный current-main `b688abae`. У обоих80 named exports,
+314 imports из7 DLL; compile/link exit0. Из69 own-source входов main `fae04f8` меняет
+только lua_bridge_cl29/pending/response.cpp. Их Git-происхождение и bytes проверены;
+CL31 staging/rollback не откатывались. Правильный generated stubs с157 captures
+побайтно воспроизведён из текущих generator/policy и retained interfaces. Устаревший
+ignored main stubs исключён; внешний исторический compiler/header byte identity
+не объявляется доказанным только по этим сборкам.
+
+Обе DLL фактически загружены в частных runtime-копиях и выполнили прежний сценарий
+Post128 → T129, France Back/Venice Refuse, затем3 Update. READY и три последующих
+полных снимка byte-identical принятому73 (`7022122b…`); observation sidecars, live
+legal/observe и notification cache совпадают. Lua/core закрыты, exit0, входы неизменны.
+Исторический сеанс97.907s; актуальный99.203s, peak private598806528B, minimum commit
+headroom38139883520B. У актуальной сборки3 Update занимают24.6494747s, inclusive
+snapshot24.649097800s. Это PERF=1 default-аудит, не оптимизация и не M2 throughput.
+
+Следующий шаг разблокирован: узкий opt-in idle-audit на актуальной базе со свежими
+полными checkpoints перед командой и публикацией решения. Реальные Update, post/
+rejection/pending/save proofs и default-off поведение сохраняются. Полный CL31/state41,
+иные состояния, новая политика и её клиентская/визуальная приёмка этим не приняты.
+Квитанция: `stand/evidence/c6-core-default-baselines-20261101.json`.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
 
