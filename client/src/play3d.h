@@ -1,0 +1,50 @@
+#pragma once
+#include "render.h"
+namespace c3 {
+class LuaHost;
+struct Node;
+// Client-owned surface. This does not implement or qualify Firaxis terrain heights.
+struct Play3DVertex { float x,y,z,u,v,shade; };
+class Play3D {
+    ID3D11VertexShader *vs;
+    ID3D11PixelShader *ps;
+    ID3D11InputLayout *layout;
+    ID3D11Buffer *vertices,*constants;
+    ID3D11ShaderResourceView *texture;
+    ID3D11SamplerState *sampler;
+    ID3D11DepthStencilView *depth;
+    ID3D11RasterizerState *raster;
+    bool dirty;
+    unsigned terrainCount;
+    double lastTime;
+    void cameraUpdate();
+    void anchor(LuaHost &host,Node *node);
+  public:
+    J snapshot,basis,camera,report;
+    std::vector<Play3DVertex> mesh;
+    std::vector<double> heights;
+    Vec focus,viewport;
+    double zoom;
+    bool ready;
+    Play3D();
+    ~Play3D();
+    void initialize(Renderer &renderer);
+    void prepare(const J &plots,const J &world);
+    void clear();
+    void publish(LuaHost &host);
+    void rememberAnchor(Node *node) const;
+    void rebaseAnchor(Node *node) const;
+    void tick(LuaHost &host);
+    void focusPlot(int x,int y);
+    void wheel(int delta);
+    J world(const J &cube) const;
+    Vec screen(int x,int y) const;
+    J pick(Vec pixel) const;
+    void draw(Renderer &renderer);
+};
+Play3D *play3d();
+J play3dWorldTuple(LuaHost &host,const J &cube);
+J play3dSnapshotGeneration(const J &effects,bool pending,const J &viewer);
+void play3dOptions(const std::map<std::string,std::string> &args);
+void play3dSelfTest();
+}

@@ -4,6 +4,7 @@
 #include "m4.h"
 #include "sv.h"
 #include "c6_surface.h"
+#include "play3d.h"
 #include "c6_world.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
@@ -29,12 +30,15 @@ int main(int argc, char **argv) {
         Vec physical = physicalSize(args.count("--physical") ? args["--physical"] : "3840x2160");
         J profile = args.count("--profile") ? jsonFile(args["--profile"]) : J();
         c6SurfaceOptions(args, profile, physical);
+        play3dOptions(args);
+        if(args.count("--play3d-self-test")) {play3dSelfTest();puts("PASS Play3D CPU self-test");return 0;}
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
             rendererWindowSelfTest();
             m2DrawPolicySelfTest();
             c6SurfaceSelfTest();
+            play3dSelfTest();
             {
                 J source=jsonFile("client/spec/c6k-height-table.json"),binding=J::object();
                 binding["status"]="MEASURED-SNAPSHOT";binding["source_save_sha256"]=source["inputs"]["save_sha256"];

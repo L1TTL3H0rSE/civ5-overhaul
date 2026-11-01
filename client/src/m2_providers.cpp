@@ -1,3 +1,4 @@
+#include "play3d.h"
 #include "lua_host.h"
 #include "c6_world.h"
 namespace c3 {
@@ -11,7 +12,8 @@ int LuaHost::hudProviderCall(lua_State *L, Node *node, const std::string &name) 
         if (!loaded["native_map_provider_present"].boolean()) for (int i = 0; i < 4; ++i) result.add(0);
         else result = loaded["world_conversions"][J(x).dump() + "," + J(y).dump()];
         if (result.type==J::Null && providerState.has("world_basis")) {
-            result=c6MeasuredWorldTuple(*this,c6Cube(x,y),L,node);
+            result=play3dWorldTuple(*this,c6Cube(x,y));
+            if(result.type==J::Null && !providerState["play3d"].boolean()) result=c6MeasuredWorldTuple(*this,c6Cube(x,y),L,node);
             if(result.type==J::Null) result=c6WorldTuple(providerState["world_basis"],c6Cube(x,y),providerState["world_terrain"]);
         }
         require(result.a.size() == 4, "UNKNOWN qualified C6 GridToWorld coordinate result");

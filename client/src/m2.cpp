@@ -6,6 +6,7 @@
 #include "sv_path.h"
 #include "sv_commands.h"
 #include "c6_surface.h"
+#include "play3d.h"
 #include "sv_gate.h"
 #include "sv_click.h"
 #include "c5t_world.h"
@@ -318,6 +319,9 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // shaders; retain every gate, including reloads, instead of lowering it.
     // C5t: --m3 with --sv-camera draws the strategic view as the live session's world (same pre-load shader boundary).
     const bool play = args.count("--play") != 0;  // C5z: the owner's game (M4 load, live world, no frames)
+    const bool own3d = args.count("--play-3d") != 0;
+    std::auto_ptr<Play3D> gameSurface;
+    if(own3d) {gameSurface.reset(new Play3D());gameSurface->initialize(*rendererOwner);}
     const bool liveWorld = (args.count("--m3") || play) && args.count("--sv-camera") && !args.count("--sv");
     if (rendererOwner.get() && (args.count("--sv") || liveWorld)) scene.initializeRenderer(*rendererOwner);
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second,
@@ -379,9 +383,14 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (liveWorld) {
         liveCamera = jsonFile(args.find("--sv-camera")->second);
         require(liveCamera["show_city_banners"].type == J::Bool, "C5t explicit strategic banner flag required; native producer UNKNOWN");
+        if(own3d) lua.providerState["sv"]["show_city_banners"]=liveCamera["show_city_banners"];
         lua.providerState["world_anchor_projection"] = c5tStrategicProjection(lua.providerState["world_basis"], liveCamera, (int)mapBasis["height"].num());
         lua.effects["c5t_strategic_projection"] = lua.providerState["world_anchor_projection"];
         c5tWorldBind(&scene, liveCamera);
+        if(own3d) {
+            gameSurface->prepare(svPlotSnapshot(lua),lua.providerState["world_basis"]);
+            gameSurface->publish(lua);
+        }
     }
     SvSession strategic;
     bool strategicView = args.count("--sv") != 0;
@@ -550,7 +559,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         } catch(const std::exception &e) { probe["status"]="NOT RUN";probe["error"]=e.what();ui.issue("C4m legend source callback",e.what(),ui.root); }
         ui.layout(ui.root);
     }
-    if (liveWorld) {
+    if (liveWorld && !own3d) {
         // C5t: the player's strategic-view toggle (the --sv entry), before the resume; the second flag is the camera's.
         lua.providerState["sv"]["show_city_banners"] = liveCamera["show_city_banners"];
         lua.evaluate(ui.root, "ToggleStrategicView(); return nil");
@@ -591,7 +600,8 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         c4lQueryCensus(lua,"after-idle-"+J(i+1).dump());
         J world = c5tWorldUpdate(ui, lua);
         ui.layout(ui.root);
-        renderer.begin(); scene.draw(renderer);
+        renderer.begin();
+        if(own3d) c5tWorldDraw(renderer);else scene.draw(renderer);
         if (surface.get()) surface->draw(renderer,lua);
         ui.draw(renderer, ui.root);
         if (play) { renderer.present(); continue; }  // C5z: no frames, manifests or render reports in the owner's game

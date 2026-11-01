@@ -1,4 +1,5 @@
 #include "c5w_memory.h"
+#include "play3d.h"
 #include "c5t_world.h"
 #include "c6_world.h"
 #include "sv_click.h"
@@ -12,8 +13,9 @@ std::string m2Ownership(Node *node);
 // C5t stage 3: the C6b-C6f strategic view as the world of the live M3/M4 session. One scene per process
 // (the M2 one); the camera is the declared C6c test camera (no restored native camera is claimed).
 static SvScene *worldScene = NULL;
-static J worldCamera, worldSnapshot;
+static J worldCamera, worldSnapshot, worldGeneration;
 static double worldKey = -1;
+static bool ordinary3d=false;
 template<class T> static T bridge(const char *name) {
     T fn = (T)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name); require(fn != NULL, std::string("C5t core export missing: ") + name); return fn;
 }
@@ -70,7 +72,7 @@ J c5tStrategicProjection(const J &basis, const J &camera, int height) {
     p["provenance"] = "C5t: C6-CAMERA-04 formula, client-paired plot samples (0,0)/(1,1); C4l strategic branch ignores world Z; native B6 pairing UNKNOWN, not pixel-exact";
     return p;
 }
-void c5tWorldBind(SvScene *scene, const J &camera) { worldScene = scene; worldCamera = camera; worldKey = -1; worldSnapshot = J(); }
+void c5tWorldBind(SvScene *scene, const J &camera) { worldScene = scene; worldCamera = camera; worldKey = -1; worldSnapshot = J();worldGeneration=J(); }
 bool c5tWorldActive() { return worldScene != NULL; }
 // Anchors keep their stored world position; the strategic branch is re-projected every frame (the camera owns it).
 static void anchors(LuaHost &lua, Node *n, J &counts) {
@@ -80,7 +82,8 @@ static void anchors(LuaHost &lua, Node *n, J &counts) {
         J projected = c6StrategicAnchor(position, lua.providerState["world_anchor_projection"]);
         projected["qualified"] = true; projected["world_position"] = position; projected["render_in_world"] = false;
         if (z) projected["z_unresolved_ignored_in_strategic"] = true;
-        n->worldAnchor = projected;
+        J ownHeight=n->worldAnchor["play3d_height"];n->worldAnchor = projected;
+        if(ownHeight.type==J::Number) n->worldAnchor["play3d_height"]=ownHeight;
         std::string owner = n->owner ? basename(n->owner->source) : "";
         J &row = counts[owner.empty() ? "unowned" : owner];
         row["anchors"] = row["anchors"].num() + 1;
@@ -94,6 +97,7 @@ static void anchors(LuaHost &lua, Node *n, J &counts) {
 // C6-CAMERA-03; the anchor projection follows the same pan.
 static const double C5V_PAN_PER_UPDATE = 96;  // artwork units at zoom 1 (DECLARED)
 static J cameraTick(UI &ui, LuaHost &lua) {
+    if(play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1) {play3d()->tick(lua);return J();}
     const J &motion = lua.providerState["c5v_camera_motion"];
     if (motion.type != J::Object || worldSnapshot.type != J::Object) return J();
     double dx = (double)motion["Right"].boolean() - motion["Left"].boolean(), dy = (double)motion["Back"].boolean() - motion["Forward"].boolean();
@@ -108,6 +112,7 @@ static J cameraTick(UI &ui, LuaHost &lua) {
 }
 J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     if (!worldScene) return J();
+    ordinary3d=play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1;
     J row = J::object();
     J moved = cameraTick(ui, lua);
     if (moved.type == J::Object) row["camera_moved"] = moved;
@@ -117,14 +122,33 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     const std::string abi = ui.vfs.profile["core"]["abi"].str();
     bool decisionReads = abi.compare(0, 2, "CL") == 0 && atoi(abi.c_str() + 2) >= 25;
     double key = 2.0 * lua.effects["cl5_commands"].a.size() + (pending && decisionReads ? 1 : 0);
-    if ((!pending || decisionReads) && lua.coreFailure.empty() && key != worldKey) {
-        try { worldSnapshot = svPlotSnapshot(lua); worldKey = key; worldScene->prepare(ui, worldSnapshot, worldCamera); }
-        catch (const std::exception &e) { row["snapshot_error"] = e.what(); }
+    J ownGeneration;
+    bool ownReadable=!lua.providerState["command_inflight"].boolean() && !lua.providerState["m3_response_inflight"].boolean() &&
+        !lua.providerState["m3_choice_inflight"].boolean() && lua.providerState["command_input"].type==J::Null;
+    if(play3d() && ownReadable && lua.coreFailure.empty() && (!pending || decisionReads)) {
+        try {
+            J viewer=svRoot(lua,"local p=Game.GetActivePlayer(); return {player=p,team=Players[p]:GetTeam(),turn=Game.GetGameTurn()}");
+            ownGeneration=play3dSnapshotGeneration(lua.effects,pending,viewer);
+            if(ownGeneration.dump()!=worldGeneration.dump()) worldKey=-1;
+        } catch(const std::exception &e) {row["viewer_error"]=e.what();ownReadable=false;}
+    }
+    if ((!pending || decisionReads) && lua.coreFailure.empty() && (!play3d() || ownReadable) && key != worldKey) {
+        try {
+            worldSnapshot = svPlotSnapshot(lua);worldScene->prepare(ui, worldSnapshot, worldCamera);
+            if(play3d()) {play3d()->prepare(worldSnapshot,lua.providerState["world_basis"]);worldGeneration=ownGeneration;}worldKey = key;
+        } catch (const std::exception &e) {
+            row["snapshot_error"] = e.what();if(play3d()) {play3d()->clear();worldKey=-1;}
+        }
+    }
+    if(play3d()) {
+        if(!ownReadable || !lua.coreFailure.empty() || (pending && !decisionReads)) {play3d()->clear();worldKey=-1;}
+        play3d()->publish(lua);row["play3d"]=play3d()->report;
+        row["play3d"]["ready"]=play3d()->ready;
     }
     row["snapshot_turn"] = worldSnapshot["turn"]; row["snapshot_commands"] = worldKey; row["stale_in_decision"] = pending && !decisionReads && worldKey >= 0; row["decision_reads"] = decisionReads;
     row["snapshot_counts"] = worldSnapshot["counts"]; row["layers"] = worldScene->report["layers"];
     row["render_mode"] = lua.providerState["loaded_state"]["render_mode"];
-    if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection")) {
+    if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection") && (!play3d() || play3d()->ready)) {
         J counts = J::object(); anchors(lua, ui.root, counts); row["anchors"] = counts;
     }
     return row;
@@ -135,9 +159,16 @@ J c5tWorldMemory() {
     row["snapshot"] = std::floor(c5wJBytes(worldSnapshot) / 104857.6) / 10; row["draws"] = std::floor(c5wJBytes(worldScene->drawList()) / 104857.6) / 10;
     row["scene_report"] = std::floor(c5wJBytes(worldScene->report) / 104857.6) / 10;
     if (worldScene->artCache()) row["art_textures"] = std::floor(worldScene->artCache()->textureBytes() / 104857.6) / 10;
+    if(play3d()) {
+        row["play3d_snapshot"]=std::floor(c5wJBytes(play3d()->snapshot)/104857.6)/10;
+        row["play3d_mesh"]=std::floor((play3d()->mesh.capacity()*sizeof(Play3DVertex)+play3d()->heights.capacity()*sizeof(double))/104857.6)/10;
+    }
     return row;
 }
-void c5tWorldDraw(Renderer &renderer) { if (worldScene && worldKey >= 0) worldScene->draw(renderer); }
+void c5tWorldDraw(Renderer &renderer) {
+    if(play3d() && ordinary3d) play3d()->draw(renderer);
+    else if(worldScene && worldKey>=0) worldScene->draw(renderer);
+}
 // Drawn banners after layout: CityBannerManager anchors on screen whose subtree drew at least one item.
 J c5tBannersDrawn(UI &ui) {
     std::vector<DrawItem> items; ui.collectDraw(ui.root, items, NULL, 1, false, false);
@@ -189,11 +220,11 @@ static Node *inputHandlers(UI &ui, Node *n, unsigned msg, int wp, int lp, bool &
 }
 class MapClick {
     UI &ui; LuaHost &lua; Renderer &renderer; J report;
-    Vec screen(int x, int y) { return svScreen(svCenter(x, y, (int)worldSnapshot["height"].num()), Vec(renderer.width, renderer.height), svPair(worldCamera["pan"]), worldCamera["zoom"].num()); }
+    Vec screen(int x, int y) { if(play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1) return play3d()->screen(x,y);return svScreen(svCenter(x, y, (int)worldSnapshot["height"].num()), Vec(renderer.width, renderer.height), svPair(worldCamera["pan"]), worldCamera["zoom"].num()); }
     J hover(Vec point) {
         J input = J::object(); input["screen"] = point.json(); input["viewport"] = numbers(renderer.width, renderer.height); input["pan"] = worldCamera["pan"]; input["zoom"] = worldCamera["zoom"];
         input["map_size"] = numbers(worldSnapshot["width"].num(), worldSnapshot["height"].num()); input["wrap_x"] = worldSnapshot["wrap_x"];
-        J hit = svPick(input); svHover(lua, hit["raw_plot"], true);
+        J hit = play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1 ? play3d()->pick(point) : svPick(input); svHover(lua, hit["raw_plot"], true);
         lua.providerState["loaded_state"]["mouse_over_hex"] = lua.providerState["sv"]["mouse_grid"];
         lua.pump(); return hit;
     }
@@ -436,7 +467,7 @@ class MapClick {
         input["ctrl"] = (GetKeyState(VK_CONTROL)&0x8000) != 0; input["shift"] = (GetKeyState(VK_SHIFT)&0x8000) != 0; input["alt"] = (GetKeyState(VK_MENU)&0x8000) != 0;
         bool mouse = m.message == WM_MOUSEMOVE || (m.message >= WM_LBUTTONDOWN && m.message <= WM_RBUTTONUP);
         Vec point((short)LOWORD(m.lParam), (short)HIWORD(m.lParam)), logical = mousePoint(point, ui.scale);
-        bool world = worldScene && worldSnapshot.type == J::Object && ui.popups.empty();
+        bool world = worldScene && worldSnapshot.type == J::Object && ui.popups.empty() && (!play3d() || play3d()->ready);
         if (mouse) { input["mouse_pos"] = logical.json(); input["num_pointers"] = 1; }
         if (m.message == WM_MOUSEMOVE) { move(logical); if (world) hover(point); return row; }
         if (m.message == WM_LBUTTONDOWN || m.message == WM_LBUTTONUP || m.message == WM_RBUTTONDOWN || m.message == WM_RBUTTONUP) {
@@ -461,6 +492,9 @@ class MapClick {
             return row;
         }
         if (m.message == WM_MOUSEWHEEL && world) {
+            if(play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1) {
+                play3d()->wheel(GET_WHEEL_DELTA_WPARAM(m.wParam));play3d()->publish(lua);row["zoom"]=play3d()->zoom;return row;
+            }
             // Declared (QUIRKS): the native zoom curve is UNKNOWN; the client steps its strategic zoom by 1.25 per notch
             // within [1/4, 4] x the zoom the session started with.
             static double base = 0; if (!base) base = worldCamera["zoom"].num();
