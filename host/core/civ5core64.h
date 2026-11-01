@@ -33,6 +33,11 @@ CIV5CORE_API int civ5core_load_save(civ5core_handle handle, const char* save_cop
  * Game.GetTutorialLevel returns that int32. Existing unconfigured behavior stays.
  */
 CIV5CORE_API int civ5core_set_tutorial_settings(civ5core_handle handle, const char* settings_copy);
+/* Per generation, default 0. Owner thread, before initialization/load, enabled 0/1 only.
+ * 1 defers only idle notification audits; commands and decision publications get
+ * fresh full checkpoints. Refusal returns 0/last_error without changing the policy.
+ */
+CIV5CORE_API int civ5core_set_ui_idle_audit_deferred(civ5core_handle handle, int enabled);
 CIV5CORE_API int civ5core_lua_attach(civ5core_handle handle, lua_State* caller_state);
 CIV5CORE_API const char* civ5core_last_error(void);
 CIV5CORE_API int civ5core_close(civ5core_handle handle);
@@ -128,7 +133,9 @@ CIV5CORE_API int civ5core_ui_set_input(civ5core_handle handle, const civ5core_ui
  * Payload fields/strings are copied. Up to 4096 records; drain until [].
  * notifications is the active player's native callback cache, not save history.
  * Rebroadcast only schedules; update runs native notification expiry/broadcast,
- * takes a fresh audit boundary, and never advances the game turn.
+ * takes a fresh audit boundary by default, and never advances the game turn.
+ * With ui_idle_audit_deferred=1, retains the last completed audit boundary instead;
+ * native Update, failures, callback delivery and native_updates are unchanged.
  */
 CIV5CORE_API const char* civ5core_ui_drain_callbacks(civ5core_handle handle);
 CIV5CORE_API const char* civ5core_ui_notifications(civ5core_handle handle);

@@ -172,4 +172,6 @@ class LuaHost : public Hooks {
     J include(Node *node, const std::string &pattern, bool all);
 };
 void mapPreviewSelfTest(LuaHost &lua, Node *context);
+void c4lQueryObservationStart(LuaHost &host);
+void c4lQueryCensus(LuaHost &host,const std::string &phase);
 } // namespace c3
