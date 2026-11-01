@@ -153,3 +153,26 @@ Record unresolved sparse-set serialization explicitly; `{}` is not an empty-set
 oracle. Retain the real core's read-only/close checks and attribute any additional
 GameplayFX or callback effects. This does not accept native first-load ordering,
 arbitrary pan/zoom, other focus modes, a native motion trace or original pixels.
+
+## Expanded same-state coverage candidate
+
+The accepted focus can leave the first rectangle. The same full raster and
+qualified T129 visibility mask already cover all 144 currently visible cells,
+including Antium (65,40). For the next bounded integration, expand the single
+static rectangle to raster x=1599..4775, y=1040..2928 inclusive: 398 by 237
+vertices and 187,384 source triangles. Keep sample step 8, x=7 mod 8/y=0 mod 8,
+the existing diagonal, height arithmetic and clipping. These bounds round the
+visible inset domains outward on the existing lattice; they are not a full
+extra sample-pitch margin. Do not replace the visibility mask with viewport
+membership or extend it to hidden cells. The centre-only height API is unchanged.
+
+Absolute XY limits 3842/2482 enclose the rectangle and yield a conservative
+component-error bound 0.000040482791461071, below the unchanged (1/512)/16
+budget. Preserve the emitted-vertex classifier, convex certificate, fixed inset
+and one-million-output-vertex cap. Build once; camera motion only updates the
+existing shared matrices. Record the declared rectangle and exact emitted
+float32 XYZ triangle bytes for independent coverage/plane checks, then check
+the real Antium transition and frames. All 144 visible inset domains must be
+covered, with hidden/out-of-map geometry excluded and the old overlapping
+triangles unchanged. This paragraph defines the candidate; expanded geometry,
+runtime cost and visual acceptance are not yet established.

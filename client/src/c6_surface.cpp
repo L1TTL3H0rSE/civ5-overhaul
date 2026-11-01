@@ -8,6 +8,10 @@
 namespace c3 {
 namespace {
 const double inset=1./512;
+const unsigned rasterX0=1599,rasterX1=4775,rasterY0=1040,rasterY1=2928,sampleStep=8;
+const unsigned gridColumns=(rasterX1-rasterX0)/sampleStep+1,gridRows=(rasterY1-rasterY0)/sampleStep+1;
+const size_t vertexLimit=1000000;
+const double xyLimit[2]={3842,2482};
 struct Point { double x,y,z; };
 struct Vertex { float x,y,z; };
 typedef std::vector<Point> Polygon;
@@ -23,12 +27,11 @@ struct CubeMap {
         // Uniform forward-error propagation, not fitted residuals: u bounds each
         // binary32 rounding, including emitted XY, C6 origin-add/divide/final cast.
         const double u=ldexp(1.,-24),ud=DBL_EPSILON;
-        const double limit[2]={1378,1664}; // contains the declared patch, with >1 world unit margin
         double rasterMax[2],rasterError[2];
         for(int j=0;j<2;++j) {
             double scale=fabs(basis["scales"][j].num()),origin=fabs(basis["origin"][j].num());
-            double emitted=u*limit[j];
-            double sum=origin+limit[j]+emitted,addError=u*sum;
+            double emitted=u*xyLimit[j];
+            double sum=origin+xyLimit[j]+emitted,addError=u*sum;
             rasterMax[j]=(sum+addError)/scale;
             rasterError[j]=(emitted+addError)/scale+u*rasterMax[j];
         }
@@ -92,7 +95,7 @@ static void appendClipped(const Polygon &triangle,const CubeMap &map,const std::
         for(size_t i=1;i+1<p.size();++i) {
             const Point points[]={p[0],p[i],p[i+1]};Vertex emitted[3];
             for(int j=0;j<3;++j) {
-                const Point &v=points[j];require(_finite(v.x) && _finite(v.y) && _finite(v.z) && fabs(v.x)<=1378 && fabs(v.y)<=1664,"C6 bounded clipped vertex");
+                const Point &v=points[j];require(_finite(v.x) && _finite(v.y) && _finite(v.z) && fabs(v.x)<=xyLimit[0] && fabs(v.y)<=xyLimit[1],"C6 bounded clipped vertex");
                 emitted[j].x=(float)v.x;emitted[j].y=(float)v.y;emitted[j].z=(float)v.z;
                 Point f={emitted[j].x,emitted[j].y,emitted[j].z};
                 // Certify the actual output, independently of intersection conditioning.
@@ -103,7 +106,9 @@ static void appendClipped(const Polygon &triangle,const CubeMap &map,const std::
                 require(classified.dump()==cell.dump(),"C6 emitted vertex classifier mismatch");
             }
             Point a={emitted[0].x,emitted[0].y,emitted[0].z},b={emitted[1].x,emitted[1].y,emitted[1].z},c={emitted[2].x,emitted[2].y,emitted[2].z};
-            if(fabs(area(a,b,c))>1e-12) out.insert(out.end(),emitted,emitted+3);
+            if(fabs(area(a,b,c))>1e-12) {
+                require(out.size()<=vertexLimit-3,"C6 bounded clipped mesh size");out.insert(out.end(),emitted,emitted+3);
+            }
         }
     }
 }
@@ -200,26 +205,38 @@ void C6Surface::prepare(Renderer &renderer,const std::string &directory,const J 
     svDiskGate("C6 surface payload");memoryGate("C6 surface payload");
     Bytes data=readFile(directory+"/surface-u16le.bin");pin(data,169902080,"a43f1f6e086b98a438cbf097c1e5e985fc281dfbbfa32323ec589146879c8709");
     CubeMap map;std::vector<Point> grid;std::vector<Vertex> mesh;
-    for(unsigned y=1984;y<=2496;y+=8) for(unsigned x=4063;x<=4575;x+=8) {
+    for(unsigned y=rasterY0;y<=rasterY1;y+=sampleStep) for(unsigned x=rasterX0;x<=rasterX1;x+=sampleStep) {
         unsigned raw=u16(data,2*(size_t(y)*10880+x));
         volatile float wy=(float)y*0.8659999966621399f,scaled=(float)raw*(1.f/255.f);
         Point p={(float)x-5440.f,(float)(wy-3380.864013671875f),(float)(scaled*.2f)};grid.push_back(p);
     }
     Bytes().swap(data);
-    for(unsigned y=0;y<64;++y) for(unsigned x=0;x<64;++x) {
-        unsigned a=y*65+x,b=a+1,c=a+65,d=c+1,indices[]={a,b,c,b,d,c};
+    require(grid.size()==gridColumns*gridRows,"C6 surface rectangle dimensions");
+    for(unsigned y=0;y+1<gridRows;++y) for(unsigned x=0;x+1<gridColumns;++x) {
+        unsigned a=y*gridColumns+x,b=a+1,c=a+gridColumns,d=c+1,indices[]={a,b,c,b,d,c};
         for(int t=0;t<2;++t) { Polygon triangle;for(int k=0;k<3;++k) triangle.push_back(grid[indices[3*t+k]]);appendClipped(triangle,map,qualified["visible"].s,mesh); }
     }
-    require(mesh.size()<=1000000,"C6 bounded clipped mesh size");count=(UINT)mesh.size();
+    require(mesh.size()<=vertexLimit && mesh.size()%3==0,"C6 bounded clipped mesh size");count=(UINT)mesh.size();
+    require(sizeof(Vertex)==12 && sizeof(float)==4 && std::numeric_limits<float>::is_iec559,"C6 mesh float32 XYZ representation");
+    unsigned endian=1;require(*(const Byte*)&endian==1,"C6 mesh little-endian representation");
+    Bytes upload;if(count) {const Byte *first=(const Byte*)&mesh[0];upload.assign(first,first+count*sizeof(Vertex));}
+    const char *meshPath="client/out/c6-surface-mesh.bin";writeFile(meshPath,upload);
+    report["cpu_mesh"]=J::object();report["cpu_mesh"]["path"]=meshPath;
+    report["cpu_mesh"]["format"]="float32-le XYZ triangle-list";
+    report["cpu_mesh"]["source"]="CPU CreateBuffer upload bytes, not GPU readback";
+    report["cpu_mesh"]["sha256"]=hash(upload);report["cpu_mesh"]["bytes"]=(unsigned)upload.size();
+    report["cpu_mesh"]["vertices"]=count;report["cpu_mesh"]["triangles"]=count/3;
     D3D11_BUFFER_DESC bd={};bd.Usage=D3D11_USAGE_IMMUTABLE;D3D11_SUBRESOURCE_DATA init={};
-    if(count) { bd.ByteWidth=count*sizeof(Vertex);bd.BindFlags=D3D11_BIND_VERTEX_BUFFER;init.pSysMem=&mesh[0];hr(renderer.device->CreateBuffer(&bd,&init,&vertices),"clipped vertices");keep(vertices); }
+    if(count) { bd.ByteWidth=count*sizeof(Vertex);bd.BindFlags=D3D11_BIND_VERTEX_BUFFER;init.pSysMem=&upload[0];hr(renderer.device->CreateBuffer(&bd,&init,&vertices),"clipped vertices");keep(vertices); }
     float matrices[32];for(int m=0;m<2;++m) for(int r=0;r<4;++r) for(int c=0;c<4;++c) matrices[16*m+4*r+c]=(float)projection[m ? "projection" : "view"][r][c].num();
     bd.Usage=D3D11_USAGE_DEFAULT;bd.ByteWidth=sizeof(matrices);bd.BindFlags=D3D11_BIND_CONSTANT_BUFFER;init.pSysMem=matrices;
     hr(renderer.device->CreateBuffer(&bd,&init,&camera),"camera");keep(camera);
     bd.Usage=D3D11_USAGE_STAGING;bd.BindFlags=0;bd.CPUAccessFlags=D3D11_CPU_ACCESS_READ;
     hr(renderer.device->CreateBuffer(&bd,NULL,&cameraReadback),"camera readback");keep(cameraReadback);
-    binding=qualified;this->projection=projection;report["status"]="qualified diagnostic surface";report["source_triangles"]=8192;report["clipped_triangles"]=count/3;report["inset"]=inset;report["component_error_bound"]=map.error;
-    report["sample_step"]=8;report["index_step"]=1;report["camera"]=projection["fixture"];report["visibility"]="CPU clipped visible cube interiors; diagnostic inset, native FOW unknown";
+    binding=qualified;this->projection=projection;report["status"]="qualified diagnostic surface";report["source_triangles"]=2*(gridColumns-1)*(gridRows-1);report["clipped_triangles"]=count/3;report["inset"]=inset;report["component_error_bound"]=map.error;
+    report["raster_rectangle"]=numbers(rasterX0,rasterX1,rasterY0,rasterY1);report["grid_vertices"]=numbers(gridColumns,gridRows);
+    report["source_order"]="ascending raster y then x; local a=top-left,b=top-right,c=bottom-left,d=bottom-right; triangles (a,b,c),(b,d,c); clip cells ascending r then q, planes k=0..2/sign=-1,+1, fan (p0,pi,pi+1), retain abs emitted XY area > 1e-12";
+    report["xy_limits"]=numbers(xyLimit[0],xyLimit[1]);report["sample_step"]=sampleStep;report["index_step"]=1;report["camera"]=projection["fixture"];report["visibility"]="CPU clipped visible cube interiors; diagnostic inset, native FOW unknown";
     report["material"]="diagnostic interpolated height grayscale; native material/lighting unknown";
 }
 void C6Surface::validate(LuaHost &lua) const {
@@ -308,6 +325,29 @@ void c6SurfaceSelfTest() {
     J centre=c6Cube(66,30),xy=c6WorldXY(map.basis,centre);Polygon inside;
     Point p0={xy[0].num(),xy[1].num(),3},p1={p0.x+1,p0.y,4},p2={p0.x,p0.y+1,5};inside.push_back(p0);inside.push_back(p1);inside.push_back(p2);
     Polygon unchanged=clip(inside,map,centre);require(unchanged.size()==3 && fabs(area(unchanged[0],unchanged[1],unchanged[2])-.5)<1e-12,"C6 interior area preservation");
+    require(gridColumns==398 && gridRows==237 && 2*(gridColumns-1)*(gridRows-1)==187384 &&
+        rasterX0%8==7 && rasterX1%8==7 && rasterY0%8==0 && rasterY1%8==0,"C6 expanded rectangle preserves source lattice");
+    auto cellTriangle=[&](int x,int y) {
+        J centreXY=c6WorldXY(map.basis,c6Cube(x,y));Polygon p;
+        Point a={centreXY[0].num(),centreXY[1].num(),3},b={a.x+1,a.y,4},c={a.x,a.y+1,5};
+        p.push_back(a);p.push_back(b);p.push_back(c);return p;
+    };
+    Polygon expanded=cellTriangle(25,20);std::vector<Vertex> expandedMesh;
+    appendClipped(expanded,map,std::string(19588,'1'),expandedMesh);
+    require(expandedMesh.size()==3 && fabs(expandedMesh[0].x)>1378 && fabs(expandedMesh[0].y)>1664,
+        "C6 expanded-domain triangle passes both enlarged XY certificates");
+    for(int axis=0;axis<2;++axis) {
+        std::vector<Vertex> refused;bool bounded=false;
+        try {appendClipped(cellTriangle(axis==0 ? 22 : 25,axis==0 ? 20 : 13),map,std::string(19588,'1'),refused);}
+        catch(const std::exception &e) {bounded=std::string(e.what())=="C6 bounded clipped vertex";}
+        require(bounded && refused.empty(),"C6 XY limits still refuse beyond the expanded domain");
+    }
+    {
+        std::vector<Vertex> capped(vertexLimit-1);bool bounded=false;
+        try {appendClipped(expanded,map,std::string(19588,'1'),capped);}
+        catch(const std::exception &e) {bounded=std::string(e.what())=="C6 bounded clipped mesh size";}
+        require(bounded && capped.size()==vertexLimit-1,"C6 output cap refuses before adding an overflowing triangle");
+    }
     std::map<std::string,std::string> args;args["--c6-surface-snapshot"]="fixture";args["--m2"]="1";args["--m2-resume"]="1";
     J profile=J::object();profile["launcher_settings"]["launcher"]["scale"]="1";c6SurfaceOptions(args,profile,Vec(1914,1051));
     const char *bad[]={"--m3","--m4","--sv","--play","--core-only","--cl5-command-check","--sv-camera"};
