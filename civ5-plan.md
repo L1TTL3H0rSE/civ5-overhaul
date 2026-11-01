@@ -4128,6 +4128,38 @@ WAIT_OBJECT_0 и OS code 0x80004005; внешняя оболочка вышла 
 Private пределы и минимальные следующие чтения — `phase-analysis/phase-result-private.md`.
 G0/same-session reference и универсальная генерация 0/7 остаются открытыми.
 
+### 8fa. Реальный focus→ordinary camera квалифицирован для интеграции (1 ноября)
+
+`client/spec/camera-focus.md` закрывает конкретную зависимость §8ey: mode0 UI.LookAt
+с real Plot и отсутствующим вторым аргументом получает настоящий XYZ C6y, включая terrain Z,
+передаёт его через normal gameplay queue в подключённый ordinary main controller.
+Callback меняет target с сохранением его высоты и без немедленной записи eye/force;
+допустимый no-wrap step двигает ту же pose, от которой строятся render V и CameraViewChanged.
+Проверены отказ target, оба distance>1 теста, отсутствие final snap, точные binary32 стадии
+и предел доказательства extended pow. Earlier draft без terrain getter был исправлен до приёмки.
+
+Квалифицирован отдельный camera clock: QPC/QPF seconds, current scale/fixed step/cap,
+selected clock-before-camera order. Узкие чтения двух старых C6n dumps подтвердили фактические
+параметры 1/-1/0.2, configured acceptance/world bounds, base50 и inactive state.
+Они не становятся межмашинным epoch или фиксированным delta. Нативная траектория не измерена.
+Независимое review проверило paired spans, imports/constants, recursive height dependency,
+Lua defaults и actual stored inputs. Clean SHA `c3dc137beb193f3370f4ecdff06eb0d225ed3cfa6d4d11a14402f7ff70fe973f`;
+private review: `E:/civ5-terrain-ui-20261101/camera-event-analysis/focus-consumer/independent-review.md`.
+
+Source audit отдельного реализатора на 99b2def подтвердил отсутствие production C6o queue,
+immutable GPU camera constants и отсутствие refresh обычных WorldAnchors. Следующая реализация
+связывает эти реальные потребители одним состоянием камеры, расширяя текущий bounded surface
+path без второго renderer и без изменения source save/map/visibility/height/phase admissions.
+Дополнение к `c6k-surface-snapshot.md` разрешает только эту новую презентацию того же world input.
+
+Remote source-only поиск дал real UI candidate: UnitPanel CityRibbon right-click Antium1967
+at(65,40), UI.LookAt(city:Plot()) и GameplayFX, без явного select/game command. Root сверил
+пять archived-log pins и девять registration/void records; actual C6y Antium XYZ уже возвращался
+CityBanner. Геометрия кнопки не доказывает новый hit test, GameplayFX и unchanged legal phase
+ещё требуют runtime. Сам исходный M2 trace содержит ноль LookAt calls, так что bridge не
+создаёт initial focus. Consumer и visual motion пока NOT RUN; initial load-source/registration
+ordering остаётся UNKNOWN и не подменяется user focus. Новых native-прогонов здесь не было.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.

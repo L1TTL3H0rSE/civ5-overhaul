@@ -107,6 +107,20 @@ retained state. Независимый review принял этот ограни
 CameraView. Снимок неподвижной камеры не заменяет переход; force при подписке не добавлять.
 Нового client implementation или визуальной приёмки viewport этот handoff не заявляет.
 
+**Следующий переход квалифицирован (§8fa).** `client/spec/camera-focus.md` замыкает
+UI.LookAt(plot) mode0 → измеренный XYZ (включая terrain Z) → gameplay queue → тот же
+ordinary controller → движение → V. Отдельные часы используют QPC/QPF seconds;
+actual idle scale1/fixed-1/cap0.2, configured bounds и base height прочитаны из тех же
+двух квалифицированных dumps. Новый локальный epoch не копирует исторические counters.
+Независимый bounded analytical review PASS; это ещё не приёмка движения в клиенте.
+Source audit нашёл три реальные точки интеграции: production C6o queue отсутствует,
+GPU-матрица immutable, существующие WorldAnchors не перепроецируются при смене камеры.
+Следующий реализатор исправляет их вместе в существующем opt-in surface path с неизменными
+world/data/phase guards. Реальный кандидат приёмки — right-click CityRibbon UnitPanel;
+обработчик вызывает UI.LookAt и GameplayFX без явного select/game command, но actual dispatch
+и неизменность legal phase ещё должны быть проверены. Initial load-source ordering остаётся
+отдельно UNKNOWN; новый user focus не подменяет его.
+
 На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
 моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.
 Изоляция исполнения не доказана. Найдено сохранённое свидетельство отказа CDB ставить

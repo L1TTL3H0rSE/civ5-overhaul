@@ -122,3 +122,34 @@ save were unchanged. Raw camera/manifest inputs come from the pinned payload;
 checkout newline conversion must not replace their declared byte identities.
 Universal H6, interactive terrain, native mesh/material/FOW and original-frame
 equivalence remain outside this acceptance.
+
+## Same-world focus transition
+
+The next bounded extension may move the ordinary camera through the qualified
+mode-zero `UI.LookAt(plot)` path in [camera-focus.md](camera-focus.md). This is
+a new presentation of the same admitted world snapshot, not a height source
+for another save, turn, visibility generation or gameplay state. Keep every
+existing payload, map, viewer, legal-state, command and height-admission check.
+The fixed clipped mesh and visibility mask do not expand with the camera.
+
+Initialize from the exact C6n idle pose and its qualified controller/retained
+bounds inputs. Keep that immutable provenance separate from current derived
+pose/V/P and their generation; the fixture semantic hash does not attest moved
+matrices. A real admitted request must cause the transition. Listener attachment
+does not set force, replay V or recreate an unobserved load focus.
+
+For this extension, the earlier same-camera requirement means one current
+ordinary camera shared by the surface GPU constants, existing WorldAnchors,
+native CameraViewChanged and bounds publication. Updating only the HUD provider
+or only the GPU is insufficient. Reproject already-created anchors with their
+unchanged world positions/Z offsets and established rounding/culling rules.
+Replace only the frozen-current-matrix restriction needed for this transition;
+preserve viewport, geometry, data binding and GPU-state restoration checks.
+
+Acceptance requires actual UI request delivery, qualified target/clock inputs,
+motion eligibility, shared current matrices, real CameraView timer and downstream
+viewport callbacks, plus an unchanged interval and a rendered before/after check.
+Record unresolved sparse-set serialization explicitly; `{}` is not an empty-set
+oracle. Retain the real core's read-only/close checks and attribute any additional
+GameplayFX or callback effects. This does not accept native first-load ordering,
+arbitrary pan/zoom, other focus modes, a native motion trace or original pixels.
