@@ -14,6 +14,11 @@ They do not assert that 0.016 means seconds in the original application, that
 updates occur while minimized, or that every displayed frame produces one
 callback. No timing was measured by launching anything in C2.
 
+The [PostInit delivery continuation](../camera-postinit-delivery.md) specifies
+the pending callback delivered before update on an eligible context step,
+including post-call cleanup, replacement and caught-error behavior. It does
+not qualify the driver's timing or bypass existing traversal gates.
+
 
 ## C4c addendum
 
