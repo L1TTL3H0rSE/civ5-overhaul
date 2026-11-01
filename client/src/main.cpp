@@ -7,6 +7,7 @@
 #include "c6_world.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
+namespace c3 { void c4lQueryObservationSelfTest(LuaHost &lua,Node *context); }
 namespace c3 { void c5zHotkeySelfTest(LuaHost &lua,Node *context); }
 static Vec physicalSize(const std::string &value) {
     unsigned w = 0, h = 0;
@@ -182,6 +183,7 @@ int main(int argc, char **argv) {
                     "caught postinit error is reported, consumed and does not prevent update or children");
                 coldLua.evaluate(cold,"ContextPtr:ClearUpdate(); ContextPtr.PostInitTestLog=nil; return nil");
                 coldLua.evaluate(postChild,"ContextPtr:ClearUpdate(); return nil");
+                c4lQueryObservationSelfTest(coldLua,cold);
                 c6CameraSelfTest(coldLua);
             }
             c4pSelfTest(ui);

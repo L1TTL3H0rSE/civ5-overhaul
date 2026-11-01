@@ -64,6 +64,8 @@ class Core {
     }
     void load(const J &profile, const std::string &save, const std::string &output, bool autosaveIntent) {
         const J &config = profile["core"];
+        for(const char *key:{"ui_idle_audit_deferred","ui_idle_audit_query_observation"})
+            require(!config.has(key) || config[key].type==J::Bool,std::string("core.")+key+" must be boolean");
         std::string bundle = config["bundle"].str();
         requireOutputPath(bundle + "/civ5core64.dll");
         if (profile["private_generation"].type == J::Number) m4Path(m4Root(profile), save, true);
@@ -131,6 +133,12 @@ class Core {
         if (!handle) throw std::runtime_error(error());
         if(profile.has("private_generation")) { std::ostringstream id;id<<handle;report["generation_handle"]=id.str(); }
         report["open_seconds"] = seconds() - start;
+        if(config["ui_idle_audit_deferred"].boolean()) {
+            auto defer=(decltype(&civ5core_set_ui_idle_audit_deferred))GetProcAddress(library,"civ5core_set_ui_idle_audit_deferred");
+            require(defer!=NULL,"core UI idle audit policy export missing");
+            if(!defer(handle,1)) throw std::runtime_error(error());
+            report["ui_idle_audit_deferred_before_load"]=true;
+        }
         const J &settings = config["tutorial_settings"];
         requireOutputPath(settings["path"].str());
         require(hash(readFile(settings["path"].str())) == settings["sha256"].str(), "CL9 tutorial settings copy identity changed");
@@ -316,7 +324,9 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     LuaHost lua(ui);
     lua.providerState["c6_focus_observe"]=args.count("--c6-focus-check")!=0;
     if (play) { lua.providerState["c5z_play"] = true; lua.providerState["c5o_m4"] = true; svDiskGateCached = true; }
+    if(profile["core"]["ui_idle_audit_query_observation"].boolean()) c4lQueryObservationStart(lua);
     core.bind(lua);
+    c4lQueryCensus(lua,"providers-bound-before-contexts");
     if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
     {
         // C5i Q4/CL-C4G-DATABASE: Modding.OpenSaveData binds a fresh working COPY of the loaded save's embedded
@@ -474,6 +484,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     writeText("client/out/m2-context-loads.json", ui.contextLoads.dump() + "\n");
     ui.initialize(ui.root);
     if (ui.leaderRoot) ui.initialize(ui.leaderRoot);
+    c4lQueryCensus(lua,"after-context-initialization");
     diagnostics(ui, lua);
     require(!loadScreen || !loadScreen->luaFailed, "original LoadScreen chunk failed; see m2-calls.json");
     J boundary = J::object(); boundary["schema"] = "C4-init-boundary-1";
@@ -521,9 +532,11 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         writeText("client/out/c7d-loadscreen.json",jsonFile("client/out/m4-ui.json").dump()+"\n");
         ui.setHide(loadScreen,true);
     } else lifecycle(lua, "Events.LoadScreenClose");
+    c4lQueryCensus(lua,"before-initial-pump");
     lua.pumpCoreCallbacks(true);
     try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
     ui.layout(ui.root);
+    c4lQueryCensus(lua,"after-initial-pump");
     diagnostics(ui, lua);
     if(args.count("--hud-legend")) {
         J &probe=lua.effects["c4m_legend_probe"];probe["scope"]="explicit source callback stimulus; UI-only, no colored world overlay or context-completion claim";probe["selection"]=7;
@@ -569,10 +582,12 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     for (int i = 0; i < (play ? 1 : 3); ++i) {
         if (!play) Sleep(600);
         double now = seconds();
+        c4lQueryCensus(lua,"before-idle-"+J(i+1).dump());
         if(surface.get()) { surface->validate(lua);lua.camera3d.step(lua); }
         ui.tick(ui.root, now-previous); previous = now;
         lua.pumpCoreCallbacks(true);
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
+        c4lQueryCensus(lua,"after-idle-"+J(i+1).dump());
         J world = c5tWorldUpdate(ui, lua);
         ui.layout(ui.root);
         renderer.begin(); scene.draw(renderer);
@@ -592,8 +607,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
     }
     if(args.count("--c6-focus-check")) {
+        c4lQueryCensus(lua,"before-focus");
         try { c6FocusCheck(ui,lua,renderer,*surface); }
-        catch(...) { diagnostics(ui,lua);throw; }
+        catch(...) { c4lQueryCensus(lua,"focus-error");diagnostics(ui,lua);throw; }
+        c4lQueryCensus(lua,"after-focus");
     }
     diagnostics(ui, lua);
     if (args.count("--m3")) {
