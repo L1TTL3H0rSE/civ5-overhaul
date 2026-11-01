@@ -186,10 +186,13 @@ stream147692:19 default blocks по376 удалены,3 setup blocks добав�
 шаблона, первый не T129, неоднозначность alignment не доказывает internal call timing.
 Notification ABI105.113606→0.0007756s; effects writeJson с disk gate25.9383062→25.6461911s,
 tick18.4960551→18.238253s. Это вложенные фазы, их нельзя складывать с общим focus.
-Следующий шаг — измеренные расходы diagnostic serialization/write25.65s и свежих
-height reads в tick18.24s.66.8s всё ещё медленно; это одна instrumented pair, не FPS/
-production/universal speed claim. Непустые listeners, H6/materials/FOW/initial-load
-ordering вне приёмки. Квитанция: `stand/evidence/c6-client-idle-audit-20261101.json`.
+Diagnostic serialization/write25.65s и fresh-height tick18.24s измерены с query observer;
+это расходы диагностического прогона, не доказанный production bottleneck. Следующий
+выбор надо подтвердить подходящим режимом, а не назначать production fix по этим числам.
+66.8s всё ещё медленно; это одна instrumented pair, не FPS/production/universal speed.
+Непустые listeners, materials/FOW/initial-load ordering вне приёмки. Универсальная
+генерация — отдельный трек с первой недостающей входной зависимостью; H6 не блокирует
+уже принятую C6y. Квитанция: `stand/evidence/c6-client-idle-audit-20261101.json`.
 
 На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
 моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.

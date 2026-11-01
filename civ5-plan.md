@@ -4336,10 +4336,14 @@ blocks по376 и3 added setup blocks. Два observed шаблона, перв�
 
 Суммы15 actual pump rows из m2-effects: notification ABI105.113606→0.0007756s,
 effects writeJson включая disk gate25.9383062→25.6461911s; tick18.4960551→18.238253s.
-Вложенные фазы не складываются с общим focus. Следующий узкий шаг — измеренные затраты
-diagnostic serialization/write25.65s и fresh-height tick18.24s;66.8s остаётся медленно.
-Это одна instrumented pair, не FPS/production/universal speed. H6/materials/FOW/иные
-миры/initial-load ordering и непустые query listeners не приняты. Квитанция:
+Вложенные фазы не складываются с общим focus. Diagnostic serialization/write25.65s и
+fresh-height tick18.24s измерены с query observer: это стоимость диагностического
+прогона, не доказанный production bottleneck. Следующий выбор требует подтверждения
+подходящим режимом; новый production fix по этим числам не назначается.66.8s остаётся
+медленно; одна instrumented pair не доказывает FPS/production/universal speed.
+Универсальная генерация — отдельный трек с первой недостающей входной зависимостью;
+H6 не блокирует принятую C6y. Materials/FOW/иные миры/initial-load ordering и непустые
+query listeners не приняты. Квитанция:
 `stand/evidence/c6-client-idle-audit-20261101.json`.
 
 ### 9a. Правила брифов (стандартный блок ограничений)
