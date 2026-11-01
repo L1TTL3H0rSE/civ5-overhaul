@@ -2,6 +2,7 @@
 #include "c6_world.h"
 #include "lua_host.h"
 #include "sv_gate.h"
+#include "sv.h"
 #include <d3dcommon.h>
 #include <float.h>
 namespace c3 {
@@ -233,7 +234,19 @@ void Play3D::publish(LuaHost &host) {
     host.providerState["play3d"]=true;
     if(host.providerState["loaded_state"]["render_mode"].num()==1) {
         host.providerState["world_anchor_3d_projection"]=camera;anchor(host,host.ui.root);
-    } else if(!ready) anchor(host,host.ui.root);
+        if(ready && host.providerState["play3d_camera_generation"].num(-1)!=camera["generation"].num()) {
+            host.providerState["play3d_camera_generation"]=camera["generation"];
+            J args=J::array();args.add(camera["view"]);host.dispatchEvent("Events.CameraViewChanged",args);
+            const J &input=host.providerState["native_ui"];
+            if(input["num_pointers"].num()>0 && input["mouse_pos"].a.size()==2) {
+                J hit=pick(Vec(input["mouse_pos"][0].num()*host.ui.scale,input["mouse_pos"][1].num()*host.ui.scale));
+                svHover(host,hit["raw_plot"],true);host.providerState["loaded_state"]["mouse_over_hex"]=host.providerState["sv"]["mouse_grid"];
+            }
+        }
+    } else {
+        host.providerState.o.erase("play3d_camera_generation");
+        if(!ready) anchor(host,host.ui.root);
+    }
     host.providerState["play3d_status"]=report;
 }
 void Play3D::tick(LuaHost &host) {
@@ -261,6 +274,10 @@ void Play3D::draw(Renderer &r) {
     c->PSSetShaderResources(0,1,&texture);c->PSSetSamplers(0,1,&sampler);c->Draw((UINT)mesh.size(),0);
 }
 J play3dWorldTuple(LuaHost &host,const J &cube) {return active && host.providerState["play3d"].boolean()?active->world(cube):J();}
+J play3dSnapshotGeneration(const J &effects,bool pending,const J &viewer) {
+    J generation=numbers((double)effects["cl5_commands"].a.size(),(double)effects["cl8_continuations"].a.size());
+    generation.add(pending);generation.add(viewer["player"]);generation.add(viewer["team"]);generation.add(viewer["turn"]);return generation;
+}
 void play3dOptions(const std::map<std::string,std::string> &args) {
     if(!args.count("--play-3d")) return;
     bool play=args.count("--play") || (args.count("--m4") && args.find("--m4")->second=="play");

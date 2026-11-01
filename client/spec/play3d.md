@@ -6,7 +6,7 @@ toggle. The save, game rules, legal command admission, resource gates and origin
 Lua UI remain on their existing paths. The renderer does not modify the save.
 
 The surface reads `svPlotSnapshot` after core callbacks and whenever the command,
-decision boundary, viewer or turn changes. Only current visible terrain and
+decision boundary, same-turn continuation, viewer or turn changes. Only current visible terrain and
 plot-type fields determine relief/material. Invisible units are already filtered
 by that query. Hidden and unexplored cells have separate neutral textures and a
 flat client-owned surface; this is not a claim of remembered terrain. A rejected
@@ -21,7 +21,8 @@ Simple white city/unit markers accompany the original Lua banners/flags.
 
 One float32 orthographic camera supplies the GPU matrices, Lua anchor projection,
 visibility culling and terrain triangle picking. Arrow/edge motion and mouse wheel
-operate that camera, and original `UI.LookAt` accepts the same checked core Plot
+operate that camera, refresh the stationary cursor pick and emit the original
+CameraViewChanged event. Original `UI.LookAt` accepts the same checked core Plot
 identity before focusing it. Ordinary mode shows one canonical map image; pan is
 bounded at map edges, including on X-wrap maps. Seam-copy rendering, animated
 models, roads/rivers/features, native materials and pixel parity are not claimed.
@@ -47,7 +48,8 @@ client/out/client.exe --play3d-self-test
 
 That entry runs only CPU assertions: triangle pick/project/height agreement at
 multiple zoom levels, shared corners/edge heights, relief classes, refusal of
-hidden current facts, clearing and incompatible mode options. It creates no
+hidden current facts, anchor offset recovery on newly visible hills, same-turn
+continuation invalidation, clearing and incompatible mode options. It creates no
 window and compiles no shaders. It is not evidence of a GPU render.
 
 Remote visual/game acceptance: launch the normal game with `--play-3d`; inspect

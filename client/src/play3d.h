@@ -44,6 +44,7 @@ class Play3D {
 };
 Play3D *play3d();
 J play3dWorldTuple(LuaHost &host,const J &cube);
+J play3dSnapshotGeneration(const J &effects,bool pending,const J &viewer);
 void play3dOptions(const std::map<std::string,std::string> &args);
 void play3dSelfTest();
 }

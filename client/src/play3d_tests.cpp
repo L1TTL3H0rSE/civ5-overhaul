@@ -57,6 +57,11 @@ void play3dSelfTest() {
     require(fabs(flag.worldAnchor["world_position"][2].num()-60)<.001,"Play3D hidden-to-visible flag preserves Lua offset");
     surface.rebaseAnchor(&flag);require(fabs(flag.worldAnchor["world_position"][2].num()-60)<.001,"Play3D anchor rebase does not accumulate height");
     surface.prepare(fixture(),basis);surface.clear();require(surface.world(c6Cube(2,2)).type==J::Null && !surface.pick(Vec(640,360))["accepted"].boolean(),"Play3D cleared state cannot pick or supply heights");
+    J effects=parseJson("{\"cl5_commands\":[],\"cl8_continuations\":[]}"),viewer=parseJson("{\"player\":0,\"team\":0,\"turn\":129}");
+    J generation=play3dSnapshotGeneration(effects,true,viewer);effects["cl8_continuations"].add(J::object());
+    require(play3dSnapshotGeneration(effects,true,viewer).dump()!=generation.dump(),"Play3D same-turn continuation invalidates visible snapshot");
+    surface.prepare(after,basis);surface.prepare(before,basis);
+    require(surface.heights[12]==0 && !surface.snapshot["plots"][12]["visible"].boolean(),"Play3D refreshed continuation hides former hill");
     std::map<std::string,std::string> args;args["--play-3d"]="1";args["--m4"]="play";args["--sv-camera"]="camera.json";play3dOptions(args);
     args["--c6-surface-snapshot"]="fixture";bool rejected=false;try {play3dOptions(args);}catch(const std::exception &) {rejected=true;}
     require(rejected,"Play3D cannot widen diagnostic snapshot");

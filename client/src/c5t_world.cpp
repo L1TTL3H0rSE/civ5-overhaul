@@ -13,7 +13,7 @@ std::string m2Ownership(Node *node);
 // C5t stage 3: the C6b-C6f strategic view as the world of the live M3/M4 session. One scene per process
 // (the M2 one); the camera is the declared C6c test camera (no restored native camera is claimed).
 static SvScene *worldScene = NULL;
-static J worldCamera, worldSnapshot;
+static J worldCamera, worldSnapshot, worldGeneration;
 static double worldKey = -1;
 static bool ordinary3d=false;
 template<class T> static T bridge(const char *name) {
@@ -72,7 +72,7 @@ J c5tStrategicProjection(const J &basis, const J &camera, int height) {
     p["provenance"] = "C5t: C6-CAMERA-04 formula, client-paired plot samples (0,0)/(1,1); C4l strategic branch ignores world Z; native B6 pairing UNKNOWN, not pixel-exact";
     return p;
 }
-void c5tWorldBind(SvScene *scene, const J &camera) { worldScene = scene; worldCamera = camera; worldKey = -1; worldSnapshot = J(); }
+void c5tWorldBind(SvScene *scene, const J &camera) { worldScene = scene; worldCamera = camera; worldKey = -1; worldSnapshot = J();worldGeneration=J(); }
 bool c5tWorldActive() { return worldScene != NULL; }
 // Anchors keep their stored world position; the strategic branch is re-projected every frame (the camera owns it).
 static void anchors(LuaHost &lua, Node *n, J &counts) {
@@ -122,19 +122,20 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     const std::string abi = ui.vfs.profile["core"]["abi"].str();
     bool decisionReads = abi.compare(0, 2, "CL") == 0 && atoi(abi.c_str() + 2) >= 25;
     double key = 2.0 * lua.effects["cl5_commands"].a.size() + (pending && decisionReads ? 1 : 0);
+    J ownGeneration;
     bool ownReadable=!lua.providerState["command_inflight"].boolean() && !lua.providerState["m3_response_inflight"].boolean() &&
         !lua.providerState["m3_choice_inflight"].boolean() && lua.providerState["command_input"].type==J::Null;
     if(play3d() && ownReadable && lua.coreFailure.empty() && (!pending || decisionReads)) {
         try {
             J viewer=svRoot(lua,"local p=Game.GetActivePlayer(); return {player=p,team=Players[p]:GetTeam(),turn=Game.GetGameTurn()}");
-            if(viewer["player"].dump()!=worldSnapshot["active_player"].dump() || viewer["team"].dump()!=worldSnapshot["team"].dump() ||
-                viewer["turn"].dump()!=worldSnapshot["turn"].dump()) worldKey=-1;
+            ownGeneration=play3dSnapshotGeneration(lua.effects,pending,viewer);
+            if(ownGeneration.dump()!=worldGeneration.dump()) worldKey=-1;
         } catch(const std::exception &e) {row["viewer_error"]=e.what();ownReadable=false;}
     }
     if ((!pending || decisionReads) && lua.coreFailure.empty() && (!play3d() || ownReadable) && key != worldKey) {
         try {
             worldSnapshot = svPlotSnapshot(lua);worldScene->prepare(ui, worldSnapshot, worldCamera);
-            if(play3d()) play3d()->prepare(worldSnapshot,lua.providerState["world_basis"]);worldKey = key;
+            if(play3d()) {play3d()->prepare(worldSnapshot,lua.providerState["world_basis"]);worldGeneration=ownGeneration;}worldKey = key;
         } catch (const std::exception &e) {
             row["snapshot_error"] = e.what();if(play3d()) {play3d()->clear();worldKey=-1;}
         }
