@@ -11,6 +11,16 @@ belongs to the original C6y run. The separately published
 [full surface snapshot](c6k-surface-snapshot.md) does not widen this centre-only
 provider or its state admission. It supplies an explicit bounded preview input.
 
+**1 November follow-up:** `03fa42f` adds negative-only early refusal after a
+successful table load and qualified binding checks (Q-115). Potentially positive
+heights still require the real current legal envelope; first load and malformed
+data/binding retain the previous path. Static refusals explicitly record
+`phase_not_read=true`, without claiming native health or current phase. The actual
+Antium focus keeps all height outcomes and accepted surface bytes with 72 real
+phase reads instead of 204. See plan §8fe and
+`stand/evidence/c6-height-static-refusal-20261101.json` for separate focused Lua,
+ordinary consumer and visual acceptance. This does not widen the snapshot scope.
+
 C6y product `c865a80` includes accepted C5r/main `59938de`. Fable reply4
 agrees the world initialization/static-binding blocks in `m2.cpp`, GridToWorld
 fallback in `m2_providers.cpp`, HexToWorld raw-input/fallback in

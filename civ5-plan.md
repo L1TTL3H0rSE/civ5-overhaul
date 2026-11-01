@@ -4234,6 +4234,62 @@ post/rejection/pending/save proof. Просто удалить snapshot или �
 1ae7b436ef794e313b359a9972754579b89c90a0374315bb49f3e277bcdbb005.
 Raw evidence и независимые reviews — в прежнем focus-consumer-acceptance каталоге.
 
+### 8fd. Стоимость notification audit отделена от остального вызова (1 ноября)
+
+Короткий remote core-only PERF=1 опыт на неизменённом CL30-R1 принят root и независимым
+review. После реального Post128 → T129 и тех же France Back/Venice Refuse выполнены
+ровно три notification Update. READY и все три полных снимка byte-identical принятому73
+(`7022122b…`); legal/observe совпадают, новых команд нет, Lua/core закрыты, exit0.
+Полный сеанс96.562s, peak private616509440B, minimum commit headroom38442364928B.
+
+Сумма внешних вызовов23.8187116s; inclusive snapshot23.818425200s;
+остаток0.000286400s включает admission/Update/bookkeeping, это не чистый Update.
+В каждом вызове snapshot.calls+1 и actual notification native_updates+1.
+native_update.calls+0 ожидаем: этот счётчик относится к game->Update.
+Вложенные таймеры нельзя прибавлять к inclusive snapshot. Первые четыре callback
+сохранены и drained, но UI-потребителям этого минимального опыта не доставлялись.
+Это устанавливает измеренную зависимость задержки, не ускорение M2/PERF=0.
+
+Следующая зависимость перед opt-in idle audit — неизменённая пересборка core object
+из сохранённой CL30-R1 базы и default load/resume/update/close qualification.
+Исходники произвольного main не подменяют эту базу. Полные свежие checkpoints перед
+командой/choiceOnly и post/rejection/pending/save proof остаются обязательны;
+простое удаление snapshot не принимается. Квитанция:
+`stand/evidence/c6-notification-audit-cost-20261101.json`.
+
+### 8fe. Отрицательные запросы высоты без лишнего чтения ядра (1 ноября)
+
+`03fa42f` сохраняет полное свежее legal-чтение для каждого потенциально положительного
+ответа. Только уже загруженная корректная таблица с квалифицированной binding/mask
+может сразу отказать hidden/non-centre/out-of-map запросу. Первый запрос, ошибка
+таблицы или malformed binding идут прежним путём; внешние guards и XY/W+NaN fallback
+не меняются. Q-115 явно фиксирует исключение: negative path пропускает native health/
+memory/ensureBoundary side effects и пишет `phase_not_read=true`, не выдавая phase witness.
+
+Реальный remote M2 принят: те же204 вызова потребителей,72 actual phase reads вместо204,
+132 статических отказа. Полный multiset context/source/cube/status/tuple совпадает
+после переноса private-stage пути. В tick66 реальных чтений/13152ms; весь tick15.7713s
+против34.5514s, focus150.6850s против173.4933s. Это два конкретных PERF=0 прогона,
+не универсальная оценка производительности. Notification ABI всё ещё103.8205s.
+
+CPU mesh byte-identical принятому73; полный raster checker не повторялся.
+Все три camera GPU readback, якоря,6 membership batches/final96,330 interval callbacks
+и250 yield callbacks приняты. Root просмотрел before/during/settled: рельеф под Antium
+и HUD сохранены. Прежние87 callback/4 chunk failures совпадают по содержанию.
+Legal/commands/read-only/inputs/core-close PASS; native exit2,447.203s, peak private
+4671725568B, minimum commit headroom34215866368B. Build/cold/69 regression commands
+и98 root pure tests PASS. Независимые source и actual consumer/state reviews PASS.
+
+Первый focused live оборвался на ошибке теста: deliberate coreFailure ожидал обычный
+evaluate return, хотя production правильно бросает исключение. `1892971` меняет
+только harness: проверяет точное исключение, настоящий pcall result/NaN, zero reads,
+guard ledger и восстановление стека; production155 inputs и121 linked objects прежние.
+Исправленный focused live завершён exit0/PASS:16 строк сценариев,11 реальных чтений,
+state read-only, все артефакты и неизменные входы, core-close PASS;110.063s.
+Синтетические local guards не объявляются реальным переходом native phase.
+Это не изменение приёма положительных высот и не принятие другого состояния/H6.
+Квитанция: `stand/evidence/c6-height-static-refusal-20261101.json`.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.

@@ -1,0 +1,61 @@
+{
+  "schema": "c6-notification-audit-cost/1",
+  "status": "PASS bounded measurement; no audit optimization implemented",
+  "scope": "Three actual notification updates at accepted T129 core checkpoint, PERF=1, minimal attached Lua root; not full M2, UI callback delivery or PERF=0 speedup",
+  "archive": {
+    "name": "notification-perf-core-only-01-full-evidence.zip",
+    "sha256": "33c0448907435e7315fd8e10194a908deb7ffa63a309b80df9a34fbc4e06013d",
+    "bytes": 4738680,
+    "verified_payload_files": 72
+  },
+  "execution": {
+    "worker_sha256": "bffebce252b3ffce80c044a26396360607f822d144799b4093faacbab7d03be2",
+    "plan_sha256": "db0388c10ec7faa07e8d5f571f21a4967830b88c6482bec31bbd456326902a0b",
+    "supervisor_sha256": "b502df99de8dcabc34e3229bfa39d6aa58e2d77087683ccab7a98cb72a5ee04b",
+    "core_sha256": "3bcc275d421ce6201346a4f3d7805a227474a1b1a49b72624d21fc64d039602a",
+    "save_sha256": "613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff",
+    "command_sequence": ["T128 EndTurn", "France Back", "Venice Refuse"],
+    "final_phase": "human_active",
+    "turn": 129,
+    "active_player": 0,
+    "next_command_sequence": 4
+  },
+  "measurements": [
+    {"update": 1, "outer_seconds": "7.9693573", "snapshot_inclusive_seconds": "7.969207900", "residual_seconds": "0.000149400"},
+    {"update": 2, "outer_seconds": "7.9448057", "snapshot_inclusive_seconds": "7.944759500", "residual_seconds": "0.000046200"},
+    {"update": 3, "outer_seconds": "7.9045486", "snapshot_inclusive_seconds": "7.904457800", "residual_seconds": "0.000090800"}
+  ],
+  "totals": {
+    "outer_seconds": "23.8187116",
+    "snapshot_inclusive_seconds": "23.818425200",
+    "residual_seconds": "0.000286400",
+    "snapshot_calls_delta": 3,
+    "native_notification_updates_delta": 3,
+    "native_update_counter_delta": 0,
+    "counter_note": "native_update measures game->Update, not notification Update; residual includes admission and bookkeeping; do not add nested timers to inclusive snapshot cost"
+  },
+  "state": {
+    "ready_and_three_update_snapshots_byte_identical_to_accepted73": true,
+    "snapshot_sha256": "7022122ba1e04c5f3ca81d17366b4e236c050655416ff291c75a9520b39bf846",
+    "legal_and_observation_equal": true,
+    "snapshot_semantic_exclusions_retained": true,
+    "continuous_cl3_events": 41504,
+    "queued_notification_callbacks": [4, 0, 0],
+    "callbacks_delivered_to_ui": false,
+    "input_files_unchanged": 31,
+    "task_dlls_verified_at_five_stages": 5
+  },
+  "lifecycle": {
+    "child_exit": 0,
+    "parent_exit": 0,
+    "lua_closed": true,
+    "core_close_return": 1,
+    "duration_seconds": 96.562,
+    "resource_samples": 830,
+    "peak_private_bytes": 616509440,
+    "minimum_commit_headroom_bytes": 38442364928,
+    "forced_stop": false
+  },
+  "review": "Independent raw command/state/lifecycle/resource review plus root Decimal accounting and snapshot comparison PASS",
+  "next_dependency": "Qualify unmodified retained CL30-R1 core rebuild before implementing opt-in idle audit; preserve full fresh command/choice checkpoints, post/rejection/pending/save proofs and default behavior"
+}
