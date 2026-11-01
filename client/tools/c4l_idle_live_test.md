@@ -88,14 +88,23 @@ c4l-idle-live.exe PROFILE INSTALL MODS SAVE FRESH_CORE_OUTPUT QUALIFIED_SURFACE_
 
 The test sets only the existing `--m2 --m2-resume --c6-focus-check
 --c6-surface-snapshot` route and uses the qualified 1914x1051/scale1 surface.
-Both profile flags must be true. It requires connected C4l, three actual frames,
+Run the identical CLI twice with separately pinned profiles/fresh output roots:
+`ui_idle_audit_query_observation=true` in both, explicit `ui_idle_audit_deferred=false`
+for DEFAULT and `true` for the candidate. The report retains that actual boolean,
+checks the recorded successful preload setter path against it, and uses the same
+phase label in both modes. There are no extra snapshot APIs or query calls in
+either branch. It requires connected C4l, three actual frames,
 complete post-idle census, actual human-active T129/player0/next-ID4, and an
 actual offered production/train command. No other fixture is silently substituted.
 
-The test verifies: pre_command_4 artifacts absent before submission; status
-rejected/ID4/coordinates-mismatch; full pre/post snapshot projection equality with
-only the same three documented volatile hash exclusions as stand/snapdiff.py;
-byte-exact player observation; unchanged actual `commands.jsonl`; exactly one
+Both branches verify pre_command_4 artifacts absent before submission and the
+actual rejected/ID4/coordinates-mismatch outcome. The candidate additionally
+requires fresh pre4 artifacts, full pre4/post4 snapshot projection equality with
+only the same three documented volatile hash exclusions as stand/snapdiff.py,
+and byte-exact pre4/post4 player observation. DEFAULT instead requires all pre4
+artifacts still absent after the rejection; it retains actual step4 snapshot,
+observation and audit files without claiming an independent pre-query checkpoint.
+Both branches require unchanged actual `commands.jsonl`; exactly one
 matching request/reply journal row; live observation equality; legal offers equal
 except the expected consumed ID rebased in their wire requests; no new Lua/UI
 failure; complete non-overflowed listener evidence. All raw state responses and
@@ -109,7 +118,20 @@ this test-only unwind slot, not a failed real focus; the separate test report
 states its scope. Review the supervisor exit receipt, M2 close/teardown/effects
 and all recorded artifacts; a JSON PASS alone does not admit a run.
 
-This connected negative fixture is additional to the separate normal paired M2
+A **paired outcome gate is mandatory for client acceptance**: root independently
+compares actual DEFAULT step4 against candidate step4 using the full structural
+comparator with only the existing three volatile hash exclusions, byte-exact
+step4 observation, raw live legal/observation and offered/request/reply journals,
+and actual listener return/error/effects. Separately retain candidate pre4==step4.
+Pin both plans, source/core/input identities and the chosen request; reject an
+unexpected default result. A per-run PASS only qualifies that run's checks/close,
+not this independent pair gate. DEFAULT post4 is a delivered rejection outcome,
+not an oracle for hidden state immediately before queries; later queries could
+converge differing earlier state, and the snapshot remains a projection. Do not
+substitute step3 or the last idle snapshot: those precede parts of the actual UI
+and fixture read phases.
+
+This connected negative pair is additional to the separate normal paired M2
 3D/visual acceptance. Nonempty actual listener lists require comparing their real
 return/error/effects at affected boundaries. Captured input-only GameEvents parity
 or the earlier core-only result cannot replace that check.

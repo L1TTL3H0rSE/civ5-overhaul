@@ -20,8 +20,16 @@ static J semanticSnapshot(const std::string &path) {
 void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
     J report=J::object();report["status"]="FAIL";report["scope"]="separate connected-client negative command after three real idle frames; focus replaced, no post-command world step";
     try {
-        require(ui.vfs.profile["core"]["ui_idle_audit_deferred"].boolean() &&
-                ui.vfs.profile["core"]["ui_idle_audit_query_observation"].boolean(),"connected fixture requires both explicit test flags");
+        const J &config=ui.vfs.profile["core"];
+        require(config["ui_idle_audit_deferred"].type==J::Bool && config["ui_idle_audit_query_observation"].boolean(),
+                "connected fixture requires explicit boolean policy and observation=true");
+        bool deferred=config["ui_idle_audit_deferred"].boolean();
+        J coreReceipt=jsonFile("client/out/m2-core.json");
+        require(coreReceipt["ui_idle_audit_deferred_before_load"].boolean()==deferred,"actual preload policy path differs from fixture");
+        report["ui_idle_audit_deferred"]=deferred;
+        report["preload_setter_succeeded"]=coreReceipt["ui_idle_audit_deferred_before_load"].boolean();
+        report["phase"]="connected-negative-after-contexts-and-three-idle-frames";
+        report["pair_gate"]="required: independently compare default/candidate delivered step4 outcome; not a hidden pre-query-state oracle";
         require(lua.providerState["synchronous_gameevents_bridge"].boolean() && !lua.contexts.empty(),"real C4l/context attachment missing");
         require(jsonFile("client/out/m2-render.json")["frames"].a.size()==3,"connected test did not follow three actual M2 frames");
         const J &rows=lua.effects["c4l_query_observation"]["rows"];std::set<std::string> census;
@@ -61,8 +69,15 @@ void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
         require(reply["status"].str()=="rejected" && reply["id"].num()==4 && reply["snapshot"].str()=="snap_step_4.json" &&
                 reply["error"].str().find("coordinates mismatch")!=std::string::npos,"unexpected connected semantic rejection");
         require(lua.coreFailure.empty() && ui.missing.a.size()==issues,"connected command introduced a Lua/UI failure");
-        require(semanticSnapshot(pre).dump()==semanticSnapshot(post).dump(),"connected rejection changed full snapshot projection");
-        require(testBytes(testOutput+"/obs_pre_command_4_p0.json")==testBytes(testOutput+"/obs_step_4_p0.json"),"connected rejection changed observation bytes");
+        if(deferred) {
+            require(semanticSnapshot(pre).dump()==semanticSnapshot(post).dump(),"connected rejection changed full snapshot projection");
+            require(testBytes(testOutput+"/obs_pre_command_4_p0.json")==testBytes(testOutput+"/obs_step_4_p0.json"),"connected rejection changed observation bytes");
+            report["pre_post_preserved"]=true;
+        } else {
+            for(const char *name:{"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json"})
+                require(GetFileAttributesW(wide(testOutput+"/"+name).c_str())==INVALID_FILE_ATTRIBUTES,"default unexpectedly wrote a pre-command checkpoint");
+            report["pre_command_4_absent"]=true;
+        }
         require(testBytes(testOutput+"/commands.jsonl")==executions,"semantic rejection reached actual command execution journal");
         std::string afterRequests=testBytes(testOutput+"/core_requests.jsonl");
         require(afterRequests.compare(0,requests.size(),requests)==0,"request journal prefix changed");
@@ -86,6 +101,7 @@ void c4lIdleConnectedCheck(UI &ui,LuaHost &lua,Renderer &,C6Surface &) {
         report["artifacts"]=J::array();
         for(const char *name:{"snap_pre_command_4.json","obs_pre_command_4_p0.json","observation_audit_pre_command_4.json",
                              "snap_step_4.json","obs_step_4_p0.json","observation_audit_step_4.json","commands.jsonl","core_requests.jsonl"}) {
+            if(!deferred && std::string(name).find("pre_command_4")!=std::string::npos) continue;
             if(std::string(name).find(".jsonl")==std::string::npos) jsonFile(testOutput+"/"+name);
             report["artifacts"].add(artifact(testOutput+"/"+name));
         }
