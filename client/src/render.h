@@ -6,6 +6,7 @@ namespace c3 {
 enum SpritePipeline { LegacySmooth, ProgressPoint, ProgressSmooth, ProgressColor };
 class Renderer {
     friend class SvPipeline;
+    friend class C6Surface;
     friend J c4sGpuProbe(Renderer &, const J &, const Texture *);
     ID3D11Device *device;
     ID3D11DeviceContext *context;

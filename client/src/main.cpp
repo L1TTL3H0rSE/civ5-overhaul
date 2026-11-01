@@ -3,6 +3,7 @@
 #include "m3.h"
 #include "m4.h"
 #include "sv.h"
+#include "c6_surface.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
 namespace c3 { void c5zHotkeySelfTest(LuaHost &lua,Node *context); }
@@ -25,11 +26,13 @@ int main(int argc, char **argv) {
         }
         Vec physical = physicalSize(args.count("--physical") ? args["--physical"] : "3840x2160");
         J profile = args.count("--profile") ? jsonFile(args["--profile"]) : J();
+        c6SurfaceOptions(args, profile, physical);
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
             rendererWindowSelfTest();
             m2DrawPolicySelfTest();
+            c6SurfaceSelfTest();
             m4SelfTest();
             m3CommandSelfTest();
             m3ProviderSelfTest();
