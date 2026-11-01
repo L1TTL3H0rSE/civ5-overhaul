@@ -77,6 +77,21 @@ the existing final `verifyReadOnly()` check. Acceptance requires one actual
 frame containing the qualified terrain and its real UI consumers, plus refusals
 for stale phase/viewer/queued input and coverage of visibility boundaries.
 
+For this bounded diagnostic integration, clip the accepted triangles on CPU
+against visible cube-cell domains. Obtain a continuous double affine cube map
+from the existing C6 forward matrix, origin and scales. For cell cube C, use
+the six half-planes `abs((q-Cq)-(r-Cr)) <= 1-e`, and the corresponding r-s and
+s-q pairs, with fixed `e=1/512`. Interpolate Z on the original triangle plane;
+do not resample heights at intersections. The inset is a declared narrow
+diagnostic boundary gap, not native fog geometry. Establish a conservative
+component-error bound below `e/16` for this patch, including the existing C6
+float rounding and output vertex conversion; otherwise refuse. Never enlarge
+the inset automatically to make a failing case pass. Check the cell-domain
+construction against the existing C6 classifier, including negative cubes,
+all six sides, half ties and triple junctions. Check zero geometry for an empty
+mask, visible interiors for an all-visible mask, area/plane preservation and
+no hidden-cell coverage for mixed masks. Strategic art hexes are not this basis.
+
 For current label acceptance, C5s already supplies the qualified normal-view
 camera and historically drew Rome's banner. A fresh consumer check should use
 the measured 1914x1051 viewport at scale 1 and the recorded resume choices;
