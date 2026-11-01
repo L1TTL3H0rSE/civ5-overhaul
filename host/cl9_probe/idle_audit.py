@@ -96,8 +96,8 @@ def policy(b, core, deferred, report):
     require(not failures, str(failures))
 
 
-def journal(directory):
-    path = directory / 'core_requests.jsonl'
+def journal(directory, name='core_requests.jsonl'):
+    path = directory / name
     return path.read_bytes() if path.exists() else b''
 
 
@@ -157,6 +157,7 @@ def fault(path, kind):
 
 def refusal(b, core, directory, report, request, name, kind=None, choice=False):
     before = journal(directory)
+    commands_before = journal(directory, 'commands.jsonl')
     path = directory / ('snap_' + name + '.json')
     call = (lambda: core.dll.civ5core_begin_mandatory_choice(core.handle)) if choice else \
            (lambda: core.dll.civ5core_submit(core.handle, request.encode('ascii') if request is not None else None))
@@ -179,6 +180,9 @@ def refusal(b, core, directory, report, request, name, kind=None, choice=False):
     else:
         require('null command request' in error, 'unexpected envelope error: ' + error)
     require(journal(directory) == before, 'failed checkpoint/envelope submitted a request')
+    require(journal(directory, 'commands.jsonl') == commands_before,
+            'failed checkpoint/envelope changed execution journal')
+    report['fault']['commands_unchanged'] = True
     require(not (directory / 'snap_step_4.json').exists(), 'failed pre-checkpoint reached post-command execution')
     result = core.dll.civ5core_observe(core.handle)
     require(result is None and 'healthy loaded core' in core.error(), 'entered failure did not make core terminal')

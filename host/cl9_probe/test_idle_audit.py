@@ -109,6 +109,23 @@ class DriverTests(unittest.TestCase):
                     with self.assertRaises(RuntimeError):
                         a.refusal(b, core, directory, {}, 'request', 'pre_command_4', 'read')
 
+    def test_fault_rejects_execution_without_a_request_reply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            requests = directory / 'core_requests.jsonl'
+            commands = directory / 'commands.jsonl'
+            requests.write_bytes(b'previous request\n')
+            commands.write_bytes(b'previous execution\n')
+            def submit(*args):
+                with commands.open('ab') as stream:
+                    stream.write(b'Library executed without post-audit/reply\n')
+                return None
+            core = types.SimpleNamespace(handle=1, error=lambda: 'null command request',
+                                         dll=types.SimpleNamespace(civ5core_submit=submit))
+            with self.assertRaisesRegex(RuntimeError, 'changed execution journal'):
+                a.refusal(None, core, directory, {}, None, 'pre_command_4')
+            self.assertEqual(requests.read_bytes(), b'previous request\n')
+
     def test_real_directory_collision_is_retained(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'checkpoint'
