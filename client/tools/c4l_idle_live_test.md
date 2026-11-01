@@ -38,12 +38,18 @@ Weak collection is observed at later census/dispatch; no extra callback referenc
 are retained. The original weak-table `lua_next` dispatch and aggregation stay
 intact; no handler is replayed. No per-query synchronous file write is added.
 
-Hard limits: 65,536 rows; 256 detailed listeners per census; 16 arguments per
+Hard limits: 524,288 rows; 256 detailed listeners per census; 16 arguments per
 query; 1,024 bytes per scalar string/debug source. Counts remain actual where
 detail truncates; `overflow=true` and/or row truncation means incomplete evidence,
 never zero listeners or PASS. The normal existing effects diagnostics write the
 buffer. A paired real M2 run still owns terrain/focus/anchor/height/render acceptance;
 this instrumentation and a cold test do not establish full-client equivalence.
+
+The connected DEFAULT run reached all three idle frames but exhausted the former
+65,536-row cap before the command: 32,826 actual dispatches, 65,536 retained rows
+(32,723 dispatch/aggregate pairs plus 90 census rows), and 215 missing row attempts.
+The larger finite cap allows headroom for the connected pair and subsequent normal
+focus run; completeness still requires no overflow in each actual run.
 
 ## Cold check using the existing executable
 
@@ -51,7 +57,8 @@ The existing `--self-test` calls `c4lQueryObservationSelfTest` in
 `vectors_c4l_events.cpp`. It exercises actual Lua shared/local count distinction,
 false and numeric-zero returns, protected non-string error without `__tostring`,
 actual callback count/order/context, Remove/RemoveAll/weak collection, nil on an
-empty bus, stack balance, and continued real dispatch after observation overflow.
+empty bus, stack balance, acceptance of the final available row without overflow,
+and continued real dispatch after observation overflow.
 Default-off absence is checked first. Existing C4l vectors remain unchanged.
 Run the required cold/C4l regression suites remotely after source review.
 

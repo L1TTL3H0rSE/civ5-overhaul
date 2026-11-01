@@ -102,11 +102,17 @@ void c4lQueryObservationSelfTest(LuaHost &host,Node *context) {
     c4lQueryCensus(host,"collected");
     require(lastQueryCensus(host,"collected","PlayerCanResearch")["count"].num()==0,"observation retained weak wrapper/callback");
     require(host.evaluate(context,"return _qA.PlayerCanResearch.TestAll(0,3)").type==J::Null,"empty observed query must stay unhandled/nil");
+    J &report=host.effects["c4l_query_observation"];size_t limit=(size_t)report["limit"].num();
+    require(limit>report["rows"].a.size(),"query observation limit does not fit the cold trace");
+    report["rows"].a.resize(limit-1);
     host.evaluate(context,"_qA.PlayerCanResearch.Add(function() _qCalls=_qCalls+1;return true end);return nil");
-    host.effects["c4l_query_observation"]["rows"].a.resize(65536);
+    require(report["rows"].a.size()==limit && !report["overflow"].boolean() && report["dropped"].num()==0 &&
+            report["rows"][limit-1]["kind"].str()=="census" && report["rows"][limit-1]["reason"].str()=="Add" &&
+            report["rows"][limit-1]["count"].num()==1 && host.evaluate(context,"return _qCalls").num()==3,
+            "last observation slot was lost or registration invoked the callback");
     require(host.evaluate(context,"return _qA.PlayerCanResearch.TestAll(0,3)").boolean() &&
-            host.evaluate(context,"return _qCalls").num()==4 && host.effects["c4l_query_observation"]["overflow"].boolean() &&
-            host.effects["c4l_query_observation"]["rows"].a.size()==65536,"overflow changed dispatch or hid truncation");
+            host.evaluate(context,"return _qCalls").num()==4 && report["overflow"].boolean() && report["dropped"].num()>0 &&
+            report["rows"].a.size()==limit,"overflow changed dispatch or hid truncation");
     require(lua_gettop(L)==top && lua_gettop(host.state)==rootTop,"query observation leaked Lua stack");
     host.evaluate(context,"_qA=nil;_qB=nil;_qFalse=nil;_qCalls=nil;_qStringify=nil;collectgarbage('collect');return nil");
     host.providerState.o.erase("c4l_query_observation");host.effects.o.erase("c4l_query_observation");

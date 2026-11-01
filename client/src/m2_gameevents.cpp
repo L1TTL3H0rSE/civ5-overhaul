@@ -2,6 +2,7 @@
 #include <limits.h>
 #include <float.h>
 namespace c3 {
+static const int queryRowLimit=524288;
 static Node *eventContext(LuaHost &host,lua_State *L) {
     for(auto it=host.contexts.begin();it!=host.contexts.end();++it) {
         lua_rawgeti(L,LUA_REGISTRYINDEX,it->second.environment);lua_pushvalue(L,LUA_GLOBALSINDEX);
@@ -19,13 +20,13 @@ static bool queryObserved(const LuaHost &host,const char *name=NULL) {
 void c4lQueryObservationStart(LuaHost &host) {
     host.providerState["c4l_query_observation"]=true;
     J &report=host.effects["c4l_query_observation"];report=J::object();
-    report["rows"]=J::array();report["limit"]=65536;report["overflow"]=false;report["dropped"]=0;
+    report["rows"]=J::array();report["limit"]=queryRowLimit;report["overflow"]=false;report["dropped"]=0;
     report["phase"]="providers-before-contexts";report["dispatches"]=0;
     report["identity_scope"]="process-local pointers plus actual callback source/environment; no retained Lua references";
 }
 static bool queryRoom(LuaHost &host) {
     J &report=host.effects["c4l_query_observation"];
-    if(report["rows"].a.size()<65536) return true;
+    if(report["rows"].a.size()<(size_t)queryRowLimit) return true;
     report["overflow"]=true;report["dropped"]=report["dropped"].num()+1;return false;
 }
 static void queryRow(LuaHost &host,J row) {
