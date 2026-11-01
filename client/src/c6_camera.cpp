@@ -180,8 +180,7 @@ J readLegal(LuaHost &host) {
     require(read!=NULL,"C6 focus legal provider absent");const char *value=read(host.coreHandle);require(value!=NULL,"C6 focus legal provider failed");return parseJson(value);
 }
 J focusFrame(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface,const char *name) {
-    ui.layout(ui.root);renderer.begin();surface.draw(renderer,host);ui.draw(renderer,ui.root);
-    std::string path=std::string("client/out/c6-focus-")+name+".png";renderer.screenshot(path);renderer.present();
+    std::string path=std::string("client/out/c6-focus-")+name+".png";renderer.screenshot(path);
     J frame=J::object();frame["path"]=path;frame["sha256"]=hash(readFile(path));frame["camera"]=host.camera3d.snapshot();
     frame["gpu"]=surface.report;frame["anchors"]=J::array();anchors(ui.root,frame["anchors"]);return frame;
 }
@@ -217,6 +216,8 @@ void c6ObserveLuaEvent(LuaHost &host,lua_State *L,const std::string &name,int fi
 }
 void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface) {
     J report=J::object();report["status"]="RUNNING";report["frames"]=J::array();
+    report["iteration_timings"]=J::array();report["completed_steps"]=0;report["camera_steps_completed"]=0;
+    report["wall_budget_seconds"]=240;report["step_budget"]=400;
     report["scope"]="ordinary same-world mode-zero focus, own root/clock step order; initial native load ordering UNKNOWN";
     size_t callStart=host.calls.a.size(),observedStart=host.effects["c6_focus_lua_events"].a.size(),eventStart=host.effects["events"].a.size(),requestStart=host.effects["native_event_requests"].a.size();
     host.providerState["c6_focus_observe"]=true;
@@ -230,7 +231,8 @@ void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface) {
             }
         }
         require(source,"C6 focus UnitPanel source not loaded");
-        report["frames"].add(focusFrame(ui,host,renderer,surface,"before"));
+        ui.layout(ui.root);renderer.begin();surface.draw(renderer,host);ui.draw(renderer,ui.root);
+        report["frames"].add(focusFrame(ui,host,renderer,surface,"before"));renderer.present();
         std::vector<DrawItem> items;ui.collectDraw(ui.root,items,NULL,1,false,false);std::map<Node*,Vec> matches;
         for(size_t i=0;i<items.size();++i) {
             Node *n=items[i].node;Node *owner=n->owner;
@@ -262,21 +264,48 @@ void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface) {
         require(host.effects["c6_focus_requests"].a.back()["grid"].dump()=="[65,40]","C6 focus actual city Plot differs");
         host.pump(); // Consume only the real callback's already posted GameplayFX and other existing requests.
         surface.validate(host);
-        double started=host.camera3d.clock.sample(),previous=started,settled=-1;bool done=false;
-        for(int i=0;i<400 && host.camera3d.clock.sample()-started<15;++i) {
-            Sleep(25);double now=host.camera3d.clock.sample();surface.validate(host);J step=host.camera3d.step(host);
-            ui.tick(ui.root,now-previous);previous=now;host.pumpCoreCallbacks(true);host.pump();
-            ui.layout(ui.root);renderer.begin();surface.draw(renderer,host);ui.draw(renderer,ui.root);renderer.present();
-            if(i==5) report["frames"].add(focusFrame(ui,host,renderer,surface,"during"));
+        double started=host.camera3d.clock.sample(),previous=started,settled=-1;bool done=false,duringCaptured=false;
+        report["loop_started_qpc"]=started;
+        for(int i=0;i<400 && host.camera3d.clock.sample()-started<240;++i) {
+            J entry=J::object();entry["iteration"]=i+1;entry["completed"]=false;entry["seconds"]=J::object();
+            entry["started_qpc"]=host.camera3d.clock.sample();report["iteration_timings"].add(entry);
+            J &timing=report["iteration_timings"].a.back();
+            auto stage=[&](const char *name) {
+                double sampled=host.camera3d.clock.sample();std::string previousStage=timing["active_stage"].str();
+                if(!previousStage.empty()) timing["seconds"][previousStage]=sampled-timing["stage_started_qpc"].num();
+                timing["active_stage"]=name;timing["stage_started_qpc"]=sampled;
+            };
+            stage("sleep");Sleep(25);double now=host.camera3d.clock.sample();
+            stage("validation");surface.validate(host);
+            stage("camera");J step=host.camera3d.step(host);
+            report["camera_steps_completed"]=report["camera_steps_completed"].num()+1;
+            timing["generation"]=host.camera3d.generation;timing["distance"]=host.camera3d.distance();
+            stage("tick");ui.tick(ui.root,now-previous);previous=now;
+            stage("pump");host.pumpCoreCallbacks(true);host.pump();
+            stage("layout");ui.layout(ui.root);
+            stage("begin");renderer.begin();
+            stage("terrain");surface.draw(renderer,host);
+            stage("hud");ui.draw(renderer,ui.root);
+            stage("settled_check");
             if(!step["update"]["activity"].boolean() && host.camera3d.distance()<=1) {
                 if(settled<0) {settled=now;report["settled_generation"]=host.camera3d.generation;}
                 require(!step["update"]["camera_event"].boolean() && !step["update"]["visibility_event"].boolean() &&
                     host.camera3d.generation==report["settled_generation"].num(),"C6 focus settled interval changed");
-                if(now-settled>=1) {done=true;break;}
+                done=now-settled>=1;
             } else settled=-1;
+            stage("capture");
+            // Capture the submitted framebuffer before present; no second layout/draw for selected frames.
+            if(!duringCaptured && host.camera3d.generation>0) {
+                report["frames"].add(focusFrame(ui,host,renderer,surface,"during"));duringCaptured=true;
+            }
+            if(done) report["frames"].add(focusFrame(ui,host,renderer,surface,"settled"));
+            stage("present");renderer.present();stage("");
+            timing["completed"]=true;timing["elapsed_seconds"]=host.camera3d.clock.sample()-timing["started_qpc"].num();
+            report["completed_steps"]=report["completed_steps"].num()+1;
+            if(done) break;
         }
-        require(done && host.camera3d.generation>0,"C6 focus did not reach a bounded settled interval");
-        report["frames"].add(focusFrame(ui,host,renderer,surface,"settled"));
+        report["elapsed_seconds"]=host.camera3d.clock.sample()-started;report["final_distance"]=host.camera3d.distance();
+        require(done && report["elapsed_seconds"].num()<=240 && host.camera3d.generation>0,"C6 focus did not reach a bounded settled interval");
         report["legal_after"]=readLegal(host);report["commands_after"]=host.effects["cl5_commands"];
         require(report["legal_before"].dump()==report["legal_after"].dump() && report["commands_before"].dump()==report["commands_after"].dump(),"C6 focus changed full legal/command state");
         int enter=0,leave=0,respond=0;const J &observed=host.effects["c6_focus_lua_events"];
@@ -302,6 +331,18 @@ void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface) {
         report["post_focus_full_set"]=respond ? "natural post-focus request/response observed" : "no post-focus request/response observed; none synthesized";
         report["downstream_counts"]=numbers(enter,leave,respond);report["status"]="PASS integrated behavior; visual review pending";
     } catch(const std::exception &e) {report["status"]="BLOCKED";report["reason"]=e.what();}
+    if(report["loop_started_qpc"].type==J::Number) {
+        double finished=host.camera3d.clock.sample();
+        if(report["elapsed_seconds"].type!=J::Number) report["elapsed_seconds"]=finished-report["loop_started_qpc"].num();
+        report["final_distance"]=host.camera3d.distance();
+        if(!report["iteration_timings"].a.empty()) {
+            J &last=report["iteration_timings"].a.back();std::string interrupted=last["active_stage"].str();
+            if(!last["completed"].boolean() && !interrupted.empty()) {
+                last["seconds"][interrupted]=finished-last["stage_started_qpc"].num();
+                last["elapsed_seconds"]=finished-last["started_qpc"].num();last["failed_stage"]=interrupted;
+            }
+        }
+    }
     host.providerState["c6_focus_observe"]=false;
     report["initial_raw_event_count"]=(unsigned)observedStart;report["steps"]=host.camera3d.history;report["requests"]=host.effects["c6_focus_requests"];report["lua_events"]=host.effects["c6_focus_lua_events"];
     report["native_requests"]=J::array();for(size_t i=requestStart;i<host.effects["native_event_requests"].a.size();++i) report["native_requests"].add(host.effects["native_event_requests"][i]);
