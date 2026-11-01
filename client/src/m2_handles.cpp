@@ -65,6 +65,35 @@ static void disabled(UI &ui, Node *n, bool value) {
     if (value && n->hover) { n->hover = false; n->armed = false; n->trackingRight = n->trackingMiddle = false; }
     if (changed && n->type == "Slider") n->renderObservation["pointer_reevaluation_requested"] = true;
 }
+void c6RefreshAnchor(LuaHost &host,Node *n,const J &camera) {
+    const J position=n->worldAnchor["world_position"];
+    const J &copies=camera["copy_translations"];
+    require(camera["render_in_world"].type==J::Bool,"C6 explicit anchor render branch required");
+    J candidates=J::array();
+    for(size_t i=0;i<copies.a.size();++i) {
+        require(copies[i].a.size()==3,"C6 supplied anchor copy translation");J translated=J::array();
+        for(int c=0;c<3;++c) translated.add(position[c].num()+copies[i][c].num());
+        candidates.add(c6Project(translated,camera["view"],camera["projection"],camera["viewport"]));
+    }
+    J projected=c6Anchor(candidates,camera["viewport"],camera["extents"]);projected["visited_screen_positions"]=candidates;
+    projected["render_in_world"]=camera["render_in_world"];projected["render_position"]=n->worldAnchor["render_position"];
+    if(camera["render_in_world"].boolean() && !projected["culled"].boolean()) {
+        projected["render_position"]=J::array();int copy=(int)projected["last_visible"].num();
+        for(int c=0;c<3;++c) projected["render_position"].add(position[c].num()+copies[copy][c].num());
+    }
+    n->renderObservation["anchor_projection"]=projected;
+    n->worldAnchor=projected;n->worldAnchor["qualified"]=true;n->worldAnchor["world_position"]=position;
+    n->worldAnchor["camera_generation"]=camera["generation"].num();
+    n->renderObservation["projected_position"]=projected["screen_position"];
+    host.ui.setControlOffset(n,Vec(projected["screen_position"][0].num(),projected["screen_position"][1].num()));
+}
+void c6RefreshAnchors(LuaHost &host,Node *n,const J &camera,unsigned generation) {
+    if(!n || !n->alive) return;
+    if(n->type=="WorldAnchor" && n->worldAnchor["qualified"].boolean() && n->worldAnchor.has("camera_generation") &&
+        n->worldAnchor["camera_generation"].num()!=generation) c6RefreshAnchor(host,n,camera);
+    for(size_t i=0;i<n->children.size();++i) c6RefreshAnchors(host,n->children[i],camera,generation);
+    for(size_t i=0;i<n->chrome.size();++i) c6RefreshAnchors(host,n->chrome[i],camera,generation);
+}
 int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &method) {
     UI &ui = host.ui;
     if (method == "SetWorldPosition" || method == "SetWorldPositionVal" || method == "SetHexPosition") {
@@ -110,22 +139,8 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
                 n->worldAnchor["render_in_world"]=host.providerState["world_anchor_projection"]["render_in_world"].boolean();
             }
             if (projection.type==J::Null && host.providerState["loaded_state"]["render_mode"].num()==1 && host.providerState.has("world_anchor_3d_projection")) {
-                const J &camera=host.providerState["world_anchor_3d_projection"],&copies=camera["copy_translations"];
-                require(camera["render_in_world"].type==J::Bool,"C6 explicit anchor render branch required");
-                J candidates=J::array();
-                for(size_t i=0;i<copies.a.size();++i) {
-                    require(copies[i].a.size()==3,"C6 supplied anchor copy translation");J translated=J::array();
-                    for(int c=0;c<3;++c) translated.add(position[c].num()+copies[i][c].num());
-                    candidates.add(c6Project(translated,camera["view"],camera["projection"],camera["viewport"]));
-                }
-                J projected=c6Anchor(candidates,camera["viewport"],camera["extents"]);projected["visited_screen_positions"]=candidates;
-                projected["render_in_world"]=camera["render_in_world"];projected["render_position"]=n->worldAnchor["render_position"];
-                if(camera["render_in_world"].boolean() && !projected["culled"].boolean()) {
-                    projected["render_position"]=J::array();int copy=(int)projected["last_visible"].num();
-                    for(int c=0;c<3;++c) projected["render_position"].add(position[c].num()+copies[copy][c].num());
-                }
-                projection=projected["screen_position"];n->renderObservation["anchor_projection"]=projected;
-                n->worldAnchor=projected;n->worldAnchor["qualified"]=true;n->worldAnchor["world_position"]=position;
+                c6RefreshAnchor(host,n,host.providerState["world_anchor_3d_projection"]);
+                projection=n->worldAnchor["screen_position"];
             }
             require(projection.a.size() == 2, "CL-C4G-WORLD-C6: world anchor stored; projection/visibility provider unavailable");
             n->renderObservation["projected_position"] = projection; ui.setControlOffset(n, Vec(projection[0].num(), projection[1].num()));

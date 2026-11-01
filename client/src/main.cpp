@@ -156,6 +156,7 @@ int main(int argc, char **argv) {
                     "caught postinit error is reported, consumed and does not prevent update or children");
                 coldLua.evaluate(cold,"ContextPtr:ClearUpdate(); ContextPtr.PostInitTestLog=nil; return nil");
                 coldLua.evaluate(postChild,"ContextPtr:ClearUpdate(); return nil");
+                c6CameraSelfTest(coldLua);
             }
             c4pSelfTest(ui);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));

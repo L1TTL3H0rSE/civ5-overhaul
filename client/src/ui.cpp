@@ -325,7 +325,7 @@ UI::UI(Vfs &v, double w, double h, double s, bool resources)
       leaderRoot(NULL), tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
       tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
     animationEvents = J::array();
-    focus = NULL;
+    focus = rightCapture = NULL;
     if (resources) {
         const J &resourceProfile = vfs.profile;
         if (resourceProfile.type != J::Null) {
@@ -886,6 +886,7 @@ void UI::destroy(Node *n) {
     if (!n->alive)
         return;
     if (focus == n) focus = NULL;
+    if (rightCapture == n) rightCapture = NULL;
     if (!n->luaFailed && hooks && n->handlers.count("shutdown"))
         hooks->invoke(n, n->handlers["shutdown"], J::array());
     for (size_t i = 0; i < n->children.size(); ++i)
@@ -1046,6 +1047,13 @@ bool UI::input(Node *n, unsigned msg, int wp, int lp) {
     return false;
 }
 bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
+    bool entry=n==root || (!popups.empty() && n==popups[0].first);
+    if(entry && msg==WM_RBUTTONDOWN) rightCapture=NULL;
+    struct ReleaseRight {
+        Node **capture;
+        explicit ReleaseRight(Node **value) : capture(value) {}
+        ~ReleaseRight() { if(capture) *capture=NULL; }
+    } release(entry && msg==WM_RBUTTONUP ? &rightCapture : NULL);
     if (!n->visible())
         return false;
     // Match draw traversal: ordinary containers do not clip their children.
@@ -1081,6 +1089,16 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
     }
     if (vfs.profile["play"].boolean() && !m2DrawIncluded(*this,n)) return false;
     if (n->button() && !n->disabled) {
+        if(msg==WM_RBUTTONDOWN && inside) { rightCapture=n;return true; }
+        if(msg==WM_RBUTTONUP && inside) {
+            if(rightCapture==n && hooks && n->callbacks.count(2)) {
+                J a=J::array();a.add(n->void1);a.add(n->void2);
+                J control=J::object();control["control"]=n->id;a.add(control);
+                a.add(p.x-n->rect.x);a.add(p.y-n->rect.y);
+                hooks->invoke(n,n->callbacks[2],a);
+            }
+            return true;
+        }
         if (msg == 513 && inside) {
             n->armed = true;
             return true;
@@ -1107,7 +1125,9 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
 }
 void windowInput(UI &ui, const MSG &message) {
     Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
-    if (message.message == WM_MOUSEMOVE || message.message == WM_LBUTTONDOWN || message.message == WM_LBUTTONUP)
+    if(message.message==WM_CANCELMODE || message.message==WM_CAPTURECHANGED) {ui.rightCapture=NULL;return;}
+    if (message.message == WM_MOUSEMOVE || message.message == WM_LBUTTONDOWN || message.message == WM_LBUTTONUP ||
+        message.message == WM_RBUTTONDOWN || message.message == WM_RBUTTONUP)
         ui.mouse(receiver, message.message, mousePoint(Vec((short)LOWORD(message.lParam), (short)HIWORD(message.lParam)), ui.scale),
             Rect(0, 0, ui.screen.x, ui.screen.y));
     else if (message.message == WM_KEYDOWN || message.message == WM_KEYUP)

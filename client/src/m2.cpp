@@ -314,6 +314,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     core.load(profile, args.find("--save")->second, args.find("--core-output")->second,
               m4AutosaveIntent(profile, args.count("--m3") != 0, getenv("CIV5_C5Q_SAVE")));
     LuaHost lua(ui);
+    lua.providerState["c6_focus_observe"]=args.count("--c6-focus-check")!=0;
     if (play) { lua.providerState["c5z_play"] = true; lua.providerState["c5o_m4"] = true; svDiskGateCached = true; }
     core.bind(lua);
     if (args.count("--m3")) lua.providerState["m3_output"] = args.find("--core-output")->second;
@@ -560,6 +561,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     if (surface.get()) {
         surface->prepare(renderer,args.find("--c6-surface-snapshot")->second,lua.providerState["c6k_height"],lua.providerState["world_anchor_3d_projection"]);
         renderer.probe["world"]=surface->report;
+        lua.camera3d.connect(lua.providerState["world_anchor_3d_projection"],lua.providerState["world_basis"],lua.providerState["c6k_height"]);
     }
     renderer.probe["event_order"] = "own lifecycle candidate; native first-frame sequence NOT VERIFIED";
     renderer.probe["frames"] = J::array();
@@ -567,6 +569,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     for (int i = 0; i < (play ? 1 : 3); ++i) {
         if (!play) Sleep(600);
         double now = seconds();
+        if(surface.get()) { surface->validate(lua);lua.camera3d.step(lua); }
         ui.tick(ui.root, now-previous); previous = now;
         lua.pumpCoreCallbacks(true);
         try { lua.pump(); } catch (const std::exception &e) { ui.issue("M2 event queue", e.what(), ui.root); }
@@ -588,6 +591,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
         if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
     }
+    if(args.count("--c6-focus-check")) c6FocusCheck(ui,lua,renderer,*surface);
     diagnostics(ui, lua);
     if (args.count("--m3")) {
         require(!strategicView && args.count("--m2-resume"), "M3 requires an original-UI interactive resume");

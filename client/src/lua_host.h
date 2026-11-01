@@ -1,6 +1,7 @@
 #pragma once
 #include "ui.h"
 #include "database.h"
+#include "c6_camera.h"
 extern "C" {
 #include <lauxlib.h>
 #include <lua.h>
@@ -54,6 +55,7 @@ class LuaHost : public Hooks {
 
   public:
     UI &ui;
+    C6Camera camera3d;
     lua_State *state;
     // Non-null only inside the bounded native AI-progress callback. Nested UI
     // listeners must stay on that coroutine and its native instruction budget.

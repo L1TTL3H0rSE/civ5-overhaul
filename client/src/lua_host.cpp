@@ -790,6 +790,7 @@ void LuaHost::dispatchEvent(const std::string &name, const J &args) {
     }
 }
 void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first, Node *local) {
+    c6ObserveLuaEvent(*this,L,name,first);
     int arguments = lua_gettop(L) - first + 1;
     J trace = J::object(); trace["event"] = name; trace["stage"] = "synchronous LuaEvents";
     trace["sequence"] = sequence++; trace["args"] = J::array();

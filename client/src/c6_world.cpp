@@ -114,6 +114,40 @@ J c6Project(const J &world,const J &view,const J &projection,const J &viewport) 
     J clip=transform(world,multiply(Matrix(view),Matrix(projection)));double w=clip[3].num();require(w!=0,"C6 zero clip W");
     return numbers((1+clip[0].num()/w)*viewport[0].num()/2,(1-clip[1].num()/w)*viewport[1].num()/2,clip[2].num()/w);
 }
+J c6CameraView(const J &pose) { return inverse(Matrix(pose),true).json(); }
+J c6CameraBounds(const J &camera,const J &basis,const J &previous) {
+    require(previous.a.size()==16 && basis["orientation"].str()=="identity" && basis["mode"].num()==0,
+        "C6 bounds require all retained words and the qualified no-wrap orientation");
+    require(camera["copy_translations"].a.size()==1 && camera["copy_translations"][0].dump()=="[0,0,0]",
+        "C6 bounds only one ordinary camera image is qualified");
+    Matrix p(camera["projection"]),v(camera["view"]); double planes[6][4];
+    for(int i=0;i<6;++i) {
+        double plane[4],length=0; int column=i<2 ? 2 : i<4 ? 0 : 1;
+        for(int j=0;j<4;++j) { plane[j]=i==1 ? p.m[j][2] : p.m[j][3]+(i==0 || i==2 || i==5 ? -1 : 1)*p.m[j][column];
+            if(j<3) length+=plane[j]*plane[j]; }
+        length=sqrt(length);require(length>0,"C6 bounds degenerate plane");
+        for(int j=0;j<4;++j) plane[j]=f32(plane[j]/length);
+        for(int j=0;j<4;++j) { double x=0;for(int k=0;k<4;++k) x+=plane[k]*v.m[j][k];planes[i][j]=f32(x); }
+    }
+    double lo[2]={DBL_MAX,DBL_MAX},hi[2]={-DBL_MAX,-DBL_MAX};
+    for(int side=2;side<4;++side) for(int edge=4;edge<6;++edge) for(int height=0;height<2;++height) {
+        const double *a=planes[side],*b=planes[edge]; double det=a[0]*b[1]-a[1]*b[0];
+        require(fabs(det)>=f32(.0001),"C6 bounds singular intersection is outside qualification");
+        double z=height ? 127.5 : 0,da=-a[2]*z-a[3],db=-b[2]*z-b[3];
+        double point[2]={f32((da*b[1]-a[1]*db)/det),f32((a[0]*db-da*b[0])/det)};
+        for(int j=0;j<2;++j) {lo[j]=std::min(lo[j],point[j]);hi[j]=std::max(hi[j],point[j]);}
+    }
+    J out=previous; Matrix forward(basis["forward"]);
+    for(int endpoint=0;endpoint<2;++endpoint) {
+        J raster=J::array();const double *xy=endpoint ? hi : lo;
+        for(int j=0;j<2;++j) raster.add(f32(f32(xy[j]+f32(basis["extent"][j].num()*.5))*f32(1/basis["scales"][j].num())));
+        raster.add(0);raster.add(1);J cube=transform(raster,forward,true);cube.a.resize(3);
+        J grid=c6Grid(c6RoundCube(cube));
+        for(int j=0;j<2;++j) { double limit=basis["padded_grid"][j].num()-4;
+            out[endpoint*8+j]=std::max(0.,std::min(limit,grid[j].num()+(endpoint ? 2 : -2))); }
+    }
+    return out;
+}
 J c6Unproject(const J &point,const J &view,const J &projection) {
     J world=transform(point,inverse(multiply(Matrix(view),Matrix(projection))));double w=world[3].num();require(w!=0,"C6 zero unprojected W");return numbers(world[0].num()/w,world[1].num()/w,world[2].num()/w);
 }

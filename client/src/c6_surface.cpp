@@ -151,6 +151,7 @@ struct SavedState {
 };
 }
 void c6SurfaceOptions(const std::map<std::string,std::string> &args,const J &profile,Vec physical) {
+    require(!args.count("--c6-focus-check") || args.count("--c6-surface-snapshot"),"C6 focus check requires the qualified terrain path");
     if(!args.count("--c6-surface-snapshot")) return;
     require(args.count("--m2") && args.count("--m2-resume"),"C6 surface requires explicit static --m2 --m2-resume");
     const char *forbidden[]={"--m3","--m4","--m4-generation","--play","--sv","--sv-camera","--sv-loaded","--sv-live","--sv-command-check","--sv-click-test","--cl5-command-check","--cl6-provider-check","--core-only","--self-test","--hud-legend"};
@@ -158,7 +159,7 @@ void c6SurfaceOptions(const std::map<std::string,std::string> &args,const J &pro
     require(args.find("--c6-surface-snapshot")->second!="1" && !args.find("--c6-surface-snapshot")->second.empty(),"C6 surface directory required");
     require(physical.x==1914 && physical.y==1051 && profile["launcher_settings"]["launcher"]["scale"].str()=="1","C6 surface measured viewport/scale required");
 }
-C6Surface::C6Surface() : vs(NULL),ps(NULL),layout(NULL),vertices(NULL),camera(NULL),depth(NULL),raster(NULL),count(0) {}
+C6Surface::C6Surface() : vs(NULL),ps(NULL),layout(NULL),vertices(NULL),camera(NULL),cameraReadback(NULL),depth(NULL),raster(NULL),count(0) {}
 C6Surface::~C6Surface() { for(size_t i=resources.size();i>0;--i) resources[i-1]->Release(); }
 void C6Surface::initialize(Renderer &renderer) {
     require(renderer.width==1914 && renderer.height==1051 && renderer.scale==1,"C6 surface renderer dimensions");
@@ -213,14 +214,18 @@ void C6Surface::prepare(Renderer &renderer,const std::string &directory,const J 
     D3D11_BUFFER_DESC bd={};bd.Usage=D3D11_USAGE_IMMUTABLE;D3D11_SUBRESOURCE_DATA init={};
     if(count) { bd.ByteWidth=count*sizeof(Vertex);bd.BindFlags=D3D11_BIND_VERTEX_BUFFER;init.pSysMem=&mesh[0];hr(renderer.device->CreateBuffer(&bd,&init,&vertices),"clipped vertices");keep(vertices); }
     float matrices[32];for(int m=0;m<2;++m) for(int r=0;r<4;++r) for(int c=0;c<4;++c) matrices[16*m+4*r+c]=(float)projection[m ? "projection" : "view"][r][c].num();
-    bd.ByteWidth=sizeof(matrices);bd.BindFlags=D3D11_BIND_CONSTANT_BUFFER;init.pSysMem=matrices;hr(renderer.device->CreateBuffer(&bd,&init,&camera),"camera");keep(camera);
+    bd.Usage=D3D11_USAGE_DEFAULT;bd.ByteWidth=sizeof(matrices);bd.BindFlags=D3D11_BIND_CONSTANT_BUFFER;init.pSysMem=matrices;
+    hr(renderer.device->CreateBuffer(&bd,&init,&camera),"camera");keep(camera);
+    bd.Usage=D3D11_USAGE_STAGING;bd.BindFlags=0;bd.CPUAccessFlags=D3D11_CPU_ACCESS_READ;
+    hr(renderer.device->CreateBuffer(&bd,NULL,&cameraReadback),"camera readback");keep(cameraReadback);
     binding=qualified;this->projection=projection;report["status"]="qualified diagnostic surface";report["source_triangles"]=8192;report["clipped_triangles"]=count/3;report["inset"]=inset;report["component_error_bound"]=map.error;
     report["sample_step"]=8;report["index_step"]=1;report["camera"]=projection["fixture"];report["visibility"]="CPU clipped visible cube interiors; diagnostic inset, native FOW unknown";
     report["material"]="diagnostic interpolated height grayscale; native material/lighting unknown";
 }
-void C6Surface::draw(Renderer &renderer,LuaHost &lua) {
-    require(renderer.width==1914 && renderer.height==1051 && renderer.scale==1 && lua.providerState["world_anchor_3d_projection"].dump()==projection.dump(),"C6 surface viewport/camera changed");
+void C6Surface::validate(LuaHost &lua) const {
     require(lua.coreHandle && lua.coreFailure.empty(),"C6 surface live core unavailable");
+    require(lua.providerState["loaded_state"]["render_mode"].num(-1)==1,"C6 surface ordinary camera mode changed");
+    if(lua.camera3d.connected) require(lua.providerState["world_basis"].dump()==lua.camera3d.basis.dump(),"C6 focus world basis changed");
     auto legal=(decltype(&civ5core_legal_commands))GetProcAddress(GetModuleHandleA("civ5core64.dll"),"civ5core_legal_commands");
     require(legal!=NULL,"C6 surface live legal reader missing");const char *text=legal(lua.coreHandle);require(text!=NULL,"C6 surface live legal unavailable");
     guard(binding,parseJson(text),lua.providerState,lua.effects,!lua.pending.empty());
@@ -229,6 +234,25 @@ void C6Surface::draw(Renderer &renderer,LuaHost &lua) {
     require(viewer["player"].num(-1)==0 && viewer["team"].num(-1)==0 && viewer["blocker"].num(-1)==2,"C6 surface viewer/production changed");
     text=legal(lua.coreHandle);require(text!=NULL,"C6 surface live legal unavailable after viewer read");
     guard(binding,parseJson(text),lua.providerState,lua.effects,!lua.pending.empty());
+}
+void C6Surface::draw(Renderer &renderer,LuaHost &lua) {
+    require(renderer.width==1914 && renderer.height==1051 && renderer.scale==1,"C6 surface viewport changed");
+    validate(lua);
+    const J &shared=lua.providerState["world_anchor_3d_projection"];
+    if(lua.camera3d.connected) {
+        require(lua.camera3d.binding.dump()==binding.dump() && lua.camera3d.current.dump()==shared.dump(),"C6 surface shared camera/binding changed");
+        require(shared["viewport"].dump()=="[1914,1051]" && shared["projection"].dump()==lua.camera3d.initial["projection"].dump(),
+            "C6 focus does not qualify viewport/projection changes");
+    } else require(shared.dump()==projection.dump(),"C6 surface disconnected camera changed");
+    float matrices[32];for(int m=0;m<2;++m) for(int r=0;r<4;++r) for(int c=0;c<4;++c)
+        matrices[16*m+4*r+c]=(float)shared[m ? "projection" : "view"][r][c].num();
+    if(shared.dump()!=projection.dump()) { renderer.context->UpdateSubresource(camera,0,NULL,matrices,0,0);projection=shared; }
+    renderer.context->CopyResource(cameraReadback,camera);D3D11_MAPPED_SUBRESOURCE mapped;
+    hr(renderer.context->Map(cameraReadback,0,D3D11_MAP_READ,0,&mapped),"camera readback map");
+    bool equal=memcmp(mapped.pData,matrices,sizeof(matrices))==0;
+    Bytes actual((Byte*)mapped.pData,(Byte*)mapped.pData+sizeof(matrices));renderer.context->Unmap(cameraReadback,0);
+    require(equal,"C6 GPU and shared camera matrix mismatch");
+    report["camera_generation"]=lua.camera3d.generation;report["camera_buffer_sha256"]=hash(actual);report["current_camera"]=shared;
     SavedState saved(renderer.context);ID3D11DeviceContext *c=renderer.context;
     D3D11_VIEWPORT viewport={0,0,1914,1051,0,1};UINT stride=sizeof(Vertex),offset=0;
     c->OMSetRenderTargets(1,&renderer.target,depth);c->OMSetDepthStencilState(NULL,0);c->OMSetBlendState(NULL,NULL,0xffffffff);

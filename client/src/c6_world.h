@@ -30,4 +30,8 @@ class LuaHost;
 struct Node;
 J c6MeasuredWorldTuple(LuaHost &host, const J &cube, lua_State *L, Node *context);
 J c6MeasuredCamera(const J &binding, double physicalW, double physicalH);
+J c6CameraView(const J &pose);
+J c6CameraBounds(const J &camera, const J &basis, const J &previous);
+void c6RefreshAnchor(LuaHost &host, Node *node, const J &camera);
+void c6RefreshAnchors(LuaHost &host, Node *node, const J &camera, unsigned generation);
 }

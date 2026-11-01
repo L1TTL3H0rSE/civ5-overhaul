@@ -163,6 +163,7 @@ class UI {
     Node *root;
     Node *leaderRoot;
     Node *focus;
+    Node *rightCapture;
     Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget;
     std::map<std::string, Node *> tooltipTypes;
     J tooltipRefresh;
