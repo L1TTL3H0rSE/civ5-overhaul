@@ -35,6 +35,27 @@ next provider frontier are listed in [c2b-unresolved.md](../c2b-unresolved.md).
 
 ## C2f addendum — C3e-03 bounded map preview, 10 October 2026
 
+### Explicit relocation of a saved map identifier, 1 November
+
+The remote M2 run reached `GameMenu` with `PreGame.GetMapScript()` returning
+the original absolute map path from the unchanged save. It is outside the new
+machine's DATA roots. Relocating profile settings does not change this core value.
+An optional `provider_state.map_source_bindings` object may bind that exact
+saved identifier to `{path, bytes, sha256}` for a declared `game/`, `mods/` or
+`user/` DATA key. This is an explicit own-client portability adapter, not a
+claim about native path aliasing. Use it only for absolute inputs outside the
+current DATA roots; normal in-root and relative reads retain their behavior.
+Unknown saved identifiers still fail. Do not infer aliases from basenames,
+search disks, rewrite saves/core state, or replace the real decoder with a
+header fixture. Reject malformed bindings, traversal/absolute target keys,
+wrong size/hash and unavailable bound files before decoding their bytes.
+Keep both the requested identifier and resolved DATA key in `map_reads`.
+The `.lua` zero-result shortcut and ordinary missing-file nil remain unchanged.
+Acceptance covers a real relocated `EuroGiant.Civ5Map` GameMenu consumer plus
+unknown identifier, wrong bytes/hash, missing file and invalid-target refusals.
+The existing source is 322258 bytes, SHA256
+`cef5c38ba72832794fc33b38c45a10e9d6cedbd336e81066f49eb0a0f5c6a033`.
+
 Rules 15-24 resolve the valid installed-map subset of rules 10/11/14. They do
 not establish active owner DLL/cache lifetime or every damaged/legacy format.
 The EXE supplies the Lua entry point and `.lua` shortcut; the preview mapping
