@@ -1,5 +1,6 @@
 #include "lua_host.h"
 #include <limits.h>
+#include <float.h>
 namespace c3 {
 static Node *eventContext(LuaHost &host,lua_State *L) {
     for(auto it=host.contexts.begin();it!=host.contexts.end();++it) {
@@ -38,7 +39,7 @@ static J queryValue(LuaHost &host,lua_State *L,int index) {
     if(type==LUA_TBOOLEAN) value["value"]=lua_toboolean(L,index)!=0;
     else if(type==LUA_TNUMBER) {
         double number=lua_tonumber(L,index);
-        if(std::isfinite(number)) value["value"]=number;else value["nonfinite"]=true;
+        if(_finite(number)) value["value"]=number;else value["nonfinite"]=true;
     } else if(type==LUA_TSTRING) {
         size_t size=0;const char *text=lua_tolstring(L,index,&size);value["value"]=std::string(text,std::min(size,(size_t)1024));
         if(size>1024) {value["truncated"]=true;host.effects["c4l_query_observation"]["overflow"]=true;}
