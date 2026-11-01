@@ -128,6 +128,7 @@ struct Node {
 struct Hooks {
     virtual ~Hooks() {}
     virtual J invoke(Node *, int, const J &) = 0;
+    virtual void releaseCallback(int) {}
     virtual void initialize(Node *) = 0;
     virtual void cleanup(Node *) = 0;
 };

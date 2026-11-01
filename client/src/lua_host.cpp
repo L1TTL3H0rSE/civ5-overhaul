@@ -667,6 +667,9 @@ J LuaHost::invoke(Node *n, int ref, const J &args) {
     m2Trace(*this, "callback exit", calls[index]);
     return result;
 }
+void LuaHost::releaseCallback(int ref) {
+    luaL_unref(state, LUA_REGISTRYINDEX, ref);
+}
 void LuaHost::cleanup(Node *n) {
     if (nativeEnabled() && n->isContext()) {
         J row = J::object(); row["context"] = n->instance; row["sequence"] = sequence++;
@@ -1219,6 +1222,7 @@ int LuaHost::dispatch(lua_State *L, Node *n, const std::string &name) {
         }
         if (method == "SetShowHideHandler" || method == "SetInputHandler" || method == "SetUpdate" || method == "SetPostInit" ||
             method == "SetShutdown" || method == "SetShutdownHandler" || method == "ClearUpdate") {
+            if (method == "SetPostInit") require(lua_isfunction(L, at) != 0, "postinit handler must be function");
             std::string slot = method == "SetShowHideHandler"                     ? "show"
                                : method == "SetInputHandler"                      ? "input"
                                : method == "SetUpdate" || method == "ClearUpdate" ? "update"

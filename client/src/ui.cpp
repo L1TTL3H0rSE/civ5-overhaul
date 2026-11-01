@@ -1008,6 +1008,15 @@ void UI::tick(Node *n, double delta) {
         try { stepAnimation(n, (float)delta); n->animationFailure.clear(); }
         catch (const std::exception &e) { n->animationFailure = e.what(); issue("animation step", e.what(), n); }
     }
+    if (!n->luaFailed && hooks && n->isContext() && n->handlers.count("postinit")) {
+        hooks->invoke(n, n->handlers["postinit"], J::array());
+        // POSTINIT-05 / Q-114: clear the current slot after the call, including a self-replacement.
+        std::map<std::string, int>::iterator pending = n->handlers.find("postinit");
+        if (pending != n->handlers.end()) {
+            hooks->releaseCallback(pending->second);
+            n->handlers.erase(pending);
+        }
+    }
     if (!n->luaFailed && hooks && n->handlers.count("update")) {
         J a = J::array();
         a.add(delta);
@@ -1569,7 +1578,7 @@ void uiSelfTest() {
     require(observation["offset"].dump() == "[3,4]" && observation["anchor"].str() == "C,T" &&
             observation["anchor_outside"].dump() == "[0,1]" && observation["render_observation"].type == J::Null,
             "layout dump preserves actual inputs and does not invent a draw");
-    ui.root->handlers["show"] = ui.root->handlers["shutdown"] = ui.root->handlers["update"] = 1;
+    ui.root->handlers["show"] = ui.root->handlers["shutdown"] = ui.root->handlers["update"] = ui.root->handlers["postinit"] = 1;
     ui.initialize(ui.root);
     ui.initialize(ui.root);
     ui.tick(ui.root, 0.5);
