@@ -10,7 +10,7 @@ import shutil
 import subprocess
 
 from c4b_profile import identity, OUT, REPO
-from sv_gate import C4P, disk_gate
+from sv_gate import C4P, PLAY, disk_gate
 
 STORAGE = Path(str(OUT) if C4P
                else 'D:/civ5-c6b-20261011-relaunch/runs' if REPO.name == 'civ5-c6b'
@@ -21,7 +21,7 @@ STORAGE = Path(str(OUT) if C4P
                else 'D:/' + REPO.name + '-20261011/runs')
 C4P_RUNS = Path(os.environ.get('CIV5_CLIENT_RUNS_ROOT', 'E:/civ5-c4p-20261016/runs'))
 if C4P:
-    assert C4P_RUNS.resolve().drive.upper() == 'E:', 'private runs require E:'
+    assert C4P_RUNS.resolve().drive.upper() in (('D:', 'E:') if PLAY else ('E:',)), 'private runs require the qualified storage drive'
 
 
 def private_path(path):
@@ -58,7 +58,7 @@ def large_directory(path):
     relative = path.relative_to(OUT)
     assert '..' not in relative.parts and relative.parts, 'private output path required'
     if C4P:
-        assert path.resolve().drive.upper() == 'E:'
+        assert path.resolve().drive.upper() in (('D:', 'E:') if PLAY else ('E:',))
         if OUT == OUT.resolve():
             assert not path.exists(), 'fresh run directory required'
             disk_gate('prepare resolved private run: ' + str(relative))

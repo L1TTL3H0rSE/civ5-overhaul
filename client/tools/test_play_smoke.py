@@ -3,12 +3,13 @@ import copy
 import hashlib
 from pathlib import Path
 from types import SimpleNamespace
+from tempfile import TemporaryDirectory
 import unittest
 from unittest import mock
 
 import json
 
-from play_smoke import Window, admission, play_command, repeat_equal, unit_order, verified_bundle_identity
+from play_smoke import Window, admission, play_command, repeat_equal, run_pass, unit_order, verified_bundle_identity
 
 
 class InputTests(unittest.TestCase):
@@ -65,6 +66,21 @@ class CommandTests(unittest.TestCase):
         self.assertNotIn('--bundle-dir', command)
         self.assertEqual(command[command.index('--memory-cap-mb') + 1], '8192')
 
+    def test_fresh_data_root_reaches_launcher_and_retains_early_failure(self):
+        with TemporaryDirectory() as temporary:
+            self.args.data = Path(temporary) / 'new' / 'play'
+            self.args.label = 'fresh'
+            process = mock.Mock(returncode=1)
+            process.poll.return_value = 1
+            with mock.patch('play_smoke.play_command', return_value=(['launcher'], 'cl30-r1')), \
+                    mock.patch('play_smoke.verified_bundle_identity', return_value={}), \
+                    mock.patch('play_smoke.subprocess.Popen', return_value=process) as launch:
+                result = run_pass(self.args, 'pass1', [], mock.Mock())
+            launch.assert_called_once()
+            self.assertTrue((self.args.data / 'smoke-fresh-pass1.log').is_file())
+            self.assertEqual(result['play_exit'], 1)
+            self.assertIn('before the window published its state', result['error'])
+
     def test_explicit_bundle_and_candidate_keep_their_paths(self):
         for bundle, folder, flag, value in [('cl30-r1', None, '--bundle', 'cl30-r1'),
                 (None, Path('E:/candidate/cl30-c5z-header'), '--bundle-dir', str(Path('E:/candidate/cl30-c5z-header')))]:
@@ -75,6 +91,16 @@ class CommandTests(unittest.TestCase):
                 self.assertEqual(tag, folder.name if folder else bundle)
                 self.assertEqual(command[command.index(flag) + 1], value)
                 self.assertEqual(command[command.index('--save') + 1], 'Chosen')
+
+    def test_portable_inputs_and_3d_reach_both_launcher_passes(self):
+        self.args.bundle_dir = Path('D:/bundles/cl30-r1')
+        self.args.play_3d = True
+        for key in ('source_runtime', 'owner_save', 'user_settings', 'install', 'mods'):
+            setattr(self.args, key, Path('D:/frozen') / key)
+        command, _ = play_command(self.args, [])
+        self.assertIn('--play-3d', command)
+        for key in ('source_runtime', 'owner_save', 'user_settings', 'install', 'mods'):
+            self.assertEqual(command[command.index('--' + key.replace('_', '-')) + 1], str(getattr(self.args, key)))
 
     def test_bundle_identity_verifies_and_excludes_path(self):
         manifest = b'abc  civ5core64.dll\ndef  r1_lua.dll\n'

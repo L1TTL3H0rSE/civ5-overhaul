@@ -9,7 +9,7 @@ game (default): the client window opens at the original MainMenu (Single Player 
          loads that published save directly; --save PATH.Civ5Save imports a Civ5 save once and loads it. The first
          preparation adds the owner's private import to Load Game. No frames are written.
 measure: the C5u/C5v measurement path (--m2 --m2-resume --m3 --sv-camera) on the owner's save copy (frames, checkpoints).
-Everything is written under DATA\\BUNDLE (E:); client/out of this checkout becomes a junction to DATA\\BUNDLE\\out.
+Everything is written under DATA\\BUNDLE (D: or E:); client/out of this checkout becomes a junction to DATA\\BUNDLE\\out.
 """
 import argparse
 import hashlib
@@ -62,7 +62,7 @@ def junction(out):
         print('client/out re-pointed from', link.resolve(), flush=True)
         os.rmdir(link)  # the junction only
     else:
-        assert not link.exists(), 'STOP client/out is a real directory; rename or remove it once (play keeps its data on E:)'
+        assert not link.exists(), 'STOP client/out is a real directory; preserve it before choosing a private play data root'
     out.mkdir(parents=True, exist_ok=True)
     subprocess.run(['cmd', '/c', 'mklink', '/J', str(link), str(out)], check=True, capture_output=True)
 
@@ -81,20 +81,28 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--bundle', help='engine bundle tag in E:\\civ5-bundles (default: highest clNN, then highest -rN revision)')
-    selection.add_argument('--bundle-dir', type=Path, help='explicit verified candidate bundle directory on E:')
-    parser.add_argument('--data', type=Path, default=Path('E:/civ5-play'), help='data root on E: (default E:\\civ5-play)')
+    selection.add_argument('--bundle-dir', type=Path, help='explicit verified bundle directory on D: or E:')
+    parser.add_argument('--data', type=Path, default=Path('E:/civ5-play'), help='data root on D: or E: (default E:\\civ5-play)')
+    parser.add_argument('--source-runtime', type=Path, help='existing qualified preparation inputs (profiles, frozen sources and databases)')
+    parser.add_argument('--owner-save', type=Path, help='existing qualified private T128 import copy for first preparation')
+    parser.add_argument('--user-settings', type=Path, help='existing qualified UserSettings.ini copy (read-only)')
+    parser.add_argument('--install', type=Path, help='existing game DATA root (read-only)')
+    parser.add_argument('--mods', type=Path, help='existing MODS root (read-only)')
     parser.add_argument('--saves', type=Path, help='private save root (default DATA\\saves)')
     parser.add_argument('--save', help='load this save: a published save name, or a path to a .Civ5Save to import')
     parser.add_argument('--mode', choices=('game', 'measure'), default='game')
+    parser.add_argument('--play-3d', action='store_true', help='opt in to the client playable 3D world')
     parser.add_argument('--memory-cap-mb', type=int, default=8192, help='client process memory cap (decision 166)')
     args = parser.parse_args(argv)
+    if args.play_3d and args.mode != 'game':
+        parser.error('--play-3d requires --mode game')
     started = time.time()
     tag = args.bundle_dir.name if args.bundle_dir else args.bundle or latest_bundle()
     assert re.fullmatch(r'cl\d+(?:-[a-z0-9]+)*', tag), 'STOP invalid bundle tag'
     bundle = args.bundle_dir.resolve() if args.bundle_dir else BUNDLES / tag
-    assert bundle.resolve().drive.upper() == 'E:', 'bundle belongs on E:'
+    assert bundle.resolve().drive.upper() in ('D:', 'E:'), 'bundle belongs on D: or E:'
     root = (args.data / tag).resolve()
-    assert root.drive.upper() == 'E:', 'data root belongs on E: (decision 99)'
+    assert root.drive.upper() in ('D:', 'E:'), 'data root belongs on D: or E: (decision 99)'
     saves = (args.saves or args.data / 'saves').resolve()
     assert saves.drive.upper() in ('E:', 'Z:', 'D:') or saves.drive, 'private save root needs a drive'
     for kind in ('manual', 'quick', 'auto', 'imports'):
@@ -109,6 +117,11 @@ def main(argv=None):
     # Read by sv_gate/c5h_prepare/c7d_fonts at import and by the client (private save root), so set before importing them.
     os.environ.update(CIV5_PLAY_ROOT=str(root), CIV5_C5H_BUNDLE=tag, CIV5_C5H_BUNDLE_DIR=str(bundle.resolve()), CIV5_PRIVATE_SAVES=str(saves),
                       CIV5_CLIENT_MEMORY_CAP_MB=str(args.memory_cap_mb))
+    for value, variable in ((args.source_runtime, 'CIV5_C5H_SOURCE_RUNTIME'), (args.owner_save, 'CIV5_C5H_OWNER_SAVE'),
+                            (args.user_settings, 'CIV5_C5H_USER_SETTINGS'),
+                            (args.install, 'CIV5_GAME_ROOT'), (args.mods, 'CIV5_MODS_ROOT')):
+        if value is not None:
+            os.environ[variable] = str(value.resolve())
     sys.path[:0] = [str(REPO / 'client/tools'), str(REPO)]
     from asset_inventory import GAME, MODS
     from host import memory_gate
@@ -187,7 +200,8 @@ def main(argv=None):
         return code
     choice = args.save
     print('load    ', choice or 'original MainMenu -> Single Player -> Load Game', flush=True)
-    run_out, code = client('game-' + stamp, ['--m4', 'play'] + (['--play-save', choice] if choice else []), 'sv-profile.json')
+    run_out, code = client('game-' + stamp, ['--m4', 'play'] + (['--play-save', choice] if choice else []) +
+                           (['--play-3d'] if args.play_3d else []), 'sv-profile.json')
     journal = run_out / 'c5z-play-journal.jsonl'
     rows = [json.loads(line) for line in journal.read_text(encoding='utf-8').splitlines()] if journal.exists() else []
     turns = [r['turn'] for r in rows if r.get('kind') == 'turn']
