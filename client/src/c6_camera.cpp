@@ -1,4 +1,5 @@
 #include "c6_camera.h"
+#include "play3d.h"
 #include "c6_world.h"
 #include "lua_host.h"
 #include "c6_surface.h"
@@ -155,6 +156,9 @@ void c6RequireFocusMode(lua_State *L,int index) {
 }
 int c6LookAt(LuaHost &host,lua_State *L) {
     J grid=checkedPlot(L);c6RequireFocusMode(L,2);
+    if(play3d() && host.providerState["play3d"].boolean()) {
+        play3d()->focusPlot((int)grid[0].num(),(int)grid[1].num());play3d()->publish(host);return 0;
+    }
     if(!host.camera3d.graphicsReady) return 0;
     J point=c6MeasuredWorldTuple(host,c6Cube((int)grid[0].num(),(int)grid[1].num()),L,NULL);
     point=point3(point);host.camera3d.post(point);

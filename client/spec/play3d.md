@@ -1,0 +1,60 @@
+# Client-owned playable 3D surface
+
+`--play-3d` opts the existing `--m4 play` session into the client's own D3D11
+terrain style. Keep `--sv-camera <camera.json>` for the existing strategic-view
+toggle. The save, game rules, legal command admission, resource gates and original
+Lua UI remain on their existing paths. The renderer does not modify the save.
+
+The surface reads `svPlotSnapshot` after core callbacks and whenever the command,
+decision boundary, viewer or turn changes. Only current visible terrain and
+plot-type fields determine relief/material. Invisible units are already filtered
+by that query. Hidden and unexplored cells have separate neutral textures and a
+flat client-owned surface; this is not a claim of remembered terrain. A rejected
+snapshot or an unreadable/in-flight state clears the own surface and its anchors.
+
+Our original procedural texture atlas distinguishes grass, plains, desert,
+tundra, snow, coast and ocean; other terrain types use a neutral fallback. Flat
+land, hills and mountains have own centre heights of 5, 25 and 64 world units;
+water and shared tile edges use 0. Six triangular facets per hex meet at exact
+shared corners. These values do not fill in the unknown original height service.
+Simple white city/unit markers accompany the original Lua banners/flags.
+
+One float32 orthographic camera supplies the GPU matrices, Lua anchor projection,
+visibility culling and terrain triangle picking. Arrow/edge motion and mouse wheel
+operate that camera, and original `UI.LookAt` accepts the same checked core Plot
+identity before focusing it. Ordinary mode shows one canonical map image; pan is
+bounded at map edges, including on X-wrap maps. Seam-copy rendering, animated
+models, roads/rivers/features, native materials and pixel parity are not claimed.
+
+`--c6-surface-snapshot` remains the separately qualified measured diagnostic. It
+still refuses play and still requires its original save, legal phase, visibility,
+viewport and input receipts. Play3D never reads its height table or surface file.
+
+## Verification
+
+Local, lightweight only:
+
+```
+python client/tools/test_play3d_contract.py
+git diff --check
+```
+
+Remote only, after the normal gated build (all `src/*.cpp` are already included):
+
+```
+client/out/client.exe --play3d-self-test
+```
+
+That entry runs only CPU assertions: triangle pick/project/height agreement at
+multiple zoom levels, shared corners/edge heights, relief classes, refusal of
+hidden current facts, clearing and incompatible mode options. It creates no
+window and compiles no shaders. It is not evidence of a GPU render.
+
+Remote visual/game acceptance: launch the normal game with `--play-3d`; inspect
+land, mountain, hill and water textures; verify unit/city banners track pan, zoom
+and LookAt; select a visible own unit and submit one currently legal right-click
+move; verify the moved marker and banner agree with the new authoritative plot;
+verify newly hidden cells lose terrain/entities/anchors; toggle strategic view
+and back; advance through one decision/turn and save/reload through the existing
+workflow. Capture the real client and report exact build/save/run identities.
+Successful compilation or CPU tests alone do not establish this acceptance.

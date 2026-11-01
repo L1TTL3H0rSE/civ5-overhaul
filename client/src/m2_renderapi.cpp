@@ -1,3 +1,4 @@
+#include "play3d.h"
 #include "lua_host.h"
 #include "m2_surface.h"
 #include "c6_world.h"
@@ -59,7 +60,8 @@ int LuaHost::nativeRenderCall(lua_State *L, Node *node, const std::string &name)
         if (result.type==J::Null && providerState["world_basis"]["orientation"].str()=="identity") {
             if (fromHex) result=c6Grid(key);
             else if (world) {
-                J tuple=c6MeasuredWorldTuple(*this,measuredCube,L,node);
+                J tuple=play3dWorldTuple(*this,key);
+                if(tuple.type==J::Null && !providerState["play3d"].boolean()) tuple=c6MeasuredWorldTuple(*this,measuredCube,L,node);
                 if(tuple.type==J::Null) tuple=c6WorldTuple(providerState["world_basis"],key,providerState["world_terrain"]);
                 const char *fields[]={"x","y","z","w"};result=J::object();for(int i=0;i<4;++i) result[fields[i]]=tuple[i];
             } else { J cube=c6Cube((int)key[0].num(),(int)key[1].num());result=J::object();result["x"]=cube[0];result["y"]=cube[1]; }

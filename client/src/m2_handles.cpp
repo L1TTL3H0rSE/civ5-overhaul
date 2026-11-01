@@ -1,3 +1,4 @@
+#include "play3d.h"
 #include "lua_host.h"
 #include "m2_surface.h"
 #include "c6_world.h"
@@ -103,7 +104,8 @@ int nativeControlCall(LuaHost &host, lua_State *L, Node *n, const std::string &m
             J key = numbers((int)lua_tointeger(L, 2), (int)lua_tointeger(L, 3));
             position = host.providerState["world_anchor_conversions"][key.dump()];
             if (position.type==J::Null && host.providerState.has("world_basis")) {
-                position=c6MeasuredWorldTuple(host,c6Cube((int)key[0].num(),(int)key[1].num()),L,n);
+                position=play3dWorldTuple(host,c6Cube((int)key[0].num(),(int)key[1].num()));
+                if(position.type==J::Null && !host.providerState["play3d"].boolean()) position=c6MeasuredWorldTuple(host,c6Cube((int)key[0].num(),(int)key[1].num()),L,n);
                 if(position.type!=J::Null) { n->worldAnchor.o.erase("unresolved_z");n->renderObservation.o.erase("unresolved_z"); }
                 if(position.type==J::Null) position=c6WorldTuple(host.providerState["world_basis"],c6Cube((int)key[0].num(),(int)key[1].num()),host.providerState["world_terrain"]);
                 position.a.resize(3);

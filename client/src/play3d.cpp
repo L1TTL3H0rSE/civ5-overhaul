@@ -1,0 +1,259 @@
+#include "play3d.h"
+#include "c6_world.h"
+#include "lua_host.h"
+#include "sv_gate.h"
+#include <d3dcommon.h>
+#include <float.h>
+namespace c3 {
+namespace {
+Play3D *active=NULL;
+template<class T> void release(T *&p) { if(p) { p->Release();p=NULL; } }
+void hr(HRESULT h,const char *what) { require(SUCCEEDED(h),std::string("Play3D ")+what); }
+const int corners[6][3]={{2,-1,-1},{1,1,-2},{-1,2,-1},{-2,1,1},{-1,-1,2},{1,-2,1}};
+const char *materials[]={"TERRAIN_GRASS","TERRAIN_PLAINS","TERRAIN_DESERT","TERRAIN_TUNDRA","TERRAIN_SNOW","TERRAIN_COAST","TERRAIN_OCEAN"};
+const Byte colors[10][3]={{83,126,60},{159,151,77},{199,171,111},{113,128,117},{218,228,229},{51,133,155},{30,77,122},{124,122,113},{37,44,54},{18,24,33}};
+J matrix() {J m=J::array();for(int r=0;r<4;++r) m.add(numbers(r==0?1:0,r==1?1:0,r==2?1:0,r==3?1:0));return m;}
+// All terrain triangles share exact corner coordinates and z=0 at their edges.
+Play3DVertex vertex(double x,double y,double z,int material,double u,double v,double shade) {
+    Play3DVertex p={(float)x,(float)y,(float)z,(float)((material*32+1+u*29)/320.),(float)((1+v*29)/32.),(float)shade};return p;
+}
+bool barycentric(Vec p,Vec a,Vec b,Vec c,double &u,double &v) {
+    double d=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(fabs(d)<1e-9) return false;
+    u=((b.y-c.y)*(p.x-c.x)+(c.x-b.x)*(p.y-c.y))/d;
+    v=((c.y-a.y)*(p.x-c.x)+(a.x-c.x)*(p.y-c.y))/d;
+    return u>=-1e-7 && v>=-1e-7 && u+v<=1+1e-7;
+}
+// Restore every D3D slot this pass changes, including shader class instances.
+struct Saved {
+    ID3D11DeviceContext *c;ID3D11RenderTargetView *targets[8];ID3D11DepthStencilView *depth;
+    ID3D11DepthStencilState *ds;UINT stencil;ID3D11BlendState *blend;FLOAT factors[4];UINT mask;
+    ID3D11RasterizerState *rs;ID3D11InputLayout *layout;ID3D11Buffer *vb,*cb;UINT stride,offset;
+    D3D11_PRIMITIVE_TOPOLOGY topology;ID3D11VertexShader *vs;ID3D11PixelShader *ps;
+    ID3D11ClassInstance *vc[256],*pc[256];UINT nv,np;ID3D11ShaderResourceView *tex;ID3D11SamplerState *sampler;
+    explicit Saved(ID3D11DeviceContext *context):c(context),nv(256),np(256) {
+        c->OMGetRenderTargets(8,targets,&depth);c->OMGetDepthStencilState(&ds,&stencil);c->OMGetBlendState(&blend,factors,&mask);
+        c->RSGetState(&rs);c->IAGetInputLayout(&layout);c->IAGetVertexBuffers(0,1,&vb,&stride,&offset);
+        c->IAGetPrimitiveTopology(&topology);c->VSGetConstantBuffers(0,1,&cb);c->VSGetShader(&vs,vc,&nv);c->PSGetShader(&ps,pc,&np);
+        c->PSGetShaderResources(0,1,&tex);c->PSGetSamplers(0,1,&sampler);
+    }
+    ~Saved() {
+        c->OMSetRenderTargets(8,targets,depth);c->OMSetDepthStencilState(ds,stencil);c->OMSetBlendState(blend,factors,mask);
+        c->RSSetState(rs);c->IASetInputLayout(layout);c->IASetVertexBuffers(0,1,&vb,&stride,&offset);c->IASetPrimitiveTopology(topology);
+        c->VSSetConstantBuffers(0,1,&cb);c->VSSetShader(vs,vc,nv);c->PSSetShader(ps,pc,np);c->PSSetShaderResources(0,1,&tex);c->PSSetSamplers(0,1,&sampler);
+        for(int i=0;i<8;++i) release(targets[i]);release(depth);release(ds);release(blend);release(rs);release(layout);release(vb);release(cb);release(vs);release(ps);release(tex);release(sampler);
+        for(UINT i=0;i<nv;++i) release(vc[i]);for(UINT i=0;i<np;++i) release(pc[i]);
+    }
+};
+}
+Play3D *play3d() {return active;}
+Play3D::Play3D():vs(NULL),ps(NULL),layout(NULL),vertices(NULL),constants(NULL),texture(NULL),sampler(NULL),depth(NULL),raster(NULL),
+    dirty(false),terrainCount(0),lastTime(0),zoom(1.5),ready(false) {require(!active,"one Play3D session");active=this;}
+Play3D::~Play3D() {active=NULL;release(vs);release(ps);release(layout);release(vertices);release(constants);release(texture);release(sampler);release(depth);release(raster);}
+void Play3D::initialize(Renderer &r) {
+    viewport=Vec(r.width,r.height);
+    wchar_t system[MAX_PATH];require(GetSystemDirectoryW(system,MAX_PATH)>0,"Play3D compiler directory");
+    HMODULE module=LoadLibraryW((std::wstring(system)+L"\\d3dcompiler_47.dll").c_str());require(module!=NULL,"Play3D shader compiler");
+    typedef HRESULT(WINAPI *Compile)(LPCVOID,SIZE_T,LPCSTR,const D3D10_SHADER_MACRO*,ID3D10Include*,LPCSTR,LPCSTR,UINT,UINT,ID3D10Blob**,ID3D10Blob**);
+    Compile compile=(Compile)GetProcAddress(module,"D3DCompile");
+    const char *shader="cbuffer C:register(b0){row_major float4x4 view;row_major float4x4 projection;} "
+        "struct V{float3 p:POSITION;float2 uv:TEXCOORD0;float shade:TEXCOORD1;};struct P{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float shade:TEXCOORD1;};"
+        "P vertex(V i){P o;o.p=mul(mul(float4(i.p,1),view),projection);o.uv=i.uv;o.shade=i.shade;return o;}"
+        "Texture2D atlas:register(t0);SamplerState texSampler:register(s0);float4 pixel(P p):SV_TARGET{return float4(atlas.Sample(texSampler,p.uv).rgb*p.shade,1);}";
+    try {
+        require(compile!=NULL,"Play3D compiler export");
+        for(int i=0;i<2;++i) {
+            svDiskGate("Play3D shader");memoryGate("Play3D shader");ID3D10Blob *code=NULL,*errors=NULL;
+            HRESULT h=compile(shader,strlen(shader),"client-owned-play3d",NULL,NULL,i?"pixel":"vertex",i?"ps_5_0":"vs_5_0",1<<11,0,&code,&errors);
+            if(FAILED(h) && errors) fprintf(stderr,"%s\n",(char*)errors->GetBufferPointer());release(errors);
+            if(FAILED(h)) {release(code);hr(h,"compile");}
+            if(i) h=r.device->CreatePixelShader(code->GetBufferPointer(),code->GetBufferSize(),NULL,&ps);
+            else {
+                h=r.device->CreateVertexShader(code->GetBufferPointer(),code->GetBufferSize(),NULL,&vs);
+                D3D11_INPUT_ELEMENT_DESC e[]={{"POSITION",0,DXGI_FORMAT_R32G32B32_FLOAT,0,0,D3D11_INPUT_PER_VERTEX_DATA,0},
+                    {"TEXCOORD",0,DXGI_FORMAT_R32G32_FLOAT,0,12,D3D11_INPUT_PER_VERTEX_DATA,0},{"TEXCOORD",1,DXGI_FORMAT_R32_FLOAT,0,20,D3D11_INPUT_PER_VERTEX_DATA,0}};
+                if(SUCCEEDED(h)) h=r.device->CreateInputLayout(e,3,code->GetBufferPointer(),code->GetBufferSize(),&layout);
+            }
+            release(code);hr(h,"shader creation");
+        }
+    } catch(...) {FreeLibrary(module);throw;}FreeLibrary(module);
+    Bytes pixels(320*32*4);
+    for(unsigned y=0;y<32;++y) for(unsigned x=0;x<320;++x) {
+        unsigned m=x/32,noise=(x*37+y*53+(x*y*7))%19;double grain=.90+noise*.01;
+        if(m==5 || m==6) grain=.90+.10*sin((x+2*y)*.65);
+        for(int c=0;c<3;++c) pixels[(y*320+x)*4+c]=(Byte)std::min(255.,colors[m][c]*grain);
+        pixels[(y*320+x)*4+3]=255;
+    }
+    D3D11_TEXTURE2D_DESC td={};td.Width=320;td.Height=32;td.MipLevels=td.ArraySize=1;td.Format=DXGI_FORMAT_R8G8B8A8_UNORM;
+    td.SampleDesc.Count=1;td.Usage=D3D11_USAGE_IMMUTABLE;td.BindFlags=D3D11_BIND_SHADER_RESOURCE;
+    D3D11_SUBRESOURCE_DATA data={};data.pSysMem=&pixels[0];data.SysMemPitch=320*4;ID3D11Texture2D *tex=NULL;
+    hr(r.device->CreateTexture2D(&td,&data,&tex),"texture");HRESULT h=r.device->CreateShaderResourceView(tex,NULL,&texture);release(tex);hr(h,"texture view");
+    td.Width=r.width;td.Height=r.height;td.Format=DXGI_FORMAT_D24_UNORM_S8_UINT;td.Usage=D3D11_USAGE_DEFAULT;td.BindFlags=D3D11_BIND_DEPTH_STENCIL;
+    hr(r.device->CreateTexture2D(&td,NULL,&tex),"depth");h=r.device->CreateDepthStencilView(tex,NULL,&depth);release(tex);hr(h,"depth view");
+    D3D11_SAMPLER_DESC sd={};sd.Filter=D3D11_FILTER_MIN_MAG_MIP_LINEAR;sd.AddressU=sd.AddressV=sd.AddressW=D3D11_TEXTURE_ADDRESS_CLAMP;sd.MaxLOD=FLT_MAX;
+    hr(r.device->CreateSamplerState(&sd,&sampler),"sampler");D3D11_RASTERIZER_DESC rd={};rd.FillMode=D3D11_FILL_SOLID;rd.CullMode=D3D11_CULL_NONE;rd.DepthClipEnable=TRUE;
+    hr(r.device->CreateRasterizerState(&rd,&raster),"raster");D3D11_BUFFER_DESC bd={};bd.ByteWidth=32*sizeof(float);bd.BindFlags=D3D11_BIND_CONSTANT_BUFFER;bd.Usage=D3D11_USAGE_DEFAULT;
+    hr(r.device->CreateBuffer(&bd,NULL,&constants),"camera buffer");report["texture_sha256"]=hash(pixels);
+    report["style"]="client-owned faceted relief and procedural texture atlas; no native height/material claim";
+}
+void Play3D::cameraUpdate() {
+    require(viewport.x>0 && viewport.y>0 && zoom>0,"Play3D camera dimensions");
+    J view=matrix(),projection=matrix();
+    // A tilted orthographic camera: world Y and height both affect screen Y and depth.
+    view[1][1]=.8;view[2][1]=.6;view[1][2]=.6;view[2][2]=-.8;
+    view[3][0]=-focus.x;view[3][1]=-.8*focus.y;view[3][2]=32768.-.6*focus.y;
+    projection[0][0]=2*zoom/viewport.x;projection[1][1]=2*zoom/viewport.y;projection[2][2]=1./65536.;
+    // GPU receives float32; CPU projection/picking consumes exactly these same values.
+    for(int r=0;r<4;++r) for(int c=0;c<4;++c) {view[r][c]=(float)view[r][c].num();projection[r][c]=(float)projection[r][c].num();}
+    camera["view"]=view;camera["projection"]=projection;camera["viewport"]=viewport.json();camera["extents"]=numbers(0,0,0,0);
+    camera["copy_translations"]=J::array();camera["copy_translations"].add(numbers(0,0,0));camera["render_in_world"]=false;
+    camera["generation"]=camera["generation"].num()+1;camera["source"]="client-owned Play3D orthographic camera";
+}
+void Play3D::clear() {report["ready"]=false;ready=false;mesh.clear();heights.clear();snapshot=J();terrainCount=0;dirty=true;}
+void Play3D::prepare(const J &plots,const J &worldBasis) {
+    int w=(int)plots["width"].num(),h=(int)plots["height"].num();
+    require(w>0 && h>0 && w<=512 && h<=512 && plots["plots"].a.size()==size_t(w)*h,"Play3D bounded complete map");
+    require(!plots["wrap_y"].boolean(),"Play3D Y-wrap unsupported");
+    bool first=!ready;clear();basis=worldBasis;snapshot=plots;mesh.reserve(size_t(w)*h*18);heights.resize(size_t(w)*h);
+    for(size_t i=0;i<plots["plots"].a.size();++i) {
+        const J &p=plots["plots"][i];require(p["index"].num(-1)==i && p["x"].num()+p["y"].num()*w==i,"Play3D canonical plot identity");
+        require(p["visible"].type==J::Bool && p["revealed"].type==J::Bool && (!p["visible"].boolean() || p["revealed"].boolean()),"Play3D visibility flags");
+        bool visible=p["visible"].boolean();int material=p["revealed"].boolean()?8:9;double height=0;
+        if(visible) {
+            require(p["terrain"].type==J::Number && p["plot_type"].type==J::Number && p["plot_type"].num()>=0 && p["plot_type"].num()<=3 && floor(p["plot_type"].num())==p["plot_type"].num(),"Play3D visible terrain input unavailable");
+            material=7;for(int m=0;m<7;++m) if(plots["type_ids"][materials[m]].type==J::Number && plots["type_ids"][materials[m]].num()==p["terrain"].num()) material=m;
+            int type=(int)p["plot_type"].num();height=type==0?64:type==1?25:type==2?5:0;
+        } else require(!p.has("terrain") && !p.has("plot_type") && !p.has("city") && !p.has("units"),"Play3D hidden current facts refused");
+        heights[i]=height;J cube=c6Cube((int)p["x"].num(),(int)p["y"].num()),xy=c6WorldXY(basis,cube);
+        Play3DVertex ring[6];
+        for(int k=0;k<6;++k) {
+            J corner=J::array();for(int axis=0;axis<3;++axis) corner.add((3*cube[axis].num()+corners[k][axis])/3.);
+            J at=c6WorldXY(basis,corner);ring[k]=vertex(at[0].num(),at[1].num(),0,material,.5+(at[0].num()-xy[0].num())/80.,.5+(at[1].num()-xy[1].num())/80.,1);
+        }
+        for(int k=0;k<6;++k) {
+            double shade=visible?.78+.20*cos(k*1.047):1;
+            mesh.push_back(vertex(xy[0].num(),xy[1].num(),height,material,.5,.5,shade));
+            Play3DVertex a=ring[k],b=ring[(k+1)%6];a.shade=b.shade=(float)shade;mesh.push_back(a);mesh.push_back(b);
+        }
+    }
+    terrainCount=(unsigned)mesh.size();
+    // Own simple upright markers; original Lua city banners/unit flags remain the interactive UI.
+    for(size_t i=0;i<plots["plots"].a.size();++i) {
+        const J &p=plots["plots"][i];if(!p["visible"].boolean()) continue;
+        J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));
+        int markers=p.has("city")?1:std::min(3,(int)p["units"].a.size());
+        for(int n=0;n<markers;++n) {
+            double x=xy[0].num()+n*9,y=xy[1].num(),z=heights[i],radius=p.has("city")?11:5,top=p.has("city")?25:18;
+            for(int k=0;k<4;++k) {
+                double a=k*1.5707963267948966,b=(k+1)*1.5707963267948966;
+                mesh.push_back(vertex(x,y,z+top,4,.5,.5,.85));
+                mesh.push_back(vertex(x+cos(a)*radius,y+sin(a)*radius,z+2,4,0,0,.65+.08*k));
+                mesh.push_back(vertex(x+cos(b)*radius,y+sin(b)*radius,z+2,4,1,1,.65+.08*k));
+            }
+        }
+    }
+    ready=true;report["ready"]=true;dirty=true;
+    if(first) {int x=(int)plots["capital"]["x"].num(w/2),y=(int)plots["capital"]["y"].num(h/2);focusPlot(x,y);} else cameraUpdate();
+    report["turn"]=plots["turn"];report["team"]=plots["team"];report["vertices"]=(unsigned)mesh.size();report["terrain_vertices"]=terrainCount;
+    report["visibility"]="current visible facts only; hidden/unexplored neutral flat cells; cold hidden terrain not inferred";
+}
+J Play3D::world(const J &cube) const {
+    if(!ready || cube.a.size()!=3) return J();
+    for(int i=0;i<3;++i) if(cube[i].type!=J::Number || !_finite(cube[i].num()) || fabs(cube[i].num())>2048) return J();
+    J grid=c6Grid(c6RoundCube(cube));int x=(int)grid[0].num(),y=(int)grid[1].num(),w=(int)snapshot["width"].num(),h=(int)snapshot["height"].num();
+    if(x<0 || x>=w || y<0 || y>=h) return J();
+    J xy=c6WorldXY(basis,cube);double z=0;size_t first=(size_t(y)*w+x)*18;
+    for(size_t i=first;i<first+18;i+=3) {const Play3DVertex &a=mesh[i],&b=mesh[i+1],&c=mesh[i+2];double u,v;
+        if(barycentric(Vec(xy[0].num(),xy[1].num()),Vec(a.x,a.y),Vec(b.x,b.y),Vec(c.x,c.y),u,v)) {z=u*a.z+v*b.z+(1-u-v)*c.z;break;}}
+    return numbers(xy[0].num(),xy[1].num(),z,1);
+}
+Vec Play3D::screen(int x,int y) const {
+    J p=world(c6Cube(x,y));if(p.type==J::Null) return Vec(-1,-1);p.a.resize(3);
+    J s=c6Project(p,camera["view"],camera["projection"],camera["viewport"]);return Vec(s[0].num(),s[1].num());
+}
+J Play3D::pick(Vec pixel) const {
+    J out=J::object();out["accepted"]=false;out["raw_plot"]=numbers(-1,-1);out["source"]="Play3D shared-camera terrain triangle intersection";
+    if(!ready || pixel.x<0 || pixel.y<0 || pixel.x>=viewport.x || pixel.y>=viewport.y) return out;
+    double best=2;int selected=-1;
+    // Orthographic projection makes screen barycentrics exactly the ray/triangle intersection.
+    const J &v=camera["view"],&p=camera["projection"];
+    double tx=v[3][0].num(),ty=v[3][1].num(),tz=v[3][2].num(),yy=v[1][1].num(),zy=v[2][1].num(),yz=v[1][2].num(),zz=v[2][2].num();
+    double sx=p[0][0].num(),sy=p[1][1].num(),sz=p[2][2].num();
+    for(unsigned i=0;i<terrainCount;i+=3) {
+        Vec screenPoints[3];double depths[3];
+        for(int k=0;k<3;++k) {const Play3DVertex &a=mesh[i+k];
+            screenPoints[k]=Vec(((a.x+tx)*sx+1)*viewport.x*.5,
+                (1-(a.y*yy+a.z*zy+ty)*sy)*viewport.y*.5);
+            depths[k]=(a.y*yz+a.z*zz+tz)*sz;
+        }
+        double u,b;if(!barycentric(pixel,screenPoints[0],screenPoints[1],screenPoints[2],u,b)) continue;
+        double z=u*depths[0]+b*depths[1]+(1-u-b)*depths[2];if(z>=0 && z<=1 && z<best) {best=z;selected=i/18;}
+    }
+    if(selected>=0) {const J &plot=snapshot["plots"][selected];out["raw_plot"]=numbers(plot["x"].num(),plot["y"].num());
+        out["plot"]=out["raw_plot"];out["accepted"]=true;out["visible"]=plot["visible"];out["depth"]=best;}
+    return out;
+}
+void Play3D::focusPlot(int x,int y) {
+    if(!ready) return;int w=(int)snapshot["width"].num(),h=(int)snapshot["height"].num();if(x<0 || x>=w || y<0 || y>=h) return;
+    J xy=c6WorldXY(basis,c6Cube(x,y));focus=Vec(xy[0].num(),xy[1].num());cameraUpdate();
+}
+void Play3D::wheel(int delta) {zoom=std::max(.375,std::min(6.,zoom*(delta>0?1.25:.8)));cameraUpdate();}
+void Play3D::anchor(LuaHost &host,Node *n) {
+    if(!n || !n->alive) return;
+    if(n->type=="WorldAnchor" && n->worldAnchor["world_position"].a.size()==3) {
+        J position=n->worldAnchor["world_position"];
+        bool visible=false;
+        if(ready && position[0].type==J::Number && position[1].type==J::Number && _finite(position[0].num()) && _finite(position[1].num())) {
+            J cube=c6RoundCube(c6WorldCube(basis,position)),grid=c6Grid(cube);int x=(int)grid[0].num(),y=(int)grid[1].num(),w=(int)snapshot["width"].num();
+            if(x>=0 && x<w && y>=0 && y<snapshot["height"].num()) {
+                visible=snapshot["plots"][y*w+x]["visible"].boolean();
+                if(visible) {
+                    double z=heights[y*w+x],previous=n->worldAnchor["play3d_height"].num(z);
+                    position[2]=position[2].type==J::Number && _finite(position[2].num())?position[2].num()+z-previous:z;
+                    n->worldAnchor["world_position"]=position;c6RefreshAnchor(host,n,camera);n->worldAnchor["play3d_height"]=z;
+                }
+            }
+        }
+        if(!visible) {n->worldAnchor["qualified"]=false;n->worldAnchor["culled"]=true;}
+    }
+    for(size_t i=0;i<n->children.size();++i) anchor(host,n->children[i]);
+    for(size_t i=0;i<n->chrome.size();++i) anchor(host,n->chrome[i]);
+}
+void Play3D::publish(LuaHost &host) {
+    host.providerState["play3d"]=true;
+    if(host.providerState["loaded_state"]["render_mode"].num()==1) {
+        host.providerState["world_anchor_3d_projection"]=camera;anchor(host,host.ui.root);
+    } else if(!ready) anchor(host,host.ui.root);
+    host.providerState["play3d_status"]=report;
+}
+void Play3D::tick(LuaHost &host) {
+    double now=GetTickCount64()/1000.,dt=lastTime?std::min(.1,now-lastTime):0;lastTime=now;
+    const J &motion=host.providerState["c5v_camera_motion"];
+    double dx=motion["Right"].boolean()-motion["Left"].boolean(),dy=motion["Forward"].boolean()-motion["Back"].boolean();
+    if(ready && (dx || dy)) {
+        focus.x+=dx*dt*500/zoom;focus.y+=dy*dt*500/zoom;
+        J lo=c6WorldXY(basis,c6Cube(0,0)),hi=c6WorldXY(basis,c6Cube((int)snapshot["width"].num()-1,(int)snapshot["height"].num()-1));
+        focus.x=std::max(lo[0].num(),std::min(hi[0].num(),focus.x));focus.y=std::max(lo[1].num(),std::min(hi[1].num(),focus.y));cameraUpdate();
+    }
+}
+void Play3D::draw(Renderer &r) {
+    if(!ready) return;require(viewport.x==r.width && viewport.y==r.height,"Play3D viewport changed");
+    if(dirty) {
+        release(vertices);require(mesh.size()<=size_t(512)*512*54,"Play3D bounded mesh");
+        D3D11_BUFFER_DESC b={};b.ByteWidth=(UINT)(mesh.size()*sizeof(Play3DVertex));b.Usage=D3D11_USAGE_IMMUTABLE;b.BindFlags=D3D11_BIND_VERTEX_BUFFER;
+        D3D11_SUBRESOURCE_DATA data={};data.pSysMem=&mesh[0];hr(r.device->CreateBuffer(&b,&data,&vertices),"surface vertices");dirty=false;
+    }
+    float matrices[32];for(int m=0;m<2;++m) for(int row=0;row<4;++row) for(int c=0;c<4;++c) matrices[m*16+row*4+c]=(float)camera[m?"projection":"view"][row][c].num();
+    r.context->UpdateSubresource(constants,0,NULL,matrices,0,0);Saved saved(r.context);ID3D11DeviceContext *c=r.context;
+    c->OMSetRenderTargets(1,&r.target,depth);c->OMSetDepthStencilState(NULL,0);c->OMSetBlendState(NULL,NULL,0xffffffff);c->ClearDepthStencilView(depth,D3D11_CLEAR_DEPTH,1,0);
+    c->RSSetState(raster);c->IASetInputLayout(layout);UINT stride=sizeof(Play3DVertex),offset=0;c->IASetVertexBuffers(0,1,&vertices,&stride,&offset);
+    c->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);c->VSSetShader(vs,NULL,0);c->PSSetShader(ps,NULL,0);c->VSSetConstantBuffers(0,1,&constants);
+    c->PSSetShaderResources(0,1,&texture);c->PSSetSamplers(0,1,&sampler);c->Draw((UINT)mesh.size(),0);
+}
+J play3dWorldTuple(LuaHost &host,const J &cube) {return active && host.providerState["play3d"].boolean()?active->world(cube):J();}
+void play3dOptions(const std::map<std::string,std::string> &args) {
+    if(!args.count("--play-3d")) return;
+    bool play=args.count("--play") || (args.count("--m4") && args.find("--m4")->second=="play");
+    require(play && args.count("--sv-camera") && !args.count("--c6-surface-snapshot") && !args.count("--core-only") && !args.count("--sv"),
+        "--play-3d requires --m4 play (or --play), --sv-camera for the strategic toggle, and excludes diagnostic surface/core-only/SV entry");
+}
+}

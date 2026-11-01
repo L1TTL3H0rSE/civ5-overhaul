@@ -1,4 +1,5 @@
 #include "m2.h"
+#include "play3d.h"
 #include "m3.h"
 #include "sv_gate.h"
 #include "../../host/core/civ5core64.h"
@@ -16,7 +17,7 @@ static void accepted(int result) {
 static J copied(const char *json) { accepted(json != NULL); return parseJson(json); }
 int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name) {
     if (!host.coreHandle) return -1;
-    if (name == "UI.LookAt" && host.camera3d.connected) return c6LookAt(host,L);
+    if (name == "UI.LookAt" && (host.camera3d.connected || (play3d() && host.providerState["play3d"].boolean()))) return c6LookAt(host,L);
     if (name == "UI.LookAt" || name == "UI.LookAtSelectionPlot") {
         // CL18: camera requests of the map line (client-provided). The M3 HUD has no map camera: recorded, move NOT RUN.
         J row = J::object(); row["api"] = name; row["argc"] = lua_gettop(L); row["camera_move"] = "NOT RUN: no map camera in the M3 HUD";
