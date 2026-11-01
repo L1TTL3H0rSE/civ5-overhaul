@@ -50,3 +50,14 @@ It also qualifies exposed control metatables with actual CTypeName for CPK
 inspection. This closes MPList and NotificationLogPopup's concrete receiver
 gaps; it does not grant methods to arbitrary handles or change environment
 protection. [C4-WORLDHUD](c4l-world.md) supplies the bounded C6 anchor path.
+
+## Control metadata used by CPK Timer (1 November)
+
+The pinned CPK.Util.Timer.lua uses a table identity as a ContextPtr metadata key:
+it reads the absent field before storing its timer instance. Our table-backed
+handles must preserve ordinary Lua field semantics: absent non-string keys
+return nil; stored fields retain their key/value identity and remain local to
+that handle. Only actual string keys enter native method lookup. Keep existing
+method, receiver and lifetime checks; do not stringify metadata keys or replace
+the original Timer. This CORPUS requirement fixes CameraView initialization,
+not timer scheduling, camera-event production or movement/zoom acceptance.
