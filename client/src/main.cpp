@@ -94,6 +94,68 @@ int main(int argc, char **argv) {
                     "assert(control.NoSuchCameraTimerMethod==nil and not pcall(function() control:NoSuchCameraTimerMethod() end)); "
                     "return not pcall(function() control:SetUpdate(17) end)").boolean() && !cold->handlers.count("update"),
                     "native control metadata preserves Lua fields, key identity, isolation and method dispatch");
+                Node *postChild = coldUI.create(parseXml("<Context ID='PostInitChild'/>"), cold, cold);
+                require(coldLua.evaluate(cold,
+                    "ContextPtr.PostInitTestLog={}; local log=ContextPtr.PostInitTestLog; "
+                    "ContextPtr:SetPostInit(function() error('replaced postinit ran') end); "
+                    "assert(select('#',ContextPtr:SetPostInit(function(...) assert(select('#',...)==0); log[#log+1]='post'; "
+                    "ContextPtr:SetUpdate(function(...) assert(select('#',...)==1 and (...)==0.25); log[#log+1]='update' end); "
+                    "return 'ignored' end))==0); "
+                    "assert(not pcall(function() ContextPtr:SetPostInit(nil) end)); "
+                    "assert(not pcall(function() ContextPtr:SetPostInit(17) end)); "
+                    "assert(select('#',ContextPtr.SetPostInit({},function() error('wrong receiver ran') end))==0); "
+                    "return #log==0").boolean(), "postinit registration is deferred and validates before replacing");
+                coldLua.evaluate(postChild,
+                    "local log=ContextPtr:LookUpControl('..').PostInitTestLog; "
+                    "ContextPtr:SetPostInit(function(...) assert(select('#',...)==0); log[#log+1]='child-post' end); "
+                    "ContextPtr:SetUpdate(function(dt) assert(dt==0.25); log[#log+1]='child-update' end); return nil");
+                int postRef = cold->handlers["postinit"];
+                coldUI.initialize(cold);
+                require(coldLua.evaluate(cold,"return #ContextPtr.PostInitTestLog==0").boolean(),
+                    "synchronous initialization does not deliver postinit");
+                coldUI.tick(cold, 0.25);
+                require(coldLua.evaluate(cold,"return table.concat(ContextPtr.PostInitTestLog,',')").str()==
+                    "post,update,child-post,child-update" && !cold->handlers.count("postinit") && !postChild->handlers.count("postinit"),
+                    "postinit precedes newly registered update and child step");
+                lua_rawgeti(fields,LUA_REGISTRYINDEX,postRef);
+                bool postReleased = !lua_isfunction(fields,-1); lua_pop(fields,1);
+                require(postReleased,"consumed postinit releases its Lua registry reference");
+                coldUI.tick(cold, 0.25);
+                require(coldLua.evaluate(cold,"return table.concat(ContextPtr.PostInitTestLog,',')").str()==
+                    "post,update,child-post,child-update,update,child-update", "postinit is consumed per registration");
+                coldLua.evaluate(postChild,
+                    "local log=ContextPtr:LookUpControl('..').PostInitTestLog; "
+                    "ContextPtr:SetPostInit(function() log[#log+1]='later' end); return nil");
+                coldLua.evaluate(cold,"local log=ContextPtr.PostInitTestLog; for i=#log,1,-1 do log[i]=nil end; return nil");
+                coldUI.setHide(cold,true); coldUI.tick(cold,0.25);
+                require(coldLua.evaluate(cold,"return #ContextPtr.PostInitTestLog==0").boolean() && postChild->handlers.count("postinit"),
+                    "hidden ancestor defers postinit and update");
+                coldUI.setHide(cold,false); postChild->hoverOnly=true; cold->hover=false; coldUI.tick(cold,0.25);
+                require(coldLua.evaluate(cold,"return table.concat(ContextPtr.PostInitTestLog,',')").str()=="update" &&
+                    postChild->handlers.count("postinit"),"mouse-over suppression retains pending postinit");
+                cold->hover=true; coldUI.tick(cold,0.25); postChild->hoverOnly=false; cold->hover=false;
+                require(coldLua.evaluate(cold,"return table.concat(ContextPtr.PostInitTestLog,',')").str()=="update,update,later,child-update" &&
+                    !postChild->handlers.count("postinit"),"later registration runs only when the child becomes eligible");
+                coldLua.evaluate(cold,
+                    "local log=ContextPtr.PostInitTestLog; for i=#log,1,-1 do log[i]=nil end; "
+                    "ContextPtr:SetPostInit(function() log[#log+1]='self'; "
+                    "ContextPtr:SetPostInit(function() log[#log+1]='replacement' end) end); return nil");
+                coldUI.tick(cold,0.25); coldUI.tick(cold,0.25);
+                require(coldLua.evaluate(cold,"return table.concat(ContextPtr.PostInitTestLog,',')").str()==
+                    "self,update,child-update,update,child-update" && !cold->handlers.count("postinit"),
+                    "post-call clear removes a callback's own replacement");
+                coldLua.evaluate(cold,
+                    "local log=ContextPtr.PostInitTestLog; for i=#log,1,-1 do log[i]=nil end; "
+                    "ContextPtr:SetPostInit(function() log[#log+1]='error'; error('postinit-test-error') end); return nil");
+                size_t postError = coldLua.calls.a.size();
+                coldUI.tick(cold,0.25); coldUI.tick(cold,0.25);
+                require(coldLua.evaluate(cold,"return table.concat(ContextPtr.PostInitTestLog,',')").str()==
+                    "error,update,child-update,update,child-update" && !cold->handlers.count("postinit") &&
+                    coldLua.calls[postError]["phase"].str()=="postinit" && !coldLua.calls[postError]["completed"].boolean() &&
+                    coldLua.calls[postError]["diagnostic"].str().find("postinit-test-error")!=std::string::npos,
+                    "caught postinit error is reported, consumed and does not prevent update or children");
+                coldLua.evaluate(cold,"ContextPtr:ClearUpdate(); ContextPtr.PostInitTestLog=nil; return nil");
+                coldLua.evaluate(postChild,"ContextPtr:ClearUpdate(); return nil");
             }
             c4pSelfTest(ui);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));

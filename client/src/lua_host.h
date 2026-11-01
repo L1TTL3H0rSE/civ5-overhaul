@@ -161,6 +161,7 @@ class LuaHost : public Hooks {
     bool execute(Node *node, const std::string &bytes, const std::string &name);
     J evaluate(Node *node, const std::string &source);
     J invoke(Node *node, int ref, const J &args);
+    void releaseCallback(int ref);
     void initialize(Node *node);
     void cleanup(Node *node);
     void dispatchEvent(const std::string &name, const J &args);
