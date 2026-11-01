@@ -591,7 +591,10 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         writeText("client/out/m2-render.json", renderer.probe.dump() + "\n");
         if (strategicView) writeText("client/out/sv-render.json",renderer.probe.dump()+"\n");
     }
-    if(args.count("--c6-focus-check")) c6FocusCheck(ui,lua,renderer,*surface);
+    if(args.count("--c6-focus-check")) {
+        try { c6FocusCheck(ui,lua,renderer,*surface); }
+        catch(...) { diagnostics(ui,lua);throw; }
+    }
     diagnostics(ui, lua);
     if (args.count("--m3")) {
         require(!strategicView && args.count("--m2-resume"), "M3 requires an original-UI interactive resume");
