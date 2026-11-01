@@ -96,15 +96,32 @@ Full build/cold, обязательные регрессии, независим
 CameraViewChanged/PlotEnterView/PlotLeaveView в этом прогоне отсутствуют; динамический viewport
 ещё NOT RUN. Ответ `{}` в JSON не доказывает пустой набор из-за sparse numeric keys.
 
+**Камера: следующая зависимость уточнена (§8ey).** Чистые handoff
+`client/spec/camera-event-producer.md`, `camera-view-bounds.md` и `camera-first-delivery.md`
+связывают текущую рендерную V, расчёт границ из V/P/world basis и сравнение всех 64 байтов
+retained state. Независимый review принял этот ограниченный результат; эталон границ прочитан
+из двух C6n dumps одного load, а не получен формулой. Для расчёта не нужны G0/H6 или высоты.
+Первый V после регистрации слушателя не доказан. Принятый load initializer запрашивает фокус
+на столице через очередь; клиентские UI.LookAt/LookAtSelectionPlot пока только записывают запрос.
+Следующий опыт должен связать этот вход с eligibility 3D-контроллера и доставкой выбранному
+CameraView. Снимок неподвижной камеры не заменяет переход; force при подписке не добавлять.
+Нового client implementation или визуальной приёмки viewport этот handoff не заявляет.
+
 На remote собрана независимая копия оригинального runtime: все 12984 файла сверены,
 моды/сейв/EUI размещены в частных каталогах, установленные файлы не менялись.
 Изоляция исполнения не доказана. Найдено сохранённое свидетельство отказа CDB ставить
 hardware points на initial-loader stop; повторять этот опыт нельзя. Пустые roots при CT
 также не доказывают отсутствие прежнего lookup: есть обычные пути сброса кэша.
-Подготовлен, но НЕ допущен/НЕ запущен отдельный read-only phase probe для реального main-thread
-state на первом CT. Его возможные обычные startup side effects в настоящем профиле явно
-указаны; он не заменяет private-root qualification. Частный пакет:
-`E:/civ5-terrain-ui-20261101/next-g0/startup-phase-01/`. G0/reference по-прежнему отсутствуют.
+Phase-only probe теперь допущен, выполнен на remote и закрыт (§8ez): получен первый CT после initial stop,
+кандидат main stack DXDiag/WMI и два пустых текущих cached roots. Есть unwind warning;
+одной пустоты недостаточно для доказательства отсутствия прежнего lookup/reset. Обычные startup
+side effects были явно допущены, перенаправления userdata не было. Все 43 записанных profile
+records до/после равны; это ограниченный набор INI/cache, не доказательство изоляции профиля.
+Плановое завершение подтверждено CDB EXIT_PROCESS и retained OS handle; наблюдатель и оболочка
+закрылись. Частный пакет: `E:/civ5-terrain-ui-20261101/next-g0/startup-phase-01/`;
+raw closure: `E:/civ5-remote-transfer-20261101/g0-startup-closure/`. G0/reference ещё отсутствуют.
+Независимое scope/closure review принято с этими пределами; историческая identity CDB
+не записана, её не заменяет финальная проверка имени процесса.
 
 **Слияние по просьбе владельца, 30 октября:** C5z `d09de63` и CL31 `0142f77` объединены
 в `9c825bf` (C5z merge `db2b6b5`). Это отдельное поручение слить и отправить исходники; общая цель

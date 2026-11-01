@@ -4069,6 +4069,65 @@ camera/bounds producer и его начальная доставка. Целев
 и исходный CameraView; она не подменяет событие сохранённой матрицей по совпадению формы.
 Универсальные высоты и G0 остаются отдельным результатом; оригинальная игра не запускалась.
 
+### 8ey. Камера: bounds квалифицированы, первый focus/controller переход остаётся (1 ноября)
+
+Принятые C6n V/P и world basis теперь доведены до независимого native эталона границ:
+raw (58,28)–(72,40), final/retained (57,27)–(73,41). Эталон непосредственно прочитан
+из двух dumps одного load; расчёт отдельно воспроизводит его. Сравниваются все 64 байта,
+включая неэкспонируемые пары. Независимое review проверило mapping, порядок преобразований,
+округление/границы, сохранение inactive state и численные пределы; bounded handoff PASS.
+Ни битовая эквивалентность D3DX, ни произвольные вырожденные/нечисловые входы не заявляются.
+Чистые файлы: `client/spec/camera-event-producer.md`, `camera-view-bounds.md`,
+`camera-first-delivery.md`. Private review: `E:/civ5-terrain-ui-20261101/camera-event-analysis/independent-review.md`.
+
+V событие приходит из той же камеры, что рендер, но допускается activity/force/renderer
+predicate, не изменением матрицы или фактом подписки. Оба idle снимка имеют eye=target,
+force/activity flags=0; они не доказывают ожидающую первую доставку. Visibility publisher
+с равными retained/current bounds молчит. Нельзя инжектить V или ставить force на Add.
+
+Первый необходимый переход найден на стороне источника: принятый C5P-LOAD-01 запрашивает
+фокус на столице после graphical setup; C5P-SELECT-02 даёт ещё один реальный вход.
+Очередь запроса → обычный 3D-контроллер и её порядок относительно выбранной регистрации
+CameraView ещё не квалифицированы. В клиенте UI.LookAt/LookAtSelectionPlot пока записывают
+NOT RUN, а directional route управляет отдельной диагностической strategic camera.
+Следующий узкий опыт — этот переход, первая eligibility/V доставка и настоящий Timer consumer.
+Динамический viewport, движение/zoom и визуальная приёмка остаются NOT RUN. H6/G0 не являются
+условием математического bounds результата; новая реализация здесь не запускалась.
+
+### 8ez. Remote startup phase: первая CT-проба получена и закрыта (1 ноября)
+
+В отдельной runtime-копии выполнена одна phase-only проба. Первый наблюдённый natural CT
+получен после initial-loader stop и установки фильтра; четыре потока уже существовали.
+Ни software/hardware points, ни writes/register edits
+не использовались. В main-thread stack есть DXDiag/WMI/RPC и предупреждение неполного unwind.
+Оба cached userdata roots указывают на проверенный пустой sentinel. Это текущая пустота,
+не доказательство отсутствия прежнего lookup или reset. Menu/Mods/Load/G0 не достигались.
+Следующий вопрос — подтверждение живой main-thread фазы, а не повторный initial hardware arm.
+
+Перед запуском сверены все 12984 runtime файла; available physical 14002 MiB и прямой commit
+headroom 37329 MiB, без зачёта возможного роста подкачки. Первый launcher вызов отказал до
+запуска CDB из-за DateTime parsing; исправлена только обработка expiry, оба expiry check
+сохранены, варианты типов/культур проверены. Это не второй игровой запуск.
+
+Root отдельно допустил возможные обычные startup side effects без перенаправления userdata.
+Завершение было плановым: `.kill /h`, три отдельных event-specific продолжения, фактический
+EXIT_PROCESS/exited listing, затем qd. Retained handle исходного PID+creation подтвердил
+WAIT_OBJECT_0 и OS code 0x80004005; внешняя оболочка вышла 0. Это не успешный игровой exit
+и не hang cancellation. Исторические PID/creation CDB не записаны; их нельзя заменять
+финальным отсутствием процесса по имени. Выход отладчика подтверждён retained PTY/receipt.
+
+43 profile records до/после совпали, включая содержимое/метаданные и known folders;
+подкаталоги cache вне области проверки. EXE/Steam API/private AppID/CDB source-after pins
+совпали. Ни whole-profile invariance, ни private runtime isolation не приняты.
+Архив SHA `f6927dc2faf08e6b386a1ac8fd343fc74d5671fc383a22f04845470cba021ec1`,
+48 manifest members проверены root. Raw: `E:/civ5-remote-transfer-20261101/g0-startup-closure/`;
+квитанция: `E:/civ5-terrain-ui-20261101/next-g0/startup-phase-01/root-closure-check.json`.
+Независимое scope/closure review принято: `phase-closure-review.md` в том же каталоге.
+Точная static классификация EXE return — DxDiag Initialize с CRT wrappers; живой caller chain
+из-за unwind не подтверждён. Даже подтверждение CRT само по себе не исключит прежние getter/reset.
+Private пределы и минимальные следующие чтения — `phase-analysis/phase-result-private.md`.
+G0/same-session reference и универсальная генерация 0/7 остаются открытыми.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.

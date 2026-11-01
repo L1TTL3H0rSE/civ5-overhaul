@@ -1,0 +1,15 @@
+# First CameraView matrix — concrete remaining lifecycle dependency
+
+Mapping and bounds remain accepted separately. This continuation identifies a real load input, but does not establish that CameraView receives a matrix after attaching its listener.
+
+The accepted C5P-LOAD-01 graphics initializer requests focus on the active player's capital after graphical setup. Its normal focus mode converts the plot to world coordinates and queues a focus request; it does not directly set the camera force flag. C5P-SELECT-02 supplies another existing source: a selection-camera dirty bit can issue a focus request during an eligible interface update. These inputs are different from registering a CameraView listener. The queued focus request's delivery into the main camera controller, and its timing against that registration, are the remaining causal link.
+
+The native controller has several ways to admit CameraViewChanged: directional activity, active motion interpolation, current position sufficiently far from its target, a particular renderer condition, or the one-shot force flag. A changed V alone is not the rule. Reset starts directional/motion flags and force at zero. Startup pitch plus local placement changes the pose and target together; that operation alone does not establish a later movement event.
+
+Additional narrow reads from the two qualified C6n idle snapshots confirm that current eye equals controller target exactly, directional and interpolation flags are zero, and force/previous activity/renderer condition remain zero. These are still two snapshots of one load, not measurements of its initialization. Loading this stationary snapshot into the client cannot itself justify an initial V event.
+
+At reviewed client HEAD `5f7c547d27d50595947578dc456396d7443aa2b7`, the needed rendering V/P and world basis exist. The actual CameraView listener and timer path can be created. However, UI.LookAt and UI.LookAtSelectionPlot only record camera requests as NOT RUN; directional requests operate a separate diagnostic strategic camera. The client has no corresponding ordinary 3D focus-request delivery/controller lifecycle. Its context/lifecycle sequence is explicitly an own-client candidate, not native load-order evidence.
+
+The smallest next observation is one original qualified load: identify the selected CameraView registration, record the first subsequent controller eligibility decision and actual matrix delivery, and relate that decision to the load's real focus input. Retain no-callback as a valid result. The existing C5P-LOAD-02 uncertainty about context/load ordering is not removed by static presence of the initializer or by an idle dump.
+
+Do not set force=true on listener attachment, replay the fixture matrix, or equate first rendering with first event to bypass this dependency. The next implementation should be the actual qualified focus/controller transition if observed; if it occurred before attachment or cannot yet be attributed, record that exact lifecycle blocker. No new original run is authorized by this analysis, and no client code was changed.
