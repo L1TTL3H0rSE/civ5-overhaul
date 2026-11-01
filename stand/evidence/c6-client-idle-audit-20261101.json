@@ -150,7 +150,7 @@
     "full_hud_animation_parity": false
   },
   "timing_limit": "One instrumented pair; nested stage/pump durations must not be summed with enclosing focus; no FPS/production/universal claim",
-  "next_step": "Diagnostic serialization/writeJson including disk gate25.65s and fresh-height tick18.24s were measured with query observer enabled, not established production bottlenecks. Confirm the next choice in an appropriate mode; no production fix assigned from these timings. Universal generation is a separate track starting with its first missing input dependency; H6 does not block accepted C6y.",
+  "next_step": "Observer-disabled diagnostic pair accepted: focus144.704s to42.863s; remaining UI tick14.381s/pump13.425s are diagnostic measurements, not established production bottlenecks. 3D next dependency is native material texture/UV/blending payload after measured raster-to-tile list. Universal generation separately needs qualified original inputs; H6 does not block accepted C6y.",
   "limits": [
     "Full HUD/animation equivalence not claimed: top strip y0..33 clocks/resource ordering and during notification overlay x1570..1870/y499..674 differ. Before/settled differences end at y32.",
     "Nonempty query listeners or arbitrary mod-state equivalence unqualified.",
@@ -169,5 +169,75 @@
     "runtime-client-idle-normal-pair-9f52ab7-review.md": "5566ff44b6e6a1e9d56cb95a73e41f03dda6f18ddd3e0391cc8eae764869d697",
     "root-client-idle-connected-pair-9f52ab7-consumers.json": "83c3dddb9adf7ad6efe4ae53da06b786b88558e525adaca3c449427987d8e964",
     "runtime-client-idle-next-stages-9f52ab7-review.md": "1754211a03b435f9403a1f51780b56267a90513ed8a271a978e563e3d45ffa16"
+  },
+  "no_observer_normal_pair": {
+    "status": "ACCEPTED bounded no-observer diagnostic M2 runtime/consumer and terrain-camera visual comparison",
+    "root_receipt_sha256": "c9752de31c39d49caa8481968f45114c5bdf9ebf79bf6d2c7b6549ef340aca48",
+    "runs": [
+      {
+        "mode": "default",
+        "focus_seconds": 144.7042587,
+        "focus_steps": 15,
+        "tick_seconds": 14.412614799999986,
+        "detailed_pump_seconds": 115.27481559999995,
+        "notification_abi_seconds": 101.13665849999995,
+        "effects_write_json_including_gate_seconds": 8.307706699999933,
+        "notification_disk_gate_seconds": 5.823469800000005,
+        "observer_present": false,
+        "frames_receipt_sha256": "cbda5188700b52d36f91c2ff8df8d6ebd9f2cc5763af4790386cece522c73a78",
+        "membership_receipt_sha256": "6c7ec52c2b946b7f792050e8fe4b07a391b50221bed0877f89e7fd1909e2817f"
+      },
+      {
+        "mode": "deferred",
+        "focus_seconds": 42.8630341,
+        "focus_steps": 15,
+        "tick_seconds": 14.381312600000008,
+        "detailed_pump_seconds": 13.42530840000001,
+        "notification_abi_seconds": 0.0006368999999928349,
+        "effects_write_json_including_gate_seconds": 7.666620499999997,
+        "notification_disk_gate_seconds": 5.751441899999996,
+        "observer_present": false,
+        "frames_receipt_sha256": "6ba6e6ca2c5ba55ef1810f422c48829a4a50671971369b9860609b1979583609",
+        "membership_receipt_sha256": "f88c5653ab7a361844ad46b3a66abd6a586743775dc3da4929f497fb4b1e7090"
+      }
+    ],
+    "focus_reduction_percent": 70.37887171733944,
+    "runtime_review": {
+      "name": "runtime-noobserver-pair-01-review.md",
+      "sha256": "dd2aeb930ff72ffe2773071af919f9bdcb679cafdf6828a9ac0fcd310ef2443b",
+      "assertions_sha256": "84a18af3bfcdfb8665d1e4d2df1966327b6645ddbf5e20b0212e17d75ecc7f0f"
+    },
+    "visual": {
+      "name": "root-noobserver-pair-01-visual.json",
+      "sha256": "b339fd5595358f4bf8b913d86b4a4e78b973df298ba85a5ae5fe0eb14a5333ae",
+      "gpu_camera_anchor_equal": true,
+      "membership_batches_each": 6,
+      "final_members_each": 96,
+      "root_viewed_three_candidate_frames": true,
+      "before_settled_world_pixels_equal_below_top34": true,
+      "during_extra_differences_inclusive_bbox": [
+        1570,
+        499,
+        1875,
+        674
+      ],
+      "full_hud_animation_parity": false
+    },
+    "archives": {
+      "default": "bd22b0e59d270a9142545695e685806dd6685d11c98085ff3766d2a4219d95ac",
+      "deferred": "e77fa9712a32e875e138ad0497145039d5983eb24cfc25d5d21bac47d755ed86"
+    },
+    "limits": [
+      "One matched diagnostic pair, not FPS/production benchmark.",
+      "No observer means listener state and query-return parity not observed anew.",
+      "No deferred post-focus full hidden-state snapshot; actual live legal/observation and command journals checked.",
+      "Same T129 snapshot only, not universal generation, materials, full HUD, animation or hidden world.",
+      "Nested timing fields must not be added to their enclosing focus or pump."
+    ],
+    "height_consumers": {
+      "name": "root-noobserver-pair-01-height-consumers.json",
+      "sha256": "00dcb7c89e8f70171cee3b0bf69aeca0dc9bf1ae4f3702547b371a7ecbdc30f1",
+      "status": "PASS all 196 height outcome groups / 204 calls identical across new pair and accepted observer candidate"
+    }
   }
 }
