@@ -139,6 +139,8 @@
 
 | Q-112 | exe | client/src/c6_surface.cpp; client/spec/c6k-surface-snapshot.md | Native FOW, mesh admission and materials remain unmeasured | Declared opt-in static T129 diagnostic: accepted sampled terrain triangles clipped to visible cube-cell interiors with fixed 1/512 inset; narrow boundary gaps and height grayscale are diagnostic, not native FOW/materials | нет | Replace only after native geometry/FOW contract is measured; gameplay and saves untouched | отклонились (объявлено) |
 
+| Q-113 | exe | client/src/map_preview.cpp; client/spec/contracts/C2-GAME-menu.md, Explicit relocation of a saved map identifier | Native relocation/aliasing of saved absolute map paths between computers is unmeasured | Declared optional portability adapter: exact saved identifier outside current DATA roots maps to a declared DATA key with required bytes/SHA256; real file decoder retained, no basename search or save/core rewrite | нет | Keep explicit binding until native portable-path behavior is measured; gameplay and saves untouched | отклонились (объявлено) |
+
 ## Сводка (Q1, 21 октября 2026; пересчитать — `python tools/quirks_check.py`)
 
 Заполнение задним числом (Q1, решение 168): строки Q-010…Q-098 собраны из host/CONTRACT.md, client/spec (контракты,
