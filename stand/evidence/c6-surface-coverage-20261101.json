@@ -1,0 +1,206 @@
+{
+  "schema": "c6-surface-coverage-acceptance/1",
+  "source_commit": "73f4a3b8f5ccea9cebf13c180f8d9587a7b8ebcc",
+  "source_tree": "35400d2f75692b120a411067b0621553527ba60d",
+  "exe_sha256": "63e80a31b6949e4e000429d5cd376e06e75edff22fe0d9aab20997b3661e036e",
+  "status": "PASS qualified same-state geometry, actual focus consumers and visual coverage",
+  "scope": "Single qualified T129 snapshot; expanded static surface through actual Rome-to-Antium focus; not universal terrain or native materials/FOW",
+  "archive": {
+    "name": "camera-surface-73f4a3b-m2-full-evidence-final.zip",
+    "bytes": 78098207,
+    "sha256": "1ae7b436ef794e313b359a9972754579b89c90a0374315bb49f3e277bcdbb005",
+    "payload_files_verified": 110
+  },
+  "preflight": {
+    "archive_sha256": "a30b7cbde58527d20cd61de8bb688c5c425f28190274f17ae493d66c34eb7aec",
+    "payload_files_verified": 237,
+    "builds": [
+      {
+        "candidate": "8593608a3b385531c5f4fb89b4c33d4a825284d7",
+        "git_blob_inputs": 155,
+        "reused": 120,
+        "rebuilt": [
+          "c6_camera",
+          "m2_bridge",
+          "sv_gate"
+        ],
+        "cold_exit": 0,
+        "regression_logs": 69,
+        "exe_sha256": "06e939369fc112bdb3dd590e891ad2974156187d316d79afb9f8bbbb4d197ba3"
+      },
+      {
+        "candidate": "73f4a3b8f5ccea9cebf13c180f8d9587a7b8ebcc",
+        "git_blob_inputs": 155,
+        "reused": 122,
+        "rebuilt": [
+          "c6_surface"
+        ],
+        "cold_exit": 0,
+        "regression_logs": 69,
+        "exe_sha256": "63e80a31b6949e4e000429d5cd376e06e75edff22fe0d9aab20997b3661e036e"
+      }
+    ],
+    "plan_sha256": "79be0a28716eac37ed9e40820042324cfae767ca5912ba97c5d71fe6267a3ad1",
+    "supervisor_sha256": "e6f632b0ebae2f860919caa1aa2bf622a156e2e1a3fd4027793dc2be39541f1c"
+  },
+  "geometry": {
+    "visible_cells": 144,
+    "raster_rectangle": [
+      1599,
+      4775,
+      1040,
+      2928
+    ],
+    "grid_vertices": [
+      398,
+      237
+    ],
+    "source_triangles": 187384,
+    "emitted_triangles": 28224,
+    "vertices": 84672,
+    "bytes": 1016064,
+    "mesh_sha256": "981d353a3a8ef6c7ed6a97ba22dd0f75ca2190d9683d10a84df6383f0805a2d4",
+    "checker_sha256": "fa97fceaf6746ecd13f8d9536eb052a461aebab7d073a36a75814247b36e06c8",
+    "checker_result_sha256": "4861107a4767a85c0df702c7627e9a075b4babcc14f239dd09293ef6349187eb",
+    "xy_error_bound": 4.048279146107099e-05,
+    "inset": 0.001953125,
+    "error_budget": 0.0001220703125,
+    "representation": "CPU CreateBuffer upload bytes, NOT GPU vertex readback",
+    "old_overlap": "source lattice/index/height equality; old clipped buffer bytes unavailable"
+  },
+  "camera": {
+    "steps": 15,
+    "generations": 13,
+    "settled_distance": 0.882289233461438,
+    "inactive_final_steps": 2,
+    "view_events": 13,
+    "bounds_events": 7,
+    "frames": [
+      {
+        "file": "c6-focus-before.png",
+        "sha256": "4d5a81814de121a1249bf175476d8db225f8653b8e11be986a8f43a8431b1c7e",
+        "generation": 0.0,
+        "gpu32_float_hash": "c28e95a82ea5ded11af3fe602fd766a5b7c61ffe589fd0a98bb4b873ff1a28bb",
+        "qualified_anchors": 7,
+        "culled": 4,
+        "projection_max_error": 3.637978807091713e-12
+      },
+      {
+        "file": "c6-focus-during.png",
+        "sha256": "854ac5df03554562bfa637fc3143f6ac3b5b3e722c561a41103419547e63135b",
+        "generation": 1.0,
+        "gpu32_float_hash": "7ca4aedbc5951f43b9f349896a2ebfa760546e010e5935630c34cc25f8d7a7f9",
+        "qualified_anchors": 56,
+        "culled": 12,
+        "projection_max_error": 3.637978807091713e-12
+      },
+      {
+        "file": "c6-focus-settled.png",
+        "sha256": "5cb495e80db4f9a24073d7cab1ca7aece41f31a0021cd5b8f6e95e289029f404",
+        "generation": 13.0,
+        "gpu32_float_hash": "699b81edf3932fab6c0afa91c8ebc192077d212f7c50396fe4309ba62ae10357",
+        "qualified_anchors": 43,
+        "culled": 15,
+        "projection_max_error": 1.8189894035458565e-12
+      }
+    ]
+  },
+  "consumers": {
+    "plot_enter": 173,
+    "plot_leave": 77,
+    "final_membership": 96,
+    "source_math_batches_checked": 6,
+    "interval_callbacks_completed": 330,
+    "yield_callbacks_completed": 250,
+    "synthetic_post_focus_full_request": false
+  },
+  "legal_unchanged": true,
+  "commands_unchanged": true,
+  "inputs_unchanged": true,
+  "read_only_state_unchanged": true,
+  "core_close": true,
+  "baseline_failures_unchanged": {
+    "chunk": 4,
+    "callback": 87,
+    "comparison": "normalized full failure multisets equal accepted67 baseline"
+  },
+  "process": {
+    "exit": 2,
+    "duration_seconds": 475.953,
+    "peak_private_bytes": 4617428992,
+    "min_commit_headroom_bytes": 34498879488,
+    "forced_stop": false
+  },
+  "focus_seconds": 173.4932528,
+  "pump_stages_seconds": {
+    "effects_write_json_including_gate": 9.04281199999997,
+    "final_notification_cache": 0.0026538999999985435,
+    "initial_callbacks": 3.3899999962727634e-05,
+    "input_sync": 0.0019448000000323873,
+    "notification_abi": 106.9708814,
+    "notification_disk_gate": 6.706789200000003,
+    "remaining_cycle_drain_flush_dispatch": 0.0032469000000361348
+  },
+  "phase_seconds": {
+    "begin": 0.00016899999999964166,
+    "camera": 0.0950298999999788,
+    "capture": 1.1369482000000062,
+    "hud": 0.19248749999998438,
+    "layout": 0.15863720000002957,
+    "present": 0.23761039999999412,
+    "pump_core": 122.72985809999996,
+    "pump_lua": 6.209999999384763e-05,
+    "settled_check": 8.360000001061962e-05,
+    "sleep": 0.3781374999999514,
+    "terrain": 7.118900700000012,
+    "tick": 34.551395900000024,
+    "validation": 6.8929389000000185
+  },
+  "operation_counts": {
+    "callback_records": 15,
+    "cycle": 15,
+    "drain": 45,
+    "effects_write": 15,
+    "failed_callbacks": 0,
+    "flush": 15,
+    "flush_events": 0,
+    "input_sync": 15,
+    "lua_callbacks": 0,
+    "notification_abi": 15,
+    "notification_cache": 15,
+    "notification_gate": 15
+  },
+  "checks": {
+    "source_review": "PASS",
+    "independent_runtime_review": "PASS",
+    "geometry": "PASS independent cell-first half-plane coverage and topology of actual CPU mesh",
+    "visual": "PASS root viewed before/during/settled; terrain beneath and around Antium, coherent motion and preserved HUD/yield icons",
+    "gpu": "PASS actual camera constants readback and anchor projection; not geometry readback",
+    "consumer_membership": "PASS source-math comparison of six real changed batches",
+    "client_tools": 98,
+    "patch_checks": [
+      11,
+      17
+    ]
+  },
+  "next_blocker": "notification ABI106.97s includes real Update and full audit snapshot; isolate inclusive snapshot cost before changing idle audit, preserve fresh command/decision checkpoints",
+  "limitations": [
+    "one qualified T129 state",
+    "grayscale diagnostic terrain",
+    "native materials/FOW and arbitrary worlds not accepted",
+    "initial-load focus ordering unknown",
+    "known full UI failures remain",
+    "no interactive performance acceptance"
+  ],
+  "local_evidence_root": "E:\\civ5-terrain-ui-20261101\\camera-event-analysis\\focus-consumer-acceptance",
+  "review_artifacts": {
+    "source-review-8593608.md": "d5b0323fc10081da3ccf336aa5877ab3c3693b715b9fb995692774955775fa86",
+    "source-review-73f4a3b.md": "d2f5d059abb87d275d0431a073ff0da53d557945c7921e25ed758ca21840ce00",
+    "runtime-73f4a3b-review.md": "f7e2acea156d4c572accede7051d656eb3833340351837335d597e8bbecd2773",
+    "runtime-73f4a3b-assertions.json": "71443335d993c8419e02674d2ecc86d73d7b289fef1c6386bab454a91e3342e4",
+    "runtime-73f4a3b-frame-check.json": "16ff99983376eac65b4a26cf17c8a45b17823dcdeb6c55088459afe845f6b43a",
+    "runtime-73f4a3b-membership.json": "ffe09d29b080d796452567e055816d96052e73bbb2f631cbbfcf0bf7a59f0d60",
+    "runtime-73f4a3b-pump-accounting.json": "f54d18a16a64a5be5c5bd5919ec48e5aaf62db2e1bebf54fa449c0c296e3a80d",
+    "root-m2-admission-73f4a3b.json": "2346c836ece00d70fde94472aeabd1728232f28606c789ec8ced50ce6f4ab517"
+  }
+}

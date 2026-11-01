@@ -154,7 +154,7 @@ oracle. Retain the real core's read-only/close checks and attribute any addition
 GameplayFX or callback effects. This does not accept native first-load ordering,
 arbitrary pan/zoom, other focus modes, a native motion trace or original pixels.
 
-## Expanded same-state coverage candidate
+## Expanded same-state coverage (accepted 2026-11-01)
 
 The accepted focus can leave the first rectangle. The same full raster and
 qualified T129 visibility mask already cover all 144 currently visible cells,
@@ -174,5 +174,18 @@ existing shared matrices. Record the declared rectangle and exact emitted
 float32 XYZ triangle bytes for independent coverage/plane checks, then check
 the real Antium transition and frames. All 144 visible inset domains must be
 covered, with hidden/out-of-map geometry excluded and the old overlapping
-triangles unchanged. This paragraph defines the candidate; expanded geometry,
-runtime cost and visual acceptance are not yet established.
+source lattice/index/height overlap unchanged. Old emitted clipped bytes were
+not retained, so their bitwise identity is not claimed.
+
+Source 73f4a3b passed the remote build/cold/regression and actual UI-focus M2.
+An independent cell-first half-plane checker accepts all 144 visible inset
+domains, 28,224 output triangles and 84,672 vertices within the stated binary32
+envelope. The recorded bytes are the CPU CreateBuffer upload, not GPU vertex
+readback. Camera constants have separate GPU readback acceptance. Root viewed
+before/during/settled frames: Antium now has terrain beneath and around it;
+anchors, original Lua viewport/yield consumers and unchanged legal/read-only
+state pass independently. Existing four chunk/87 callback failures are unchanged.
+The 15-step diagnostic focus takes 173.49 seconds; timing is not an interactive
+performance acceptance. See stand/evidence/c6-surface-coverage-20261101.json.
+This remains one qualified T129 state, grayscale diagnostic terrain and the
+admitted focus transition, not native materials/FOW or other-world coverage.

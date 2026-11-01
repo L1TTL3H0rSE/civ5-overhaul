@@ -4194,6 +4194,46 @@ pumpCoreCallbacks/refresh и Lua pump/timers перед изменением cad
 23e22a31024222a8317daec3ec40fbca66aee576aab16ac24749b6f093a87905.
 Root и independent reviews: `E:/civ5-terrain-ui-20261101/camera-event-analysis/focus-consumer-acceptance/`.
 
+### 8fc. Полное видимое покрытие того же T129 и измеренный frame pump (1 ноября)
+
+`73f4a3b` расширяет одну статическую поверхность на все144 видимые клетки принятого
+снимка: raster1599..4775/1040..2928,398×237 узлов,187384 исходных треугольника.
+Сохраняются шаг8/фаза, diagonal, float32 высоты, clipping, inset1/512, hidden exclusion
+и cap1million vertices. Независимый cell-first checker фактических CPU upload bytes
+подтвердил28,224 треугольника/84,672 вершины/1,016,064 bytes и покрытие всех144 inset
+domains. XY error bound4.0482791461071e-5 ниже прежнего бюджета. Old source overlap
+точен; старые clipped bytes не сохранены, их bitwise equality не заявлена.
+
+Единственный новый M2 выполнен удалённо на точном73 EXE. Реальный right-click Antium,
+15шагов/13поколений/finaldistance0.882289; CameraView6 changed batches/final96,
+173Enter/77Leave/330 interval callbacks, GPU camera32floats/якоря приняты.
+Root просмотрел3 кадра: Rome и рельеф движутся согласованно; settled Antium теперь
+стоит над рельефом, оригинальный HUD/yield icons сохранён. CPU geometry не объявляется
+GPU vertex readback. Legal/commands/inputfiles неизменны, core-close PASS; прежние
+87callback/4chunk failures совпадают по содержанию. Full UI/native materials/FOW,
+initial-load ordering, произвольные состояния и universal H6 этим не принимаются.
+
+Build/cold/69 обязательных regression commands на859/73 PASS, root client-tools98,
+patch-check11/17 PASS. Полные source/reuse manifests сверены с Git и принятым67 build.
+Native exit2 с известными UI failures;475.953s при600s limit, peak private4617428992B,
+minimum commit headroom34498879488B, без forced stop. Независимый source/runtime review
+и root visual/GPU/membership acceptance PASS; повторять этот M2 не требуется.
+
+`8593608` добавляет измерение без изменения clocks/physics/cadence/guards/PERF=0.
+Focus173.4933s: notification ABI106.9709s (Update + полный snapshot), disk gate6.7068s,
+effects write с gate9.0428s, outer pump122.7299s, tick34.5514s, terrain7.1189s,
+validation6.8929s. Lua pump практически нулевой; real viewport callbacks идут в tick.
+15строк final effects против14 в bridges — запись текущей строки после per-pump report.
+Следующий сквозной barrier локализован, ускорение пока не реализовано. Короткий core-only
+PERF=1 probe может отделить inclusive snapshot от остатка; native_update counter относится
+к game->Update, не notification Update. Для opt-in idle audit необходим свежий full
+pre-command checkpoint в shared submitRequest и на choiceOnly opening, с сохранением
+post/rejection/pending/save proof. Просто удалить snapshot или замедлить cadence нельзя.
+
+Квитанция: `stand/evidence/c6-surface-coverage-20261101.json`; архив SHA
+1ae7b436ef794e313b359a9972754579b89c90a0374315bb49f3e277bcdbb005.
+Raw evidence и независимые reviews — в прежнем focus-consumer-acceptance каталоге.
+
 ### 9a. Правила брифов (стандартный блок ограничений)
 
 Каждый бриф Codex несёт этот блок: работать только в своём worktree и ветке, main и другие worktrees — read-only (и не читать `.env`); игру не запускать (при необходимости — Astra по просьбе владельца); x64-прогоны в любое время; x86-движок (civ5host.exe, civ5-runtime.exe с x86-хостом, stand.test_real) — только когда нет `CivilizationV*.exe`, другого `civ5host.exe`/`civ5-runtime.exe`, по одному, ничего не убивать; не трогать установленную игру, сейвы (только копии с sha256), `host/fixtures/` (существующие), пины, `stand/runs/p15-reference-bundle`, `runtime/tests/fake_host.py`, причины в `engine_policy.txt`, `vp-src`; изменения VP — только tracked-патчи в отдельных деревьях (`civ5-vp-x64`, `civ5-vp-v1`; сейчас девять патчей, порядок — как в проверке наложения); guard'ы и исторические тесты не ослаблять, пины не переснимать; никаких success-заглушек и маскировки false/0/NULL; непроверенное — NOT RUN/BLOCKED/NOT_CHECKED; новые файлы в git ≤ 1 MiB (ignored build/run-артефакты под `host/out/`, `host/work/`, `stand/runs/` — исключение); скачивания только с URL+sha256 в статусе; локальные коммиты, без push/merge; статус `host/work/pipeline/<id>/impl-status.md` с первой строкой STATUS. **Анализ бинарников** (решение 14): разрешён как clean-room-источник спецификации, когда измерение на x86-библиотеке или явный вход не закрывают блокер; выход — контракт + тест + наша реализация; дампы/декомпилят/защищённые секции/базы Ghidra/IDA — только в `host/work/analysis/<тема>/` (ignored), в статусе — что анализировалось и какое поведение из этого выведено; exe не патчить, CEG не обходить. **Для трека клиента действует 14a (§9b):** анализ по областям, две роли — аналитик (контракт + тесты, артефакты в `host/work/analysis/<область>/`) и реализатор (только контракт и тесты, артефакты анализа запрещены явно, подтверждение в статусе). **Реестр странностей (решение 168):** всякое место, где реализация повторяет баг, странность или ограничение оригинала ради 1:1, и всякое сознательное отклонение от оригинала (объявленное правило, INTERIM, «лучше/быстрее») записывается строкой в `QUIRKS.md` (корень, формат в шапке) в том же коммите, что и код, с указанием слоя (DLL/exe/Lua-UI/данные) и того, тронет ли исправление геймплей/сейвы.
