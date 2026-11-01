@@ -27,7 +27,23 @@ and reindexed all 19,588 centres from the published X/Y arrays without using
 the exporter's coordinate helper. Centre checks retain the historical table's
 provenance; they are not a new original-client experiment.
 
-## Next consumer and limits
+## First consumer and limits
+
+On 1 November, the isolated `client/s2/preview/` consumer (`10799bc`) produced
+one hardware D3D11 offscreen frame on the remote executor. The declared patch
+uses raster x=4063..4575, y=1984..2496, sample step 8, adjacent vertex-grid index
+step 1: 4,225 vertices and 8,192 triangles. Runtime heights are 0..42.6392174,
+without exaggeration. Diagnostic grayscale follows interpolated world Z; it
+does not represent native material or lighting. The measured camera is unchanged.
+
+Root inspected the 1914x1051 image: mountain silhouettes and height variation
+are visible. The PNG decodes byte-for-byte to the captured GPU RGBA, SHA256
+`e12453aaee4bfe30836c94737f253425b9c3e9871a0702df527db133d01da666`.
+The process exited 0 with observed peak private memory 237 MiB; no gamecore was
+observed. Evidence is in `E:/civ5-remote-transfer-20261101/frame-10799bc/`.
+Independent code review and separately reconstructed CPU vertex/index hashes
+passed; these hashes are not GPU buffer readback. This accepts the diagnostic
+chain through a rendered frame, not integration into the interactive client.
 
 A separately labeled engineering surface preview can consume these measured
 samples and the same-snapshot camera without waiting for G0/H6. Its grid
