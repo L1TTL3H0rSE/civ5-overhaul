@@ -22,7 +22,12 @@ Simple white city/unit markers accompany the original Lua banners/flags.
 One float32 orthographic camera supplies the GPU matrices, Lua anchor projection,
 visibility culling and terrain triangle picking. Arrow/edge motion and mouse wheel
 operate that camera, refresh the stationary cursor pick and emit the original
-CameraViewChanged event. Original `UI.LookAt` accepts the same checked core Plot
+CameraViewChanged event. In own 3D, the first arrow key-down accepted by the Lua
+camera handler also moves the focus by 32 / zoom world units on that axis, so a
+tap still moves when key-down and key-up arrive before the next frame. Auto-repeat
+does not add this initial step; held motion retains its existing speed and key-up
+stops it. This is a declared client control, not a measured Firaxis motion curve.
+Original Lua still hides edge scrolling when its fullscreen option is false. Original `UI.LookAt` accepts the same checked core Plot
 identity before focusing it. Ordinary mode shows one canonical map image; pan is
 bounded at map edges, including on X-wrap maps. Seam-copy rendering, animated
 models, roads/rivers/features, native materials and pixel parity are not claimed.

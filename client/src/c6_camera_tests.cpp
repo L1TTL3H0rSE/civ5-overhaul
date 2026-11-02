@@ -7,6 +7,8 @@ namespace {
 int rejectedPlotGetterCalls=0;
 int rejectedPlotGetter(lua_State *L) {++rejectedPlotGetterCalls;lua_pushinteger(L,0);return 1;}
 }
+void c5zPanSelfTest(LuaHost &host);
+void c5tResourceHitSelfTest(LuaHost &host);
 void c6CameraSelfTest(LuaHost &host) {
     J binding=J::object();binding["status"]="MEASURED-SNAPSHOT";
     J camera=c6MeasuredCamera(binding,1914,1051),basis=c6WorldBasis(166,118,false);
@@ -175,5 +177,7 @@ void c6CameraSelfTest(LuaHost &host) {
     host.evaluate(context,"Events.CameraViewChanged.Remove(ContextPtr.C6view);Events.VisibilityUpdated.Remove(ContextPtr.C6bounds);return nil");
     host.providerState["world_anchor_3d_projection"]=savedProjection;
     mouse(WM_RBUTTONDOWN);ui.destroy(context);require(!ui.rightCapture,"C6 destroying captured control cancels right capture");ui.popups.erase(ui.popups.begin());
+    c5zPanSelfTest(host);
+    c5tResourceHitSelfTest(host);
 }
 }

@@ -27,6 +27,20 @@ void play3dSelfTest() {
             J height=surface.world(c6WorldCube(basis,at));require(height.a.size()==4 && fabs(height[2].num()-at[2].num())<.001,"Play3D mesh and world height agree");
         }
     }
+    surface.focusPlot(2,2);Vec centre=surface.screen(2,2);double initialZoom=surface.zoom;
+    for(int z=0;z<3;++z) {
+        surface.wheel(1);surface.focusPlot(2,2);centre=surface.screen(2,2);
+        surface.pan(Vec(32/surface.zoom,0));Vec shifted=surface.screen(2,2);
+        require(fabs((centre.x-shifted.x)-32)<.001 && fabs(centre.y-shifted.y)<.001,"Play3D tap projects consistently at every zoom");
+        require(surface.pick(shifted)["plot"].dump()=="[2,2]","Play3D panned projection and triangle pick agree");
+        surface.pan(Vec(-32/surface.zoom,0));
+        require(fabs(surface.screen(2,2).x-centre.x)<.001,"Play3D opposite pan returns to original projection");
+    }
+    surface.pan(Vec(-1e6,-1e6));J lo=c6WorldXY(basis,c6Cube(0,0));
+    require(surface.focus.json().dump()==numbers(lo[0].num(),lo[1].num()).dump(),"Play3D pan clamps low map edges");
+    surface.pan(Vec(1e6,1e6));J hi=c6WorldXY(basis,c6Cube(4,4));
+    require(surface.focus.json().dump()==numbers(hi[0].num(),hi[1].num()).dump(),"Play3D pan clamps high map edges");
+    surface.zoom=initialZoom;surface.focusPlot(2,2);
     // Adjacent cells use bit-identical shared corner XY and neutral edge Z, independent of visibility/material.
     std::map<std::string,int> corners;
     for(size_t i=0;i<surface.mesh.size();++i) if(i%3) {
@@ -57,6 +71,8 @@ void play3dSelfTest() {
     require(fabs(flag.worldAnchor["world_position"][2].num()-60)<.001,"Play3D hidden-to-visible flag preserves Lua offset");
     surface.rebaseAnchor(&flag);require(fabs(flag.worldAnchor["world_position"][2].num()-60)<.001,"Play3D anchor rebase does not accumulate height");
     surface.prepare(fixture(),basis);surface.clear();require(surface.world(c6Cube(2,2)).type==J::Null && !surface.pick(Vec(640,360))["accepted"].boolean(),"Play3D cleared state cannot pick or supply heights");
+    Vec clearedFocus=surface.focus;surface.pan(Vec(100,100));
+    require(surface.focus.json().dump()==clearedFocus.json().dump(),"Play3D unready surface cannot pan");
     J effects=parseJson("{\"cl5_commands\":[],\"cl8_continuations\":[]}"),viewer=parseJson("{\"player\":0,\"team\":0,\"turn\":129}");
     J generation=play3dSnapshotGeneration(effects,true,viewer);effects["cl8_continuations"].add(J::object());
     require(play3dSnapshotGeneration(effects,true,viewer).dump()!=generation.dump(),"Play3D same-turn continuation invalidates visible snapshot");

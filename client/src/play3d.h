@@ -37,6 +37,7 @@ class Play3D {
     void tick(LuaHost &host);
     void focusPlot(int x,int y);
     void wheel(int delta);
+    void pan(Vec distance);
     J world(const J &cube) const;
     Vec screen(int x,int y) const;
     J pick(Vec pixel) const;

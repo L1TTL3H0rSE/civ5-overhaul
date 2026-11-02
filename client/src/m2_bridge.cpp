@@ -408,6 +408,31 @@ void LuaHost::checkCoreBridges() {
     report["before"] = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
     require(report["before"]["unit"].type == J::Null && report["before"]["city"].type == J::Null,
         "bridge check requires fresh unselected UI");
+    const J &savedState = providerState;
+    bool hadInput = savedState.has("native_ui"); J previousInput = savedState["native_ui"];
+    Node *previousFocus = ui.focus;
+    auto restoreInput = [&]() {
+        ui.focus = previousFocus;
+        if (hadInput) providerState["native_ui"] = previousInput; else providerState.o.erase("native_ui");
+        syncCoreInput();
+    };
+    report["focus_input"] = J::array();
+    try {
+        for (int foreground = 0; foreground < 2; ++foreground) for (int widget = 0; widget < 2; ++widget) {
+            providerState["native_ui"]["focused"] = foreground != 0; ui.focus = widget ? ui.root : NULL;
+            syncCoreInput();
+            J actual = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
+            require(actual["focused"].boolean() == (widget != 0) && actual["focused_widget"].boolean() == (widget != 0),
+                "CL4 input focus belongs to a UI widget, independent of window foreground");
+            J row = J::object(); row["window_foreground"] = foreground != 0; row["widget_focus"] = widget != 0; row["readback"] = actual;
+            report["focus_input"].add(row);
+            actual["focused"] = report["before"]["focused"]; actual["focused_widget"] = report["before"]["focused_widget"];
+            require(actual.dump() == report["before"].dump(), "CL4 focus check changed other input or selection state");
+        }
+    } catch (...) { restoreInput(); throw; }
+    restoreInput();
+    require(copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle)).dump() == report["before"].dump(),
+        "CL4 focus check must restore original input");
     report["scratch"] = rootRead(*this, "local a=UI.GetScratchDeal(); local b=UI.GetScratchDeal(); return {same=rawequal(a,b), type=type(a), instance_type=a and type(rawget(a,'__instance'))}");
     report["nil_selection"] = rootRead(*this, "return {unit=UI.GetHeadSelectedUnit()==nil, city=UI.GetHeadSelectedCity()==nil, raw_unit_id=UI.GetSelectedUnitID()}");
     report["minimap_returns"] = rootRead(*this, "return {dot=select('#',UI.RequestMinimapBroadcast()), colon=select('#',UI:RequestMinimapBroadcast())}");
@@ -542,7 +567,8 @@ void LuaHost::syncCoreInput() {
     const J &local = providerState["native_ui"];
     if (local.has("interface_mode")) input.interface_mode = (int)local["interface_mode"].num();
     if (local.has("interface_mode_value")) input.interface_mode_value = (int)local["interface_mode_value"].num();
-    input.focused = local["focused"].boolean(); input.focused_widget = ui.focus != NULL;
+    // Native focus blocks game controls while a UI widget owns keyboard input, not while the window is foreground.
+    input.focused = input.focused_widget = ui.focus != NULL;
     input.alt = local["alt"].boolean(); input.shift = local["shift"].boolean(); input.ctrl = local["ctrl"].boolean();
     // CL6 owns city/popup transitions; raw input updates preserve both native flags.
     input.popup_up = current["popup_up"].boolean();

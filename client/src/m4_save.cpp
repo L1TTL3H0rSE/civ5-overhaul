@@ -144,6 +144,33 @@ static void publish(const std::string &root,const std::string &kind,const J &row
     require(MoveFileExW(wide(next).c_str(),wide(path).c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)!=0,"private list publication failed; old entry retained");
     require(jsonFile(path).dump()==rows.dump(),"private list publication readback mismatch");
 }
+static void mapPreferencesShape(const J &values) {
+    require(values.type==J::Object && values.o.size()==3,"PLAY map preferences require exactly three fields");
+    const char *keys[]={"GridOn","ResourceOn","YieldOn"};
+    for(const char *key:keys) require(values[key].type==J::Bool,"PLAY map preference must be boolean");
+}
+J m4ReadMapPreferences(const J &profile) {
+    std::string root=m4Root(profile),path=root+"/play-map-preferences.json";
+    m4Path(root,path,false);
+    HANDLE file=CreateFileW(wide(path).c_str(),GENERIC_READ,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_FLAG_OPEN_REPARSE_POINT,NULL);
+    if(file==INVALID_HANDLE_VALUE) {
+        require(GetLastError()==ERROR_FILE_NOT_FOUND,"PLAY map preferences open failed");return J();
+    }
+    LARGE_INTEGER size={};BY_HANDLE_FILE_INFORMATION info={};DWORD count=0;char bytes[512];
+    bool ok=GetFileInformationByHandle(file,&info)!=0 && !(info.dwFileAttributes&(FILE_ATTRIBUTE_REPARSE_POINT|FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_DEVICE)) &&
+        GetFileSizeEx(file,&size)!=0 && size.QuadPart>0 && size.QuadPart<=sizeof(bytes);
+    if(ok) ok=ReadFile(file,bytes,(DWORD)size.QuadPart,&count,NULL)!=0 && count==size.QuadPart;
+    bool closed=CloseHandle(file)!=0;require(ok && closed,"PLAY map preferences read/bound failed");
+    J values=parseJson(std::string(bytes,bytes+count));mapPreferencesShape(values);return values;
+}
+void m4WriteMapPreferences(const J &profile,const J &values) {
+    mapPreferencesShape(values);
+    std::string root=m4Root(profile),path=root+"/play-map-preferences.json",next=path+"."+uniqueSuffix()+".pending";
+    writeNew(root,next,values.dump()+"\n");m4Path(root,path,false);
+    require(MoveFileExW(wide(next).c_str(),wide(path).c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH)!=0,
+        "PLAY map preferences publication failed; prior record retained");
+    require(m4ReadMapPreferences(profile).dump()==values.dump(),"PLAY map preferences publication readback mismatch");
+}
 J m4List(const std::string &root,bool automatic) {
     J result=J::array(); const char *kinds[]={"manual","quick","auto"};
     for(int k=0;k<3;++k) if(automatic==(k==2)) {

@@ -249,15 +249,17 @@ void Play3D::publish(LuaHost &host) {
     }
     host.providerState["play3d_status"]=report;
 }
+void Play3D::pan(Vec distance) {
+    if(!ready) return;
+    focus.x+=distance.x;focus.y+=distance.y;
+    J lo=c6WorldXY(basis,c6Cube(0,0)),hi=c6WorldXY(basis,c6Cube((int)snapshot["width"].num()-1,(int)snapshot["height"].num()-1));
+    focus.x=std::max(lo[0].num(),std::min(hi[0].num(),focus.x));focus.y=std::max(lo[1].num(),std::min(hi[1].num(),focus.y));cameraUpdate();
+}
 void Play3D::tick(LuaHost &host) {
     double now=GetTickCount64()/1000.,dt=lastTime?std::min(.1,now-lastTime):0;lastTime=now;
     const J &motion=host.providerState["c5v_camera_motion"];
     double dx=motion["Right"].boolean()-motion["Left"].boolean(),dy=motion["Forward"].boolean()-motion["Back"].boolean();
-    if(ready && (dx || dy)) {
-        focus.x+=dx*dt*500/zoom;focus.y+=dy*dt*500/zoom;
-        J lo=c6WorldXY(basis,c6Cube(0,0)),hi=c6WorldXY(basis,c6Cube((int)snapshot["width"].num()-1,(int)snapshot["height"].num()-1));
-        focus.x=std::max(lo[0].num(),std::min(hi[0].num(),focus.x));focus.y=std::max(lo[1].num(),std::min(hi[1].num(),focus.y));cameraUpdate();
-    }
+    if(ready && (dx || dy)) pan(Vec(dx*dt*500/zoom,dy*dt*500/zoom));
 }
 void Play3D::draw(Renderer &r) {
     if(!ready) return;require(viewport.x==r.width && viewport.y==r.height,"Play3D viewport changed");

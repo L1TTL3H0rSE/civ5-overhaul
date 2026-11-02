@@ -8,7 +8,8 @@
 #include "c6_world.h"
 #include "c5w_memory.h"
 using namespace c3;
-namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
+namespace c3 {
+void playMapControlsSelfTest(LuaHost &host); void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
 namespace c3 { void c4lQueryObservationSelfTest(LuaHost &lua,Node *context); }
 namespace c3 { void c5zHotkeySelfTest(LuaHost &lua,Node *context); }
 static Vec physicalSize(const std::string &value) {
@@ -191,6 +192,7 @@ int main(int argc, char **argv) {
                 coldLua.evaluate(postChild,"ContextPtr:ClearUpdate(); return nil");
                 c4lQueryObservationSelfTest(coldLua,cold);
                 c6CameraSelfTest(coldLua);
+                playMapControlsSelfTest(coldLua);
             }
             c4pSelfTest(ui);
             Node *a = ui.create(parseXml("<Context ID='A'/>"));

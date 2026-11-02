@@ -8,11 +8,13 @@
 #include "sv_terrain.h"
 #include "lua_host.h"
 #include "../../host/core/civ5core64.h"
+#include <float.h>
 namespace c3 {
 std::string m2Ownership(Node *node);
 // C5t stage 3: the C6b-C6f strategic view as the world of the live M3/M4 session. One scene per process
 // (the M2 one); the camera is the declared C6c test camera (no restored native camera is claimed).
 static SvScene *worldScene = NULL;
+static LuaHost *worldPlayOwner = NULL;
 static J worldCamera, worldSnapshot, worldGeneration;
 static double worldKey = -1;
 static bool ordinary3d=false;
@@ -72,8 +74,91 @@ J c5tStrategicProjection(const J &basis, const J &camera, int height) {
     p["provenance"] = "C5t: C6-CAMERA-04 formula, client-paired plot samples (0,0)/(1,1); C4l strategic branch ignores world Z; native B6 pairing UNKNOWN, not pixel-exact";
     return p;
 }
-void c5tWorldBind(SvScene *scene, const J &camera) { worldScene = scene; worldCamera = camera; worldKey = -1; worldSnapshot = J();worldGeneration=J(); }
+void c5tWorldBind(SvScene *scene, const J &camera, LuaHost *playOwner) {
+    worldScene=scene;worldPlayOwner=playOwner;worldCamera=camera;worldKey=-1;worldSnapshot=J();worldGeneration=J();
+    if(scene) scene->invalidateResourceHit();
+}
+bool c5tResourceHit(LuaHost &lua,bool &value) {
+    if(worldPlayOwner!=&lua || !worldScene || !lua.providerState["c5z_play"].boolean()) return false;
+    value=false;UI &ui=lua.ui;const J &state=lua.providerState,&input=state["native_ui"];
+    if(!state["loaded_state"]["game_view_present"].boolean() || state["loaded_state"]["render_mode"].num()!=2 ||
+       !ui.popups.empty() || !ui.modals.empty() || worldKey<0 || worldSnapshot.type!=J::Object ||
+       !worldScene->preparedFor(ui) || !worldScene->optionsCurrent(state["sv"]) ||
+       !lua.coreFailure.empty() || state["m3_pending"].boolean() || state["command_inflight"].boolean() ||
+       state["m3_response_inflight"].boolean() || state["m3_choice_inflight"].boolean() || state["command_input"].type!=J::Null ||
+       input["num_pointers"].num()<=0 || input["mouse_pos"].a.size()!=2 ||
+       input["mouse_pos"][0].type!=J::Number || input["mouse_pos"][1].type!=J::Number) return true;
+    Vec logical=svPair(input["mouse_pos"]);
+    if(!_finite(logical.x) || !_finite(logical.y) || ui.scale<=0) return true;
+    // Read the same clipped HUD draw traversal; never deliver a synthetic mouse callback to test ownership.
+    std::vector<DrawItem> items;ui.collectDraw(ui.root,items,NULL,1,false,false);
+    for(size_t i=0;i<items.size();++i) {
+        Node *n=items[i].node;std::string owner=m2Ownership(n);
+        if(owner!="screen-hud" && owner!="screen-menu" && owner!="conditional-editor-screen") continue;
+        bool primitive=items[i].caption || !n->texture.empty() || n->type=="Grid" || n->type=="Box" || n->button() || n->consumeButton;
+        if(primitive && items[i].opacity>0 && hit(n->rect,logical,items[i].clip)) return true;
+    }
+    value=worldScene->resourceHit(Vec(logical.x*ui.scale,logical.y*ui.scale));return true;
+}
 bool c5tWorldActive() { return worldScene != NULL; }
+void c5tResourceHitSelfTest(LuaHost &lua) {
+    // Synthetic prepared icon pixels exercise the production scene sampler and actual Lua provider, with no GPU/core reads.
+    UI &ui=lua.ui;J savedState=lua.providerState,savedCamera=worldCamera,savedSnapshot=worldSnapshot,savedGeneration=worldGeneration;
+    std::string savedFailure=lua.coreFailure;lua.coreFailure.clear();
+    SvScene *savedScene=worldScene;LuaHost *savedOwner=worldPlayOwner;double savedKey=worldKey,savedScale=ui.scale;Vec savedScreen=ui.screen;
+    std::vector<bool> hidden;for(Node *n:ui.root->children) {hidden.push_back(n->hidden);n->hidden=true;}
+    Node *context=ui.create(parseXml("<Context ID='ResourceHitTest'><Box ID='Hud' Size='20,20' Hidden='1'/></Context>"),ui.root,ui.root,"ResourceHitTest");
+    context->source="unitpanel.xml";Node *hud=context->controls["Hud"];hud->rect=Rect(10,10,10,10);
+    ui.scale=2;ui.screen=Vec(200,100);svInitialize(lua);lua.providerState["c5z_play"]=true;
+    lua.providerState["loaded_state"]["render_mode"]=2;lua.providerState["native_ui"]["num_pointers"]=1;
+    lua.providerState["m3_pending"]=false;lua.providerState["command_inflight"]=false;
+    lua.providerState["m3_response_inflight"]=false;lua.providerState["m3_choice_inflight"]=false;lua.providerState["command_input"]=J();
+    SvScene scene;scene.viewport=Vec(400,200);Texture icon;icon.w=icon.h=2;icon.rgba.assign(16,0);icon.rgba[3]=255;
+    J camera=J::object();c5tWorldBind(&scene,camera,&lua);worldSnapshot=J::object();worldKey=0;
+    auto point=[&](double x,double y) {lua.providerState["native_ui"]["mouse_pos"]=numbers(x/ui.scale,y/ui.scale);};
+    auto query=[&]() {
+        lua_State *L=lua.state;int top=lua_gettop(L);lua_newtable(L);lua.svEnvironment(L,context);
+        lua_getfield(L,-1,"MouseOverStrategicViewResource");int result=lua_pcall(L,0,1,0);
+        if(result || !lua_isboolean(L,-1)) {lua_settop(L,top);throw std::runtime_error("own strategic resource Lua provider failed");}
+        bool value=lua_toboolean(L,-1)!=0;lua_settop(L,top);return value;
+    };
+    auto prepared=[&]() {scene.resourcesPrepared(ui,lua.providerState["sv"]);};
+    point(25,25);require(!query(),"own resource unprepared scene is not a stale hit");
+    scene.resourceIcon(Rect(20,20,20,20),icon);scene.resourceIcon(Rect(200,20,20,20),icon);prepared();
+    require(query(),"actual resource provider converts logical pointer to physical icon");
+    point(35,35);require(!query(),"transparent icon region is not a resource hit");
+    point(30,30);require(query(),"same clamped bilinear alpha footprint as resource sprite");
+    point(20,20);require(query(),"clamped alpha at icon boundary");
+    point(40,25);require(!query(),"resource rectangle excludes its right edge");
+    point(19,25);require(!query(),"off-icon point is not inferred from terrain resource facts");
+    point(205,25);require(query(),"prepared wrapped resource copy is hit independently");
+    point(400,25);require(!query(),"resource hit excludes outside viewport");
+    point(25,25);hud->hidden=false;require(!query(),"visible clipped HUD excludes resource layer without mouse delivery");
+    hud->hidden=true;ui.popups.push_back(std::make_pair(context,0));require(!query(),"modal popup excludes resource layer");ui.popups.pop_back();
+    ui.modals.push_back(context);require(!query(),"modal stack excludes resource layer");ui.modals.pop_back();
+    lua.providerState["sv"]["mouse_grid"]=numbers(99,99);require(query(),"hex-picker coordinates do not replace icon geometry");
+    require(scene.optionsCurrent(lua.providerState["sv"]),"pointer changes do not invalidate scene options");
+    lua.providerState["sv"]["icons"]["resources"]=false;require(!query(),"changed icon options cannot return stale true");
+    scene.invalidateResourceHit();prepared();require(!query(),"resources-off scene has no prepared icon rows");
+    lua.providerState["sv"]["icons"]["resources"]=true;scene.resourceIcon(Rect(20,20,20,20),icon);prepared();require(query(),"resources restored from newly prepared rows");
+    lua.providerState["sv"]["icons"]["split"]=false;require(!query(),"changed split layout invalidates old footprint");
+    scene.invalidateResourceHit();scene.resourceIcon(Rect(60,20,20,20),icon);prepared();require(!query(),"camera or split reprepare updates stationary-pointer result");
+    point(65,25);require(query(),"new prepared placement is used");
+    lua.providerState["loaded_state"]["render_mode"]=1;require(!query(),"return to own3D cannot retain strategic hit");
+    lua.providerState["loaded_state"]["render_mode"]=2;require(query(),"return to strategic queries current prepared geometry");
+    lua.providerState["m3_pending"]=true;require(!query(),"pending decision cannot reuse resource hit");lua.providerState["m3_pending"]=false;
+    lua.providerState["command_inflight"]=true;require(!query(),"in-flight command cannot reuse resource hit");lua.providerState["command_inflight"]=false;
+    lua.providerState["native_ui"]["num_pointers"]=0;require(!query(),"absent pointer cannot hit default coordinates");lua.providerState["native_ui"]["num_pointers"]=1;
+    scene.invalidateResourceHit();prepared();require(!query(),"empty visible-resource set clears prior hit without any raw-plot fallback");
+    scene.resourceIcon(Rect(60,20,20,20),icon);prepared();require(query(),"prepared visibility replacement restores only actual icon");
+    c5tWorldBind(&scene,camera,&lua);require(!query(),"new host/session bind invalidates prior snapshot and footprint");
+    c5tWorldBind(&scene,camera,NULL);lua.providerState["sv"]["resource_hit"]=true;require(query(),"unbound legacy qualified provider remains unchanged");
+    lua.providerState["sv"].o.erase("resource_hit");bool refused=false;try {query();}catch(const std::exception &) {refused=true;}
+    require(refused,"unbound legacy provider still refuses missing qualification");
+    ui.destroy(context);for(size_t i=0;i<hidden.size();++i) ui.root->children[i]->hidden=hidden[i];
+    ui.scale=savedScale;ui.screen=savedScreen;lua.providerState=savedState;lua.coreFailure=savedFailure;
+    worldScene=savedScene;worldPlayOwner=savedOwner;worldCamera=savedCamera;worldSnapshot=savedSnapshot;worldGeneration=savedGeneration;worldKey=savedKey;
+}
 // Anchors keep their stored world position; the strategic branch is re-projected every frame (the camera owns it).
 static void anchors(LuaHost &lua, Node *n, J &counts) {
     if (n->type == "WorldAnchor" && n->worldAnchor["world_position"].a.size() == 3 && n->worldAnchor["world_position"][0].type == J::Number &&
@@ -137,9 +222,12 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
             worldSnapshot = svPlotSnapshot(lua);worldScene->prepare(ui, worldSnapshot, worldCamera);
             if(play3d()) {play3d()->prepare(worldSnapshot,lua.providerState["world_basis"]);worldGeneration=ownGeneration;}worldKey = key;
         } catch (const std::exception &e) {
-            row["snapshot_error"] = e.what();if(play3d()) {play3d()->clear();worldKey=-1;}
+            row["snapshot_error"] = e.what();worldScene->invalidateResourceHit();if(play3d()) {play3d()->clear();worldKey=-1;}
         }
     }
+    if(worldPlayOwner==&lua && worldScene->preparedFor(ui) && worldSnapshot.type==J::Object &&
+       !worldScene->optionsCurrent(lua.providerState["sv"]))
+        worldScene->prepare(ui,worldSnapshot,worldCamera); // UI-only options: refresh cached geometry, never read the core in a hover callback.
     if(play3d()) {
         if(!ownReadable || !lua.coreFailure.empty() || (pending && !decisionReads)) {play3d()->clear();worldKey=-1;}
         play3d()->publish(lua);row["play3d"]=play3d()->report;
@@ -217,6 +305,86 @@ static Node *inputHandlers(UI &ui, Node *n, unsigned msg, int wp, int lp, bool &
         if (ui.hooks->invoke(n, n->handlers["input"], a).boolean()) { handled = true; return n; }
     }
     return NULL;
+}
+static Node *keyInput(UI &ui,LuaHost &lua,unsigned msg,int vk,int lp,bool allowPan,bool &handled) {
+    const char *direction=vk==VK_LEFT?"Left":vk==VK_RIGHT?"Right":vk==VK_UP?"Forward":vk==VK_DOWN?"Back":NULL;
+    const J &state=lua.providerState;
+    bool moving=direction && state["c5v_camera_motion"][direction].boolean();
+    Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
+    Node *handler=inputHandlers(ui,receiver,msg,vk,0,handled);
+    // A real arrow tap can start and stop between frames. Keep one own-camera step after Lua accepts its start.
+    if(allowPan && ui.popups.empty() && play3d() && play3d()->ready &&
+       lua.providerState["loaded_state"]["render_mode"].num()==1 && !lua.providerState["m3_pending"].boolean() &&
+       lua.coreFailure.empty() && handled && direction && msg==WM_KEYDOWN && !(lp & (1<<30)) && !moving &&
+       lua.providerState["c5v_camera_motion"][direction].boolean()) {
+        double step=32/play3d()->zoom;
+        play3d()->pan(Vec(vk==VK_RIGHT?step:vk==VK_LEFT?-step:0,vk==VK_UP?step:vk==VK_DOWN?-step:0));
+    }
+    return handler;
+}
+void c5zPanSelfTest(LuaHost &lua) {
+    UI &ui=lua.ui;require(ui.popups.empty(),"pan fixture starts without popup");
+    J savedProvider=lua.providerState;size_t pending=lua.pending.size();
+    const J &effects=lua.effects;
+    bool hadRequests=effects.has("native_event_requests");J savedRequests=effects["native_event_requests"];
+    Play3D surface;surface.viewport=Vec(1280,720);
+    J plots=parseJson("{\"width\":5,\"height\":5,\"wrap_x\":false,\"wrap_y\":false,\"team\":0,\"turn\":1,\"capital\":{\"x\":2,\"y\":2},\"type_ids\":{\"TERRAIN_GRASS\":0},\"plots\":[]}");
+    for(int y=0;y<5;++y) for(int x=0;x<5;++x) {
+        J p=J::object();p["index"]=y*5+x;p["x"]=x;p["y"]=y;p["visible"]=p["revealed"]=true;
+        p["terrain"]=0;p["plot_type"]=2;p["units"]=J::array();plots["plots"].add(p);
+    }
+    surface.prepare(plots,c6WorldBasis(5,5,false));lua.providerState["loaded_state"]["render_mode"]=1;
+    lua.providerState["m3_pending"]=false;lua.providerState["c5v_camera_motion"]=J::object();
+    Node *context=ui.create(parseXml("<Context ID='PanKeys'/>"),ui.root,ui.root,"PanKeys");
+    // Real Lua input callbacks and native event conversion, using WorldView's arrow start/stop requests.
+    lua.evaluate(context,
+        "ContextPtr:SetInputHandler(function(msg,key) "
+        "local dirs={[37]={'Left','Right'},[39]={'Right','Left'},[38]={'Forward','Back'},[40]={'Back','Forward'}} "
+        "local d=dirs[key];if not d then return false end "
+        "if msg==256 then Events['SerialEventCameraStopMoving'..d[2]]();Events['SerialEventCameraStartMoving'..d[1]]();return true "
+        "elseif msg==257 then Events['SerialEventCameraStopMoving'..d[1]]();return true end return false end);return nil");
+    auto key=[&](unsigned msg,int vk,int lp=0,bool allow=true) {
+        bool handled=false;Node *h=keyInput(ui,lua,msg,vk,lp,allow,handled);
+        require(handled && h==context,"pan traverses actual registered Lua input handler");
+    };
+    require(effects.has("native_event_requests")==hadRequests &&
+        (!hadRequests || effects["native_event_requests"].dump()==savedRequests.dump()),
+        "pan fixture setup preserves native event journal presence and value");
+    const int arrows[]={VK_LEFT,VK_RIGHT,VK_UP,VK_DOWN};const char *directions[]={"Left","Right","Forward","Back"};
+    for(int i=0;i<4;++i) {
+        surface.focusPlot(2,2);Vec before=surface.screen(2,2);size_t requests=effects["native_event_requests"].a.size();
+        key(WM_KEYDOWN,arrows[i]);key(WM_KEYUP,arrows[i]);Vec after=surface.screen(2,2);
+        require(fabs(after.x-before.x)+fabs(after.y-before.y)>20 && !lua.providerState["c5v_camera_motion"][directions[i]].boolean(),
+                "pan down/up before any frame moves projection and preserves stop");
+        const char *opposite[]={"Right","Left","Back","Forward"};
+        require(lua.effects["native_event_requests"].a.size()==requests+3 &&
+                lua.effects["native_event_requests"][requests]["event"].str()==std::string("Events.SerialEventCameraStopMoving")+opposite[i] &&
+                lua.effects["native_event_requests"][requests+1]["event"].str()==std::string("Events.SerialEventCameraStartMoving")+directions[i] &&
+                lua.effects["native_event_requests"][requests+2]["event"].str()==std::string("Events.SerialEventCameraStopMoving")+directions[i],
+                "pan preserves original Lua camera request count/order");
+    }
+    surface.focusPlot(2,2);key(WM_KEYDOWN,VK_RIGHT);Vec held=surface.focus;
+    key(WM_KEYDOWN,VK_RIGHT,1<<30);key(WM_KEYDOWN,VK_RIGHT);
+    require(surface.focus.json().dump()==held.json().dump() && lua.providerState["c5v_camera_motion"]["Right"].boolean(),
+            "held/repeated arrow retains motion without another initial step");
+    key(WM_KEYUP,VK_RIGHT);surface.tick(lua);
+    require(surface.focus.json().dump()==held.json().dump(),"released arrow cannot continue pan");
+    key(WM_KEYDOWN,VK_RIGHT,1<<30);require(surface.focus.json().dump()==held.json().dump(),"repeat bit cannot introduce a new step");key(WM_KEYUP,VK_RIGHT);
+    ui.popups.insert(ui.popups.begin(),std::make_pair(context,0));key(WM_KEYDOWN,VK_RIGHT);key(WM_KEYUP,VK_RIGHT);ui.popups.erase(ui.popups.begin());
+    require(surface.focus.json().dump()==held.json().dump(),"popup retains Lua input without own world pan");
+    key(WM_KEYDOWN,VK_RIGHT,0,false);key(WM_KEYUP,VK_RIGHT,0,false);
+    lua.providerState["loaded_state"]["render_mode"]=2;key(WM_KEYDOWN,VK_RIGHT);key(WM_KEYUP,VK_RIGHT);
+    require(surface.focus.json().dump()==held.json().dump(),"diagnostic and strategic routes gain no tap behavior");
+    lua.providerState["loaded_state"]["render_mode"]=1;lua.providerState["m3_pending"]=true;
+    key(WM_KEYDOWN,VK_RIGHT);key(WM_KEYUP,VK_RIGHT);
+    require(surface.focus.json().dump()==held.json().dump(),"pending decision cannot gain own camera tap");
+    lua.providerState["m3_pending"]=false;
+    Node *consumer=ui.create(parseXml("<Context ID='PanConsumer'/>"),context,context,"PanConsumer");
+    lua.evaluate(consumer,"ContextPtr:SetInputHandler(function() return true end);return nil");
+    bool handled=false;Node *h=keyInput(ui,lua,WM_KEYDOWN,VK_RIGHT,0,true,handled);
+    require(h==consumer && handled && surface.focus.json().dump()==held.json().dump(),"other Lua consumer cannot become a camera tap");
+    ui.destroy(context);lua.providerState=savedProvider;lua.pending.resize(pending);
+    if(hadRequests) lua.effects["native_event_requests"]=savedRequests;else lua.effects.o.erase("native_event_requests");
 }
 bool C5tMouseRoute::hud(UI &ui, unsigned message, Vec logical) {
     if (message==WM_CANCELMODE || message==WM_CAPTURECHANGED) {
@@ -373,9 +541,9 @@ class MapClick {
     // Keys go to the contexts' input handlers in UI::input order (as the C5t map messages): UI::input itself ends at the
     // first visible ConsumeMouse control, so in the HUD no key reaches WorldView (open question in c5v-open-questions.md).
     J lastKey;
-    bool key(unsigned msg, int vk) {
-        Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; bool handled = false;
-        Node *h = inputHandlers(ui, receiver, msg, vk, 0, handled);
+    bool key(unsigned msg, int vk, int lp=0, bool allowPan=false) {
+        bool handled = false;
+        Node *h = keyInput(ui,lua,msg,vk,lp,allowPan,handled);
         lastKey = J::object(); lastKey["handler"] = h ? J(h->instance) : J(); lastKey["handled"] = handled;
         return handled;
     }
@@ -529,7 +697,7 @@ class MapClick {
             worldScene->prepare(ui, worldSnapshot, worldCamera); row["zoom"] = worldCamera["zoom"]; return row;
         }
         if (m.message == WM_KEYDOWN || m.message == WM_KEYUP) {
-            bool handled = key(m.message, (int)m.wParam); lua.pump(); row["kind"] = "key"; row["vk"] = (int)m.wParam; row["lua_handled"] = handled;
+            bool handled = key(m.message, (int)m.wParam, (int)m.lParam, world); lua.pump(); row["kind"] = "key"; row["vk"] = (int)m.wParam; row["lua_handled"] = handled;
             if (!handled && m.message == WM_KEYDOWN && ui.popups.empty() && !lua.providerState["m3_pending"].boolean() && lua.coreFailure.empty()) {
                 static J keys; if (keys.type != J::Array) keys = actionKeys();
                 J ids = J::array();

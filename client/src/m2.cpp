@@ -386,7 +386,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         if(own3d) lua.providerState["sv"]["show_city_banners"]=liveCamera["show_city_banners"];
         lua.providerState["world_anchor_projection"] = c5tStrategicProjection(lua.providerState["world_basis"], liveCamera, (int)mapBasis["height"].num());
         lua.effects["c5t_strategic_projection"] = lua.providerState["world_anchor_projection"];
-        c5tWorldBind(&scene, liveCamera);
+        c5tWorldBind(&scene, liveCamera, play ? &lua : NULL);
         if(own3d) {
             gameSurface->prepare(svPlotSnapshot(lua),lua.providerState["world_basis"]);
             gameSurface->publish(lua);

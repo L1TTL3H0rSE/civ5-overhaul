@@ -1,5 +1,6 @@
 #include "sv.h"
 #include "c6_world.h"
+#include "c5t_world.h"
 namespace c3 {
 static const char *globals[] = {"ToggleStrategicView", "SetStrategicViewIconSetting",
     "StrategicViewShowFeatures", "StrategicViewShowFogOfWar", "SetStrategicViewOverlay",
@@ -59,6 +60,8 @@ int LuaHost::svCall(lua_State *L, Node *n, const std::string &name) {
     J &sv = providerState["sv"], &view = providerState["loaded_state"];
     if (resourceHit || click) {
         if (resourceHit && (!view["game_view_present"].boolean() || view["render_mode"].num()!=2)) { lua_pushboolean(L,0);return 1; }
+        bool ownHit=false;
+        if(resourceHit && c5tResourceHit(*this,ownHit)) { lua_pushboolean(L,ownHit);return 1; }
         const J &hit=sv[resourceHit ? "resource_hit" : "click_consumed"];
         require(hit.type==J::Bool,"MEASURE-C6-PICK: native hit/click result unavailable");push(L,hit);return 1;
     }

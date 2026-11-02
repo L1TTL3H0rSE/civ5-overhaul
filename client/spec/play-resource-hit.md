@@ -1,0 +1,11 @@
+# Own PLAY strategic resource hover
+
+The PLAY host answers `MouseOverStrategicViewResource` from the current prepared strategic resource-icon layer. It uses the same icon rectangles, wrapped copies and selected HD/SD RGBA texture as the resource sprite draw. The hit footprint is positive clamped bilinear texture alpha; the shader numerical alpha floor does not make transparent pixels hittable. This is an explicit client-owned resource-layer predicate, not final-frame occlusion or original-renderer parity.
+
+A hit requires this host's bound, successfully prepared scene, current display options, a valid pointer within the viewport, strategic mode, no modal or covering screen HUD, and no pending/in-flight command. Pointer coordinates use the existing logical-to-backbuffer scale. Camera and snapshot preparation replace icon footprints; a new binding or failed preparation invalidates them. Changed strategic display options refresh geometry from the retained snapshot in the ordinary world update, without a core read in the Lua hover callback. Until that update completes the query returns false instead of an old hit. Mouse movement alone does not rebuild the scene.
+
+Only actual prepared resource rows are eligible: existing visibility, knowledge, resource-icon setting, art qualification, split-layout and viewport checks remain authoritative. No terrain-resource lookup substitutes for an icon. Later world layers may overlap icons; this predicate deliberately does not claim a composited framebuffer visibility test. Screen HUD/modal ownership is excluded through read-only traversal, without invoking mouse callbacks.
+
+Unbound/non-PLAY providers retain their qualification/refusal contract. Nil-color `SerialEventHexHighlight` requests and their existing UNKNOWN diagnostics remain unchanged.
+
+The existing full self-test invokes the real Lua provider with synthetic prepared RGBA icon fixtures: transparency/interpolation, scaling, wrapped copies, viewport edges, HUD/modal exclusion, option invalidation, changed placement, view transitions, stale/new bindings and legacy refusal. These CPU assertions require compilation and execution in the next authorized build; they do not establish GPU or manual interaction acceptance.

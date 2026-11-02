@@ -1,7 +1,32 @@
 #include "sv_draw.h"
 #include "sv_knowledge.h"
 #include "sv_layers.h"
+#include <float.h>
 namespace c3 {
+static J sceneOptions(const J &sv) {
+    J key=J::array();key.add(sv["icons"]["resources"]);key.add(sv["icons"]["split"]);
+    key.add(sv["icons"]["units"]);key.add(sv["icons"]["improvements"]);
+    key.add(sv["features"]);key.add(sv["fog_drawing"]);key.add(sv["overlay"]);return key;
+}
+void SvScene::resourcesPrepared(UI &ui,const J &sv) { preparedOwner=&ui;preparedOptions=sceneOptions(sv);resourceReady=true; }
+bool SvScene::optionsCurrent(const J &sv) const { return resourceReady && preparedOptions.dump()==sceneOptions(sv).dump(); }
+bool SvScene::resourceHit(Vec pixel) const {
+    if(!resourceReady || !_finite(pixel.x) || !_finite(pixel.y) || pixel.x<0 || pixel.y<0 || pixel.x>=viewport.x || pixel.y>=viewport.y) return false;
+    for(size_t i=0;i<resourceIcons.size();++i) {
+        const Rect &r=resourceIcons[i].first;const Texture &t=*resourceIcons[i].second;
+        if(r.w<=0 || r.h<=0 || pixel.x<r.x || pixel.y<r.y || pixel.x>=r.x+r.w || pixel.y>=r.y+r.h) continue;
+        require(t.w && t.h && t.rgba.size()==size_t(t.w)*t.h*4,"own resource hit requires prepared RGBA texture");
+        // Same clamped four taps as Renderer::sprite, without its numerical 1e-9 alpha floor.
+        double x=std::max(0.,std::min(double(t.w-1),(pixel.x-r.x)/r.w*t.w-.5));
+        double y=std::max(0.,std::min(double(t.h-1),(pixel.y-r.y)/r.h*t.h-.5));
+        unsigned x0=(unsigned)floor(x),y0=(unsigned)floor(y),x1=std::min(x0+1,t.w-1),y1=std::min(y0+1,t.h-1);
+        double fx=x-x0,fy=y-y0;
+        double alpha=t.rgba[(size_t(y0)*t.w+x0)*4+3]*(1-fx)*(1-fy)+t.rgba[(size_t(y0)*t.w+x1)*4+3]*fx*(1-fy)+
+            t.rgba[(size_t(y1)*t.w+x1)*4+3]*fx*fy+t.rgba[(size_t(y1)*t.w+x0)*4+3]*(1-fx)*fy;
+        if(alpha>0) return true;
+    }
+    return false;
+}
 static int layerOrder(const J &row) {
     const char *order[]={"unknown-background","terrain","river","ordinary-feature","natural-wonder","relief","resource","city-base","borders","fog","units","city-labels"};
     for(int i=0;i<sizeof(order)/sizeof(*order);++i) if(row["layer"].str()==order[i]) return i;
@@ -28,6 +53,7 @@ static int appendPlot(J &draws,const std::string &layer,const J &plot,const J &e
     return count;
 }
 void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
+    invalidateResourceHit();preparedOwner=&ui;
     require(camera["provenance"].str()=="explicit diagnostic stimulus; restored native camera UNKNOWN",
         "C6 camera must carry its unqualified diagnostic provenance");
     require(camera["renderer_viewport"].a.size()==2 && ceil(camera["renderer_viewport"][0].num()/ui.scale)==ui.screen.x && ceil(camera["renderer_viewport"][1].num()/ui.scale)==ui.screen.y,"camera physical viewport mismatch");
@@ -181,7 +207,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
         const J &entry=resources[resource];
         try {
             art->qualify(entry,"Resource");
-            art->texture(entry["Asset"].str(),hd);
+            const Texture &resourceTexture=art->texture(entry["Asset"].str(),hd);
             Vec center=svCenter((int)p["x"].num(),(int)p["y"].num(),(int)snapshot["height"].num());
             J rect=svResourceRect(Vec(center.x-128,center.y-128),indices[entry["Type"].str()],(int)resources.size(),sv["icons"]["split"].boolean());
             if (rect.type==J::Null) { ++noPrimitive;continue; }
@@ -197,7 +223,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
                 if (screen.x+screen.w<0 || screen.y+screen.h<0 || screen.x>viewport.x || screen.y>viewport.y) continue;
                 J row=J::object();row["layer"]="resource";row["plot_index"]=p["index"];row["grid"]=numbers(p["x"].num(),p["y"].num());
                 row["core_resource_id"]=resource;row["type"]=entry["Type"];row["asset"]=entry["Asset"];row["art_rect"]=rect;
-                row["strip"]=strip;row["physical_rect"]=screen.json();row["knowledge"]="active-team revealed, visible, tech-qualified native resource";draws.add(row);
+                row["strip"]=strip;row["physical_rect"]=screen.json();row["knowledge"]="active-team revealed, visible, tech-qualified native resource";draws.add(row);resourceIcon(screen,resourceTexture);
             }
             if (draws.a.size()==before) ++outside;
         } catch (const std::exception &e) { J fail=J::object();fail["plot"]=p["index"];fail["reason"]=e.what();report["resource_failures"].add(fail); }
@@ -224,6 +250,7 @@ void SvScene::prepare(UI &ui,const J &snapshot,const J &camera) {
     report["draws"]=draws;
     report["composition"]="declared unknown background; terrain, rivers, features, relief, resources, city bases, borders, full-hex fog, units, labels, screen HUD; complete native GPU order UNKNOWN";
     writeText("client/out/sv-draw-ownership.json",report.dump()+"\n");
+    resourcesPrepared(ui,sv);
 }
 void SvScene::draw(Renderer &renderer) {
     if (!art) return;

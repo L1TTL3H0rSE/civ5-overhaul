@@ -119,6 +119,7 @@ class LuaHost : public Hooks {
     int nativeHandleCall(lua_State *L, Node *node, const std::string &name);
     int nativeUICall(lua_State *L, Node *node, const std::string &name);
     int nativeSettingsCall(lua_State *L, const std::string &name);
+    void initializePlayMapPreferences();
     int nativeSessionCall(lua_State *L, const std::string &name);
     int nativeRenderCall(lua_State *L, Node *node, const std::string &name);
     int nativeYieldCall(lua_State *L, Node *node, const std::string &name);
