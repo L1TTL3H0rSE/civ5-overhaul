@@ -31,6 +31,38 @@ SAVE_SHA = '613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff'
 SOURCE_MODS = Path("C:/Users/Maks/Documents/My Games/Sid Meier's Civilization 5/MODS")
 
 
+def map_source_bindings(profile):
+    existing = profile.get('provider_state', {}).get('map_source_bindings', {})
+    assert isinstance(existing, dict), 'malformed map bindings'
+    bindings = dict(existing)
+    for binding in bindings.values():
+        target = binding['path']
+        assert target.startswith(('game/', 'mods/', 'user/')) and '..' not in target \
+            and '\\' not in target and ':' not in target and all(ord(c) >= 32 for c in target) \
+            and all(part and not part.endswith(('.', ' ')) for part in target.split('/')), 'invalid map binding DATA target'
+        assert set(binding) == {'path', 'bytes', 'sha256'} and type(binding['bytes']) is int \
+            and 0 < binding['bytes'] <= 16 * 1024 * 1024 and len(binding['sha256']) == 64 \
+            and all(c in '0123456789abcdef' for c in binding['sha256']), 'malformed map binding'
+    saved = profile.get('settings', {}).get('UserSettings', {}).get('LastMapScript')
+    if not saved or Path(saved).suffix.lower() != '.civ5map':
+        return bindings
+    relative = Path(saved).relative_to(SOURCE_MODS)
+    target = 'mods/' + relative.as_posix()
+    assert '..' not in target and ':' not in target and all(ord(c) >= 32 for c in target) \
+        and all(part and not part.endswith(('.', ' ')) for part in target.split('/')), 'invalid map binding DATA target'
+    assert profile.get('file_availability', {}).get(saved) is True, 'saved map not qualified as available'
+    pin = profile.get('data_reads', {}).get(target)
+    assert isinstance(pin, (list, tuple)) and len(pin) == 2, 'saved map lacks qualified DATA pin'
+    local = MODS / relative
+    assert local.resolve().is_relative_to(MODS.resolve()), 'bound map escapes MODS'
+    actual = identity(local)
+    assert [actual['bytes'], actual['sha256']] == list(pin), 'bound map differs from qualified DATA pin'
+    assert 0 < actual['bytes'] <= 16 * 1024 * 1024, 'unsupported bound map size'
+    binding = dict(path=target, bytes=actual['bytes'], sha256=actual['sha256'])
+    assert saved not in bindings or bindings[saved] == binding, 'conflicting saved map binding'
+    bindings[saved] = binding
+    return bindings
+
 def relocate_session_registry(profile):
     if MODS.resolve() == SOURCE_MODS.resolve():
         return None
@@ -119,7 +151,11 @@ def main():
     mod_paths = None
     for name in ('c3c-profile.json', 'm2-profile.json'):
         before = identity(SOURCE / name)
-        item = relocate(json.loads((SOURCE / name).read_text()), source_root, OUT)
+        original = json.loads((SOURCE / name).read_text())
+        bindings = map_source_bindings(original)
+        # Saved identifiers are opaque keys, not filesystem paths to relocate.
+        original.get('provider_state', {}).pop('map_source_bindings', None)
+        item = relocate(original, source_root, OUT)
         item = relocate(item, SOURCE_MODS, MODS)
         if 'core' in item:
             item['private_saves'] = dict(root=str(private), list_profile='private-dense-v1', interval=2, keep=20)
@@ -132,6 +168,8 @@ def main():
         item = relocate(item, OUT.resolve(), OUT)
         text = json.dumps(item)
         assert json.dumps(str(source_root))[1:-1] not in text, 'unrelocated source runtime path'
+        if bindings:
+            item.setdefault('provider_state', {})['map_source_bindings'] = bindings
         write(OUT / name, item)
         profiles.append(dict(source=before, copy=identity(OUT / name)))
         assert identity(SOURCE / name) == before

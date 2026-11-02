@@ -84,12 +84,83 @@ static LRESULT CALLBACK windowProc(HWND window, UINT msg, WPARAM wp, LPARAM lp) 
     }
     return DefWindowProcW(window, msg, wp, lp);
 }
+static Vec clientPixels(HWND window) {
+    RECT r; require(GetClientRect(window, &r) != 0, "own window client bounds");
+    return Vec(r.right - r.left, r.bottom - r.top);
+}
+static Vec scaledPoint(Vec point, Vec from, Vec to) {
+    require(from.x > 0 && from.y > 0 && to.x > 0 && to.y > 0, "nonempty window coordinate spaces");
+    return Vec(point.x * to.x / from.x, point.y * to.y / from.y);
+}
+static bool backbufferMessage(HWND window, Vec backbuffer, MSG &message) {
+    if (message.hwnd != window || message.message < WM_MOUSEFIRST || message.message > WM_MOUSELAST) return true;
+    Vec client = clientPixels(window);
+    if (client.x <= 0 || client.y <= 0 || IsIconic(window)) return false;
+    POINT point = {(short)LOWORD(message.lParam), (short)HIWORD(message.lParam)};
+    if (message.message == WM_MOUSEWHEEL || message.message == WM_MOUSEHWHEEL)
+        require(ScreenToClient(window, &point) != 0, "wheel screen to own client");
+    Vec mapped = scaledPoint(Vec(point.x, point.y), client, backbuffer);
+    // Preserve signed outside points without wrapping them into the visible viewport.
+    int x = (int)std::max(-32768., std::min(32767., floor(mapped.x)));
+    int y = (int)std::max(-32768., std::min(32767., floor(mapped.y)));
+    message.lParam = MAKELPARAM((short)x, (short)y);
+    return true;
+}
+static void fitPlay(HWND window, Vec backbuffer) {
+    MONITORINFO monitor = {sizeof(monitor)};
+    require(GetMonitorInfoW(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST), &monitor) != 0, "play monitor work area");
+    RECT outer; require(GetWindowRect(window, &outer) != 0, "play window bounds");
+    Vec client = clientPixels(window), work(monitor.rcWork.right-monitor.rcWork.left, monitor.rcWork.bottom-monitor.rcWork.top);
+    Vec border(outer.right-outer.left-client.x, outer.bottom-outer.top-client.y);
+    require(work.x > border.x && work.y > border.y, "play work area can contain client");
+    double factor = std::min(1., std::min((work.x-border.x)/backbuffer.x, (work.y-border.y)/backbuffer.y));
+    int w = (int)(std::max(1., floor(backbuffer.x*factor)) + border.x);
+    int h = (int)(std::max(1., floor(backbuffer.y*factor)) + border.y);
+    require(SetWindowPos(window, NULL, monitor.rcWork.left+((int)work.x-w)/2, monitor.rcWork.top+((int)work.y-h)/2,
+                         w, h, SWP_NOZORDER | SWP_NOACTIVATE) != 0, "fit play window to work area");
+}
+bool Renderer::inputMessage(MSG &message) const { return backbufferMessage(window, Vec(width, height), message); }
+Vec Renderer::clientPoint(Vec point) const { return scaledPoint(point, Vec(width, height), clientPixels(window)); }
 void rendererWindowSelfTest() {
     WNDCLASSW wc={0};wc.lpfnWndProc=windowProc;wc.hInstance=GetModuleHandleW(NULL);wc.lpszClassName=L"C5zWindowLifecycleTest";
     require(RegisterClassW(&wc)!=0,"window lifecycle test registration");
     HWND first=CreateWindowW(wc.lpszClassName,L"",0,0,0,16,16,NULL,NULL,wc.hInstance,NULL);
     require(first!=NULL,"window lifecycle test creation");DestroyWindow(first);
     MSG msg;require(!PeekMessageW(&msg,NULL,WM_QUIT,WM_QUIT,PM_REMOVE),"renderer replacement must not post WM_QUIT");
+    HWND calibration=CreateWindowW(wc.lpszClassName,L"",WS_POPUP,50,60,1917,1060,NULL,NULL,wc.hInstance,NULL);
+    require(calibration!=NULL,"input calibration window");
+    Vec backbuffer(3834,2120);
+    MSG input={};input.hwnd=calibration;input.message=WM_LBUTTONUP;input.lParam=MAKELPARAM(959,398);
+    require(backbufferMessage(calibration,backbuffer,input) && (short)LOWORD(input.lParam)==1918 && (short)HIWORD(input.lParam)==796,
+            "half-size client click maps to fixed backbuffer");
+    Vec published=scaledPoint(Vec(1918,796),backbuffer,clientPixels(calibration));
+    require(published.x==959 && published.y==398,"published control/world points use inverse client mapping");
+    require(SetWindowPos(calibration,NULL,50,60,1278,530,SWP_NOZORDER|SWP_NOACTIVATE)!=0,"resize calibration window");
+    input.message=WM_MOUSEMOVE;input.lParam=MAKELPARAM(-1,529);
+    require(backbufferMessage(calibration,backbuffer,input) && (short)LOWORD(input.lParam)==-3 && (short)HIWORD(input.lParam)==2116,
+            "resize uses current separate axes and preserves signed hover/edge points");
+    POINT wheel={639,265};require(ClientToScreen(calibration,&wheel)!=0,"wheel desktop position");
+    input.message=WM_MOUSEWHEEL;input.wParam=MAKEWPARAM(MK_CONTROL,(WORD)-WHEEL_DELTA);input.lParam=MAKELPARAM(wheel.x,wheel.y);
+    WPARAM wheelFlags=input.wParam;
+    require(backbufferMessage(calibration,backbuffer,input) && (short)LOWORD(input.lParam)==1917 && (short)HIWORD(input.lParam)==1060 && input.wParam==wheelFlags,
+            "wheel screen-to-client before scaling preserves delta and modifiers");
+    input.message=WM_KEYDOWN;input.wParam=VK_LEFT;input.lParam=0x014b0001;
+    require(backbufferMessage(calibration,backbuffer,input) && input.lParam==0x014b0001 && input.wParam==VK_LEFT,
+            "camera/menu keyboard lParam is not a pixel coordinate");
+    require(SetWindowPos(calibration,NULL,0,0,0,0,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE)!=0,"zero client test");
+    input.message=WM_LBUTTONDOWN;require(!backbufferMessage(calibration,backbuffer,input),"zero-sized client mouse input refused");
+    require(SetWindowPos(calibration,NULL,0,0,3834,2120,SWP_NOMOVE|SWP_NOZORDER|SWP_NOACTIVATE)!=0,"fixed-size calibration window");
+    input.message=WM_RBUTTONUP;input.lParam=MAKELPARAM(1918,797);
+    require(backbufferMessage(calibration,backbuffer,input) && input.lParam==MAKELPARAM(1918,797),"identity-size input unchanged");
+    DestroyWindow(calibration);
+    HWND fitted=CreateWindowW(wc.lpszClassName,L"",WS_OVERLAPPEDWINDOW,0,0,8000,6000,NULL,NULL,wc.hInstance,NULL);
+    require(fitted!=NULL,"fit play window test");fitPlay(fitted,backbuffer);
+    RECT outer;MONITORINFO monitor={sizeof(monitor)};
+    require(GetWindowRect(fitted,&outer) && GetMonitorInfoW(MonitorFromWindow(fitted,MONITOR_DEFAULTTONEAREST),&monitor),"fitted bounds");
+    require(outer.left>=monitor.rcWork.left && outer.top>=monitor.rcWork.top && outer.right<=monitor.rcWork.right && outer.bottom<=monitor.rcWork.bottom,
+            "initial play window including titlebar fits monitor work area");
+    require(clientPixels(fitted).x>0 && clientPixels(fitted).y>0 && backbuffer.x==3834 && backbuffer.y==2120,"fit keeps fixed backbuffer");
+    DestroyWindow(fitted);
     HWND next=CreateWindowW(wc.lpszClassName,L"",0,0,0,16,16,NULL,NULL,wc.hInstance,NULL);
     require(next!=NULL,"replacement window creation");SendMessageW(next,WM_CLOSE,0,0);
     require(!IsWindow(next) && PeekMessageW(&msg,NULL,WM_QUIT,WM_QUIT,PM_REMOVE),"user close must destroy window and post WM_QUIT");
@@ -115,7 +186,7 @@ static const char *shader =
     "return float4(rgb,alpha)*p.c;}"
     "float4 pointPixel(P p):SV_TARGET{if(any(p.p.xy<p.clip.xy)||any(p.p.xy>p.clip.zw))discard;return tex.Sample(samp,p.uv)*p.c;}"
     "float4 colorPixel(P p):SV_TARGET{if(any(p.p.xy<p.clip.xy)||any(p.p.xy>p.clip.zw))discard;return p.c;}";
-Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
+Renderer::Renderer(unsigned w, unsigned h, double s, bool visible, bool fitPlayWindow)
     : device(NULL), context(NULL), swap(NULL), target(NULL), vs(NULL), ps(NULL), layout(NULL), vertices(NULL),
       pointPs(NULL), colorPs(NULL), blend(NULL), screenBlend(NULL), raster(NULL), sampler(NULL), wrapSampler(NULL), window(NULL), width(w), height(h), scale(s),
       probe(J::object()) {
@@ -137,6 +208,8 @@ Renderer::Renderer(unsigned w, unsigned h, double s, bool visible)
     RECT actual;
     GetClientRect(window, &actual);
     require(actual.right == (LONG)w && actual.bottom == (LONG)h, "client pixels differ from M1 profile");
+    // DXGI stretches this fixed backbuffer to the client area; capture/M1 geometry stays unchanged.
+    if (fitPlayWindow) fitPlay(window, Vec(w, h));
     DXGI_SWAP_CHAIN_DESC desc = {0};
     desc.BufferDesc.Width = w;
     desc.BufferDesc.Height = h;

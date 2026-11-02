@@ -235,6 +235,69 @@ J c5wMemoryMark(const std::string &stage, LuaHost *lua, UI *ui, Renderer *render
     gate(row); append(row);
     return row;
 }
+// The optional already-open stream lets the self-test force a real CRT write failure.
+static void spillHistory(J &effects,const char *name,const std::string &path,FILE *opened=NULL) {
+    static std::set<std::string> uncertain;
+    require(!uncertain.count(path),"C5w spill retry refused after uncertain append "+path);
+    if(!effects.has(name) || effects[name].type!=J::Array || effects[name].a.empty()) return;
+    J &rows=effects[name];std::string text;
+    for(size_t i=0;i<rows.a.size();++i) {rows.a[i].dumpTo(text);text+='\n';}
+    J &spilled=effects["c5w_spilled"][name];
+    // Keep this process/path latched across Lua reloads until write AND close commit the batch.
+    uncertain.insert(path);
+    FILE *f=opened?opened:fopen(path.c_str(),"ab");require(f!=NULL,"C5w spill open "+path);
+    bool ok=fwrite(text.data(),1,text.size(),f)==text.size();
+    ok=fclose(f)==0 && ok;require(ok,"C5w spill write "+path);
+    spilled=spilled.num()+(double)rows.a.size();rows=J::array();uncertain.erase(path);
+}
+void c5wSpillCoreEvents(LuaHost &lua) {
+    spillHistory(lua.effects,"civ5core_drain_events","client/out/c5w-spill-civ5core_drain_events.jsonl");
+}
+void c5wMemorySelfTest() {
+    char temp[MAX_PATH],path[MAX_PATH],failedPath[MAX_PATH];
+    DWORD length=GetTempPathA(MAX_PATH,temp);
+    require(length>0 && length<MAX_PATH,"C5w test temp directory");
+    require(GetTempFileNameA(temp,"c5w",0,path)!=0,"C5w test spill file");
+    require(GetTempFileNameA(temp,"c5w",0,failedPath)!=0,"C5w test failure file");
+    const char *stream="civ5core_drain_events";
+    J protectedRows=parseJson("{\"civ5core_ui_drain_callbacks\":[{\"seq\":17,\"name\":\"CL22.LeaderReplyClosed\"}],"
+        "\"cl4_deferred_callbacks\":[{\"name\":\"queued\"}],\"c5j_choice_responses\":[{\"outcome\":\"ok\",\"reply\":{\"choice_commands\":[{\"request\":\"real\",\"outcome\":\"ok\"}]}}],"
+        "\"cl4_callbacks\":[{\"name\":\"retained\"}],\"events\":[{\"name\":\"original\"}],"
+        "\"native_event_requests\":[{\"name\":\"ExitToMainMenu\"}]}");
+    J effects=protectedRows;effects[stream]=J::array();effects["c5w_spilled"][stream]=7;
+    std::string expected;
+    for(int i=0;i<9001;++i) {
+        J row=J::object();row["seq"]=i+1;row["name"]=i==5000?"CL8.LeavingLeaderViewMode":"event";
+        row["payload"]=parseJson("[\"quote\\\"/newline\\n\",1.25,true,null]");
+        row.dumpTo(expected);expected+='\n';effects[stream].add(row);
+        if(effects[stream].a.size()==4096 || i==9000) spillHistory(effects,stream,path);
+        require(effects[stream].a.size()<4096,"C5w batch retention bound");
+    }
+    Bytes actual=readFile(path);
+    require(std::string(actual.begin(),actual.end())==expected,"C5w multibatch bytes/order parity");
+    require(effects["c5w_spilled"][stream].num()==9008 && effects[stream].a.empty(),"C5w multibatch count");
+    for(auto it=protectedRows.o.begin();it!=protectedRows.o.end();++it)
+        require(effects[it->first].dump()==it->second.dump(),"C5w protected history unchanged");
+    spillHistory(effects,stream,path);
+    require(readFile(path)==actual,"C5w empty batch writes nothing");
+
+    J failure=protectedRows;failure[stream]=parseJson("[{\"seq\":9002}]");failure["c5w_spilled"][stream]=12;
+    std::string retained=failure[stream].dump();
+    writeText(failedPath,"uncertain-prefix\n");Bytes prefix=readFile(failedPath);
+    FILE *readOnly=fopen(failedPath,"rb");require(readOnly!=NULL,"C5w test read-only stream");
+    bool refused=false;try {spillHistory(failure,stream,failedPath,readOnly);} catch(const std::exception &) {refused=true;}
+    require(refused && failure[stream].dump()==retained && failure["c5w_spilled"][stream].num()==12,
+        "C5w write failure retains batch/count");
+    refused=false;try {spillHistory(failure,stream,failedPath);} catch(const std::exception &) {refused=true;}
+    require(refused && readFile(failedPath)==prefix && failure[stream].dump()==retained &&
+        failure["c5w_spilled"][stream].num()==12,"C5w uncertain append is not retried");
+    J fresh=failure;refused=false;
+    try {spillHistory(fresh,stream,failedPath);} catch(const std::exception &) {refused=true;}
+    require(refused && readFile(failedPath)==prefix,"C5w failed path stays refused for a new history");
+    for(auto it=protectedRows.o.begin();it!=protectedRows.o.end();++it)
+        require(failure[it->first].dump()==it->second.dump(),"C5w failure preserves other histories");
+    require(DeleteFileA(path)!=0 && DeleteFileA(failedPath)!=0,"C5w self-test temp cleanup");
+}
 // C5w fix: the in-memory call ledger keeps every provider call and callback of the whole run (~2.3 KB per record,
 // ~180 000 records after the T128 load) although m2Trace journals each record to disk (m2-execution.jsonl). At a turn
 // boundary every completed, successful record before it is reduced to its exit_sequence: indices stay valid, the open
@@ -252,16 +315,8 @@ void c5wCompact(LuaHost &lua) {
     // The engine's drained event/callback streams and the CL4 callback rows are append-only histories nothing in the
     // client reads back (~390 MB per AI turn at T130): they move to client/out/c5w-spill-<name>.jsonl in order.
     static const char *spill[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks", "cl4_callbacks"};
-    for (int k = 0; k < 3; ++k) {
-        if (!lua.effects.has(spill[k]) || lua.effects[spill[k]].type != J::Array || lua.effects[spill[k]].a.empty()) continue;
-        J &rows = lua.effects[spill[k]]; std::string text;
-        for (size_t i = 0; i < rows.a.size(); ++i) { rows.a[i].dumpTo(text); text += '\n'; }
-        std::string path = std::string("client/out/c5w-spill-") + spill[k] + ".jsonl";
-        FILE *f = fopen(path.c_str(), "ab"); require(f != NULL, "C5w spill open " + path);
-        bool ok = fwrite(text.data(), 1, text.size(), f) == text.size(); ok = fclose(f) == 0 && ok; require(ok, "C5w spill write " + path);
-        J &spilled = lua.effects["c5w_spilled"][spill[k]]; spilled = spilled.num() + (double)rows.a.size();
-        rows = J::array();
-    }
+    for (int k = 0; k < 3; ++k)
+        spillHistory(lua.effects,spill[k],std::string("client/out/c5w-spill-")+spill[k]+".jsonl");
     // C5x (C5w Q3): histories with readers. The readers index them by size (cl5_commands, c5j_choice_responses) and
     // read only rows added inside the current step, the first command (resume gates) and the last CL4 input; so at a
     // boundary each older row goes whole to client/out/c5x-full-<name>.jsonl and keeps only its small fields in memory.

@@ -2,6 +2,7 @@
 #include "lua_host.h"
 #include "render.h"
 #include "sv_gate.h"
+#include "c5w_memory.h"
 #include "../../host/core/civ5core64.h"
 namespace c3 {
 template<class T> static T api(const char *name) {
@@ -122,6 +123,8 @@ static void drainStreams(LuaHost &host) {
             if (stream == 0 && rows[i]["name"].str() == "CL8.LeavingLeaderViewMode") host.providerState["cl8_leaving"] = true;
             if (stream == 1 && rows[i]["name"].str() == "CL22.LeaderReplyOpened") host.providerState["cl22_reply"] = rows[i];
         }
+        // PLAY keeps the same drain boundary without retaining every decoded engine batch.
+        if (stream == 0 && host.providerState["c5z_play"].boolean()) c5wSpillCoreEvents(host);
     }
 }
 J m3ReplyOpened(LuaHost &host) {

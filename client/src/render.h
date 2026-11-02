@@ -32,8 +32,10 @@ class Renderer {
     unsigned width, height;
     double scale;
     J probe;
-    Renderer(unsigned w, unsigned h, double s, bool visible);
+    Renderer(unsigned w, unsigned h, double s, bool visible, bool fitPlayWindow = false);
     ~Renderer();
+    bool inputMessage(MSG &message) const;
+    Vec clientPoint(Vec backbufferPoint) const;
     void begin();
     void present();
     J memoryStats(); // C5w: cached GPU textures, DXGI video memory, frames written (main thread)

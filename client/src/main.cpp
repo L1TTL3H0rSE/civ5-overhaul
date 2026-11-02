@@ -6,6 +6,7 @@
 #include "c6_surface.h"
 #include "play3d.h"
 #include "c6_world.h"
+#include "c5w_memory.h"
 using namespace c3;
 namespace c3 { void c4pSelfTest(UI &ui); void m3ProgressSelfTest(); void resumeContractSelfTest(); void rendererWindowSelfTest(); void m2DrawPolicySelfTest(); }
 namespace c3 { void c4lQueryObservationSelfTest(LuaHost &lua,Node *context); }
@@ -35,6 +36,7 @@ int main(int argc, char **argv) {
         assetSelfTest();
         uiSelfTest();
         if (args.count("--self-test")) {
+            c5wMemorySelfTest();
             rendererWindowSelfTest();
             m2DrawPolicySelfTest();
             c6SurfaceSelfTest();

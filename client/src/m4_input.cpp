@@ -337,12 +337,13 @@ class M4Input {
                 bool menu=head=="gamemenu.xml" || head=="savemenu.xml" || head=="loadmenu.xml";
                 bool act=!menu && (msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || msg.message==WM_KEYDOWN);
                 try {
-                    if(!m4WindowInput(lua,msg)) {
+                    MSG mapped=msg;
+                    if(render.inputMessage(mapped) && !m4WindowInput(lua,mapped)) {
                         if(world) {
-                            J row=c5zWorldInput(ui,lua,render,msg);
+                            J row=c5zWorldInput(ui,lua,render,mapped);
                             if(row.has("kind") && (msg.message==WM_LBUTTONUP || msg.message==WM_RBUTTONUP || row.has("hotkey"))) playLog(row);
                         }
-                        else windowInput(ui,msg);
+                        else windowInput(ui,mapped);
                     }
                 } catch(const std::exception &e) { J row=J::object();row["kind"]="input_error";row["message"]=(int)msg.message;row["error"]=e.what();playLog(row); }
                 input=input || act;
@@ -353,10 +354,13 @@ class M4Input {
     }
     // play_smoke only (CIV5_PLAY_STATE=1): what the window shows, for a test that posts real messages to it.
     void playState(const std::string &phase,bool world) {
-        if(!getenv("CIV5_PLAY_STATE") || GetTickCount64()/1000.-lastState<0.5) return;
+        if(!getenv("CIV5_PLAY_STATE") || IsIconic(render.window) || GetTickCount64()/1000.-lastState<0.5) return;
+        RECT client;
+        if(!GetClientRect(render.window,&client) || client.right<=0 || client.bottom<=0) return;
         lastState=GetTickCount64()/1000.;
         J st=J::object();st["phase"]=phase;st["pid"]=(double)GetCurrentProcessId();st["hwnd"]=(double)(uintptr_t)render.window;
         st["input_serial"]=inputSerial;
+        st["client_pixels"]=numbers(client.right,client.bottom);st["backbuffer_pixels"]=numbers(render.width,render.height);
         st["scale"]=ui.scale;st["pending"]=lua.providerState["m3_pending"];st["kind"]=lua.providerState["m3_decision_kind"];
         st["reply_open"]=replyOpen;st["core_failure"]=lua.coreFailure;st["load_request"]=lua.providerState["m4_load_request"].type==J::Object;
         st["last_save"]=lua.providerState["m4_last_save"];st["error"]=lua.providerState["m4_error"];
@@ -376,13 +380,24 @@ class M4Input {
             seen.insert(n);J row=J::object();row["xml"]=basename(n->owner->source);row["id"]=n->id;row["void1"]=n->void1;
             if(world && row["xml"].str()=="unitpanel.xml" && n->id=="UnitActionButton" && !lua.providerState["m3_pending"].boolean())
                 row["action"]=svRoot(lua,"local a=GameInfoActions["+J(n->void1).dump()+"]; return a and a.Type");
-            row["at"]=numbers(floor(c.x*ui.scale),floor(c.y*ui.scale));std::string text;
+            Vec at=render.clientPoint(Vec(c.x*ui.scale,c.y*ui.scale));
+            row["at"]=numbers(floor(at.x),floor(at.y));std::string text;
             std::vector<Node *> stack(1,n);
             while(!stack.empty() && text.size()<200) { Node *t=stack.back();stack.pop_back();if(!t->text.empty()) text+=t->text+"|";for(size_t k=0;k<t->children.size();++k) stack.push_back(t->children[k]); }
             row["text"]=text;controls.add(row);
         }
         st["controls"]=controls;
-        if(world) st["world"]=c5zWorldSeen(ui,lua,render);
+        if(world) {
+            st["world"]=c5zWorldSeen(ui,lua,render);
+            const char *groups[]={"units","moves"};
+            for(int g=0;g<2;++g) {
+                J &rows=st["world"][groups[g]];
+                for(size_t i=0;i<rows.a.size();++i) {
+                    J &point=rows[i]["screen"];
+                    point=render.clientPoint(Vec(point[0].num(),point[1].num())).json();
+                }
+            }
+        }
         writeText("client/out/play-state.json.tmp",st.dump()+"\n");
         MoveFileExW(L"client/out/play-state.json.tmp",L"client/out/play-state.json",MOVEFILE_REPLACE_EXISTING);
     }
@@ -480,6 +495,8 @@ class M4Input {
     std::string playWorld() {
         ShowWindow(render.window,SW_SHOW);SetForegroundWindow(render.window);SetWindowTextW(render.window,L"Civilization V - own client");
         lua.providerState["c5o_m4"]=true;
+        // Loader readers are complete; release their histories before the first world settle opens new windows.
+        c5wCompact(lua);
         eventMark=lua.effects["native_event_requests"].a.size();choiceMark=lua.effects["c5j_choice_responses"].a.size();
         J start=J::object();start["kind"]="world";start["turn"]=svRoot(lua,"return Game.GetGameTurn()");playLog(start);
         try { settle(false); } catch(const std::exception &e) { J row=J::object();row["kind"]="settle_error";row["error"]=e.what();playLog(row); }

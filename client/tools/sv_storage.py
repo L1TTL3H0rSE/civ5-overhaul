@@ -82,7 +82,10 @@ def large_directory(path):
 
 def relocate(value, old, new):
     if isinstance(value, dict):
-        return {k: relocate(v, old, new) for k, v in value.items()}
+        moved = {relocate(k, old, new): relocate(v, old, new) for k, v in value.items()}
+        if len(moved) != len(value):
+            raise ValueError("path relocation creates duplicate dictionary keys")
+        return moved
     if isinstance(value, list):
         return [relocate(v, old, new) for v in value]
     if isinstance(value, str) and (value == str(old) or value.startswith(str(old) + '\\')):

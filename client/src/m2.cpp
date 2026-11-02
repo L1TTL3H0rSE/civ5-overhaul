@@ -307,7 +307,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
     // Compile the two renderer shaders before retaining the full UI execution
     // ledger and native game. Both shader and subsequent core-load gates remain.
     std::auto_ptr<Renderer> rendererOwner;
-    if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false));
+    if (!args.count("--core-only")) rendererOwner.reset(new Renderer((unsigned)physical.x, (unsigned)physical.y, ui.scale, false, args.count("--play") != 0));
     c5wMemoryStart(rendererOwner.get()); // C5w: memory journal + process cap for every M2/M3/M4 run
     std::auto_ptr<C6Surface> surface;
     if (args.count("--c6-surface-snapshot")) {
