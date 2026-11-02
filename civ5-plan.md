@@ -1235,6 +1235,8 @@
 
 183. (2026-11-02) **Owner decision: write all plans in English.** New plans and updates to active plans use English, including headings, objectives, scope, steps, checks, status and outcomes. The active workflow plan has been translated. Caveman compression preserves English. Historical records remain unchanged; communication with the owner remains in Russian.
 
+184. (2026-11-02) **Owner decision: lift the feature freeze; keep execution paused.** Normal development workflow is restored. This supersedes decision 182's feature freeze only; autonomous English plans, resource limits, data protection, clean room, independent review and acceptance remain mandatory. The owner will give the start signal and resume the paused goal separately. Until then, do not start development, builds or gameplay checks. The workflow plan is done; no active plan. After resumption, create the continuation plan and inspect the stored M2 result before considering a rerun. M2 remains unaccepted. User-owned repomix files remain excluded from edits and publication.
+
 ### 1. Что сохраняем и что перестаём требовать
 
 Обязательно (наш контракт, не legacy): целостность состояния и сохранений, владение памятью; команды только
