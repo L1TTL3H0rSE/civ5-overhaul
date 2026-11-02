@@ -3,6 +3,14 @@
 struct lua_State;
 namespace c3 {
 class LuaHost;
+// Shared live/diagnostic HUD gesture routing; no renderer or core operation.
+class C5tMouseRoute {
+    bool leftHud=false, rightHud=false, rightCancelled=false;
+  public:
+    bool hud(UI &ui, unsigned message, Vec logical);
+    // Returns true only for an unconsumed right release eligible for the world move.
+    bool input(UI &ui, const MSG &message, Vec logical, bool &hudConsumed, bool &handled, Node *&handler);
+};
 // C5t stage 3: the strategic view as the live M3/M4 world (see c5t_world.cpp).
 J c5tStrategicProjection(const J &basis, const J &camera, int height);
 void c5tWorldBind(SvScene *scene, const J &camera);

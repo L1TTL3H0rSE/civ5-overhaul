@@ -1,4 +1,5 @@
 #include "c6_camera.h"
+#include "c5t_world.h"
 #include "c6_world.h"
 #include "lua_host.h"
 namespace c3 {
@@ -118,6 +119,42 @@ void c6CameraSelfTest(LuaHost &host) {
     require(ui.rightCapture==button && counts()=="[2,2]","C6 left release retains independent right arm");mouse(WM_RBUTTONUP);
     require(counts()=="[2,3]","C6 independent arms each deliver once");
 
+    // Exercise the actual live HUD/context/default-move decision, not UI::mouse alone.
+    C5tMouseRoute route;bool hud=false,handled=false;Node *handler=NULL;
+    auto routed=[&](unsigned message,Vec p=Vec(10,10)) {
+        MSG input={};input.message=message;input.lParam=MAKELPARAM((int)p.x,(int)p.y);
+        return route.input(ui,input,p,hud,handled,handler);
+    };
+    routed(WM_RBUTTONDOWN);require(hud && ui.rightCapture==button,"C5t right HUD down captures through live router");
+    require(!routed(WM_RBUTTONUP) && hud && counts()=="[2,4]" && !ui.rightCapture,
+        "C5t right HUD callback once and no Lua/default map route");
+    routed(WM_RBUTTONDOWN);require(!routed(WM_RBUTTONUP,Vec(80,80)) && hud && counts()=="[2,4]",
+        "C5t HUD-down outside-up cannot fall through to map");
+    routed(WM_RBUTTONDOWN);button->hidden=true;
+    require(!routed(WM_RBUTTONUP) && hud,"C5t hidden release retains HUD gesture");button->hidden=false;
+    routed(WM_RBUTTONDOWN);button->disabled=true;
+    require(!routed(WM_RBUTTONUP) && hud && counts()=="[2,4]","C5t disabled release retains HUD gesture");button->disabled=false;
+    overlay->hidden=false;routed(WM_RBUTTONDOWN);overlay->hidden=true;
+    require(!routed(WM_RBUTTONUP,Vec(80,80)) && hud,"C5t ConsumeMouse non-button gesture cannot move world");
+    require(!routed(WM_RBUTTONDOWN,Vec(80,80)) && !hud,"C5t plain world down remains unconsumed");
+    require(routed(WM_RBUTTONUP,Vec(80,80)) && !hud && !handled,"C5t plain world right release retains default move");
+    host.evaluate(context,"ContextPtr:SetInputHandler(function(msg) return msg==517 end);return nil");
+    routed(WM_RBUTTONDOWN,Vec(80,80));
+    require(!routed(WM_RBUTTONUP,Vec(80,80)) && !hud && handled && handler==context,
+        "C5t original Lua context can consume world right release");
+    host.evaluate(context,"ContextPtr:SetInputHandler(nil);return nil");
+    routed(WM_LBUTTONDOWN);routed(WM_RBUTTONDOWN);routed(WM_CANCELMODE);
+    require(button->armed && !ui.rightCapture && !routed(WM_RBUTTONUP,Vec(80,80)) && hud,
+        "C5t cancel suppresses right release and preserves independent left arm");
+    routed(WM_LBUTTONUP);require(counts()=="[3,4]","C5t left callback unchanged after right cancellation");
+    routed(WM_RBUTTONDOWN);routed(WM_CAPTURECHANGED);
+    require(!routed(WM_RBUTTONUP) && counts()=="[3,4]" && !ui.rightCapture,
+        "C5t lost capture suppresses right callback/default move");
+    routed(WM_RBUTTONDOWN);routed(WM_RBUTTONUP);
+    require(counts()=="[3,5]","C5t new right gesture works after cancellation");
+    C5tMouseRoute diagnostic;
+    require(diagnostic.hud(ui,WM_RBUTTONDOWN,Vec(10,10)) && diagnostic.hud(ui,WM_RBUTTONUP,Vec(10,10)) &&
+        counts()=="[3,6]","C5t diagnostic press uses the same right HUD routing");
     C6Camera cameraOwner;cameraOwner.connect(camera,basis,binding);
     J savedProjection=host.providerState["world_anchor_3d_projection"];
     anchor->worldAnchor["world_position"]=point;c6RefreshAnchor(host,anchor,camera);

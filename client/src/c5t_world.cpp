@@ -218,6 +218,31 @@ static Node *inputHandlers(UI &ui, Node *n, unsigned msg, int wp, int lp, bool &
     }
     return NULL;
 }
+bool C5tMouseRoute::hud(UI &ui, unsigned message, Vec logical) {
+    if (message==WM_CANCELMODE || message==WM_CAPTURECHANGED) {
+        MSG cancelled={};cancelled.message=message;windowInput(ui,cancelled);
+        rightHud=false;rightCancelled=true;return true;
+    }
+    bool right=message==WM_RBUTTONDOWN || message==WM_RBUTTONUP;
+    bool down=message==WM_LBUTTONDOWN || message==WM_RBUTTONDOWN;
+    if (right && down) rightCancelled=false;
+    // A cancelled release must neither call a HUD callback nor become a map move.
+    if (right && rightCancelled) {rightCancelled=false;return true;}
+    Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
+    bool consumed=ui.mouse(receiver,message,logical,Rect(0,0,ui.screen.x,ui.screen.y));
+    bool &pressed=right?rightHud:leftHud;
+    if (down) pressed=consumed;
+    else {consumed=consumed || pressed;pressed=false;}
+    return consumed;
+}
+bool C5tMouseRoute::input(UI &ui, const MSG &message, Vec logical, bool &hudConsumed, bool &handled, Node *&handler) {
+    hudConsumed=hud(ui,message.message,logical);handled=false;handler=NULL;
+    if (!hudConsumed) {
+        Node *receiver=ui.popups.empty()?ui.root:ui.popups[0].first;
+        handler=inputHandlers(ui,receiver,message.message,0,(int)message.lParam,handled);
+    }
+    return message.message==WM_RBUTTONUP && !hudConsumed && !handled;
+}
 class MapClick {
     UI &ui; LuaHost &lua; Renderer &renderer; J report;
     Vec screen(int x, int y) { if(play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1) return play3d()->screen(x,y);return svScreen(svCenter(x, y, (int)worldSnapshot["height"].num()), Vec(renderer.width, renderer.height), svPair(worldCamera["pan"]), worldCamera["zoom"].num()); }
@@ -238,8 +263,9 @@ class MapClick {
         Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; row["receiver"] = receiver->instance;
         unsigned down = right ? WM_RBUTTONDOWN : WM_LBUTTONDOWN, up = right ? WM_RBUTTONUP : WM_LBUTTONUP;
         LPARAM l = MAKELPARAM((int)point.x, (int)point.y);
-        bool hud = !right && ui.mouse(receiver, down, logical, Rect(0, 0, ui.screen.x, ui.screen.y));
-        hud = (!right && ui.mouse(receiver, up, logical, Rect(0, 0, ui.screen.x, ui.screen.y))) || hud;
+        C5tMouseRoute route;
+        bool hud = route.hud(ui, down, logical);
+        hud = route.hud(ui, up, logical) || hud;
         row["hud_consumed"] = hud; bool handled = false;
         if (!hud) {
             bool any = false; Node *first = inputHandlers(ui, receiver, down, 0, (int)l, any);
@@ -461,8 +487,9 @@ class MapClick {
     // input handlers (CP InGame.lua: SELECTION click -> UI.LocationSelect), then the exe rules of stage 3 (right-button
     // move, action hot keys); edges and arrows drive the camera through the original handlers (cameraTick).
     J live(const MSG &m) {
-        static bool leftHud = false;
-        J row = J::object(); Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first; Rect all(0, 0, ui.screen.x, ui.screen.y);
+        static C5tMouseRoute route;
+        J row = J::object();
+        if (m.message==WM_CANCELMODE || m.message==WM_CAPTURECHANGED) {route.hud(ui,m.message,Vec());return row;}
         J &input = lua.providerState["native_ui"];
         input["ctrl"] = (GetKeyState(VK_CONTROL)&0x8000) != 0; input["shift"] = (GetKeyState(VK_SHIFT)&0x8000) != 0; input["alt"] = (GetKeyState(VK_MENU)&0x8000) != 0;
         bool mouse = m.message == WM_MOUSEMOVE || (m.message >= WM_LBUTTONDOWN && m.message <= WM_RBUTTONUP);
@@ -478,17 +505,15 @@ class MapClick {
             if (!lua.providerState["m3_pending"].boolean() && lua.coreHandle && lua.coreFailure.empty()) lua.syncCoreInput();
             J pick = world ? hover(point) : J();
             lua.providerState["sv"]["click_consumed"] = false;
-            bool hud = !right && ui.mouse(receiver, m.message, logical, all);
-            if (!right) { if (down) leftHud = hud; else hud = hud || leftHud; }
-            bool handled = false;
-            Node *handler=!hud?inputHandlers(ui, receiver, m.message, 0, (int)m.lParam, handled):NULL;
+            bool hud=false, handled=false;Node *handler=NULL;
+            bool mapRight=route.input(ui,m,logical,hud,handled,handler);
             lua.pump(); row["kind"] = right ? "right" : "left"; row["hud"] = hud; row["lua_handled"] = handled;
             if(handler) row["handler"]=handler->instance;
             if(!right && !down) {
                 row["location_select"]=J::array();
                 for(size_t i=selects;i<lua.effects["c5t_location_select"].a.size();++i) row["location_select"].add(lua.effects["c5t_location_select"][i]);
             }
-            if (right && !down && !handled && world) row["move"] = rightMove(pick);
+            if (mapRight && world) row["move"] = rightMove(pick);
             return row;
         }
         if (m.message == WM_MOUSEWHEEL && world) {
