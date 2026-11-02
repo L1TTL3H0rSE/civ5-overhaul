@@ -411,6 +411,7 @@ void LuaHost::checkCoreBridges() {
     const J &savedState = providerState;
     bool hadInput = savedState.has("native_ui"); J previousInput = savedState["native_ui"];
     Node *previousFocus = ui.focus;
+    Node focusedWidget("EditBox"); // M2 checks this before the InGame root exists.
     auto restoreInput = [&]() {
         ui.focus = previousFocus;
         if (hadInput) providerState["native_ui"] = previousInput; else providerState.o.erase("native_ui");
@@ -419,7 +420,7 @@ void LuaHost::checkCoreBridges() {
     report["focus_input"] = J::array();
     try {
         for (int foreground = 0; foreground < 2; ++foreground) for (int widget = 0; widget < 2; ++widget) {
-            providerState["native_ui"]["focused"] = foreground != 0; ui.focus = widget ? ui.root : NULL;
+            providerState["native_ui"]["focused"] = foreground != 0; ui.focus = widget ? &focusedWidget : NULL;
             syncCoreInput();
             J actual = copied(bridge<decltype(&civ5core_ui_read)>("civ5core_ui_read")(coreHandle));
             require(actual["focused"].boolean() == (widget != 0) && actual["focused_widget"].boolean() == (widget != 0),
