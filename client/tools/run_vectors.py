@@ -9,6 +9,27 @@ import copy
 import hashlib
 
 
+def identity(path):
+    path = Path(path).resolve()
+    with path.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+    return dict(path=str(path), sha256=digest)
+
+
+def run_family(command, cwd, timeout):
+    """Bound this child only; native process-tree/resource guards remain the supervisor's job."""
+    try:
+        return subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                              cwd=cwd, stdin=subprocess.DEVNULL, timeout=timeout)
+    except subprocess.TimeoutExpired as error:
+        def text(value):
+            return value.decode('utf-8', errors='replace') if isinstance(value, bytes) else value or ''
+        return subprocess.CompletedProcess(command, 124, text(error.stdout),
+                                           text(error.stderr) + f'\nTIMEOUT after {timeout} seconds\n')
+    except OSError as error:
+        return subprocess.CompletedProcess(command, 127, '', str(error))
+
+
 def stimulus_input(vector):
     value = copy.deepcopy(vector['input'])
     # C2-STYLE-13 retains explicitly source-qualified Expansion1 fixtures.
@@ -66,23 +87,42 @@ def arguments(argv=None):
     parser.add_argument('--mods', default=r"C:\Users\Maks\Documents\My Games\Sid Meier's Civilization 5\MODS")
     parser.add_argument('--profile', type=Path, default=here / 'out/c3c-profile.json')
     parser.add_argument('--family', help='diagnostic subset; omitted runs all 707')
-    return parser.parse_args(argv)
+    parser.add_argument('--output', type=Path, help='fresh results directory; default client/out/vectors')
+    parser.add_argument('--timeout', type=float, default=600, help='maximum seconds per family (default 600); outer deadline still applies')
+    parser.add_argument('--quiet', action='store_true', help='print one JSON result; retain detailed results and logs on disk')
+    args = parser.parse_args(argv)
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error('--timeout must be finite and positive')
+    return args
 
 
-def main():
+def main(argv=None):
     here = Path(__file__).resolve().parents[1]
-    args = arguments()
-    out = here / 'out/vectors'
-    out.mkdir(parents=True, exist_ok=True)
+    args = arguments(argv)
+    paths = [p for p in sorted((here / 'spec/contract-vectors').glob('C2-*.json'))
+             if not args.family or p.stem == args.family]
+    if not paths:
+        raise ValueError('no vector families selected')
+    inputs = [identity(path) for path in [Path(__file__), args.client, args.profile]]
+    documents = []
+    for path in paths:
+        raw = path.read_bytes()
+        doc = json.loads(raw.decode('utf-8'))
+        if not isinstance(doc.get('vectors'), list) or not doc['vectors']:
+            raise ValueError('empty or invalid vector family: ' + str(path))
+        inputs.append(dict(path=str(path.resolve()), sha256=hashlib.sha256(raw).hexdigest()))
+        documents.append((path, doc))
+    out = args.output.resolve() if args.output else here / 'out/vectors'
+    if args.output and out.exists():
+        raise ValueError('results directory must be new: ' + str(out))
+    out.mkdir(parents=True, exist_ok=args.output is None)
     summary = {'families': {}, 'vectors': [], 'expected_total': 707 if not args.family else None}
+    runs = []
     from c3c_profile import Corpus, destination, snapshot
     mods = Path(args.mods).resolve()
     corpus = Corpus({'game': Path(args.install).resolve(), 'mods': mods, 'user': mods.parent})
     snapshots = {}
-    for path in sorted((here / 'spec/contract-vectors').glob('C2-*.json')):
-        if args.family and path.stem != args.family:
-            continue
-        doc = json.loads(path.read_text(encoding='utf-8'))
+    for path, doc in documents:
         # The executable cannot echo an expected result: it never receives one.
         stimulus = {'family': doc['family'], 'vectors': [dict(id=v['id'], input=stimulus_input(v)) for v in doc['vectors']]}
         for row in stimulus['vectors']:
@@ -109,9 +149,12 @@ def main():
         input_path.write_text(json.dumps(stimulus, ensure_ascii=False), encoding='utf-8')
         command = [str(args.client.resolve()), '--vectors', str(input_path), '--install', args.install, '--mods', args.mods,
                    '--profile', str(args.profile.resolve())]
-        result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace', cwd=here.parent)
+        result = run_family(command, here.parent, args.timeout)
         (out / f'{path.stem}.stderr.log').write_text(result.stderr, encoding='utf-8')
         (out / f'{path.stem}.result.json').write_text(result.stdout, encoding='utf-8')
+        runs.append(dict(family=path.stem, command=command, exit=result.returncode,
+                         stdout=identity(out / f'{path.stem}.result.json'),
+                         stderr=identity(out / f'{path.stem}.stderr.log')))
         try:
             received = json.loads(result.stdout) if result.returncode == 0 else {}
             rows = received.get('results', [])
@@ -127,14 +170,36 @@ def main():
             status = 'FAIL' if errors else 'PASS'
             counts[status] += 1
             summary['vectors'].append(dict(id=vector['id'], status=status, errors=errors))
-            print(status, vector['id'], '; '.join(errors))
+            if not args.quiet:
+                print(status, vector['id'], '; '.join(errors))
         summary['families'][path.stem] = counts
     summary['PASS'] = sum(x['PASS'] for x in summary['families'].values())
     summary['FAIL'] = sum(x['FAIL'] for x in summary['families'].values())
+    input_error = None
+    try:
+        corpus.check_unchanged()
+        for row in inputs + [dict(path=row['file'], sha256=row['sha256']) for row in snapshots.values()]:
+            if identity(row['path'])['sha256'] != row['sha256']:
+                raise ValueError('input changed during vector run: ' + row['path'])
+    except (OSError, ValueError, AssertionError) as error:
+        input_error = str(error)
+    failed = bool(input_error or summary['FAIL'] or
+                  (not args.family and (len(summary['vectors']) != 707 or len(summary['families']) != 27)))
+    receipt = dict(status='FAIL' if failed else 'CHECKS_PASSED', scope=args.family or 'full',
+                   gameplay_acceptance='NOT_ASSESSED', inputs=inputs, input_error=input_error,
+                   cwd=str(here.parent), timeout_seconds=args.timeout, runs=runs,
+                   summary=str(out / 'summary.json'), resource_supervision='external; not replaced by this runner')
     (out / 'summary.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(json.dumps({k: v for k, v in summary.items() if k != 'vectors'}, indent=2))
-    corpus.check_unchanged()
-    return int(summary['FAIL'] != 0 or (not args.family and (len(summary['vectors']) != 707 or len(summary['families']) != 27)))
+    (out / 'run.json').write_text(json.dumps(receipt, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    if args.quiet:
+        print(json.dumps(dict(status=receipt['status'], scope=receipt['scope'], PASS=summary['PASS'],
+                              FAIL=summary['FAIL'], input_error=input_error, evidence=str(out / 'run.json'))))
+    else:
+        print(json.dumps({k: v for k, v in summary.items() if k != 'vectors'}, indent=2))
+        if input_error:
+            print('FAIL input verification: ' + input_error, file=sys.stderr)
+    # Legacy consumers allow 0/1 to account for mismatches; integrity failures must stop them.
+    return 2 if input_error else int(failed)
 
 
 if __name__ == '__main__':
