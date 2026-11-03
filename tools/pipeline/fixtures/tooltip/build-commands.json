@@ -1,0 +1,62 @@
+{
+  "compile": {
+    "name": "assets",
+    "argv": [
+      "{HOST}\\overlay\\toolchain\\llvm19\\bin\\clang-cl.exe",
+      "-m64",
+      "/c",
+      "/MD",
+      "/EHsc",
+      "/O2",
+      "/Zc:wchar_t",
+      "/Zc:sizedDealloc-",
+      "/Zc:threadSafeInit-",
+      "/D_SECURE_SCL=0",
+      "/D_HAS_ITERATOR_DEBUGGING=0",
+      "/D_CRT_SECURE_NO_WARNINGS",
+      "/DNOMINMAX",
+      "/DWINVER=0x0601",
+      "/D_WIN32_WINNT=0x0601",
+      "-Wno-deprecated-declarations",
+      "{SOURCE}\\client\\src\\assets.cpp",
+      "/Fo{SOURCE}\\client\\out\\assets.obj"
+    ],
+    "exit": 0
+  },
+  "link": {
+    "name": "link",
+    "argv": [
+      "{HOST}\\overlay\\toolchain\\llvm19\\bin\\lld-link.exe",
+      "/MACHINE:x64",
+      "/SUBSYSTEM:CONSOLE",
+      "/OPT:REF",
+      "/OPT:ICF",
+      "/INCREMENTAL:NO",
+      "/NODEFAULTLIB:libcmt.lib",
+      "/NODEFAULTLIB:libcpmt.lib",
+      "/MANIFEST:EMBED",
+      "/MANIFESTINPUT:{SOURCE}\\client\\out\\client.manifest",
+      "/OUT:{SOURCE}\\client\\out\\client.exe",
+      "/LIBPATH:{HOST}\\overlay\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\lib\\amd64",
+      "/LIBPATH:{HOST}\\overlay\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Lib\\x64",
+      "msvcrt.lib",
+      "msvcprt.lib",
+      "kernel32.lib",
+      "user32.lib",
+      "gdi32.lib",
+      "advapi32.lib",
+      "ole32.lib",
+      "d3d11.lib",
+      "dxgi.lib",
+      "{SOURCE}\\client\\out\\assets.obj",
+      "{HOST}\\overlay\\lua\\r1_lua.lib"
+    ],
+    "exit": 0
+  },
+  "include": "{HOST}\\overlay\\toolchain\\sdk7.0\\Program Files\\Microsoft SDKs\\Windows\\v7.0\\Include;{HOST}\\overlay\\toolchain\\sdk7.0\\Program Files\\Microsoft Visual Studio 9.0\\Vc7\\include;{HOST}\\overlay\\vp-src\\ThirdPartyLibs\\Lua51\\include",
+  "provenance": {
+    "path": "D:\\civ5-remote-20261101\\play-cycle-20261101\\tooltip-fixture-01\\cl30-r1\\out\\build.json",
+    "sha256": "f8d1609868701d6d72b224daee6d55ea7b9fbf9c4e76d965bfb396e078e67d2d",
+    "note": "Actual compile/link argv reduced to first object, with path placeholders; no binary or executable fixture."
+  }
+}

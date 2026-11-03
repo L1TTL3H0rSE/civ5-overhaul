@@ -1,7 +1,91 @@
 # tools/pipeline — скрипты ведения пайплайна (перенесены из scratchpad Fable 19 октября)
 
-Текущий порядок: [AGENTS.md](../../AGENTS.md) и [план организации](../../docs/plans/2026-11-02-workflow.md).
+Текущий порядок и ссылка на действующий план: [AGENTS.md](../../AGENTS.md).
 Фича-фриз сохраняется; команды игровых прогонов ниже не являются разрешением на запуск.
+
+## Fixed tooltip delivery route
+
+`tooltip_delivery.py` owns one route: preparation → fresh build → private gate preparation →
+CPU → complete selftest → 707 vectors → M1 → SV → M2. It has no configurable command graph,
+cache, daemon or per-phase approval loop. External historical helpers remain unchanged.
+
+Safe infrastructure check during the freeze:
+
+```text
+python -B -m unittest discover -s tools/pipeline -p test_tooltip_delivery.py -v
+```
+
+The tests use temporary fixture files and harmless Python children. On Windows they exercise
+real Job Objects: resource/conflict/pause stopping of an owned child and grandchild, survival
+of an unrelated process, observer recovery and kill-on-close after supervisor loss. Resource
+samples and conflict triggers are directed test inputs; no game, compiler or GPU is launched.
+
+After explicit owner resumption, generate one immutable description from the existing reviewed
+source inventory/review and current P/G reference artifacts. Paths below are arguments, not
+instructions to execute while frozen:
+
+```text
+python -B tools/pipeline/tooltip_delivery.py manifest --source-inventory <actual-inventory.json> --source-review <independent-review.json> --run <fresh-report-directory> --name tooltip-candidate-01
+python -B tools/pipeline/tooltip_delivery.py run <fresh-report-directory>/manifest.json --execute-after-owner-resumption
+python -B tools/pipeline/tooltip_delivery.py observe <fresh-report-directory>/manifest.json
+python -B tools/pipeline/tooltip_delivery.py pause <fresh-report-directory>/manifest.json
+```
+
+For the retained tooltip-fixture pilot, add `--retained` and use `--name tooltip-fixture-01`.
+This imports only its exact P/B/GP/CPU artifacts, verifies source/build/independent-review and
+resource bindings, and stops for the outstanding CPU semantic review. It never treats the
+retained CPU exit code as completed acceptance. Fresh mode requires absent source output,
+data and saves, and always performs a fresh build. No object reuse is claimed.
+
+The manifest freezes code, source, interpreter, baseline and helper snapshot identities before
+execution. Phase commands and subsequent output bindings are generated automatically. Changed
+source/binary/profile/fixture inputs stop dependent work; expected hashes are never refreshed
+in place. Each phase has immutable result JSON and artifact snapshots, while `report.json` is
+the single current result: commands, hashes, raw inherited failures, differences, timing,
+decisions, blockers and outstanding requirements. `FIRST_SIX_MACHINE_COMPLETE` is preliminary
+qualification; independent final acceptance, M3, ordinary/manual reload and full live3D
+C5z/save/camera/visibility/T140/LA1 acceptance remain explicit outstanding work.
+
+The runner preserves 8 GiB/process, 6 GiB commit headroom, C:30 GiB/D:100 GiB free floors,
+the 100 GiB retained envelope with a 5 GiB forecast reserve, and one owned workload.
+Historical source/output/junction/save/evidence and toolchain guards are consumed from frozen
+helper/plan snapshots. Their expected identities are not reconstructed or edited between phases.
+
+Routine exact comparisons continue without model decisions. The native raw artifact set,
+diagnostics and PNGs must match the accepted display-init baseline, except explicit path and
+qualified DISK diagnostic normalization. Context failure ledgers, M2 core/focus/teardown,
+vector accounting and inherited SV outcome identities cannot be waived. New diagnostic,
+tree or visual differences stop at `REVIEW_REQUIRED`; incomplete outputs or resource failures
+stop as failures. An independent reviewer supplies a single bundle, passed with `run --review`:
+
+```json
+{
+  "candidate_id": "<manifest candidate_id>",
+  "run": "<exact manifest run>",
+  "worker": "implementer",
+  "reviewer": "independent reviewer",
+  "phases": {
+    "selftest": {
+      "result_sha256": "<immutable results/selftest.json hash>",
+      "differences": ["<exact reported difference>"],
+      "decision": "ACCEPT",
+      "reason": "<classification of these exact artifacts>"
+    }
+  }
+}
+```
+
+This is an exception binding, not a generic REVIEWED flag or permission to skip a gate.
+A changed result/candidate invalidates it. A pause file remains until the owner explicitly
+resumes; remove only that named file after resumption. Observation timeouts require `observe`,
+not another launch. A live owner or remaining owned process blocks duplication. Unknown/partial
+attempts and failures stay intact and cannot be restarted in place: diagnose, review the changed
+input and create a fresh run. The runner never stops a foreign PID.
+
+Timing distinguishes wall time, measured phase time and unallocated time; the latter is not
+claimed as coordination overhead. Automatic transitions record zero intermediate decisions;
+review exceptions record reviewer/reason/result identity. No quota polling is performed.
+The infrastructure tests do not prove the post-resumption pilot or lift the feature freeze.
 
 ## Повторяемый запуск C2 vectors
 

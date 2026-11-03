@@ -1,0 +1,7 @@
+{
+  "selftest.stderr.txt": {
+    "source": "D:\\civ5-remote-20261101\\gates-display-init-01-selftest-evidence-01\\stderr.txt",
+    "sha256": "ddcf78f59e5dcabd664ceee0e59a5873b0d2c04537ade7828fe4d6edd2d80589",
+    "purpose": "Recorded accepted diagnostic comparator fixture only; not gameplay acceptance"
+  }
+}
