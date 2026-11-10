@@ -4,6 +4,8 @@
 
 2026-11-10 owner update: local work and necessary native/GPU/game checks are explicitly resumed; the PC is available for scoped parallel work. This supersedes the November 3 execution freeze below. The goal object's status is unchanged. Preserve one heavy workload at a time, resource guards, frozen evidence and independent acceptance. The model allocation at the end of this file applies to new work.
 
+Latest accepted scoped result: [CityView production acceptance in B14](docs/plans/2026-11-10-cityview-production-acceptance.md). Original Archer selection, native queue update and cleared production requirement are independently accepted. Full C5z remains open; the model benchmark stays complete.
+
 ### Historical November 3 checkpoint (superseded by the update above)
 
 - Фича-фриз восстановлен владельцем 2026-11-03 (решение 187). Goal остаётся на паузе. Разработка клиента, сборки, native/GPU/игровые прогоны запрещены до явного возобновления владельцем.
