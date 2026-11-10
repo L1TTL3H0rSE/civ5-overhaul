@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import runpy
 import shutil
+import stat
 import subprocess
 import sys
 
@@ -91,7 +92,7 @@ def verify_source_review(source_doc, inventory_path, review_path, historical_pla
             'Candidate differs outside the independently reviewed tooltip fixture correction')
 
 
-def generate(source_inventory, source_review, run, name, retained=False):
+def generate(source_inventory, source_review, run, name, retained=False, bundle_dir='D:/civ5-bundles/cl30-r1', powershell=None):
     """Read actual qualified inputs once; never repair pins during execution."""
     require(name.startswith('tooltip-') and name.replace('-', '').isalnum(), 'Expected tooltip candidate name')
     run = Path(run).absolute()
@@ -126,15 +127,16 @@ def generate(source_inventory, source_review, run, name, retained=False):
                 sha(cpu_plan['build_receipt']) == accepted['terminal_sha256'], 'Retained build acceptance incomplete')
         require(accepted['source_inventory_sha256'] == sha(source_inventory), 'Accepted build names another source inventory')
         require(set(accepted['outputs']) == {'client.exe','build.json','r1_lua.dll'}, 'Accepted build output set incomplete')
-        for name, row in accepted['outputs'].items():
-            require(Path(row['path']) == play/'out'/name, 'Accepted output path differs from retained candidate')
+        for output_name, row in accepted['outputs'].items():
+            require(Path(row['path']) == play/'out'/output_name, 'Accepted output path differs from retained candidate')
             match(row)
-        for phase, directory in [('prep', HOST/(name+'-prep-evidence-01')),
+        historical_name = name.removesuffix('-01')
+        for phase, directory in [('prep', HOST/(historical_name+'-prep-evidence-01')),
                                  ('build', Path(cpu_plan['build_receipt']).parent),
-                                 ('gate-prep', HOST/(name+'-gate-prep-evidence-01')),
+                                 ('gate-prep', HOST/(historical_name+'-gate-prep-evidence-01')),
                                  ('play3dcpu', Path(cpu_plan['evidence']))]:
             imports[phase] = {file: identity(directory/file) for file in ('receipt.json','resources.csv','stdout.txt','stderr.txt')}
-        imports['prep']['prepared'] = identity(p/('prepared-'+name.removesuffix('-01')+'-receipt.json'))
+        imports['prep']['prepared'] = identity(p/('prepared-'+historical_name+'-receipt.json'))
         imports['gate-prep']['inventory'] = identity(cpu_plan['inventory_path'])
         imports['gate-prep']['prepared'] = identity(cpu_plan['prepared_gate_receipt_path'])
         imports['build']['review'] = identity(accepted_build)
@@ -145,6 +147,11 @@ def generate(source_inventory, source_review, run, name, retained=False):
     else:
         require(not play.parent.exists() and not saves.exists() and not (source / 'client/out').exists(),
                 'Fresh source output/data/save paths required; use --retained for explicit import')
+    preparation_inputs = {}
+    if not retained:
+        shell = powershell or shutil.which('pwsh')
+        require(shell, 'PowerShell 7 is required for fresh preparation')
+        preparation_inputs = dict(powershell=identity(shell), bundle=identity(Path(bundle_dir)/'SHA256SUMS'))
     verify_source_review(source_doc, source_inventory, source_review, reference_plan)
     storage_reference = load(reference_plan['storage_admission_path'])
     require(sha(reference_plan['storage_admission_path']) == reference_plan['storage_admission_sha256'] and
@@ -193,6 +200,7 @@ def generate(source_inventory, source_review, run, name, retained=False):
                     python=identity(sys.executable), limits=dict(process_bytes=8*1024**3, headroom_bytes=6*1024**3,
                     c_free_bytes=30*1024**3, d_free_bytes=100*1024**3, retained_bytes=100*1024**3,
                     reserve_bytes=5*1024**3), phases=list(PHASES))
+    manifest.update(preparation_inputs)
     manifest['candidate_id'] = digest(manifest)
     write_new(run / 'manifest.json', manifest)
     return run / 'manifest.json'
@@ -205,6 +213,9 @@ def validate_manifest(manifest):
     require(manifest['route'] == 'tooltip-first-six' and tuple(manifest['phases']) == PHASES, 'Unsupported route')
     for row in [*manifest['modules'], manifest['python'], *manifest['refs'].values(), *manifest['baseline_pins']]:
         match(row)
+    for key in ('powershell', 'bundle'):
+        if key in manifest:
+            match(manifest[key])
     for phase in manifest.get('imports', {}).values():
         for row in phase.values():
             match(row)
@@ -250,11 +261,23 @@ def storage(manifest):
             continue  # explicitly reserved fresh candidate output
         for current, dirs, files in os.walk(root):
             current = Path(current)
-            dirs[:] = [name for name in dirs if not getattr((current/name).lstat(), 'st_file_attributes', 0) & 0x400]
+            present_dirs = []
+            for name in dirs:
+                try:
+                    info = (current/name).lstat()
+                except FileNotFoundError:
+                    continue
+                if not getattr(info, 'st_file_attributes', 0) & 0x400:
+                    present_dirs.append(name)
+            dirs[:] = present_dirs
             for name in files:
                 p = current/name
-                require(not p.is_symlink(), 'Redirected storage input')
-                total += p.stat().st_size
+                try:
+                    info = p.lstat()
+                except FileNotFoundError:
+                    continue  # Compiler temporary outputs may disappear during this live census.
+                require(not stat.S_ISLNK(info.st_mode), 'Redirected storage input')
+                total += info.st_size
     return dict(bytes=total, budget_gib=100, forecast_reserve_gib=5, scope_roots=list(map(str, roots)))
 
 
@@ -276,10 +299,14 @@ def command(manifest, phase):
     env = environment(manifest)
     common = ['--install', env['CIV5_GAME_ROOT'], '--mods', env['CIV5_MODS_ROOT']]
     client = str(out/'client.exe')
+    if phase == 'prep':
+        if phase in manifest.get('imports', {}):
+            receipt = manifest['imports'][phase]['receipt.json']
+            match(receipt)
+            return load(receipt['path'])['command'], str(source), env
+        return [manifest['powershell']['path'], '-NoProfile', '-NonInteractive', '-File',
+                str(HERE/'tooltip_prepare.ps1'), '-Manifest', str(run/'manifest.json'), '-EnablePreparation'], str(source), env
     commands = {
-        'prep': ['C:/Users/shelo/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/powershell/pwsh.exe',
-                 '-NoProfile', '-NonInteractive', '-File', str(HERE/'tooltip_prepare.ps1'),
-                 '-Manifest', str(run/'manifest.json'), '-EnablePreparation'],
         'build': [py, '-B', str(source/'client/build.py'), '--toolchain', str(HOST/'overlay/toolchain'),
                   '--lua-dir', str(HOST/'overlay/lua'), '--lua-include', str(HOST/'overlay/vp-src/ThirdPartyLibs/Lua51/include')],
         'gate-prep': [py, '-B', str(HERE/'tooltip_route.py'), '_gate-prep', str(run/'manifest.json')],

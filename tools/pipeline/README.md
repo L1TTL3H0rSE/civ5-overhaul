@@ -9,6 +9,10 @@
 CPU → complete selftest → 707 vectors → M1 → SV → M2. It has no configurable command graph,
 cache, daemon or per-phase approval loop. External historical helpers remain unchanged.
 
+Fresh preparation pins the Python running `manifest` and PowerShell 7 found on PATH
+(or `--powershell <exe>`). Use `manifest --bundle-dir <existing-cl30-r1-directory>`
+when the verified bundle is on another drive; its approved digest and 18-file verification remain required.
+
 Safe infrastructure check during the freeze:
 
 ```text

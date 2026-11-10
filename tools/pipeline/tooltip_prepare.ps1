@@ -3,6 +3,7 @@ param([Parameter(Mandatory=$true)][string]$Manifest, [switch]$EnablePreparation)
 $ErrorActionPreference = 'Stop'
 if (-not $EnablePreparation) { throw 'Disabled plan: requires parent gate/resource admission and -EnablePreparation.' }
 $delivery = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
+$pythonPath = $delivery.python.path
 $configurationRoot = Join-Path $delivery.run 'config'
 $sourceRoot = $delivery.source
 Set-Location -LiteralPath $sourceRoot
@@ -22,7 +23,7 @@ Get-ChildItem Env: | Where-Object { $_.Name -like 'CIV5_*' -or $_.Name -like 'FA
 $env:CIV5_PLAY_ROOT = $playRoot
 $env:CIV5_PRIVATE_SAVES = $saveRoot
 $env:CIV5_C5H_BUNDLE = 'cl30-r1'
-$env:CIV5_C5H_BUNDLE_DIR = 'D:\civ5-bundles\cl30-r1'
+$env:CIV5_C5H_BUNDLE_DIR = Split-Path -Parent $delivery.bundle.path
 $env:CIV5_C5H_SOURCE_RUNTIME = 'D:\civ5-remote-20261101\c5z-source-inputs-cl11'
 $env:CIV5_C5H_OWNER_SAVE = 'D:\civ5-remote-20261101\m2-runtime-cl30r1\client\out\core\AutoSave_Post_0128 BC-0800.Civ5Save'
 $env:CIV5_C5H_USER_SETTINGS = 'D:\civ5-remote-20261101\m2-runtime-cl30r1\client\out\core\UserSettings.ini'
@@ -46,7 +47,8 @@ Assert-Hash "$sourceRoot\client\tools\sv_storage.py" '9a3f62ead97b36c191a630c510
 Assert-Hash "$sourceRoot\client\tools\test_sv_gate.py" '139ec4b7eb6ae0e99221dfb4b7ad0cfe13335c4a0241fba1e36dce9de933fea4'
 Assert-Hash "$sourceRoot\client\tools\c5h_prepare.py" '6619e1156f9752b76bc07fd2c64db6ef4f35eb23e726f0d9f804e655bda3cbab'
 Assert-Hash "$sourceRoot\client\tools\test_play_prepare.py" '0e37fc72c19d33d4049502529bd3d5cb448797b89bd7ed2b2248afcc563e1548'
-Assert-Hash 'C:\Python312\python.exe' '42ac541168e97dedb9aabd8be335539fc41c682e414b9e8d137b164fb68683b0'
+Assert-Hash $pythonPath $delivery.python.sha256
+Assert-Hash $delivery.bundle.path $delivery.bundle.sha256
 $binaryPins = @{
   'client.exe'='81c4fc31f8c7b0116711c648d9f6e28e71f96bdbf982df57c45a77ac6e797671'
   'r1_lua.dll'='6811db727c896efb19382eb282d9cf5827f845fdf0558f085b55ca6633f5f35c'
@@ -100,9 +102,9 @@ bundle = Path(os.environ['CIV5_C5H_BUNDLE_DIR'])
 assert hashlib.sha256((bundle/'SHA256SUMS').read_bytes()).hexdigest() == 'd40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116'
 assert play.verify(bundle) == 18
 play.junction(Path(os.environ['CIV5_PLAY_ROOT'])/'out')
-'@ | C:\Python312\python.exe -B -
+'@ | & $pythonPath -B -
 if ($LASTEXITCODE -ne 0) { throw 'Bundle/junction preparation failed' }
-$prepareProcess = Start-Process -FilePath C:\Python312\python.exe -ArgumentList @("-B", "client/tools/c5h_prepare.py") -WorkingDirectory $sourceRoot -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput "$configurationRoot\prepare.stdout.log" -RedirectStandardError "$configurationRoot\prepare.stderr.log"
+$prepareProcess = Start-Process -FilePath $pythonPath -ArgumentList @("-B", "client/tools/c5h_prepare.py") -WorkingDirectory $sourceRoot -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput "$configurationRoot\prepare.stdout.log" -RedirectStandardError "$configurationRoot\prepare.stderr.log"
 if ($prepareProcess.ExitCode -ne 0) { throw 'Preparation failed; preserve attempt, do not retry' }
 
 # A new native build is required; do not copy the previously accepted EXE or build report.
@@ -142,6 +144,6 @@ assert not (Path(os.environ['CIV5_PLAY_ROOT'])/'runs').exists(), 'Preparation mu
 source_plan = json.loads((Path(os.environ['ASTRA_PLAN_DIR'])/'prep-plan.json').read_text())
 summary = dict(source_inventory_sha256=source_plan['source_inventory_sha256'], saved_map_identifier=saved, map_source_binding=binding, status='prepared-inputs-only-no-client-build', source_base='c0c9f9a692ccafeb131ddb7c9526e0c7cfc74538', preparation_source=str(Path.cwd()), profiles=[r['after'] for r in rows], play_root=os.environ['CIV5_PLAY_ROOT'], saves=os.environ['CIV5_PRIVATE_SAVES'])
 (Path(os.environ['ASTRA_PLAN_DIR'])/'prepared.json').write_text(json.dumps(summary, indent=2)+'\n')
-'@ | C:\Python312\python.exe -B -
+'@ | & $pythonPath -B -
 if ($LASTEXITCODE -ne 0) { throw 'Post-preparation check failed; preserve partial output, do not retry' }
 Write-Output 'PASS preparation only: no native execution, rebuild, cleanup, or run rotation.'

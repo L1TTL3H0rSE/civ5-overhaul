@@ -174,6 +174,8 @@ def main():
     for name in ('source-inventory', 'source-review', 'run', 'name'):
         make.add_argument('--'+name, required=True)
     make.add_argument('--retained', action='store_true', help='Import qualified retained P/B/GP and stop for bound CPU review')
+    make.add_argument('--bundle-dir', default='D:/civ5-bundles/cl30-r1', help='Existing qualified cl30-r1 bundle for fresh preparation')
+    make.add_argument('--powershell', help='PowerShell 7 executable; default: pwsh on PATH')
     for name in ('run', 'observe', 'pause'):
         sub = commands.add_parser(name)
         sub.add_argument('manifest', type=Path)
@@ -182,7 +184,8 @@ def main():
             sub.add_argument('--review', type=Path)
     args = parser.parse_args()
     if args.action == 'manifest':
-        print(generate(args.source_inventory, args.source_review, args.run, args.name, args.retained))
+        print(generate(args.source_inventory, args.source_review, args.run, args.name, args.retained,
+                       args.bundle_dir, args.powershell))
         return
     manifest = load(args.manifest)
     run = Path(manifest['run'])
