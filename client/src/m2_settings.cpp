@@ -1,9 +1,63 @@
 #include "lua_host.h"
 #include "m2_surface.h"
+#include "m4.h"
 namespace c3 {
 static bool gameOption(const std::string &key) {
     const std::string graphics = "|GetFullscreen|GetResolution|GetWindowResolution|GetAASamples|GetVSync|GetHDStrategicView|GetGPUTextureDecode|GetLeaderQuality|GetOverlayLevel|GetShadowLevel|GetFOWLevel|GetTerrainDetailLevel|GetTerrainTessLevel|GetTerrainShadowQuality|GetWaterQuality|GetTextureQuality|GetMinimizeGrayTiles|GetFadeShadows|";
     return graphics.find("|" + key + "|") == std::string::npos;
+}
+static bool playMapProfile(const J &profile) {
+    return profile["play"].boolean() && profile["m2"].boolean() &&
+        profile["private_saves"]["root"].type==J::String && !profile["private_saves"]["root"].str().empty();
+}
+void LuaHost::initializePlayMapPreferences() {
+    if(!playMapProfile(ui.vfs.profile)) return;
+    J &current=providerState[providerState.has("current_options")?"current_options":"committed_options"],&cache=providerState["cached_options"];
+    require(current.type==J::Object && cache.type==J::Object,"PLAY map option groups unavailable");
+    const char *fill[]={"GetGridOn","GetResourceOn","GetYieldOn","GetShowTradeOn","GetHideTouchHelp"};
+    for(const char *key:fill) {
+        require(current[key].type==J::Bool,"PLAY initial map/UI option must be boolean");
+        if(!cache.has(key)) cache[key]=current[key];
+    }
+    J values=m4ReadMapPreferences(ui.vfs.profile);
+    if(values.type==J::Null) return;
+    const char *keys[]={"GridOn","ResourceOn","YieldOn"};
+    for(const char *key:keys) {
+        std::string getter=std::string("Get")+key;
+        require(cache[getter].type==J::Bool && cache[getter].dump()==current[getter].dump(),"PLAY persisted preferences cannot erase dirty map options");
+    }
+    for(const char *key:keys) current[std::string("Get")+key]=cache[std::string("Get")+key]=values[key];
+    effects["play_map_preferences_loaded"]=values;
+}
+static J playMapChanges(const J &current,const J &cache,const J &state) {
+    require(current.type==J::Object && cache.type==J::Object,"PLAY map option groups unavailable");
+    std::set<std::string> keys;
+    for(auto i=current.o.begin();i!=current.o.end();++i) keys.insert(i->first);
+    for(auto i=cache.o.begin();i!=cache.o.end();++i) keys.insert(i->first);
+    for(const std::string &key:keys) {
+        if(!gameOption(key) || key=="GetTurnNotifySmtpPassword") continue;
+        const J &before=current[key],&after=cache[key],&shape=nativeEntry("OptionsManager."+key)["returns"]["normal_shape"];
+        require(before.type!=J::Null && after.type==before.type && shape.a.size()==1,"PLAY unknown/missing/malformed game option");
+        std::string type=shape[0].str();
+        require(before.type==(type=="boolean"?J::Bool:type=="string"?J::String:(type=="number" || type=="integer")?J::Number:J::Null),
+            "PLAY game option type differs from qualified getter");
+        if(type=="integer") require(before.num()==floor(before.num()) && after.num()==floor(after.num()),
+            "PLAY integer option must remain integral");
+        bool display=key=="GetGridOn" || key=="GetResourceOn" || key=="GetYieldOn";
+        require(display || before.dump()==after.dump(),"PLAY display commit refuses unrelated dirty game option");
+    }
+    require(current["GetAutoUIAssets"].type==J::Bool && current["GetSmallUIAssets"].type==J::Bool,"PLAY auto-assets options unavailable");
+    if(current["GetAutoUIAssets"].boolean()) {
+        require(state["desktop"].a.size()==2 && state["desktop"][1].type==J::Number,"PLAY auto-assets desktop unavailable");
+        require(current["GetSmallUIAssets"].boolean()==(state["desktop"][1].num()<1100),"PLAY display commit refuses derived auto-assets change");
+    }
+    J values=J::object();const char *flags[]={"GridOn","ResourceOn","YieldOn"};
+    for(const char *flag:flags) {
+        std::string key=std::string("Get")+flag;
+        require(current[key].type==J::Bool && cache[key].type==J::Bool,"PLAY map option must be boolean");
+        values[flag]=cache[key];
+    }
+    return values;
 }
 int LuaHost::nativeSettingsCall(lua_State *L, const std::string &name) {
     if (!nativeEnabled()) return -1;
@@ -48,6 +102,18 @@ int LuaHost::nativeSettingsCall(lua_State *L, const std::string &name) {
     if (method == "SyncGameOptionsCache" || method == "CommitGameOptions") {
         bool commit = method == "CommitGameOptions"; J &source = commit ? cache : current, &target = commit ? current : cache;
         require(source.type == J::Object, "CL-C4G-OPTIONS-CORE: current/cache group unavailable");
+        if(commit && coreHandle && playMapProfile(ui.vfs.profile)) {
+            J values=playMapChanges(current,cache,providerState);m4Root(ui.vfs.profile);
+            bool skipWrite=lua_gettop(L)==1 && lua_toboolean(L,1);
+            J record=J::object();record["scope"]="own PLAY map display only";record["skip_preference_write"]=skipWrite;
+            record["persisted"]=false;record["applied"]=false;effects["play_map_preferences_commit"]=record;
+            try {
+                if(!skipWrite) {m4WriteMapPreferences(ui.vfs.profile,values);record["persisted"]=true;}
+                for(auto i=values.o.begin();i!=values.o.end();++i) current["Get"+i->first]=i->second;
+                record["applied"]=true;record["values"]=values;effects["play_map_preferences_commit"]=record;
+            } catch(const std::exception &e) {record["error"]=e.what();effects["play_map_preferences_commit"]=record;throw;}
+            return 0;
+        }
         for (auto i = source.o.begin(); i != source.o.end(); ++i) if (gameOption(i->first)) target[i->first] = i->second;
         if (!commit) return 0;
         if (current["GetAutoUIAssets"].boolean()) {

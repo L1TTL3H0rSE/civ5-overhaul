@@ -13,7 +13,9 @@ class C5tMouseRoute {
 };
 // C5t stage 3: the strategic view as the live M3/M4 world (see c5t_world.cpp).
 J c5tStrategicProjection(const J &basis, const J &camera, int height);
-void c5tWorldBind(SvScene *scene, const J &camera);
+void c5tWorldBind(SvScene *scene, const J &camera, LuaHost *playOwner = NULL);
+// Returns false only when this host has no own PLAY scene; legacy providers remain qualified separately.
+bool c5tResourceHit(LuaHost &lua, bool &hit);
 bool c5tWorldActive();
 J c5tWorldUpdate(UI &ui, LuaHost &lua);
 void c5tWorldDraw(Renderer &renderer);

@@ -68,6 +68,8 @@ void memoryGate(const char *command) {
     }
 }
 static LRESULT CALLBACK windowProc(HWND window, UINT msg, WPARAM wp, LPARAM lp) {
+    // Focus notifications are sent, not queued; use the existing input-loop cancellation route.
+    if (msg == WM_KILLFOCUS || (msg == WM_ACTIVATEAPP && !wp)) PostMessageW(window,WM_CANCELMODE,0,0);
     if (msg == WM_GETMINMAXINFO) {
         MINMAXINFO *info = (MINMAXINFO *)lp;
         info->ptMaxTrackSize.x = 16384;
@@ -119,7 +121,12 @@ static void fitPlay(HWND window, Vec backbuffer) {
     require(SetWindowPos(window, NULL, monitor.rcWork.left+((int)work.x-w)/2, monitor.rcWork.top+((int)work.y-h)/2,
                          w, h, SWP_NOZORDER | SWP_NOACTIVATE) != 0, "fit play window to work area");
 }
-bool Renderer::inputMessage(MSG &message) const { return backbufferMessage(window, Vec(width, height), message); }
+bool Renderer::inputMessage(MSG &message) const {
+    if(message.hwnd==window && message.message==WM_MOUSEMOVE) {
+        TRACKMOUSEEVENT track={sizeof(TRACKMOUSEEVENT),TME_LEAVE,window,0};TrackMouseEvent(&track);
+    }
+    return backbufferMessage(window, Vec(width, height), message);
+}
 Vec Renderer::clientPoint(Vec point) const { return scaledPoint(point, Vec(width, height), clientPixels(window)); }
 void rendererWindowSelfTest() {
     WNDCLASSW wc={0};wc.lpfnWndProc=windowProc;wc.hInstance=GetModuleHandleW(NULL);wc.lpszClassName=L"C5zWindowLifecycleTest";
@@ -129,6 +136,16 @@ void rendererWindowSelfTest() {
     MSG msg;require(!PeekMessageW(&msg,NULL,WM_QUIT,WM_QUIT,PM_REMOVE),"renderer replacement must not post WM_QUIT");
     HWND calibration=CreateWindowW(wc.lpszClassName,L"",WS_POPUP,50,60,1917,1060,NULL,NULL,wc.hInstance,NULL);
     require(calibration!=NULL,"input calibration window");
+    const UINT focusLoss[]={WM_KILLFOCUS,WM_ACTIVATEAPP};
+    for (size_t i=0;i<sizeof(focusLoss)/sizeof(*focusLoss);++i) {
+        SendMessageW(calibration,focusLoss[i],0,0);
+        require(PeekMessageW(&msg,calibration,WM_CANCELMODE,WM_CANCELMODE,PM_REMOVE)!=0 && msg.hwnd==calibration,
+            "sent focus loss queues cancellation for the owned input loop");
+        DispatchMessageW(&msg);
+        require(!PeekMessageW(&msg,calibration,WM_CANCELMODE,WM_CANCELMODE,PM_REMOVE),"focus cancellation does not recursively repost");
+    }
+    SendMessageW(calibration,WM_ACTIVATEAPP,TRUE,0);
+    require(!PeekMessageW(&msg,calibration,WM_CANCELMODE,WM_CANCELMODE,PM_REMOVE),"activation does not cancel current input");
     Vec backbuffer(3834,2120);
     MSG input={};input.hwnd=calibration;input.message=WM_LBUTTONUP;input.lParam=MAKELPARAM(959,398);
     require(backbufferMessage(calibration,backbuffer,input) && (short)LOWORD(input.lParam)==1918 && (short)HIWORD(input.lParam)==796,

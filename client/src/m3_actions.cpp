@@ -8,6 +8,60 @@ static J rootRead(LuaHost &host, lua_State *L, const char *code) {
     J value = rc ? J() : host.get(L, -1); lua_settop(L, top);
     require(rc == 0, "C5b native read: " + error); return value;
 }
+int m3HandleAction(LuaHost &host,lua_State *L) {
+    int id = (int)lua_tointeger(L, 1);
+    const J &input = host.providerState["native_ui"];
+    lua_getglobal(L, "GameInfoActions"); lua_rawgeti(L, -1, id);
+    J action = host.get(L, -1); lua_pop(L, 2);
+    J control;std::string toggle;
+    if(host.ui.vfs.profile["play"].boolean() && host.ui.vfs.profile["m2"].boolean() &&
+       !host.ui.vfs.profile["private_saves"]["root"].str().empty() &&
+       action["ControlType"].type==J::Number && action["ControlType"].num()>=0) {
+        control=host.dataRow("Controls",action["ControlType"]);
+        if(control["Type"].str()=="CONTROL_YIELDS") toggle="ToggleYieldVisibleMode";
+        if(control["Type"].str()=="CONTROL_RESOURCE_ALL") toggle="ToggleResourceVisibleMode";
+    }
+    // Preserve the legacy mission modifier refusal even when CanHandleAction would return false.
+    if(toggle.empty()) require(!input["alt"].boolean() && !input["shift"].boolean() && !input["ctrl"].boolean(),
+        "C5B-ACTION: modified fortify is not qualified");
+    require(action.type == J::Object, "C5b action ID absent from native GameInfoActions");
+    if(!toggle.empty()) {
+        require(action["Type"].str()==control["Type"].str() && control["ID"].dump()==action["ControlType"].dump(),
+            "PLAY map action must match its loaded Controls row");
+        const char *fields[]={"AltDown","ShiftDown","CtrlDown"},*flags[]={"alt","shift","ctrl"};
+        for(int i=0;i<3;++i) {
+            require(control[fields[i]].type==J::Number && (control[fields[i]].num()==0 || control[fields[i]].num()==1) &&
+                action[fields[i]].type==J::Bool && action[fields[i]].boolean()==(control[fields[i]].num()!=0),
+                "PLAY map action modifiers differ from loaded Controls");
+            require(input[flags[i]].boolean()==action[fields[i]].boolean(),"PLAY map action modifier mismatch");
+        }
+    }
+    lua_getglobal(L, "Game"); lua_getfield(L, -1, "CanHandleAction");
+    lua_pushinteger(L, id); lua_pushnil(L); lua_pushboolean(L, 0);
+    if (lua_pcall(L, 3, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
+    bool allowed = lua_toboolean(L, -1) != 0; lua_pop(L, 2);
+    if (!allowed) return 0;
+    if(!toggle.empty()) {
+        if(L==host.state) {
+            // Root hotkeys have no OptionsManager/Events globals; use the loaded UI context.
+            require(host.ui.root && host.ui.root->alive && host.contexts.count(host.ui.root),"PLAY map action requires loaded UI context");
+            host.evaluate(host.ui.root,"UI."+toggle+"();return true");
+        } else rootRead(host,L,("UI."+toggle+"();return true").c_str());
+        J trace=J::object();trace["action_id"]=id;trace["control"]=control["Type"];trace["scope"]="own PLAY map display only";
+        if(!host.effects.has("play_map_actions")) host.effects["play_map_actions"]=J::array();
+        host.effects["play_map_actions"].add(trace);return 0;
+    }
+    J mission = host.dataRow("Missions", action["MissionType"]);
+    std::string command = m3MissionCommand(action, mission);
+    J selected = rootRead(host, L, "local u=assert(UI.GetHeadSelectedUnit()); assert(u:GetOwner()==Game.GetActivePlayer() and not u:IsDelayedDeath()); return {id=u:GetID(),owner=u:GetOwner()} ");
+    J trace = J::object(); trace["action_id"] = id; trace["action"] = action;
+    trace["selection"] = selected; trace["mission_alt"] = false; trace["mission_shift"] = false;
+    if (!host.effects.has("m3_actions")) host.effects["m3_actions"] = J::array();
+    host.effects["m3_actions"].add(trace);
+    host.coreCommand(command, (int)selected["id"].num(), -1, -1, "-");
+    rootRead(host, L, "UI.SetInterfaceMode(InterfaceModeTypes.INTERFACEMODE_SELECTION); return true");
+    return 0;
+}
 int m3ActionCall(LuaHost &host, lua_State *L, const std::string &name) {
     if (!host.coreHandle) return -1;
     if (name == "Game.CanHandleAction" || name == "Game.CanDoControl") {
@@ -18,29 +72,7 @@ int m3ActionCall(LuaHost &host, lua_State *L, const std::string &name) {
         if (lua_pcall(L, argc, LUA_MULTRET, 0)) throw std::runtime_error(lua_tostring(L, -1));
         return lua_gettop(L);
     }
-    if (name == "Game.HandleAction") {
-        int id = (int)lua_tointeger(L, 1); host.syncCoreInput();
-        const J &input = host.providerState["native_ui"];
-        require(!input["alt"].boolean() && !input["shift"].boolean() && !input["ctrl"].boolean(), "C5B-ACTION: modified fortify is not qualified");
-        lua_getglobal(L, "GameInfoActions"); lua_rawgeti(L, -1, id);
-        J action = host.get(L, -1); lua_pop(L, 2);
-        require(action.type == J::Object, "C5b action ID absent from native GameInfoActions");
-        lua_getglobal(L, "Game"); lua_getfield(L, -1, "CanHandleAction");
-        lua_pushinteger(L, id); lua_pushnil(L); lua_pushboolean(L, 0);
-        if (lua_pcall(L, 3, 1, 0)) throw std::runtime_error(lua_tostring(L, -1));
-        bool allowed = lua_toboolean(L, -1) != 0; lua_pop(L, 2);
-        if (!allowed) return 0;
-        J mission = host.dataRow("Missions", action["MissionType"]);
-        std::string command = m3MissionCommand(action, mission);
-        J selected = rootRead(host, L, "local u=assert(UI.GetHeadSelectedUnit()); assert(u:GetOwner()==Game.GetActivePlayer() and not u:IsDelayedDeath()); return {id=u:GetID(),owner=u:GetOwner()} ");
-        J trace = J::object(); trace["action_id"] = id; trace["action"] = action;
-        trace["selection"] = selected; trace["mission_alt"] = false; trace["mission_shift"] = false;
-        if (!host.effects.has("m3_actions")) host.effects["m3_actions"] = J::array();
-        host.effects["m3_actions"].add(trace);
-        host.coreCommand(command, (int)selected["id"].num(), -1, -1, "-");
-        rootRead(host, L, "UI.SetInterfaceMode(InterfaceModeTypes.INTERFACEMODE_SELECTION); return true");
-        return 0;
-    }
+    if (name == "Game.HandleAction") {host.syncCoreInput();return m3HandleAction(host,L);}
     if (name == "Player.EndTurnsForReadyUnits") {
         int top = lua_gettop(L); require(top >= 1 && lua_istable(L, 1), "C5b native Player receiver required");
         lua_getfield(L, 1, "__instance"); void *instance = lua_touserdata(L, -1); lua_pop(L, 1);

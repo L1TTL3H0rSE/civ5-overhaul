@@ -12,6 +12,8 @@ std::string commandRequest(const J &legal, const J &stamp, unsigned long long ge
 void m3CommandSelfTest();
 std::string m3ReplyFailure(const J &reply, bool nullReply, const std::string &error, bool endTurn);
 std::string m3MissionCommand(const J &action, const J &mission);
+// Shared post-sync action routing; the live entry retains core synchronization and predicates.
+int m3HandleAction(LuaHost &host, lua_State *L);
 int m3ActionCall(LuaHost &host, lua_State *L, const std::string &name);
 void m3Interact(UI &ui, LuaHost &lua, Renderer &renderer);
 void m3InputSelfTest(UI &ui, LuaHost &lua, Node *context);
@@ -31,6 +33,7 @@ int m3PendingCallback(LuaHost &host, lua_State *state, int argc);
 void m3PlayAnswerInput(LuaHost &host, Node *control);  // C5z play
 bool m3PlainInChoice(const std::string &xml, const std::string &id);
 int m3ChoiceCallback(LuaHost &host, lua_State *state, int argc);
+bool m3ChoiceResponseAccepted(const J &reply);
 void m3ContinueTurn(LuaHost &host);
 void m3InstallProgress(LuaHost &host, Renderer &renderer);
 double m3Utc();

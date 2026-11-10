@@ -51,6 +51,8 @@ LuaHost::LuaHost(UI &u)
     effects["create_attempts"] = 0;
     effects["pregame_loads"] = J::array();
     effects["unknown_global_reads"] = J::array();
+    try { initializePlayMapPreferences(); }
+    catch(...) { ui.hooks=NULL;lua_close(state);state=NULL;throw; }
     nativeRuntime();
 }
 LuaHost::~LuaHost() {

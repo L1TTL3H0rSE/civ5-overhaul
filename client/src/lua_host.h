@@ -56,6 +56,7 @@ class LuaHost : public Hooks {
   public:
     UI &ui;
     C6Camera camera3d;
+    std::vector<int> choiceCameraRequests; // Registry roots retired when the native choice response returns.
     lua_State *state;
     // Non-null only inside the bounded native AI-progress callback. Nested UI
     // listeners must stay on that coroutine and its native instruction budget.
@@ -119,6 +120,7 @@ class LuaHost : public Hooks {
     int nativeHandleCall(lua_State *L, Node *node, const std::string &name);
     int nativeUICall(lua_State *L, Node *node, const std::string &name);
     int nativeSettingsCall(lua_State *L, const std::string &name);
+    void initializePlayMapPreferences();
     int nativeSessionCall(lua_State *L, const std::string &name);
     int nativeRenderCall(lua_State *L, Node *node, const std::string &name);
     int nativeYieldCall(lua_State *L, Node *node, const std::string &name);
@@ -163,6 +165,8 @@ class LuaHost : public Hooks {
     bool execute(Node *node, const std::string &bytes, const std::string &name);
     J evaluate(Node *node, const std::string &source);
     J invoke(Node *node, int ref, const J &args);
+    double tooltipDelay() const;
+    bool backgroundCallbacksReady(Node *updateContext = NULL) const;
     void releaseCallback(int ref);
     void initialize(Node *node);
     void cleanup(Node *node);

@@ -24,6 +24,17 @@ bool barycentric(Vec p,Vec a,Vec b,Vec c,double &u,double &v) {
     v=((c.y-a.y)*(p.x-c.x)+(a.x-c.x)*(p.y-c.y))/d;
     return u>=-1e-7 && v>=-1e-7 && u+v<=1+1e-7;
 }
+void resourceEvent(LuaHost &host,const char *name,const J &args) {
+    size_t first=host.calls.a.size();host.dispatchEvent(name,args);
+    for(size_t i=first;i<host.calls.a.size();++i) if(host.calls[i]["event"].str()==name)
+        require(host.calls[i]["completed"].boolean(),"Play3D resource callback failed: "+host.calls[i]["diagnostic"].str());
+}
+void resourceNodes(Node *node,std::set<Node *> &live) {
+    if(!node || !node->alive) return;
+    if(node->type=="WorldAnchor" && node->owner && basename(node->owner->source)=="resourceiconmanager.xml") live.insert(node);
+    for(size_t i=0;i<node->children.size();++i) resourceNodes(node->children[i],live);
+    for(size_t i=0;i<node->chrome.size();++i) resourceNodes(node->chrome[i],live);
+}
 // Restore every D3D slot this pass changes, including shader class instances.
 struct Saved {
     ID3D11DeviceContext *c;ID3D11RenderTargetView *targets[8];ID3D11DepthStencilView *depth;
@@ -48,7 +59,7 @@ struct Saved {
 }
 Play3D *play3d() {return active;}
 Play3D::Play3D():vs(NULL),ps(NULL),layout(NULL),vertices(NULL),constants(NULL),texture(NULL),sampler(NULL),depth(NULL),raster(NULL),
-    dirty(false),terrainCount(0),lastTime(0),zoom(1.5),ready(false) {require(!active,"one Play3D session");active=this;}
+    dirty(false),resourcesDirty(false),resourcesRebuild(false),resourceUIReady(false),resourcesSyncing(false),gridVisible(false),terrainCount(0),gridStart(0),lastTime(0),zoom(1.5),ready(false) {require(!active,"one Play3D session");active=this;}
 Play3D::~Play3D() {active=NULL;release(vs);release(ps);release(layout);release(vertices);release(constants);release(texture);release(sampler);release(depth);release(raster);}
 void Play3D::initialize(Renderer &r) {
     viewport=Vec(r.width,r.height);
@@ -109,12 +120,13 @@ void Play3D::cameraUpdate() {
     camera["copy_translations"]=J::array();camera["copy_translations"].add(numbers(0,0,0));camera["render_in_world"]=false;
     camera["generation"]=camera["generation"].num()+1;camera["source"]="client-owned Play3D orthographic camera";
 }
-void Play3D::clear() {report["ready"]=false;ready=false;mesh.clear();heights.clear();snapshot=J();terrainCount=0;dirty=true;}
+void Play3D::clear() {report["ready"]=false;ready=false;mesh.clear();heights.clear();snapshot=J();resources=J::object();terrainCount=gridStart=0;dirty=resourcesDirty=true;}
 void Play3D::prepare(const J &plots,const J &worldBasis) {
+    bool first=!ready;clear();
     int w=(int)plots["width"].num(),h=(int)plots["height"].num();
     require(w>0 && h>0 && w<=512 && h<=512 && plots["plots"].a.size()==size_t(w)*h,"Play3D bounded complete map");
     require(!plots["wrap_y"].boolean(),"Play3D Y-wrap unsupported");
-    bool first=!ready;clear();basis=worldBasis;snapshot=plots;mesh.reserve(size_t(w)*h*18);heights.resize(size_t(w)*h);
+    basis=worldBasis;snapshot=plots;mesh.reserve(size_t(w)*h*18);heights.resize(size_t(w)*h);
     for(size_t i=0;i<plots["plots"].a.size();++i) {
         const J &p=plots["plots"][i];require(p["index"].num(-1)==i && p["x"].num()+p["y"].num()*w==i,"Play3D canonical plot identity");
         require(p["visible"].type==J::Bool && p["revealed"].type==J::Bool && (!p["visible"].boolean() || p["revealed"].boolean()),"Play3D visibility flags");
@@ -124,6 +136,12 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
             material=7;for(int m=0;m<7;++m) if(plots["type_ids"][materials[m]].type==J::Number && plots["type_ids"][materials[m]].num()==p["terrain"].num()) material=m;
             int type=(int)p["plot_type"].num();height=type==0?64:type==1?25:type==2?5:0;
         } else require(!p.has("terrain") && !p.has("plot_type") && !p.has("city") && !p.has("units"),"Play3D hidden current facts refused");
+        if(visible && p["resource"].type==J::Number && p["resource"].num()>=0) {
+            require(floor(p["resource"].num())==p["resource"].num(),"Play3D integral qualified resource");
+            J resource=J::object();resource["x"]=p["x"];resource["y"]=p["y"];resource["type"]=p["resource"];
+            resource["improvement"]=p["improvement"];resource["player"]=plots["active_player"];resource["team"]=plots["team"];
+            resources[J((int)i).dump()]=resource;
+        }
         heights[i]=height;J cube=c6Cube((int)p["x"].num(),(int)p["y"].num()),xy=c6WorldXY(basis,cube);
         Play3DVertex ring[6];
         for(int k=0;k<6;++k) {
@@ -152,9 +170,22 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
             }
         }
     }
+    gridStart=(unsigned)mesh.size();
+    // Narrow bands follow the terrain facets, using their exact shared hex edges.
+    for(size_t i=0;i<plots["plots"].a.size();++i) if(plots["plots"][i]["revealed"].boolean()) {
+        for(int k=0;k<6;++k) {
+            Play3DVertex centre=mesh[i*18+k*3],a=mesh[i*18+k*3+1],b=mesh[i*18+k*3+2];
+            Play3DVertex outerA=vertex(a.x,a.y,a.z+.2,4,.5,.5,.7),outerB=vertex(b.x,b.y,b.z+.2,4,.5,.5,.7);
+            Play3DVertex innerA=vertex(a.x+(centre.x-a.x)*.025,a.y+(centre.y-a.y)*.025,a.z+(centre.z-a.z)*.025+.2,4,.5,.5,.7);
+            Play3DVertex innerB=vertex(b.x+(centre.x-b.x)*.025,b.y+(centre.y-b.y)*.025,b.z+(centre.z-b.z)*.025+.2,4,.5,.5,.7);
+            mesh.push_back(outerA);mesh.push_back(outerB);mesh.push_back(innerA);
+            mesh.push_back(innerA);mesh.push_back(outerB);mesh.push_back(innerB);
+        }
+    }
     ready=true;report["ready"]=true;dirty=true;
     if(first) {int x=(int)plots["capital"]["x"].num(w/2),y=(int)plots["capital"]["y"].num(h/2);focusPlot(x,y);} else cameraUpdate();
     report["turn"]=plots["turn"];report["team"]=plots["team"];report["vertices"]=(unsigned)mesh.size();report["terrain_vertices"]=terrainCount;
+    report["grid_vertices"]=(unsigned)mesh.size()-gridStart;report["resource_icons"]=(unsigned)resources.o.size();
     report["visibility"]="current visible facts only; hidden/unexplored neutral flat cells; cold hidden terrain not inferred";
 }
 J Play3D::world(const J &cube) const {
@@ -198,7 +229,14 @@ void Play3D::focusPlot(int x,int y) {
     J xy=c6WorldXY(basis,c6Cube(x,y));focus=Vec(xy[0].num(),xy[1].num());cameraUpdate();
 }
 void Play3D::wheel(int delta) {zoom=std::max(.375,std::min(6.,zoom*(delta>0?1.25:.8)));cameraUpdate();}
-void Play3D::rememberAnchor(Node *n) const {
+void Play3D::rememberAnchor(Node *n) {
+    if(creatingResource.type==J::Object && n->owner && basename(n->owner->source)=="resourceiconmanager.xml")
+        resourceAnchors[n]=creatingResource;
+    else {
+        resourceAnchors.erase(n);
+        // Original active-player rebuilds bypass our create event; readmit them from the current snapshot.
+        if(n->owner && basename(n->owner->source)=="resourceiconmanager.xml") resourcesDirty=resourcesRebuild=true;
+    }
     const J &position=n->worldAnchor["world_position"];
     if(!ready || position.a.size()!=3) return;
     J terrain=world(c6WorldCube(basis,position));
@@ -218,8 +256,13 @@ void Play3D::anchor(LuaHost &host,Node *n) {
         bool visible=false;
         if(ready && position[0].type==J::Number && position[1].type==J::Number && _finite(position[0].num()) && _finite(position[1].num())) {
             J cube=c6RoundCube(c6WorldCube(basis,position)),grid=c6Grid(cube);int x=(int)grid[0].num(),y=(int)grid[1].num(),w=(int)snapshot["width"].num();
+            J resource=resourceAnchors.count(n)?resourceAnchors[n]:J();
+            if(resource.type==J::Object) {x=(int)resource["x"].num();y=(int)resource["y"].num();}
             if(x>=0 && x<w && y>=0 && y<snapshot["height"].num()) {
-                visible=snapshot["plots"][y*w+x]["visible"].boolean();
+                if(resource.type==J::Object) {
+                    std::string key=J((int)resource["x"].num()+(int)resource["y"].num()*w).dump();
+                    visible=resources.has(key) && resources[key].dump()==resource.dump();
+                } else visible=!(n->owner && basename(n->owner->source)=="resourceiconmanager.xml") && snapshot["plots"][y*w+x]["visible"].boolean();
                 if(visible) {
                     rebaseAnchor(n);c6RefreshAnchor(host,n,camera);
                 }
@@ -230,13 +273,72 @@ void Play3D::anchor(LuaHost &host,Node *n) {
     for(size_t i=0;i<n->children.size();++i) anchor(host,n->children[i]);
     for(size_t i=0;i<n->chrome.size();++i) anchor(host,n->chrome[i]);
 }
+void Play3D::syncResources(LuaHost &host) {
+    // Surface/LookAt publication precedes InGame initialization and can reenter during a callback.
+    if(!resourceUIReady || resourcesSyncing) return;
+    // A pending decision permits the snapshot reads, not the original resource callbacks' Map.GetPlot.
+    // Keep the diff/rebuild pending until publication outside the core transaction; anchor() still culls stale icons.
+    const J &state=host.providerState;
+    if(host.callbackThread || !host.coreFailure.empty() || state["m3_pending"].boolean() || state["command_inflight"].boolean() ||
+       state["m3_response_inflight"].boolean() || state["m3_choice_inflight"].boolean() || state["command_input"].type!=J::Null) return;
+    const char *created="Events.SerialEventRawResourceIconCreated",*destroyed="Events.SerialEventRawResourceIconDestroyed";
+    const char *events[]={created,destroyed};
+    for(int event=0;event<2;++event) {
+        bool manager=false;
+        for(size_t i=0;i<host.subscribers[events[event]].size();++i) {
+            Node *n=host.subscribers[events[event]][i].node;
+            if(n && n->alive && n->initialized && !n->luaFailed && basename(n->source)=="resourceiconmanager.xml") manager=true;
+        }
+        require(manager,"Play3D original ResourceIconManager subscriber unavailable");
+    }
+    if(!ready || !resourcesDirty) return;
+    struct SyncScope {
+        bool &active;explicit SyncScope(bool &value):active(value) {active=true;}
+        ~SyncScope() {active=false;}
+    } scope(resourcesSyncing);
+    std::set<Node *> live;resourceNodes(host.ui.root,live);
+    for(auto it=resourceAnchors.begin();it!=resourceAnchors.end();) {
+        if(!live.count(it->first)) resourceAnchors.erase(it++);else ++it;
+    }
+    for(auto it=installedResources.o.begin();it!=installedResources.o.end();) {
+        const J &old=it->second;J next=resources.has(it->first)?resources[it->first]:J();
+        if(!resourcesRebuild && next.dump()==old.dump()) {++it;continue;}
+        int x=(int)old["x"].num(),y=(int)old["y"].num(),w=(int)snapshot["width"].num();
+        // Unrevealed plots are refused by the original callback; keep the bounded removal pending.
+        if(x>=0 && x<w && y>=0 && y<snapshot["height"].num() && snapshot["plots"][y*w+x]["revealed"].boolean()) {
+            J cube=c6Cube(x,y);resourceEvent(host,destroyed,numbers(cube[0].num(),cube[1].num()));
+            installedResources.o.erase(it++);
+        } else ++it;
+    }
+    for(auto it=resources.o.begin();it!=resources.o.end();++it) if(!installedResources.has(it->first) || installedResources[it->first].dump()!=it->second.dump()) {
+        const J &resource=it->second;J cube=c6Cube((int)resource["x"].num(),(int)resource["y"].num());
+        creatingResource=resource;
+        try {resourceEvent(host,created,numbers(cube[0].num(),cube[1].num(),resource["improvement"].num(-1),resource["type"].num()));}
+        catch(...) {creatingResource=J();throw;}
+        creatingResource=J();installedResources[it->first]=resource;
+    }
+    J display=J::array();display.add(host.providerState["current_options"]["GetResourceOn"].boolean()?2:3);resourceEvent(host,"Events.RequestYieldDisplay",display);
+    report["resource_records"]=(unsigned)installedResources.o.size();resourcesDirty=resourcesRebuild=false;
+}
+void Play3D::finishUIInitialization(LuaHost &host) {
+    require(host.ui.root && host.ui.root->initialized,"Play3D InGame initialization has not completed");
+    resourceUIReady=true;publish(host);
+}
 void Play3D::publish(LuaHost &host) {
     host.providerState["play3d"]=true;
+    gridVisible=host.providerState.has("grid_requested")?host.providerState["grid_requested"].boolean():host.providerState["current_options"]["GetGridOn"].boolean();
+    report["grid_visible"]=ready && gridVisible;
+    report["resource_ui_ready"]=resourceUIReady;
+    host.providerState["world_anchor_3d_projection"]=camera;
+    try {syncResources(host);} catch(...) {clear();anchor(host,host.ui.root);throw;}
     if(host.providerState["loaded_state"]["render_mode"].num()==1) {
         host.providerState["world_anchor_3d_projection"]=camera;anchor(host,host.ui.root);
-        if(ready && host.providerState["play3d_camera_generation"].num(-1)!=camera["generation"].num()) {
-            host.providerState["play3d_camera_generation"]=camera["generation"];
-            J args=J::array();args.add(camera["view"]);host.dispatchEvent("Events.CameraViewChanged",args);
+        bool cameraChanged=host.providerState["play3d_camera_generation"].num(-1)!=camera["generation"].num();
+        if(ready && (cameraChanged || host.providerState["sv"]["hover_deferred"].boolean())) {
+            if(cameraChanged) {
+                host.providerState["play3d_camera_generation"]=camera["generation"];
+                J args=J::array();args.add(camera["view"]);host.dispatchEvent("Events.CameraViewChanged",args);
+            }
             const J &input=host.providerState["native_ui"];
             if(input["num_pointers"].num()>0 && input["mouse_pos"].a.size()==2) {
                 J hit=pick(Vec(input["mouse_pos"][0].num()*host.ui.scale,input["mouse_pos"][1].num()*host.ui.scale));
@@ -249,20 +351,22 @@ void Play3D::publish(LuaHost &host) {
     }
     host.providerState["play3d_status"]=report;
 }
+void Play3D::pan(Vec distance) {
+    if(!ready) return;
+    focus.x+=distance.x;focus.y+=distance.y;
+    J lo=c6WorldXY(basis,c6Cube(0,0)),hi=c6WorldXY(basis,c6Cube((int)snapshot["width"].num()-1,(int)snapshot["height"].num()-1));
+    focus.x=std::max(lo[0].num(),std::min(hi[0].num(),focus.x));focus.y=std::max(lo[1].num(),std::min(hi[1].num(),focus.y));cameraUpdate();
+}
 void Play3D::tick(LuaHost &host) {
     double now=GetTickCount64()/1000.,dt=lastTime?std::min(.1,now-lastTime):0;lastTime=now;
     const J &motion=host.providerState["c5v_camera_motion"];
     double dx=motion["Right"].boolean()-motion["Left"].boolean(),dy=motion["Forward"].boolean()-motion["Back"].boolean();
-    if(ready && (dx || dy)) {
-        focus.x+=dx*dt*500/zoom;focus.y+=dy*dt*500/zoom;
-        J lo=c6WorldXY(basis,c6Cube(0,0)),hi=c6WorldXY(basis,c6Cube((int)snapshot["width"].num()-1,(int)snapshot["height"].num()-1));
-        focus.x=std::max(lo[0].num(),std::min(hi[0].num(),focus.x));focus.y=std::max(lo[1].num(),std::min(hi[1].num(),focus.y));cameraUpdate();
-    }
+    if(ready && (dx || dy)) pan(Vec(dx*dt*500/zoom,dy*dt*500/zoom));
 }
 void Play3D::draw(Renderer &r) {
     if(!ready) return;require(viewport.x==r.width && viewport.y==r.height,"Play3D viewport changed");
     if(dirty) {
-        release(vertices);require(mesh.size()<=size_t(512)*512*54,"Play3D bounded mesh");
+        release(vertices);require(mesh.size()<=size_t(512)*512*90,"Play3D bounded mesh");
         D3D11_BUFFER_DESC b={};b.ByteWidth=(UINT)(mesh.size()*sizeof(Play3DVertex));b.Usage=D3D11_USAGE_IMMUTABLE;b.BindFlags=D3D11_BIND_VERTEX_BUFFER;
         D3D11_SUBRESOURCE_DATA data={};data.pSysMem=&mesh[0];hr(r.device->CreateBuffer(&b,&data,&vertices),"surface vertices");dirty=false;
     }
@@ -271,8 +375,9 @@ void Play3D::draw(Renderer &r) {
     c->OMSetRenderTargets(1,&r.target,depth);c->OMSetDepthStencilState(NULL,0);c->OMSetBlendState(NULL,NULL,0xffffffff);c->ClearDepthStencilView(depth,D3D11_CLEAR_DEPTH,1,0);
     c->RSSetState(raster);c->IASetInputLayout(layout);UINT stride=sizeof(Play3DVertex),offset=0;c->IASetVertexBuffers(0,1,&vertices,&stride,&offset);
     c->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);c->VSSetShader(vs,NULL,0);c->PSSetShader(ps,NULL,0);c->VSSetConstantBuffers(0,1,&constants);
-    c->PSSetShaderResources(0,1,&texture);c->PSSetSamplers(0,1,&sampler);c->Draw((UINT)mesh.size(),0);
+    c->PSSetShaderResources(0,1,&texture);c->PSSetSamplers(0,1,&sampler);c->Draw(drawCount(),0);
 }
+unsigned Play3D::drawCount() const {return ready?(gridVisible?(unsigned)mesh.size():gridStart):0;}
 J play3dWorldTuple(LuaHost &host,const J &cube) {return active && host.providerState["play3d"].boolean()?active->world(cube):J();}
 J play3dSnapshotGeneration(const J &effects,bool pending,const J &viewer) {
     J generation=numbers((double)effects["cl5_commands"].a.size(),(double)effects["cl8_continuations"].a.size());

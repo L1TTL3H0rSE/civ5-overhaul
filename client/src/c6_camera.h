@@ -67,6 +67,7 @@ class C6Camera {
 };
 void c6RequireFocusMode(lua_State *L,int index);
 int c6LookAt(LuaHost &host,lua_State *L);
+void c6FinishChoiceFocus(LuaHost &host,const J &reply);
 void c6ObserveLuaEvent(LuaHost &host,lua_State *L,const std::string &name,int first);
 void c6FocusCheck(UI &ui,LuaHost &host,Renderer &renderer,C6Surface &surface);
 void c6CameraSelfTest(LuaHost &host);

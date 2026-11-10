@@ -284,6 +284,7 @@ Node::~Node() {
 }
 bool Node::visible() const {
     return alive && !hidden && (!hoverOnly || (parent && parent->hover)) &&
+           !(type == "WorldAnchor" && (worldAnchor["culled"].boolean() || worldAnchor["unresolved_z"].boolean())) &&
            (popupActive || !parent || parent->visible());
 }
 double Node::opacity() const {
@@ -323,6 +324,7 @@ static Vec stackFlow(Node *stack, Node *child, double &cursor, StackRow &row) {
 UI::UI(Vfs &v, double w, double h, double s, bool resources)
     : instanceConstruction(false), textDatabase(NULL), vfs(v), screen(ceil(w / s), ceil(h / s)), scale(s), root(NULL),
       leaderRoot(NULL), tooltipContext(NULL), tipRoot(NULL), tipContainer(NULL), tipLabel(NULL), tipGrid(NULL), tipTarget(NULL),
+      tipContent(NULL), tipElapsed(0), tipPointerKnown(false), tipDirty(false), tipBusy(false),
       tooltipRefresh(J::array()), hooks(NULL), missing(J::array()), contextLoads(J::array()) {
     animationEvents = J::array();
     focus = rightCapture = NULL;
@@ -587,6 +589,10 @@ void UI::apply(Node *n, const Xml &source) {
         n->toolTipString = locale.diagnostic.empty() ? value : key;
         if (!locale.diagnostic.empty()) n->xml.attr["C5iToolTipLocalization"] = "UNRESOLVED: " + locale.diagnostic;
         n->toolTipEligible = !n->toolTipString.empty();
+    }
+    if (x.has("ToolTipType")) {
+        n->toolTipType = x.get("ToolTipType");
+        n->toolTipEligible = true;
     }
 }
 void UI::append(Node *n, const std::vector<Xml> &children, bool hoverOnly) {
@@ -885,6 +891,7 @@ void UI::initialize(Node *n) {
 void UI::destroy(Node *n) {
     if (!n->alive)
         return;
+    tooltipDestroyed(n);
     if (focus == n) focus = NULL;
     if (rightCapture == n) rightCapture = NULL;
     if (!n->luaFailed && hooks && n->handlers.count("shutdown"))
@@ -899,6 +906,7 @@ void UI::destroy(Node *n) {
 void UI::setHide(Node *n, bool hide) {
     require(n && n->alive, "SetHide destroyed/missing control");
     n->hidden = hide;
+    if (tipTarget && !tipTarget->visible()) clearTooltip();
     if (n->defer && !hide) {
         n->defer = false;
         const J *record = vfs.context(n->instance);
@@ -1003,6 +1011,7 @@ Node *UI::lookup(Node *n, const std::string &path) const {
     return n;
 }
 void UI::tick(Node *n, double delta) {
+    if (n == root && vfs.profile["play"].boolean() && hooks && !hooks->backgroundCallbacksReady()) clearTooltip();
     if (!n->visible())
         return;
     if (n->animated() && n->animationReady) {
@@ -1018,7 +1027,10 @@ void UI::tick(Node *n, double delta) {
             n->handlers.erase(pending);
         }
     }
-    if (!n->luaFailed && hooks && n->handlers.count("update")) {
+    // A returned production choice needs CityView's deferred refresh before the user can answer.
+    // Other updates stay registered until idle; transaction guards apply to every context.
+    if (!n->luaFailed && hooks && n->handlers.count("update") &&
+        (!vfs.profile["play"].boolean() || hooks->backgroundCallbacksReady(n))) {
         J a = J::array();
         a.add(delta);
         hooks->invoke(n, n->handlers["update"], a);
@@ -1028,6 +1040,7 @@ void UI::tick(Node *n, double delta) {
             tick(n->children[i], delta);
     if (n == root && !popups.empty() && popups[0].first != root)
         tick(popups[0].first, delta);
+    if (n == root && vfs.profile["play"].boolean() && tipPointerKnown) tipElapsed += std::max(0.0, delta);
 }
 bool UI::input(Node *n, unsigned msg, int wp, int lp) {
     if (!n->visible())
@@ -1048,6 +1061,7 @@ bool UI::input(Node *n, unsigned msg, int wp, int lp) {
 }
 bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
     bool entry=n==root || (!popups.empty() && n==popups[0].first);
+    if(entry) tooltipInput(msg,p);
     if(entry && msg==WM_RBUTTONDOWN) rightCapture=NULL;
     struct ReleaseRight {
         Node **capture;
@@ -1125,7 +1139,10 @@ bool UI::mouse(Node *n, unsigned msg, Vec p, const Rect &clip) {
 }
 void windowInput(UI &ui, const MSG &message) {
     Node *receiver = ui.popups.empty() ? ui.root : ui.popups[0].first;
-    if(message.message==WM_CANCELMODE || message.message==WM_CAPTURECHANGED) {ui.rightCapture=NULL;return;}
+    if(message.message==WM_CANCELMODE || message.message==WM_CAPTURECHANGED || message.message==WM_MOUSELEAVE ||
+       message.message==WM_KILLFOCUS || (message.message==WM_ACTIVATEAPP && !message.wParam)) {
+        ui.rightCapture=NULL;ui.tooltipInput(WM_MOUSELEAVE,Vec());return;
+    }
     if (message.message == WM_MOUSEMOVE || message.message == WM_LBUTTONDOWN || message.message == WM_LBUTTONUP ||
         message.message == WM_RBUTTONDOWN || message.message == WM_RBUTTONUP)
         ui.mouse(receiver, message.message, mousePoint(Vec((short)LOWORD(message.lParam), (short)HIWORD(message.lParam)), ui.scale),
@@ -1260,7 +1277,12 @@ void UI::collectDraw(Node *n, std::vector<DrawItem> &items, const Rect *clip, do
 }
 void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOpacity, bool popupPass) {
     std::vector<DrawItem> items;
+    if (rootNode == root && !popupPass) tooltipFrame();
     collectDraw(rootNode, items, incoming, branchOpacity, popupPass);
+    if (rootNode == root && !popupPass && tipContent && tooltipContext && tipRoot->visible()) {
+        Rect viewport(0,0,screen.x,screen.y);
+        collectDraw(tooltipContext, items, &viewport);
+    }
     std::set<Node *> failed;
     for (size_t item = 0; item < items.size(); ++item) {
         Node *n = items[item].node;
@@ -1529,6 +1551,23 @@ void uiSelfTest() {
         void cleanup(Node *) { ++cleanups; }
     } hooks;
     Vfs v("", "", "client/spec");
+    {
+        UI icons(v,100,100,1,false);icons.root=new Node("Context");
+        Node *anchor=new Node("WorldAnchor");anchor->parent=icons.root;icons.root->children.push_back(anchor);
+        Node *icon=new Node("Button");icon->parent=anchor;anchor->children.push_back(icon);icon->rect=Rect(10,10,30,30);
+        icon->toolTipString="resource";icon->toolTipEligible=true;
+        for(int state=0;state<4;++state) {
+            anchor->worldAnchor["qualified"]=true;anchor->worldAnchor["render_in_world"]=state==0;
+            anchor->worldAnchor["culled"]=state==2;anchor->worldAnchor["unresolved_z"]=state==3;
+            bool shown=state<2;icon->armed=icon->hover=false;
+            require(anchor->visible()==shown && icon->visible()==shown,"world and strategic anchors preserve visibility; culled/unresolved children do not");
+            icons.mouse(icons.root,WM_MOUSEMOVE,Vec(20,20),Rect(0,0,100,100));
+            icons.mouse(icons.root,WM_LBUTTONDOWN,Vec(20,20),Rect(0,0,100,100));
+            require(icon->hover==shown && icon->armed==shown,"culled resource children cannot receive hover/tooltip targeting or clicks");
+            icons.mouse(icons.root,WM_LBUTTONUP,Vec(20,20),Rect(0,0,100,100));
+        }
+        anchor->type="Container";require(icon->visible(),"non-anchor visibility ignores anchor-only culling fields");
+    }
     {
         // LoadScreen Continue sits below its short MainStack, over the minimap.
         UI clicks(v, 200, 200, 2, false);
