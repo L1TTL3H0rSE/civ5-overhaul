@@ -2,6 +2,8 @@
 
 ## Текущая работа
 
+2026-11-10 latest owner instruction: pause after committing and pushing the accepted B14 work. No new development, builds, game/native/GPU runs or agent tasks until the owner resumes. This supersedes the earlier local-execution authorization below. Accepted results and frozen evidence remain preserved.
+
 2026-11-10 owner update: local work and necessary native/GPU/game checks are explicitly resumed; the PC is available for scoped parallel work. This supersedes the November 3 execution freeze below. The goal object's status is unchanged. Preserve one heavy workload at a time, resource guards, frozen evidence and independent acceptance. The model allocation at the end of this file applies to new work.
 
 Latest accepted scoped result: [CityView production acceptance in B14](docs/plans/2026-11-10-cityview-production-acceptance.md). Original Archer selection, native queue update and cleared production requirement are independently accepted. Full C5z remains open; the model benchmark stays complete.

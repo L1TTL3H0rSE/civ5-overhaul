@@ -36,3 +36,9 @@ The accepted response reports camera_deferred_count1 without camera_error. The e
 Independent review verified all2638 source files,1191 launch-frozen files and36 observer files against their inventories and the exact qualified runtime EXE. Normal exit0, core close_success, no resource stop, owned children gone, unchanged private inputs and no postverification errors. Heavy/UI slot released; no further run is scheduled.
 
 The fixture fix and accepted client are retained in source14 and its qualified package, not claimed merged into main. Main contains the plan/acceptance pointer. Closed benchmark results remain unchanged. Full C5z/movement/save/reload, main Choose Production button refusal, resource/deal tooltip and CityBanner diagnostics, broad visual/visibility acceptance and memory optimization remain open outside this task.
+
+## Publication and owner pause
+
+The owner requested commit, push and then pause. Publish the accepted B14 source on codex/cityview-b14-accepted from its original c0c9f9a base, preserving newer main infrastructure. All2638 source inputs were compared with the publication checkout: no content differences after Git CRLF/LF normalization. Only32 named client source/spec files differ from that base; no assets, outputs, foreign files or repomix are added. Publication verification is E:/civ5-local-run-20261110/cityview-production-acceptance/publication-verification.json. This is source preservation/publication, not a tested merge into main. Main receives acceptance and pause records. No further development or runs until explicit owner resumption.
+
+Published source commit prepared: `548c8d2` on `codex/cityview-b14-accepted`; this includes the accepted retained client changes and pause/acceptance documentation.
