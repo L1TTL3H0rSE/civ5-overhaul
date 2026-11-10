@@ -2,6 +2,10 @@
 
 ## Текущая работа
 
+2026-11-10 owner update: local work and necessary native/GPU/game checks are explicitly resumed; the PC is available for scoped parallel work. This supersedes the November 3 execution freeze below. The goal object's status is unchanged. Preserve one heavy workload at a time, resource guards, frozen evidence and independent acceptance. The model allocation at the end of this file applies to new work.
+
+### Historical November 3 checkpoint (superseded by the update above)
+
 - Фича-фриз восстановлен владельцем 2026-11-03 (решение 187). Goal остаётся на паузе. Разработка клиента, сборки, native/GPU/игровые прогоны запрещены до явного возобновления владельцем.
 - Текущий [workflow reset](docs/plans/2026-11-03-workflow-reset.md): инфраструктура реализована, безопасные проверки пройдены. Статус `blocked` — реальный пилот ждёт явного возобновления владельцем. Фича-фриз, запрет сборок и игры сохраняются; игровой goal не возобновляется.
 - [Игровой план](docs/plans/2026-11-02-playable-continuation.md) сохранён, статус `blocked` из-за фриза. Последний кандидат tooltip-fixture собран и принят независимо; CPU-процесс завершился с exit 0, его итоговая семантическая приёмка ещё не оформлена. Полный selftest этого кандидата не запускался. Исходники, сборки, результаты и чужие изменения сохранить.
@@ -42,3 +46,27 @@
 - Не очищай, не stash-ь и не перезаписывай чужие изменения. Не трогай Sunshine, Moonlight и выбранный Tailscale exit node.
 - Файлы repomix принадлежат владельцу: `.repomixignore`, `repomix-output.md`, `repomix-stats.txt`, `repo-overview.md` и другие связанные файлы. Не меняй, не удаляй, не добавляй в коммиты и не публикуй их. Они не мешают работе. Для staging выбирай только свои конкретные файлы, без `git add .` или `git add -A`.
 - Итог: результат, проверки, ограничения, следующий шаг. Коммит и публикация — в пределах явного разрешения владельца.
+
+## Model and inference allocation
+
+Owner-approved on 2026-11-10. Use this allocation for new work; it changes compute selection, not file ownership, clean-room boundaries, resource limits or acceptance requirements.
+
+| Work | Model | Reasoning effort |
+| --- | --- | --- |
+| Task coordination and ordinary implementation | `gpt-6.1-sol` | `medium` |
+| Complex C++/Lua integration, engine state or save handling | `gpt-6.1-sol` | `high` |
+| Independent review of ordinary changes | `gpt-6.1-sol` | `high` |
+| Unknown original behavior, unresolved causal analysis, critical safety/correctness review | `gpt-6-astra` | `high` |
+| Game-window interaction and visual verification | `gpt-6.1-terra` | `medium` |
+| Bounded log extraction and mechanical edits with explicit checks | `gpt-6-luna` | `low`; `medium` if reasoning is needed |
+| Process waiting, hashes and deterministic checks | Existing scripts | No model decision |
+
+- Use Standard speed where selectable. Fast/Ultrafast are not defaults; use them only when the owner explicitly prioritizes latency over quota. Do not conflate speed with reasoning effort or claim an unavailable setting was changed.
+- Select model and effort explicitly for new delegated work where supported. Give a compact brief with exact inputs, owned files, constraints and acceptance criteria; do not fork the entire conversation by default. Preserve useful running work.
+- Escalate for a concrete unresolved question: Sol Medium to High, then Astra High when warranted. XHigh/Max require an identified hard reasoning problem; Ultra is not a default and is not needed merely to retain explicitly scoped parallel work. Record the reason briefly in the existing task checkpoint, without a separate approval workflow.
+- One implementer owns the result through required checks and fixes. An independent reviewer checks assumptions, connected consumers and material risks; independence does not require a different model. Repeat review only for changes, new evidence or an unresolved risk.
+- Let the existing runner handle deterministic transitions. Read bounded summaries and relevant deltas; inspect full logs only for a concrete question. Root should not duplicate completed worker/reviewer analysis without a new reason.
+- Keep all mandatory checks and real consumer/visual acceptance. Never replace a measured result with a model verdict, weaken a guard to reduce inference, or infer subscription savings directly from token prices.
+- These are repository instructions, not an automatic change to the current chat or global Codex settings. If the requested model/control is unavailable, state the actual choice and use a supported alternative appropriate to the risk.
+
+Basis checked 2026-11-10: [model selection](https://developers.openai.com/api/docs/guides/model-selection), [reasoning controls](https://learn.chatgpt.com/docs/models), [Codex usage and speed](https://learn.chatgpt.com/docs/pricing). This allocation is a project starting point, not a benchmark-proven ranking for Civ5.
