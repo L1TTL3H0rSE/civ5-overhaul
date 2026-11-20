@@ -127,7 +127,8 @@ class DeliveryTests(unittest.TestCase):
         self.assertEqual(self.runner().run_phases()['status'], 'BLOCKED')
 
     def test_fixed_command_matrix_has_no_arbitrary_command_field(self):
-        m = dict(source='D:/source', run='D:/run', root='D:/run/gates', play='D:/play', saves='D:/saves', python={'path':sys.executable})
+        m = dict(source='D:/source', run='D:/run', root='D:/run/gates', play='D:/play', saves='D:/saves',
+                 python={'path':sys.executable}, powershell={'path':'C:/test/pwsh.exe'})
         commands = {phase:route.command(m, phase)[0] for phase in route.PHASES}
         self.assertIn('--play3d-self-test', commands['play3dcpu'])
         self.assertIn('--self-test', commands['selftest'])
@@ -146,6 +147,24 @@ class DeliveryTests(unittest.TestCase):
         self.assertNotEqual(expected, results.normalized(data+b'UNKNOWN new failure\n', Path('stderr.txt'), self.root/'out'))
         self.assertNotEqual(expected, results.normalized(data.replace(b'GB; PASS',b'GB; FAIL'), Path('stderr.txt'), self.root/'out'))
 
+    def test_live_storage_census_tolerates_removed_temporary_files_only(self):
+        stable = self.root/'stable.bin'
+        stable.write_bytes(b'kept')
+        temporary = self.root/'compile.obj.tmp'
+        temporary.write_bytes(b'temporary')
+        transient_dir = self.root/'compiler-temp'
+        transient_dir.mkdir()
+        def disappearing_walk(root):
+            temporary.unlink()
+            transient_dir.rmdir()
+            yield str(root), ['compiler-temp'], ['stable.bin', 'compile.obj.tmp']
+        with patch.object(route.os, 'walk', side_effect=disappearing_walk):
+            self.assertEqual(route.storage({'storage_roots':[str(self.root)]})['bytes'], 4)
+        # Access errors remain fatal; missing immutable inputs are checked separately.
+        with patch.object(Path, 'lstat', side_effect=PermissionError('denied')):
+            with self.assertRaises(PermissionError):
+                route.storage({'storage_roots':[str(self.root)]})
+
     def test_partial_json_and_missing_cpu_output_fail_closed(self):
         with self.assertRaises(json.JSONDecodeError):
             results.normalized(b'{"results":', Path('m2-bridge-check.json'), self.root)
@@ -157,7 +176,7 @@ class DeliveryTests(unittest.TestCase):
             results.classify(dict(play=str(self.root), run=str(self.root)), 'play3dcpu', evidence,
                              dict(exit=0, stop_reason=None, samples=1, owned_children_gone=True))
 
-    def test_generated_manifest_freezes_actual_inputs_not_hand_entered_hashes(self):
+    def generation_inputs(self):
         host = self.root/'host'
         source = self.root/'candidate'
         source.mkdir()
@@ -189,17 +208,114 @@ class DeliveryTests(unittest.TestCase):
         for phase in route.PHASES[3:]:
             route.write_new(gates/(phase+'-plan.json'), {'comparison_baseline':dict(runtime_out=str(baseline),
                 evidence=[{'path':str(baseline/'stdout.txt'),'sha256':route.sha(baseline/'stdout.txt')}])})
+        return host, source, inventory, review, baseline
+
+    def test_generated_manifest_freezes_actual_inputs_not_hand_entered_hashes(self):
+        host, source, inventory, review, baseline = self.generation_inputs()
         target = self.root/'delivery'
+        bundle = self.root/'bundle'
+        bundle.mkdir()
+        (bundle/'SHA256SUMS').write_text('inert bundle fixture')
         with patch.object(route,'HOST',host):
-            path = route.generate(inventory,review,target,'tooltip-test')
+            path = route.generate(inventory,review,target,'tooltip-test', bundle_dir=bundle, powershell=sys.executable)
         manifest = route.load(path)
         route.validate_manifest(manifest)
         self.assertEqual(manifest['source_files'],route.source_files(source))
         self.assertNotIn('commands',manifest)
+        self.assertEqual(route.command(manifest, 'prep')[0][0], sys.executable)
+        self.assertEqual(manifest['bundle'], route.identity(bundle/'SHA256SUMS'))
+        # Host executables and bundle location are pinned, not silently re-resolved.
+        (bundle/'SHA256SUMS').write_text('changed bundle fixture')
+        with self.assertRaisesRegex(ValueError,'Changed/missing'):
+            route.validate_manifest(manifest)
+        (bundle/'SHA256SUMS').write_text('inert bundle fixture')
         # Changing a frozen baseline cannot be silently adopted by the existing manifest.
         (baseline/'stdout.txt').write_text('changed after freeze')
         with self.assertRaisesRegex(ValueError,'Changed/missing'):
             route.validate_manifest(manifest)
+
+    def test_integrated_source_commit_and_full_count_remain_review_bound(self):
+        host, source, inventory, review, _ = self.generation_inputs()
+        (source/'new-main-runner.txt').write_text('preserved main infrastructure')
+        doc = route.load(inventory)
+        doc.update(commit='a'*40, source_files=route.source_files(source), source_file_count=2639,
+                   approved_git_status=[])
+        inventory.write_text(json.dumps(doc))
+        bundle = self.root/'bundle'
+        bundle.mkdir()
+        (bundle/'SHA256SUMS').write_text('inert bundle fixture')
+        def generate(target):
+            return route.generate(inventory, review, self.root/target, 'tooltip-integrated',
+                                  bundle_dir=bundle, powershell=sys.executable)
+        with patch.object(route, 'HOST', host):
+            with self.assertRaisesRegex(ValueError, 'Source review must bind'):
+                generate('unreviewed')
+            review.write_text(json.dumps(dict(status='PASS_INDEPENDENT_SOURCE_REVIEW', findings=[],
+                                              source_inventory_sha256=route.sha(inventory))))
+            manifest = route.load(generate('reviewed'))
+            self.assertEqual(manifest['source_commit'], 'a'*40)
+            self.assertEqual(len(manifest['source_files']), 2639)
+            self.assertEqual(manifest['git_status'], [])
+            doc['source_file_count'] = 2638
+            inventory.write_text(json.dumps(doc))
+            with self.assertRaisesRegex(ValueError, 'inventory differs'):
+                generate('wrong-count')
+            doc['source_file_count'] = 2639
+            doc['commit'] = 'main'
+            inventory.write_text(json.dumps(doc))
+            with self.assertRaisesRegex(ValueError, 'exact source commit'):
+                generate('moving-ref')
+
+    @unittest.skipUnless(os.name == 'nt', 'Retained output identity requires a Windows junction')
+    def test_retained_generation_preserves_candidate_name_and_evidence(self):
+        host, source, inventory, review, _ = self.generation_inputs()
+        name = 'tooltip-fixture-01'
+        play = host/'play-cycle-20261101'/name/'cl30-r1'
+        (play/'out').mkdir(parents=True)
+        (source/'client').mkdir()
+        subprocess.run(['cmd', '/c', 'mklink', '/J', str(source/'client/out'), str(play/'out')],
+                       check=True, capture_output=True)
+        self.addCleanup((source/'client/out').rmdir)
+        outputs = {}
+        for filename in ('client.exe', 'build.json', 'r1_lua.dll'):
+            (play/'out'/filename).write_text('inert retained output; never executed')
+            outputs[filename] = route.identity(play/'out'/filename)
+        evidence = {'prep':host/'tooltip-fixture-prep-evidence-01', 'build':host/'retained-build',
+                    'gate-prep':host/'tooltip-fixture-gate-prep-evidence-01', 'play3dcpu':host/'retained-cpu'}
+        for directory in evidence.values():
+            directory.mkdir()
+            for filename in ('receipt.json', 'resources.csv', 'stdout.txt', 'stderr.txt'):
+                (directory/filename).write_text('retained evidence fixture')
+        prep = host/'astra-focus-fixture-preparation-20261102/prepared-tooltip-fixture-receipt.json'
+        prep.write_text('retained preparation fixture')
+        independent = self.root/'independent-build-review.json'
+        route.write_new(independent, {'status':'PASS'})
+        accepted = self.root/'accepted-build.json'
+        route.write_new(accepted, dict(status='BUILD_PASS_NATIVE_GATES_PENDING', outputs=outputs,
+            source_inventory_sha256=route.sha(inventory), independent_review_path=str(independent),
+            independent_review_sha256=route.sha(independent), terminal_sha256=route.sha(evidence['build']/'receipt.json')))
+        build = host/'astra-focus-fixture-build-20261102'
+        build.mkdir()
+        route.write_new(build/'build-plan.json', {'environment':dict(CIV5_PLAY_ROOT=str(play),
+            CIV5_PRIVATE_SAVES=str(host/(name+'-saves')))})
+        cpu_path = host/'astra-focus-fixture-gates-20261102/play3dcpu-plan.json'
+        cpu = route.load(cpu_path)
+        cpu.update(source_inventory_sha256=route.sha(inventory), build_review_path=str(accepted),
+            build_review_sha256=route.sha(accepted), build_receipt=str(evidence['build']/'receipt.json'),
+            evidence=str(evidence['play3dcpu']), inventory_path=str(inventory), inventory_sha256=route.sha(inventory),
+            prepared_gate_receipt_path=str(evidence['gate-prep']/'receipt.json'),
+            prepared_gate_receipt_sha256=route.sha(evidence['gate-prep']/'receipt.json'))
+        cpu_path.write_text(json.dumps(cpu))
+        with patch.object(route, 'HOST', host):
+            manifest = route.load(route.generate(inventory, review, self.root/'delivery', name, retained=True))
+        route.validate_manifest(manifest)
+        self.assertEqual(manifest['name'], name)
+        self.assertEqual(manifest['root'], str(play/'runs/core/runs'/('gates-'+name)))
+        self.assertEqual(manifest['imports']['prep']['prepared'], route.identity(prep))
+        for phase, directory in evidence.items():
+            self.assertEqual(manifest['imports'][phase]['receipt.json'], route.identity(directory/'receipt.json'))
+        for filename, row in outputs.items():
+            self.assertEqual(manifest['imports']['build'][filename], row)
 
     def test_retained_receipt_rejects_bad_binding_and_resource_rows(self):
         evidence = self.root/'retained'
