@@ -478,6 +478,9 @@ void LuaHost::initializeCoreFramework() {
         }
         closure(state, NULL, name); lua_setfield(state, -2, gameMethods[i]);
     }
+    if(ui.vfs.profile["play"].boolean() && ui.vfs.profile["m2"].boolean() && !ui.vfs.profile["private_saves"]["root"].str().empty()) {
+        closure(state,NULL,"Game.SelectionListGameNetMessage");lua_setfield(state,-2,"SelectionListGameNetMessage");
+    }
     closure(state, NULL, "Game.CycleUnits"); lua_setfield(state, -2, "CycleUnits");
     // C5j: CL9 wraps these natives for civ5core_lua_choice_response; keep them for answers inside it.
     lua_pushliteral(state, "CityPushOrder"); lua_rawget(state, -2); require(lua_iscfunction(state, -1), "CL9 Game.CityPushOrder missing");

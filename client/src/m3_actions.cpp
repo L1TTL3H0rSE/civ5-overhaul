@@ -8,6 +8,69 @@ static J rootRead(LuaHost &host, lua_State *L, const char *code) {
     J value = rc ? J() : host.get(L, -1); lua_settop(L, top);
     require(rc == 0, "C5b native read: " + error); return value;
 }
+static void plainMoveMode(LuaHost &host,const J &action) {
+    J mode=host.dataRow("InterfaceModes",action["InterfaceModeType"]);
+    require(mode["Type"].str()=="INTERFACEMODE_MOVE_TO" && action["Type"].str()==mode["Type"].str() &&
+        mode["ID"].dump()==action["InterfaceModeType"].dump() && mode["Mission"].str()=="MISSION_MOVE_TO" &&
+        mode["SelectAll"].type==J::Number && mode["SelectAll"].num()==0 &&
+        mode["SelectType"].type==J::Number && mode["SelectType"].num()==0 &&
+        action["ConfirmCommand"].type==J::Bool && !action["ConfirmCommand"].boolean(),
+        "C5B-ACTION: only the loaded single-unit move interface mode is qualified");
+    const char *other[]={"MissionType","CommandType","ControlType","AutomateType"};
+    for(const char *field:other) require(action[field].type==J::Number && action[field].num()==-1,
+        "PLAY move action must have no other native action category");
+}
+static bool ownMoveProvider(const LuaHost &host) {
+    return host.ui.vfs.profile["play"].boolean() && host.ui.vfs.profile["m2"].boolean() &&
+        !host.ui.vfs.profile["private_saves"]["root"].str().empty();
+}
+static void moveReadWindow(LuaHost &host) {
+    const J &s=host.providerState,&input=s["native_ui"];
+    require(host.coreFailure.empty() && !s["m3_pending"].boolean() && !s["command_inflight"].boolean() &&
+        !s["m3_response_inflight"].boolean() && !s["m3_choice_inflight"].boolean(),"PLAY move requires healthy idle core");
+    require(!input["alt"].boolean() && !input["shift"].boolean() && !input["ctrl"].boolean(),
+        "PLAY move does not qualify modified or queued input");
+}
+static int moveModeQuery(LuaHost &host,lua_State *L) {
+    moveReadWindow(host);int count=lua_gettop(L),slot=1;
+    if(count==2 && lua_istable(L,1)) {
+        lua_getglobal(L,"UI");bool same=lua_rawequal(L,1,-1)!=0;lua_pop(L,1);
+        require(same,"PLAY move eligibility requires the actual UI receiver");slot=2;
+    } else require(count==1 && lua_type(L,1)==LUA_TNUMBER,"PLAY move eligibility call shape unavailable");
+    require(lua_type(L,slot)==LUA_TNUMBER,"PLAY move mode must be an integer");
+    double value=lua_tonumber(L,slot);require(_finite(value) && value>=0 && value<=2147483647. && value==floor(value),"PLAY move mode must be an integer");
+    std::string mode=J(value).dump();
+    J resolved=rootRead(host,L,("local id for k,a in pairs(GameInfoActions) do if type(a)=='table' and a.InterfaceModeType=="+mode+
+        " and a.Type=='INTERFACEMODE_MOVE_TO' then assert(not id,'ambiguous move mode action');id=k end end "
+        "assert(id,'loaded move mode action absent');return {id=id,action=GameInfoActions[id]}").c_str());
+    plainMoveMode(host,resolved["action"]);
+    require(resolved["id"].type==J::Number && resolved["id"].num()>=0 && resolved["id"].num()<=2147483647. &&
+        resolved["id"].num()==floor(resolved["id"].num()),"PLAY move action ID must be an integer");
+    // The real DLL predicate reaches the SDK head-unit CanDoInterfaceMode for this pure mode action.
+    J allowed=rootRead(host,L,("return Game.CanHandleAction("+resolved["id"].dump()+",nil,false)").c_str());
+    require(allowed.type==J::Bool,"PLAY native action eligibility must be boolean");lua_pushboolean(L,allowed.boolean());return 1;
+}
+static int moveTarget(LuaHost &host,lua_State *L) {
+    moveReadWindow(host);require(lua_gettop(L)==7,"PLAY move requires the complete seven-field mission tuple");
+    for(int i=1;i<=5;++i) require(lua_type(L,i)==LUA_TNUMBER && _finite(lua_tonumber(L,i)) &&
+        lua_tonumber(L,i)>=0 && lua_tonumber(L,i)<=2147483647. &&
+        lua_tonumber(L,i)==floor(lua_tonumber(L,i)),"PLAY move mission fields must be bounded integers");
+    require(lua_tointeger(L,5)==0 && lua_isboolean(L,6) && !lua_toboolean(L,6) && lua_isboolean(L,7) && !lua_toboolean(L,7),
+        "PLAY move qualifies only flags0/altfalse/shiftfalse");
+    J message=rootRead(host,L,"return GameMessageTypes.GAMEMESSAGE_PUSH_MISSION");
+    J mission=host.dataRow("Missions",(int)lua_tointeger(L,2));
+    require(message.type==J::Number && lua_tointeger(L,1)==message.num() && mission["Type"].str()=="MISSION_MOVE_TO",
+        "PLAY move accepts only the loaded PUSH_MISSION/MOVE_TO tuple");
+    J eligible=rootRead(host,L,"return UI.CanDoInterfaceMode(UI.GetInterfaceMode())");
+    require(eligible.type==J::Bool,"PLAY native move eligibility must be boolean");if(!eligible.boolean()) return 0;
+    for(int i=3;i<=4;++i) require(lua_tonumber(L,i)>=0 && lua_tonumber(L,i)<=2147483647.,"PLAY move target bounds");
+    std::string x=J(lua_tonumber(L,3)).dump(),y=J(lua_tonumber(L,4)).dump();
+    J selected=rootRead(host,L,("local u=assert(UI.GetHeadSelectedUnit());local a=Game.GetActivePlayer();local p=assert(Map.GetPlot("+x+","+y+
+        "));assert(u:GetOwner()==a and not u:IsDelayedDeath());assert(p:IsVisible(Players[a]:GetTeam(),false));"
+        "assert(not p:IsCity() and p:GetNumUnits()==0,'PLAY move requires an empty noncity target');return {id=u:GetID()}").c_str());
+    // CL3 'move' is the qualified adjacent offer; coreCommand rechecks the exact current envelope and native legality.
+    host.coreCommand("move",(int)selected["id"].num(),(int)lua_tointeger(L,3),(int)lua_tointeger(L,4),"-");return 0;
+}
 int m3HandleAction(LuaHost &host,lua_State *L) {
     int id = (int)lua_tointeger(L, 1);
     const J &input = host.providerState["native_ui"];
@@ -52,17 +115,10 @@ int m3HandleAction(LuaHost &host,lua_State *L) {
         host.effects["play_map_actions"].add(trace);return 0;
     }
     if(action["InterfaceModeType"].type==J::Number && action["InterfaceModeType"].num()>=0) {
-        J mode=host.dataRow("InterfaceModes",action["InterfaceModeType"]);
-        require(mode["Type"].str()=="INTERFACEMODE_MOVE_TO" && action["Type"].str()==mode["Type"].str() &&
-            mode["ID"].dump()==action["InterfaceModeType"].dump() && mode["Mission"].str()=="MISSION_MOVE_TO" &&
-            mode["SelectAll"].type==J::Number && mode["SelectAll"].num()==0 &&
-            mode["SelectType"].type==J::Number && mode["SelectType"].num()==0 &&
-            action["MissionType"].type==J::Number && action["MissionType"].num()==-1 &&
-            action["ConfirmCommand"].type==J::Bool && !action["ConfirmCommand"].boolean(),
-            "C5B-ACTION: only the loaded single-unit move interface mode is qualified");
+        plainMoveMode(host,action);
         std::string id=action["InterfaceModeType"].dump();
-        // M chooses a target mode; the original WorldView submits the mission after the tile click.
-        rootRead(host,L,("if UI.CanDoInterfaceMode("+id+") then UI.SetInterfaceMode("+id+") end return true").c_str());
+        // For a pure mode action the accepted real CanHandleAction already established native mode eligibility.
+        rootRead(host,L,("UI.SetInterfaceMode("+id+");return true").c_str());
         return 0;
     }
     J mission = host.dataRow("Missions", action["MissionType"]);
@@ -78,6 +134,8 @@ int m3HandleAction(LuaHost &host,lua_State *L) {
 }
 int m3ActionCall(LuaHost &host, lua_State *L, const std::string &name) {
     if (!host.coreHandle) return -1;
+    if(ownMoveProvider(host) && name=="UI.CanDoInterfaceMode") return moveModeQuery(host,L);
+    if(ownMoveProvider(host) && name=="Game.SelectionListGameNetMessage") return moveTarget(host,L);
     if (name == "Game.CanHandleAction" || name == "Game.CanDoControl") {
         host.syncCoreInput();
         require(host.services.count("C5b.native." + name) != 0, "C5b original predicate missing");
