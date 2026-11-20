@@ -42,7 +42,11 @@ int m3HandleAction(LuaHost &host,lua_State *L) {
     bool allowed = lua_toboolean(L, -1) != 0; lua_pop(L, 2);
     if (!allowed) return 0;
     if(!toggle.empty()) {
-        rootRead(host,L,("UI."+toggle+"();return true").c_str());
+        if(L==host.state) {
+            // Root hotkeys have no OptionsManager/Events globals; use the loaded UI context.
+            require(host.ui.root && host.ui.root->alive && host.contexts.count(host.ui.root),"PLAY map action requires loaded UI context");
+            host.evaluate(host.ui.root,"UI."+toggle+"();return true");
+        } else rootRead(host,L,("UI."+toggle+"();return true").c_str());
         J trace=J::object();trace["action_id"]=id;trace["control"]=control["Type"];trace["scope"]="own PLAY map display only";
         if(!host.effects.has("play_map_actions")) host.effects["play_map_actions"]=J::array();
         host.effects["play_map_actions"].add(trace);return 0;

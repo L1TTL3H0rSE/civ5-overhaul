@@ -38,6 +38,8 @@ bool m2DrawIncluded(Node *node) {
     return false;
 }
 bool m2DrawIncluded(UI &ui,Node *node) {
+    if(ui.vfs.profile["play"].boolean() && ui.tipContent && ui.tipRoot && ui.tipRoot->visible())
+        for(Node *n=node;n;n=n->parent) if(n==ui.tooltipContext) return true;
     if(!ui.vfs.profile["m2"].boolean() || m2DrawIncluded(node)) return true;
     if(!ui.vfs.profile["play"].boolean() || m2Ownership(node)!="unresolved") return false;
     // A queued original screen owns its descendants; unknown non-screen contexts retain their exclusion.

@@ -16,6 +16,10 @@ void svInitialize(LuaHost &lua) {
 bool svHover(LuaHost &lua, const J &rawGrid, bool enabled) {
     if (!enabled) return false;
     require(rawGrid.a.size()==2,"C4-WORLDHUD raw picker coordinates required");
+    if (lua.ui.vfs.profile["play"].boolean() && !lua.backgroundCallbacksReady()) {
+        lua.providerState["sv"]["hover_deferred"]=true;return false;
+    }
+    lua.providerState["sv"].o.erase("hover_deferred");
     J cube=c6Cube((int)rawGrid[0].num(),(int)rawGrid[1].num()),&sv=lua.providerState["sv"];
     if (cube.dump()==sv["mouse_cube"].dump()) return false;
     sv["mouse_cube"]=cube;

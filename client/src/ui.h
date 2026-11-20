@@ -131,6 +131,8 @@ struct Hooks {
     virtual void releaseCallback(int) {}
     virtual void initialize(Node *) = 0;
     virtual void cleanup(Node *) = 0;
+    virtual double tooltipDelay() const { return 0.5; }
+    virtual bool backgroundCallbacksReady(Node * = NULL) const { return true; }
 };
 struct DrawItem {
     Node *node;
@@ -164,7 +166,10 @@ class UI {
     Node *leaderRoot;
     Node *focus;
     Node *rightCapture;
-    Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget;
+    Node *tooltipContext, *tipRoot, *tipContainer, *tipLabel, *tipGrid, *tipTarget, *tipContent;
+    Vec tipPointer;
+    double tipElapsed;
+    bool tipPointerKnown, tipDirty, tipBusy;
     std::map<std::string, Node *> tooltipTypes;
     J tooltipRefresh;
     Hooks *hooks;
@@ -189,6 +194,10 @@ class UI {
     void bootstrapTooltips();
     void declareTooltip(Node *owner, const Xml &xml);
     void tooltipChanged(Node *node);
+    void clearTooltip();
+    void tooltipInput(unsigned message, Vec point);
+    void tooltipFrame();
+    void tooltipDestroyed(Node *node);
     void initialize(Node *node);
     void destroy(Node *node);
     void calculate(Node *node);
@@ -234,4 +243,5 @@ J meterSubmission(const Node &node);
 Rect inlineGlyphQuad(const Glyph &glyph, int spacing, int mainBaseline, int iconBaseline, Vec pen);
 float animationInterpolation(const Node &node, float progress);
 void uiSelfTest();
+void tooltipSelfTest();
 } // namespace c3

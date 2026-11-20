@@ -40,6 +40,7 @@ int main(int argc, char **argv) {
             c5wMemorySelfTest();
             rendererWindowSelfTest();
             m2DrawPolicySelfTest();
+            tooltipSelfTest();
             c6SurfaceSelfTest();
             play3dSelfTest();
             {
@@ -300,6 +301,7 @@ int main(int argc, char **argv) {
             }
             puts("PASS parser/hash/loader rejection self-checks");
             {
+                J savedPlay=v.profile["play"];v.profile["play"]=false;
                 UI tips(v, 3840, 2160, 2, false); LuaHost host(tips);
                 Node *basic = tips.create(parseXml("<Context ID='Basic'><Container ID='Root'/><Container ID='Store'/>"
                     "<Label ID='Text'/><Grid ID='Grid'/><Button ID='Target'/></Context>"));
@@ -310,7 +312,8 @@ int main(int argc, char **argv) {
                     tips.tooltipTypes["Tip"]->owner == owner && tips.tooltipTypes["Tip"]->hidden && owner->children.empty(), "tooltip declaration ownership and hidden attachment");
                 tips.tipTarget = basic->controls["Target"];
                 require(host.evaluate(basic, "return not pcall(function() Controls.Target:SetToolTipString('changed') end)").boolean() &&
-                    tips.tooltipRefresh.a.size() == 1, "active tooltip refresh remains diagnosed with notification");
+                    tips.tooltipRefresh.a.size() == 1, "non-play active tooltip refresh remains diagnosed with notification");
+                v.profile["play"]=savedPlay;
             }
             return 0;
         }

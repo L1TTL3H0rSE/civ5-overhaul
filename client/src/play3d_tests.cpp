@@ -1,6 +1,9 @@
 #include "play3d.h"
 #include "c6_world.h"
 #include "ui.h"
+#include "lua_host.h"
+#include "sv.h"
+#include <io.h>
 namespace c3 {
 namespace {
 J fixture() {
@@ -11,10 +14,146 @@ J fixture() {
     }
     return s;
 }
+struct ResourceCallbacks {
+    Play3D &surface;LuaHost &host;Node *anchor;J events;bool fail;
+    ResourceCallbacks(Play3D &s,LuaHost &h,Node *a):surface(s),host(h),anchor(a),events(J::array()),fail(false) {}
+};
+struct ResourceErrorCapture {
+    char path[MAX_PATH];FILE *file;int saved;bool owned;
+    ResourceErrorCapture():file(NULL),saved(-1),owned(false) {}
+    ~ResourceErrorCapture() {
+        if(saved>=0) {
+            fflush(stderr);
+            // Never continue with redirected diagnostics if descriptor restoration itself fails.
+            if(_dup2(saved,_fileno(stderr))!=0) std::abort();
+            _close(saved);
+        }
+        if(file) fclose(file);
+        if(owned) DeleteFileA(path);
+    }
+    void begin() {
+        char temp[MAX_PATH];DWORD length=GetTempPathA(MAX_PATH,temp);
+        require(length>0 && length<MAX_PATH,"Play3D error test temp directory");
+        require(GetTempFileNameA(temp,"p3d",0,path)!=0,"Play3D error test capture file");
+        owned=true;
+        file=fopen(path,"w+");require(file!=NULL,"Play3D error test capture open");
+        require(fflush(stderr)==0,"Play3D error test stderr flush");
+        saved=_dup(_fileno(stderr));require(saved>=0,"Play3D error test stderr duplicate");
+        require(_dup2(_fileno(file),_fileno(stderr))==0,"Play3D error test stderr redirect");
+    }
+    std::string finish() {
+        require(fflush(stderr)==0,"Play3D error test capture flush");
+        require(_dup2(saved,_fileno(stderr))==0,"Play3D error test stderr restore");
+        _close(saved);saved=-1;
+        require(fseek(file,0,SEEK_SET)==0,"Play3D error test capture rewind");
+        char text[128];size_t count=fread(text,1,sizeof text,file);
+        require(!ferror(file),"Play3D error test capture read");return std::string(text,count);
+    }
+};
+int resourceCallback(lua_State *L) {
+    ResourceCallbacks &test=*(ResourceCallbacks *)lua_touserdata(L,lua_upvalueindex(1));
+    int kind=(int)lua_tointeger(L,lua_upvalueindex(2));
+    if(test.host.providerState["m3_pending"].boolean()) return luaL_error(L,"resource callback entered pending decision");
+    if(test.fail) return luaL_error(L,"resource callback fixture failure");
+    J event=J::array();event.add(kind);
+    for(int i=1;i<=lua_gettop(L);++i) event.add(test.host.get(L,i));
+    test.events.add(event);
+    if(kind==0) {
+        J position=test.surface.world(c6Cube(2,2));position.a.resize(3);
+        test.anchor->worldAnchor["world_position"]=position;test.surface.rememberAnchor(test.anchor);
+    }
+    // Original callbacks can publish a new LookAt; this must not recursively deliver the resource diff.
+    test.surface.publish(test.host);return 0;
+}
+void resourceCallbacksSelfTest(Play3D &surface) {
+    Vfs v("","","client/spec");UI ui(v,1280,720,1,false);LuaHost host(ui);
+    Node *manager=ui.create(parseXml("<Context ID='ResourceCallbackFixture'><WorldAnchor ID='Resource'/></Context>"));
+    // Synthetic listeners exercise production subscription validation/dispatch, without loading the game or replacing its Lua.
+    manager->source="fixture/ResourceIconManager.xml";manager->initialized=true;
+    Node *anchor=manager->controls["Resource"];ResourceCallbacks test(surface,host,anchor);
+    const char *events[]={"Events.SerialEventRawResourceIconCreated","Events.SerialEventRawResourceIconDestroyed","Events.RequestYieldDisplay"};
+    for(int i=0;i<3;++i) {
+        lua_pushlightuserdata(host.state,&test);lua_pushinteger(host.state,i);lua_pushcclosure(host.state,resourceCallback,2);
+        Subscription entry={manager,luaL_ref(host.state,LUA_REGISTRYINDEX)};host.subscribers[events[i]].push_back(entry);
+    }
+    host.providerState["loaded_state"]["render_mode"]=1;host.providerState["current_options"]["GetResourceOn"]=true;
+    J plots=fixture(),basis=c6WorldBasis(5,5,false);plots["active_player"]=0;
+    plots["plots"][12]["resource"]=3;plots["plots"][12]["improvement"]=-1;
+    surface.prepare(plots,basis);surface.finishUIInitialization(host);
+    require(test.events.dump()=="[[0,1,2,-1,3],[2,2]]" && !anchor->worldAnchor["culled"].boolean(),"Play3D idle resource callbacks install current anchor once");
+    host.providerState["m3_pending"]=true;plots["plots"][12]["resource"]=4;surface.prepare(plots,basis);
+    surface.publish(host);surface.publish(host);
+    require(test.events.a.size()==2 && surface.ready && surface.drawCount()>0 && anchor->worldAnchor["culled"].boolean(),
+        "Play3D pending decision retains terrain, culls stale resource and defers every resource callback");
+    plots["plots"][12]["resource"]=5;surface.prepare(plots,basis);surface.publish(host);
+    host.providerState["m3_pending"]=false;surface.publish(host);surface.publish(host);
+    require(test.events.dump()=="[[0,1,2,-1,3],[2,2],[1,1,2],[0,1,2,-1,5],[2,2]]" && !anchor->worldAnchor["culled"].boolean(),
+        "Play3D idle publication delivers only the latest deferred resource diff once, including recursive publication");
+    const char *busy[]={"command_inflight","m3_response_inflight","m3_choice_inflight","command_input"};
+    for(int i=0;i<5;++i) {
+        size_t before=test.events.a.size();
+        if(i<4) host.providerState[busy[i]]=i==3?J::object():J(true);else host.callbackThread=host.state;
+        plots["plots"][12]["resource"]=6+i;surface.prepare(plots,basis);surface.publish(host);
+        require(surface.ready && test.events.a.size()==before,"Play3D transaction publication leaves resource callbacks deferred");
+        if(i<4) host.providerState.o.erase(busy[i]);else host.callbackThread=NULL;
+        surface.publish(host);surface.publish(host);
+        require(test.events.a.size()==before+3 && test.events[before+1][4].num()==6+i,"Play3D completed transaction flushes retained diff once");
+    }
+    size_t before=test.events.a.size();surface.rememberAnchor(anchor);host.providerState["m3_pending"]=true;surface.publish(host);
+    require(test.events.a.size()==before && anchor->worldAnchor["culled"].boolean(),"Play3D pending rebuild cannot readmit an unbound anchor");
+    host.providerState["m3_pending"]=false;surface.publish(host);
+    require(test.events.a.size()==before+3 && !anchor->worldAnchor["culled"].boolean(),"Play3D pending rebuild survives deferral");
+    test.fail=true;plots["plots"][12]["resource"]=99;surface.prepare(plots,basis);bool refused=false;
+    require(ui.missing.a.empty(),"Play3D resource fixture has no earlier diagnostics");
+    std::string diagnostic;
+    {
+        ResourceErrorCapture capture;capture.begin();
+        try {surface.publish(host);}catch(const std::exception &e) {refused=std::string(e.what()).find("resource callback fixture failure")!=std::string::npos;}
+        diagnostic=capture.finish();
+    }
+    require(diagnostic=="MISSING Lua.callback: resource callback fixture failure\n","Play3D error test captures exactly its expected diagnostic and no extras");
+    J expected=parseJson("[{\"api\":\"Lua.callback\",\"reason\":\"resource callback fixture failure\",\"context\":\"\","
+        "\"control\":\"ResourceCallbackFixture\",\"control_type\":\"Context\",\"status\":\"UNIMPLEMENTED/UNKNOWN\"}]");
+    require(ui.missing.dump()==expected.dump(),"Play3D callback failure retains exactly its expected missing row");
+    require(refused && !surface.ready && surface.drawCount()==0 && anchor->worldAnchor["culled"].boolean(),"Play3D idle callback failures still fail closed");
+}
+void hoverCallbacksSelfTest() {
+    Vfs v("","","client/spec");v.profile["play"]=true;UI ui(v,1280,720,1,false);LuaHost host(ui);
+    Node *root=ui.create(parseXml("<Context ID='HoverFixture'/>"));root->source="fixture/WorldView.xml";
+    host.evaluate(root,"hovers={};Events.SerialEventMouseOverHex.Add(function(x,y) table.insert(hovers,{x,y});end);return nil");
+    svInitialize(host);Play3D surface;surface.viewport=Vec(1280,720);surface.prepare(fixture(),c6WorldBasis(5,5,false));
+    Vec first=surface.screen(1,1);host.providerState["native_ui"]["mouse_pos"]=first.json();
+    host.providerState["native_ui"]["num_pointers"]=1;surface.publish(host);host.pump();
+    J before=host.evaluate(root,"return hovers"),grid=host.providerState["sv"]["mouse_grid"];
+    host.providerState["m3_pending"]=true;
+    require(!svHover(host,numbers(4,4),true) && host.pending.empty() && host.providerState["sv"]["mouse_grid"].dump()==grid.dump(),
+        "pending own hover does not advance emitted coordinates or queue unsafe WorldView callbacks");
+    Vec current=surface.screen(2,2);host.providerState["native_ui"]["mouse_pos"]=current.json();
+    surface.wheel(1);surface.publish(host);surface.publish(host);
+    require(host.pending.empty() && host.providerState["sv"]["hover_deferred"].boolean(),
+        "camera publication retains deferred hover after consuming its own camera generation");
+    J expected=surface.pick(current)["raw_plot"];
+    host.providerState["m3_pending"]=false;surface.publish(host);host.pump();surface.publish(host);host.pump();
+    J after=host.evaluate(root,"return hovers");
+    require(after.a.size()==before.a.size()+1,
+        "idle hover event count: before="+before.dump()+" after="+after.dump());
+    require(after.a.back().dump()==expected.dump(),
+        "idle hover current camera hit: expected="+expected.dump()+" actual="+after.a.back().dump());
+    const J &sv=host.providerState["sv"];
+    require(!sv["hover_deferred"].boolean(),
+        "idle hover must not remain deferred: marker="+sv["hover_deferred"].dump());
+    require(ui.missing.a.empty(),"hover scheduling fixture preserves clean diagnostics");
+}
 }
 void play3dSelfTest() {
+    hoverCallbacksSelfTest();
     Play3D surface;surface.viewport=Vec(1280,720);J basis=c6WorldBasis(5,5,false),s=fixture();surface.prepare(s,basis);
-    require(surface.mesh.size()==25*18,"Play3D terrain mesh count");
+    require(surface.report["terrain_vertices"].num()==25*18 && surface.drawCount()==25*18 &&
+        surface.report["grid_vertices"].num()==25*36,"Play3D grid is separate from terrain/picking vertices and initially off");
+    for(int k=0;k<6;++k) {
+        const Play3DVertex &terrain=surface.mesh[12*18+k*3+1],&grid=surface.mesh[25*18+12*36+k*6];
+        require(terrain.x==grid.x && terrain.y==grid.y && fabs(grid.z-terrain.z-.2)<.0001,"Play3D grid uses exact terrain edges with depth offset");
+    }
     // The same matrix and triangle geometry must agree for picks, world heights and anchors at three zoom levels.
     for(int zoom=0;zoom<3;++zoom) {
         surface.focusPlot(2,2);surface.wheel(zoom==0?-1:1);
@@ -43,7 +182,7 @@ void play3dSelfTest() {
     surface.zoom=initialZoom;surface.focusPlot(2,2);
     // Adjacent cells use bit-identical shared corner XY and neutral edge Z, independent of visibility/material.
     std::map<std::string,int> corners;
-    for(size_t i=0;i<surface.mesh.size();++i) if(i%3) {
+    for(size_t i=0;i<(size_t)surface.report["terrain_vertices"].num();++i) if(i%3) {
         const Play3DVertex &v=surface.mesh[i];require(v.z==0,"Play3D common edge height");++corners[numbers(v.x,v.y).dump()];
     }
     bool shared=false;for(auto i=corners.begin();i!=corners.end();++i) if(i->second>=6) shared=true;
@@ -55,6 +194,7 @@ void play3dSelfTest() {
         J hidden=fixture();J &p=hidden["plots"][12];p["visible"]=false;p["revealed"]=revealed!=0;
         p.o.erase("terrain");p.o.erase("plot_type");p.o.erase("units");surface.prepare(hidden,basis);
         require(surface.heights[12]==0 && surface.mesh[12*18].u>.8,"Play3D hidden neutral material/height");
+        require(surface.report["grid_vertices"].num()==(revealed?25:24)*36,"Play3D grid excludes unexplored cells without leaking terrain");
         const char *forbidden[]={"terrain","plot_type","city","units"};
         for(int field=0;field<4;++field) {
             J leaked=hidden;leaked["plots"][12][forbidden[field]]=0;bool rejected=false;
@@ -78,8 +218,17 @@ void play3dSelfTest() {
     require(play3dSnapshotGeneration(effects,true,viewer).dump()!=generation.dump(),"Play3D same-turn continuation invalidates visible snapshot");
     surface.prepare(after,basis);surface.prepare(before,basis);
     require(surface.heights[12]==0 && !surface.snapshot["plots"][12]["visible"].boolean(),"Play3D refreshed continuation hides former hill");
+    J resource=fixture();resource["active_player"]=0;resource["plots"][12]["resource"]=3;resource["plots"][12]["improvement"]=-1;
+    surface.prepare(resource,basis);require(surface.resources.o.size()==1 && surface.resources["12"]["type"].num()==3,"Play3D qualified visible resource selected");
+    resource["plots"][12]["resource"]=-1;surface.prepare(resource,basis);require(surface.resources.o.empty(),"Play3D tech-filtered absent resource stays absent");
+    resource["plots"][12]=before["plots"][12];surface.prepare(resource,basis);require(surface.resources.o.empty(),"Play3D hidden resources are not inferred");
+    surface.clear();require(surface.resources.o.empty() && surface.drawCount()==0,"Play3D invalid snapshot clears display eligibility");
+    surface.prepare(fixture(),basis);J invalid=fixture();invalid["width"]=0;bool invalidRefused=false;
+    try {surface.prepare(invalid,basis);}catch(const std::exception &) {invalidRefused=true;}
+    require(invalidRefused && !surface.ready && surface.drawCount()==0,"Play3D malformed snapshot cannot retain last valid draw state");
     std::map<std::string,std::string> args;args["--play-3d"]="1";args["--m4"]="play";args["--sv-camera"]="camera.json";play3dOptions(args);
     args["--c6-surface-snapshot"]="fixture";bool rejected=false;try {play3dOptions(args);}catch(const std::exception &) {rejected=true;}
     require(rejected,"Play3D cannot widen diagnostic snapshot");
+    resourceCallbacksSelfTest(surface);
 }
 }

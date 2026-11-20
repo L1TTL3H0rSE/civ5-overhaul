@@ -2,6 +2,7 @@
 #include "play3d.h"
 #include "c6_world.h"
 #include "lua_host.h"
+#include "m3.h"
 #include "c6_surface.h"
 #include "../../host/core/civ5core64.h"
 #include <float.h>
@@ -125,27 +126,37 @@ J C6Camera::advance(LuaHost &host,double elapsed) {
 
 namespace {
 void rawField(lua_State *L,int index,const char *key) {lua_pushstring(L,key);lua_rawget(L,index<0 ? index-1 : index);}
-J checkedPlot(lua_State *L) {
-    require(lua_type(L,1)==LUA_TTABLE,"UI.LookAt requires an actual core Plot");
-    int top=lua_gettop(L);
+int checkedPlotWrapper(lua_State *L,int plot) {
+    require(lua_type(L,plot)==LUA_TTABLE,"UI.LookAt requires an actual core Plot");
     lua_getglobal(L,"LuaTypes");require(lua_istable(L,-1),"UI.LookAt core LuaTypes absent");
     rawField(L,-1,"Plot");require(lua_istable(L,-1),"UI.LookAt core Plot type absent");int type=lua_gettop(L);
-    require(lua_getmetatable(L,1)!=0,"UI.LookAt Plot metatable absent");
+    require(lua_getmetatable(L,plot)!=0,"UI.LookAt Plot metatable absent");
     require(lua_rawequal(L,-1,type)!=0,"UI.LookAt non-Plot metatable");lua_pop(L,1);
-    rawField(L,1,"__instance");require(lua_islightuserdata(L,-1) && lua_touserdata(L,-1),"UI.LookAt core Plot instance absent");
+    rawField(L,plot,"__instance");require(lua_islightuserdata(L,-1) && lua_touserdata(L,-1),"UI.LookAt core Plot instance absent");
     int instance=lua_gettop(L);rawField(L,type,"__instances");require(lua_istable(L,-1),"UI.LookAt core Plot cache absent");
     lua_pushvalue(L,instance);lua_rawget(L,-2);
-    require(lua_rawequal(L,-1,1)!=0,"UI.LookAt unregistered Plot wrapper");lua_pop(L,2);
+    require(lua_rawequal(L,-1,plot)!=0,"UI.LookAt unregistered Plot wrapper");lua_pop(L,2);
+    return type;
+}
+void plotCall(lua_State *L,int argc,const char *operation) {
+    if(lua_pcall(L,argc,1,0)!=0) {
+        const char *error=lua_tostring(L,-1);
+        throw std::runtime_error(std::string("UI.LookAt ")+operation+" failed: "+(error?error:lua_typename(L,lua_type(L,-1))));
+    }
+}
+J checkedPlot(lua_State *L,int plot) {
+    int top=lua_gettop(L),type=checkedPlotWrapper(L,plot);
     J grid=J::array();const char *methods[]={"GetX","GetY"};
     for(int i=0;i<2;++i) {
         rawField(L,type,methods[i]);require(lua_iscfunction(L,-1),"UI.LookAt registered native Plot getter absent");
-        lua_pushvalue(L,1);require(lua_pcall(L,1,1,0)==0,"UI.LookAt core Plot getter failed");
+        lua_pushvalue(L,plot);plotCall(L,1,methods[i]);
         double n=lua_tonumber(L,-1);require(lua_type(L,-1)==LUA_TNUMBER && _finite(n) && floor(n)==n && n>=0 && n<=INT_MAX,"UI.LookAt invalid Plot coordinates");grid.add(n);lua_pop(L,1);
     }
     lua_getglobal(L,"Map");require(lua_istable(L,-1),"UI.LookAt current map absent");lua_getfield(L,-1,"GetPlot");
     require(lua_iscfunction(L,-1),"UI.LookAt native Map.GetPlot absent");
     lua_pushnumber(L,grid[0].num());lua_pushnumber(L,grid[1].num());
-    require(lua_pcall(L,2,1,0)==0 && lua_rawequal(L,-1,1),"UI.LookAt Plot is not current map identity");
+    plotCall(L,2,"Map.GetPlot");
+    require(lua_rawequal(L,-1,plot)!=0,"UI.LookAt Plot is not current map identity");
     lua_settop(L,top);return grid;
 }
 }
@@ -154,9 +165,17 @@ void c6RequireFocusMode(lua_State *L,int index) {
     require(!lua_isnumber(L,index) || (_finite(number) && integral>=INT_MIN && integral<=INT_MAX),"UI.LookAt unqualified numeric mode");
     require(lua_tointeger(L,index)==0,"UI.LookAt nonzero mode outside focus qualification");
 }
-int c6LookAt(LuaHost &host,lua_State *L) {
-    J grid=checkedPlot(L);c6RequireFocusMode(L,2);
+namespace {
+void focusMode(LuaHost &host,lua_State *L,int mode) {
+    // Own Play3D policy: mode 2 recentres with the same projection/zoom as mode 0, not Firaxis camera reconstruction.
+    if(play3d() && host.providerState["play3d"].boolean() && lua_type(L,mode)==LUA_TNUMBER && lua_tonumber(L,mode)==2) return;
+    c6RequireFocusMode(L,mode);
+}
+int applyFocus(LuaHost &host,lua_State *L,int plot,int mode) {
+    focusMode(host,L,mode);J grid=checkedPlot(L,plot);
     if(play3d() && host.providerState["play3d"].boolean()) {
+        require(play3d()->ready && grid[0].num()<play3d()->snapshot["width"].num() && grid[1].num()<play3d()->snapshot["height"].num(),
+            "UI.LookAt current Play3D surface does not contain Plot");
         play3d()->focusPlot((int)grid[0].num(),(int)grid[1].num());play3d()->publish(host);return 0;
     }
     if(!host.camera3d.graphicsReady) return 0;
@@ -166,6 +185,40 @@ int c6LookAt(LuaHost &host,lua_State *L) {
     row["qpc_elapsed"]=host.camera3d.clock.sample();row["argc"]=lua_gettop(L);row["mode"]=0;row["source"]="registered core Plot; admitted C6y terrain centre";
     if(host.effects["c6_focus_requests"].type==J::Null) host.effects["c6_focus_requests"]=J::array();
     host.effects["c6_focus_requests"].add(row);return 0;
+}
+}
+int c6LookAt(LuaHost &host,lua_State *L) {
+    if(play3d() && host.providerState["play3d"].boolean() && host.providerState["m3_choice_inflight"].boolean()) {
+        require(host.providerState["m3_pending"].boolean() && host.providerState["m3_decision_kind"].str()=="mandatory_choice" &&
+            !host.callbackThread && host.coreFailure.empty() && !host.providerState["command_inflight"].boolean() &&
+            !host.providerState["m3_response_inflight"].boolean() && !host.providerState["cl22_reply_window"].boolean(),
+            "UI.LookAt cannot stage outside the active mandatory choice response");
+        focusMode(host,L,2);int top=lua_gettop(L);checkedPlotWrapper(L,1);lua_settop(L,top);
+        // No native getter or camera publication inside the answer; keep both Plot and its Lua environment alive.
+        lua_newtable(L);lua_pushvalue(L,1);lua_rawseti(L,-2,1);
+        if(top>=2) lua_pushvalue(L,2);else lua_pushnil(L);lua_rawseti(L,-2,2);
+        lua_pushthread(L);lua_rawseti(L,-2,3);
+        host.choiceCameraRequests.push_back(luaL_ref(L,LUA_REGISTRYINDEX));return 0;
+    }
+    return applyFocus(host,L,1,2);
+}
+void c6FinishChoiceFocus(LuaHost &host,const J &reply) {
+    std::vector<int> requests;requests.swap(host.choiceCameraRequests);
+    struct Release {lua_State *L;std::vector<int> &refs;~Release(){for(size_t i=0;i<refs.size();++i) luaL_unref(L,LUA_REGISTRYINDEX,refs[i]);}} release={host.state,requests};
+    if(!m3ChoiceResponseAccepted(reply) || requests.empty()) return;
+    require(play3d() && host.providerState["play3d"].boolean(),"UI.LookAt deferred Play3D surface absent");
+    require(!host.callbackThread && host.coreFailure.empty() && !host.providerState["command_inflight"].boolean() &&
+        !host.providerState["m3_response_inflight"].boolean() && !host.providerState["m3_choice_inflight"].boolean() &&
+        !host.providerState["cl22_reply_window"].boolean() &&
+        (!host.providerState["m3_pending"].boolean() || host.providerState["m3_decision_kind"].str()=="mandatory_choice"),
+        "UI.LookAt deferred focus requires the returned choice boundary");
+    for(size_t i=0;i<requests.size();++i) {
+        lua_rawgeti(host.state,LUA_REGISTRYINDEX,requests[i]);lua_rawgeti(host.state,-1,3);
+        lua_State *L=lua_tothread(host.state,-1);lua_pop(host.state,2);require(L!=NULL,"UI.LookAt deferred Lua environment absent");
+        int top=lua_gettop(L);struct Restore {lua_State *L;int top;~Restore(){lua_settop(L,top);}} restore={L,top};
+        lua_rawgeti(L,LUA_REGISTRYINDEX,requests[i]);lua_rawgeti(L,-1,1);lua_rawgeti(L,-2,2);
+        applyFocus(host,L,top+2,top+3);
+    }
 }
 J C6Camera::snapshot() const {
     J out=J::object();out["generation"]=generation;out["eye"]=eyeOf(pose);out["target"]=target;out["pose"]=pose;

@@ -1,5 +1,8 @@
 #include "m4.h"
 #include "m3.h"
+#include "sv_session.h"
+#include "play3d.h"
+#include "c6_world.h"
 namespace c3 {
 namespace {
 struct PrivateTestRoot {
@@ -46,6 +49,7 @@ void mapActions(LuaHost &host,Node *context,const std::string &root) {
         "FixtureAllowed=true;FixturePredicates=0;"
         "Game={CanHandleAction=function(id,plot,test) assert(plot==nil and test==false);"
         "FixturePredicates=FixturePredicates+1;return FixtureAllowed end,HandleAction=FixtureHandleAction};return nil");
+    host.evaluate(host.ui.root,"return true");
     LoadedOptionsFixture loaded(host);
     J &input=host.providerState["native_ui"];input["alt"]=false;input["shift"]=false;input["ctrl"]=false;
     bool before=host.providerState["current_options"]["GetYieldOn"].boolean();
@@ -79,7 +83,123 @@ void mapActions(LuaHost &host,Node *context,const std::string &root) {
         input["shift"]=false;input["ctrl"]=false;
         host.evaluate(context,"GameInfoActions[71].CtrlDown=false;GameInfoActions[71].Type='CONTROL_YIELDS';GameInfoActions[71].ControlType=18;return nil");
     }
+    // Live hotkeys enter on the core/root state, which has UI but no OptionsManager or Events.
+    const char *rootGlobals[]={"GameInfoActions","Game","UI"};
+    for(const char *name:rootGlobals) {
+        lua_getglobal(L,name);lua_xmove(L,host.state,1);lua_setglobal(host.state,name);
+    }
+    require(svRoot(host,"return OptionsManager==nil and Events==nil").boolean(),"root action fixture must retain missing UI-only globals");
+    const char *flags[]={"YieldOn","ResourceOn"};
+    const int ids[]={71,85};
+    int rootTop=lua_gettop(host.state),contextTop=lua_gettop(host.contexts[host.ui.root].thread);
+    for(int i=0;i<2;++i) {
+        input["ctrl"]=i==1;
+        bool old=host.providerState["current_options"][std::string("Get")+flags[i]].boolean();
+        size_t queued=host.pending.size();
+        svRoot(host,"Game.HandleAction("+J(ids[i]).dump()+");return nil");
+        require(host.providerState["current_options"][std::string("Get")+flags[i]].boolean()!=old &&
+            m4ReadMapPreferences(host.ui.vfs.profile)[flags[i]].boolean()!=old && host.pending.size()==queued+1 &&
+            host.pending.back().name=="Events.RequestYieldDisplay" && host.pending.back().args[0].num()==(i? (old?3:2):(old?1:0)),
+            "root hotkey toggles/persists display flag and queues the original visibility event");
+        current=host.providerState["current_options"].dump();file=hash(readFile(root+"/play-map-preferences.json"));
+        actions=host.effects["play_map_actions"].a.size();queued=host.pending.size();
+        host.evaluate(context,"FixtureAllowed=false;return nil");
+        svRoot(host,"Game.HandleAction("+J(ids[i]).dump()+");return nil");
+        host.evaluate(context,"FixtureAllowed=true;return nil");input["shift"]=true;
+        require(svRoot(host,"return not pcall(function() Game.HandleAction("+J(ids[i]).dump()+") end)").boolean(),
+            "root map action retains modifier refusal");
+        input["shift"]=false;
+        require(host.providerState["current_options"].dump()==current && hash(readFile(root+"/play-map-preferences.json"))==file &&
+            host.effects["play_map_actions"].a.size()==actions && host.pending.size()==queued,
+            "root predicate/modifier refusal cannot toggle, persist or emit");
+        require(lua_gettop(host.state)==rootTop && lua_gettop(host.contexts[host.ui.root].thread)==contextTop &&
+            svRoot(host,"return OptionsManager==nil and Events==nil").boolean(),
+            "root action success/refusal preserves both Lua stacks and root globals");
+    }
+    input["ctrl"]=false;
     m3CommandSelfTest(); // Existing fortify/sleep mission mapping remains qualified by its original tests.
+}
+int fixtureResourcePublish(lua_State *L) {
+    LuaHost &host=*(LuaHost *)lua_touserdata(L,lua_upvalueindex(1));
+    Play3D &surface=*(Play3D *)lua_touserdata(L,lua_upvalueindex(2));
+    try {surface.focusPlot(1,1);surface.publish(host);return 0;}
+    catch(const std::exception &e) {lua_pushstring(L,e.what());}
+    return lua_error(L);
+}
+void play3dDisplay(LuaHost &host) {
+    J saved=host.providerState;Play3D surface;surface.viewport=Vec(1280,720);
+    J snapshot=parseJson("{\"width\":3,\"height\":3,\"wrap_x\":false,\"wrap_y\":false,\"active_player\":0,\"team\":0,\"turn\":1,\"type_ids\":{\"TERRAIN_GRASS\":0},\"plots\":[]}");
+    for(int y=0;y<3;++y) for(int x=0;x<3;++x) {
+        J p=J::object();p["index"]=y*3+x;p["x"]=x;p["y"]=y;p["visible"]=true;p["revealed"]=true;
+        p["terrain"]=0;p["plot_type"]=2;p["units"]=J::array();snapshot["plots"].add(p);
+    }
+    snapshot["plots"][4]["resource"]=2;snapshot["plots"][4]["improvement"]=-1;
+    J basis=c6WorldBasis(3,3,false);surface.prepare(snapshot,basis);
+    host.providerState["loaded_state"]["render_mode"]=1;host.providerState["native_ui"]["num_pointers"]=0;
+    surface.publish(host);surface.focusPlot(1,1);surface.publish(host);
+    require(surface.ready && !surface.report["resource_ui_ready"].boolean() && !surface.report.has("resource_records") &&
+        host.providerState["world_anchor_3d_projection"].type==J::Object && surface.resources.o.size()==1,
+        "pre-context surface and LookAt publication retain pending resources without dispatching them");
+
+    Node *context=host.ui.create(parseXml("<Context ID='ResourceDisplayFixture'><Container ID='Container'><WorldAnchor ID='Anchor'><Image ID='Icon' Size='32,32'/></WorldAnchor></Container></Context>"),host.ui.root,host.ui.root,"ResourceDisplayFixture");
+    context->source="resourceiconmanager.xml";
+    J at=surface.world(c6Cube(1,1));
+    host.evaluate(context,"Created=0;Destroyed=0;Events.SerialEventRawResourceIconCreated.Add(function(x,y,improvement,resource) "
+        "assert(x==1 and y==1 and improvement==-1 and resource==2);Created=Created+1;FixtureResourcePublish();Controls.Anchor:SetHide(false);"
+        "Controls.Anchor:SetWorldPositionVal("+J(at[0].num()-30).dump()+","+J(at[1].num()+15).dump()+","+at[2].dump()+");end);"
+        "Events.SerialEventRawResourceIconDestroyed.Add(function(x,y) assert(x==1 and y==1);Destroyed=Destroyed+1;Controls.Anchor:SetHide(true);end);"
+        "Events.RequestYieldDisplay.Add(function(mode) if mode==2 or mode==3 then Controls.Container:SetHide(mode==3) end end);return nil");
+    lua_State *L=host.contexts[context].thread;
+    lua_pushlightuserdata(L,&host);lua_pushlightuserdata(L,&surface);lua_pushcclosure(L,fixtureResourcePublish,2);lua_setglobal(L,"FixtureResourcePublish");
+    surface.publish(host);require(host.evaluate(context,"return Created==0").boolean(),"registered callbacks alone do not end InGame initialization");
+    host.ui.initialize(context);host.ui.initialize(host.ui.root);
+    LoadedOptionsFixture loaded(host);host.providerState["loaded_state"]["render_mode"]=1;host.providerState["native_ui"]["num_pointers"]=0;
+    host.providerState["current_options"]["GetGridOn"]=true;host.providerState["current_options"]["GetResourceOn"]=true;
+    host.providerState["cached_options"]["GetGridOn"]=true;host.providerState["cached_options"]["GetResourceOn"]=true;
+    host.providerState.o.erase("grid_requested");surface.finishUIInitialization(host);
+    require(host.evaluate(context,"return Created==1 and Destroyed==0").boolean(),"initialization reconciles pending resources once despite reentrant camera publication");
+    Node *anchor=context->controls["Anchor"],*icon=context->controls["Icon"];
+    require(surface.drawCount()==surface.mesh.size() && anchor->visible() && icon->visible(),"persisted grid/resource state reaches own display");
+    J position=anchor->worldAnchor["screen_position"];surface.pan(Vec(32/surface.zoom,0));surface.publish(host);
+    require(fabs(position[0].num()-anchor->worldAnchor["screen_position"][0].num()-32)<.001,"original resource anchor follows shared camera");
+    host.evaluate(context,"UI.ToggleGridVisibleMode();UI.ToggleResourceVisibleMode();return nil");host.pump();surface.publish(host);
+    require(surface.drawCount()==9*18 && !icon->visible(),"original grid/resource off events change displayed state");
+    host.evaluate(context,"UI.ToggleGridVisibleMode();UI.ToggleResourceVisibleMode();return nil");host.pump();surface.publish(host);
+    require(surface.drawCount()==surface.mesh.size() && icon->visible(),"original grid/resource on events restore displayed state");
+    require(host.evaluate(context,"return Created==1 and Destroyed==0").boolean(),"camera/toggles do not repopulate resource instances");
+    surface.clear();surface.publish(host);
+    require(!anchor->visible() && !icon->visible() && surface.drawCount()==0 &&
+        host.evaluate(context,"return Created==1 and Destroyed==0").boolean(),"unreadable snapshot culls without core-dependent destruction");
+    std::vector<DrawItem> items;host.ui.collectDraw(anchor,items,NULL,1,false,false);
+    require(items.empty(),"culled resource cannot enter drawing/hit candidate list");
+    J hidden=snapshot;hidden["plots"][4]["visible"]=false;hidden["plots"][4]["revealed"]=false;
+    const char *facts[]={"terrain","plot_type","units","resource","improvement"};for(const char *key:facts) hidden["plots"][4].o.erase(key);
+    surface.prepare(hidden,basis);surface.publish(host);
+    require(!icon->visible() && host.evaluate(context,"return Destroyed==0").boolean(),"unrevealed removal remains culled and deferred");
+    hidden["plots"][4]["revealed"]=true;surface.prepare(hidden,basis);surface.publish(host);
+    require(host.evaluate(context,"return Destroyed==1").boolean() && !icon->visible(),"readable revealed loss reconciles original destruction");
+    surface.prepare(snapshot,basis);surface.publish(host);
+    require(host.evaluate(context,"return Created==2").boolean() && icon->visible(),"same-turn visibility recovery recreates resource instance");
+    snapshot["active_player"]=1;snapshot["team"]=1;surface.prepare(snapshot,basis);surface.publish(host);
+    require(host.evaluate(context,"return Created==3 and Destroyed==2").boolean(),"viewer change cannot retain the previous resource identity");
+    host.evaluate(context,"Controls.Anchor:SetWorldPositionVal("+J(at[0].num()-30).dump()+","+J(at[1].num()+15).dump()+","+at[2].dump()+");return nil");
+    surface.publish(host);
+    require(host.evaluate(context,"return Created==4").boolean() && icon->visible(),"original manager rebuild is readmitted from qualified snapshot rather than remaining culled");
+    const char *created="Events.SerialEventRawResourceIconCreated";
+    std::vector<Subscription> subscribers=host.subscribers[created];host.subscribers[created].clear();bool missing=false;
+    try {surface.publish(host);}catch(const std::exception &) {missing=true;}
+    host.subscribers[created]=subscribers;
+    require(missing && !surface.ready && !icon->visible(),"missing required manager after readiness fails even without dirty resources");
+    surface.prepare(snapshot,basis);surface.publish(host);
+    snapshot["plots"][4]["resource"]=3;bool refused=false;
+    try {surface.prepare(snapshot,basis);surface.publish(host);}catch(const std::exception &) {refused=true;}
+    require(refused && !surface.ready && surface.drawCount()==0 && !icon->visible(),"resource callback failure clears both display and hit eligibility");
+    snapshot["plots"][4]["resource"]=2;surface.prepare(snapshot,basis);surface.publish(host);
+    require(surface.ready && icon->visible(),"callback exception releases sync guard for a later qualified snapshot");
+
+
+
+    host.ui.destroy(context);host.providerState=saved;
 }
 J optionFixture() {
     return parseJson("{\"GetGridOn\":false,\"GetResourceOn\":true,\"GetYieldOn\":false,\"GetShowTradeOn\":false,"
@@ -178,6 +298,7 @@ void playMapControlsSelfTest(LuaHost &base) {
     }
     // Actual action decision path is tested separately with a controlled predicate and real loaded-row lookup.
     mapActions(host,context,directory.root);
+    play3dDisplay(host);
     J persisted=m4ReadMapPreferences(profile);
     {
         Vfs freshV(base.ui.vfs.install,base.ui.vfs.mods,"client/spec",profile);UI freshUI(freshV,1920,1080,1,false);LuaHost fresh(freshUI);

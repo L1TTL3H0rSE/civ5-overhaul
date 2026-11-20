@@ -15,6 +15,13 @@ control against its loaded modifier metadata (including Ctrl+R) before the uncha
 mission-only modifier refusal. Grid uses the original Lua G/checkbox/UI provider;
 no Grid action or ID is invented. Unknown controls retain their refusals.
 
+In own Play3D, GridOn changes the rendered revealed-cell edge bands and ResourceOn
+shows/hides instances owned by the original ResourceIconManager. Its population
+uses only current visible, revealed, team/technology-qualified snapshot resources.
+Unreadable or hidden resources lose draw/input eligibility immediately; original
+destroy callbacks requiring core reads are deferred until readable/revealed.
+See [play3d.md](play3d.md) for projection and deferred-removal scope.
+
 In a map-capable PLAY profile (play=true, m2=true, explicit private saves root),
 a loaded CommitGameOptions may service this own-client subset only when the full
 pre-copy qualified game-option key union matches in type/value except these three

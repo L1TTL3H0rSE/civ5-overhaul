@@ -206,9 +206,19 @@ int m3PendingCallback(LuaHost &host, lua_State *L, int argc) {
 }
 // C5j: an original click while a returned mandatory choice is pending runs inside
 // civ5core_lua_choice_response; each original answer call stages one player_v1 tuple.
+bool m3ChoiceResponseAccepted(const J &reply) {
+    const J &commands=reply["choice_commands"];
+    if(reply["status"].str()!="ok" || reply["unsubmitted"].type!=J::Number || reply["unsubmitted"].num()!=0 ||
+        commands.type!=J::Array || commands.a.empty()) return false;
+    // The top-level status is the last staged submit; selection/production tails can still refuse afterwards.
+    for(size_t i=0;i<commands.a.size();++i)
+        if(commands[i]["request"].str().empty() || commands[i]["reply"]["status"].str()!="ok") return false;
+    return true;
+}
 int m3ChoiceCallback(LuaHost &host, lua_State *L, int argc) {
-    int base = lua_gettop(L)-argc-1; J row = J::object();
+    int base = lua_gettop(L)-argc-1; J row = J::object();size_t responseIndex=0;
     try {
+        require(host.choiceCameraRequests.empty(), "choice response has unretired camera requests");
         J before = read("civ5core_legal_commands", host);
         row["input"] = host.providerState["command_input"]; row["before_legal_sequence"] = before["next_sequence"];
         row["before_ui"] = read("civ5core_ui_state", host);
@@ -234,17 +244,27 @@ int m3ChoiceCallback(LuaHost &host, lua_State *L, int argc) {
             host.effects["cl5_commands"].add(command);
             if (command.has("request")) host.providerState["last_command_request"] = command["request"];
         }
-        row["outcome"] = "ok"; host.effects["c5j_choice_responses"].add(row);
+        require(m3ChoiceResponseAccepted(row["reply"]), "CL9 choice response refused or incomplete: "+row["reply"].dump());
+        row["outcome"] = "ok";
+        if(!host.choiceCameraRequests.empty()) row["camera_deferred_count"]=(int)host.choiceCameraRequests.size();
+        responseIndex=host.effects["c5j_choice_responses"].a.size();host.effects["c5j_choice_responses"].add(row);
         lua_getupvalue(L, base+1, 1); int table = lua_gettop(L);
         lua_rawgeti(L, table, 0); int count = (int)lua_tointeger(L, -1); lua_pop(L, 1);
         for (int i = 1; i <= count; ++i) lua_rawgeti(L, table, i);
         lua_remove(L, table); lua_remove(L, base+1);
-        return 0;
     } catch (const std::exception &e) {
         host.providerState["m3_choice_inflight"] = false;
+        c6FinishChoiceFocus(host,J());
         row["outcome"] = "refused"; row["error"] = e.what();
         array(host.effects["c5j_choice_responses"]); host.effects["c5j_choice_responses"].add(row);
         lua_settop(L, base); lua_pushstring(L, e.what()); return LUA_ERRRUN;
+    }
+    // Native acceptance is final before presentation reads run; a camera error must not relabel it as refused.
+    try {c6FinishChoiceFocus(host,row["reply"]);return 0;}
+    catch(const std::exception &e) {
+        host.effects["c5j_choice_responses"][responseIndex]["camera_error"]=e.what();
+        std::string error=std::string("accepted choice; deferred camera failed: ")+e.what();
+        lua_settop(L,base);lua_pushstring(L,error.c_str());return LUA_ERRRUN;
     }
 }
 void m3ContinueTurn(LuaHost &host) {

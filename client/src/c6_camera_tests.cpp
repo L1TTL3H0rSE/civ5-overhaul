@@ -2,10 +2,164 @@
 #include "c5t_world.h"
 #include "c6_world.h"
 #include "lua_host.h"
+#include "play3d.h"
+#include "m3.h"
 namespace c3 {
 namespace {
 int rejectedPlotGetterCalls=0;
 int rejectedPlotGetter(lua_State *L) {++rejectedPlotGetterCalls;lua_pushinteger(L,0);return 1;}
+struct ChoiceFocusFixture {LuaHost *host;int getters,maps;bool failGetter,failMap,foreign;};
+int choicePlotGetter(lua_State *L) {
+    ChoiceFocusFixture &f=*(ChoiceFocusFixture *)lua_touserdata(L,lua_upvalueindex(1));++f.getters;
+    if(f.host->providerState["m3_choice_inflight"].boolean()) return luaL_error(L,"fixture getter inside native choice");
+    if(f.failGetter) return luaL_error(L,"fixture Plot getter refusal");
+    lua_pushinteger(L,lua_tointeger(L,lua_upvalueindex(2)));return 1;
+}
+int choiceMapPlot(lua_State *L) {
+    ChoiceFocusFixture &f=*(ChoiceFocusFixture *)lua_touserdata(L,lua_upvalueindex(1));++f.maps;
+    if(f.host->providerState["m3_choice_inflight"].boolean()) return luaL_error(L,"fixture Map.GetPlot inside native choice");
+    if(f.failMap) return luaL_error(L,"fixture native Map.GetPlot refusal");
+    if(lua_tonumber(L,1)!=2 || lua_tonumber(L,2)!=1) return luaL_error(L,"fixture wrong map coordinates");
+    if(f.foreign) {lua_newtable(L);return 1;}
+    lua_getglobal(L,"LuaTypes");lua_getfield(L,-1,"Plot");lua_getfield(L,-1,"__instances");
+    lua_pushlightuserdata(L,&f);lua_rawget(L,-2);return 1;
+}
+void choiceFocusSelfTest() {
+    // Synthetic C providers exercise the actual camera entry/lifetime boundary, not native production acceptance.
+    Vfs v("","","client/spec");UI ui(v,1280,720,1,false);LuaHost host(ui);Play3D surface;surface.viewport=Vec(1280,720);
+    Node *root=ui.create(parseXml("<Context ID='ChoiceCamera'><WorldAnchor ID='Anchor'/></Context>"));
+    J snapshot=parseJson("{\"width\":3,\"height\":3,\"wrap_x\":false,\"wrap_y\":false,\"active_player\":0,\"team\":0,\"turn\":1,\"type_ids\":{\"TERRAIN_GRASS\":0},\"plots\":[]}");
+    for(int y=0;y<3;++y) for(int x=0;x<3;++x) {
+        J p=J::object();p["index"]=y*3+x;p["x"]=x;p["y"]=y;p["visible"]=true;p["revealed"]=true;
+        p["terrain"]=0;p["plot_type"]=2;p["units"]=J::array();snapshot["plots"].add(p);
+    }
+    surface.prepare(snapshot,c6WorldBasis(3,3,false));host.providerState["loaded_state"]["render_mode"]=1;
+    host.providerState["native_ui"]["num_pointers"]=0;surface.publish(host);
+    J anchorPoint=surface.world(c6Cube(2,1));
+    root->controls["Anchor"]->worldAnchor["world_position"]=numbers(anchorPoint[0].num(),anchorPoint[1].num(),anchorPoint[2].num());surface.publish(host);
+    host.providerState["m3_pending"]=true;host.providerState["m3_decision_kind"]="mandatory_choice";
+    host.providerState["command_input"]=J::object(); // The accepted owner's input still exists at the returned boundary.
+    ChoiceFocusFixture f={&host,0,0,false,false,false};lua_State *L=host.state;
+    lua_newtable(L);int type=lua_gettop(L);
+    for(int axis=0;axis<2;++axis) {
+        lua_pushlightuserdata(L,&f);lua_pushinteger(L,axis?1:2);lua_pushcclosure(L,choicePlotGetter,2);
+        lua_setfield(L,type,axis?"GetY":"GetX");
+    }
+    lua_newtable(L);lua_newtable(L);lua_pushliteral(L,"v");lua_setfield(L,-2,"__mode");lua_setmetatable(L,-2);
+    lua_setfield(L,type,"__instances");lua_newtable(L);lua_pushvalue(L,type);lua_setfield(L,-2,"Plot");lua_setglobal(L,"LuaTypes");lua_pop(L,1);
+    lua_newtable(L);lua_pushlightuserdata(L,&f);lua_pushcclosure(L,choiceMapPlot,1);lua_setfield(L,-2,"GetPlot");lua_setglobal(L,"Map");
+    auto plot=[&](lua_State *T) {
+        lua_newtable(T);lua_pushlightuserdata(T,&f);lua_setfield(T,1,"__instance");
+        lua_getglobal(T,"LuaTypes");lua_getfield(T,-1,"Plot");lua_pushvalue(T,-1);lua_setmetatable(T,1);
+        lua_getfield(T,-1,"__instances");lua_pushlightuserdata(T,&f);lua_pushvalue(T,1);lua_rawset(T,-3);lua_settop(T,1);
+    };
+    auto stage=[&](int mode) {
+        lua_State *T=lua_newthread(L);plot(T);lua_pushinteger(T,mode);
+        host.providerState["m3_choice_inflight"]=true;
+        try {c6LookAt(host,T);} catch(...) {host.providerState["m3_choice_inflight"]=false;lua_pop(L,1);throw;}
+        host.providerState["m3_choice_inflight"]=false;lua_settop(T,0);lua_pop(L,1);
+        lua_gc(L,LUA_GCCOLLECT,0);
+    };
+    auto released=[&]() {
+        lua_gc(L,LUA_GCCOLLECT,0);lua_getglobal(L,"LuaTypes");lua_getfield(L,-1,"Plot");lua_getfield(L,-1,"__instances");
+        lua_pushlightuserdata(L,&f);lua_rawget(L,-2);bool gone=lua_isnil(L,-1)!=0;lua_pop(L,4);return gone;
+    };
+    J acceptedReply=parseJson("{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"production fixture\",\"reply\":{\"status\":\"ok\"}}],\"unsubmitted\":0}");
+    require(m3ChoiceResponseAccepted(acceptedReply),"complete native choice envelope admits deferred presentation");
+    std::string before=surface.camera.dump();double zoom=surface.zoom;
+    J anchorBefore=root->controls["Anchor"]->worldAnchor["screen_position"];
+    stage(2);require(f.getters==0 && f.maps==0 && surface.camera.dump()==before && host.choiceCameraRequests.size()==1,
+        "CityView mode2 stages without native reads, camera movement, anchors or picking changes inside choice");
+    c6FinishChoiceFocus(host,acceptedReply);
+    require(f.getters==2 && f.maps==1 && host.choiceCameraRequests.empty() && surface.zoom==zoom && surface.camera.dump()!=before &&
+        host.providerState["world_anchor_3d_projection"].dump()==surface.camera.dump() &&
+        root->controls["Anchor"]->worldAnchor["screen_position"].dump()!=anchorBefore.dump() &&
+        surface.pick(surface.screen(2,1))["plot"].dump()=="[2,1]" && released(),
+        "successful choice revalidates retained Plot/thread, applies own mode2 focus and shares projection with anchors/picking");
+    before=surface.camera.dump();int reads=f.getters+f.maps;
+    stage(2);c6FinishChoiceFocus(host,J());
+    require(host.choiceCameraRequests.empty() && f.getters+f.maps==reads && surface.camera.dump()==before && released(),
+        "rejected or failed native response releases focus without reads or visual effects");
+    c6FinishChoiceFocus(host,acceptedReply);require(surface.camera.dump()==before,"rejected focus cannot replay in a later successful response");
+    // Exercise the same parsed native envelope -> classifier -> camera completion path used by m3ChoiceCallback.
+    const char *rejectedReplies[]={
+        "null",
+        "{\"status\":\"refused\",\"error\":\"native refusal fixture\",\"choice_commands\":[{\"request\":\"production fixture\",\"reply\":{\"status\":\"refused\",\"error\":\"native refusal fixture\"}}],\"unsubmitted\":0}",
+        "{\"status\":\"refused\",\"choice_commands\":[{\"request\":\"accepted first\",\"reply\":{\"status\":\"ok\"}},{\"request\":\"refused second\",\"reply\":{\"status\":\"refused\",\"error\":\"second native refusal fixture\"}}],\"unsubmitted\":1}",
+        "{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"accepted first\",\"reply\":{\"status\":\"ok\"}}],\"unsubmitted\":1}",
+        "{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"production fixture\",\"reply\":{\"status\":\"ok\"}},{\"request\":\"UI.SelectCity 2\",\"reply\":{\"status\":\"refused\",\"error\":\"city absent\"}}],\"unsubmitted\":0}",
+        "{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"annex fixture\",\"reply\":{\"status\":\"ok\"}},{\"request\":\"City.ChooseProduction 2\",\"reply\":{\"status\":\"refused\"}}],\"unsubmitted\":0}",
+        "{\"status\":\"failed\",\"choice_commands\":[{\"request\":\"production fixture\",\"reply\":{\"status\":\"failed\"}}],\"unsubmitted\":0}",
+        "{\"status\":\"ok\",\"choice_commands\":[],\"unsubmitted\":0}",
+        "{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"production fixture\",\"reply\":{\"status\":\"ok\"}}],\"unsubmitted\":false}",
+        "{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"production fixture\"}],\"unsubmitted\":0}",
+        "{\"status\":\"ok\"}"
+    };
+    for(size_t i=0;i<sizeof(rejectedReplies)/sizeof(*rejectedReplies);++i) {
+        J reply=parseJson(rejectedReplies[i]);std::string retained=reply.dump();stage(2);reads=f.getters+f.maps;
+        require(!m3ChoiceResponseAccepted(reply),"transport failure, native refusal and incomplete/tail-refused replies are not accepted choices");
+        c6FinishChoiceFocus(host,reply);
+        require(host.choiceCameraRequests.empty() && f.getters+f.maps==reads && surface.camera.dump()==before && released() && reply.dump()==retained,
+            "native envelope refusal discards focus without reads/motion and preserves accepted command/error evidence unchanged");
+        c6FinishChoiceFocus(host,acceptedReply);require(f.getters+f.maps==reads && surface.camera.dump()==before,
+            "a non-null refused or partial response cannot leak camera work into a later accepted response");
+    }
+    J acceptedTail=parseJson("{\"status\":\"ok\",\"choice_commands\":[{\"request\":\"production fixture\",\"reply\":{\"status\":\"ok\"}},{\"request\":\"UI.SelectCity 2\",\"reply\":{\"status\":\"ok\"}},{\"request\":\"City.ChooseProduction 2\",\"reply\":{\"status\":\"ok\"}}],\"unsubmitted\":0}");
+    stage(2);reads=f.getters+f.maps;require(m3ChoiceResponseAccepted(acceptedTail),"fully accepted native tails remain admissible");
+    c6FinishChoiceFocus(host,acceptedTail);
+    require(f.getters+f.maps==reads+3 && host.choiceCameraRequests.empty() && released(),"complete native sequence delivers retained camera work once");
+    before=surface.camera.dump();
+    for(int error=0;error<3;++error) {
+        stage(2);f.failGetter=error==0;f.failMap=error==1;f.foreign=error==2;
+        std::string message;try {c6FinishChoiceFocus(host,acceptedReply);} catch(const std::exception &e) {message=e.what();}
+        const char *expected[]={"fixture Plot getter refusal","fixture native Map.GetPlot refusal","Plot is not current map identity"};
+        require(message.find(expected[error])!=std::string::npos && host.choiceCameraRequests.empty() &&
+            surface.camera.dump()==before && released(),"deferred validation keeps native errors distinct from map identity refusal and releases all roots");
+        f.failGetter=f.failMap=f.foreign=false;
+    }
+    stage(2);reads=f.getters+f.maps;
+    lua_rawgeti(L,LUA_REGISTRYINDEX,host.choiceCameraRequests[0]);lua_rawgeti(L,-1,1);
+    lua_pushnil(L);lua_setmetatable(L,-2);lua_pop(L,2);
+    bool stale=false;try {c6FinishChoiceFocus(host,acceptedReply);} catch(const std::exception &e) {stale=std::string(e.what()).find("metatable absent")!=std::string::npos;}
+    require(stale && f.getters+f.maps==reads && host.choiceCameraRequests.empty() && surface.camera.dump()==before && released(),
+        "deferred Plot wrapper is revalidated before native getters even after successful staging");
+    const char *busy[]={"command_inflight","m3_response_inflight","m3_choice_inflight","cl22_reply_window"};
+    for(int i=0;i<7;++i) {
+        stage(2);reads=f.getters+f.maps;
+        if(i<4) host.providerState[busy[i]]=true;
+        else if(i==4) host.callbackThread=L;
+        else if(i==5) host.coreFailure="fixture core failure";
+        else host.providerState["m3_decision_kind"]="diplomacy";
+        bool refused=false;try {c6FinishChoiceFocus(host,acceptedReply);} catch(const std::exception &) {refused=true;}
+        require(refused && host.choiceCameraRequests.empty() && f.getters+f.maps==reads && surface.camera.dump()==before && released(),
+            "deferred focus retains transaction/callback/failure/diplomacy guards without native calls or stale replay");
+        if(i<4) host.providerState.o.erase(busy[i]);
+        else if(i==4) host.callbackThread=NULL;
+        else if(i==5) host.coreFailure.clear();
+        else host.providerState["m3_decision_kind"]="mandatory_choice";
+    }
+    bool refused=false;reads=f.getters+f.maps;try {stage(3);} catch(const std::exception &) {refused=true;}
+    require(refused && host.choiceCameraRequests.empty() && f.getters+f.maps==reads && surface.camera.dump()==before && released(),
+        "own policy admits mode2 only, leaving other nonzero camera modes refused");
+    const char *stageBusy[]={"command_inflight","m3_response_inflight","cl22_reply_window"};
+    for(int i=0;i<6;++i) {
+        if(i<3) host.providerState[stageBusy[i]]=true;
+        else if(i==3) host.callbackThread=L;
+        else if(i==4) host.coreFailure="fixture core failure";
+        else host.providerState["m3_decision_kind"]="diplomacy";
+        refused=false;try {stage(2);} catch(const std::exception &) {refused=true;}
+        require(refused && host.choiceCameraRequests.empty() && f.getters+f.maps==reads && surface.camera.dump()==before && released(),
+            "camera staging cannot bypass callback/command/response/reply/failure/diplomacy guards");
+        if(i<3) host.providerState.o.erase(stageBusy[i]);
+        else if(i==3) host.callbackThread=NULL;
+        else if(i==4) host.coreFailure.clear();
+        else host.providerState["m3_decision_kind"]="mandatory_choice";
+    }
+    lua_pushinteger(L,2);refused=false;try {c6RequireFocusMode(L,-1);} catch(const std::exception &) {refused=true;}lua_pop(L,1);
+    require(refused,"measured C6 mode contract is not widened by the own Play3D policy");
+    stage(0);c6FinishChoiceFocus(host,acceptedReply);require(host.choiceCameraRequests.empty() && released(),"mode0 keeps the same success-bound lifecycle");
+    ui.destroy(root);
+}
 }
 void c5zPanSelfTest(LuaHost &host);
 void c5tResourceHitSelfTest(LuaHost &host);
@@ -177,6 +331,7 @@ void c6CameraSelfTest(LuaHost &host) {
     host.evaluate(context,"Events.CameraViewChanged.Remove(ContextPtr.C6view);Events.VisibilityUpdated.Remove(ContextPtr.C6bounds);return nil");
     host.providerState["world_anchor_3d_projection"]=savedProjection;
     mouse(WM_RBUTTONDOWN);ui.destroy(context);require(!ui.rightCapture,"C6 destroying captured control cancels right capture");ui.popups.erase(ui.popups.begin());
+    choiceFocusSelfTest();
     c5zPanSelfTest(host);
     c5tResourceHitSelfTest(host);
 }

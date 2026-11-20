@@ -526,6 +526,7 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         }
     }
     lifecycle(lua, "Events.SequenceGameInitComplete");
+    if(gameSurface.get()) gameSurface->finishUIInitialization(lua);
     if(loadScreen) {
         // Loading is the foreground view. Addins created during InGame init
         // must not intercept its visible Continue button from later siblings.

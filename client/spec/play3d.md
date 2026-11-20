@@ -19,6 +19,31 @@ water and shared tile edges use 0. Six triangular facets per hex meet at exact
 shared corners. These values do not fill in the unknown original height service.
 Simple white city/unit markers accompany the original Lua banners/flags.
 
+GridOn draws narrow client-owned bands on the same revealed hex edges and facets;
+unexplored cells have no grid. The original grid events control display, with the
+persisted current option supplying the initial state. Grid vertices are separate
+from terrain picking and use the same camera/depth pass.
+
+Resource icons use the original ResourceIconManager and its create/destroy events,
+not a second icon layer. Population comes only from this snapshot's visible,
+revealed, active-team `GetResourceType(team)` results; technology-hidden and
+nonvisible resources are not inferred. Snapshot changes reconcile resource type,
+improvement and viewer identity. Original resource toggles and strategic-view
+container hiding remain in charge. Original icon offsets retain exact plot/viewer
+identity for visibility checks while their anchors use the shared camera.
+
+Before original InGame initialization completes, surface/camera publication must
+work without resource subscribers and retain pending resource reconciliation.
+After initialization, require the original manager's ready create/destroy handlers;
+absence or callback failure remains fatal. Camera publication from a resource
+callback must not recursively dispatch resource events.
+
+An unreadable snapshot immediately culls anchors from drawing, hover and input.
+Resource removals wait for a readable, revealed plot because the original destroy
+callback queries `Map`. Deferred records remain bounded by map plots; they cannot
+become visible through a display toggle. This is deferred reconciliation, not a
+claim that the original instance was released while core reads were unavailable.
+
 One float32 orthographic camera supplies the GPU matrices, Lua anchor projection,
 visibility culling and terrain triangle picking. Arrow/edge motion and mouse wheel
 operate that camera, refresh the stationary cursor pick and emit the original
@@ -62,6 +87,8 @@ land, mountain, hill and water textures; verify unit/city banners track pan, zoo
 and LookAt; select a visible own unit and submit one currently legal right-click
 move; verify the moved marker and banner agree with the new authoritative plot;
 verify newly hidden cells lose terrain/entities/anchors; toggle strategic view
-and back; advance through one decision/turn and save/reload through the existing
+and back; verify Grid/Resource off/on, camera tracking and fresh-process preference
+restore, original resource tooltip behavior and zero callback errors; advance
+through one decision/turn and save/reload through the existing
 workflow. Capture the real client and report exact build/save/run identities.
 Successful compilation or CPU tests alone do not establish this acceptance.

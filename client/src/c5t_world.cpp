@@ -18,6 +18,11 @@ static LuaHost *worldPlayOwner = NULL;
 static J worldCamera, worldSnapshot, worldGeneration;
 static double worldKey = -1;
 static bool ordinary3d=false;
+static J worldHoverPick(Vec point,Vec viewport) {
+    J input=J::object();input["screen"]=point.json();input["viewport"]=viewport.json();input["pan"]=worldCamera["pan"];input["zoom"]=worldCamera["zoom"];
+    input["map_size"]=numbers(worldSnapshot["width"].num(),worldSnapshot["height"].num());input["wrap_x"]=worldSnapshot["wrap_x"];
+    return svPick(input);
+}
 template<class T> static T bridge(const char *name) {
     T fn = (T)GetProcAddress(GetModuleHandleA("civ5core64.dll"), name); require(fn != NULL, std::string("C5t core export missing: ") + name); return fn;
 }
@@ -239,6 +244,13 @@ J c5tWorldUpdate(UI &ui, LuaHost &lua) {
     if (lua.providerState["loaded_state"]["render_mode"].num() == 2 && lua.providerState.has("world_anchor_projection") && (!play3d() || play3d()->ready)) {
         J counts = J::object(); anchors(lua, ui.root, counts); row["anchors"] = counts;
     }
+    // The 3D publisher retries its picker; the strategic/fallback world must also retry without a new mouse message.
+    const J &input=lua.providerState["native_ui"];
+    if(!ordinary3d && lua.providerState["sv"]["hover_deferred"].boolean() && lua.backgroundCallbacksReady() &&
+       worldScene->preparedFor(ui) && input["num_pointers"].num()>0 && input["mouse_pos"].a.size()==2) {
+        J hit=worldHoverPick(Vec(input["mouse_pos"][0].num()*ui.scale,input["mouse_pos"][1].num()*ui.scale),svPair(worldCamera["renderer_viewport"]));
+        svHover(lua,hit["raw_plot"],true);lua.providerState["loaded_state"]["mouse_over_hex"]=lua.providerState["sv"]["mouse_grid"];
+    }
     return row;
 }
 // C5w: the strategic world's live J state for the memory journal (MB).
@@ -415,9 +427,7 @@ class MapClick {
     UI &ui; LuaHost &lua; Renderer &renderer; J report;
     Vec screen(int x, int y) { if(play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1) return play3d()->screen(x,y);return svScreen(svCenter(x, y, (int)worldSnapshot["height"].num()), Vec(renderer.width, renderer.height), svPair(worldCamera["pan"]), worldCamera["zoom"].num()); }
     J hover(Vec point) {
-        J input = J::object(); input["screen"] = point.json(); input["viewport"] = numbers(renderer.width, renderer.height); input["pan"] = worldCamera["pan"]; input["zoom"] = worldCamera["zoom"];
-        input["map_size"] = numbers(worldSnapshot["width"].num(), worldSnapshot["height"].num()); input["wrap_x"] = worldSnapshot["wrap_x"];
-        J hit = play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1 ? play3d()->pick(point) : svPick(input); svHover(lua, hit["raw_plot"], true);
+        J hit = play3d() && lua.providerState["loaded_state"]["render_mode"].num()==1 ? play3d()->pick(point) : worldHoverPick(point,Vec(renderer.width,renderer.height)); svHover(lua, hit["raw_plot"], true);
         lua.providerState["loaded_state"]["mouse_over_hex"] = lua.providerState["sv"]["mouse_grid"];
         lua.pump(); return hit;
     }
@@ -658,6 +668,9 @@ class MapClick {
         static C5tMouseRoute route;
         J row = J::object();
         if (m.message==WM_CANCELMODE || m.message==WM_CAPTURECHANGED) {route.hud(ui,m.message,Vec());return row;}
+        if (m.message==WM_MOUSELEAVE || m.message==WM_KILLFOCUS || (m.message==WM_ACTIVATEAPP && !m.wParam)) {
+            windowInput(ui,m);return row;
+        }
         J &input = lua.providerState["native_ui"];
         input["ctrl"] = (GetKeyState(VK_CONTROL)&0x8000) != 0; input["shift"] = (GetKeyState(VK_SHIFT)&0x8000) != 0; input["alt"] = (GetKeyState(VK_MENU)&0x8000) != 0;
         bool mouse = m.message == WM_MOUSEMOVE || (m.message >= WM_LBUTTONDOWN && m.message <= WM_RBUTTONUP);

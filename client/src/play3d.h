@@ -14,13 +14,16 @@ class Play3D {
     ID3D11SamplerState *sampler;
     ID3D11DepthStencilView *depth;
     ID3D11RasterizerState *raster;
-    bool dirty;
-    unsigned terrainCount;
+    bool dirty,resourcesDirty,resourcesRebuild,resourceUIReady,resourcesSyncing,gridVisible;
+    unsigned terrainCount,gridStart;
+    J installedResources,creatingResource;
+    std::map<Node *,J> resourceAnchors;
     double lastTime;
     void cameraUpdate();
     void anchor(LuaHost &host,Node *node);
+    void syncResources(LuaHost &host);
   public:
-    J snapshot,basis,camera,report;
+    J snapshot,basis,camera,report,resources;
     std::vector<Play3DVertex> mesh;
     std::vector<double> heights;
     Vec focus,viewport;
@@ -32,7 +35,8 @@ class Play3D {
     void prepare(const J &plots,const J &world);
     void clear();
     void publish(LuaHost &host);
-    void rememberAnchor(Node *node) const;
+    void finishUIInitialization(LuaHost &host);
+    void rememberAnchor(Node *node);
     void rebaseAnchor(Node *node) const;
     void tick(LuaHost &host);
     void focusPlot(int x,int y);
@@ -42,6 +46,7 @@ class Play3D {
     Vec screen(int x,int y) const;
     J pick(Vec pixel) const;
     void draw(Renderer &renderer);
+    unsigned drawCount() const;
 };
 Play3D *play3d();
 J play3dWorldTuple(LuaHost &host,const J &cube);

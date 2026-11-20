@@ -33,6 +33,7 @@ int m3PendingCallback(LuaHost &host, lua_State *state, int argc);
 void m3PlayAnswerInput(LuaHost &host, Node *control);  // C5z play
 bool m3PlainInChoice(const std::string &xml, const std::string &id);
 int m3ChoiceCallback(LuaHost &host, lua_State *state, int argc);
+bool m3ChoiceResponseAccepted(const J &reply);
 void m3ContinueTurn(LuaHost &host);
 void m3InstallProgress(LuaHost &host, Renderer &renderer);
 double m3Utc();

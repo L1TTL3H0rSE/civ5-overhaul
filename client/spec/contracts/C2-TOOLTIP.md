@@ -24,3 +24,33 @@ SelectGameSpeed and map-row setters to run; it does not prove the subsequent
 callback, layout or dynamic provider branches complete. The bootstrap is a
 new dependency to trace explicitly, not a reason to silently change the 45
 eager-context denominator or the frozen 399-candidate source inventory.
+
+## Play presentation (DECLARED, 2026-11-03)
+
+The client-owned playable renderer needs working original UI tooltips. These
+rules apply to `profile.play`; C2-TOOLTIP-11 native timing, animation and pixel
+parity remain unmeasured. Cold setters and non-play qualification retain their
+existing contracts. This is presentation work, not a game/provider replacement.
+
+- Select the frontmost eligible original control at the pointer, including
+  non-button resource images. Respect popup/modal scope, clipping, draw ownership,
+  hidden/dead controls and WorldAnchor visibility. A covering interactive control
+  blocks tooltips behind it. Tooltip display never consumes a gameplay click.
+- Honor the existing current/committed `GetTooltip1Seconds` value divided by100
+  (the corpus conversion in C6-INPUT-04). Missing/invalid backing uses a declared
+  0.5-second client default. Movement or target change restarts the delay.
+- Invoke the registered callback with its original control handle. Reuse the
+  registered type subtree or basic grid/label and original text/localization;
+  never substitute fixture text. Current-target setters schedule refresh without
+  recursive callback entry. Recheck lifetime and visibility after the callback.
+- Render tooltip support above the normal UI through the shared draw path.
+  Retain XML text wrapping; size the basic grid to its text. Position16 logical
+  pixels from the pointer and clamp to the viewport. Bootstrap animation is held
+  at its completed state; native animation equivalence is not claimed.
+- Hide on pointer leave, focus loss, target destruction/hiding, modal replacement
+  or lost world-anchor visibility. Recheck stationary targets after camera/layout
+  changes before drawing; never leave stale text over a different map position.
+- Focused selftests must cover text/type/callback display, active refresh,
+  non-button targeting, overlay/clipping/cull exclusions, lifecycle cancellation
+  and unchanged non-play behavior. Compilation and full required regression
+  gates precede a fresh live original-UI tooltip acceptance.
