@@ -51,6 +51,20 @@ int m3HandleAction(LuaHost &host,lua_State *L) {
         if(!host.effects.has("play_map_actions")) host.effects["play_map_actions"]=J::array();
         host.effects["play_map_actions"].add(trace);return 0;
     }
+    if(action["InterfaceModeType"].type==J::Number && action["InterfaceModeType"].num()>=0) {
+        J mode=host.dataRow("InterfaceModes",action["InterfaceModeType"]);
+        require(mode["Type"].str()=="INTERFACEMODE_MOVE_TO" && action["Type"].str()==mode["Type"].str() &&
+            mode["ID"].dump()==action["InterfaceModeType"].dump() && mode["Mission"].str()=="MISSION_MOVE_TO" &&
+            mode["SelectAll"].type==J::Number && mode["SelectAll"].num()==0 &&
+            mode["SelectType"].type==J::Number && mode["SelectType"].num()==0 &&
+            action["MissionType"].type==J::Number && action["MissionType"].num()==-1 &&
+            action["ConfirmCommand"].type==J::Bool && !action["ConfirmCommand"].boolean(),
+            "C5B-ACTION: only the loaded single-unit move interface mode is qualified");
+        std::string id=action["InterfaceModeType"].dump();
+        // M chooses a target mode; the original WorldView submits the mission after the tile click.
+        rootRead(host,L,("if UI.CanDoInterfaceMode("+id+") then UI.SetInterfaceMode("+id+") end return true").c_str());
+        return 0;
+    }
     J mission = host.dataRow("Missions", action["MissionType"]);
     std::string command = m3MissionCommand(action, mission);
     J selected = rootRead(host, L, "local u=assert(UI.GetHeadSelectedUnit()); assert(u:GetOwner()==Game.GetActivePlayer() and not u:IsDelayedDeath()); return {id=u:GetID(),owner=u:GetOwner()} ");

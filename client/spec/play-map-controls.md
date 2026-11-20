@@ -57,6 +57,15 @@ user files must remain untouched. Do not add a generic settings subsystem.
 
 ## Checks
 
+The loaded `INTERFACEMODE_MOVE_TO` action enters its matching InterfaceModes row
+after native CanHandleAction and CanDoInterfaceMode. It uses the existing
+SetInterfaceMode transition, including repeated-mode cancellation. This bounded
+single-unit route requires SelectAll/SelectType false and no immediate mission
+or confirmation. The action itself submits no movement command; the original
+WorldView handles the subsequent target click and native movement legality.
+Other interface-mode actions remain unsupported. Verify M plus a legal tile in
+the live client; a synthetic mode transition alone does not accept movement.
+
 Exercise real Lua toggle and checkbox order, actual action routing and native
 predicate refusal, Lua boolean/arity handling, all three fields, pre-copy refusal
 of unrelated/unknown/missing/type-invalid fields, auto-assets refusal, failed-write

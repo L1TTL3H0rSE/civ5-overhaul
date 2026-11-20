@@ -118,6 +118,41 @@ void mapActions(LuaHost &host,Node *context,const std::string &root) {
     }
     input["ctrl"]=false;
     m3CommandSelfTest(); // Existing fortify/sleep mission mapping remains qualified by its original tests.
+    // Exercise the same HandleAction entry as the hotkey and UnitPanel, with the real UI mode setter.
+    host.data->query("CREATE TABLE InterfaceModes(ID INTEGER,Type TEXT,Mission TEXT,SelectAll INTEGER,SelectType INTEGER)");
+    host.data->query("INSERT INTO InterfaceModes VALUES(37,'INTERFACEMODE_MOVE_TO','MISSION_MOVE_TO',0,0)");
+    host.evaluate(context,
+        "GameInfoActions[96]={Type='INTERFACEMODE_MOVE_TO',InterfaceModeType=37,MissionType=-1,ConfirmCommand=false};"
+        "FixtureModeAllowed=true;FixtureModeChecks=0;"
+        "local saved=UI.CanDoInterfaceMode;FixtureRestoreMode=function() UI.CanDoInterfaceMode=saved end;"
+        "UI.CanDoInterfaceMode=function(mode) assert(mode==37);FixtureModeChecks=FixtureModeChecks+1;return FixtureModeAllowed end;return nil");
+    host.coreHandle=0; // Synthetic providers only; mode setting must not synchronize a fixture DLL handle.
+    J &state=host.providerState["loaded_state"];state["interface_mode"]=1;state["interface_mode_value"]=9;
+    size_t commands=host.effects["cl5_commands"].a.size();
+    host.evaluate(context,"Game.HandleAction(96);return nil");
+    require(state["interface_mode"].num()==37 && state["interface_mode_value"].num()==-1 &&
+        host.effects["cl5_commands"].a.size()==commands,"move action enters its loaded mode without a mission before the target click");
+    svRoot(host,"Game.HandleAction(96);return nil");
+    require(state["interface_mode"].num()==1 && host.effects["cl5_commands"].a.size()==commands,
+        "root M hotkey reaches the same mode setter and repeated nonselection mode toggles back to selection");
+    host.evaluate(context,"FixtureAllowed=false;Game.HandleAction(96);return nil");
+    require(state["interface_mode"].num()==1 && host.evaluate(context,"return FixtureModeChecks==2").boolean(),
+        "native action refusal does not query or change move mode");
+    host.evaluate(context,"FixtureAllowed=true;FixtureModeAllowed=false;Game.HandleAction(96);return nil");
+    require(state["interface_mode"].num()==1,"native interface mode refusal leaves selection unchanged");
+    for(int test=0;test<5;++test) {
+        if(test==0) input["shift"]=true;
+        if(test==1) host.evaluate(context,"GameInfoActions[96].Type='INTERFACEMODE_OTHER';return nil");
+        if(test==2) host.evaluate(context,"GameInfoActions[96].MissionType=0;return nil");
+        if(test==3) host.data->query("UPDATE InterfaceModes SET SelectAll=1");
+        if(test==4) host.evaluate(context,"GameInfoActions[96].InterfaceModeType=38;return nil");
+        require(host.evaluate(context,"return not pcall(function() Game.HandleAction(96) end)").boolean() &&
+            state["interface_mode"].num()==1 && host.effects["cl5_commands"].a.size()==commands,
+            "modified, mismatched, mission-bearing, group-selecting or absent move mode cannot change mode or issue commands");
+        input["shift"]=false;host.data->query("UPDATE InterfaceModes SET SelectAll=0");
+        host.evaluate(context,"GameInfoActions[96].Type='INTERFACEMODE_MOVE_TO';GameInfoActions[96].MissionType=-1;GameInfoActions[96].InterfaceModeType=37;return nil");
+    }
+    host.evaluate(context,"FixtureRestoreMode();return nil");
 }
 int fixtureResourcePublish(lua_State *L) {
     LuaHost &host=*(LuaHost *)lua_touserdata(L,lua_upvalueindex(1));
