@@ -266,6 +266,38 @@ class DeliveryTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'exact source commit'):
                 generate('moving-ref')
 
+    @unittest.skipUnless(os.name == 'nt', 'Preparation uses PowerShell on Windows')
+    def test_preparation_source_pins_require_exact_unique_reviewed_bytes(self):
+        shell = route.shutil.which('pwsh')
+        if not shell:
+            self.skipTest('PowerShell is unavailable')
+        source = self.root/'candidate'
+        source.mkdir()
+        helper = source/'helper.py'
+        helper.write_bytes(b'reviewed LF fixture\n')
+        manifest = self.root/'manifest.json'
+        manifest.write_text(json.dumps({'source_files':[route.identity(helper)]}))
+        script = self.root/'check.ps1'
+        script.write_text('''param($sourceRoot, $Manifest, $Preparation)
+$ErrorActionPreference = 'Stop'
+$delivery = Get-Content -LiteralPath $Manifest -Raw | ConvertFrom-Json
+$ast = [System.Management.Automation.Language.Parser]::ParseFile($Preparation, [ref]$null, [ref]$null)
+$functions = $ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -in @('Assert-Hash','Assert-ReviewedSource') }, $true)
+foreach ($f in $functions) { Invoke-Expression $f.Extent.Text }
+Assert-ReviewedSource 'helper.py'
+''')
+        def check():
+            return subprocess.run([shell, '-NoProfile', '-NonInteractive', '-File', str(script), str(source),
+                                   str(manifest), str(Path(__file__).parent/'tooltip_prepare.ps1')],
+                                  capture_output=True, text=True)
+        self.assertEqual(check().returncode, 0)
+        helper.write_bytes(b'changed CRLF fixture\r\n')
+        self.assertNotEqual(check().returncode, 0)
+        pin = route.identity(helper)
+        for rows in ([], [pin, pin]):
+            manifest.write_text(json.dumps({'source_files':rows}))
+            self.assertNotEqual(check().returncode, 0)
+
     @unittest.skipUnless(os.name == 'nt', 'Retained output identity requires a Windows junction')
     def test_retained_generation_preserves_candidate_name_and_evidence(self):
         host, source, inventory, review, _ = self.generation_inputs()

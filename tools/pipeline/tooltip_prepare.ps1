@@ -39,14 +39,19 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 function Assert-Hash([string]$Path, [string]$Expected) {
     if ((Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant() -ne $Expected) { throw "Hash changed: $Path" }
 }
+function Assert-ReviewedSource([string]$Relative) {
+    $path = Join-Path $sourceRoot $Relative
+    $pin = @($delivery.source_files | Where-Object { $_.path -eq $path })
+    if ($pin.Count -ne 1) { throw "Expected one reviewed source pin: $Relative" }
+    Assert-Hash $path $pin[0].sha256
+}
 $frozenOut = 'D:\civ5-remote-20261101\play-cycle-20261101\primary-b\cl30-r1\out'
 $frozenLink = 'D:\civ5-remote-20261101\playable-3d-da0f7ab-source\client\out'
 $inventoryPath = 'D:\civ5-remote-20261101\gates-primary-b-04-preflight-01\gate-input-inventory.json'
 Assert-Hash $inventoryPath '3c59b1909dd4f3da22cd7a3fffa66ba0e89d3cc82ad4022c65e45b50c57b0df7'
-Assert-Hash "$sourceRoot\client\tools\sv_storage.py" '9a3f62ead97b36c191a630c5107f855e622507c29b76bbbe51e4f7a4fe99f41d'
-Assert-Hash "$sourceRoot\client\tools\test_sv_gate.py" '139ec4b7eb6ae0e99221dfb4b7ad0cfe13335c4a0241fba1e36dce9de933fea4'
-Assert-Hash "$sourceRoot\client\tools\c5h_prepare.py" '6619e1156f9752b76bc07fd2c64db6ef4f35eb23e726f0d9f804e655bda3cbab'
-Assert-Hash "$sourceRoot\client\tools\test_play_prepare.py" '0e37fc72c19d33d4049502529bd3d5cb448797b89bd7ed2b2248afcc563e1548'
+foreach ($relative in @('client/tools/sv_storage.py', 'client/tools/test_sv_gate.py', 'client/tools/c5h_prepare.py', 'client/tools/test_play_prepare.py')) {
+    Assert-ReviewedSource $relative
+}
 Assert-Hash $pythonPath $delivery.python.sha256
 Assert-Hash $delivery.bundle.path $delivery.bundle.sha256
 $binaryPins = @{
