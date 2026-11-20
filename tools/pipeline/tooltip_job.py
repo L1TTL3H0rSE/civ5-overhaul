@@ -98,6 +98,7 @@ class WindowsJob:
         initialize()
         self.sample = sample or resources
         self.conflict_probe = conflicts
+        self.process_observations = []
         self.mutex = k.CreateMutexW(None, True, 'Local\\Civ5TooltipDelivery')
         if not self.mutex or c.get_last_error() == 183:
             if self.mutex:
@@ -120,9 +121,33 @@ class WindowsJob:
     def conflicts(self, phase):
         if self.conflict_probe is not None:
             return self.conflict_probe()
-        task = subprocess.run(['tasklist', '/FO', 'CSV', '/NH'], capture_output=True, text=True, check=True)
-        rows = [row for row in csv.reader(task.stdout.splitlines()) if len(row) > 1 and row[0].lower() in BLOCKED]
-        classified = [(row, live_job_membership(k, self.job, int(row[1]))) for row in rows]
+        def blocked_rows():
+            task = subprocess.run(['tasklist', '/FO', 'CSV', '/NH'], capture_output=True, text=True, check=True)
+            return [row for row in csv.reader(task.stdout.splitlines()) if len(row) > 1 and row[0].lower() in BLOCKED]
+        classified = []
+        for row in blocked_rows():
+            pid = int(row[1])
+            try:
+                member = live_job_membership(k, self.job, pid)
+            except OSError as error:
+                observation = dict(pid=pid, name=row[0], error=str(error), observed_unix=time.time(), outcome='identity unknown')
+                self.process_observations.append(observation)
+                if error.errno != 5:
+                    raise
+                observation['fresh_blocked_pid_present'] = any(int(fresh[1]) == pid for fresh in blocked_rows())
+                if observation['fresh_blocked_pid_present']:
+                    raise
+                # A vanished tasklist row alone cannot clear an inaccessible or reused live PID.
+                try:
+                    member = live_job_membership(k, self.job, pid)
+                except OSError as recheck:
+                    observation['recheck_error'] = str(recheck)
+                    raise
+                observation['recheck_membership'] = member
+                if member is not None:
+                    raise error
+                observation['outcome'] = 'stale entry confirmed absent; live handle probe proved gone'
+            classified.append((row, member))
         if any(member is False for _, member in classified):
             return 'foreign workload appeared'
         owned = [row[0].lower() for row, member in classified if member is True]
@@ -136,6 +161,7 @@ class WindowsJob:
 
     def run(self, command, cwd, env, directory, deadline, paused, storage_ok, phase):
         directory = pathlib.Path(directory)
+        self.process_observations = []
         samples, reason, proc = [], None, None
         started = time.monotonic()
         try:
@@ -194,7 +220,7 @@ class WindowsJob:
                              'c_free', 'd_free', 'peak_process', 'peak_job'])
             writer.writerows(samples)
         return {'exit': code, 'stop_reason': reason, 'child': child, 'elapsed_s': time.monotonic() - started,
-                'samples': len(samples), 'owned_children_gone': True}
+                'samples': len(samples), 'owned_children_gone': True, 'process_observations': self.process_observations}
 
 class BASIC(c.Structure):
 
@@ -228,7 +254,7 @@ def live_job_membership(k,job,pid):
  handle=k.OpenProcess(0x101000,False,pid)
  if not handle:
   if c.get_last_error()==87:return None
-  raise RuntimeError('cannot query process '+str(pid)+' error='+str(c.get_last_error()))
+  raise OSError(c.get_last_error(), 'cannot query process '+str(pid))
  try:
   def exited():
    wait=k.WaitForSingleObject(handle,0)

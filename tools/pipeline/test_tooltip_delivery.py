@@ -165,6 +165,37 @@ class DeliveryTests(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 route.storage({'storage_roots':[str(self.root)]})
 
+    def test_conflict_access_denied_clears_only_a_verified_stale_entry(self):
+        supervisor = job.WindowsJob.__new__(job.WindowsJob)
+        supervisor.job, supervisor.conflict_probe, supervisor.process_observations = 1, None, []
+        listed = subprocess.CompletedProcess([], 0, '"clang-cl.exe","123","Console","1","1 K"\n', '')
+        absent = subprocess.CompletedProcess([], 0, '', '')
+        with patch.object(job.subprocess, 'run', side_effect=[listed, absent]), \
+             patch.object(job, 'live_job_membership', side_effect=[OSError(5, 'fixture access denied'), None]) as probe:
+            self.assertIsNone(supervisor.conflicts('build'))
+            self.assertEqual(probe.call_count, 2)
+        self.assertEqual(supervisor.process_observations[0]['pid'], 123)
+        self.assertIn('proved gone', supervisor.process_observations[0]['outcome'])
+        for fresh, next_probe in ((listed, None), (absent, False), (absent, True), (absent, OSError(5, 'still inaccessible'))):
+            with self.subTest(fresh=fresh.stdout, next_probe=str(next_probe)), \
+                 patch.object(job.subprocess, 'run', side_effect=[listed, fresh]), \
+                 patch.object(job, 'live_job_membership', side_effect=[OSError(5, 'fixture access denied'), next_probe]):
+                with self.assertRaises(OSError):
+                    supervisor.conflicts('build')
+
+    def test_conflict_other_identity_errors_and_live_foreign_processes_still_stop(self):
+        supervisor = job.WindowsJob.__new__(job.WindowsJob)
+        supervisor.job, supervisor.conflict_probe, supervisor.process_observations = 1, None, []
+        listed = subprocess.CompletedProcess([], 0, '"client.exe","123","Console","1","1 K"\n', '')
+        with patch.object(job.subprocess, 'run', return_value=listed) as listing, \
+             patch.object(job, 'live_job_membership', side_effect=OSError(6, 'unknown handle')):
+            with self.assertRaises(OSError):
+                supervisor.conflicts('selftest')
+            self.assertEqual(listing.call_count, 1)
+        with patch.object(job.subprocess, 'run', return_value=listed), \
+             patch.object(job, 'live_job_membership', return_value=False):
+            self.assertEqual(supervisor.conflicts('selftest'), 'foreign workload appeared')
+
     def test_partial_json_and_missing_cpu_output_fail_closed(self):
         with self.assertRaises(json.JSONDecodeError):
             results.normalized(b'{"results":', Path('m2-bridge-check.json'), self.root)
