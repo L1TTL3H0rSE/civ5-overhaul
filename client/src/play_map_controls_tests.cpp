@@ -31,7 +31,7 @@ int fixtureAction(lua_State *L) {
 }
 int fixtureMissionProvider(lua_State *L) {
     LuaHost &host=*(LuaHost *)lua_touserdata(L,lua_upvalueindex(1));
-    try {return host.dispatch(L,NULL,"Game.SelectionListGameNetMessage");}
+    try {return host.nativeUICall(L,NULL,"Game.SelectionListGameNetMessage");}
     catch(const std::exception &e) {lua_pushstring(L,e.what());}
     return lua_error(L);
 }
