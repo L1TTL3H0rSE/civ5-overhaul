@@ -1,5 +1,6 @@
 #include "m3.h"
 #include "lua_host.h"
+#include <float.h>
 namespace c3 {
 static J rootRead(LuaHost &host, lua_State *L, const char *code) {
     int top = lua_gettop(L), rc = luaL_loadstring(L, code);
