@@ -250,10 +250,34 @@ static void spillHistory(J &effects,const char *name,const std::string &path,FIL
     ok=fclose(f)==0 && ok;require(ok,"C5w spill write "+path);
     spilled=spilled.num()+(double)rows.a.size();rows=J::array();uncertain.erase(path);
 }
+static void compactCalls(J &calls,size_t &cursor) {
+    for (; cursor < calls.a.size(); ++cursor) {
+        J &c = calls.a[cursor];
+        if (!c.has("exit_sequence") || (c.has("completed") && !c["completed"].boolean()) ||
+            (c.has("diagnostic") && c["diagnostic"].type != J::Null)) continue;
+        J kept = J::object(); kept["exit_sequence"] = c["exit_sequence"]; kept["compacted"] = true; c = kept;
+    }
+}
+static void compactHeapPages() {
+    HANDLE list[256]; DWORD n = GetProcessHeaps(256, list);
+    for (DWORD i = 0; i < n && i < 256; ++i) HeapCompact(list[i], 0);
+}
+void c5wCompactStartupCalls(LuaHost &lua) {
+    size_t cursor=0;compactCalls(lua.calls,cursor);compactHeapPages();
+}
 void c5wSpillCoreEvents(LuaHost &lua) {
     spillHistory(lua.effects,"civ5core_drain_events","client/out/c5w-spill-civ5core_drain_events.jsonl");
 }
 void c5wMemorySelfTest() {
+    J calls=parseJson("[{\"exit_sequence\":1,\"completed\":true,\"results\":[1,2]},"
+        "{\"exit_sequence\":2,\"completed\":false,\"diagnostic\":\"keep failure\"},{\"api\":\"active\",\"args\":[3]}]");
+    J original=calls;size_t cursor=0;compactCalls(calls,cursor);
+    require(calls.a.size()==3 && calls[0].dump()=="{\"compacted\":true,\"exit_sequence\":1}" &&
+        calls[1].dump()==original[1].dump() && calls[2].dump()==original[2].dump(),
+        "C5w startup compaction preserves indices, failed and active records");
+    calls.add(parseJson("{\"exit_sequence\":4,\"completed\":true,\"results\":[5]}"));compactCalls(calls,cursor);
+    require(calls[3]["compacted"].boolean() && calls[1].dump()==original[1].dump() && calls[2].dump()==original[2].dump(),
+        "C5w later call compaction preserves existing windows and processes the appended tail");
     char temp[MAX_PATH],path[MAX_PATH],failedPath[MAX_PATH];
     DWORD length=GetTempPathA(MAX_PATH,temp);
     require(length>0 && length<MAX_PATH,"C5w test temp directory");
@@ -305,13 +329,7 @@ void c5wMemorySelfTest() {
 // windows ("callbacks"/"listeners" since a step began) lie inside one step. Then the CRT heaps decommit free pages.
 void c5wCompact(LuaHost &lua) {
     static size_t cursor = 0;
-    for (; cursor < lua.calls.a.size(); ++cursor) {
-        J &c = lua.calls.a[cursor];
-        // Open records (exit fields written later), never-closed lookup records and failures stay whole.
-        if (!c.has("exit_sequence") || (c.has("completed") && !c["completed"].boolean()) ||
-            (c.has("diagnostic") && c["diagnostic"].type != J::Null)) continue;
-        J kept = J::object(); kept["exit_sequence"] = c["exit_sequence"]; kept["compacted"] = true; c = kept;
-    }
+    compactCalls(lua.calls,cursor);
     // The engine's drained event/callback streams and the CL4 callback rows are append-only histories nothing in the
     // client reads back (~390 MB per AI turn at T130): they move to client/out/c5w-spill-<name>.jsonl in order.
     static const char *spill[] = {"civ5core_drain_events", "civ5core_ui_drain_callbacks", "cl4_callbacks"};
@@ -346,8 +364,7 @@ void c5wCompact(LuaHost &lua) {
         }
         from = end;
     }
-    HANDLE list[256]; DWORD n = GetProcessHeaps(256, list);
-    for (DWORD i = 0; i < n && i < 256; ++i) HeapCompact(list[i], 0);
+    compactHeapPages();
 }
 J c5wMemorySummary() {
     J row = processRow(); J out = J::object();
