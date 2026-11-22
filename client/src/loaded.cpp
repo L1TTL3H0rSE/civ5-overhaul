@@ -1,6 +1,7 @@
 #include "lua_host.h"
 #include "m3.h"
 #include "c5t_world.h"
+#include "play_pathfinder.h"
 namespace c3 {
 int preGamePlayers(LuaHost &host, lua_State *L, const J &slots) {
     require(slots.type == J::Array && slots.a.size() == 64, "C4-SESSION-09: complete PreGame slots required");
@@ -31,7 +32,7 @@ bool LuaHost::loadedProvider(const std::string &name) {
         "UI.WaitingForRemotePlayers", "UI.GetMouseOverHex", "PreGame.GetSlotClaim", "Matchmaking.GetPlayerList", "Network.SendResearch",
         "UI.GetHeadSelectedUnit", "UI.GetSelectedUnitID", "UI.GetHeadSelectedCity", "UI.GetScratchDeal",
         "UI.IsLoadedGame", "UI.GetCurrentGameState", "UI.GetInterfaceMode", "UI.IsCityScreenUp",
-        "UI.GetUnitPortraitIcon", "UI.GetUnitFlagIcon", "UI.RequestMinimapBroadcast", "UI.RebroadcastNotifications", "UI.LocationSelect"};
+        "UI.GetUnitPortraitIcon", "UI.GetUnitFlagIcon", "UI.RequestMinimapBroadcast", "UI.RebroadcastNotifications", "UI.LocationSelect", "UI.SendPathfinderUpdate"};
     for (int i = 0; i < sizeof(names)/sizeof(*names); ++i) if (name == names[i]) return true;
     return false;
 }
@@ -56,6 +57,7 @@ int LuaHost::loadedCall(lua_State *L, Node *n, const std::string &name) {
     }
     if (name == "Steam.GetMaxCloudSaves") { lua_pushinteger(L, 10); return 1; }
     if (name == "UI.LocationSelect") return c5tLocationSelect(*this, L);  // C5t: C6f map selection rule only
+    if (name == "UI.SendPathfinderUpdate") return playSendPathfinderUpdate(*this, L);
     if (name == "UI.WaitingForRemotePlayers") {
         require(state["waiting_for_remote_players"].type == J::Bool, "UNKNOWN SESSION-REMOTE-WAIT producer");
         push(L, state["waiting_for_remote_players"]); return 1;
