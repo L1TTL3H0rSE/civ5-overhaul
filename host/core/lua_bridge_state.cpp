@@ -380,7 +380,8 @@ extern "C" const char* civ5core_ui_pathfinder_updates(civ5core_handle id, int x,
             if (!from->IsAdjacent(to.get())) return coreJson.c_str();
             // The same visible-information candidate and preflight used by an adjacent legal move offer.
             std::vector<PlayerMovePath> paths; std::string error;
-            requireCore(playerMovePaths(core->engine, active, unit->GetID(), paths, error), error.c_str());
+            bool pathsRead = playerMovePaths(core->engine, active, unit->GetID(), paths, error);
+            requireCore(pathsRead, error.c_str());
             Action action = {}; action.turn = game->GetGameTurn();
             action.player = active; action.unit = unit->GetID(); action.x = x; action.y = y;
             action.phase = "human_active"; action.type = "move"; action.checkpoint = "-";
