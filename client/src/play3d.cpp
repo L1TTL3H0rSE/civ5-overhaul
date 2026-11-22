@@ -119,6 +119,8 @@ void Play3D::cameraUpdate() {
     camera["view"]=view;camera["projection"]=projection;camera["viewport"]=viewport.json();camera["extents"]=numbers(0,0,0,0);
     camera["copy_translations"]=J::array();camera["copy_translations"].add(numbers(0,0,0));camera["render_in_world"]=false;
     camera["generation"]=camera["generation"].num()+1;camera["source"]="client-owned Play3D orthographic camera";
+    // A 128-unit yield atlas cell spans 20 world units; four overlapped cells fit one 64-unit hex.
+    camera["scaled_anchor_pixels_per_ui_unit"]=zoom*20./128.;
 }
 void Play3D::clear() {report["ready"]=false;ready=false;mesh.clear();heights.clear();snapshot=J();resources=J::object();terrainCount=gridStart=0;dirty=resourcesDirty=true;}
 void Play3D::prepare(const J &plots,const J &worldBasis) {

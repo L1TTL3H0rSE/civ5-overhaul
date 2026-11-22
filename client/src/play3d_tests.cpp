@@ -144,9 +144,60 @@ void hoverCallbacksSelfTest() {
         "idle hover must not remain deferred: marker="+sv["hover_deferred"].dump());
     require(ui.missing.a.empty(),"hover scheduling fixture preserves clean diagnostics");
 }
+void scaledYieldSelfTest() {
+    Play3D surface;surface.viewport=Vec(1280,720);surface.prepare(fixture(),c6WorldBasis(5,5,false));
+    for(int dpi=1;dpi<=2;++dpi) {
+        Vfs v("","","client/spec");UI ui(v,1280,720,dpi,false);LuaHost host(ui);
+        Node *manager=ui.create(parseXml("<Context><WorldAnchor ID='Anchor' Scaling='True'>"
+            "<Stack ID='Stacks' Anchor='C,C' StackGrowth='Bottom' Padding='-40' Offset='0,-10'>"
+            "<Stack ID='Row' Anchor='C,C' StackGrowth='Right' Padding='-40'>"
+            "<Image ID='First' Size='128,128'><Image ID='Count' Size='128,128'/></Image>"
+            "<Image Size='128,128'/><Image Size='128,128'/><Image ID='Last' Size='128,128'/></Stack>"
+            "<Stack ID='SecondRow' Anchor='C,C' StackGrowth='Right' Padding='-40'><Image Size='128,128'/></Stack>"
+            "</Stack></WorldAnchor></Context>"));
+        manager->source="fixture/YieldIconManager.xml";
+        Node *anchor=manager->controls["Anchor"],*row=manager->controls["Row"],*first=manager->controls["First"],*last=manager->controls["Last"];
+        first->textureOffset=Vec(256,384);
+        ui.calculate(row);ui.calculate(manager->controls["SecondRow"]);ui.calculate(manager->controls["Stacks"]);
+        J position=surface.world(c6Cube(2,2));position.a.resize(3);anchor->worldAnchor["world_position"]=position;
+        const double zooms[]={.375,1.5,6};
+        for(int z=0;z<3;++z) {
+            surface.zoom=zooms[z]/1.25;surface.wheel(1);surface.focusPlot(2,2);
+            c6RefreshAnchor(host,anchor,surface.camera);
+            double width=(last->rect.x+last->rect.w-first->rect.x)*dpi;
+            double cell=surface.screen(3,2).x-surface.screen(2,2).x;
+            require(width<cell && width>cell*.95,"Play3D four yields fit the same hex width at every zoom and UI scale");
+            require(first->size.json().dump()=="[128,128]" && row->padding==-40,"Play3D yield scaling retains source size and grouped padding");
+            Node *count=manager->controls["Count"],*second=manager->controls["SecondRow"];
+            require(count->rect.json().dump()==first->rect.json().dump() &&
+                fabs((second->rect.y-row->rect.y)-88*first->layoutScale)<.001,"Play3D numeric overlays and multiple rows retain the grouped layout");
+            ImageRegions image=imageRegions(first->size,Vec(512,896),first->textureOffset,first->stretch,first->layoutScale);
+            require(image.source.json().dump()=="[256,384,128,128]" && image.dest.w==first->rect.w && image.dest.h==first->rect.h,
+                "Play3D yield draw and hit bounds share scale without changing atlas crop or aspect");
+            Rect clip(0,0,ui.screen.x,ui.screen.y);
+            require(hit(first->rect,Vec(first->rect.x+first->rect.w*.5,first->rect.y+first->rect.h*.5),clip) &&
+                !hit(first->rect,Vec(first->rect.x+first->rect.w+1,first->rect.y+first->rect.h*.5),clip),"Play3D scaled yield hit bounds reject the old oversized extent");
+            double x=first->rect.x;surface.pan(Vec(32/surface.zoom,0));c6RefreshAnchor(host,anchor,surface.camera);
+            require(fabs((x-first->rect.x)*dpi-32)<.001,"Play3D yield subtree pans with the shared camera");
+        }
+        double scale=first->layoutScale;first->parent=manager;ui.layout(first);
+        require(first->layoutScale==1 && first->rect.w==128,"Play3D partial layout leaves the scaled subtree after reparenting");
+        first->parent=row;ui.layout(first);
+        require(first->layoutScale==scale,"Play3D partial layout readmits the new parent's scale");
+        manager->source="fixture/IGE_Overlay.xml";c6RefreshAnchor(host,anchor,surface.camera);
+        require(first->layoutScale==1 && first->rect.w==128,"Play3D yield scaling preserves other Scaling=True owners");
+        manager->source="fixture/YieldIconManager.xml";anchor->xml.attr["Scaling"]="False";c6RefreshAnchor(host,anchor,surface.camera);
+        require(first->layoutScale==1,"Play3D unscaled anchors retain ordinary screen sizing");
+        anchor->xml.attr["Scaling"]="True";J otherCamera=surface.camera;otherCamera.o.erase("scaled_anchor_pixels_per_ui_unit");
+        c6RefreshAnchor(host,anchor,otherCamera);
+        require(first->layoutScale==1,"Play3D scaling does not leak into another camera mode");
+        require(ui.missing.a.empty(),"Play3D yield scaling has clean diagnostics");
+    }
+}
 }
 void play3dSelfTest() {
     hoverCallbacksSelfTest();
+    scaledYieldSelfTest();
     Play3D surface;surface.viewport=Vec(1280,720);J basis=c6WorldBasis(5,5,false),s=fixture();surface.prepare(s,basis);
     require(surface.report["terrain_vertices"].num()==25*18 && surface.drawCount()==25*18 &&
         surface.report["grid_vertices"].num()==25*36,"Play3D grid is separate from terrain/picking vertices and initially off");

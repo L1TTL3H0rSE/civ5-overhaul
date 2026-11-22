@@ -19,6 +19,16 @@ water and shared tile edges use 0. Six triangular facets per hex meet at exact
 shared corners. These values do not fill in the unknown original height service.
 Simple white city/unit markers accompany the original Lua banners/flags.
 
+The original YieldIconManager's `Scaling=True` anchors use a client-owned
+tile-relative image layout: a 128-unit atlas crop spans 20 world units, so a
+four-icon row with the original -40 padding fits one 64-unit hex. Camera zoom
+scales the complete image subtree, including row offsets and numeric overlays;
+UI scale converts the same physical bounds for rendering and hit testing. Atlas
+crops, source sizes, yield/resource options and the player's zoom are unchanged.
+This policy is admitted only for YieldIconManager in own Play3D; IGE overlays,
+resource icons, city banners, flags and other render modes retain their sizing.
+It is an own visual choice, not a reconstruction of the original scaling formula.
+
 GridOn draws narrow client-owned bands on the same revealed hex edges and facets;
 unexplored cells have no grid. The original grid events control display, with the
 persisted current option supplying the initial state. Grid vertices are separate

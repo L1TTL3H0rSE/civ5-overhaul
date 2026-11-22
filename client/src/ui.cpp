@@ -191,7 +191,7 @@ TextRun measure(const Font &f, const std::string &text, double wrap, double trun
     run.size = Vec(std::max(max, x), f.baseline() + y);
     return run;
 }
-ImageRegions imageRegions(Vec size, Vec texture, Vec off, const std::string &stretch) {
+ImageRegions imageRegions(Vec size, Vec texture, Vec off, const std::string &stretch, double scale) {
     // C2-TEXTURE-09–12: omitted stretch keeps the crop; named grid borders are separate data.
     require(texture.x > 0 && texture.y > 0, "texture extent");
     ImageRegions r;
@@ -215,6 +215,7 @@ ImageRegions imageRegions(Vec size, Vec texture, Vec off, const std::string &str
         r.source.h = size.y / s;
     } else
         require(stretch.empty(), "unknown StretchMode " + stretch);
+    r.dest = Rect(r.dest.x*scale,r.dest.y*scale,r.dest.w*scale,r.dest.h*scale);
     return r;
 }
 std::map<std::string, ImageRegions> nineRegions(const Xml &data, Vec size, Vec screen, int state) {
@@ -249,7 +250,7 @@ std::map<std::string, ImageRegions> nineRegions(const Xml &data, Vec size, Vec s
 Node::Node(const std::string &tag)
     : type(tag), parent(NULL), owner(NULL), caption(NULL), checkImage(NULL), shuttle(NULL), displayButton(NULL),
       popup(NULL), scroll(NULL), entryStack(NULL), up(NULL), down(NULL), bar(NULL), selectionOwner(NULL),
-      toolTipEligible(false), hidden(false), disabled(false), hoverOnly(false), hover(false),
+      toolTipEligible(false), layoutScale(1), hidden(false), disabled(false), hoverOnly(false), hover(false),
       armed(false), defer(false), initialized(false), luaFailed(false), alive(true), popupActive(false),
       noClip(false), needsMouse(false), consume(false), consumeButton(false), consumeOver(false),
       consumeWheel(false), noStateChange(false), assigned(false), outsideX(false), outsideY(false),
@@ -779,14 +780,16 @@ bool scrollsWithParent(const Node *n) {
         std::find(n->parent->children.begin(), n->parent->children.end(), n) != n->parent->children.end();
 }
 void UI::layout(Node *n) {
+    n->layoutScale=n->type=="WorldAnchor"?n->worldAnchor["layout_scale"].num(1):n->parent?n->parent->layoutScale:1;
+    double s=n->layoutScale;
     Vec parentSize = n->parent ? n->parent->size : screen;
     Vec at(n->parent ? n->parent->rect.x : 0, n->parent ? n->parent->rect.y : 0);
     if (scrollsWithParent(n)) {
-        at.x += n->parent->translation.x; at.y += n->parent->translation.y;
+        at.x += n->parent->translation.x*s; at.y += n->parent->translation.y*s;
     }
-    n->rect = Rect(at.x + anchor(parentSize.x, n->size.x, n->offset.x, n->anchorX, n->outsideX),
-                   at.y + anchor(parentSize.y, n->size.y, n->offset.y, n->anchorY, n->outsideY), n->size.x,
-                   n->size.y);
+    n->rect = Rect(at.x + s*anchor(parentSize.x, n->size.x, n->offset.x, n->anchorX, n->outsideX),
+                   at.y + s*anchor(parentSize.y, n->size.y, n->offset.y, n->anchorY, n->outsideY), n->size.x*s,
+                   n->size.y*s);
     if (n->type == "WorldAnchor" && n->worldAnchor["qualified"].boolean()) {
         n->rect.x = n->worldAnchor["screen_position"][0].num()/scale;
         n->rect.y = n->worldAnchor["screen_position"][1].num()/scale;
@@ -1373,7 +1376,7 @@ void UI::draw(Renderer &r, Node *rootNode, const Rect *incoming, double branchOp
                         r.sprite(t, p.dest, p.source, c, clip);
                     }
                 } else {
-                    ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch);
+                    ImageRegions p = imageRegions(n->size, Vec(t.w, t.h), n->textureOffset, n->stretch,n->layoutScale);
                     if (n->textureNormalized) p.source = Rect(n->normalizedOrigin.x*t.w, n->normalizedOrigin.y*t.h,
                                                              n->normalizedExtent.x*t.w, n->normalizedExtent.y*t.h);
                     p.dest.x += n->rect.x;

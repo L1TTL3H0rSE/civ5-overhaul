@@ -78,6 +78,9 @@ void c6RefreshAnchor(LuaHost &host,Node *n,const J &camera) {
     }
     J projected=c6Anchor(candidates,camera["viewport"],camera["extents"]);projected["visited_screen_positions"]=candidates;
     projected["render_in_world"]=camera["render_in_world"];projected["render_position"]=n->worldAnchor["render_position"];
+    if(n->owner && basename(n->owner->source)=="yieldiconmanager.xml" && flag(n->xml.get("Scaling")) &&
+       camera["scaled_anchor_pixels_per_ui_unit"].type==J::Number)
+        projected["layout_scale"]=camera["scaled_anchor_pixels_per_ui_unit"].num()/host.ui.scale;
     if(camera["render_in_world"].boolean() && !projected["culled"].boolean()) {
         projected["render_position"]=J::array();int copy=(int)projected["last_visible"].num();
         for(int c=0;c<3;++c) projected["render_position"].add(position[c].num()+copies[copy][c].num());

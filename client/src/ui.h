@@ -39,7 +39,7 @@ TextRun measure(const Font &font, const std::string &text, double wrap = -1, dou
 struct ImageRegions {
     Rect source, dest;
 };
-ImageRegions imageRegions(Vec size, Vec texture, Vec offset, const std::string &stretch);
+ImageRegions imageRegions(Vec size, Vec texture, Vec offset, const std::string &stretch, double scale = 1);
 std::map<std::string, ImageRegions> nineRegions(const Xml &data, Vec size, Vec screen, int state = 0);
 class Locale {
     std::map<std::string, std::string> rows;
@@ -85,6 +85,7 @@ struct Node {
     bool animationReady, animationStopped, animationReverse;
     std::string animationCycle, animationFailure;
     Rect rect;
+    double layoutScale;
     Color color;
     Color palette[4];
     Color buttonPalettes[4][4];
