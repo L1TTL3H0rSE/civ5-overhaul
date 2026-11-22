@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import runpy
 import shutil
 import stat
@@ -16,6 +17,7 @@ DEADLINES = dict(zip(PHASES, (600, 600, 600, 60, 60, 600, 600, 600, 600)))
 HERE = Path(__file__).resolve().parent
 SOURCE_BASE = 'c0c9f9a692ccafeb131ddb7c9526e0c7cfc74538'
 SAVE_SHA = '613bc25e528579afc21fa44181edf2b6e74ef301cef72b426ccd04f2e04a2fff'
+PUBLISHED_BUNDLE_SHA = 'd40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116'
 
 
 def require(condition, message):
@@ -92,7 +94,23 @@ def verify_source_review(source_doc, inventory_path, review_path, historical_pla
             'Candidate differs outside the independently reviewed tooltip fixture correction')
 
 
-def generate(source_inventory, source_review, run, name, retained=False, bundle_dir='D:/civ5-bundles/cl30-r1', powershell=None):
+def bundle_inputs(bundle_dir, tag='cl30-r1', expected_sha=None):
+    require(re.fullmatch(r'cl\d+(?:-[a-z0-9]+)*', tag), 'Invalid bundle tag')
+    require(tag != 'cl12', 'Legacy CL12 preparation is outside this qualified route')
+    if tag == 'cl30-r1':
+        require(expected_sha in (None, PUBLISHED_BUNDLE_SHA), 'Published cl30-r1 manifest identity cannot change')
+        expected_sha = PUBLISHED_BUNDLE_SHA
+    else:
+        require(isinstance(expected_sha, str) and re.fullmatch('[0-9a-f]{64}', expected_sha),
+                'New bundle requires an independently approved exact manifest SHA256')
+        require(Path(bundle_dir).name == tag, 'Bundle directory name must match its actual tag')
+    pin = identity(Path(bundle_dir)/'SHA256SUMS')
+    require(pin['sha256'] == expected_sha, 'Bundle manifest differs from independently expected SHA256')
+    return dict(bundle_tag=tag, bundle=pin)
+
+
+def generate(source_inventory, source_review, run, name, retained=False, bundle_dir='D:/civ5-bundles/cl30-r1', powershell=None,
+             bundle_tag='cl30-r1', bundle_manifest_sha256=None):
     """Read actual qualified inputs once; never repair pins during execution."""
     require(name.startswith('tooltip-') and name.replace('-', '').isalnum(), 'Expected tooltip candidate name')
     run = Path(run).absolute()
@@ -106,7 +124,10 @@ def generate(source_inventory, source_review, run, name, retained=False, bundle_
     require(actual == sorted(source_doc['source_files'], key=lambda row: row['path']) and len(actual) == source_count,
             'Reviewed source inventory differs from actual source')
     require(not run.exists(), 'Run directory must be fresh')
-    play = HOST / 'play-cycle-20261101' / name / 'cl30-r1'
+    require(not retained or (bundle_tag == 'cl30-r1' and bundle_manifest_sha256 is None),
+            'New bundle approval is supported only by fresh qualification')
+    preparation_inputs = {} if retained else bundle_inputs(bundle_dir, bundle_tag, bundle_manifest_sha256)
+    play = HOST / 'play-cycle-20261101' / name / bundle_tag
     saves = HOST / 'play-cycle-20261101' / (name + '-saves')
     p = HOST / 'astra-focus-fixture-preparation-20261102'
     gp = HOST / 'astra-focus-fixture-gate-preparation-20261102'
@@ -150,11 +171,10 @@ def generate(source_inventory, source_review, run, name, retained=False, bundle_
     else:
         require(not play.parent.exists() and not saves.exists() and not (source / 'client/out').exists(),
                 'Fresh source output/data/save paths required; use --retained for explicit import')
-    preparation_inputs = {}
     if not retained:
         shell = powershell or shutil.which('pwsh')
         require(shell, 'PowerShell 7 is required for fresh preparation')
-        preparation_inputs = dict(powershell=identity(shell), bundle=identity(Path(bundle_dir)/'SHA256SUMS'))
+        preparation_inputs['powershell'] = identity(shell)
     verify_source_review(source_doc, source_inventory, source_review, reference_plan)
     storage_reference = load(reference_plan['storage_admission_path'])
     require(sha(reference_plan['storage_admission_path']) == reference_plan['storage_admission_sha256'] and

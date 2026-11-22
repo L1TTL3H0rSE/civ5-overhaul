@@ -22,8 +22,9 @@ if (Get-Item -LiteralPath "$sourceRoot\client\out" -Force -ErrorAction SilentlyC
 Get-ChildItem Env: | Where-Object { $_.Name -like 'CIV5_*' -or $_.Name -like 'FAKE_*' } | Remove-Item
 $env:CIV5_PLAY_ROOT = $playRoot
 $env:CIV5_PRIVATE_SAVES = $saveRoot
-$env:CIV5_C5H_BUNDLE = 'cl30-r1'
+$env:CIV5_C5H_BUNDLE = if ($delivery.bundle_tag) { $delivery.bundle_tag } else { 'cl30-r1' }
 $env:CIV5_C5H_BUNDLE_DIR = Split-Path -Parent $delivery.bundle.path
+$env:CIV5_C5H_EXPECTED_SUMS_SHA = $delivery.bundle.sha256
 $env:CIV5_C5H_SOURCE_RUNTIME = 'D:\civ5-remote-20261101\c5z-source-inputs-cl11'
 $env:CIV5_C5H_OWNER_SAVE = 'D:\civ5-remote-20261101\m2-runtime-cl30r1\client\out\core\AutoSave_Post_0128 BC-0800.Civ5Save'
 $env:CIV5_C5H_USER_SETTINGS = 'D:\civ5-remote-20261101\m2-runtime-cl30r1\client\out\core\UserSettings.ini'
@@ -104,7 +105,11 @@ from pathlib import Path
 sys.path.insert(0, 'client/tools')
 import play
 bundle = Path(os.environ['CIV5_C5H_BUNDLE_DIR'])
-assert hashlib.sha256((bundle/'SHA256SUMS').read_bytes()).hexdigest() == 'd40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116'
+expected = os.environ['CIV5_C5H_EXPECTED_SUMS_SHA']
+if os.environ['CIV5_C5H_BUNDLE'] == 'cl30-r1':
+    assert expected == 'd40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116', 'published cl30-r1 manifest identity changed'
+assert os.environ['CIV5_C5H_BUNDLE'] != 'cl12', 'legacy CL12 preparation is outside this qualified route'
+assert hashlib.sha256((bundle/'SHA256SUMS').read_bytes()).hexdigest() == expected
 assert play.verify(bundle) == 18
 play.junction(Path(os.environ['CIV5_PLAY_ROOT'])/'out')
 '@ | & $pythonPath -B -
@@ -144,7 +149,7 @@ for row in rows:
     assert not any(k == old or k.startswith(old+'\\') for k in profile['file_availability'])
     if 'private_saves' in profile:
         assert Path(profile['private_saves']['root']).resolve() == Path(os.environ['CIV5_PRIVATE_SAVES']).resolve()
-assert (out/'c5h-preparation-cl30-r1.json').is_file()
+assert (out/('c5h-preparation-'+os.environ['CIV5_C5H_BUNDLE']+'.json')).is_file()
 assert not (Path(os.environ['CIV5_PLAY_ROOT'])/'runs').exists(), 'Preparation must not create native runs'
 source_plan = json.loads((Path(os.environ['ASTRA_PLAN_DIR'])/'prep-plan.json').read_text())
 delivery = json.loads((Path(os.environ['ASTRA_PLAN_DIR']).parent/'manifest.json').read_text())
