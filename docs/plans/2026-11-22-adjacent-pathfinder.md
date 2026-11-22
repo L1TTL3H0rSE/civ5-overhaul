@@ -1,6 +1,6 @@
 # Own PLAY adjacent pathfinder preview
 
-Status: `active`. Owner: pathpreview worker. Parent: [x64 playthrough](2026-11-17-overnight-playable-x64.md).
+Status: `done`. The native adjacent path and real M-key movement are accepted. Parent: [x64 playthrough](2026-11-17-overnight-playable-x64.md).
 
 ## Goal and boundary
 
@@ -27,4 +27,6 @@ Implementation prepared, including the connected mode-reset fix: input snapshot 
 
 Current-base and narrow-release core translation units compiled successfully. Release source is a separate worktree based on `bb17fd5`: all 134 CL30 build-04 source pins matched except the new core delta and the exact preserved CL30-r1 `private_save_io.cpp` fix (`e4d3d1bb...`); `save.cpp` already matches the r1 `f81c6c88...` pin. The link uses the r1 save object and preserves every other published payload. No gamecore rebuild.
 
-The first package/run is diagnostic and immutable at `E:/civ5-pathfinder-20261122-01`. A self-review split native path lookup from error-string evaluation to make the C++ failure path safe; the final package must therefore use the new tag `cl30-r2-pathfinder-20261122-02`. Focused native regression, exact client translation-unit checks and parent independent review remain pending. The native test uses an original T128 import with copied DBs; it does not claim T130 private reload or live gameplay. Next: complete the guarded native/API/consumer check, build the final narrow release and hand its identities to the parent.
+The released core source is `7228ebb`. Four client translation units compiled against the new interface. The final package `cl30-r2-pathfinder-20261122-02` has SHA256SUMS digest `c1745d25feea6958ef6d241dfbcf11ffd50afc53aaa3e481c14d074d0b59b4d7`. `E:/civ5-pathfinder-20261122-01/native-05/report.json` records the real adjacent SDK path and the hidden, outside, cancellation and state-preservation cases. The tracked probe matches the tested source bytes.
+
+In the qualified 3D client the player armed and cancelled M, then issued a successful adjacent move through the original Lua world handler. A standalone hover-only path image remains unverified. See the [playthrough](2026-11-17-overnight-playable-x64.md).

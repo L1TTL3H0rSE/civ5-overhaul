@@ -8,7 +8,7 @@ Runs play.py (game mode) twice with CIV5_PLAY_STATE=1. The client then publishes
 units and the head unit's legal moves) and takes a preview when asked; all input goes to the client's own window as
 ordinary posted mouse/keyboard messages (the queue real input uses), never through the M3/M4 driver.
 
-Pass 1 (MainMenu -> Load Game -> owner's private import; explicit --save is separately qualified): select an own unit with a map click; if every own unit
+Pass 1 (MainMenu -> Load Game -> owner's private import; explicit --save is separately qualified): select an own unit via its original ribbon button or map tile; if every own unit
 has zero movement, first complete one ordinary End Turn and retain that observation. Move with a right click, End Turn
 (answering what the turn shows with the first offered original control), wait for the next turn,
 save through TopPanel Menu -> GameMenu -> SaveMenu, exit through GameMenu -> Exit.

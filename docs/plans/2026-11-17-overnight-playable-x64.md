@@ -1,8 +1,22 @@
 # Overnight x64 client playthrough
 
-Status: `blocked` for the remaining full C5z and same-mode 3D reload. Owner: Astra. The owner authorized local execution from 17:07 MSK through approximately 22:00 MSK on 2026-11-20. The scoped client is published. Project work is paused at the end of this window.
+Status: `active`. Owner: Astra. The 3D C5z turn and fresh reload on CL30 R2 are accepted. The game played with the M shortcut also restored its own T130 state in a fresh process. The current task is the next turn through the ordinary player entry.
 
-## Published result
+## Play the current x64 client
+
+On this PC, launch the prepared C++/D3D11 client with:
+
+```powershell
+& 'E:/civ5-overnight-20261120/successor-live/player-human-t130-19-01/Play-T130.ps1'
+```
+
+Choose **Single Player → Load Game → Augustus Caesar_0130 BC-0750 → Load Game**, then **Continue**. This starts an ordinary `--play-3d` session on a dedicated writable player profile, with the original menus and an 8 GiB process limit. Its source, prepared data and saves are separate from the verification runs. Private CL30 R1 saves still belong with the R1 core.
+
+The qualified client source is `bd59c26`, the C5z driver is `dbd7648` and the [CL30 R2 core source](https://github.com/L1TTL3H0rSE/civ5-overhaul/commit/7228ebb5845428439947f15e6e6ca652564237a8) built the verified local package. Actual user-data preparation and the player entry are recorded in `successor-live/player-human-t130-19-01/independent-entry-review-v3.json` under `E:/civ5-overnight-20261120`.
+
+The accepted C5z run used the original menu twice. It loaded T128, answered diplomacy and production, selected an eligible unit, moved by right click, fortified, reached T130 and saved through SaveMenu. A fresh 3D process loaded that named save and displayed **Turn 130, 750 BC**. The two complete observations matched all 399,278 bytes (SHA256 `9f53a9b0f13f6efee1b7a6f83bc1f7835ede00d435d1912a2141375764b3bbf3`). Both exited through GameMenu. Independent acceptance and the actual SaveMenu and world frames are in `successor-live/canonical19-02/independent-canonical-review.json` and `successor-live/canonical19-02/previews`. The own terrain is low-detail; resource icons obscure much of it at the default zoom. The SaveMenu still displays question-mark metadata icons.
+
+## November 20 published baseline
 
 **On main at `206294a`, the player can load Rome T128 in 3D, answer diplomacy, choose Archer in Rome, move by right click, fortify, advance to T130 and make a manual save.** In a fresh process, select that same save in the original Load Game menu in ordinary mode. The restored observation matched all 399,797 bytes of the final observation from the 3D process. The fresh session displayed the T130 world and exited normally with the private profile intact.
 
@@ -11,14 +25,40 @@ Status: `blocked` for the remaining full C5z and same-mode 3D reload. Owner: Ast
 - **Verification:** the qualified x64 executable has SHA256 `afb73dfda3bfa9acd7f62de32191af982c8c58ecf2308d326c8a2ad1afbeec3d`. The qualified client and the published source share commit `206294a`. The required machine checks completed with their documented inherited M1/M2 and SV limits. The host, stand, bench, play, VP patch and contract checks are recorded in `E:/civ5-overnight-20261120/publication-checks-206294a`.
 - **Evidence:** the Save Game and fresh T130 world frames and the full before/after observations are identified in `E:/civ5-overnight-20261120/integration-move-key-03/cross-mode-reload-independent-review.json`. In the same directory, `integrated-play-and-visual-review.json` covers object selection and visibility, and `constant-pan-independent-review.json` binds the fixed-zoom pan frames. Original inputs and unsuccessful runs were preserved.
 
-## Open issues and next run
+## November 20 baseline failures
 
 1. **Same-mode 3D reload.** The core loaded the exact T130 checkpoint. Before the world appeared the 3D client crashed with `0xC0000005`. Its peak reached the full 8 GiB per-process limit while Windows still had over 17 GiB of commit headroom. The specific failing allocation is unknown. Local branch `codex/overnight-b14-reload-memory-20261120` at `49ed652` preserves the startup trace on disk and releases completed call payloads earlier. Next run: qualify that source through the existing manifest at `D:/civ5-remote-20261101/overnight-b14-reload-memory-qualification-20261120-01/manifest.json`, then check a real 3D manual reload, comparable memory samples and full observation equality under the existing limit.
 2. **M then left click.** Pressing M on the published build reaches an unavailable `UI.CanDoInterfaceMode` provider. Right click worked during the accepted route. Local branch `codex/overnight-b14-move-eligibility-20261120` at `51e0688` connects the original UI to native eligibility and the adjacent move command. Next run: qualify the source, select a movable unit, press M, click one legal adjacent tile and verify the core order and destination. Test cancellation and refusal as well.
 
-Both follow-ups passed focused source review and actual compilation of the changed C++ translation units in isolation (two for reload memory, three for M). Their independently reviewed compile receipts are in `E:/civ5-overnight-20261120/reload-memory-syntax-20261120-01` and `E:/civ5-overnight-20261120/move-eligibility-syntax-20261120-01`. Full executable qualification, measured memory improvement and live acceptance of the proposed fixes remain outstanding. They are kept on local branches. Full C5z remains open.
+At the end of the November 20 window, both follow-ups had passed focused source review and compilation of the changed C++ translation units in isolation. Their receipts are in `E:/civ5-overnight-20261120/reload-memory-syntax-20261120-01` and `E:/civ5-overnight-20261120/move-eligibility-syntax-20261120-01`.
 
-## Running the qualified local build
+## November 22 continuation
+
+Candidate 16 built and reached independent selftest acceptance. A reviewer import created two Python cache files in its pinned source tree. The supervisor blocked the next invocation before running a native phase. The files and original blocked report are preserved under `E:/civ5-overnight-20261120/reload-memory-checkpoint/candidate16-cache-contamination-20261122-214306`. Its executable has no live reload result.
+
+The combined candidate `c3a7b24` on `codex/playable-continuation-20261122` includes both fixes on top of published `b8ed0b3`. Its fresh component qualification completed with the known M1, SV and M2 limits. See `E:/civ5-overnight-20261120/combined17-checkpoint/independent-final-qualification-review.json`.
+
+In a fresh `--play-3d` client, the original menu loaded the isolated byte-identical T130 manual save. Continue opened the world with Rome, Antium and Cumae. The complete initial observation matched the saved game's final observation (399,797 bytes). The client exited normally with all private profile files unchanged. Peak private commit was 7,425,794,048 bytes (6.92 GiB), against the previous failing run's 8 GiB. The startup trace archive exists. At its compaction boundary, measured private memory fell from 4,296 to 3,861 MiB. The native frame shows the client's low-detail terrain and banners. See `E:/civ5-overnight-20261120/final17-live-prep/runner-handoff.json`. The M shortcut and a full new playthrough on this executable are next.
+
+Independent review accepted this same-mode reload, including evidence for the own 3D projection in the rendered world. Its source is published on [codex/playable-continuation-20261122](https://github.com/L1TTL3H0rSE/civ5-overhaul/commit/c3a7b24758f0e06db7db2fecc55d23b8d1745cee). See `E:/civ5-overnight-20261120/final17-live-prep/independent-same-mode-reload-review.json`.
+
+A second session loaded T128, answered diplomacy, ordered Archer in Rome, moved warrior 1002 from (68,32) to (68,31) by right click and fortified both warriors on T129. M on warrior 1758 resolved to action 278. A left click on its legal target (66,31) went through selection and issued no move. The original mode-enter callback reported missing `UI.SendPathfinderUpdate`. In the shared core, synchronizing an unchanged mode also invoked the imperative setter that toggles MOVE_TO back to selection. Before T130 the instrumented session raised `bad allocation` at 8 GiB. Its observer requested the full native legal-action list twice per poll. The default game path omits those polls. Preserve `final17-live-prep/c5z-full-01`; use a fresh run to verify the input fix, bounded observer and full save cycle.
+
+Candidate 18 (`3316947`) includes the idempotent input snapshot, native adjacent path preview and shared legal-action observation. Its CL30 R2 package preserves the R1 game DLL and save code. The new core DLL changes the producer identity embedded in private C5RT saves. Start the new cycle from the original T128 import, make a new manual save, reload it through the original menu, then test M and cancellation on a private copy of that same-package save. Keep the accepted R1 save with its qualified R1 client. The source and package checks are recorded in `E:/civ5-overnight-20261120/combined18-checkpoint`. Gameplay acceptance on R2 is pending.
+
+The R2 native probe on T129 confirmed a visible adjacent path for warrior 1002 from (68,32) to (69,32), refused hidden and outside targets, and preserved the complete observation. Replaying the input snapshot produced no mode change. An explicit repeat cancelled MOVE. The exact tested probe is commit `3167d5d`. See `combined18-checkpoint/independent-native-pathfinder-review.json`. The full candidate 18 client selftest then caught an incorrect assumption about Lua lookup in a native-enabled context. Its failed receipt is preserved. Scope the corrected negative case to the actual baseline lookup and invocation before repeating client qualification.
+
+### November 23 playable run
+
+Candidate 19 (`bd59c26`) corrected the native-enabled Lua test and incorporated the exact tested T129 probe. The qualified executable SHA256 is `a66f10120d6e2ae3afa0859380511496513bacd7ab60e8163ebd639a17757c26`. Component acceptance, including the inherited M1, M2 and strategic-view limits, is in `E:/civ5-overnight-20261120/combined19-checkpoint/independent-final-qualification-review.json`.
+
+In an original-menu 3D session on this executable, Rome chose Archer on T129. Warrior 1002 entered movement mode with M, cancelled with a second M, then moved from (68,32) to (68,31) with M and a left click. Warrior 1758 moved to the vacated (68,32) by right click. Both fortified. After Cumae chose Archer, the player saved the settled T130 state through SaveMenu and exited through GameMenu. The new manual checkpoint is 4,170,741 bytes in `E:/civ5-overnight-20261120/successor-live/human-t128-19-01/private-saves`. The independently accepted commands and save are in `human-t128-19-01/independent-gameplay-review.json`. No isolated hover-only visual was captured.
+
+The fresh 3D process loaded that exact human checkpoint through Load Game. Its full initial observation matched the producer's final 399,278 bytes (SHA256 `b6b92b753a9d63abc545cc7e5b3f291f4f2a5f4c5b4ee845ccccdbc84787ac20`). The HUD showed Turn 130, 750 BC, with the Pathfinder selected. The process exited normally with the cloned profile unchanged. The result and the settled frame are in `successor-live/human-t130-reload-19-01`. This is a different save from the C5z driver's game above.
+
+The first stock C5z pass hit the Cumae banner while trying to select unit 1628 by its projected tile centre. The corrected driver (`dbd7648`) selects the unit through its visible original UnitPanel ribbon button and still requires the core to confirm the selected unit and its orders. The production executable and the 19 admission conditions are shared by both attempts.
+
+## Replaying the November 20 baseline
 
 Both launch commands passed their final preflight on this PC with the prepared package, an unused evidence path and the execution flag omitted. Use the task-owned observation launcher for a new supervised session on this PC. It opens the original menu with a private T128 import. Choose a new evidence directory for every session. The runner verifies the package and closes the session at its 30-minute deadline.
 

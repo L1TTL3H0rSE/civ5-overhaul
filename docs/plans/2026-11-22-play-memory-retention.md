@@ -1,6 +1,6 @@
 # Bound retained PLAY histories between user actions
 
-Status: active. Owner: /root/qual16.
+Status: `done`. The qualified client completed the observed T128–T130 game and fresh 3D reload within the process cap.
 
 ## Goal and scope
 
@@ -26,4 +26,4 @@ Implemented: one observation-only envelope per M4Input/core handle; version incl
 
 Independent static review passes with no findings, bound to all five changed code files: E:/civ5-overnight-20261120/play-memory-checkpoint-nov22/independent-static-review.json, SHA4da81c4877f948d2e1d9f2a61914ac43ba92e6b25e3e38e5505166a251f35287. git diff --check passes. The focused10000-poll/cache-invalidation/failure test is integrated into existing m4SelfTest; compilation and execution await root's next combined candidate because pathpreview owns the heavy slot. No compiler/native/game process was launched by this fix owner.
 
-Current handoff: source is ready for integration after the bound file hashes are rechecked. The plan stays active until required combined build/selftest and live acceptance results are recorded; a source commit alone does not complete acceptance. External evidence and aggregate summaries remain in E:/civ5-overnight-20261120/play-memory-checkpoint-nov22.
+The combined candidate `bd59c26` passed the full selftest with this cache. Both original-menu 3D processes in `successor-live/canonical19-02` exited normally. Peak process commit was 7,425,974,272 bytes. The interactive run in `successor-live/human-t128-19-01` also passed T129 and saved on T130. These runs establish that the observed player route fits the 8 GiB limit. They do not measure a speedup for ordinary play. See the [playthrough and evidence](2026-11-17-overnight-playable-x64.md).
