@@ -359,6 +359,52 @@ extern "C" int civ5core_ui_select_plot(civ5core_handle id, int x, int y) {
         return 1;
     } catch (const std::exception& error) { coreError = error.what(); return 0; }
 }
+extern "C" const char* civ5core_ui_pathfinder_updates(civ5core_handle id, int x, int y) {
+    coreError.clear();
+    try {
+        checkUi(id);
+        CoreOperation operation;
+        coreJson = "[]";
+        CvInterfacePtr<ICvGame1> game(core->context->GetGame());
+        int active = game->GetActivePlayer();
+        if (active < 0 || active >= MAX_PLAYERS || core->engine.ui.selectedPlayer != active || g.diplomacyFrom >= 0) return coreJson.c_str();
+        CvInterfacePtr<ICvPlayer1> player(game->GetPlayer((PlayerTypes)active));
+        CvInterfacePtr<ICvUnit1> unit(core->engine.ui.GetHeadSelectedUnit());
+        if (!player || !player->IsHuman() || !player->IsTurnActive() || !unit || unit->GetOwner() != active || unit->IsDelayedDeathExported()) return coreJson.c_str();
+        CvInterfacePtr<ICvMap1> map(core->context->GetMap());
+        if (x < 0 || y < 0 || x >= map->GetGridWidth() || y >= map->GetGridHeight()) return coreJson.c_str();
+        CvInterfacePtr<ICvPlot1> from(map->GetPlot(unit->GetX(), unit->GetY())), to(map->GetPlot(x, y));
+        if (!from || !to || !from->IsVisible(player->GetTeam(), false) || !to->IsVisible(player->GetTeam(), false)) return coreJson.c_str();
+        bool same = unit->GetX() == x && unit->GetY() == y;
+        if (!same) {
+            if (!from->IsAdjacent(to.get())) return coreJson.c_str();
+            // The same visible-information candidate and preflight used by an adjacent legal move offer.
+            std::vector<PlayerMovePath> paths; std::string error;
+            requireCore(playerMovePaths(core->engine, active, unit->GetID(), paths, error), error.c_str());
+            Action action = {}; action.turn = game->GetGameTurn();
+            action.player = active; action.unit = unit->GetID(); action.x = x; action.y = y;
+            action.phase = "human_active"; action.type = "move"; action.checkpoint = "-";
+            bool allowed = checkAction(core->context, core->engine, action, error, true, &paths);
+            requireCore(g.errMsg.empty(), g.errMsg.c_str());
+            if (!allowed) return coreJson.c_str();
+        }
+        CvInterfacePtr<ICvEnumerator> updates(core->context->TEMPCalculatePathFinderUpdates(unit.get(), x, y));
+        requireCore(g.status != "fail", g.errMsg.c_str());
+        if (!updates) return coreJson.c_str(); // SDK NULL means no path.
+        std::string rows = "["; int count = 0;
+        while (updates->MoveNext()) {
+            CvInterfacePtr<ICvUnknown> current(updates->GetCurrent());
+            requireCore(current.get() != NULL, "native pathfinder enumerator has no current row");
+            CvInterfacePtr<ICvPathFinderUpdate1> row(current->QueryInterface<ICvPathFinderUpdate1>());
+            requireCore(row.get() != NULL, "native pathfinder row interface missing");
+            // shortcut: SDK flags=0 may route around hidden blockers; publish only the qualified direct segment.
+            if (count > (same ? 0 : 1) || row->GetX() != (count ? x : unit->GetX()) || row->GetY() != (count ? y : unit->GetY())) return coreJson.c_str();
+            rows += std::string(count++ ? "," : "") + "{\"x\":" + num(row->GetX()) + ",\"y\":" + num(row->GetY()) + ",\"turn\":" + num(row->GetTurnNumber()) + "}";
+        }
+        if (count == (same ? 1 : 2)) coreJson = rows + "]";
+        return coreJson.c_str();
+    } catch (const std::exception& error) { coreError = error.what(); return NULL; }
+}
 extern "C" int civ5core_ui_set_input(civ5core_handle id, const civ5core_ui_input* input) {
     coreError.clear();
     try {
@@ -368,7 +414,10 @@ extern "C" int civ5core_ui_set_input(civ5core_handle id, const civ5core_ui_input
         const int flags[] = {input->focused, input->focused_widget, input->popup_up, input->city_screen_up, input->alt, input->shift, input->ctrl};
         for (int i = 0; i < 7; ++i) requireCore(flags[i] == 0 || flags[i] == 1, "UI input booleans must be 0 or 1");
         Cl4UserInterface& ui = core->engine.ui;
-        ui.setInterfaceMode((InterfaceModeTypes)input->interface_mode); ui.modeValue = input->interface_mode_value;
+        // A snapshot replay is not a repeated imperative toggle (CL19 setInterfaceMode).
+        if (ui.getInterfaceMode() != (InterfaceModeTypes)input->interface_mode)
+            ui.setInterfaceMode((InterfaceModeTypes)input->interface_mode);
+        ui.modeValue = input->interface_mode_value;
         ui.focused = input->focused != 0; ui.focusedWidget = input->focused_widget != 0;
         ui.popupUp = input->popup_up != 0; ui.cityScreenUp = input->city_screen_up != 0;
         ui.alt = input->alt != 0; ui.shift = input->shift != 0; ui.ctrl = input->ctrl != 0;

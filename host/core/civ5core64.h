@@ -116,6 +116,11 @@ CIV5CORE_API int civ5core_ui_enable_c5p_stream(civ5core_handle handle);
  * Returns {"paused","turn","turn_changed","look_at_selection_plot","events":[{"bit","event"}],"native","suppressed","dropped"}. */
 CIV5CORE_API const char* civ5core_ui_flush_dirty(civ5core_handle handle);
 CIV5CORE_API int civ5core_ui_select_plot(civ5core_handle handle, int x, int y);
+/* Own PLAY preview: copied SDK {x,y,turn} rows; signed/precise turn encoding is unchanged.
+ * Only the active human's head, its visible source and a visible adjacent legal move
+ * are supported. Detours and other targets clear the preview with []; NULL is error.
+ * Reads only: no mission, selection change or cached unit path is written. */
+CIV5CORE_API const char* civ5core_ui_pathfinder_updates(civ5core_handle handle, int x, int y);
 typedef struct civ5core_ui_input {
     uint32_t size;
     int32_t interface_mode, interface_mode_value;
