@@ -146,6 +146,22 @@ class Window:
         return dict(name=name, sha256=hashlib.sha256(preview.read_bytes()).hexdigest())
 
 
+def select_unit(win, unit):
+    state = win.read()
+    buttons = [c for c in state.get('controls', []) if c.get('xml', '').lower() == 'unitpanel.xml'
+               and c.get('id') == 'Button' and c.get('void1') == unit['unit']]
+    assert len(buttons) <= 1, 'ambiguous original unit ribbon selection'
+    if buttons:
+        # Published control centres already pass the client's actual HUD hit test.
+        point, route = buttons[0]['at'], 'original UnitPanel ribbon'
+    else:
+        visible = next((u for u in state.get('world', {}).get('units', []) if u['unit'] == unit['unit']), None)
+        assert visible, 'unit is no longer visible and has no original ribbon selection'
+        point, route = visible['screen'], 'map'
+    win.click(point, why='select unit %d via %s' % (unit['unit'], route))
+    return win.read()
+
+
 def accepted_unit_order(command, requests):
     if command.get('type') not in ('fortify', 'sleep') or command.get('phase') != 'human_active' or \
             not all(isinstance(command.get(k), int) for k in ('seq', 'turn', 'player', 'unit')):
@@ -491,8 +507,7 @@ def main():
     def move_unit(win):
         probes = []
         for u in win.read().get('world', {}).get('units', []):
-            win.click(u['screen'], why='select unit %d' % u['unit'])
-            st = win.read()
+            st = select_unit(win, u)
             if st['world'].get('head') == u['unit'] and st['world'].get('wake_offered'):
                 wake = next((c for c in st.get('controls', []) if c.get('action') == 'COMMAND_WAKE'), None)
                 if wake:

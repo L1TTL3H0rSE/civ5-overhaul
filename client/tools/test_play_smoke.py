@@ -9,10 +9,40 @@ from unittest import mock
 
 import json
 
-from play_smoke import Window, admission, play_command, repeat_equal, run_pass, unit_order, verified_bundle_identity
+from play_smoke import Window, admission, play_command, repeat_equal, run_pass, select_unit, unit_order, verified_bundle_identity
 
 
 class InputTests(unittest.TestCase):
+    def test_unit_selection_prefers_actual_original_ribbon_over_obstructed_map_centre(self):
+        unit = dict(unit=42, screen=[400, 300])
+        state = dict(controls=[dict(xml='unitpanel.xml', id='Button', void1=42, at=[35, 650]),
+                               dict(xml='unitpanel.xml', id='Button', void1=7, at=[35, 100]),
+                               dict(xml='cityview.xml', id='Button', void1=42, at=[400, 300])],
+                     world=dict(units=[unit], head=-1, moves=[]))
+        win = SimpleNamespace(read=lambda: state, click=mock.Mock())
+        observed = select_unit(win, unit)
+        win.click.assert_called_once_with([35, 650], why='select unit 42 via original UnitPanel ribbon')
+        # Selection/offers remain the actual returned state, never assumed from the click.
+        self.assertEqual(observed['world']['head'], -1)
+        self.assertEqual(observed['world']['moves'], [])
+
+    def test_unit_selection_refreshes_map_point_and_refuses_missing_or_ambiguous_target(self):
+        unit = dict(unit=42, screen=[400, 300])
+        current = dict(unit=42, screen=[500, 350])
+        state = dict(controls=[], world=dict(units=[current]))
+        win = SimpleNamespace(read=lambda: state, click=mock.Mock())
+        select_unit(win, unit)
+        win.click.assert_called_once_with([500, 350], why='select unit 42 via map')
+        win.click.reset_mock()
+        state['world']['units'] = []
+        with self.assertRaisesRegex(AssertionError, 'no longer visible'):
+            select_unit(win, unit)
+        button = dict(xml='unitpanel.xml', id='Button', void1=42, at=[35, 650])
+        state['controls'] = [button, dict(button)]
+        with self.assertRaisesRegex(AssertionError, 'ambiguous'):
+            select_unit(win, unit)
+        win.click.assert_not_called()
+
     def test_post_preserves_client_pixels_at_175_percent_dpi_and_restores_sender(self):
         current, received = [1], []
         def set_context(value):
