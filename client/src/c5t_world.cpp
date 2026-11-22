@@ -726,10 +726,9 @@ class MapClick {
         return row;
     }
     // C5z play_smoke: what the owner sees of the world (own units on screen; the head unit's legal move targets).
-    J seen() {
+    J seen(const J *legal,const J &head) {
         J out = J::object(); out["units"] = J::array(); out["moves"] = J::array();
-        const J &provider = lua.providerState;
-        out["interface_mode"] = provider["loaded_state"]["interface_mode"];
+        out["interface_mode"] = head["interface_mode"];
         if (!worldScene || worldSnapshot.type != J::Object) return out;
         int player = (int)worldSnapshot["active_player"].num();
         for (size_t i = 0; i < worldSnapshot["plots"].a.size(); ++i) {
@@ -740,12 +739,11 @@ class MapClick {
             if (at.x < 0 || at.y < 0 || at.x >= renderer.width || at.y >= renderer.height) continue;
             J row = J::object(); row["unit"] = id; row["plot"] = numbers(p["x"].num(), p["y"].num()); row["screen"] = at.json(); out["units"].add(row);
         }
-        if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty()) return out;
-        J head = svRoot(lua, "local u=UI.GetHeadSelectedUnit(); return {id=u and u:GetID() or -1,x=u and u:GetX(),y=u and u:GetY()}"); out["head"] = head["id"];
+        if (lua.providerState["m3_pending"].boolean() || !lua.coreFailure.empty() || !legal) return out;
+        out["head"] = head["id"];
         if(head["id"].num()>=0) out["head_plot"]=numbers(head["x"].num(),head["y"].num());
-        J legal = core(lua, "civ5core_legal_commands");
-        for (size_t k = 0; k < legal["commands"].a.size(); ++k) {
-            const J &o = legal["commands"][k];
+        for (size_t k = 0; k < (*legal)["commands"].a.size(); ++k) {
+            const J &o = (*legal)["commands"][k];
             if(o["unit"].num()==head["id"].num() && o["type"].str()=="wake") out["wake_offered"]=true;
             if ((o["type"].str() != "move" && o["type"].str() != "move_to") || o["unit"].num() != head["id"].num()) continue;
             Vec to = screen((int)o["x"].num(), (int)o["y"].num());
@@ -848,5 +846,5 @@ J c5zWorldInput(UI &ui, LuaHost &lua, Renderer &renderer, const MSG &message) {
     result["interface_mode_after"] = state["loaded_state"]["interface_mode"];
     return result;
 }
-J c5zWorldSeen(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).seen(); }
+J c5zWorldSeen(UI &ui, LuaHost &lua, Renderer &renderer,const J *legal,const J &head) { return MapClick(ui, lua, renderer).seen(legal,head); }
 }
