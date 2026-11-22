@@ -691,6 +691,7 @@ class MapClick {
             lua.pump(); row["kind"] = right ? "right" : "left"; row["hud"] = hud; row["lua_handled"] = handled;
             if(handler) row["handler"]=handler->instance;
             if(!right && !down) {
+                if(!hud && pick.has("raw_plot")) row["map_plot"] = pick["raw_plot"];
                 row["location_select"]=J::array();
                 for(size_t i=selects;i<lua.effects["c5t_location_select"].a.size();++i) row["location_select"].add(lua.effects["c5t_location_select"][i]);
             }
@@ -727,6 +728,8 @@ class MapClick {
     // C5z play_smoke: what the owner sees of the world (own units on screen; the head unit's legal move targets).
     J seen() {
         J out = J::object(); out["units"] = J::array(); out["moves"] = J::array();
+        const J &provider = lua.providerState;
+        out["interface_mode"] = provider["loaded_state"]["interface_mode"];
         if (!worldScene || worldSnapshot.type != J::Object) return out;
         int player = (int)worldSnapshot["active_player"].num();
         for (size_t i = 0; i < worldSnapshot["plots"].a.size(); ++i) {
@@ -834,6 +837,16 @@ class MapClick {
 };
 J c5tMapClick(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).run(); }
 J c5vStage3(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).stage3(); }
-J c5zWorldInput(UI &ui, LuaHost &lua, Renderer &renderer, const MSG &message) { return MapClick(ui, lua, renderer).live(message); }
+J c5zWorldInput(UI &ui, LuaHost &lua, Renderer &renderer, const MSG &message) {
+    // Record the original handler's mode at both boundaries. A hotkey can resolve even when its mode is reset.
+    bool targetInput = (message.message == WM_KEYDOWN && message.wParam == 'M') || message.message == WM_LBUTTONUP;
+    if (!targetInput) return MapClick(ui, lua, renderer).live(message);
+    const J &state = lua.providerState;
+    J before = state["loaded_state"]["interface_mode"];
+    J result = MapClick(ui, lua, renderer).live(message);
+    result["interface_mode_before"] = before;
+    result["interface_mode_after"] = state["loaded_state"]["interface_mode"];
+    return result;
+}
 J c5zWorldSeen(UI &ui, LuaHost &lua, Renderer &renderer) { return MapClick(ui, lua, renderer).seen(); }
 }
