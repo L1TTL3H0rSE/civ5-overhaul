@@ -29,6 +29,12 @@ int fixtureAction(lua_State *L) {
     catch(const std::exception &e) {lua_pushstring(L,e.what());}
     return lua_error(L);
 }
+int fixtureMissionProvider(lua_State *L) {
+    LuaHost &host=*(LuaHost *)lua_touserdata(L,lua_upvalueindex(1));
+    try {return host.nativeUICall(L,NULL,"Game.SelectionListGameNetMessage");}
+    catch(const std::exception &e) {lua_pushstring(L,e.what());}
+    return lua_error(L);
+}
 void mapActions(LuaHost &host,Node *context,const std::string &root) {
     require(!host.data,"map action fixture must not replace a loaded database");
     // The shared production router reads actual SQL rows; only the gamecore predicate is a fixture.
@@ -122,10 +128,7 @@ void mapActions(LuaHost &host,Node *context,const std::string &root) {
     host.data->query("CREATE TABLE InterfaceModes(ID INTEGER,Type TEXT,Mission TEXT,SelectAll INTEGER,SelectType INTEGER)");
     host.data->query("INSERT INTO InterfaceModes VALUES(37,'INTERFACEMODE_MOVE_TO','MISSION_MOVE_TO',0,0)");
     host.evaluate(context,
-        "GameInfoActions[96]={Type='INTERFACEMODE_MOVE_TO',InterfaceModeType=37,MissionType=-1,ConfirmCommand=false};"
-        "FixtureModeAllowed=true;FixtureModeChecks=0;"
-        "local saved=UI.CanDoInterfaceMode;FixtureRestoreMode=function() UI.CanDoInterfaceMode=saved end;"
-        "UI.CanDoInterfaceMode=function(mode) assert(mode==37);FixtureModeChecks=FixtureModeChecks+1;return FixtureModeAllowed end;return nil");
+        "GameInfoActions[96]={Type='INTERFACEMODE_MOVE_TO',InterfaceModeType=37,MissionType=-1,CommandType=-1,ControlType=-1,AutomateType=-1,ConfirmCommand=false};return nil");
     host.coreHandle=0; // Synthetic providers only; mode setting must not synchronize a fixture DLL handle.
     J &state=host.providerState["loaded_state"];state["interface_mode"]=1;state["interface_mode_value"]=9;
     size_t commands=host.effects["cl5_commands"].a.size();
@@ -136,10 +139,8 @@ void mapActions(LuaHost &host,Node *context,const std::string &root) {
     require(state["interface_mode"].num()==1 && host.effects["cl5_commands"].a.size()==commands,
         "root M hotkey reaches the same mode setter and repeated nonselection mode toggles back to selection");
     host.evaluate(context,"FixtureAllowed=false;Game.HandleAction(96);return nil");
-    require(state["interface_mode"].num()==1 && host.evaluate(context,"return FixtureModeChecks==2").boolean(),
-        "native action refusal does not query or change move mode");
-    host.evaluate(context,"FixtureAllowed=true;FixtureModeAllowed=false;Game.HandleAction(96);return nil");
-    require(state["interface_mode"].num()==1,"native interface mode refusal leaves selection unchanged");
+    require(state["interface_mode"].num()==1,"native action refusal does not change move mode");
+    host.evaluate(context,"FixtureAllowed=true;return nil");
     for(int test=0;test<5;++test) {
         if(test==0) input["shift"]=true;
         if(test==1) host.evaluate(context,"GameInfoActions[96].Type='INTERFACEMODE_OTHER';return nil");
@@ -152,7 +153,26 @@ void mapActions(LuaHost &host,Node *context,const std::string &root) {
         input["shift"]=false;host.data->query("UPDATE InterfaceModes SET SelectAll=0");
         host.evaluate(context,"GameInfoActions[96].Type='INTERFACEMODE_MOVE_TO';GameInfoActions[96].MissionType=-1;GameInfoActions[96].InterfaceModeType=37;return nil");
     }
-    host.evaluate(context,"FixtureRestoreMode();return nil");
+    // Do not replace UI.CanDoInterfaceMode: the first live blocker was hidden by that stub.
+    host.coreHandle=1; // Only the Game.CanHandleAction backend remains controlled; real provider dispatch is exercised.
+    require(host.evaluate(context,"return UI.CanDoInterfaceMode(37) and UI:CanDoInterfaceMode(37)").boolean() &&
+        svRoot(host,"return UI.CanDoInterfaceMode(37)").boolean(),"real PLAY mode provider handles original dot/colon and root routes");
+    host.evaluate(context,"FixtureAllowed=false;return nil");
+    require(!host.evaluate(context,"return UI.CanDoInterfaceMode(37)").boolean(),"real mode provider propagates native false rather than fabricating eligibility");
+    host.evaluate(context,"FixtureAllowed=true;return nil");
+    const char *badModes[]={"38","37.5","'37'","{},37","UI,38"};
+    for(const char *args:badModes) require(host.evaluate(context,std::string("return not pcall(function() UI.CanDoInterfaceMode(")+args+") end)").boolean(),
+        "real mode provider refuses unsupported modes, malformed shape and foreign receiver");
+    host.evaluate(context,"GameInfoActions[96].CommandType=0;return nil");
+    require(host.evaluate(context,"return not pcall(function() UI.CanDoInterfaceMode(37) end)").boolean(),"mixed native action categories cannot stand in for mode eligibility");
+    host.evaluate(context,"GameInfoActions[96].CommandType=-1;GameInfoActions[97]=GameInfoActions[96];return nil");
+    require(host.evaluate(context,"return not pcall(function() UI.CanDoInterfaceMode(37) end)").boolean(),"ambiguous loaded mode action is refused");
+    host.evaluate(context,"GameInfoActions[97]=nil;return nil");
+    lua_pushlightuserdata(L,&host);lua_pushcclosure(L,fixtureMissionProvider,1);lua_setglobal(L,"FixtureMissionProvider");
+    const char *badTargets[]={"", "1,0,68,31,0,false", "1,0,68,31,0,false,true", "1,0,68,31,1,false,false", "1,0,-1,31,0,false,false"};
+    for(const char *args:badTargets) require(host.evaluate(context,std::string("return not pcall(function() FixtureMissionProvider(")+args+") end)").boolean() &&
+        host.effects["cl5_commands"].a.size()==commands,"real target provider rejects partial/queued/modified/invalid tuples before command submission");
+    host.coreHandle=0;
 }
 int fixtureResourcePublish(lua_State *L) {
     LuaHost &host=*(LuaHost *)lua_touserdata(L,lua_upvalueindex(1));

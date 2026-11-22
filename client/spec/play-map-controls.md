@@ -58,13 +58,23 @@ user files must remain untouched. Do not add a generic settings subsystem.
 ## Checks
 
 The loaded `INTERFACEMODE_MOVE_TO` action enters its matching InterfaceModes row
-after native CanHandleAction and CanDoInterfaceMode. It uses the existing
-SetInterfaceMode transition, including repeated-mode cancellation. This bounded
-single-unit route requires SelectAll/SelectType false and no immediate mission
-or confirmation. The action itself submits no movement command; the original
-WorldView handles the subsequent target click and native movement legality.
-Other interface-mode actions remain unsupported. Verify M plus a legal tile in
-the live client; a synthetic mode transition alone does not accept movement.
+after native CanHandleAction. The action must have no mission, command, control
+or automate category, so that real predicate reaches the SDK selected-unit
+CanDoInterfaceMode path. It uses the existing SetInterfaceMode transition,
+including repeated-mode cancellation, with SelectAll/SelectType false and no
+confirmation. The key alone submits no movement command.
+
+In the explicit private PLAY profile only, UI.CanDoInterfaceMode resolves that
+unique pure loaded action and returns its real CanHandleAction result. The owned
+adapter admits the current VP dot call and the checked UI colon receiver; this
+does not widen the generic cold C4-NATIVEUI-14 stack contract or other modes.
+The original WorldView target handler keeps its normal predicate/mission order.
+Its complete PUSH_MISSION/MOVE_TO tuple reaches the existing guarded CL3 `move`
+envelope only for unmodified flags0 input, an owned live selected unit and a
+currently visible empty noncity target with an actual adjacent move offer.
+Queued, grouped, attack, city, occupied and long-path variants are not admitted.
+No attached mutating Lua or raw DLL fallback is used. Verify M plus an adjacent
+legal tile in the live client; synthetic mode/provider tests alone do not accept movement.
 
 Exercise real Lua toggle and checkbox order, actual action routing and native
 predicate refusal, Lua boolean/arity handling, all three fields, pre-copy refusal
