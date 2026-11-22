@@ -302,6 +302,7 @@ void m4RequireSaveSuccess(const J &state,const std::string &name) {
     require(state["m4_error"].type!=J::String,"original SaveMenu left a save/autosave error: "+state["m4_error"].str());
 }
 void m4SelfTest() {
+    m4ObservationSelfTest();
     J plain=J::object(),generation=J::object();generation["private_generation"]=0;
     require(!m4AutosaveIntent(plain,false,NULL) && !m4AutosaveIntent(plain,true,NULL),"autosave needs explicit save intent");
     const char *saveFlags[]={"1","0",""};

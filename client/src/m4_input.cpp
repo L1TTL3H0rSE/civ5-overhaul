@@ -127,8 +127,45 @@ static J nativeRead(LuaHost &lua,const char *name) {
     require(read!=NULL,std::string("private read export missing: ")+name);
     const char *raw=read(lua.coreHandle);require(raw!=NULL,std::string("private read failed: ")+name);return parseJson(std::string(raw));
 }
+// Diagnostic offers only: submission still obtains its own fresh native legal envelope.
+class ObservationLegal {
+    unsigned long long owner=0;std::string stamp;J value;
+  public:
+    void invalidate() {owner=0;stamp.clear();value=J();}
+    template<class Read> const J &get(unsigned long long handle,const J &version,Read read) {
+        std::string next=version.dump();
+        if(owner!=handle || stamp!=next) {
+            invalidate(); // A failed refresh must never expose the previous offers.
+            J fresh=read();
+            require(fresh.type==J::Object && fresh["commands"].type==J::Array,"PLAY observation legal envelope required");
+            value=fresh;stamp=next;owner=handle;
+        }
+        return value;
+    }
+};
+void m4ObservationSelfTest() {
+    ObservationLegal cache;int reads=0;
+    auto read=[&]() {++reads;J value=parseJson("{\"commands\":[],\"next_sequence\":1}");value["next_sequence"]=reads;return value;};
+    J version=parseJson("{\"turn\":128,\"player\":0,\"head\":1758,\"mode\":1,\"input\":0,\"sequence\":1,\"phase\":\"world\",\"generation\":0,\"pending\":false,\"commands\":0,\"choices\":0,\"continuations\":0,\"alt\":false,\"shift\":false,\"ctrl\":false,\"focus\":false}");
+    const J *first=&cache.get(1,version,read);
+    for(int i=0;i<10000;++i) require(&cache.get(1,version,read)==first && reads==1,"idle PLAY observations share one native enumeration");
+    const char *fields[]={"turn","player","head","mode","input","sequence","phase","generation","pending","commands","choices","continuations","alt","shift","ctrl","focus"};
+    for(const char *field:fields) {
+        version[field]=version[field].dump()+" changed";int before=reads;
+        require(cache.get(1,version,read)["next_sequence"].num()==before+1 && reads==before+1,"changed PLAY observation version refreshes offers");
+    }
+    int before=reads;cache.get(2,version,read);require(reads==before+1,"another core handle refreshes PLAY observations");
+    J previous=version;version["phase"]="loadscreen";bool failed=false;
+    try {cache.get(2,version,[]()->J {throw std::runtime_error("controlled legal read failure");});}
+    catch(const std::exception &) {failed=true;}
+    before=reads;cache.get(2,previous,read);
+    require(failed && reads==before+1,"failed PLAY observation refresh invalidates the old response");
+    cache.invalidate();before=reads;cache.get(2,previous,read);
+    require(reads==before+1,"settle invalidation refreshes an otherwise identical PLAY observation");
+}
 class M4Input {
     UI &ui;LuaHost &lua;Renderer &render;SvScene &scene;J report;Node *errorText;
+    ObservationLegal observationLegal; // m4Interact constructs a new M4Input for each host/window generation.
     void record() { writeJson("client/out/m4-ui.json",report); }
     void messages() {
         MSG msg;
@@ -364,9 +401,23 @@ class M4Input {
         st["scale"]=ui.scale;st["pending"]=lua.providerState["m3_pending"];st["kind"]=lua.providerState["m3_decision_kind"];
         st["reply_open"]=replyOpen;st["core_failure"]=lua.coreFailure;st["load_request"]=lua.providerState["m4_load_request"].type==J::Object;
         st["last_save"]=lua.providerState["m4_last_save"];st["error"]=lua.providerState["m4_error"];
+        const J *legal=NULL;J head;
         if(lua.coreHandle && lua.coreFailure.empty()) {
-            try { J legal=nativeRead(lua,"civ5core_legal_commands");st["turn"]=legal["turn"];st["sequence"]=legal["next_sequence"];st["phase_core"]=legal["phase"]; }
-            catch(const std::exception &e) { st["read_error"]=e.what(); }
+            try {
+                bool selected=world && !lua.providerState["m3_pending"].boolean();
+                head=svRoot(lua,selected ?
+                    "local u=UI.GetHeadSelectedUnit();return {turn=Game.GetGameTurn(),player=Game.GetActivePlayer(),id=u and u:GetID() or -1,x=u and u:GetX(),y=u and u:GetY(),interface_mode=UI.GetInterfaceMode()}" :
+                    "return {turn=Game.GetGameTurn(),player=Game.GetActivePlayer()}");
+                const J &ps=lua.providerState,&effects=lua.effects,&profile=ui.vfs.profile;
+                J version=J::array();version.add(head);version.add(phase);version.add(world);version.add(inputSerial);version.add(lastSequence);
+                version.add(profile["private_generation"]);version.add(ps["m3_pending"]);version.add(ps["m3_decision_kind"]);version.add(replyOpen);
+                version.add((double)effects["cl5_commands"].a.size());version.add((double)effects["c5j_choice_responses"].a.size());version.add((double)effects["cl8_continuations"].a.size());
+                version.add(ps["native_ui"]["alt"]);version.add(ps["native_ui"]["shift"]);version.add(ps["native_ui"]["ctrl"]);version.add(ui.focus!=NULL);
+                legal=&observationLegal.get(lua.coreHandle,version,[&]() {return nativeRead(lua,"civ5core_legal_commands");});
+                st["turn"]=(*legal)["turn"];st["sequence"]=(*legal)["next_sequence"];st["phase_core"]=(*legal)["phase"];
+            } catch(const std::exception &e) {observationLegal.invalidate();legal=NULL;st["read_error"]=e.what();}
+        } else {
+            observationLegal.invalidate();
         }
         st["popups"]=J::array();for(size_t i=0;i<ui.popups.size();++i) st["popups"].add(ui.popups[i].first->instance);
         std::vector<DrawItem> items;ui.collectDraw(ui.root,items,NULL,1,false,false);J controls=J::array();
@@ -388,7 +439,7 @@ class M4Input {
         }
         st["controls"]=controls;
         if(world) {
-            st["world"]=c5zWorldSeen(ui,lua,render);
+            st["world"]=c5zWorldSeen(ui,lua,render,legal,head);
             const char *groups[]={"units","moves"};
             for(int g=0;g<2;++g) {
                 J &rows=st["world"][groups[g]];
@@ -441,6 +492,7 @@ class M4Input {
     }
     // The M4 turn machine (m3_input.cpp m4Turns) without its policy: every answer is the owner's own click.
     void settle(bool input=true) {
+        observationLegal.invalidate(); // Includes the late callback pass without another input message.
         J &ps=lua.providerState;
         for(int guard=0;guard<32 && lua.coreFailure.empty();++guard) {
             if(!ps["m3_pending"].boolean()) {
