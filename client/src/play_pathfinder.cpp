@@ -2,6 +2,10 @@
 #include "../../host/core/civ5core64.h"
 #include <limits.h>
 namespace c3 {
+bool playPathfinderProvider(const LuaHost &host, const std::string &name) {
+    return name == "UI.SendPathfinderUpdate" && host.ui.vfs.profile["play"].boolean() &&
+        host.ui.vfs.profile["m2"].boolean() && !host.ui.vfs.profile["private_saves"]["root"].str().empty();
+}
 void playPublishPathfinderUpdate(LuaHost &host, const J &path) {
     require(path.type == J::Array && path.a.size() <= 2, "PLAY native direct path rows required");
     const char *fields[] = {"x", "y", "turn"};
@@ -19,7 +23,7 @@ void playPublishPathfinderUpdate(LuaHost &host, const J &path) {
     host.effects["play_pathfinder_update"] = path;
 }
 int playSendPathfinderUpdate(LuaHost &host, lua_State *L) {
-    require(host.ui.vfs.profile["play"].boolean() && host.coreHandle, "UI.SendPathfinderUpdate requires own loaded PLAY");
+    require(playPathfinderProvider(host,"UI.SendPathfinderUpdate") && host.coreHandle, "UI.SendPathfinderUpdate requires own loaded PLAY");
     require(lua_gettop(L) == 0, "UI.SendPathfinderUpdate takes no arguments");
     const J &grid = host.providerState["sv"]["mouse_grid"];
     require(grid.type == J::Array && grid.a.size() == 2, "PLAY current mouse hex required");
@@ -36,6 +40,18 @@ int playSendPathfinderUpdate(LuaHost &host, lua_State *L) {
 }
 void playPathfinderSelfTest(LuaHost &host, Node *context) {
     size_t pending = host.pending.size();
+    J profile = host.ui.vfs.profile;
+    host.ui.vfs.profile["m2"] = true; host.ui.vfs.profile["play"] = true;
+    host.ui.vfs.profile["private_saves"]["root"] = "lookup-only-fixture";
+    require(host.evaluate(context,"return type(UI.SendPathfinderUpdate)=='function'").boolean(),"own private PLAY exposes pathfinder provider");
+    const char *flags[] = {"play", "m2", "private_saves"};
+    for (const char *flag : flags) {
+        J saved = host.ui.vfs.profile[flag]; host.ui.vfs.profile[flag] = J();
+        require(host.evaluate(context,"local ok,why=pcall(function() return UI.SendPathfinderUpdate end);return not ok and string.find(why,'UNKNOWN provider member UI.SendPathfinderUpdate',1,true)~=nil").boolean(),
+            "non-PLAY/non-M2/non-private lookup retains original absent-provider failure");
+        host.ui.vfs.profile[flag] = saved;
+    }
+    host.ui.vfs.profile = profile;
     host.evaluate(context, "PathfinderFixture={};PathfinderFixtureHandler=function(rows) PathfinderFixture[#PathfinderFixture+1]=rows end;Events.UIPathFinderUpdate.Add(PathfinderFixtureHandler);return nil");
     const char *paths[] = {"[{\"x\":67,\"y\":31,\"turn\":22},{\"x\":68,\"y\":31,\"turn\":-121}]", "[{\"x\":67,\"y\":31,\"turn\":600},{\"x\":68,\"y\":31,\"turn\":660}]", "[]"};
     for (const char *path : paths) {
