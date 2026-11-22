@@ -1,4 +1,4 @@
-"""Bounded loaded-core SDK path and mode-snapshot regression; no orders or saves."""
+"""Native T128-to-T129 setup, then read-only SDK path/mode/consumer regression."""
 import argparse
 import ctypes as c
 import hashlib
@@ -9,7 +9,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from host.cl4_probe.run import BridgeCore, Input
+from host.cl4_probe.run import Input
+from host.cl5_probe.interactive import Core, turn
 from host.cl3_probe import run as cl3
 
 
@@ -23,9 +24,19 @@ def exercise(core, ui_source):
     cl3.signature(core.dll, 'civ5core_ui_pathfinder_updates', c.c_char_p,
                   [c.c_uint64, c.c_int, c.c_int])
     cl3.signature(core.dll, 'civ5core_ui_enable_c5p_stream', c.c_int, [c.c_uint64])
+    core.execute('UI={}')
     core.checked(core.dll.civ5core_lua_install_ui(core.handle, core.state))
     core.checked(core.dll.civ5core_ui_enable_c5p_stream(core.handle))
+    initial = core.json('observe')
+    setup = dict(core=dict(commands=[], pending_dialogs=[]))
+    if not any(unit['moves'] > 0 for unit in initial['own']['units']):
+        assert initial['turn'] == 128, 'only the pinned exhausted T128 setup may advance'
+        turn(core, core.out, setup)
+        assert core.json('observe')['turn'] == 129
+        assert all(row['kind'] not in ('move', 'move_to', 'group_move_to') for row in setup['core']['commands'])
+    cl3.write(core.out/'setup.json', setup)
     before = core.json('observe')
+    cl3.write(core.out/'observation-before.json', before)
     legal = core.json('legal_commands')
     moves = [row for row in legal['commands'] if row['type'] == 'move']
     assert moves, 'loaded checkpoint must offer an actual adjacent move'
@@ -40,9 +51,10 @@ def exercise(core, ui_source):
             assert len(rows) == 2 and rows[0]['x'] == unit['x'] and rows[0]['y'] == unit['y']
             assert rows[1]['x'] == move['x'] and rows[1]['y'] == move['y']
             assert all(set(row) == {'x', 'y', 'turn'} and all(isinstance(v, int) for v in row.values()) for row in rows)
-            positive = dict(move=move, rows=rows, unit=unit)
+            positive = dict(move=move, rows=rows, unit=unit, cached_mission_path=cached)
             break
     assert positive, 'no real SDK direct preview for any offered adjacent move'
+    cl3.write(core.out/'positive-path.json', positive)
     assert core.json('ui_pathfinder_updates', -1, -1) == []
     bounds = core.execute('local w,h=Map.GetGridSize();return {w=w,h=h}', 1)[0]
     assert core.json('ui_pathfinder_updates', int(bounds['w']), int(bounds['h'])) == []
@@ -56,16 +68,25 @@ def exercise(core, ui_source):
     core.execute('UI.SetInterfaceMode(1)', 0)
     core.checked(core.dll.civ5core_ui_set_input(core.handle, c.byref(snapshot)))
     assert core.json('ui_read')['interface_mode'] == 3
-    core.json('ui_drain_callbacks')
+    # Each pull is capped at 4096; setup can leave several batches of callbacks.
+    while core.json('ui_drain_callbacks'):
+        pass
     for alt, shift, ctrl in ((0, 0, 0), (1, 0, 0), (0, 1, 1)):
         snapshot.alt, snapshot.shift, snapshot.ctrl = alt, shift, ctrl
         core.checked(core.dll.civ5core_ui_set_input(core.handle, c.byref(snapshot)))
         assert core.json('ui_read')['interface_mode'] == 3
-    replay = core.json('ui_drain_callbacks')
+    def callbacks():
+        result = []
+        while True:
+            rows = core.json('ui_drain_callbacks')
+            if not rows:
+                return result
+            result.extend(rows)
+    replay = callbacks()
     assert not any(row['name'] == 'CL19.InterfaceModeChanged' for row in replay)
     core.execute('UI.SetInterfaceMode(3)', 0)
     assert core.json('ui_read')['interface_mode'] == 1
-    explicit = core.json('ui_drain_callbacks')
+    explicit = callbacks()
     assert any(row['name'] == 'CL19.InterfaceModeChanged' for row in explicit)
 
     # Execute the unchanged original callback consumers on the loaded native Lua.
@@ -116,9 +137,13 @@ def exercise(core, ui_source):
     assert core.dll.civ5core_ui_pathfinder_updates(0, 0, 0) is None
     assert core.dll.civ5core_last_error()
     after = core.json('observe')
+    cl3.write(core.out/'observation-after.json', after)
     assert before == after, 'preview or input replay changed gameplay observation'
     return dict(status='PASS', positive=positive, hidden=hidden, unsupported_visible=far,
+                setup=identity(core.out/'setup.json'), measured_turn=before['turn'],
                 no_selection='[]', invalid_handle='NULL with last_error', observation_equal=True,
+                observation_before=identity(core.out/'observation-before.json'),
+                observation_after=identity(core.out/'observation-after.json'),
                 cached_mission_path_unchanged=True, snapshot_replay_kept_mode=3,
                 explicit_same_mode_toggled_to=1, replay_callbacks=replay,
                 explicit_callbacks=explicit, consumers=[identity(p) for p in consumers], consumer_result=consumer)
@@ -135,11 +160,14 @@ def main():
     cl3.WORK = args.inputs.resolve()
     report = dict(status='RUNNING', bundle=identity(args.bundle/'SHA256SUMS'),
                   save=identity(args.save), mods=identity(args.mods), source=identity(__file__))
-    core = BridgeCore(args.bundle.resolve(), args.out.resolve())
+    core = Core(args.bundle.resolve(), args.out.resolve())
     try:
         report['load'] = core.open(args.out.resolve()/'core', args.save.resolve(), args.mods.resolve())
         report['regression'] = exercise(core, args.ui_source.resolve())
         report['status'] = 'PASS'
+    except BaseException as error:
+        report.update(status='FAIL', error=str(error))
+        raise
     finally:
         core.close()
         (args.out.resolve()/'report.json').write_text(json.dumps(report, indent=2))
