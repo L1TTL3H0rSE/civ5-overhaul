@@ -41,17 +41,36 @@ int playSendPathfinderUpdate(LuaHost &host, lua_State *L) {
 void playPathfinderSelfTest(LuaHost &host, Node *context) {
     size_t pending = host.pending.size();
     J profile = host.ui.vfs.profile;
+    J coldFrontend = host.providerState["cold_frontend"];
+    require(!host.coreHandle && host.nativeEnabled(), "pathfinder availability fixture requires a native surface without a core");
+    host.providerState["cold_frontend"] = false;
     host.ui.vfs.profile["m2"] = true; host.ui.vfs.profile["play"] = true;
     host.ui.vfs.profile["private_saves"]["root"] = "lookup-only-fixture";
-    require(host.evaluate(context,"return type(UI.SendPathfinderUpdate)=='function'").boolean(),"own private PLAY exposes pathfinder provider");
+    require(playPathfinderProvider(host,"UI.SendPathfinderUpdate") &&
+        host.evaluate(context,"PathfinderCaptured=UI.SendPathfinderUpdate;return type(PathfinderCaptured)=='function'").boolean(),"own private PLAY exposes pathfinder provider");
+    require(host.evaluate(context,"local ok,why=pcall(PathfinderCaptured);return not ok and string.find(why,'UI.SendPathfinderUpdate requires own loaded PLAY',1,true)~=nil").boolean(),
+        "own PLAY dispatch reaches the real provider and refuses an absent loaded core");
+    J previousPath = host.effects["play_pathfinder_update"];
     const char *flags[] = {"play", "m2", "private_saves"};
     for (const char *flag : flags) {
         J saved = host.ui.vfs.profile[flag]; host.ui.vfs.profile[flag] = J();
-        require(host.evaluate(context,"local ok,why=pcall(function() return UI.SendPathfinderUpdate end);return not ok and string.find(why,'UNKNOWN provider member UI.SendPathfinderUpdate',1,true)~=nil").boolean(),
-            "non-PLAY/non-M2/non-private lookup retains original absent-provider failure");
+        // C4-NATIVEUI-10 already registers the name; registration does not supply its provider.
+        require(!playPathfinderProvider(host,"UI.SendPathfinderUpdate") && host.nativeEnabled() &&
+            host.evaluate(context,"local function refused(f) local ok,why=pcall(f);return not ok and string.find(why,'provider unavailable for UI.SendPathfinderUpdate (C4-NATIVEUI-10)',1,true)~=nil end;"
+                "return type(UI.SendPathfinderUpdate)=='function' and refused(UI.SendPathfinderUpdate) and refused(PathfinderCaptured)").boolean() &&
+            host.pending.size() == pending && host.effects["play_pathfinder_update"].dump() == previousPath.dump(),
+            "out-of-scope native registration and captured closure retain the original provider refusal without queuing a preview");
         host.ui.vfs.profile[flag] = saved;
     }
+    J nativeSurface = host.providerState["native_surface"];
+    host.providerState["native_surface"] = false; host.ui.vfs.profile["m2"] = false;
+    require(!host.nativeEnabled() && !playPathfinderProvider(host,"UI.SendPathfinderUpdate") &&
+        host.evaluate(context,"local ok,why=pcall(function() return UI.SendPathfinderUpdate end);return not ok and string.find(why,'UNKNOWN provider member UI.SendPathfinderUpdate',1,true)~=nil").boolean(),
+        "a context without native registration or own PLAY retains the absent-member failure");
+    host.providerState["native_surface"] = nativeSurface;
     host.ui.vfs.profile = profile;
+    host.providerState["cold_frontend"] = coldFrontend;
+    host.evaluate(context,"PathfinderCaptured=nil;return nil");
     host.evaluate(context, "PathfinderFixture={};PathfinderFixtureHandler=function(rows) PathfinderFixture[#PathfinderFixture+1]=rows end;Events.UIPathFinderUpdate.Add(PathfinderFixtureHandler);return nil");
     const char *paths[] = {"[{\"x\":67,\"y\":31,\"turn\":22},{\"x\":68,\"y\":31,\"turn\":-121}]", "[{\"x\":67,\"y\":31,\"turn\":600},{\"x\":68,\"y\":31,\"turn\":660}]", "[]"};
     for (const char *path : paths) {
