@@ -2,6 +2,7 @@
 #include "m2_surface.h"
 #include "m3.h"
 #include "m4.h"
+#include "play_pathfinder.h"
 namespace c3 {
 int cl6ProviderCall(LuaHost &host, lua_State *L, const std::string &name);
 int m2Control(LuaHost &host, lua_State *L, Node *node, const std::string &method);
@@ -280,6 +281,7 @@ int LuaHost::providerIndex(lua_State *L) {
                  name == "UIManager.GetScreenSizeVal" || name == "UI.GetScreenSizeVal" ||
                  name == "UIManager.QueuePopup" || name == "UIManager.DequeuePopup" || menuProvider(name) || pregameProvider(name) || optionsProvider(name) || environmentProvider(name) || localeProvider(name) ||
                  ((h->ui.vfs.profile["m2"].boolean() || h->providerState.has("loaded_state")) && loadedProvider(name)) ||
+                 playPathfinderProvider(*h,name) ||
                  (h->ui.vfs.profile.has("private_saves") && m4ProviderKnown(name)) ||
                  (h->providerState.has("sv") && svProvider(name));
     if (h->nativeEnabled()) known = nativeEntry(table == "TTManager" ? "ToolTipManager." + std::string(key) : name).type != J::Null || known;
