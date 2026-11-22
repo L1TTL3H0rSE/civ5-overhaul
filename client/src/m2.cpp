@@ -516,6 +516,18 @@ int runM2(const std::map<std::string, std::string> &args, const J &profile, Vec 
         boundary["panels"][panels[i]] = row;
     }
     writeText("client/out/m2-init-boundary.json", boundary.dump() + "\n");
+    if(play) {
+        const J &generation=profile["private_generation"];
+        require(generation.type==J::Number && generation.num()>=0 && generation.num()<256 &&
+            generation.num()==floor(generation.num()),"PLAY startup archive generation required");
+        std::string archive="client/out/play-startup-calls-generation"+generation.dump()+".json";
+        requireOutputPath(archive);svDiskGate("PLAY startup call archive");
+        require(CopyFileW(L"client/out/m2-calls.json",wide(archive).c_str(),TRUE)!=0,"fresh PLAY startup call archive required");
+        c5wMemoryMark("play before startup call compaction",NULL,NULL,NULL);
+        // Completed loader records are on disk; release only their payloads before init-event callbacks add more.
+        c5wCompactStartupCalls(lua);
+        c5wMemoryMark("play after startup call compaction",NULL,NULL,NULL);
+    }
     if(loadScreen) {
         size_t begin=lua.calls.a.size();ui.setHide(loadScreen,false);
         for(size_t i=begin;i<lua.calls.a.size();++i) if(lua.calls[i]["api"].str()=="Lua.callback" && !lua.calls[i]["completed"].boolean()) {
