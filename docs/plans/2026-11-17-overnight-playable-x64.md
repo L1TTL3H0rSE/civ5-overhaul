@@ -1,6 +1,6 @@
 # Overnight x64 client playthrough
 
-Status: `active`. Owner: Astra. The 3D C5z turn and fresh reload on CL30 R2 are accepted. The game played with the M shortcut also restored its own T130 state in a fresh process. The current task is the next turn through the ordinary player entry.
+Status: `done`. The x64 C5z cycle, M-key movement, same-mode 3D reload and the next playable turn are accepted. The ordinary player entry now resumes either T130 or T131.
 
 ## Play the current x64 client
 
@@ -10,11 +10,13 @@ On this PC, launch the prepared C++/D3D11 client with:
 & 'E:/civ5-overnight-20261120/successor-live/player-human-t130-19-01/Play-T130.ps1'
 ```
 
-Choose **Single Player → Load Game → Augustus Caesar_0130 BC-0750 → Load Game**, then **Continue**. This starts an ordinary `--play-3d` session on a dedicated writable player profile, with the original menus and an 8 GiB process limit. Its source, prepared data and saves are separate from the verification runs. Private CL30 R1 saves still belong with the R1 core.
+Choose **Single Player → Load Game**, select a save, click **Load Game**, then **Continue**. The profile contains the M-key game **Augustus Caesar_0130 BC-0750** and its next turn **Augustus Caesar_0131 BC-0725**. This is an ordinary `--play-3d` session on a dedicated writable player profile, with the original menus and an 8 GiB process limit. Its source, prepared data and saves are separate from the verification runs. Private CL30 R1 saves still belong with the R1 core.
 
 The qualified client source is `bd59c26`, the C5z driver is `dbd7648` and the [CL30 R2 core source](https://github.com/L1TTL3H0rSE/civ5-overhaul/commit/7228ebb5845428439947f15e6e6ca652564237a8) built the verified local package. Actual user-data preparation and the player entry are recorded in `successor-live/player-human-t130-19-01/independent-entry-review-v3.json` under `E:/civ5-overnight-20261120`.
 
 The accepted C5z run used the original menu twice. It loaded T128, answered diplomacy and production, selected an eligible unit, moved by right click, fortified, reached T130 and saved through SaveMenu. A fresh 3D process loaded that named save and displayed **Turn 130, 750 BC**. The two complete observations matched all 399,278 bytes (SHA256 `9f53a9b0f13f6efee1b7a6f83bc1f7835ede00d435d1912a2141375764b3bbf3`). Both exited through GameMenu. Independent acceptance and the actual SaveMenu and world frames are in `successor-live/canonical19-02/independent-canonical-review.json` and `successor-live/canonical19-02/previews`. The own terrain is low-detail; resource icons obscure much of it at the default zoom. The SaveMenu still displays question-mark metadata icons.
+
+The ordinary launcher also opened the newly saved **T131, 725 BC** in a fresh process. The final session issued no gameplay command, exited through GameMenu and left both manual saves intact. All three native observations matched the prior T131 final state byte for byte (399,205 bytes). Independent acceptance and retained evidence are in `successor-live/player-reload-t131-19-01/independent-reload-review.json`. The largest measured process peak across the two ordinary player sessions was 7,426,625,536 bytes (6.92 GiB).
 
 ## November 20 published baseline
 
@@ -57,6 +59,8 @@ In an original-menu 3D session on this executable, Rome chose Archer on T129. Wa
 The fresh 3D process loaded that exact human checkpoint through Load Game. Its full initial observation matched the producer's final 399,278 bytes (SHA256 `b6b92b753a9d63abc545cc7e5b3f291f4f2a5f4c5b4ee845ccccdbc84787ac20`). The HUD showed Turn 130, 750 BC, with the Pathfinder selected. The process exited normally with the cloned profile unchanged. The result and the settled frame are in `successor-live/human-t130-reload-19-01`. This is a different save from the C5z driver's game above.
 
 The first stock C5z pass hit the Cumae banner while trying to select unit 1628 by its projected tile centre. The corrected driver (`dbd7648`) selects the unit through its visible original UnitPanel ribbon button and still requires the core to confirm the selected unit and its orders. The production executable and the 19 admission conditions are shared by both attempts.
+
+Through the ordinary player launcher, a fresh process loaded T130, executed one End Turn, saved **Augustus Caesar_0131 BC-0725** through SaveMenu, and exited through GameMenu. Its separate 4,173,696-byte manual save has SHA256 `a946f2469f5427898290c1f463f1eea77743412310a37745a4c6611b55c5d68a`. The original T130 checkpoint remains available. The first verification wrapper expected an `obs_initial` file which ordinary mode did not emit. The independent review compared all three real pre-command observations with T130 and all three post-command observations with T131. The latter matched all 399,205 bytes (SHA256 `8b150d1b2fe8c37e825b2b0d37cb5a9870b86dbdc468af7ef3f89d6de67ed2f2`). See `successor-live/player-forward-t131-19-01/independent-product-review.json`. This mode had no `CIV5_PLAY_STATE` observer.
 
 ## Replaying the November 20 baseline
 
