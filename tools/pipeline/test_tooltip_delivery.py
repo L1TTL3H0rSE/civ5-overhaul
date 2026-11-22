@@ -8,6 +8,8 @@ import tempfile
 import time
 import unittest
 import struct
+import runpy
+import types
 from unittest.mock import patch
 
 import tooltip_delivery as delivery
@@ -244,17 +246,20 @@ class DeliveryTests(unittest.TestCase):
     def test_generated_manifest_freezes_actual_inputs_not_hand_entered_hashes(self):
         host, source, inventory, review, baseline = self.generation_inputs()
         target = self.root/'delivery'
-        bundle = self.root/'bundle'
+        bundle = self.root/'cl30-fixture'
         bundle.mkdir()
         (bundle/'SHA256SUMS').write_text('inert bundle fixture')
         with patch.object(route,'HOST',host):
-            path = route.generate(inventory,review,target,'tooltip-test', bundle_dir=bundle, powershell=sys.executable)
+            path = route.generate(inventory,review,target,'tooltip-test', bundle_dir=bundle, powershell=sys.executable,
+                                  bundle_tag=bundle.name, bundle_manifest_sha256=route.sha(bundle/'SHA256SUMS'))
         manifest = route.load(path)
         route.validate_manifest(manifest)
         self.assertEqual(manifest['source_files'],route.source_files(source))
         self.assertNotIn('commands',manifest)
         self.assertEqual(route.command(manifest, 'prep')[0][0], sys.executable)
         self.assertEqual(manifest['bundle'], route.identity(bundle/'SHA256SUMS'))
+        self.assertEqual(Path(manifest['play']).name, bundle.name)
+        self.assertEqual(manifest['bundle_tag'], bundle.name)
         # Host executables and bundle location are pinned, not silently re-resolved.
         (bundle/'SHA256SUMS').write_text('changed bundle fixture')
         with self.assertRaisesRegex(ValueError,'Changed/missing'):
@@ -272,12 +277,13 @@ class DeliveryTests(unittest.TestCase):
         doc.update(commit='a'*40, source_files=route.source_files(source), source_file_count=2639,
                    approved_git_status=[])
         inventory.write_text(json.dumps(doc))
-        bundle = self.root/'bundle'
+        bundle = self.root/'cl30-fixture'
         bundle.mkdir()
         (bundle/'SHA256SUMS').write_text('inert bundle fixture')
         def generate(target):
             return route.generate(inventory, review, self.root/target, 'tooltip-integrated',
-                                  bundle_dir=bundle, powershell=sys.executable)
+                                  bundle_dir=bundle, powershell=sys.executable, bundle_tag=bundle.name,
+                                  bundle_manifest_sha256=route.sha(bundle/'SHA256SUMS'))
         with patch.object(route, 'HOST', host):
             with self.assertRaisesRegex(ValueError, 'Source review must bind'):
                 generate('unreviewed')
@@ -296,6 +302,64 @@ class DeliveryTests(unittest.TestCase):
             inventory.write_text(json.dumps(doc))
             with self.assertRaisesRegex(ValueError, 'exact source commit'):
                 generate('moving-ref')
+
+    def test_new_bundle_requires_separate_expected_identity_and_actual_tag(self):
+        bundle = self.root/'cl30-new'
+        bundle.mkdir()
+        (bundle/'SHA256SUMS').write_text('approved fixture manifest')
+        expected = route.sha(bundle/'SHA256SUMS')
+        self.assertEqual(route.bundle_inputs(bundle, bundle.name, expected)['bundle_tag'], bundle.name)
+        for tag, digest in ((bundle.name, None), (bundle.name, '0'*64), ('cl30-other', expected),
+                            ('../cl30-new', expected), ('cl30-r1', expected)):
+            with self.subTest(tag=tag, digest=digest), self.assertRaises(ValueError):
+                route.bundle_inputs(bundle, tag, digest)
+        # Moving the published bytes never grants permission to replace their identity.
+        self.assertEqual(route.PUBLISHED_BUNDLE_SHA,
+                         'd40c77abdb33af30f657ff48b43bc764c1fb93a6fe972e5bed934f8b2b435116')
+        pin = dict(path=str(bundle/'SHA256SUMS'), bytes=1, sha256=route.PUBLISHED_BUNDLE_SHA)
+        with patch.object(route, 'identity', return_value=pin):
+            self.assertEqual(route.bundle_inputs(bundle)['bundle'], pin)
+        with self.assertRaisesRegex(ValueError, 'CL12 preparation'):
+            route.bundle_inputs(self.root/'cl12', 'cl12', expected)
+
+    def test_preparation_verifies_all_eighteen_files_before_output_junction(self):
+        bundle = self.root/'cl30-new'
+        bundle.mkdir()
+        rows = []
+        for index in range(18):
+            path = bundle/('part'+str(index)+'.bin')
+            path.write_bytes(('bundle fixture '+str(index)).encode())
+            rows.append(route.sha(path)+'  '+path.name+'\n')
+        sums = bundle/'SHA256SUMS'
+        sums.write_text(''.join(rows))
+        preparation = (Path(__file__).parent/'tooltip_prepare.ps1').read_text()
+        script = preparation.split("@'\n", 1)[1].split("\n'@ |", 1)[0]
+        verify = runpy.run_path(str(Path(__file__).parents[2]/'client/tools/play.py'))['verify']
+        deployed = []
+        module = types.SimpleNamespace(verify=verify, junction=deployed.append)
+        env = dict(CIV5_C5H_BUNDLE_DIR=str(bundle), CIV5_PLAY_ROOT=str(self.root/'play'),
+                   CIV5_C5H_BUNDLE=bundle.name, CIV5_C5H_EXPECTED_SUMS_SHA=route.sha(sums))
+        def prepare():
+            with patch.dict(sys.modules, play=module), patch.dict(os.environ, env):
+                exec(script, {})
+        prepare()
+        self.assertEqual(deployed, [self.root/'play/out'])
+        deployed.clear()
+        # Older manifests could pin self-consistent impostor bytes; deployment still protects the published bundle.
+        env['CIV5_C5H_BUNDLE'] = 'cl30-r1'
+        with self.assertRaisesRegex(AssertionError, 'published cl30-r1 manifest identity'):
+            prepare()
+        self.assertEqual(deployed, [])
+        env['CIV5_C5H_BUNDLE'] = bundle.name
+        (bundle/'part17.bin').write_bytes(b'changed undeployed payload')
+        with self.assertRaisesRegex(AssertionError, 'bundle file differs'):
+            prepare()
+        self.assertEqual(deployed, [])
+        sums.write_text(''.join(rows[:17]))
+        env['CIV5_C5H_EXPECTED_SUMS_SHA'] = route.sha(sums)
+        with self.assertRaises(AssertionError):
+            prepare()
+        self.assertEqual(deployed, [])
 
     @unittest.skipUnless(os.name == 'nt', 'Preparation uses PowerShell on Windows')
     def test_preparation_source_pins_require_exact_unique_reviewed_bytes(self):

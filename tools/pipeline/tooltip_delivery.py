@@ -174,7 +174,9 @@ def main():
     for name in ('source-inventory', 'source-review', 'run', 'name'):
         make.add_argument('--'+name, required=True)
     make.add_argument('--retained', action='store_true', help='Import qualified retained P/B/GP and stop for bound CPU review')
-    make.add_argument('--bundle-dir', default='D:/civ5-bundles/cl30-r1', help='Existing qualified cl30-r1 bundle for fresh preparation')
+    make.add_argument('--bundle-dir', default='D:/civ5-bundles/cl30-r1', help='Existing immutable bundle for fresh preparation')
+    make.add_argument('--bundle-tag', default='cl30-r1', help='Actual bundle tag; published cl30-r1 remains the default')
+    make.add_argument('--bundle-manifest-sha256', help='Independently approved SHA256SUMS hash, required for a new bundle tag')
     make.add_argument('--powershell', help='PowerShell 7 executable; default: pwsh on PATH')
     for name in ('run', 'observe', 'pause'):
         sub = commands.add_parser(name)
@@ -185,7 +187,7 @@ def main():
     args = parser.parse_args()
     if args.action == 'manifest':
         print(generate(args.source_inventory, args.source_review, args.run, args.name, args.retained,
-                       args.bundle_dir, args.powershell))
+                       args.bundle_dir, args.powershell, args.bundle_tag, args.bundle_manifest_sha256))
         return
     manifest = load(args.manifest)
     run = Path(manifest['run'])
