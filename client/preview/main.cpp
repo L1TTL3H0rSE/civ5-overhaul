@@ -51,13 +51,64 @@ void title(Renderer &renderer,const J &scene,const J &view,double zoom) {
     std::string text="Civ5 own terrain preview | "+scene["name"].str("scenario")+" | "+view["name"].str()+" | zoom "+J(zoom).dump();
     SetWindowTextW(renderer.window,wide(text).c_str());
 }
+void reliefSelfTest(Play3D &surface,const J &fixture) {
+    J plots=fixture,basis=c6WorldBasis(3,3,false);
+    for(int type=0;type<4;++type) {
+        for(size_t i=0;i<9;++i) plots["plots"][i]["plot_type"]=type;
+        surface.prepare(plots,basis);double z=type==0?64:type==1?25:type==2?5:0;
+        require(surface.report["terrain_vertices"].num()==9*18,"relief retains eighteen ground vertices per plot");
+        for(size_t i=0;i<9*18;++i) require(surface.mesh[i].z==z && surface.mesh[i].shade==surface.mesh[0].shade,
+            "uniform relief continues across tiles and physical map edges with no radial stripes");
+    }
+    for(size_t i=0;i<9;++i) plots["plots"][i]["plot_type"]=(int)(i%3);
+    surface.prepare(plots,basis);
+    require(surface.mesh[4*18+1].z>5 && surface.mesh[4*18+1].z<64 &&
+        surface.mesh[4*18].shade!=surface.mesh[4*18+9].shade,"mixed highland shares raised shoulders with directional slope light");
+    for(int neutral=0;neutral<3;++neutral) {
+        J mixed=plots;J &p=mixed["plots"][4];
+        if(neutral==0) p["plot_type"]=3;
+        else {p["visible"]=false;p["revealed"]=neutral==1;p.o.erase("plot_type");p.o.erase("terrain");p.o.erase("feature");p.o.erase("units");}
+        surface.prepare(mixed,basis);
+        for(size_t i=4*18;i<5*18;++i) require(surface.mesh[i].z==0 && surface.mesh[i].shade==1,
+            "water, fog and unexplored cells remain flat neutral beside highland");
+        std::map<std::pair<float,float>,float> corners;
+        for(size_t i=0;i<9*18;++i) if(i%3) {
+            const Play3DVertex &v=surface.mesh[i];std::pair<float,float> key(v.x,v.y);
+            require(!corners.count(key) || corners[key]==v.z,"mixed relief and neutral cells share bit-identical corner XYZ");corners[key]=v.z;
+        }
+    }
+    // Canonical wrap maps have physical boundaries, rather than borrowing relief from the far edge.
+    plots["wrap_x"]=true;basis=c6WorldBasis(3,3,true);surface.prepare(plots,basis);
+    std::vector<Play3DVertex> before=surface.mesh;
+    for(int y=0;y<3;++y) plots["plots"][y*3+2]["plot_type"]=3;
+    surface.prepare(plots,basis);
+    for(int y=0;y<3;++y) for(int i=0;i<18;++i) {
+        const Play3DVertex &a=before[y*3*18+i],&b=surface.mesh[y*3*18+i];
+        require(a.x==b.x && a.y==b.y && a.z==b.z && a.shade==b.shade,"canonical X-wrap image does not connect opposite physical edges");
+    }
+    require(surface.world(c6Cube(-1,1)).type==J::Null && surface.world(c6Cube(3,1)).type==J::Null,
+        "canonical wrap world queries reject off-map copies");
+    plots=fixture;plots["width"]=512;plots["height"]=1;plots["capital"]["x"]=255;plots["capital"]["y"]=0;plots["plots"]=J::array();
+    for(int x=0;x<512;++x) {J p=fixture["plots"][0];p["index"]=p["x"]=x;p["y"]=0;p["plot_type"]=0;plots["plots"].add(p);}
+    surface.prepare(plots,c6WorldBasis(512,1,false));
+    require(surface.report["terrain_vertices"].num()==512*18 && surface.mesh[0].z==64 && surface.mesh[512*18-1].z==64,
+        "maximum-width single-row cap stays level at both physical ends");
+    plots["width"]=1;plots["plots"].a.resize(1);plots["capital"]["x"]=0;
+    surface.prepare(plots,c6WorldBasis(1,1,false));
+    for(int i=0;i<18;++i) require(surface.mesh[i].z==64,"single-cell map has no invented boundary depression");
+    for(int invalid=0;invalid<2;++invalid) {
+        plots=fixture;plots["plots"][4]["x"]=invalid?4:1.5;plots["plots"][4]["y"]=invalid?0:5./6;
+        bool refused=false;try {surface.prepare(plots,c6WorldBasis(3,3,false));} catch(const std::exception &) {refused=true;}
+        require(refused && !surface.ready && surface.drawCount()==0,"noncanonical and fractional coordinates fail closed before corner indexing");
+    }
+}
 void geometrySelfTest() {
     J plots=parseJson("{\"width\":3,\"height\":3,\"wrap_x\":false,\"wrap_y\":false,\"capital\":{\"x\":1,\"y\":1},\"type_ids\":{\"TERRAIN_GRASS\":0,\"FEATURE_FOREST\":5},\"plots\":[]}");
     for(int y=0;y<3;++y) for(int x=0;x<3;++x) {
         J p=J::object();p["index"]=y*3+x;p["x"]=x;p["y"]=y;p["visible"]=p["revealed"]=true;
         p["terrain"]=0;p["plot_type"]=2;p["feature"]=-1;p["units"]=J::array();plots["plots"].add(p);
     }
-    Play3D surface;surface.viewport=Vec(1920,1080);J basis=c6WorldBasis(3,3,false);
+    Play3D surface;surface.viewport=Vec(1920,1080);reliefSelfTest(surface,plots);surface.clear();J basis=c6WorldBasis(3,3,false);
     surface.zoom=play3dInitialZoom(1080);surface.prepare(plots,basis);double projection=surface.camera["projection"][1][1].num();
     require(surface.zoom==1.5,"1080 reference initial zoom");
     surface.viewport=Vec(3834,2120);surface.zoom=play3dInitialZoom(2120);surface.prepare(plots,basis);

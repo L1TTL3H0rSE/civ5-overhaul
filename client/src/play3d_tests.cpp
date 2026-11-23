@@ -231,16 +231,23 @@ void play3dSelfTest() {
     surface.pan(Vec(1e6,1e6));J hi=c6WorldXY(basis,c6Cube(4,4));
     require(surface.focus.json().dump()==numbers(hi[0].num(),hi[1].num()).dump(),"Play3D pan clamps high map edges");
     surface.zoom=initialZoom;surface.focusPlot(2,2);
-    // Adjacent cells use bit-identical shared corner XY and neutral edge Z, independent of visibility/material.
+    // Uniform plains stay level through every shared corner, without radial lighting stripes.
     std::map<std::string,int> corners;
     for(size_t i=0;i<(size_t)surface.report["terrain_vertices"].num();++i) if(i%3) {
-        const Play3DVertex &v=surface.mesh[i];require(v.z==0,"Play3D common edge height");++corners[numbers(v.x,v.y).dump()];
+        const Play3DVertex &v=surface.mesh[i];require(v.z==5 && v.shade==surface.mesh[0].shade,"Play3D level plains have level corners and one physical light");++corners[numbers(v.x,v.y).dump()];
     }
     bool shared=false;for(auto i=corners.begin();i!=corners.end();++i) if(i->second>=6) shared=true;
     require(shared,"Play3D shared interior corner coordinates");
     s["plots"][12]["plot_type"]=0;surface.prepare(s,basis);require(surface.heights[12]==64,"Play3D own mountain relief");
+    for(int k=0;k<6;++k) require(surface.mesh[12*18+k*3+1].z==(float)(74./3),"Play3D mountain shoulders meet neighboring plains above zero");
     s["plots"][12]["plot_type"]=1;surface.prepare(s,basis);require(surface.heights[12]==25,"Play3D own hill relief");
     s["plots"][12]["plot_type"]=3;s["plots"][12]["terrain"]=1;surface.prepare(s,basis);require(surface.heights[12]==0,"Play3D own water plane");
+    for(int k=0;k<18;++k) require(surface.mesh[12*18+k].z==0 && surface.mesh[12*18+k].shade==1,"Play3D water stays flat and unstriped beside land");
+    std::map<std::pair<float,float>,float> sharedZ;
+    for(size_t i=0;i<25*18;++i) if(i%3) {
+        const Play3DVertex &v=surface.mesh[i];std::pair<float,float> key(v.x,v.y);
+        require(!sharedZ.count(key) || sharedZ[key]==v.z,"Play3D land-water corners share exact XYZ");sharedZ[key]=v.z;
+    }
     for(int revealed=0;revealed<2;++revealed) {
         J hidden=fixture();J &p=hidden["plots"][12];p["visible"]=false;p["revealed"]=revealed!=0;
         p.o.erase("terrain");p.o.erase("plot_type");p.o.erase("units");surface.prepare(hidden,basis);

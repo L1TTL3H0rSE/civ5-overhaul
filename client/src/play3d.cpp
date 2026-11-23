@@ -14,9 +14,28 @@ const int corners[6][3]={{2,-1,-1},{1,1,-2},{-1,2,-1},{-2,1,1},{-1,-1,2},{1,-2,1
 const char *materials[]={"TERRAIN_GRASS","TERRAIN_PLAINS","TERRAIN_DESERT","TERRAIN_TUNDRA","TERRAIN_SNOW","TERRAIN_COAST","TERRAIN_OCEAN"};
 const Byte colors[10][3]={{83,126,60},{159,151,77},{199,171,111},{113,128,117},{218,228,229},{51,133,155},{30,77,122},{124,122,113},{37,44,54},{18,24,33}};
 J matrix() {J m=J::array();for(int r=0;r<4;++r) m.add(numbers(r==0?1:0,r==1?1:0,r==2?1:0,r==3?1:0));return m;}
-// All terrain triangles share exact corner coordinates and z=0 at their edges.
 Play3DVertex vertex(double x,double y,double z,int material,double u,double v,double shade) {
     Play3DVertex p={(float)x,(float)y,(float)z,(float)((material*32+1+u*29)/320.),(float)((1+v*29)/32.),(float)shade};return p;
+}
+double cornerHeight(const std::vector<double> &heights,int w,int h,int x,int y,int corner) {
+    const int neighbors[6][2]={{1,0},{0,1},{-1,1},{-1,0},{0,-1},{1,-1}};
+    double sum=heights[size_t(y)*w+x];if(sum==0) return 0;int count=1,q=x-y/2;
+    for(int side=0;side<2;++side) {
+        const int *offset=neighbors[(corner+5+side)%6];
+        int ny=y+offset[1],nx=q+offset[0]+(int)floor(ny/2.);
+        // One canonical image: missing physical edge cells never sample the opposite X-wrap edge.
+        if(nx<0 || nx>=w || ny<0 || ny>=h) continue;
+        double z=heights[size_t(ny)*w+nx];if(z==0) return 0;sum+=z;++count;
+    }
+    return sum/count;
+}
+double terrainShade(const Play3DVertex &a,const Play3DVertex &b,const Play3DVertex &c) {
+    double ux=b.x-a.x,uy=b.y-a.y,uz=b.z-a.z,vx=c.x-a.x,vy=c.y-a.y,vz=c.z-a.z;
+    double nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+    if(nz<0) {nx=-nx;ny=-ny;nz=-nz;}
+    double length=sqrt(nx*nx+ny*ny+nz*nz);
+    require(length>0,"Play3D nondegenerate terrain facet");
+    return .55+.55*std::max(0.,(-.4*nx-.45*ny+.8*nz)/(length*sqrt(1.0025)));
 }
 bool barycentric(Vec p,Vec a,Vec b,Vec c,double &u,double &v) {
     double d=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);if(fabs(d)<1e-9) return false;
@@ -178,8 +197,11 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
     require(w>0 && h>0 && w<=512 && h<=512 && plots["plots"].a.size()==size_t(w)*h,"Play3D bounded complete map");
     require(!plots["wrap_y"].boolean(),"Play3D Y-wrap unsupported");
     basis=worldBasis;snapshot=plots;mesh.reserve(size_t(w)*h*18);heights.resize(size_t(w)*h);
+    std::vector<int> terrainMaterials(size_t(w)*h);
     for(size_t i=0;i<plots["plots"].a.size();++i) {
-        const J &p=plots["plots"][i];require(p["index"].num(-1)==i && p["x"].num()+p["y"].num()*w==i,"Play3D canonical plot identity");
+        const J &p=plots["plots"][i];
+        require(p["index"].type==J::Number && p["index"].num()==i && p["x"].type==J::Number && p["x"].num()==i%w &&
+            p["y"].type==J::Number && p["y"].num()==i/w,"Play3D canonical plot identity");
         require(p["visible"].type==J::Bool && p["revealed"].type==J::Bool && (!p["visible"].boolean() || p["revealed"].boolean()),"Play3D visibility flags");
         bool visible=p["visible"].boolean();int material=p["revealed"].boolean()?8:9;double height=0;
         if(visible) {
@@ -193,16 +215,20 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
             resource["improvement"]=p["improvement"];resource["player"]=plots["active_player"];resource["team"]=plots["team"];
             resources[J((int)i).dump()]=resource;
         }
-        heights[i]=height;J cube=c6Cube((int)p["x"].num(),(int)p["y"].num()),xy=c6WorldXY(basis,cube);
+        heights[i]=height;terrainMaterials[i]=material;
+    }
+    for(size_t i=0;i<plots["plots"].a.size();++i) {
+        const J &p=plots["plots"][i];int x=(int)p["x"].num(),y=(int)p["y"].num(),material=terrainMaterials[i];
+        J cube=c6Cube(x,y),xy=c6WorldXY(basis,cube);
         Play3DVertex ring[6];
         for(int k=0;k<6;++k) {
             J corner=J::array();for(int axis=0;axis<3;++axis) corner.add((3*cube[axis].num()+corners[k][axis])/3.);
-            J at=c6WorldXY(basis,corner);ring[k]=vertex(at[0].num(),at[1].num(),0,material,.5+(at[0].num()-xy[0].num())/80.,.5+(at[1].num()-xy[1].num())/80.,1);
+            J at=c6WorldXY(basis,corner);ring[k]=vertex(at[0].num(),at[1].num(),cornerHeight(heights,w,h,x,y,k),material,.5+(at[0].num()-xy[0].num())/80.,.5+(at[1].num()-xy[1].num())/80.,1);
         }
         for(int k=0;k<6;++k) {
-            double shade=visible?.78+.20*cos(k*1.047):1;
-            mesh.push_back(vertex(xy[0].num(),xy[1].num(),height,material,.5,.5,shade));
-            Play3DVertex a=ring[k],b=ring[(k+1)%6];a.shade=b.shade=(float)shade;mesh.push_back(a);mesh.push_back(b);
+            Play3DVertex centre=vertex(xy[0].num(),xy[1].num(),heights[i],material,.5,.5,1),a=ring[k],b=ring[(k+1)%6];
+            centre.shade=a.shade=b.shade=(float)(heights[i]>0?terrainShade(centre,a,b):1);
+            mesh.push_back(centre);mesh.push_back(a);mesh.push_back(b);
         }
     }
     terrainCount=(unsigned)mesh.size();
@@ -261,7 +287,7 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
         J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));
         int markers=p.has("city")?0:std::min(3,(int)p["units"].a.size());
         for(int n=0;n<markers;++n) {
-            double x=xy[0].num()+n*9,y=xy[1].num(),z=heights[i],radius=5,top=18;
+            double x=xy[0].num()+n*9,y=xy[1].num(),z=terrainHeight(mesh,i*18,Vec(x,y)),radius=5,top=18;
             for(int k=0;k<4;++k) {
                 double a=k*1.5707963267948966,b=(k+1)*1.5707963267948966;
                 mesh.push_back(vertex(x,y,z+top,4,.5,.5,.85));

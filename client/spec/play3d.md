@@ -14,10 +14,25 @@ snapshot or an unreadable/in-flight state clears the own surface and its anchors
 
 Our original procedural texture atlas distinguishes grass, plains, desert,
 tundra, snow, coast and ocean; other terrain types use a neutral fallback. Flat
-land, hills and mountains have own centre heights of 5, 25 and 64 world units;
-water and shared tile edges use 0. Six triangular facets per hex meet at exact
-shared corners. These values do not fill in the unknown original height service.
-Simple white city/unit markers accompany the original Lua banners/flags.
+land, hills and mountains keep own centre heights of 5, 25 and 64 world units;
+water uses 0. Each land corner averages the centres of its up to three physically
+incident visible land plots. Any incident water, fog or unexplored plot instead
+pins that corner to 0, keeping neutral cells flat and shared edges watertight.
+Missing cells at a physical map boundary are excluded. No opposite-edge sampling
+occurs on X-wrap maps: the same canonical image and real boundaries govern mesh,
+world queries, picks and camera motion. Six triangles per hex (18 ground vertices)
+meet at bit-identical shared XYZ corners. Adjacent equal-height land therefore
+forms a continuous level surface; mixed heights form connected slopes. Terrain
+light comes from each facet's physical upward normal and one fixed world light,
+so level land has one shade. Water and neutral cells retain shade 1. These values
+do not fill in the unknown original height service.
+
+Visible cities receive four authored pitched-roof buildings in place of the old
+white city marker. Wall feet follow the same terrain triangles; level eaves clear
+the highest footprint corner. Simple white unit markers remain outside cities,
+with their bases sampled from the terrain beneath their placement. Original Lua
+city banners and unit flags remain the interactive UI. These decorative shapes
+do not enter terrain picking and contain no original game models.
 
 Current-visible `FEATURE_FOREST` plots additionally receive four authored
 low-poly trees. Trunk feet use the same terrain triangles as world anchors;
@@ -99,10 +114,14 @@ client/out/client.exe --play3d-self-test
 ```
 
 That entry runs only CPU assertions: triangle pick/project/height agreement at
-multiple zoom levels, shared corners/edge heights, relief classes, refusal of
+multiple zoom levels, shared corner XYZ, connected relief classes, flat unstriped
+plains and water, refusal of
 hidden current facts, anchor offset recovery on newly visible hills, same-turn
 continuation invalidation, clearing and incompatible mode options. It creates no
 window and compiles no shaders. It is not evidence of a GPU render.
+The preview's existing `--self-test` also checks uniform mountain/hill plateaus,
+mixed slope lighting, water/fog/unexplored boundaries, canonical X-wrap edges,
+single-cell and maximum-width narrow maps, and tree/building grounding.
 
 Remote visual/game acceptance: launch the normal game with `--play-3d`; inspect
 land, mountain, hill and water textures; verify unit/city banners track pan, zoom
