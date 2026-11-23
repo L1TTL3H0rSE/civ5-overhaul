@@ -470,6 +470,13 @@ def admission(p1, p2, cap_gb):
     )
 
 
+def smoke_save_name(label, timestamp):
+    # The original SaveMenu NameBox accepts 32 characters, including the prefix and clock.
+    if len(label) > 15 or not all(c.isalnum() or c in ' ._-' for c in label):
+        label = hashlib.sha256(label.encode('utf-8')).hexdigest()[:15]
+    return f'C5z smoke {label} {timestamp}'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--data', type=Path, required=True)
@@ -489,7 +496,7 @@ def main():
     parser.add_argument('--cap-gb', type=float, default=8.0)
     parser.add_argument('--compare', type=Path, help='require identical decision journals to this completed smoke report')
     args = parser.parse_args()
-    save_name = 'C5z smoke ' + args.label + ' ' + time.strftime('%H%M%S')
+    save_name = smoke_save_name(args.label, time.strftime('%H%M%S'))
     first = args.save or str(args.saves / 'imports' / 'AutoSave_Post_0128 BC-0800.Civ5Save')
     report = dict(schema='C5z-play-smoke-1', label=args.label, previews=[])
 
