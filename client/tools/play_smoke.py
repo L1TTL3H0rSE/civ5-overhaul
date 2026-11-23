@@ -90,7 +90,7 @@ class Window:
         with (self.out / 'play-smoke-input.jsonl').open('a', encoding='utf-8') as stream:
             stream.write(json.dumps(row) + '\n')
 
-    def click(self, at, right=False, why=''):
+    def click(self, at, right=False, why='', timeout=900):
         before = self.read().get('input_serial', 0)
         phase = self.state.get('phase')
         x, y = int(at[0]), int(at[1])
@@ -99,7 +99,7 @@ class Window:
         self.post(WM_MOUSEMOVE, 0, l)
         self.post(WM_RBUTTONDOWN if right else WM_LBUTTONDOWN, 2 if right else 1, l)
         self.post(WM_RBUTTONUP if right else WM_LBUTTONUP, 0, l)
-        self.wait('mouse input consumed: ' + why, lambda s: s.get('input_serial', 0) > before or s.get('phase') != phase or not self.alive(), 900)
+        self.wait('mouse input consumed: ' + why, lambda s: s.get('input_serial', 0) > before or s.get('phase') != phase or not self.alive(), timeout)
 
     def key(self, vk, why=''):
         before = self.read().get('input_serial', 0)
@@ -144,6 +144,160 @@ class Window:
         Image.open(target).resize((1917, 1060), Image.LANCZOS).save(preview)
         target.unlink()
         return dict(name=name, sha256=hashlib.sha256(preview.read_bytes()).hexdigest())
+
+
+def yield_visual_check(on, off, restored):
+    """Stationary T130 fixture: glyph pixels removed by OFF must return at the same places."""
+    from PIL import Image, ImageChops
+    with Image.open(on) as a, Image.open(off) as b, Image.open(restored) as c:
+        assert a.size == b.size == c.size and min(a.size) >= 500, 'yield frame dimensions differ or are too small'
+        # Interior of the accepted Rome viewport, excluding every HUD/minimap/clock edge.
+        w, h = a.size
+        region = tuple(round(v * extent / original) for v, extent, original in
+                       ((1000, w, 3834), (250, h, 2120), (3200, w, 3834), (1650, h, 2120)))
+        a, b, c = [im.convert('RGB').crop(region) for im in (a, b, c)]
+        def mask(left, right):
+            channels = ImageChops.difference(left, right).split()
+            return ImageChops.lighter(ImageChops.lighter(*channels[:2]), channels[2]).point(lambda v: 255 if v else 0)
+        removed, returned, drift = mask(a, b), mask(b, c), mask(a, c)
+        changed = removed.histogram()[255]
+        recovered = ImageChops.multiply(removed, ImageChops.invert(drift)).histogram()[255]
+        unexpected = ImageChops.multiply(ImageChops.invert(removed), drift).histogram()[255]
+        minimum = max(256, round(a.width * a.height * .0001))
+        checks = dict(glyphs_removed=minimum <= changed <= a.width * a.height * .1,
+                      glyphs_restored=changed >= minimum and recovered >= changed * .99,
+                      world_unchanged_outside_glyphs=unexpected <= max(32, changed * .01))
+        return dict(region=list(region), removed_pixels=changed, returned_pixels=returned.histogram()[255],
+                    recovered_pixels=recovered, unexpected_pixels=unexpected, minimum_pixels=minimum,
+                    checks=checks, status='PASS' if all(checks.values()) else 'FAIL')
+
+
+def yield_roundtrip(win, saves, directory):
+    """Record first, judge afterwards; a failed optional check still permits the original menu exit."""
+    directory.mkdir(parents=True, exist_ok=False)
+    result = dict(status='FAIL', captures={}, controls=[], errors=[])
+    preference = saves / 'play-map-preferences.json'
+    baseline, attempted = None, False
+    def shape(values):
+        return set(values) == {'GridOn', 'ResourceOn', 'YieldOn'} and all(type(v) is bool for v in values.values())
+    def write(name, value):
+        path = directory / name
+        path.write_text(json.dumps(value, indent=1), encoding='utf-8')
+        return path
+    def pin(path):
+        data = path.read_bytes()
+        return dict(path=str(path.resolve()), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+    def options_open():
+        return any(win.control('minimappanel.xml', id_) for id_ in ('ShowYield', 'ShowResources', 'ShowGrid', 'HideRecommendation'))
+    def press(id_):
+        win.wait('original MiniMapPanel/' + id_,
+                 lambda st: win.control('minimappanel.xml', id_, fresh=False), 20)
+        control = win.control('minimappanel.xml', id_)
+        result['controls'].append(dict(control))
+        win.click(control['at'], why='minimappanel.xml/' + id_, timeout=20)
+    def panel(opened):
+        if options_open() != opened:
+            press('MapOptionsButton')
+        win.wait('Map Options ' + ('open' if opened else 'closed'), lambda st: options_open() == opened, 20)
+    def capture(name):
+        row = dict(state_before=win.read())
+        result['captures'][name] = row
+        write(name + '.json', row)
+        native = win.out / ('play-shot-yields-' + name + '.png')
+        request = win.out / 'play-shot.txt'
+        assert not native.exists() and not request.exists(), 'yield screenshot request would overwrite existing evidence'
+        request.write_text('yields-' + name)
+        win.wait('native yield PNG ' + name, lambda st: not request.exists() and native.exists(), 60)
+        data = native.read_bytes()
+        assert data.startswith(b'\x89PNG\r\n\x1a\n') and data.endswith(b'IEND\xaeB`\x82'), 'incomplete native yield PNG'
+        frozen = directory / (name + '.png')
+        with frozen.open('xb') as stream:
+            stream.write(data)
+        row.update(state=win.read(), native_png=pin(native), png=pin(frozen))
+        if preference.exists():
+            frozen_preference = directory / (name + '-preferences.json')
+            with frozen_preference.open('xb') as stream:
+                stream.write(preference.read_bytes())
+            row.update(native_preference=pin(preference), preference=pin(frozen_preference), values=json.loads(frozen_preference.read_text()))
+        else:
+            row['preference'] = dict(path=str(preference.resolve()), absent=True)
+        write(name + '.json', row)
+    commands = win.out / 'run/commands.jsonl'
+    before_commands = commands.read_bytes() if commands.exists() else b''
+    (directory / 'commands-before.jsonl').write_bytes(before_commands)
+    result['input_start'] = len(win.log)
+    try:
+        if preference.exists():
+            baseline = json.loads(preference.read_text())
+            result['baseline'] = dict(source=pin(preference), kind='native preference', values=baseline)
+        else:
+            profile = win.out / 'sv-profile.json'
+            provider = json.loads(profile.read_text())['provider_state']
+            options = provider['current_options'] if 'current_options' in provider else provider['committed_options']
+            baseline = {key: options['Get' + key] for key in ('GridOn', 'ResourceOn', 'YieldOn')}
+            result['baseline'] = dict(source=pin(profile), kind='runtime profile options; native preference absent', values=baseline)
+        assert shape(baseline), 'initial native map preference shape unavailable'
+        assert not options_open(), 'Map Options already open before roundtrip'
+        capture('on')
+        assert baseline['YieldOn'] is True, 'ON/OFF/ON fixture requires initial YieldOn=true; no toggles attempted'
+        initial = result['captures']['on']['state']
+        assert initial.get('phase') == 'world' and initial.get('turn') == 130 and not any(
+            initial.get(key) for key in ('pending', 'popups', 'error', 'read_error', 'core_failure')), 'stationary T130 fixture unavailable'
+        press('MapOptionsButton')
+        win.wait('original Yield Icons checkbox', lambda st: win.control('minimappanel.xml', 'ShowYield'), 20)
+        attempted = True
+        press('ShowYield')
+        win.wait('native YieldOn false', lambda st: preference.exists() and
+                 json.loads(preference.read_text()).get('YieldOn') is False, 20)
+        panel(False)
+        capture('off')
+        panel(True)
+        press('ShowYield')
+        win.wait('native YieldOn true', lambda st: preference.exists() and
+                 json.loads(preference.read_text()).get('YieldOn') is True, 20)
+        panel(False)
+        capture('restored')
+    except Exception as error:
+        result['errors'].append(str(error))
+    finally:
+        # Restore the original display setting even when recording or a semantic check fails.
+        try:
+            if attempted and preference.exists() and json.loads(preference.read_text()).get('YieldOn') != baseline['YieldOn']:
+                panel(True)
+                press('ShowYield')
+                win.wait('restore original native YieldOn', lambda st: preference.exists() and
+                         json.loads(preference.read_text()).get('YieldOn') == baseline['YieldOn'], 20)
+        except Exception as error:
+            result['errors'].append('restore Yield Icons: ' + str(error))
+        try:
+            panel(False)
+        except Exception as error:
+            result['errors'].append('close Map Options: ' + str(error))
+    try:
+        (directory / 'commands-after.jsonl').write_bytes(commands.read_bytes() if commands.exists() else b'')
+        result['input_end'] = len(win.log)
+        captures = result['captures']
+        assert all(captures.get(name, {}).get('png') for name in ('on', 'off', 'restored')), 'incomplete yield image triplet'
+        on, off, restored = [captures[name] for name in ('on', 'off', 'restored')]
+        keys = ('phase', 'turn', 'sequence', 'phase_core', 'client_pixels', 'backbuffer_pixels', 'scale', 'world')
+        stable = lambda st: {key: st.get(key) for key in keys}
+        states = [row[key] for row in (on, off, restored) for key in ('state_before', 'state')]
+        assert all(stable(st) == stable(states[0]) and st.get('phase') == 'world' and st.get('turn') == 130 and
+                   not any(st.get(key) for key in ('pending', 'popups', 'error', 'read_error', 'core_failure')) and
+                   not any(c['xml'].lower() == 'minimappanel.xml' and c['id'] in ('ShowYield', 'ShowResources', 'ShowGrid', 'HideRecommendation')
+                           for c in st.get('controls', [])) for st in states), 'world/camera changed or Map Options/error remained visible'
+        assert shape(off['values']) and shape(restored['values']), 'invalid native map preference shape'
+        assert off['values'] == dict(baseline, YieldOn=False) and restored['values'] == baseline, 'yield/resource/grid preference roundtrip failed'
+        assert before_commands == (commands.read_bytes() if commands.exists() else b''), 'display toggle issued a gameplay command'
+        result['visual'] = yield_visual_check(*(Path(row['png']['path']) for row in (on, off, restored)))
+        assert result['visual']['status'] == 'PASS', 'yield glyphs failed world-only restoration check'
+        assert not result['errors'], 'yield recording/input failed'
+        result['status'] = 'PASS'
+    except Exception as error:
+        result['errors'].append(str(error))
+    result['files'] = [pin(path) for path in sorted(directory.iterdir()) if path.is_file()]
+    write('result.json', result)
+    return dict(path=str((directory / 'result.json').resolve()), sha256=pin(directory / 'result.json')['sha256'], status=result['status'])
 
 
 def select_unit(win, unit):
@@ -493,9 +647,12 @@ def main():
     parser.add_argument('--save', help='pass-1 save (default: the owner save copy in the save root imports)')
     parser.add_argument('--label', required=True)
     parser.add_argument('--previews', type=Path)
+    parser.add_argument('--yield-roundtrip', action='store_true', help='after pass-2 world preview, check original Yield Icons ON/OFF/ON in a stationary T130 view')
     parser.add_argument('--cap-gb', type=float, default=8.0)
     parser.add_argument('--compare', type=Path, help='require identical decision journals to this completed smoke report')
     args = parser.parse_args()
+    if args.yield_roundtrip and not (args.play_3d and args.previews):
+        parser.error('--yield-roundtrip requires --play-3d and --previews')
     save_name = smoke_save_name(args.label, time.strftime('%H%M%S'))
     first = args.save or str(args.saves / 'imports' / 'AutoSave_Post_0128 BC-0800.Civ5Save')
     report = dict(schema='C5z-play-smoke-1', label=args.label, previews=[])
@@ -605,6 +762,8 @@ def main():
         st = win.wait('world', lambda s: s.get('phase') == 'world' and s.get('turn') is not None, 600)
         r['loaded_turn'] = st['turn']
         report['previews'].append(win.shot(args.label + '-p2-world', args.previews))
+        if args.yield_roundtrip:
+            r['yield_roundtrip'] = yield_roundtrip(win, args.saves, args.previews / (args.label + '-yield-roundtrip'))
         win.press('toppanel.xml', 'MenuButton')
         win.press('gamemenu.xml', 'ExitGameButton')
 
@@ -626,6 +785,10 @@ def main():
         checks['repeat_equal'] = repeat_equal(prior, report)
         report['compared_with'] = dict(path=str(args.compare), sha256=hashlib.sha256(args.compare.read_bytes()).hexdigest())
         status = all(checks.values())
+        report['status'] = 'PASS' if status else 'FAIL'
+    if args.yield_roundtrip:
+        report['optional_checks'] = dict(yield_roundtrip=p2.get('yield_roundtrip', {}).get('status') == 'PASS')
+        status = status and all(report['optional_checks'].values())
         report['status'] = 'PASS' if status else 'FAIL'
     target = args.data / ('smoke-' + args.label + '.json')
     target.write_text(json.dumps(report, indent=1), encoding='utf-8')
