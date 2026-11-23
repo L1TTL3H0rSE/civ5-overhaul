@@ -24,6 +24,13 @@ bool barycentric(Vec p,Vec a,Vec b,Vec c,double &u,double &v) {
     v=((c.y-a.y)*(p.x-c.x)+(a.x-c.x)*(p.y-c.y))/d;
     return u>=-1e-7 && v>=-1e-7 && u+v<=1+1e-7;
 }
+double terrainHeight(const std::vector<Play3DVertex> &mesh,size_t first,Vec point) {
+    for(size_t i=first;i<first+18;i+=3) {
+        const Play3DVertex &a=mesh[i],&b=mesh[i+1],&c=mesh[i+2];double u,v;
+        if(barycentric(point,Vec(a.x,a.y),Vec(b.x,b.y),Vec(c.x,c.y),u,v)) return u*a.z+v*b.z+(1-u-v)*c.z;
+    }
+    return 0;
+}
 #ifndef CIV5_TERRAIN_PREVIEW
 void resourceEvent(LuaHost &host,const char *name,const J &args) {
     size_t first=host.calls.a.size();host.dispatchEvent(name,args);
@@ -60,11 +67,17 @@ struct Saved {
 };
 }
 Play3D *play3d() {return active;}
+double play3dInitialZoom(double viewportHeight) {
+    require(_finite(viewportHeight) && viewportHeight>0,"Play3D initial viewport height");
+    return std::max(.375,std::min(6.,1.5*viewportHeight/1080.));
+}
 Play3D::Play3D():vs(NULL),ps(NULL),layout(NULL),vertices(NULL),constants(NULL),texture(NULL),sampler(NULL),depth(NULL),raster(NULL),
     dirty(false),resourcesDirty(false),resourcesRebuild(false),resourceUIReady(false),resourcesSyncing(false),gridVisible(false),terrainCount(0),gridStart(0),lastTime(0),zoom(1.5),ready(false) {require(!active,"one Play3D session");active=this;}
 Play3D::~Play3D() {active=NULL;release(vs);release(ps);release(layout);release(vertices);release(constants);release(texture);release(sampler);release(depth);release(raster);}
 void Play3D::initialize(Renderer &r) {
     viewport=Vec(r.width,r.height);
+    zoom=play3dInitialZoom(viewport.y);cameraUpdate();
+    report["initial_zoom"]=zoom;report["initial_viewport"]=viewport.json();
     wchar_t system[MAX_PATH];require(GetSystemDirectoryW(system,MAX_PATH)>0,"Play3D compiler directory");
     HMODULE module=LoadLibraryW((std::wstring(system)+L"\\d3dcompiler_47.dll").c_str());require(module!=NULL,"Play3D shader compiler");
     typedef HRESULT(WINAPI *Compile)(LPCVOID,SIZE_T,LPCSTR,const D3D10_SHADER_MACRO*,ID3D10Include*,LPCSTR,LPCSTR,UINT,UINT,ID3D10Blob**,ID3D10Blob**);
@@ -139,7 +152,7 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
             require(p["terrain"].type==J::Number && p["plot_type"].type==J::Number && p["plot_type"].num()>=0 && p["plot_type"].num()<=3 && floor(p["plot_type"].num())==p["plot_type"].num(),"Play3D visible terrain input unavailable");
             material=7;for(int m=0;m<7;++m) if(plots["type_ids"][materials[m]].type==J::Number && plots["type_ids"][materials[m]].num()==p["terrain"].num()) material=m;
             int type=(int)p["plot_type"].num();height=type==0?64:type==1?25:type==2?5:0;
-        } else require(!p.has("terrain") && !p.has("plot_type") && !p.has("city") && !p.has("units"),"Play3D hidden current facts refused");
+        } else require(!p.has("terrain") && !p.has("plot_type") && !p.has("feature") && !p.has("city") && !p.has("units"),"Play3D hidden current facts refused");
         if(visible && p["resource"].type==J::Number && p["resource"].num()>=0) {
             require(floor(p["resource"].num())==p["resource"].num(),"Play3D integral qualified resource");
             J resource=J::object();resource["x"]=p["x"];resource["y"]=p["y"];resource["type"]=p["resource"];
@@ -159,6 +172,42 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
         }
     }
     terrainCount=(unsigned)mesh.size();
+    unsigned forestPlots=0;
+    const J &forest=plots["type_ids"]["FEATURE_FOREST"];
+    for(size_t i=0;i<plots["plots"].a.size();++i) {
+        const J &p=plots["plots"][i];
+        if(!p["visible"].boolean() || forest.type!=J::Number || forest.num()<0 ||
+            p["feature"].type!=J::Number || p["feature"].num()!=forest.num()) continue;
+        ++forestPlots;
+        J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));
+        const double offsets[4][2]={{-12,-8},{10,-10},{13,10},{-10,12}};
+        for(int tree=0;tree<4;++tree) {
+            unsigned seed=(unsigned)p["x"].num()*37+(unsigned)p["y"].num()*101+tree*17;
+            double size=.85+(seed%7)*.05,rotation=(seed%16)*.392699081698724;
+            double x=xy[0].num()+offsets[tree][0]+(int)((seed/7)%5)-2,y=xy[1].num()+offsets[tree][1]+(int)((seed/11)%5)-2;
+            double base=terrainHeight(mesh,i*18,Vec(x,y));
+            // Authored angular crowns with a dark lower rim; placement and size depend only on plot identity.
+            for(int side=0;side<4;++side) {
+                double a=rotation+side*1.5707963267948966,b=rotation+(side+1)*1.5707963267948966;
+                double ax=x+cos(a)*1.5,ay=y+sin(a)*1.5,bx=x+cos(b)*1.5,by=y+sin(b)*1.5;
+                Play3DVertex footA=vertex(ax,ay,terrainHeight(mesh,i*18,Vec(ax,ay)),1,.5,.5,.48);
+                Play3DVertex footB=vertex(bx,by,terrainHeight(mesh,i*18,Vec(bx,by)),1,.5,.5,.48);
+                Play3DVertex highA=vertex(ax,ay,base+13*size,1,.5,.5,.6),highB=vertex(bx,by,base+13*size,1,.5,.5,.6);
+                mesh.push_back(footA);mesh.push_back(footB);mesh.push_back(highB);
+                mesh.push_back(footA);mesh.push_back(highB);mesh.push_back(highA);
+            }
+            for(int side=0;side<4;++side) {
+                double a=rotation+side*1.5707963267948966,b=rotation+(side+1)*1.5707963267948966;
+                double light=cos(a-.6),shade=1.3+.45*light;
+                Play3DVertex rimA=vertex(x+cos(a)*11*size,y+sin(a)*11*size,base+20*size,0,.5,.5,shade);
+                Play3DVertex rimB=vertex(x+cos(b)*11*size,y+sin(b)*11*size,base+20*size,0,.5,.5,shade);
+                mesh.push_back(vertex(x,y,base+(30+seed%3)*size,0,.5,.5,shade));mesh.push_back(rimA);mesh.push_back(rimB);
+                shade=.45+.15*light;rimA.shade=rimB.shade=(float)shade;
+                mesh.push_back(vertex(x,y,base+10*size,0,.5,.5,shade));mesh.push_back(rimB);mesh.push_back(rimA);
+            }
+        }
+    }
+    report["forest_plots"]=forestPlots;report["forest_vertices"]=(unsigned)mesh.size()-terrainCount;
     // Own simple upright markers; original Lua city banners/unit flags remain the interactive UI.
     for(size_t i=0;i<plots["plots"].a.size();++i) {
         const J &p=plots["plots"][i];if(!p["visible"].boolean()) continue;
@@ -197,9 +246,7 @@ J Play3D::world(const J &cube) const {
     for(int i=0;i<3;++i) if(cube[i].type!=J::Number || !_finite(cube[i].num()) || fabs(cube[i].num())>2048) return J();
     J grid=c6Grid(c6RoundCube(cube));int x=(int)grid[0].num(),y=(int)grid[1].num(),w=(int)snapshot["width"].num(),h=(int)snapshot["height"].num();
     if(x<0 || x>=w || y<0 || y>=h) return J();
-    J xy=c6WorldXY(basis,cube);double z=0;size_t first=(size_t(y)*w+x)*18;
-    for(size_t i=first;i<first+18;i+=3) {const Play3DVertex &a=mesh[i],&b=mesh[i+1],&c=mesh[i+2];double u,v;
-        if(barycentric(Vec(xy[0].num(),xy[1].num()),Vec(a.x,a.y),Vec(b.x,b.y),Vec(c.x,c.y),u,v)) {z=u*a.z+v*b.z+(1-u-v)*c.z;break;}}
+    J xy=c6WorldXY(basis,cube);double z=terrainHeight(mesh,(size_t(y)*w+x)*18,Vec(xy[0].num(),xy[1].num()));
     return numbers(xy[0].num(),xy[1].num(),z,1);
 }
 Vec Play3D::screen(int x,int y) const {
@@ -374,7 +421,7 @@ void Play3D::tick(LuaHost &host) {
 void Play3D::draw(Renderer &r) {
     if(!ready) return;require(viewport.x==r.width && viewport.y==r.height,"Play3D viewport changed");
     if(dirty) {
-        release(vertices);require(mesh.size()<=size_t(512)*512*90,"Play3D bounded mesh");
+        release(vertices);require(mesh.size()<=size_t(512)*512*282,"Play3D bounded mesh");
         D3D11_BUFFER_DESC b={};b.ByteWidth=(UINT)(mesh.size()*sizeof(Play3DVertex));b.Usage=D3D11_USAGE_IMMUTABLE;b.BindFlags=D3D11_BIND_VERTEX_BUFFER;
         D3D11_SUBRESOURCE_DATA data={};data.pSysMem=&mesh[0];hr(r.device->CreateBuffer(&b,&data,&vertices),"surface vertices");dirty=false;
     }

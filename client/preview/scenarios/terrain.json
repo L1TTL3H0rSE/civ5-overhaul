@@ -24,7 +24,8 @@
       "TERRAIN_TUNDRA": 3,
       "TERRAIN_SNOW": 4,
       "TERRAIN_COAST": 5,
-      "TERRAIN_OCEAN": 6
+      "TERRAIN_OCEAN": 6,
+      "FEATURE_FOREST": 5
     },
     "plots": [
       {"index":0,"x":0,"y":0,"visible":false,"revealed":false},
@@ -48,9 +49,9 @@
       {"index":18,"x":0,"y":2,"visible":false,"revealed":false},
       {"index":19,"x":1,"y":2,"visible":true,"revealed":true,"terrain":0,"plot_type":1,"resource":-1,"feature":-1,"units":[]},
       {"index":20,"x":2,"y":2,"visible":true,"revealed":true,"terrain":1,"plot_type":1,"resource":-1,"feature":-1,"units":[],"city":{"owner":0,"name":"Synthetic city"}},
-      {"index":21,"x":3,"y":2,"visible":true,"revealed":true,"terrain":2,"plot_type":1,"resource":-1,"feature":-1,"units":[]},
+      {"index":21,"x":3,"y":2,"visible":true,"revealed":true,"terrain":2,"plot_type":1,"resource":-1,"feature":5,"units":[]},
       {"index":22,"x":4,"y":2,"visible":true,"revealed":true,"terrain":3,"plot_type":1,"resource":-1,"feature":-1,"units":[]},
-      {"index":23,"x":5,"y":2,"visible":true,"revealed":true,"terrain":4,"plot_type":1,"resource":-1,"feature":-1,"units":[]},
+      {"index":23,"x":5,"y":2,"visible":true,"revealed":true,"terrain":4,"plot_type":1,"resource":-1,"feature":5,"units":[]},
       {"index":24,"x":6,"y":2,"visible":true,"revealed":true,"terrain":5,"plot_type":1,"resource":-1,"feature":-1,"units":[]},
       {"index":25,"x":7,"y":2,"visible":true,"revealed":true,"terrain":6,"plot_type":1,"resource":-1,"feature":-1,"units":[]},
       {"index":26,"x":8,"y":2,"visible":false,"revealed":false},
@@ -74,7 +75,7 @@
       {"index":44,"x":8,"y":4,"visible":false,"revealed":false},
       {"index":45,"x":0,"y":5,"visible":false,"revealed":false},
       {"index":46,"x":1,"y":5,"visible":true,"revealed":true,"terrain":0,"plot_type":2,"resource":-1,"feature":-1,"units":[]},
-      {"index":47,"x":2,"y":5,"visible":true,"revealed":true,"terrain":1,"plot_type":2,"resource":-1,"feature":-1,"units":[]},
+      {"index":47,"x":2,"y":5,"visible":true,"revealed":true,"terrain":1,"plot_type":2,"resource":-1,"feature":5,"units":[]},
       {"index":48,"x":3,"y":5,"visible":true,"revealed":true,"terrain":2,"plot_type":2,"resource":-1,"feature":-1,"units":[]},
       {"index":49,"x":4,"y":5,"visible":true,"revealed":true,"terrain":3,"plot_type":2,"resource":-1,"feature":-1,"units":[]},
       {"index":50,"x":5,"y":5,"visible":true,"revealed":true,"terrain":4,"plot_type":2,"resource":-1,"feature":-1,"units":[]},
