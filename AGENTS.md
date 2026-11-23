@@ -2,6 +2,8 @@
 
 ## Текущая работа
 
+2026-11-23: [Visible settlements in playable 3D](docs/plans/2026-11-23-playable-settlements.md). Iterate on the public coastal and hillside scene and the private T130 preview. Check possible overlap with the original city banner before the consolidated game run.
+
 2026-11-23: [3D map and preview handoff](docs/plans/2026-11-23-playable-map-readability.md). T130 has accepted yield sizing, visible forests and viewport-scaled starting zoom. The original Rome banner and Warrior selection work on `3b32334`. Use the [standalone D3D11 preview](client/preview/README.md) for terrain and framing iterations and the real client for original HUD, input and gameplay.
 
 2026-11-23: the [x64 playthrough and local launch command](docs/plans/2026-11-17-overnight-playable-x64.md) record the accepted CL30 R2 playable 3D cycle. The original menus, M and right-click movement, required choices, T130 save and fresh same-mode reload work on the qualified client at `bd59c26`. The corrected C5z driver at `dbd7648` passed its 19 admission checks. The ordinary player launcher also advanced to T131, saved separately and reloaded T131 in a fresh process. The owner resumed local execution on November 22. Keep one heavy workload at a time.
