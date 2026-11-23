@@ -169,6 +169,12 @@ void cameraDeliverySelfTest() {
     host.providerState["loaded_state"]["render_mode"]=0;surface.publish(host);
     host.providerState["loaded_state"]["render_mode"]=1;surface.publish(host);
     require(host.evaluate(root,"return views").num()==5,"returning from strategic view republishes the ordinary HUD camera");
+    host.ui.root->initialized=true;
+    Node *manager=ui.create(parseXml("<Context ID='ResourceDeliveryFixture'/>"));manager->source="resourceiconmanager.xml";manager->initialized=true;
+    host.evaluate(manager,"Events.SerialEventRawResourceIconCreated.Add(function()end);Events.SerialEventRawResourceIconDestroyed.Add(function()end);return nil");
+    host.evaluate(root,"lateViews=0;Events.CameraViewChanged.Add(function()lateViews=lateViews+1 end);return nil");
+    surface.finishUIInitialization(host);surface.finishUIInitialization(host);
+    require(host.evaluate(root,"return {views,lateViews}").dump()=="[6,1]","original InGame subscriber initialization gets exactly one fresh HUD view");
 }
 void scaledYieldSelfTest() {
     Play3D surface;surface.viewport=Vec(1280,720);surface.prepare(fixture(),c6WorldBasis(5,5,false));

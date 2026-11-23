@@ -124,8 +124,9 @@ requests then reuse CP's bounded current set without requiring camera motion.
 
 The retained native23 profile/callback readback has two camera subscribers:
 the CP tracker consumes the matrix, and the mounted EUI PlotHelpManager resets
-its tooltip timer without reading arguments. The installed optional IGE editor
-also ignores arguments when it registers its mouse refresh callback. Mod code
+its tooltip timer without reading arguments. The installed optional IGE editor's
+mouse refresh callback tests the first argument's truthiness rather than matrix
+entries; both the previous view and HUD payload are truthy tables. Mod code
 that subscribes in this mode must use the documented HUD ratios, or use the
 separate authoritative view/projection for rendering or projection calculations.
 
