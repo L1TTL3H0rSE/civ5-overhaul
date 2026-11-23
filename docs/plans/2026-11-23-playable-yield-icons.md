@@ -1,0 +1,11 @@
+# Restore tile yields on the stationary 3D map
+
+Status: `active`. In the real Rome T130 client, switching Yield Icons off hides food and production. Switching it on persists the correct preference, but the map stays visually identical to the off frame. The game journal recorded `Lua trace table too large`. See the [terrain integration](2026-11-23-connected-relief.md) and its original before, off and restored images.
+
+The original Community Patch camera script returned 19,588 plot indexes when its YieldIconManager requested the current view. Replaying the original Lua on the recorded camera reproduced the large table. Its diagnostic conversion failed before the responder could deliver it. The 3D camera payload also led the original camera script to describe the whole map. These are two separate defects in the same player action.
+
+Keep the original Lua, the authoritative render and picking camera, and VP visibility. The Lua host owner preserves large tables for their actual subscribers while bounding diagnostic output. The 3D owner supplies the original camera consumer with a view derived from the current projection and invalidates its cached viewport when the camera changes. Reuse the existing CPU self-tests and the original Lua replay. Include stationary, moved and zoomed views and large or sparse tables. Independently review the two changes and assemble one candidate for the client.
+
+Load a visible Roman city through the ordinary menu. Capture the settled map with yields on, then off, then on again without moving the camera. Confirm that the tile glyphs disappear and return while resources, fog, city banners and selection stay correct. Check the native state, saved preferences, game journal and normal exit. Record what was observed at game scale before making a performance claim. Use the existing C5z cycle for movement, decisions, save and fresh reload. Distribute the ordinary player entry with its accepted build and separate human saves.
+
+The reviewed Lua-host fix is `38e56cf`. The reproduction and source review are in `E:/civ5-overnight-20261123/yield-refresh-diagnostic`. Native execution of the new regression and visual restoration in the corrected client remain open.
