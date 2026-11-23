@@ -1,6 +1,6 @@
 # Readable terrain in playable 3D
 
-Status: `active`. The T130 yield fix is accepted in the client. The standalone terrain preview and its first forest scenario are accepted. Forests and the new starting camera are awaiting integration acceptance in the game.
+Status: `done`. The standalone terrain preview, the T130 yield fix, visible forests and the new starting camera are accepted. The game check covers the original HUD, city and unit selection at T130.
 
 The accepted x64 client can load the Roman T130 checkpoint, advance to T131 and reload. In the accepted T130 frame, tile yield images cover much of the visible terrain. The player profile enables yields and resources. Preserve both preferences, the original HUD and the native visibility and selection rules.
 
@@ -32,4 +32,14 @@ The local T130 scenario already includes all 19,588 cells, with current terrain 
 
 The first new feature was developed in the standalone preview. [Forest candidate `3b32334`](https://github.com/L1TTL3H0rSE/civ5-overhaul/commit/3b32334aa9cdc495403542393f755aead9ec672a) draws authored trees on the 23 visible forest plots of T130. Two visual iterations used the same private scene. The second one separates the lit crowns from the ground. Picking, preset camera matrices and the underlying terrain remained consistent with the baseline. An independent reviewer accepted the full frame and close view. Two full-resolution Rome views took 6.80 seconds together, with 497 MiB peak process commit. On this PC the latest preview and the Rome shortcut are in `E:/civ5-overnight-20261123/forest-preview/app`; captures and the independent review are in the parent directory.
 
-The same candidate sets initial zoom by viewport height, giving 2.944 at a height of 2120 pixels. The preview verified initialization and the existing explicit presets. The next game integration check is one original-menu T130 load on that consolidated candidate: inspect the initial framing, forest geometry, city and unit selection with the HUD, and fog. Until then, the accepted game launcher continues to use `3879890`.
+## Forests in the playable client
+
+The full x64 client built from `3b32334` passed the existing qualification with the previously recorded strategic-view failures and partial M1/M2 coverage. The component review is in `E:/civ5-overnight-20261123/forest-game21/qualification/independent-final-qualification-review.json`.
+
+One original-menu T130 load produced the first game frame before any camera input. Three Roman unit anchors measured 1.963 times the old scale, matching initial zoom 2.944 at 2120 pixels. The full frame shows tree crowns, hills, yields, resources and the fog boundary under the original HUD. Rome's banner opened the original CityView with six citizens and Archer production. Return restored WorldView. Clicking the Warrior at (68,31) selected native unit 1002 and displayed its original unit panel. The game exited normally at T130. The screenshots and native evidence are in `E:/civ5-overnight-20261123/forest-t130-21-01`.
+
+The frozen capture helper reported a failure. It expected the city title among clickable controls and allowed only one native city-selection command. The original screen displayed the title and automatically sent its standard citizen refresh on entry. Both native requests succeeded. The native observations after both calls matched the accepted T130 bytes. The original checkpoint and its isolated copy were preserved.
+
+Independent game acceptance is in `E:/civ5-overnight-20261123/forest-t130-21-01/independent-forest-game-review.json`. The same run supplies the startup, CityView, Warrior and exit evidence. The earlier full turn/save/reload acceptance remains associated with its recorded build.
+
+To play this build on the owner's PC, run `& 'E:/civ5-overnight-20261123/forest-player/Play-T130.ps1'` in PowerShell and open Single Player → Load Game. This entry has its own T130 and T131 copies and uses the qualified executable without the capture flag. The launcher passed `-CheckOnly` and both saves and the deployed binary were verified.
