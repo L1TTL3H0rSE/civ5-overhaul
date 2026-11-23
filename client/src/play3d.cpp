@@ -24,6 +24,7 @@ bool barycentric(Vec p,Vec a,Vec b,Vec c,double &u,double &v) {
     v=((c.y-a.y)*(p.x-c.x)+(a.x-c.x)*(p.y-c.y))/d;
     return u>=-1e-7 && v>=-1e-7 && u+v<=1+1e-7;
 }
+#ifndef CIV5_TERRAIN_PREVIEW
 void resourceEvent(LuaHost &host,const char *name,const J &args) {
     size_t first=host.calls.a.size();host.dispatchEvent(name,args);
     for(size_t i=first;i<host.calls.a.size();++i) if(host.calls[i]["event"].str()==name)
@@ -35,6 +36,7 @@ void resourceNodes(Node *node,std::set<Node *> &live) {
     for(size_t i=0;i<node->children.size();++i) resourceNodes(node->children[i],live);
     for(size_t i=0;i<node->chrome.size();++i) resourceNodes(node->chrome[i],live);
 }
+#endif
 // Restore every D3D slot this pass changes, including shader class instances.
 struct Saved {
     ID3D11DeviceContext *c;ID3D11RenderTargetView *targets[8];ID3D11DepthStencilView *depth;
@@ -231,6 +233,7 @@ void Play3D::focusPlot(int x,int y) {
     J xy=c6WorldXY(basis,c6Cube(x,y));focus=Vec(xy[0].num(),xy[1].num());cameraUpdate();
 }
 void Play3D::wheel(int delta) {zoom=std::max(.375,std::min(6.,zoom*(delta>0?1.25:.8)));cameraUpdate();}
+#ifndef CIV5_TERRAIN_PREVIEW
 void Play3D::rememberAnchor(Node *n) {
     if(creatingResource.type==J::Object && n->owner && basename(n->owner->source)=="resourceiconmanager.xml")
         resourceAnchors[n]=creatingResource;
@@ -353,18 +356,21 @@ void Play3D::publish(LuaHost &host) {
     }
     host.providerState["play3d_status"]=report;
 }
+#endif
 void Play3D::pan(Vec distance) {
     if(!ready) return;
     focus.x+=distance.x;focus.y+=distance.y;
     J lo=c6WorldXY(basis,c6Cube(0,0)),hi=c6WorldXY(basis,c6Cube((int)snapshot["width"].num()-1,(int)snapshot["height"].num()-1));
     focus.x=std::max(lo[0].num(),std::min(hi[0].num(),focus.x));focus.y=std::max(lo[1].num(),std::min(hi[1].num(),focus.y));cameraUpdate();
 }
+#ifndef CIV5_TERRAIN_PREVIEW
 void Play3D::tick(LuaHost &host) {
     double now=GetTickCount64()/1000.,dt=lastTime?std::min(.1,now-lastTime):0;lastTime=now;
     const J &motion=host.providerState["c5v_camera_motion"];
     double dx=motion["Right"].boolean()-motion["Left"].boolean(),dy=motion["Forward"].boolean()-motion["Back"].boolean();
     if(ready && (dx || dy)) pan(Vec(dx*dt*500/zoom,dy*dt*500/zoom));
 }
+#endif
 void Play3D::draw(Renderer &r) {
     if(!ready) return;require(viewport.x==r.width && viewport.y==r.height,"Play3D viewport changed");
     if(dirty) {
@@ -380,7 +386,9 @@ void Play3D::draw(Renderer &r) {
     c->PSSetShaderResources(0,1,&texture);c->PSSetSamplers(0,1,&sampler);c->Draw(drawCount(),0);
 }
 unsigned Play3D::drawCount() const {return ready?(gridVisible?(unsigned)mesh.size():gridStart):0;}
+#ifndef CIV5_TERRAIN_PREVIEW
 J play3dWorldTuple(LuaHost &host,const J &cube) {return active && host.providerState["play3d"].boolean()?active->world(cube):J();}
+#endif
 J play3dSnapshotGeneration(const J &effects,bool pending,const J &viewer) {
     J generation=numbers((double)effects["cl5_commands"].a.size(),(double)effects["cl8_continuations"].a.size());
     generation.add(pending);generation.add(viewer["player"]);generation.add(viewer["team"]);generation.add(viewer["turn"]);return generation;

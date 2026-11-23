@@ -75,7 +75,7 @@ def main():
                 '/DWINVER=0x0601', '/D_WIN32_WINNT=0x0601', '-Wno-deprecated-declarations',
                 source, '/Fo' + str(obj)]
             if args.target == 'preview':
-                command.append('/Gy')  # Discard uncalled game/UI functions from the shared renderer units.
+                command += ['/Gy', '/DCIV5_TERRAIN_PREVIEW']
             old = previous.get('objects', {}).get(source.stem, {})
             reusable = (same_headers and old.get('argv') == list(map(str, command)) and obj.exists() and
                 old.get('sha256') == sha(obj) and old.get('source_sha256') == report['inputs'][str(source.relative_to(here))] and

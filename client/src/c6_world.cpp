@@ -101,6 +101,7 @@ J c6Anchor(const J &candidates,const J &viewport,const J &extents) {
     const J &p=candidates[last<0 ? candidates.a.size()-1 : last];J out=J::object();out["culled"]=last<0;out["last_visible"]=last;
     out["screen_unrounded"]=numbers(p[0].num(),p[1].num());out["screen_position"]=numbers(halfAway(p[0].num()),halfAway(p[1].num()));return out;
 }
+#ifndef CIV5_TERRAIN_PREVIEW
 J c6StrategicAnchor(const J &world,const J &projection) {
     const J &cal=projection["calibration"];require(world.a.size()>=3 && cal["scale"].a.size()==2 && cal["offset"].a.size()==2,"MEASURE-C6H-BASIS: strategic world calibration unavailable");
     require(cal["scale"][0].num()!=0 && cal["scale"][1].num()!=0,"C6 nonzero strategic calibration");
@@ -110,6 +111,7 @@ J c6StrategicAnchor(const J &world,const J &projection) {
     J out=c6Anchor(candidates,projection["viewport"],projection["extents"]);out["visited_screen_positions"]=candidates;
     if(projection["render_in_world"].boolean()) out["render_position"]=numbers(out["screen_unrounded"][0].num(),out["screen_unrounded"][1].num(),0);return out;
 }
+#endif
 J c6Project(const J &world,const J &view,const J &projection,const J &viewport) {
     J clip=transform(world,multiply(Matrix(view),Matrix(projection)));double w=clip[3].num();require(w!=0,"C6 zero clip W");
     return numbers((1+clip[0].num()/w)*viewport[0].num()/2,(1-clip[1].num()/w)*viewport[1].num()/2,clip[2].num()/w);

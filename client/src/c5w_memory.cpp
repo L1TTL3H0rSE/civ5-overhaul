@@ -195,6 +195,7 @@ static J heaps() {
     row["outside_heaps_mb"] = mb(privateCommit - sum);
     return row;
 }
+#ifndef CIV5_TERRAIN_PREVIEW
 J c5wMemoryMark(const std::string &stage, LuaHost *lua, UI *ui, Renderer *renderer, const J *report) {
     if (!running) return J();
     J row = processRow(); row["kind"] = "mark"; row["stage"] = stage;
@@ -235,6 +236,7 @@ J c5wMemoryMark(const std::string &stage, LuaHost *lua, UI *ui, Renderer *render
     gate(row); append(row);
     return row;
 }
+#endif
 // The optional already-open stream lets the self-test force a real CRT write failure.
 static void spillHistory(J &effects,const char *name,const std::string &path,FILE *opened=NULL) {
     static std::set<std::string> uncertain;
