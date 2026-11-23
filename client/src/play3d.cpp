@@ -196,6 +196,41 @@ void Play3D::cameraUpdate() {
     // A 128-unit yield atlas cell spans 20 world units; four overlapped cells fit one 64-unit hex.
     camera["scaled_anchor_pixels_per_ui_unit"]=zoom*20./128.;
 }
+J Play3D::hudViewport() const {
+    const J &v=camera["view"],&p=camera["projection"];
+    // One hex of UI preload, plus the full authored 0..64 terrain height range; no hidden samples.
+    double left=-v[3][0].num()-1/p[0][0].num()-64,right=-v[3][0].num()+1/p[0][0].num()+64;
+    double bottom=(-1/p[1][1].num()-v[3][1].num()-64-v[2][1].num()*64)/v[1][1].num();
+    double top=(1/p[1][1].num()-v[3][1].num()+64)/v[1][1].num();
+    J origin=c6WorldXY(basis,c6Cube(0,0)),col=c6WorldXY(basis,c6Cube(1,0)),row=c6WorldXY(basis,c6Cube(0,1));
+    double dx=col[0].num()-origin[0].num(),dy=row[1].num()-origin[1].num(),odd=row[0].num()-origin[0].num();
+    double first=origin[0].num()+odd*.5;
+    // CP rounds these corners to grid coordinates: retain edge cells without wrapping into the opposite image.
+    left=std::max(left,first-dx*.125);right=std::min(right,first+(snapshot["width"].num()-1)*dx+dx*.125);
+    bottom=std::max(bottom,origin[1].num()-dy*.25);top=std::min(top,origin[1].num()+(snapshot["height"].num()-1)*dy+dy*.25);
+    require(right>left && top>bottom,"Play3D HUD viewport intersects canonical map");
+    return numbers(left,bottom,right,top);
+}
+J Play3D::hudCamera(const J &bounds) const {
+    // Original CP CameraView consumes x/z and y/z, with extents [-.45,.45] / [-.25,.275].
+    double x=.9/(bounds[2].num()-bounds[0].num()),y=.525/(bounds[3].num()-bounds[1].num());
+    double scale=1/sqrt(x*y); // Keep its fixed determinant guard stable at every zoom/viewport size.
+    J out=matrix();out[0][0]=(float)(x*scale);out[1][1]=(float)(y*scale);
+    out[2][1]=(float)(y*scale*camera["view"][2][1].num()/camera["view"][1][1].num());out[2][2]=0;
+    out[3][0]=(float)((-.45-x*bounds[0].num())*scale);
+    out[3][1]=(float)((-.25-y*bounds[1].num())*scale);out[3][2]=(float)scale;
+    return out;
+}
+J Play3D::hudVisibility(const J &bounds) const {
+    J origin=c6WorldXY(basis,c6Cube(0,0)),col=c6WorldXY(basis,c6Cube(1,0)),row=c6WorldXY(basis,c6Cube(0,1)),out=J::array();
+    for(int end=0;end<2;++end) {
+        int y=(int)floor((bounds[end*2+1].num()-origin[1].num())/(row[1].num()-origin[1].num())+.5);
+        double x=(bounds[end*2].num()-origin[0].num()-(y%2?row[0].num()-origin[0].num():0))/(col[0].num()-origin[0].num());
+        out.add(std::max(0,std::min((int)snapshot["width"].num()-1,(int)floor(x+.5))));
+        out.add(std::max(0,std::min((int)snapshot["height"].num()-1,y)));
+    }
+    for(int i=0;i<4;++i) out.add(0);return out;
+}
 void Play3D::clear() {report["ready"]=false;ready=false;mesh.clear();heights.clear();snapshot=J();resources=J::object();terrainCount=gridStart=0;dirty=resourcesDirty=true;}
 void Play3D::prepare(const J &plots,const J &worldBasis) {
     bool first=!ready;clear();
@@ -453,7 +488,9 @@ void Play3D::syncResources(LuaHost &host) {
 }
 void Play3D::finishUIInitialization(LuaHost &host) {
     require(host.ui.root && host.ui.root->initialized,"Play3D InGame initialization has not completed");
-    resourceUIReady=true;publish(host);
+    if(!resourceUIReady) {host.providerState.o.erase("play3d_camera_generation");host.providerState.o.erase("play3d_hud_camera");}
+    resourceUIReady=true;
+    publish(host);
 }
 void Play3D::publish(LuaHost &host) {
     host.providerState["play3d"]=true;
@@ -468,7 +505,13 @@ void Play3D::publish(LuaHost &host) {
         if(ready && (cameraChanged || host.providerState["sv"]["hover_deferred"].boolean())) {
             if(cameraChanged) {
                 host.providerState["play3d_camera_generation"]=camera["generation"];
-                J args=J::array();args.add(camera["view"]);host.dispatchEvent("Events.CameraViewChanged",args);
+                J bounds=hudViewport(),delivery=J::object();delivery["view"]=hudCamera(bounds);delivery["visibility"]=hudVisibility(bounds);
+                delivery["camera"]=camera["view"];delivery["projection"]=camera["projection"];delivery["viewport"]=camera["viewport"];
+                if(delivery.dump()!=host.providerState["play3d_hud_camera"].dump()) {
+                    host.providerState["play3d_hud_camera"]=delivery;
+                    J args=J::array();args.add(delivery["view"]);host.dispatchEvent("Events.CameraViewChanged",args);
+                    host.dispatchEvent("Events.VisibilityUpdated",delivery["visibility"]);
+                }
             }
             const J &input=host.providerState["native_ui"];
             if(input["num_pointers"].num()>0 && input["mouse_pos"].a.size()==2) {
@@ -478,6 +521,7 @@ void Play3D::publish(LuaHost &host) {
         }
     } else {
         host.providerState.o.erase("play3d_camera_generation");
+        host.providerState.o.erase("play3d_hud_camera");
         if(!ready) anchor(host,host.ui.root);
     }
     host.providerState["play3d_status"]=report;

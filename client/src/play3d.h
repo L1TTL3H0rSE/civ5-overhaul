@@ -21,6 +21,9 @@ class Play3D {
     std::map<Node *,J> resourceAnchors;
     double lastTime;
     void cameraUpdate();
+    J hudViewport() const;
+    J hudCamera(const J &bounds) const;
+    J hudVisibility(const J &bounds) const;
     void anchor(LuaHost &host,Node *node);
     void syncResources(LuaHost &host);
   public:
@@ -54,4 +57,5 @@ J play3dWorldTuple(LuaHost &host,const J &cube);
 J play3dSnapshotGeneration(const J &effects,bool pending,const J &viewer);
 void play3dOptions(const std::map<std::string,std::string> &args);
 void play3dSelfTest();
+void play3dCameraSelfTest(LuaHost &host);
 }

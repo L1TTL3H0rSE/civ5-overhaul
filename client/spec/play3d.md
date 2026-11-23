@@ -101,6 +101,34 @@ identity before focusing it. Ordinary mode shows one canonical map image; pan is
 bounded at map edges, including on X-wrap maps. Seam-copy rendering, animated
 models, roads/rivers/features, native materials and pixel parity are not claimed.
 
+In this authored orthographic mode, the public `CameraViewChanged` notification
+has an explicit HUD compatibility payload, rather than the raw GPU view matrix.
+The mounted original CP `CameraView.lua` divides its first two columns by its
+third column and never reads our separate projection or viewport. The adapter
+therefore derives those screen ratios from the same render camera, maps the CP
+extents `[-0.45,0.45]` and `[-0.25,0.275]` to the effective pixel window, and uses
+a constant homogeneous denominator. Its scale keeps CP's determinant guard
+stable. This is a declared client representation, not a reconstructed original
+camera. `world_anchor_3d_projection.view` / `.projection`, rendering, picks,
+world heights and measured C6 paths retain their existing matrix contracts.
+
+The effective culling window preloads 64 world units on each screen-space axis
+and includes the full authored terrain height range 0..64. It samples no hidden
+terrain. Rounded frustum corners are limited to the one canonical map image,
+including on X-wrap maps. `VisibilityUpdated` follows each delivered camera
+matrix so CP recomputes its set; its eight arguments contain the clamped grid
+rectangle followed by four zeros. Unchanged view/projection/viewport data
+suppresses repeated notifications, while original InGame initialization and
+return from strategic view each establish a fresh HUD delivery. Stationary yield
+requests then reuse CP's bounded current set without requiring camera motion.
+
+The retained native23 profile/callback readback has two camera subscribers:
+the CP tracker consumes the matrix, and the mounted EUI PlotHelpManager resets
+its tooltip timer without reading arguments. The installed optional IGE editor
+also ignores arguments when it registers its mouse refresh callback. Mod code
+that subscribes in this mode must use the documented HUD ratios, or use the
+separate authoritative view/projection for rendering or projection calculations.
+
 `--c6-surface-snapshot` remains the separately qualified measured diagnostic. It
 still refuses play and still requires its original save, legal phase, visibility,
 viewport and input receipts. Play3D never reads its height table or surface file.
@@ -129,6 +157,15 @@ window and compiles no shaders. It is not evidence of a GPU render.
 The preview's existing `--self-test` also checks uniform mountain/hill plateaus,
 mixed slope lighting, water/fog/unexplored boundaries, canonical X-wrap edges,
 single-cell and maximum-width narrow maps, and tree/building grounding.
+The ordinary CPU entry also checks HUD event deduplication and unchanged camera
+ownership. The full self-test additionally runs the installed, unmodified CP
+camera source with map/grid/timer fixtures and real host event publication:
+initial and stationary requests, pan, near/far zoom, viewport changes, and
+canonical boundaries on wrapping and nonwrapping maps. All fixture terrain is
+unexplored; visible-centre checks use the declared possible height range without
+inferring hidden terrain. No CP source is bundled. Hosts without that undeclared
+private source retain the ordinary math/delivery tests; a declared missing or
+changed source fails instead of substituting a fixture implementation.
 
 Remote visual/game acceptance: launch the normal game with `--play-3d`; inspect
 land, mountain, hill and water textures; verify unit/city banners track pan, zoom

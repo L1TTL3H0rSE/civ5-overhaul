@@ -144,6 +144,32 @@ void hoverCallbacksSelfTest() {
         "idle hover must not remain deferred: marker="+sv["hover_deferred"].dump());
     require(ui.missing.a.empty(),"hover scheduling fixture preserves clean diagnostics");
 }
+void cameraDeliverySelfTest() {
+    Vfs v("","","client/spec");UI ui(v,1280,720,1,false);LuaHost host(ui);
+    Node *root=ui.create(parseXml("<Context ID='Play3DCameraDelivery'/>"));
+    host.evaluate(root,"views=0;bounds=0;timerResets=0;Events.CameraViewChanged.Add(function(v) views=views+1;view=v end);"
+        "Events.CameraViewChanged.Add(function() timerResets=timerResets+1 end);"
+        "Events.VisibilityUpdated.Add(function(...) bounds=bounds+1;visibility={...} end);return nil");
+    Play3D surface;surface.viewport=Vec(1280,720);surface.prepare(fixture(),c6WorldBasis(5,5,false));
+    host.providerState["loaded_state"]["render_mode"]=1;host.providerState["native_ui"]["num_pointers"]=0;
+    std::string authoritative=surface.camera.dump();surface.publish(host);surface.publish(host);
+    require(surface.camera.dump()==authoritative && host.providerState["world_anchor_3d_projection"].dump()==authoritative &&
+        host.evaluate(root,"return {views,bounds,timerResets}").dump()=="[1,1,1]","Play3D one initial HUD pair preserves the authoritative camera");
+    J adapted=host.evaluate(root,"return view"),visibility=host.evaluate(root,"return visibility");
+    require(adapted.dump()!=surface.camera["view"].dump() && adapted[0][2].num()==0 && adapted[1][2].num()==0 &&
+        fabs(adapted[0][0].num()*adapted[1][1].num()-1)<.0001 && visibility.a.size()==8,
+        "Play3D HUD uses explicit orthographic ratios with stable determinant and bounded visibility payload");
+    for(int i=0;i<4;++i) require(visibility[i].num()>=0 && visibility[i].num()<=4,"Play3D HUD bounds stay on the canonical map");
+    surface.focusPlot(2,2);surface.publish(host);
+    require(host.evaluate(root,"return views").num()==1,"unchanged LookAt generation does not duplicate the HUD view");
+    surface.pan(Vec(10,0));surface.publish(host);surface.wheel(1);surface.publish(host);
+    surface.viewport=Vec(1920,1080);surface.focusPlot(2,2);surface.publish(host);
+    require(host.evaluate(root,"return {views,bounds,timerResets}").dump()=="[4,4,4]",
+        "Play3D pan, zoom and backbuffer viewport changes each invalidate the original HUD once");
+    host.providerState["loaded_state"]["render_mode"]=0;surface.publish(host);
+    host.providerState["loaded_state"]["render_mode"]=1;surface.publish(host);
+    require(host.evaluate(root,"return views").num()==5,"returning from strategic view republishes the ordinary HUD camera");
+}
 void scaledYieldSelfTest() {
     Play3D surface;surface.viewport=Vec(1280,720);surface.prepare(fixture(),c6WorldBasis(5,5,false));
     for(int dpi=1;dpi<=2;++dpi) {
@@ -197,6 +223,7 @@ void scaledYieldSelfTest() {
 }
 void play3dSelfTest() {
     hoverCallbacksSelfTest();
+    cameraDeliverySelfTest();
     scaledYieldSelfTest();
     Play3D surface;surface.viewport=Vec(1280,720);J basis=c6WorldBasis(5,5,false),s=fixture();surface.prepare(s,basis);
     require(surface.report["terrain_vertices"].num()==25*18 && surface.drawCount()==25*18 &&
@@ -288,5 +315,67 @@ void play3dSelfTest() {
     args["--c6-surface-snapshot"]="fixture";bool rejected=false;try {play3dOptions(args);}catch(const std::exception &) {rejected=true;}
     require(rejected,"Play3D cannot widen diagnostic snapshot");
     resourceCallbacksSelfTest(surface);
+}
+void play3dCameraSelfTest(LuaHost &base) {
+    const std::string path="mods/(1) Community Patch/Core Files/New UI/CameraView.lua";
+    DWORD attributes=GetFileAttributesW(wide(base.ui.vfs.physical(path)).c_str());
+    if(attributes==INVALID_FILE_ATTRIBUTES) {
+        require(!base.ui.vfs.profile["source_hashes"].has(path),"declared original CP camera source unavailable");
+        return; // The ordinary CPU math/delivery tests also run without installed private UI sources.
+    }
+    Bytes bytes=base.ui.vfs.read(path);
+    require(hash(bytes)=="41eb8a8ec9feeb2a0c1f0f26cf4b5c5506e353fa5e0b103b033cafee39c06dc3","Play3D HUD adapter requires the reviewed original CP camera contract");
+    for(int wrap=0;wrap<2;++wrap) {
+        J plots=J::object();plots["width"]=166;plots["height"]=118;plots["wrap_x"]=wrap!=0;plots["wrap_y"]=false;
+        plots["capital"]=parseJson("{\"x\":65,\"y\":33}");plots["plots"]=J::array();
+        for(int i=0;i<166*118;++i) {
+            J p=J::object();p["index"]=i;p["x"]=i%166;p["y"]=i/166;p["visible"]=p["revealed"]=false;plots["plots"].add(p);
+        }
+        J basis=c6WorldBasis(166,118,wrap!=0),points=J::array();
+        points.add(c6WorldXY(basis,c6Cube(0,0)));points.add(c6WorldXY(basis,c6Cube(1,0)));points.add(c6WorldXY(basis,c6Cube(0,1)));
+        std::string coordinates=points.dump();std::replace(coordinates.begin(),coordinates.end(),'[','{');std::replace(coordinates.begin(),coordinates.end(),']','}');
+        Vfs v("","","client/spec");UI ui(v,3834,2120,1,false);LuaHost host(ui);
+        Node *context=ui.create(parseXml("<Context ID='OriginalCPCamera'/>"));
+        std::string setup="include=function()end;Map={IsWrapX=function()return "+std::string(wrap?"true":"false")+
+            " end,IsWrapY=function()return false end,GetGridSize=function()return 166,118 end};local points="+coordinates+
+            ";GridToWorld=function(x,y)return unpack(points[y==1 and 3 or x==1 and 2 or 1])end;"
+            "CPK={Util={Timer={New=function(opts)opts.onReady({CreateTask=function(self,task)ContextPtr.CameraTick=task.callback end})end}}};"
+            "ContextPtr.InView={};LuaEvents.PlotEnterView.Add(function(i)ContextPtr.InView[i]=true end);"
+            "LuaEvents.PlotLeaveView.Add(function(i)ContextPtr.InView[i]=nil end);"
+            "LuaEvents.RespondViewPlots.Add(function(caller,plots)if caller=='play3d-test' then local n=0;"
+            "for i,v in pairs(plots)do assert(v==true);n=n+1 end;ContextPtr.ResponseCount=n end end);";
+        host.evaluate(context,setup+std::string(bytes.begin(),bytes.end())+"\nreturn nil");
+        Play3D surface;surface.viewport=Vec(3834,2120);surface.zoom=play3dInitialZoom(2120);surface.prepare(plots,basis);
+        host.providerState["loaded_state"]["render_mode"]=1;host.providerState["native_ui"]["num_pointers"]=0;
+        auto update=[&]() {
+            std::string before=surface.camera.dump();surface.publish(host);host.evaluate(context,"ContextPtr.CameraTick();return nil");
+            require(surface.camera.dump()==before && host.providerState["world_anchor_3d_projection"].dump()==before,"original CP delivery cannot change render/picking camera");
+            J expected=J::array();const J &v=surface.camera["view"],&p=surface.camera["projection"];
+            for(int i=0;i<166*118;++i) {
+                const Play3DVertex &at=surface.mesh[i*18];double x=(at.x+v[3][0].num())*p[0][0].num();bool in=false;
+                const double heights[]={0,5,25,64};
+                for(double height:heights) {double y=(at.y*v[1][1].num()+height*v[2][1].num()+v[3][1].num())*p[1][1].num();in=in || (fabs(x)<=1 && fabs(y)<=1);}
+                if(in) expected.add(i);
+            }
+            std::string ids=expected.dump();ids[0]='{';ids[ids.size()-1]='}';
+            require(host.evaluate(context,"for _,i in ipairs("+ids+")do assert(ContextPtr.InView[i], 'visible own-camera centre missing')end;return true").boolean(),
+                "original CP culling retains every on-screen centre at all authored terrain heights");
+            return host.evaluate(context,"return CountViewportPlots()").num();
+        };
+        double count=update();require(count>=349 && count<1000,"original CP initial own viewport is bounded rather than the entire 19588-plot map");
+        size_t events=host.effects["events"].a.size();surface.publish(host);surface.publish(host);
+        require(host.effects["events"].a.size()==events,"stationary own camera does not deliver duplicate per-frame views");
+        host.evaluate(context,"LuaEvents.RequestViewPlots('play3d-test');ContextPtr.CameraTick();return nil");
+        require(host.evaluate(context,"return ContextPtr.ResponseCount").num()==count,"stationary yield request receives the original CP current viewport without camera motion");
+        surface.pan(Vec(640,480));update();surface.wheel(1);update();
+        surface.zoom=.375;surface.focusPlot(65,33);update();surface.zoom=6;surface.focusPlot(65,33);update();
+        surface.viewport=Vec(1024,2048);surface.focusPlot(65,33);update();
+        surface.viewport=Vec(1280,720);surface.focusPlot(0,60);update();
+        require(host.evaluate(context,"for i in pairs(ContextPtr.InView)do assert(i%166<20)end;return true").boolean(),"canonical left edge does not cull through X-wrap into the far image");
+        surface.focusPlot(165,60);update();
+        require(host.evaluate(context,"for i in pairs(ContextPtr.InView)do assert(i%166>145)end;return true").boolean(),"canonical right edge does not cull through X-wrap into the far image");
+        require(surface.snapshot.dump()==plots.dump() && surface.heights[65+33*166]==0 && host.effects["cl5_commands"].a.empty() && ui.missing.a.empty(),
+            "viewport geometry uses no hidden terrain facts, native orders or unresolved UI callbacks");
+    }
 }
 }

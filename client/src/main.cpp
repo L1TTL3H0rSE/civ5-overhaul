@@ -194,6 +194,7 @@ int main(int argc, char **argv) {
                 coldLua.evaluate(postChild,"ContextPtr:ClearUpdate(); return nil");
                 c4lQueryObservationSelfTest(coldLua,cold);
                 c6CameraSelfTest(coldLua);
+                play3dCameraSelfTest(coldLua);
                 playMapControlsSelfTest(coldLua);
                 playPathfinderSelfTest(coldLua,cold);
             }
