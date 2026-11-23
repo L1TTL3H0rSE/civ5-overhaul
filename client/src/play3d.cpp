@@ -31,6 +31,40 @@ double terrainHeight(const std::vector<Play3DVertex> &mesh,size_t first,Vec poin
     }
     return 0;
 }
+void quad(std::vector<Play3DVertex> &mesh,Play3DVertex a,Play3DVertex b,Play3DVertex c,Play3DVertex d) {
+    mesh.push_back(a);mesh.push_back(b);mesh.push_back(c);mesh.push_back(a);mesh.push_back(c);mesh.push_back(d);
+}
+Play3DVertex townVertex(double x,double y,double localX,double localY,double angle,double z,int material,double shade) {
+    return vertex(x+localX*cos(angle)-localY*sin(angle),y+localX*sin(angle)+localY*cos(angle),z,material,.5,.5,shade);
+}
+void townBuilding(std::vector<Play3DVertex> &mesh,size_t terrain,double x,double y,double angle,double width,double length,double wall,double roof,bool civic) {
+    const double dx[4]={-1,1,1,-1},dy[4]={-1,-1,1,1};
+    Play3DVertex feet[4],eaves[4];double base=0;
+    for(int k=0;k<4;++k) {
+        feet[k]=townVertex(x,y,dx[k]*width*.5,dy[k]*length*.5,angle,0,4,1);
+        double z=terrainHeight(mesh,terrain,Vec(feet[k].x,feet[k].y));feet[k].z=(float)z;base=std::max(base,z);
+    }
+    // Level eaves above the highest footprint corner; each wall foot follows the actual terrain.
+    for(int k=0;k<4;++k) eaves[k]=vertex(feet[k].x,feet[k].y,base+wall,4,.5,.5,1);
+    for(int k=0;k<4;++k) {
+        int next=(k+1)%4;double shade=k==0?.88:k==1?.68:k==2?.75:1.02;
+        Play3DVertex a=feet[k],b=feet[next],c=eaves[next],d=eaves[k];a.shade=b.shade=c.shade=d.shade=(float)shade;
+        quad(mesh,a,b,c,d);
+    }
+    Play3DVertex front=townVertex(x,y,0,-length*.5,angle,base+wall+roof,4,.88),back=townVertex(x,y,0,length*.5,angle,base+wall+roof,4,.75);
+    mesh.push_back(eaves[0]);mesh.push_back(eaves[1]);mesh.push_back(front);
+    mesh.push_back(eaves[2]);mesh.push_back(eaves[3]);mesh.push_back(back);
+    // Two planar roof slopes share a real ridge, with warm existing desert material and directional light.
+    for(int side=0;side<2;++side) {
+        Play3DVertex a=eaves[side?1:0],b=eaves[side?2:3],c=back,d=front;
+        double shade=side?.62:1.12;
+        a=vertex(a.x,a.y,a.z,2,.5,.5,shade);b=vertex(b.x,b.y,b.z,2,.5,.5,shade);
+        c=vertex(c.x,c.y,c.z,2,.5,.5,shade);d=vertex(d.x,d.y,d.z,2,.5,.5,shade);quad(mesh,a,b,c,d);
+    }
+    if(civic) quad(mesh,townVertex(x,y,-1.6,-length*.5-.05,angle,base+.2,8,.6),
+        townVertex(x,y,1.6,-length*.5-.05,angle,base+.2,8,.6),townVertex(x,y,1.6,-length*.5-.05,angle,base+6,8,.6),
+        townVertex(x,y,-1.6,-length*.5-.05,angle,base+6,8,.6));
+}
 #ifndef CIV5_TERRAIN_PREVIEW
 void resourceEvent(LuaHost &host,const char *name,const J &args) {
     size_t first=host.calls.a.size();host.dispatchEvent(name,args);
@@ -181,10 +215,12 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
         ++forestPlots;
         J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));
         const double offsets[4][2]={{-12,-8},{10,-10},{13,10},{-10,12}};
-        for(int tree=0;tree<4;++tree) {
+        for(int tree=0;tree<(p.has("city")?1:4);++tree) {
             unsigned seed=(unsigned)p["x"].num()*37+(unsigned)p["y"].num()*101+tree*17;
             double size=.85+(seed%7)*.05,rotation=(seed%16)*.392699081698724;
-            double x=xy[0].num()+offsets[tree][0]+(int)((seed/7)%5)-2,y=xy[1].num()+offsets[tree][1]+(int)((seed/11)%5)-2;
+            double x=xy[0].num()+(p.has("city")?-18:offsets[tree][0]+(int)((seed/7)%5)-2);
+            double y=xy[1].num()+(p.has("city")?13:offsets[tree][1]+(int)((seed/11)%5)-2);
+            if(p.has("city")) size=.65;
             double base=terrainHeight(mesh,i*18,Vec(x,y));
             // Authored angular crowns with a dark lower rim; placement and size depend only on plot identity.
             for(int side=0;side<4;++side) {
@@ -208,13 +244,24 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
         }
     }
     report["forest_plots"]=forestPlots;report["forest_vertices"]=(unsigned)mesh.size()-terrainCount;
-    // Own simple upright markers; original Lua city banners/unit flags remain the interactive UI.
+    unsigned townStart=(unsigned)mesh.size(),cityPlots=0;
+    // Authored settlement silhouettes only; native buildings, era and ownership are not inferred.
+    for(size_t i=0;i<plots["plots"].a.size();++i) {
+        const J &p=plots["plots"][i];if(!p["visible"].boolean() || !p.has("city")) continue;
+        ++cityPlots;J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));double x=xy[0].num(),y=xy[1].num();
+        townBuilding(mesh,i*18,x+17,y-10,.55,10,11,19,7,true);
+        townBuilding(mesh,i*18,x-14,y-12,-.45,10,11,7,4,false);
+        townBuilding(mesh,i*18,x,y-10,.35,8,9,9,4,false);
+        townBuilding(mesh,i*18,x-1,y+9,-.35,9,11,7,4,false);
+    }
+    report["city_plots"]=cityPlots;report["city_vertices"]=(unsigned)mesh.size()-townStart;
+    // Original Lua city banners/unit flags remain the interactive UI; unit markers retain their shape.
     for(size_t i=0;i<plots["plots"].a.size();++i) {
         const J &p=plots["plots"][i];if(!p["visible"].boolean()) continue;
         J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));
-        int markers=p.has("city")?1:std::min(3,(int)p["units"].a.size());
+        int markers=p.has("city")?0:std::min(3,(int)p["units"].a.size());
         for(int n=0;n<markers;++n) {
-            double x=xy[0].num()+n*9,y=xy[1].num(),z=heights[i],radius=p.has("city")?11:5,top=p.has("city")?25:18;
+            double x=xy[0].num()+n*9,y=xy[1].num(),z=heights[i],radius=5,top=18;
             for(int k=0;k<4;++k) {
                 double a=k*1.5707963267948966,b=(k+1)*1.5707963267948966;
                 mesh.push_back(vertex(x,y,z+top,4,.5,.5,.85));

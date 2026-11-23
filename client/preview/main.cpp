@@ -85,10 +85,38 @@ void geometrySelfTest() {
     }
     plots["plots"][4]["feature"]=8;surface.prepare(plots,basis);
     require(surface.report["forest_vertices"].num()==0,"other features are not interpreted as forest");
+    for(int relief=1;relief<=2;++relief) {
+        plots["plots"][4]["plot_type"]=relief;plots["plots"][4]["city"]=J::object();
+        surface.prepare(plots,basis);Vec centre=surface.screen(1,1);J before=surface.pick(centre);
+        require(surface.report["city_plots"].num()==1 && surface.report["city_vertices"].num()==174,"one visible settlement has four pitched buildings");
+        size_t start=9*18;
+        for(int building=0;building<4;++building) {
+            size_t at=start+(building?48+(building-1)*42:0);
+            for(int side=0;side<4;++side) for(int corner=0;corner<2;++corner) {
+                const Play3DVertex &foot=surface.mesh[at+side*6+corner];J ground=surface.world(c6WorldCube(basis,numbers(foot.x,foot.y)));
+                require(fabs(foot.z-ground[2].num())<.001,"settlement wall feet follow the shared terrain");
+            }
+            require(surface.mesh[at+26].z>surface.mesh[at+24].z,"roof ridge stands above both eaves");
+            require(surface.mesh[at+30].shade!=surface.mesh[at+36].shade,"pitched roof slopes have distinct light");
+        }
+        plots["plots"][4]["feature"]=5;surface.prepare(plots,basis);
+        require(surface.report["forest_vertices"].num()==48 && surface.report["city_vertices"].num()==174 &&
+            surface.mesh.size()==9*54+48+174,"city forest retains one tree within the existing per-plot vertex cap");
+        require(surface.pick(centre).dump()==before.dump(),"settlement and city forest do not affect native terrain picking");
+        plots["plots"][4].o.erase("city");plots["plots"][4]["feature"]=8;surface.prepare(plots,basis);
+        require(surface.pick(centre).dump()==before.dump(),"removing settlement leaves identical terrain pick");
+    }
+    require(surface.world(c6Cube(-1,1)).type==J::Null && surface.world(c6Cube(3,1)).type==J::Null &&
+        !surface.pick(Vec(-1,100))["accepted"].boolean(),"settlement work preserves off-map negatives");
     J &hidden=plots["plots"][4];hidden["visible"]=false;hidden.o.erase("terrain");hidden.o.erase("plot_type");hidden.o.erase("feature");hidden.o.erase("units");
     surface.prepare(plots,basis);require(surface.report["forest_vertices"].num()==0,"hidden cells do not infer remembered forest");
     hidden["feature"]=5;bool refused=false;try {surface.prepare(plots,basis);} catch(const std::exception &) {refused=true;}
     require(refused && !surface.ready,"hidden feature facts fail closed");
+    hidden.o.erase("feature");hidden["city"]=J::object();refused=false;
+    try {surface.prepare(plots,basis);} catch(const std::exception &) {refused=true;}
+    require(refused && !surface.ready,"hidden city facts fail closed");
+    hidden.o.erase("city");surface.prepare(plots,basis);
+    require(surface.report["city_vertices"].num()==0,"hidden plots create no settlement");
 }
 }
 int wmain(int argc,wchar_t **argv) {
