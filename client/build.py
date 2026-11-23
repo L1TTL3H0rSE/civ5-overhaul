@@ -17,12 +17,20 @@ def main():
     parser.add_argument('--lua-dir', type=Path, default=here / 'out/core')
     parser.add_argument('--lua-include', type=Path, default=here.parents[1] / 'civ5/vp-src/ThirdPartyLibs/Lua51/include')
     parser.add_argument('--incremental', action='store_true', help='reuse only identity-checked objects from the preceding build')
+    parser.add_argument('--target', choices=('client', 'preview'), default='client')
     args = parser.parse_args()
     tc = args.toolchain.resolve()
     sdk = tc / 'sdk7.0/Program Files/Microsoft SDKs/Windows/v7.0'
     vc = tc / 'sdk7.0/Program Files/Microsoft Visual Studio 9.0/Vc7'
     out = here / 'out'
     out.mkdir(exist_ok=True)
+    if args.target == 'preview':
+        out = out / 'preview'
+        out.mkdir(exist_ok=True)
+    executable = out / ('civ5-preview.exe' if args.target == 'preview' else 'client.exe')
+    sources = ([here / 'preview/main.cpp'] + [here / 'src' / (name + '.cpp') for name in
+               ('common', 'render', 'play3d', 'c6_world', 'sv_gate', 'c5w_memory')]
+               if args.target == 'preview' else sorted((here / 'src').glob('*.cpp')))
     disk_gate('client build')
     env = dict(os.environ, INCLUDE=f'{sdk / "Include"};{vc / "include"};{args.lua_include}')
     # C5w: SegmentHeap — the process and MSVCR90 heaps return freed memory (the NT/LFH heap kept 1.2-2.9 GB committed free)
@@ -58,7 +66,7 @@ def main():
             raise RuntimeError((result.stdout + result.stderr)[-8000:])
     try:
         objects = []
-        for source in sorted((here / 'src').glob('*.cpp')):
+        for source in sources:
             obj = out / (source.stem + '.obj')
             report['inputs'][str(source.relative_to(here))] = sha(source)
             command = [tc / 'llvm19/bin/clang-cl.exe', '-m64', '/c', '/MD', '/EHsc', '/O2',
@@ -66,6 +74,8 @@ def main():
                 '/D_HAS_ITERATOR_DEBUGGING=0', '/D_CRT_SECURE_NO_WARNINGS', '/DNOMINMAX',
                 '/DWINVER=0x0601', '/D_WIN32_WINNT=0x0601', '-Wno-deprecated-declarations',
                 source, '/Fo' + str(obj)]
+            if args.target == 'preview':
+                command.append('/Gy')  # Discard uncalled game/UI functions from the shared renderer units.
             old = previous.get('objects', {}).get(source.stem, {})
             reusable = (same_headers and old.get('argv') == list(map(str, command)) and obj.exists() and
                 old.get('sha256') == sha(obj) and old.get('source_sha256') == report['inputs'][str(source.relative_to(here))] and
@@ -77,7 +87,7 @@ def main():
             report['objects'][source.stem] = dict(sha256=sha(obj), source_sha256=sha(source), argv=list(map(str, command)), include=env['INCLUDE'])
             objects.append(obj)
         libs = ['msvcrt', 'msvcprt', 'kernel32', 'user32', 'gdi32', 'advapi32', 'ole32', 'd3d11', 'dxgi']
-        lua_sources = any('lua.h' in p.read_text(encoding='utf-8') for p in (here / 'src').glob('*'))
+        lua_sources = args.target != 'preview' and any('lua.h' in p.read_text(encoding='utf-8') for p in (here / 'src').glob('*'))
         if lua_sources:
             objects.append(args.lua_dir / 'r1_lua.lib')
             report['inputs']['r1_lua.lib'] = sha(args.lua_dir / 'r1_lua.lib')
@@ -85,11 +95,16 @@ def main():
             report['inputs']['r1_lua.dll'] = sha(out / 'r1_lua.dll')
         call('link', [tc / 'llvm19/bin/lld-link.exe', '/MACHINE:x64', '/SUBSYSTEM:CONSOLE',
             '/OPT:REF', '/OPT:ICF', '/INCREMENTAL:NO', '/NODEFAULTLIB:libcmt.lib', '/NODEFAULTLIB:libcpmt.lib',
-            '/MANIFEST:EMBED', '/MANIFESTINPUT:' + str(manifest), '/OUT:' + str(out / 'client.exe'),
+            '/MANIFEST:EMBED', '/MANIFESTINPUT:' + str(manifest), '/OUT:' + str(executable),
             '/LIBPATH:' + str(vc / 'lib/amd64'), '/LIBPATH:' + str(sdk / 'Lib/x64'),
             *[x + '.lib' for x in libs], *objects])
-        report.update(completed=True, executable_sha256=sha(out / 'client.exe'))
-        print('PASS AMD64 client.exe', report['executable_sha256'])
+        report.update(completed=True, executable_sha256=sha(executable))
+        if args.target == 'preview':
+            report['target'] = args.target
+            scenario = here / 'preview/scenarios/terrain.json'
+            shutil.copy2(scenario, out / 'terrain.json')
+            report['inputs']['preview/scenarios/terrain.json'] = sha(scenario)
+        print('PASS AMD64', executable.name, report['executable_sha256'])
     finally:
         for source in (here / 'src').glob('*.h'):
             report['inputs'][str(source.relative_to(here))] = sha(source)
