@@ -9,7 +9,181 @@ from unittest import mock
 
 import json
 
-from play_smoke import Window, admission, play_command, repeat_equal, run_pass, select_unit, smoke_save_name, unit_order, verified_bundle_identity
+from play_smoke import Window, admission, main, play_command, repeat_equal, run_pass, select_unit, smoke_save_name, unit_order, verified_bundle_identity, yield_roundtrip, yield_visual_check
+
+
+class YieldRoundtripTests(unittest.TestCase):
+    def test_optional_result_follows_normal_p2_preview_and_preserves_menu_exit_and_19_checks(self):
+        for requested, outcome in ((False, 'FAIL'), (True, 'FAIL'), (True, 'PASS')):
+            with self.subTest(requested=requested, outcome=outcome), TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                events = []
+                win = mock.Mock()
+                win.wait.side_effect = [dict(phase='loadscreen'), dict(phase='world', turn=130)]
+                win.shot.side_effect = lambda name, directory: events.append(name) or dict(name=name)
+                win.press.side_effect = lambda xml, id_: events.append(id_)
+                def run(args, label, extra, script):
+                    result = {}
+                    if label == 'pass2':
+                        script(win, result)
+                    return result
+                def roundtrip(*args):
+                    events.append('yield roundtrip')
+                    return dict(status=outcome)
+                argv = ['play_smoke', '--data', str(root), '--saves', str(root / 'saves'), '--label', 'fixture',
+                        '--play-3d', '--previews', str(root / 'previews')] + (['--yield-roundtrip'] if requested else [])
+                with mock.patch('sys.argv', argv), mock.patch('play_smoke.run_pass', side_effect=run), \
+                        mock.patch('play_smoke.front_load'), mock.patch('play_smoke.admission', return_value={str(i): True for i in range(19)}), \
+                        mock.patch('play_smoke.yield_roundtrip', side_effect=roundtrip) as check, mock.patch('builtins.print'):
+                    code = main()
+                report = json.loads((root / 'smoke-fixture.json').read_text())
+                self.assertEqual(len(report['checks']), 19)
+                self.assertTrue(all(report['checks'].values()))
+                self.assertEqual([p['name'] for p in report['previews']], ['fixture-p2-loadscreen', 'fixture-p2-world'])
+                self.assertEqual(events, ['fixture-p2-loadscreen', 'ActivateButton', 'fixture-p2-world'] +
+                                 (['yield roundtrip'] if requested else []) + ['MenuButton', 'ExitGameButton'])
+                self.assertEqual(code, int(requested and outcome == 'FAIL'))
+                if requested:
+                    self.assertEqual(report['optional_checks'], dict(yield_roundtrip=outcome == 'PASS'))
+                else:
+                    check.assert_not_called()
+                    self.assertNotIn('optional_checks', report)
+
+    def test_flag_requires_3d_and_previews_before_any_process(self):
+        for flags in ([], ['--play-3d'], ['--previews', 'unused']):
+            with self.subTest(flags=flags), mock.patch('sys.argv', ['play_smoke', '--data', 'unused',
+                    '--saves', 'unused', '--label', 'x', '--yield-roundtrip'] + flags), \
+                    mock.patch('play_smoke.run_pass') as launch, mock.patch('sys.stderr'):
+                with self.assertRaises(SystemExit) as failure:
+                    main()
+                self.assertEqual(failure.exception.code, 2)
+                launch.assert_not_called()
+
+    def images(self, root):
+        from PIL import Image, ImageDraw
+        off = Image.new('RGB', (958, 530), (50, 80, 40))
+        on = off.copy()
+        ImageDraw.Draw(on).rectangle((400, 200, 430, 230), fill=(220, 200, 30))
+        for name, image in [('on', on), ('off', off), ('restored', on)]:
+            image.save(root / (name + '.png'))
+        return [root / (name + '.png') for name in ('on', 'off', 'restored')]
+
+    def test_pixels_require_restored_glyphs_and_ignore_only_hud_edges(self):
+        from PIL import Image, ImageDraw
+        with TemporaryDirectory() as temporary:
+            paths = self.images(Path(temporary))
+            self.assertEqual(yield_visual_check(*paths)['status'], 'PASS')
+            with Image.open(paths[2]) as restored:
+                ImageDraw.Draw(restored).rectangle((900, 0, 930, 20), fill='white')
+                restored.save(paths[2])
+            self.assertEqual(yield_visual_check(*paths)['status'], 'PASS')
+            self.assertEqual(yield_visual_check(paths[0], paths[1], paths[1])['status'], 'FAIL')
+            self.assertEqual(yield_visual_check(paths[0], paths[0], paths[0])['status'], 'FAIL')
+            with Image.open(paths[2]) as restored:
+                ImageDraw.Draw(restored).rectangle((500, 200, 530, 230), fill='white')
+                restored.save(paths[2])
+            self.assertFalse(yield_visual_check(*paths)['checks']['world_unchanged_outside_glyphs'])
+
+    def test_actual_07_preference_only_restoration_is_rejected(self):
+        root = Path('E:/civ5-overnight-20261123/connected-relief-t130-23-01')
+        names = ('renderer-unit.png', 'renderer-yields-off.png', 'renderer-yields-restored.png')
+        paths = [root / 'frames' / name for name in names]
+        if not all(path.is_file() for path in paths):
+            self.skipTest('private frozen -07 fixture unavailable')
+        expected = ('a3c14d216ce094e5ee040e298ac64310015920d5aa1bc23241f52942e8c90140',
+                    '00c0f16db190f8100135f08d3fe3a5ded9c41574c15008d5da6e3a4f4aabe95b',
+                    '14ffbf1678c1d816cc01b0ccc56d415a1b3d36c2a65d2c4f4a86b8f19820ceac')
+        self.assertEqual(tuple(hashlib.sha256(path.read_bytes()).hexdigest() for path in paths), expected)
+        self.assertTrue(json.loads((root / 'yields-restored-preferences.json').read_text())['YieldOn'])
+        check = yield_visual_check(*paths)
+        self.assertEqual(check['region'], [1000, 250, 3200, 1650])
+        self.assertEqual(check['removed_pixels'], 69408)
+        self.assertEqual(check['returned_pixels'], 0)
+        self.assertFalse(check['checks']['glyphs_restored'])
+        self.assertEqual(check['status'], 'FAIL')
+
+    def test_original_controls_record_all_frames_before_judgement_and_close_on_failure(self):
+        for failure in (None, 'pixels', 'grid', 'camera', 'command', 'missing-checkbox', 'initial-off',
+                        'absent', 'absent-grid-off', 'absent-initial-off'):
+            with self.subTest(failure=failure), TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                image_paths = self.images(root)
+                source = dict(zip(('on', 'off', 'restored'), (path.read_bytes() for path in image_paths)))
+                if failure == 'pixels':
+                    source['restored'] = source['off']
+                out, saves = root / 'out', root / 'saves'
+                out.mkdir(); saves.mkdir(); (out / 'run').mkdir()
+                preference = saves / 'play-map-preferences.json'
+                absent = bool(failure and failure.startswith('absent'))
+                initial_off = bool(failure and failure.endswith('initial-off'))
+                values = dict(GridOn=absent, ResourceOn=not absent, YieldOn=not initial_off)
+                if not absent:
+                    preference.write_text(json.dumps(values))
+                (out / 'sv-profile.json').write_text(json.dumps(dict(provider_state=dict(
+                    current_options={'Get' + key: value for key, value in values.items()}))))
+                opened, toggles, log = [False], [0], []
+                state = dict(phase='world', turn=130, sequence=9, scale=2, world={'units': [{'unit': 1, 'screen': [100, 200]}]}, controls=[])
+                def read():
+                    state['controls'] = [dict(xml='minimappanel.xml', id='MapOptionsButton', at=[70, 80])]
+                    if opened[0]:
+                        state['controls'].append(dict(xml='minimappanel.xml', id='ShowResources', at=[15, 10]))
+                    if opened[0] and failure != 'missing-checkbox':
+                        state['controls'].append(dict(xml='minimappanel.xml', id='ShowYield', at=[15, 25]))
+                    return copy.deepcopy(state)
+                def control(xml, id_, fresh=True):
+                    return next((c for c in read()['controls'] if c['xml'] == xml and c['id'] == id_), None)
+                def click(at, why, timeout):
+                    self.assertEqual(timeout, 20)
+                    log.append(dict(at=at, why=why))
+                    if at == [70, 80]:
+                        opened[0] = not opened[0]
+                    elif at == [15, 25]:
+                        toggles[0] += 1
+                        values['YieldOn'] = not values['YieldOn']
+                        if failure == 'grid' and toggles[0] == 2:
+                            values['GridOn'] = True
+                        if failure == 'absent-grid-off' and toggles[0] == 1:
+                            values['GridOn'] = False
+                        preference.write_text(json.dumps(values))
+                        if failure == 'camera':
+                            state['world']['units'][0]['screen'][0] += 1
+                        if failure == 'command':
+                            (out / 'run/commands.jsonl').write_text('{"type":"move_to"}\n')
+                    else:
+                        self.fail('input did not use an exported original control')
+                def wait(what, predicate, timeout):
+                    self.assertLessEqual(timeout, 60)
+                    request = out / 'play-shot.txt'
+                    if request.exists():
+                        name = request.read_text().removeprefix('yields-')
+                        (out / ('play-shot-yields-' + name + '.png')).write_bytes(source[name])
+                        request.unlink()
+                    if not predicate(read()):
+                        raise AssertionError('bounded wait failed: ' + what)
+                    return read()
+                win = SimpleNamespace(out=out, log=log, read=read, control=control, click=click, wait=wait)
+                evidence = root / 'evidence'
+                result = yield_roundtrip(win, saves, evidence)
+                retained = json.loads(Path(result['path']).read_text())
+                self.assertEqual(retained['status'], 'PASS' if failure in (None, 'absent') else 'FAIL')
+                self.assertFalse(opened[0])
+                self.assertEqual(values['YieldOn'], not initial_off)
+                if initial_off:
+                    self.assertEqual(toggles[0], 0)
+                    self.assertEqual(log, [])
+                elif failure != 'missing-checkbox':
+                    self.assertEqual(set(retained['captures']), {'on', 'off', 'restored'})
+                    self.assertEqual(toggles[0], 2)
+                    for name in ('on', 'off', 'restored'):
+                        self.assertEqual((evidence / (name + '.png')).read_bytes(), source[name])
+                        self.assertIn('state_before', retained['captures'][name])
+                        self.assertIn('state', retained['captures'][name])
+                    self.assertEqual([row['at'] for row in log], [[70, 80], [15, 25], [70, 80]] * 2)
+                if absent:
+                    self.assertEqual(retained['baseline']['values'], dict(GridOn=True, ResourceOn=False, YieldOn=not initial_off))
+                    self.assertEqual(retained['captures']['on']['preference']['absent'], True)
+                for pin in retained['files']:
+                    self.assertEqual(hashlib.sha256(Path(pin['path']).read_bytes()).hexdigest(), pin['sha256'])
 
 
 class InputTests(unittest.TestCase):
