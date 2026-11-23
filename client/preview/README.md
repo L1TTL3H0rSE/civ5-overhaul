@@ -11,6 +11,8 @@ Open the executable for the bundled terrain sample, or drag another scene file o
 .\civ5-preview.exe --scene .\rome-t130.json --physical 3834x2120 --output-dir .\frames
 ```
 
+Open the bundled coastal and hillside settlements with `civ5-preview.exe --scene settlements`. Keys 1, 2 and 3 show the harbor, the wooded hill town and the whole scene. Both the executable and this scenario work independently of a game installation.
+
 ## Build
 
 From the checkout root, use the existing x64 toolchain and Lua 5.1 headers. The preview target links its own entry point. Incremental builds reuse the unchanged shared renderer objects.

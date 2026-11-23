@@ -101,9 +101,10 @@ def main():
         report.update(completed=True, executable_sha256=sha(executable))
         if args.target == 'preview':
             report['target'] = args.target
-            scenario = here / 'preview/scenarios/terrain.json'
-            shutil.copy2(scenario, out / 'terrain.json')
-            report['inputs']['preview/scenarios/terrain.json'] = sha(scenario)
+            for name in ('terrain', 'settlements'):
+                scenario = here / 'preview' / 'scenarios' / (name + '.json')
+                shutil.copy2(scenario, out / scenario.name)
+                report['inputs'][scenario.relative_to(here).as_posix()] = sha(scenario)
         print('PASS AMD64', executable.name, report['executable_sha256'])
     finally:
         for source in (here / 'src').glob('*.h'):

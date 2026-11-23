@@ -1,0 +1,9 @@
+# Visible settlements in playable 3D
+
+Status: `active`. On `058971a` the map uses one small pyramid at each visible city. On the accepted Rome frame the original banner covers most of that marker.
+
+Replace the marker with recognizable houses on the real tile surface. The artwork belongs to the client. Use current visibility and the existing city fact, and keep the original banner, selection, unit markers, fog and camera. A visible forest on a city tile should remain distinguishable.
+
+The renderer owner implements the geometry in the shared Play3D mesh. The coordinator supplies a public coastal and hillside scene, bundles it with the preview and prepares the handoff. Iterate in the preview at playable zoom. Check the Rome scene and a wooded hillside city, terrain grounding, fog and picking. Independent review covers the visible result and shared renderer consumers.
+
+For game acceptance, inspect the untouched starting frame with the original Rome banner and verify that the town is visible around it. Check the existing real city-selection path once on the consolidated candidate. Use the previously accepted forest build for ordinary play until this integration is verified.
