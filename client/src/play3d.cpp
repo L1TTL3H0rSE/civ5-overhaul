@@ -84,6 +84,64 @@ void townBuilding(std::vector<Play3DVertex> &mesh,size_t terrain,double x,double
         townVertex(x,y,1.6,-length*.5-.05,angle,base+.2,8,.6),townVertex(x,y,1.6,-length*.5-.05,angle,base+6,8,.6),
         townVertex(x,y,-1.6,-length*.5-.05,angle,base+6,8,.6));
 }
+bool unitType(const J &unit,const J &types,const char *name) {
+    if(unit["type"].type==J::String) return unit["type"].str()==name;
+    const J &id=types[name];
+    return unit["type"].type==J::Number && id.type==J::Number && id.num()>=0 && id.num()==unit["type"].num();
+}
+// Small authored solids share the existing atlas. Ground-contact bottoms conform to the terrain facets.
+void unitBlock(std::vector<Play3DVertex> &mesh,size_t terrain,double x,double y,double base,
+    double lx,double ly,double bottom,double width,double depth,double height,int material,bool grounded=false,double taper=1) {
+    const double dx[4]={-1,1,1,-1},dy[4]={-1,-1,1,1};Play3DVertex foot[4],top[4];double high=base;
+    for(int k=0;k<4;++k) {
+        foot[k]=townVertex(x,y,lx+dx[k]*width*.5,ly+dy[k]*depth*.5,.2,base+bottom,material,1);
+        if(grounded) {foot[k].z=(float)terrainHeight(mesh,terrain,Vec(foot[k].x,foot[k].y));high=std::max(high,(double)foot[k].z);}
+    }
+    for(int k=0;k<4;++k) top[k]=townVertex(x,y,lx+dx[k]*width*.5*taper,ly+dy[k]*depth*.5*taper,.2,high+bottom+height,material,1);
+    for(int k=0;k<4;++k) {
+        int next=(k+1)%4;float shade=k==0?1.08f:k==1?.65f:k==2?.78f:.94f;
+        Play3DVertex a=foot[k],b=foot[next],c=top[next],d=top[k];a.shade=b.shade=c.shade=d.shade=shade;quad(mesh,a,b,c,d);
+    }
+    quad(mesh,top[0],top[1],top[2],top[3]);
+}
+void unitFigure(std::vector<Play3DVertex> &mesh,size_t terrain,double x,double y,bool scout) {
+    double base=terrainHeight(mesh,terrain,Vec(x,y));
+    // Feet are first in each figure so both production and CPU fixtures can check the relief contact.
+    for(int side=-1;side<=1;side+=2) unitBlock(mesh,terrain,x,y,base,side*2.1,0,0,2.8,3.7,10,8,true);
+    unitBlock(mesh,terrain,x,y,base,0,0,9,8,4.6,10,scout?0:2,false,.72);
+    unitBlock(mesh,terrain,x,y,base,0,0,19,4.4,4.1,5,2);
+    for(int side=-1;side<=1;side+=2) unitBlock(mesh,terrain,x,y,base,side*4.6,0,11,2.6,3.1,8,2);
+    if(scout) {
+        // The hood, trailing cloak, pack and long walking staff distinguish the reconnaissance silhouette.
+        unitBlock(mesh,terrain,x,y,base,0,.7,22,5.6,5.5,4,0,false,.65);
+        unitBlock(mesh,terrain,x,y,base,0,2.4,7,8.8,1.6,14,3,false,.58);
+        unitBlock(mesh,terrain,x,y,base,0,4.1,11,5.3,3.3,7,8);
+        unitBlock(mesh,terrain,x,y,base,6.3,-.5,0,1.3,1.3,30,1,true);
+    } else {
+        unitBlock(mesh,terrain,x,y,base,0,0,24,5.4,4.8,2.5,8,false,.8);
+        unitBlock(mesh,terrain,x,y,base,6,-.2,10,1.5,1.5,17,1);
+        unitBlock(mesh,terrain,x,y,base,6,-.2,24,4,3.4,5.5,7,false,1.25);
+        // A convex eight-sided shield has a broad face and a lit boss rather than a flat icon.
+        for(int k=0;k<8;++k) {
+            double a=k*.7853981633974483,b=(k+1)*.7853981633974483;
+            mesh.push_back(townVertex(x,y,-5,-4.8,.2,base+14,4,1.02));
+            mesh.push_back(townVertex(x,y,-5+cos(a)*4.7,-3.4,.2,base+14+sin(a)*5.5,7,.78));
+            mesh.push_back(townVertex(x,y,-5+cos(b)*4.7,-3.4,.2,base+14+sin(b)*5.5,7,.78));
+        }
+    }
+}
+void unitFallback(std::vector<Play3DVertex> &mesh,size_t terrain,double x,double y,bool compact) {
+    double base=terrainHeight(mesh,terrain,Vec(x,y));
+    if(compact) {
+        mesh.push_back(townVertex(x,y,-.8,0,.2,base,1,.8));mesh.push_back(townVertex(x,y,.8,0,.2,base,1,.8));
+        mesh.push_back(townVertex(x,y,0,0,.2,base+19,1,1));
+    } else {
+        unitBlock(mesh,terrain,x,y,base,0,0,0,7,6,3,8,true,.7);
+        unitBlock(mesh,terrain,x,y,base,0,0,2,1.5,1.5,17,1);
+    }
+    Play3DVertex a=townVertex(x,y,0,0,.2,base+19,4,1),b=townVertex(x,y,7,0,.2,base+16,4,.8),
+        c=townVertex(x,y,0,0,.2,base+12,4,.9);mesh.push_back(a);mesh.push_back(b);mesh.push_back(c);
+}
 #ifndef CIV5_TERRAIN_PREVIEW
 void resourceEvent(LuaHost &host,const char *name,const J &args) {
     size_t first=host.calls.a.size();host.dispatchEvent(name,args);
@@ -322,21 +380,40 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
         townBuilding(mesh,i*18,x-1,y+9,-.35,9,11,7,4,false);
     }
     report["city_plots"]=cityPlots;report["city_vertices"]=(unsigned)mesh.size()-townStart;
-    // Original Lua city banners/unit flags remain the interactive UI; unit markers retain their shape.
+    unsigned unitStart=(unsigned)mesh.size(),unitPlots=0,unitCount=0,omittedUnits=0,warriors=0,scouts=0,fallbacks=0,embarked=0,air=0,water=0,budgetFallbacks=0,budgetOmitted=0;
+    const size_t meshLimit=size_t(512)*512*282,gridReserve=size_t(w)*h*36;
+    require(mesh.size()+gridReserve<=meshLimit,"Play3D terrain, forests and towns fit the existing mesh budget");
+    size_t unitBudget=meshLimit-mesh.size()-gridReserve;
+    // Original Lua flags remain the interactive UI. These figures consume only the visible snapshot.
     for(size_t i=0;i<plots["plots"].a.size();++i) {
         const J &p=plots["plots"][i];if(!p["visible"].boolean()) continue;
         J xy=c6WorldXY(basis,c6Cube((int)p["x"].num(),(int)p["y"].num()));
-        int markers=p.has("city")?0:std::min(3,(int)p["units"].a.size());
-        for(int n=0;n<markers;++n) {
-            double x=xy[0].num()+n*9,y=xy[1].num(),z=terrainHeight(mesh,i*18,Vec(x,y)),radius=5,top=18;
-            for(int k=0;k<4;++k) {
-                double a=k*1.5707963267948966,b=(k+1)*1.5707963267948966;
-                mesh.push_back(vertex(x,y,z+top,4,.5,.5,.85));
-                mesh.push_back(vertex(x+cos(a)*radius,y+sin(a)*radius,z+2,4,0,0,.65+.08*k));
-                mesh.push_back(vertex(x+cos(b)*radius,y+sin(b)*radius,z+2,4,1,1,.65+.08*k));
-            }
+        int count=std::min(size_t(3),p["units"].a.size());if(count) ++unitPlots;
+        omittedUnits+=(unsigned)p["units"].a.size()-count;
+        for(int n=0;n<count;++n) {
+            const J &unit=p["units"][n];double x=xy[0].num()+(n-(count-1)*.5)*15,y=xy[1].num()-(p.has("city")?22:5);
+            bool warrior=unitType(unit,plots["type_ids"],"UNIT_WARRIOR"),scout=unitType(unit,plots["type_ids"],"UNIT_SHOSHONE_PATHFINDER") ||
+                unitType(unit,plots["type_ids"],"UNIT_PATHFINDER") || unitType(unit,plots["type_ids"],"UNIT_SCOUT");
+            size_t available=unitBudget-(mesh.size()-unitStart);bool compact=available<63;
+            if(available<6) {++budgetOmitted;continue;}
+            ++unitCount;
+            // Older observation exports lack embark/domain flags; a land type on water stays a generic token.
+            bool generic=unit["embarked"].boolean() || unit["air"].boolean() || p["plot_type"].num()==3 || (!warrior && !scout);
+            if(generic || available<300) {
+                unitFallback(mesh,i*18,x,y,compact);++fallbacks;
+                if(!generic || compact) ++budgetFallbacks;
+                if(unit["embarked"].boolean()) ++embarked;if(unit["air"].boolean()) ++air;
+                if(p["plot_type"].num()==3) ++water;
+            } else {unitFigure(mesh,i*18,x,y,scout);if(scout) ++scouts;else ++warriors;}
+            require(mesh.size()-unitStart<=unitBudget,"Play3D units preserve the existing map mesh budget");
         }
     }
+    report["unit_plots"]=unitPlots;report["unit_figures"]=unitCount;report["unit_vertices"]=(unsigned)mesh.size()-unitStart;
+    report["unit_warriors"]=warriors;report["unit_scouts"]=scouts;report["unit_fallbacks"]=fallbacks;
+    report["unit_embarked_fallbacks"]=embarked;report["unit_air_fallbacks"]=air;report["unit_omitted_by_cap"]=omittedUnits;
+    report["unit_water_fallbacks"]=water;
+    report["unit_budget_fallbacks"]=budgetFallbacks;report["unit_omitted_by_budget"]=budgetOmitted;
+    report["unit_style"]="client-authored Warrior and Scout/Pathfinder solids; generic pennant for other/embarked/air/water; at most three visible units per plot with reported degradation/omission at the existing mesh budget; no native art or animation claim";
     gridStart=(unsigned)mesh.size();
     // Narrow bands follow the terrain facets, using their exact shared hex edges.
     for(size_t i=0;i<plots["plots"].a.size();++i) if(plots["plots"][i]["revealed"].boolean()) {
@@ -349,6 +426,7 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
             mesh.push_back(innerA);mesh.push_back(outerB);mesh.push_back(innerB);
         }
     }
+    require(mesh.size()<=meshLimit,"Play3D prepared mesh stays within the existing GPU vertex bound");
     ready=true;report["ready"]=true;dirty=true;
     if(first) {int x=(int)plots["capital"]["x"].num(w/2),y=(int)plots["capital"]["y"].num(h/2);focusPlot(x,y);} else cameraUpdate();
     report["turn"]=plots["turn"];report["team"]=plots["team"];report["vertices"]=(unsigned)mesh.size();report["terrain_vertices"]=terrainCount;

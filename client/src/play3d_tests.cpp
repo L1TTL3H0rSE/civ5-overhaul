@@ -226,11 +226,75 @@ void scaledYieldSelfTest() {
         require(ui.missing.a.empty(),"Play3D yield scaling has clean diagnostics");
     }
 }
+void unitGeometrySelfTest() {
+    Play3D surface;surface.viewport=Vec(1280,720);J basis=c6WorldBasis(5,5,false),s=fixture();
+    const char *types[]={"UNIT_WARRIOR","UNIT_SHOSHONE_PATHFINDER","UNIT_PATHFINDER","UNIT_SCOUT"};
+    for(int kind=0;kind<4;++kind) {
+        s=fixture();s["plots"][12]["plot_type"]=1;surface.prepare(s,basis);J pick=surface.pick(surface.screen(2,2));
+        J unit=J::object();unit["type"]=types[kind];s["plots"][12]["units"].add(unit);surface.prepare(s,basis);
+        require(surface.report[kind?"unit_scouts":"unit_warriors"].num()==1 && surface.report["unit_fallbacks"].num()==0,
+            "Play3D qualified named land type selects its authored silhouette");
+        size_t start=25*18,count=(size_t)surface.report["unit_vertices"].num();
+        require(count>200 && count<=300 && surface.drawCount()==start+count,"Play3D one figure has a bounded solid body and equipment budget");
+        double top=0;
+        for(size_t k=start;k<start+count;++k) {
+            const Play3DVertex &v=surface.mesh[k];require(_finite(v.x) && _finite(v.y) && _finite(v.z),"Play3D unit vertices stay finite");top=std::max(top,(double)v.z);
+        }
+        require(top>45 && top<60,"Play3D figure remains legible and bounded above the hill centre");
+        for(int leg=0;leg<2;++leg) for(int face=0;face<4;++face) for(int corner=0;corner<2;++corner) {
+            const Play3DVertex &foot=surface.mesh[start+leg*30+face*6+corner];J ground=surface.world(c6WorldCube(basis,numbers(foot.x,foot.y)));
+            require(fabs(foot.z-ground[2].num())<.001,"Play3D both boot footprints conform to the shared sloped relief");
+        }
+        require(surface.pick(surface.screen(2,2)).dump()==pick.dump(),"Play3D authored equipment leaves terrain picking unchanged");
+        std::vector<Play3DVertex> named=surface.mesh;
+        s["type_ids"][types[kind]]=731+kind;s["plots"][12]["units"][0]["type"]=731+kind;surface.prepare(s,basis);
+        require(surface.mesh.size()==named.size(),"Play3D live type map and symbolic export share the same geometry size");
+        for(size_t k=start;k<start+count;++k) {
+            const Play3DVertex &a=surface.mesh[k],&b=named[k];
+            require(a.x==b.x && a.y==b.y && a.z==b.z && a.u==b.u && a.v==b.v && a.shade==b.shade,
+                "Play3D live qualified numeric IDs and exported symbols produce identical solids");
+        }
+        surface.pan(Vec(12,8));surface.wheel(1);
+        require(surface.mesh[start].x==named[start].x && surface.mesh[start].z==named[start].z,"Play3D units stay attached to world relief during camera movement");
+    }
+    for(int state=0;state<6;++state) {
+        s=fixture();J unit=J::object();unit["type"]="UNIT_WARRIOR";
+        if(state==0) unit["embarked"]=true;
+        if(state==1) unit["air"]=true;
+        if(state==2) s["plots"][12]["plot_type"]=3;
+        if(state==3) unit["type"]="UNIT_UNMAPPED";
+        if(state==4) {unit["type"]=42;s["type_ids"]["UNIT_WARRIOR"]=41;}
+        if(state==5) {unit["type"]=-1;s["type_ids"]["UNIT_WARRIOR"]=-1;}
+        s["plots"][12]["units"].add(unit);surface.prepare(s,basis);
+        require(surface.report["unit_fallbacks"].num()==1 && surface.report["unit_warriors"].num()==0 && surface.report["unit_vertices"].num()<100,
+            "Play3D unsupported IDs, embark, air and water use a compact generic token");
+        require(surface.report["unit_embarked_fallbacks"].num()==(state==0) && surface.report["unit_air_fallbacks"].num()==(state==1) &&
+            surface.report["unit_water_fallbacks"].num()==(state==2),"Play3D fallback report distinguishes observed state from missing type art");
+    }
+    s=fixture();s["plots"][12]["city"]=J::object();J warrior=J::object();warrior["type"]="UNIT_WARRIOR";
+    for(int n=0;n<4;++n) s["plots"][12]["units"].add(warrior);
+    surface.prepare(s,basis);
+    require(surface.report["unit_figures"].num()==3 && surface.report["unit_omitted_by_cap"].num()==1 && surface.report["city_vertices"].num()==174,
+        "Play3D city garrison and stacked units remain visible within the three-figure cap");
+    size_t start=25*18+174,count=(size_t)surface.report["unit_vertices"].num();double left=1e9,right=-1e9;
+    for(int n=0;n<3;++n) {
+        const Play3DVertex &foot=surface.mesh[start+n*count/3];left=std::min(left,(double)foot.x);right=std::max(right,(double)foot.x);
+        J centre=c6WorldXY(basis,c6Cube(2,2));require(foot.y<centre[1].num()-19,"Play3D garrison row stands in front of settlement footprints");
+    }
+    require(right-left>=29 && count<=3*300 && surface.report["unit_budget_fallbacks"].num()==0 && surface.report["unit_omitted_by_budget"].num()==0,
+        "Play3D ordinary stacks spread across their plot and fit the existing mesh budget");
+    J &hidden=s["plots"][12];hidden["visible"]=false;hidden.o.erase("terrain");hidden.o.erase("plot_type");hidden.o.erase("city");hidden.o.erase("units");
+    surface.prepare(s,basis);require(surface.report["unit_figures"].num()==0 && surface.report["unit_vertices"].num()==0,"Play3D hidden plots infer no remembered units");
+    hidden["units"]=J::array();hidden["units"].add(warrior);bool refused=false;
+    try {surface.prepare(s,basis);}catch(const std::exception &) {refused=true;}
+    require(refused && !surface.ready && surface.drawCount()==0,"Play3D hidden current unit facts fail closed");
+}
 }
 void play3dSelfTest() {
     hoverCallbacksSelfTest();
     cameraDeliverySelfTest();
     scaledYieldSelfTest();
+    unitGeometrySelfTest();
     Play3D surface;surface.viewport=Vec(1280,720);J basis=c6WorldBasis(5,5,false),s=fixture();surface.prepare(s,basis);
     require(surface.report["terrain_vertices"].num()==25*18 && surface.drawCount()==25*18 &&
         surface.report["grid_vertices"].num()==25*36,"Play3D grid is separate from terrain/picking vertices and initially off");
