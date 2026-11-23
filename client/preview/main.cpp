@@ -51,6 +51,45 @@ void title(Renderer &renderer,const J &scene,const J &view,double zoom) {
     std::string text="Civ5 own terrain preview | "+scene["name"].str("scenario")+" | "+view["name"].str()+" | zoom "+J(zoom).dump();
     SetWindowTextW(renderer.window,wide(text).c_str());
 }
+void geometrySelfTest() {
+    J plots=parseJson("{\"width\":3,\"height\":3,\"wrap_x\":false,\"wrap_y\":false,\"capital\":{\"x\":1,\"y\":1},\"type_ids\":{\"TERRAIN_GRASS\":0,\"FEATURE_FOREST\":5},\"plots\":[]}");
+    for(int y=0;y<3;++y) for(int x=0;x<3;++x) {
+        J p=J::object();p["index"]=y*3+x;p["x"]=x;p["y"]=y;p["visible"]=p["revealed"]=true;
+        p["terrain"]=0;p["plot_type"]=2;p["feature"]=-1;p["units"]=J::array();plots["plots"].add(p);
+    }
+    Play3D surface;surface.viewport=Vec(1920,1080);J basis=c6WorldBasis(3,3,false);
+    surface.zoom=play3dInitialZoom(1080);surface.prepare(plots,basis);double projection=surface.camera["projection"][1][1].num();
+    require(surface.zoom==1.5,"1080 reference initial zoom");
+    surface.viewport=Vec(3834,2120);surface.zoom=play3dInitialZoom(2120);surface.prepare(plots,basis);
+    require(fabs(surface.zoom-2.9444444444444446)<1e-12 && surface.camera["projection"][1][1].num()==projection,"initial framing preserves world height across viewports");
+    surface.wheel(-1);double chosen=surface.zoom;surface.prepare(plots,basis);
+    require(surface.zoom==chosen,"snapshot refresh retains the user's wheel choice");
+    surface.viewport=Vec(1280,720);surface.zoom=1.5;surface.prepare(plots,basis);
+    for(int relief=1;relief<=2;++relief) {
+        plots["plots"][4]["plot_type"]=relief;plots["plots"][4]["feature"]=5;surface.prepare(plots,basis);
+        require(surface.report["forest_plots"].num()==1 && surface.report["forest_vertices"].num()==192 &&
+            surface.report["terrain_vertices"].num()==9*18,"only the qualified forest creates four decorative trees");
+        for(int tree=0;tree<4;++tree) for(int face=0;face<4;++face) {
+            const Play3DVertex &foot=surface.mesh[9*18+tree*48+face*6];
+            J ground=surface.world(c6WorldCube(basis,numbers(foot.x,foot.y)));
+            require(fabs(foot.z-ground[2].num())<.001,"tree feet rest on the exact shared terrain triangles");
+        }
+        const Play3DVertex &tip=surface.mesh[9*18+24];
+        J pixel=c6Project(numbers(tip.x,tip.y,tip.z),surface.camera["view"],surface.camera["projection"],surface.camera["viewport"]);
+        J forestPick=surface.pick(Vec(pixel[0].num(),pixel[1].num()));
+        double x=tip.x,y=tip.y,z=tip.z;surface.wheel(1);surface.pan(Vec(16/surface.zoom,0));
+        const Play3DVertex &same=surface.mesh[9*18+24];
+        require(same.x==x && same.y==y && same.z==z,"forest geometry is stable under pan and zoom");
+        surface.zoom=1.5;surface.focusPlot(1,1);plots["plots"][4]["feature"]=-1;surface.prepare(plots,basis);
+        require(surface.pick(Vec(pixel[0].num(),pixel[1].num())).dump()==forestPick.dump(),"decorative crowns do not participate in terrain picking");
+    }
+    plots["plots"][4]["feature"]=8;surface.prepare(plots,basis);
+    require(surface.report["forest_vertices"].num()==0,"other features are not interpreted as forest");
+    J &hidden=plots["plots"][4];hidden["visible"]=false;hidden.o.erase("terrain");hidden.o.erase("plot_type");hidden.o.erase("feature");hidden.o.erase("units");
+    surface.prepare(plots,basis);require(surface.report["forest_vertices"].num()==0,"hidden cells do not infer remembered forest");
+    hidden["feature"]=5;bool refused=false;try {surface.prepare(plots,basis);} catch(const std::exception &) {refused=true;}
+    require(refused && !surface.ready,"hidden feature facts fail closed");
+}
 }
 int wmain(int argc,wchar_t **argv) {
     try {
@@ -58,9 +97,9 @@ int wmain(int argc,wchar_t **argv) {
         for(int i=1;i<argc;++i) {
             std::string key=utf8(argv[i]);
             if(key.substr(0,2)!="--") {require(!args.count("--scene"),"one scenario required");args["--scene"]=key;continue;}
-            require(key=="--scene" || key=="--physical" || key=="--output-dir" || key=="--validate-only" || key=="--help","unknown option: "+key);
+            require(key=="--scene" || key=="--physical" || key=="--output-dir" || key=="--validate-only" || key=="--self-test" || key=="--help","unknown option: "+key);
             require(!args.count(key),"duplicate option: "+key);
-            if(key=="--validate-only" || key=="--help") args[key]="1";
+            if(key=="--validate-only" || key=="--self-test" || key=="--help") args[key]="1";
             else {require(i+1<argc,"missing argument: "+key);args[key]=utf8(argv[++i]);}
         }
         if(args.count("--help")) {
@@ -68,6 +107,7 @@ int wmain(int argc,wchar_t **argv) {
                 "Interactive: wheel zoom, arrows pan, 1-9 select view, Tab/N next, R reset view, Escape exit.\n"
                 "Batch: --output-dir captures every named view and report.json in one process. Terrain only; no game core, save load or Lua UI.");return 0;
         }
+        if(args.count("--self-test")) {geometrySelfTest();puts("PASS preview CPU geometry and initial framing");return 0;}
         std::string path=args.count("--scene")?args["--scene"]:"terrain";
         if(safeName(path)) path=executableDirectory()+"/"+path+".json";
         path=fullPath(path);
@@ -121,6 +161,7 @@ int wmain(int argc,wchar_t **argv) {
         svDiskGateCached=true; // Reuse only a passed standard disk check for the existing 30-second interval.
         Renderer renderer((unsigned)physical.x,(unsigned)physical.y,1,!batch,!batch);
         surface.initialize(renderer);
+        report["startup_camera"]=surface.camera;
         if(batch) {
             for(size_t i=0;i<views.a.size();++i) {
                 selectView(surface,views[i]);renderer.begin();surface.draw(renderer);

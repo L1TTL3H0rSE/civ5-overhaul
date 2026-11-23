@@ -19,6 +19,18 @@ water and shared tile edges use 0. Six triangular facets per hex meet at exact
 shared corners. These values do not fill in the unknown original height service.
 Simple white city/unit markers accompany the original Lua banners/flags.
 
+Current-visible `FEATURE_FOREST` plots additionally receive four authored
+low-poly trees. Trunk feet use the same terrain triangles as world anchors;
+crowns remain decorative and do not enter terrain picking. Hidden features are
+neither inferred nor accepted as current facts. The geometry reuses our existing
+procedural grass/plains materials and contains no original game models.
+
+Only initial renderer setup normalizes zoom to `1.5 * viewport_height / 1080`,
+within the existing 0.375..6 limits. At 3834 x 2120 this is 2.94444; at 1920 x 1080
+it is 1.5, giving equal vertical world coverage. Snapshot refreshes retain the
+player's wheel choice. Explicit preview scenario zoom values override this
+initial value; preview reports record the actual startup camera separately.
+
 The original YieldIconManager's `Scaling=True` anchors use a client-owned
 tile-relative image layout: a 128-unit atlas crop spans 20 world units, so a
 four-icon row with the original -40 padding fits one 64-unit hex. Camera zoom

@@ -5,6 +5,7 @@ class LuaHost;
 struct Node;
 // Client-owned surface. This does not implement or qualify Firaxis terrain heights.
 struct Play3DVertex { float x,y,z,u,v,shade; };
+double play3dInitialZoom(double viewportHeight);
 class Play3D {
     ID3D11VertexShader *vs;
     ID3D11PixelShader *ps;

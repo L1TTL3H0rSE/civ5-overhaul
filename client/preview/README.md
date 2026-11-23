@@ -32,3 +32,10 @@ python -B client/preview/from_observation.py obs_initial_p0.json rome-t130.json 
 The exporter copies terrain facts and entity markers only for visible cells, preserves explored fog and leaves unexplored cells empty. It writes a new file and records the input digest. The stock camera and closer view use the same focus. Private observations and exported scenes can stay outside the checkout.
 
 Add a view by giving it a name, a focus and a zoom in the scene's `views` array. Put visual features in the shared playable renderer so the same implementation can be exercised in both applications. Verify HUD layering and interaction in the game when those consumers are affected.
+
+This branch adds authored trees to visible `FEATURE_FOREST` cells and a
+viewport-normalized initial camera (1.5 at 1080 pixels high). Explicit scene
+zooms stay fixed for before/after comparisons. The report's `startup_camera`
+records actual initialization before selecting those views; it does not prove
+the full game HUD. `--self-test` runs bounded CPU geometry, grounding, visibility,
+picking and framing assertions without creating a graphics device.
