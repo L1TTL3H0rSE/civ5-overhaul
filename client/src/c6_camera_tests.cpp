@@ -14,7 +14,7 @@ void largeLuaEventTraceSelfTest(LuaHost &host) {
     Node *consumer=ui.create(parseXml("<Context ID='TraceConsumer'/>"),ui.root,ui.root,"TraceConsumer");
     host.evaluate(consumer,
         "ContextPtr.deliveries=0;ContextPtr.listener=function(plots,identity) "
-        "assert(rawequal(plots,identity) and plots[0]==true and plots[19587]==true and plots[1000000]==true);"
+        "assert(plots==identity and plots[0]==true and plots[19587]==true and plots[1000000]==true);"
         "local count=0;for k,v in pairs(plots) do assert(type(k)=='number' and v==true);count=count+1 end;"
         "assert(count==19589);ContextPtr.deliveries=ContextPtr.deliveries+1 end;"
         "LuaEvents.C6LargeTraceFixture.Add(ContextPtr.listener);return nil");
