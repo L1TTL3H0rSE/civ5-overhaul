@@ -2,7 +2,7 @@
 
 ## Текущая работа
 
-2026-11-23: [Connected relief and water](docs/plans/2026-11-23-connected-relief.md). The reviewed standalone preview is available at `E:/civ5-preview`. The ordinary client still uses the accepted settlements build until its successor is checked with the original HUD.
+2026-11-23: [Connected relief and water](docs/plans/2026-11-23-connected-relief.md). The ordinary client at `1f224b8` passed the original T128–T130 save/reload cycle and shows connected hills, smoother water, grounded towns, original city banners and unit selection in Rome. Map Options hides tile yields; restoring them on a stationary map is an open defect. Use `E:/civ5-preview` for lightweight scene iteration.
 
 2026-11-23: [Playable settlements and C5z acceptance](docs/plans/2026-11-23-playable-settlements.md). The published settlements client at `e850393` completed the original-menu T128-to-T130 cycle with diplomacy, production, movement, fortification, manual save, exit and fresh 3D reload. Its exact save/reload observations match. The stock driver at `2d49550` respects the SaveMenu name limit. The separate T130 visual check shows three façades below Rome's HUD and working city and Warrior selection.
 
