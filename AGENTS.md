@@ -2,6 +2,8 @@
 
 ## Текущая работа
 
+2026-11-23: [Recognizable units in playable 3D and the standalone preview](docs/plans/2026-11-23-playable-unit-figures.md).
+
 2026-11-23: [Playable 3D and the original map options](docs/plans/2026-11-23-playable-yield-icons.md). Client `2bb706d` passed the full original-menu turn, save and fresh reload. Yield Icons disappear and return at the same camera after loading T130. Resources, grid preference and gameplay state are preserved. The ordinary launcher is `E:/civ5-overnight-20261123/yields-player/Play-T130.ps1`. Use `E:/civ5-preview` for standalone scenes.
 
 2026-11-23: [Connected relief and water](docs/plans/2026-11-23-connected-relief.md). The earlier client at `1f224b8` passed the original T128–T130 save/reload cycle and shows connected hills, smoother water, grounded towns, original city banners and unit selection in Rome. That build first exposed the yield restoration defect addressed above.

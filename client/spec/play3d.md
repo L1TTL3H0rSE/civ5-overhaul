@@ -36,10 +36,14 @@ this water path, and neither material nor geometry samples hidden neighbours.
 
 Visible cities receive four authored pitched-roof buildings in place of the old
 white city marker. Wall feet follow the same terrain triangles; level eaves clear
-the highest footprint corner. Simple white unit markers remain outside cities,
-with their bases sampled from the terrain beneath their placement. Original Lua
-city banners and unit flags remain the interactive UI. These decorative shapes
-do not enter terrain picking and contain no original game models.
+the highest footprint corner. Visible land Warriors have an authored shield and
+club. Scouts and Pathfinders have a hood, pack and staff. The live renderer
+resolves native IDs against the mounted unit types. Preview observations carry
+the same symbolic names. Embarked, air, water and other unit types use a
+generic pennant. Up to three visible units share a tile, in front of the buildings
+on a city tile. The original Lua unit flags and city banners handle interaction.
+Ground height and terrain picking come from the terrain triangles underneath.
+The models are static and use geometry authored for this client.
 
 Current-visible `FEATURE_FOREST` plots additionally receive four authored
 low-poly trees. Trunk feet use the same terrain triangles as world anchors;

@@ -13,6 +13,8 @@ Open the executable for the bundled terrain sample, or drag another scene file o
 
 Open the bundled coastal and hillside settlements with `civ5-preview.exe --scene settlements`. Keys 1, 2 and 3 show the harbor, the wooded hill town and the whole scene. Both the executable and this scenario work independently of a game installation.
 
+Open the unit scenario with `civ5-preview.exe --scene units`. Press **1** to see the units together at normal camera scale, **2** for the Warrior and Pathfinder, and **3** for units sharing a city and the adjacent water. The scene uses invented terrain and public unit names. Existing observation scenes also carry unit type names.
+
 ## Build
 
 From the checkout root, use the existing x64 toolchain and Lua 5.1 headers. The preview target links its own entry point. Incremental builds reuse the unchanged shared renderer objects.
@@ -21,7 +23,7 @@ From the checkout root, use the existing x64 toolchain and Lua 5.1 headers. The 
 python -B client/build.py --target preview --incremental --toolchain <toolchain> --lua-include <headers>
 ```
 
-The resulting executable and bundled `terrain.json` are in `client/out/preview`.
+The executable and bundled JSON scenarios are in `client/out/preview`. Add another scene under `client/preview/scenarios` to include it in the next preview build.
 
 ## Use another game state
 

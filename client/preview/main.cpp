@@ -182,9 +182,9 @@ int wmain(int argc,wchar_t **argv) {
             else {require(i+1<argc,"missing argument: "+key);args[key]=utf8(argv[++i]);}
         }
         if(args.count("--help")) {
-            puts("civ5-preview.exe --scene <file.json|terrain> [--physical WxH] [--output-dir <directory>] [--validate-only]\n"
+            puts("civ5-preview.exe --scene <file.json|terrain|settlements|units> [--physical WxH] [--output-dir <directory>] [--validate-only]\n"
                 "Interactive: wheel zoom, arrows pan, 1-9 select view, Tab/N next, R reset view, Escape exit.\n"
-                "Batch: --output-dir captures every named view and report.json in one process. Terrain only; no game core, save load or Lua UI.");return 0;
+                "Batch: --output-dir captures every named view and report.json in one process. Shared terrain, settlements and units; no save load or Lua HUD.");return 0;
         }
         if(args.count("--self-test")) {geometrySelfTest();puts("PASS preview CPU geometry and initial framing");return 0;}
         std::string path=args.count("--scene")?args["--scene"]:"terrain";
@@ -220,7 +220,7 @@ int wmain(int argc,wchar_t **argv) {
         surface.prepare(plots,basis);
         J report=J::object();report["schema"]="play3d-preview-report/1";report["scenario"]=path;
         report["scenario_sha256"]=hash(input);report["source"]=scene["source"];report["physical"]=physical.json();
-        report["scope"]="Production Play3D terrain and own markers only; no Lua UI, resource/yield sprites, game core or save load";
+        report["scope"]="Shared Play3D terrain, settlements and units; no Lua HUD, resource/yield sprites, game core or save load";
         report["views"]=J::array();report["surface"]=surface.report;
         if(args.count("--validate-only")) {
             require(!args.count("--output-dir"),"--validate-only does not capture output");
@@ -252,7 +252,7 @@ int wmain(int argc,wchar_t **argv) {
             printf("PASS %u production terrain captures; %s/report.json\n",(unsigned)views.a.size(),output.c_str());return 0;
         }
         size_t selected=0;selectView(surface,views[selected]);title(renderer,scene,views[selected],surface.zoom);
-        puts("Terrain only. Wheel: zoom; arrows: pan; 1-9: view; Tab/N: next; R: reset; Escape: exit.");
+        puts("Scene controls. Wheel: zoom; arrows: pan; 1-9: view; Tab/N: next; R: reset; Escape: exit.");
         bool running=true,dirty=true;
         while(running) {
             MSG message;
