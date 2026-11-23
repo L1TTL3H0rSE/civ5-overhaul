@@ -2,6 +2,8 @@
 
 ## Текущая работа
 
+2026-11-23: [3D map and preview handoff](docs/plans/2026-11-23-playable-map-readability.md). The T130 yield-size fix is visually accepted. Use the [standalone D3D11 preview](client/preview/README.md) for terrain and framing iterations; use the real client when checking the original HUD, input or gameplay.
+
 2026-11-23: the [x64 playthrough and local launch command](docs/plans/2026-11-17-overnight-playable-x64.md) record the accepted CL30 R2 playable 3D cycle. The original menus, M and right-click movement, required choices, T130 save and fresh same-mode reload work on the qualified client at `bd59c26`. The corrected C5z driver at `dbd7648` passed its 19 admission checks. The ordinary player launcher also advanced to T131, saved separately and reloaded T131 in a fresh process. The owner resumed local execution on November 22. Keep one heavy workload at a time.
 
 2026-11-10 historical pause: pause after committing and pushing the accepted B14 work. No new development, builds, game/native/GPU runs or agent tasks until the owner resumes. This supersedes the earlier local-execution authorization below. Accepted results and frozen evidence remain preserved.
