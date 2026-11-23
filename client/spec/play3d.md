@@ -27,6 +27,13 @@ light comes from each facet's physical upward normal and one fixed world light,
 so level land has one shade. Water and neutral cells retain shade 1. These values
 do not fill in the unknown original height service.
 
+Coast and ocean retain distinct authored colors with a subtle periodic two-axis
+texture. Their atlas cells repeat every 128 world units in XY across same-type
+water, independently of hex centres, pan and zoom. The pixel shader only wraps
+the interpolated world coordinates and performs the existing texture lookup;
+there is no animated or per-pixel wave calculation. Hidden materials never use
+this water path, and neither material nor geometry samples hidden neighbours.
+
 Visible cities receive four authored pitched-roof buildings in place of the old
 white city marker. Wall feet follow the same terrain triangles; level eaves clear
 the highest footprint corner. Simple white unit markers remain outside cities,

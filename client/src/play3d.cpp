@@ -136,9 +136,11 @@ void Play3D::initialize(Renderer &r) {
     typedef HRESULT(WINAPI *Compile)(LPCVOID,SIZE_T,LPCSTR,const D3D10_SHADER_MACRO*,ID3D10Include*,LPCSTR,LPCSTR,UINT,UINT,ID3D10Blob**,ID3D10Blob**);
     Compile compile=(Compile)GetProcAddress(module,"D3DCompile");
     const char *shader="cbuffer C:register(b0){row_major float4x4 view;row_major float4x4 projection;} "
-        "struct V{float3 p:POSITION;float2 uv:TEXCOORD0;float shade:TEXCOORD1;};struct P{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float shade:TEXCOORD1;};"
-        "P vertex(V i){P o;o.p=mul(mul(float4(i.p,1),view),projection);o.uv=i.uv;o.shade=i.shade;return o;}"
-        "Texture2D atlas:register(t0);SamplerState texSampler:register(s0);float4 pixel(P p):SV_TARGET{return float4(atlas.Sample(texSampler,p.uv).rgb*p.shade,1);}";
+        "struct V{float3 p:POSITION;float2 uv:TEXCOORD0;float shade:TEXCOORD1;};struct P{float4 p:SV_POSITION;float2 uv:TEXCOORD0;float shade:TEXCOORD1;float2 ground:TEXCOORD2;};"
+        "P vertex(V i){P o;o.p=mul(mul(float4(i.p,1),view),projection);o.uv=i.uv;o.shade=i.shade;o.ground=i.p.xy;return o;}"
+        "Texture2D atlas:register(t0);SamplerState texSampler:register(s0);float4 pixel(P p):SV_TARGET{float2 uv=p.uv;"
+        "if(uv.x>=.5 && uv.x<.7) uv=(float2(floor(uv.x*10)*32+1,1)+frac(p.ground/128)*29)/float2(320,32);"
+        "return float4(atlas.Sample(texSampler,uv).rgb*p.shade,1);}";
     try {
         require(compile!=NULL,"Play3D compiler export");
         for(int i=0;i<2;++i) {
@@ -159,7 +161,11 @@ void Play3D::initialize(Renderer &r) {
     Bytes pixels(320*32*4);
     for(unsigned y=0;y<32;++y) for(unsigned x=0;x<320;++x) {
         unsigned m=x/32,noise=(x*37+y*53+(x*y*7))%19;double grain=.90+noise*.01;
-        if(m==5 || m==6) grain=.90+.10*sin((x+2*y)*.65);
+        if(m==5 || m==6) {
+            // Periodic low-contrast patches, sampled in world XY rather than restarting at every hex.
+            double u=6.283185307179586*((x%32)+.5-1)/29.,v=6.283185307179586*(y+.5-1)/29.;
+            grain=.98+.009*cos(u)*cos(v)+.006*cos(2*u+v)+.005*sin(u-2*v);
+        }
         for(int c=0;c<3;++c) pixels[(y*320+x)*4+c]=(Byte)std::min(255.,colors[m][c]*grain);
         pixels[(y*320+x)*4+3]=255;
     }
