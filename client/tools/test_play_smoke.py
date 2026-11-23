@@ -9,10 +9,21 @@ from unittest import mock
 
 import json
 
-from play_smoke import Window, admission, play_command, repeat_equal, run_pass, select_unit, unit_order, verified_bundle_identity
+from play_smoke import Window, admission, play_command, repeat_equal, run_pass, select_unit, smoke_save_name, unit_order, verified_bundle_identity
 
 
 class InputTests(unittest.TestCase):
+    def test_save_menu_keeps_short_labels_and_distinguishes_long_labels(self):
+        stamp = '235959'
+        for short in ('canonical19-02', 'x' * 15):
+            self.assertEqual(smoke_save_name(short, stamp), f'C5z smoke {short} {stamp}')
+        labels = ('x' * 16, 'canonical-settlements22-02', 'canonical-settlements22-03', '100%')
+        names = [smoke_save_name(label, stamp) for label in labels]
+        self.assertEqual(len(names), len(set(names)))
+        for name in names:
+            self.assertRegex(name, r'^C5z smoke [a-f0-9]{15} 235959$')
+            self.assertEqual(len(name), 32)
+
     def test_unit_selection_prefers_actual_original_ribbon_over_obstructed_map_centre(self):
         unit = dict(unit=42, screen=[400, 300])
         state = dict(controls=[dict(xml='unitpanel.xml', id='Button', void1=42, at=[35, 650]),
