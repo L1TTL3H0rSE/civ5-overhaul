@@ -1,6 +1,6 @@
 # Readable terrain in playable 3D
 
-Status: `active`. The yield-size fix and standalone terrain preview are accepted. The next iteration addresses the sparse, distant starting view.
+Status: `active`. The T130 yield fix is accepted in the client. The standalone terrain preview and its first forest scenario are accepted. Forests and the new starting camera are awaiting integration acceptance in the game.
 
 The accepted x64 client can load the Roman T130 checkpoint, advance to T131 and reload. In the accepted T130 frame, tile yield images cover much of the visible terrain. The player profile enables yields and resources. Preserve both preferences, the original HUD and the native visibility and selection rules.
 
@@ -30,4 +30,6 @@ The local T130 scenario already includes all 19,588 cells, with current terrain 
 
 `e8d3a0a` built the independent AMD64 application. [Build and usage](../../client/preview/README.md). On this PC the executable is `E:/civ5-overnight-20261123/preview/app/civ5-preview.exe`. Open it for the terrain sample or use the adjacent `Рим T130.lnk` for Rome. The two Rome captures at 3834 × 2120 took 7.63 seconds in one invocation and peaked at 496 MiB of private commit. In the predetermined 500 × 350 crop, 165,673 of 175,000 RGB pixels matched the actual default game frame exactly with no shift or rescaling. The preview omits the Lua overlays. The interactive check exercised presets, wheel, pan, reset and normal exit using a Unicode scenario path. The independent review is in `E:/civ5-overnight-20261123/preview/independent-final-review.json`.
 
-Next, use this executable to compare initial camera framing and client-owned forest geometry against the same baseline views. Only visible forest plots may add geometry. Keep the accepted player package available during iteration.
+The first new feature was developed in the standalone preview. [Forest candidate `3b32334`](https://github.com/L1TTL3H0rSE/civ5-overhaul/commit/3b32334aa9cdc495403542393f755aead9ec672a) draws authored trees on the 23 visible forest plots of T130. Two visual iterations used the same private scene. The second one separates the lit crowns from the ground. Picking, preset camera matrices and the underlying terrain remained consistent with the baseline. An independent reviewer accepted the full frame and close view. Two full-resolution Rome views took 6.80 seconds together, with 497 MiB peak process commit. On this PC the latest preview and the Rome shortcut are in `E:/civ5-overnight-20261123/forest-preview/app`; captures and the independent review are in the parent directory.
+
+The same candidate sets initial zoom by viewport height, giving 2.944 at a height of 2120 pixels. The preview verified initialization and the existing explicit presets. The next game integration check is one original-menu T130 load on that consolidated candidate: inspect the initial framing, forest geometry, city and unit selection with the HUD, and fog. Until then, the accepted game launcher continues to use `3879890`.
