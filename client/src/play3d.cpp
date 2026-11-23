@@ -391,7 +391,11 @@ void Play3D::prepare(const J &plots,const J &worldBasis) {
         int count=std::min(size_t(3),p["units"].a.size());if(count) ++unitPlots;
         omittedUnits+=(unsigned)p["units"].a.size()-count;
         for(int n=0;n<count;++n) {
-            const J &unit=p["units"][n];double x=xy[0].num()+(n-(count-1)*.5)*15,y=xy[1].num()-(p.has("city")?22:5);
+            const J &unit=p["units"][n];
+            // The original yield glyphs cover a lone field unit at the plot centre; keep accepted city/stack slots.
+            double dx=!p.has("city") && count==1?-16:(n-(count-1)*.5)*15;
+            double dy=p.has("city")?-22:-5;
+            double x=xy[0].num()+dx,y=xy[1].num()+dy;
             bool warrior=unitType(unit,plots["type_ids"],"UNIT_WARRIOR"),scout=unitType(unit,plots["type_ids"],"UNIT_SHOSHONE_PATHFINDER") ||
                 unitType(unit,plots["type_ids"],"UNIT_PATHFINDER") || unitType(unit,plots["type_ids"],"UNIT_SCOUT");
             size_t available=unitBudget-(mesh.size()-unitStart);bool compact=available<63;

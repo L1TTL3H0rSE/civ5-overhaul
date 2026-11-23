@@ -240,7 +240,7 @@ void unitGeometrySelfTest() {
         for(size_t k=start;k<start+count;++k) {
             const Play3DVertex &v=surface.mesh[k];require(_finite(v.x) && _finite(v.y) && _finite(v.z),"Play3D unit vertices stay finite");top=std::max(top,(double)v.z);
         }
-        require(top>45 && top<60,"Play3D figure remains legible and bounded above the hill centre");
+        require(top>40 && top<60,"Play3D figure height remains bounded on its off-centre hill footprint");
         for(int leg=0;leg<2;++leg) for(int face=0;face<4;++face) for(int corner=0;corner<2;++corner) {
             const Play3DVertex &foot=surface.mesh[start+leg*30+face*6+corner];J ground=surface.world(c6WorldCube(basis,numbers(foot.x,foot.y)));
             require(fabs(foot.z-ground[2].num())<.001,"Play3D both boot footprints conform to the shared sloped relief");
@@ -289,12 +289,56 @@ void unitGeometrySelfTest() {
     try {surface.prepare(s,basis);}catch(const std::exception &) {refused=true;}
     require(refused && !surface.ready && surface.drawCount()==0,"Play3D hidden current unit facts fail closed");
 }
+void unitYieldPlacementSelfTest() {
+    Play3D surface;surface.viewport=Vec(3834,2120);surface.zoom=play3dInitialZoom(2120);
+    J basis=c6WorldBasis(5,5,false),s=fixture(),unit=J::object();unit["type"]="UNIT_WARRIOR";
+    s["plots"][12]["units"].add(unit);surface.prepare(s,basis);Vec centre=surface.screen(2,2);
+    // T130 paired ON/OFF frames: glyph bounds relative to the same plot-ground anchor, in native pixels.
+    const double masks[2][4]={{-9.316,-25.275,10.684,15.725},{-9.098,-24.719,10.902,16.281}};
+    bool oldOverlap[2]={false,false};
+    for(size_t i=25*18;i<25*18+180;i+=3) {
+        double left=1e9,top=1e9,right=-1e9,bottom=-1e9;
+        for(int k=0;k<3;++k) {
+            const Play3DVertex &v=surface.mesh[i+k];J at=c6Project(numbers(v.x,v.y,v.z),surface.camera["view"],surface.camera["projection"],surface.camera["viewport"]);
+            double x=at[0].num()-centre.x,y=at[1].num()-centre.y;
+            left=std::min(left,x);right=std::max(right,x);top=std::min(top,y);bottom=std::max(bottom,y);
+        }
+        for(int m=0;m<2;++m) {
+            const double *mask=masks[m];
+            require(right<mask[0] || left>mask[2] || bottom<mask[1] || top>mask[3],
+                "Play3D single Warrior body clears the measured original T130 yield glyph bounds");
+            double restore=16*surface.zoom;
+            if(right+restore>=mask[0] && left+restore<=mask[2] && bottom>=mask[1] && top<=mask[3]) oldOverlap[m]=true;
+        }
+    }
+    require(oldOverlap[0] && oldOverlap[1],"Play3D measured yield fixture detects both original centred body occlusions");
+    for(int city=0;city<2;++city) for(int count=1;count<=3;++count) {
+        s=fixture();if(city) s["plots"][12]["city"]=J::object();
+        for(int n=0;n<count;++n) {unit["type"]=n==1?"UNIT_SCOUT":"UNIT_WARRIOR";s["plots"][12]["units"].add(unit);}
+        surface.prepare(s,basis);surface.zoom=6;surface.focusPlot(2,2);
+        size_t start=25*18+(city?174:0);
+        for(int n=0;n<count;++n) {
+            // Boots, torso, head and arms use the first six blocks in either figure; equipment stays decorative.
+            for(int face=0;face<180;face+=3) {
+                double x=0,y=0,z=0;
+                for(int k=0;k<3;++k) {const Play3DVertex &v=surface.mesh[start+face+k];x+=v.x/3.;y+=v.y/3.;z+=v.z/3.;}
+                J at=c6Project(numbers(x,y,z),surface.camera["view"],surface.camera["projection"],surface.camera["viewport"]);
+                J pick=surface.pick(Vec(at[0].num(),at[1].num()));
+                require(pick["accepted"].boolean() && pick["plot"].dump()=="[2,2]",
+                    "Play3D single, stacked and city body clicks still hit their native tile at maximum zoom");
+            }
+            start+=n==1?300:294;
+        }
+        require(surface.snapshot.dump()==s.dump(),"Play3D display slots preserve unit coordinates and native snapshot facts");
+    }
+}
 }
 void play3dSelfTest() {
     hoverCallbacksSelfTest();
     cameraDeliverySelfTest();
     scaledYieldSelfTest();
     unitGeometrySelfTest();
+    unitYieldPlacementSelfTest();
     Play3D surface;surface.viewport=Vec(1280,720);J basis=c6WorldBasis(5,5,false),s=fixture();surface.prepare(s,basis);
     require(surface.report["terrain_vertices"].num()==25*18 && surface.drawCount()==25*18 &&
         surface.report["grid_vertices"].num()==25*36,"Play3D grid is separate from terrain/picking vertices and initially off");
