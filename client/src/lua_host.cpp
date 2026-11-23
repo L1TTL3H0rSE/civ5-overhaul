@@ -109,6 +109,9 @@ void LuaHost::push(lua_State *L, const J &v) {
     }
 }
 J LuaHost::get(lua_State *L, int i, int depth) {
+    return value(L, i, depth, false);
+}
+J LuaHost::value(lua_State *L, int i, int depth, bool diagnostic) {
     if (i < 0) i = lua_gettop(L) + i + 1;
     int t = lua_type(L, i);
     if (t == LUA_TNIL || t == LUA_TNONE)
@@ -148,16 +151,21 @@ J LuaHost::get(lua_State *L, int i, int depth) {
         Node *node = luaControl(L, i);
         if (node) { J out = J::object(); out["control"] = node->id; return out; }
         size_t length = lua_objlen(L, i);
+        // Diagnostic limits must not interrupt delivery of the original Lua table.
+        if (diagnostic && length > 16384) {
+            J out = J::object(); out["lua_type"] = "table"; out["lua_objlen"] = (double)length;
+            out["trace_omitted"] = "array exceeds 16384 entries"; return out;
+        }
         J out = length ? J::array() : J::object();
         if (length) {
             require(length <= 16384, "Lua trace table too large");
             for (size_t k = 1; k <= length; ++k) {
-                lua_rawgeti(L, i, (int)k); out.add(get(L, -1, depth + 1)); lua_pop(L, 1);
+                lua_rawgeti(L, i, (int)k); out.add(value(L, -1, depth + 1, diagnostic)); lua_pop(L, 1);
             }
         } else {
             lua_pushnil(L);
             while (lua_next(L, i)) {
-                if (lua_type(L, -2) == LUA_TSTRING) out[lua_tostring(L, -2)] = get(L, -1, depth + 1);
+                if (lua_type(L, -2) == LUA_TSTRING) out[lua_tostring(L, -2)] = value(L, -1, depth + 1, diagnostic);
                 lua_pop(L, 1);
             }
         }
@@ -171,7 +179,7 @@ J LuaHost::typed(lua_State *L, int i) {
     J result = J::object();
     int t = lua_type(L, i);
     result["type"] = lua_typename(L, t);
-    if (t != LUA_TFUNCTION && t != LUA_TUSERDATA) result["value"] = get(L, i);
+    if (t != LUA_TFUNCTION && t != LUA_TUSERDATA) result["value"] = value(L, i, 0, true);
     if (t == LUA_TUSERDATA) {
         J value = get(L, i);
         if (value.has("store")) {
@@ -798,7 +806,7 @@ void LuaHost::dispatchLuaEvent(lua_State *L, const std::string &name, int first,
     int arguments = lua_gettop(L) - first + 1;
     J trace = J::object(); trace["event"] = name; trace["stage"] = "synchronous LuaEvents";
     trace["sequence"] = sequence++; trace["args"] = J::array();
-    for (int i = first; i <= lua_gettop(L); ++i) trace["args"].add(get(L, i));
+    for (int i = first; i <= lua_gettop(L); ++i) trace["args"].add(value(L, i, 0, true));
     effects["events"].add(trace);
     // C5i H07: registration order across contexts (a shared gather table is read by the last-registered listener);
     // grouping by Node* address ran NotificationPanel before the addins appended their entries.

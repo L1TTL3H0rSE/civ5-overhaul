@@ -8,6 +8,52 @@ namespace c3 {
 namespace {
 int rejectedPlotGetterCalls=0;
 int rejectedPlotGetter(lua_State *L) {++rejectedPlotGetterCalls;lua_pushinteger(L,0);return 1;}
+void largeLuaEventTraceSelfTest(LuaHost &host) {
+    UI &ui=host.ui;
+    Node *producer=ui.create(parseXml("<Context ID='TraceProducer'/>"),ui.root,ui.root,"TraceProducer");
+    Node *consumer=ui.create(parseXml("<Context ID='TraceConsumer'/>"),ui.root,ui.root,"TraceConsumer");
+    host.evaluate(consumer,
+        "ContextPtr.deliveries=0;ContextPtr.listener=function(plots,identity) "
+        "assert(rawequal(plots,identity) and plots[0]==true and plots[19587]==true and plots[1000000]==true);"
+        "local count=0;for k,v in pairs(plots) do assert(type(k)=='number' and v==true);count=count+1 end;"
+        "assert(count==19589);ContextPtr.deliveries=ContextPtr.deliveries+1 end;"
+        "LuaEvents.C6LargeTraceFixture.Add(ContextPtr.listener);return nil");
+    host.evaluate(producer,
+        "ContextPtr.plots={};for i=0,19587 do ContextPtr.plots[i]=true end;ContextPtr.plots[1000000]=true;"
+        "ContextPtr.ticks=0;ContextPtr.busy=false;ContextPtr:SetUpdate(function() "
+        "if ContextPtr.busy then return end;ContextPtr.busy=true;"
+        "local ok,err=pcall(function() LuaEvents.C6LargeTraceFixture(ContextPtr.plots,ContextPtr.plots) end);"
+        "assert(ok,err);ContextPtr.busy=false;ContextPtr.ticks=ContextPtr.ticks+1 end);return nil");
+    lua_State *L=host.contexts[producer].thread;int top=lua_gettop(L);
+    lua_getglobal(L,"ContextPtr");lua_getfield(L,-1,"plots");int tableTop=lua_gettop(L);
+    J diagnostic=host.typed(L,-1)["value"];
+    require(diagnostic["lua_objlen"].num()>16384 && diagnostic["trace_omitted"].str()=="array exceeds 16384 entries" &&
+        lua_gettop(L)==tableTop,"large diagnostic is explicit and preserves the actual Lua stack");
+    lua_newtable(L);lua_pushvalue(L,-2);lua_setfield(L,-2,"plots");
+    require(host.typed(L,-1)["value"]["plots"].dump()==diagnostic.dump() && lua_gettop(L)==tableTop+1,
+        "nested large diagnostic preserves its omission marker and the actual Lua stack");
+    lua_pop(L,1);
+    bool refused=false;try {host.get(L,-1);} catch(const std::exception &e) {refused=std::string(e.what())=="Lua trace table too large";}
+    require(refused && lua_gettop(L)==tableTop,"functional Lua-to-JSON conversion retains its original size guard");
+    lua_settop(L,top);
+    size_t before=host.calls.a.size(),events=host.effects["events"].a.size();
+    ui.tick(producer,.1);ui.tick(producer,.1);
+    for(size_t i=before;i<host.calls.a.size();++i)
+        require(host.calls[i].has("exit_sequence") && host.calls[i]["diagnostic"].type==J::Null &&
+            (host.calls[i]["api"].str()!="Lua.callback" || host.calls[i]["completed"].boolean()),
+            "large LuaEvents provider and callback traces finish without errors");
+    require(host.effects["events"].a.size()==events+2 &&
+        host.effects["events"][events]["args"][0].dump()==diagnostic.dump() &&
+        host.evaluate(producer,"return ContextPtr.ticks==2 and not ContextPtr.busy").boolean() &&
+        host.evaluate(consumer,"return ContextPtr.deliveries==2").boolean() && lua_gettop(L)==top,
+        "large raw LuaEvents table survives two timer-style pcall updates across contexts");
+    lua_newtable(L);lua_pushinteger(L,7);lua_rawseti(L,-2,1);
+    require(host.typed(L,-1)["value"].dump()=="[7]" && host.get(L,-1).dump()=="[7]",
+        "small diagnostic and functional array representations stay unchanged");
+    lua_settop(L,top);
+    host.evaluate(consumer,"LuaEvents.C6LargeTraceFixture.Remove(ContextPtr.listener);return nil");
+    ui.destroy(producer);ui.destroy(consumer);
+}
 struct ChoiceFocusFixture {LuaHost *host;int getters,maps;bool failGetter,failMap,foreign;};
 int choicePlotGetter(lua_State *L) {
     ChoiceFocusFixture &f=*(ChoiceFocusFixture *)lua_touserdata(L,lua_upvalueindex(1));++f.getters;
@@ -164,6 +210,7 @@ void choiceFocusSelfTest() {
 void c5zPanSelfTest(LuaHost &host);
 void c5tResourceHitSelfTest(LuaHost &host);
 void c6CameraSelfTest(LuaHost &host) {
+    largeLuaEventTraceSelfTest(host);
     J binding=J::object();binding["status"]="MEASURED-SNAPSHOT";
     J camera=c6MeasuredCamera(binding,1914,1051),basis=c6WorldBasis(166,118,false);
     C6Camera model;model.connect(camera,basis,binding);

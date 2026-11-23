@@ -52,6 +52,7 @@ class LuaHost : public Hooks {
     void nativeEnvironment(lua_State *L, Node *node);
     void storeClosure(lua_State *L, Node *node, const std::string &name, int owner);
     void pushStore(lua_State *L, Node *node, Database *database);
+    J value(lua_State *L, int index, int depth, bool diagnostic);
 
   public:
     UI &ui;
