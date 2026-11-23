@@ -2,7 +2,7 @@
 
 ## Текущая работа
 
-2026-11-23: [Visible settlements in playable 3D](docs/plans/2026-11-23-playable-settlements.md). Iterate on the public coastal and hillside scene and the private T130 preview. Check possible overlap with the original city banner before the consolidated game run.
+2026-11-23: [Visible settlements in playable 3D](docs/plans/2026-11-23-playable-settlements.md). The public coastal and hillside preview and the real T130 starting view are accepted on `e850393`. Three façades are visible below Rome's original HUD. Its yield symbols obscure some roofs. The original city and unit selection paths passed in that run.
 
 2026-11-23: [3D map and preview handoff](docs/plans/2026-11-23-playable-map-readability.md). T130 has accepted yield sizing, visible forests and viewport-scaled starting zoom. The original Rome banner and Warrior selection work on `3b32334`. Use the [standalone D3D11 preview](client/preview/README.md) for terrain and framing iterations and the real client for original HUD, input and gameplay.
 
