@@ -2,6 +2,8 @@
 
 ## Текущая работа
 
+2026-11-23: [Connected relief and water](docs/plans/2026-11-23-connected-relief.md). The reviewed standalone preview is available at `E:/civ5-preview`. The ordinary client still uses the accepted settlements build until its successor is checked with the original HUD.
+
 2026-11-23: [Visible settlements in playable 3D](docs/plans/2026-11-23-playable-settlements.md). The public coastal and hillside preview and the real T130 starting view are accepted on `e850393`. Three façades are visible below Rome's original HUD. Its yield symbols obscure some roofs. The original city and unit selection paths passed in that run.
 
 2026-11-23: [3D map and preview handoff](docs/plans/2026-11-23-playable-map-readability.md). T130 has accepted yield sizing, visible forests and viewport-scaled starting zoom. The original Rome banner and Warrior selection work on `3b32334`. Use the [standalone D3D11 preview](client/preview/README.md) for terrain and framing iterations and the real client for original HUD, input and gameplay.
