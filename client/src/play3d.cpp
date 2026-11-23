@@ -124,7 +124,7 @@ void unitFigure(std::vector<Play3DVertex> &mesh,size_t terrain,double x,double y
         // A convex eight-sided shield has a broad face and a lit boss rather than a flat icon.
         for(int k=0;k<8;++k) {
             double a=k*.7853981633974483,b=(k+1)*.7853981633974483;
-            mesh.push_back(townVertex(x,y,-5,-4.8,.2,base+14,4,1.02));
+            mesh.push_back(townVertex(x,y,-5,-4.8,.2,base+14,7,1.4));
             mesh.push_back(townVertex(x,y,-5+cos(a)*4.7,-3.4,.2,base+14+sin(a)*5.5,7,.78));
             mesh.push_back(townVertex(x,y,-5+cos(b)*4.7,-3.4,.2,base+14+sin(b)*5.5,7,.78));
         }
